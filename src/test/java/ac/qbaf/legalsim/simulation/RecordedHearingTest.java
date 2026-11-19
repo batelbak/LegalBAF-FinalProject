@@ -37,24 +37,24 @@ class RecordedHearingTest {
 
     @Test
     void submissionsAlternateAndFollowTheStructure() {
-        // G1 עונה ל-A1; A2 תומך ב-C
+        // G1 עונה ל-A1; A2 תומך ב-V
         List<Object> events = RecordedHearing.replay(CASE, ASSESSMENT,
-                Map.of("G1", List.of("A1"), "A2", List.of("C")));
+                Map.of("G1", List.of("A1"), "A2", List.of("V")));
 
         assertEquals(7, events.size());
         Presented first = (Presented) events.get(0);
         assertEquals("prosecutor", first.agent());
-        assertEquals(List.of(new Edge("A1", "C", Relation.SUPPORT)), first.edges());
+        assertEquals(List.of(new Edge("A1", "V", Relation.SUPPORT)), first.edges());
         Presented g1 = (Presented) events.get(2);
         assertEquals("G1", g1.argumentId());
         assertEquals(List.of(new Edge("G1", "A1", Relation.ATTACK)), g1.edges());
 
-        // אחרי A1: σ(C) = 0.5 + 0.5·0.4 = 0.7
-        assertEquals(0.7, ((Weighed) events.get(1)).claimStrength(), 1e-9);
-        // אחרי G1: A1 = 0.4 − 0.4·0.6 = 0.16 → σ(C) = 0.58
+        // אחרי A1: σ(V) = 0.5 + 0.5·0.4 = 0.7
+        assertEquals(0.7, ((Weighed) events.get(1)).violationStrength(), 1e-9);
+        // אחרי G1: A1 = 0.4 − 0.4·0.6 = 0.16 → σ(V) = 0.58
         Weighed afterG1 = (Weighed) events.get(3);
         assertEquals(0.16, afterG1.strengths().get("A1"), 1e-9);
-        assertEquals(0.58, afterG1.claimStrength(), 1e-9);
+        assertEquals(0.58, afterG1.violationStrength(), 1e-9);
         assertEquals(LegalCase.VIOLATION, afterG1.leading());
 
         Weighed afterA2 = (Weighed) events.get(5);
@@ -65,14 +65,14 @@ class RecordedHearingTest {
         assertEquals(LegalCase.VIOLATION, verdict.predicted());
         assertEquals(LegalCase.VIOLATION, verdict.actual());
         assertEquals("DF-QuAD", verdict.semantics());
-        assertEquals(verdict.claimStrength(), verdict.alternatives().get("df-quad").claimStrength(), 1e-12);
+        assertEquals(verdict.violationStrength(), verdict.alternatives().get("df-quad").violationStrength(), 1e-12);
         assertEquals(3, verdict.alternatives().size());
     }
 
     @Test
     void aSubmissionAnsweringALaterOneEntersTheGraphAfterIt() {
         // G1 ("insulting") עונה ל-A2, שמופיע אחריו בסדר הבסיסי A1, G1, A2: הסדר נעשה A1, A2, G1
-        Map<String, List<String>> structure = Map.of("A1", List.of("C"), "A2", List.of("C"), "G1", List.of("A2"));
+        Map<String, List<String>> structure = Map.of("A1", List.of("V"), "A2", List.of("V"), "G1", List.of("A2"));
 
         assertEquals(List.of("A1", "A2", "G1"),
                 RecordedHearing.order(CASE, structure).stream().map(s -> s.id()).toList());
@@ -81,26 +81,26 @@ class RecordedHearingTest {
         assertEquals(2, built.graph().depth("G1"));
         // בלי קישורים קדימה הסדר נשאר לסירוגין, כמו קודם
         assertEquals(List.of("A1", "G1", "A2"), RecordedHearing.order(CASE,
-                Map.of("A1", List.of("C"), "G1", List.of("A1"), "A2", List.of("C"))).stream().map(s -> s.id()).toList());
+                Map.of("A1", List.of("V"), "G1", List.of("A1"), "A2", List.of("V"))).stream().map(s -> s.id()).toList());
     }
 
     @Test
     void aSubmissionCanAnswerSeveralNodes() {
-        // G1 תוקף גם את A1 וגם את C; A2 עונה ל-G1 ומחזק את A1
-        Map<String, List<String>> structure = Map.of("G1", List.of("A1", "C"), "A2", List.of("G1", "A1"));
+        // G1 תוקף גם את A1 וגם את V; A2 עונה ל-G1 ומחזק את A1
+        Map<String, List<String>> structure = Map.of("G1", List.of("A1", "V"), "A2", List.of("G1", "A1"));
 
         Built built = RecordedHearing.build(CASE, ASSESSMENT, structure);
 
-        assertEquals(List.of(new Edge("G1", "A1", Relation.ATTACK), new Edge("G1", "C", Relation.ATTACK)),
+        assertEquals(List.of(new Edge("G1", "A1", Relation.ATTACK), new Edge("G1", "V", Relation.ATTACK)),
                 built.graph().edgesFrom("G1"));
         assertEquals(List.of(new Edge("A2", "G1", Relation.ATTACK), new Edge("A2", "A1", Relation.SUPPORT)),
                 built.graph().edgesFrom("A2"));
         // G1 = 0.6·(1 − 0.3) = 0.42. A1: תומך 0.3, תוקף 0.42 → 0.4·(1 − 0.12) = 0.352.
-        // C: תומך 0.352, תוקף 0.42 → 0.5·(1 − 0.068) = 0.466
+        // V: תומך 0.352, תוקף 0.42 → 0.5·(1 − 0.068) = 0.466
         Verdict verdict = (Verdict) built.events().get(built.events().size() - 1);
         assertEquals(0.42, verdict.strengths().get("G1"), 1e-9);
         assertEquals(0.352, verdict.strengths().get("A1"), 1e-9);
-        assertEquals(0.466, verdict.claimStrength(), 1e-9);
+        assertEquals(0.466, verdict.violationStrength(), 1e-9);
         assertEquals(LegalCase.NO_VIOLATION, verdict.predicted());
     }
 
@@ -110,7 +110,7 @@ class RecordedHearingTest {
         List<ScoredArgument> assessment = List.of(ASSESSMENT.get(0),
                 scored("A2", "applicant", ArgumentCategory.OTHER, 0.9, "A1"), ASSESSMENT.get(2));
 
-        Built built = RecordedHearing.build(CASE, assessment, Map.of("G1", List.of("A1"), "A2", List.of("C", "G1")));
+        Built built = RecordedHearing.build(CASE, assessment, Map.of("G1", List.of("A1"), "A2", List.of("V", "G1")));
 
         assertEquals(Map.of("A2", "A1"), built.pruned());
         assertFalse(built.graph().contains("A2"));
@@ -118,9 +118,9 @@ class RecordedHearingTest {
         assertEquals("A2", pruned.argumentId());
         assertEquals("A1", pruned.duplicateOf());
         assertEquals(List.of(), pruned.edges());
-        // ההכרעה כאילו A2 לא נטען: A1 = 0.16 → σ(C) = 0.58
-        assertEquals(0.58, pruned.claimStrength(), 1e-9);
-        assertEquals(0.58, ((Verdict) built.events().get(6)).claimStrength(), 1e-9);
+        // ההכרעה כאילו A2 לא נטען: A1 = 0.16 → σ(V) = 0.58
+        assertEquals(0.58, pruned.violationStrength(), 1e-9);
+        assertEquals(0.58, ((Verdict) built.events().get(6)).violationStrength(), 1e-9);
     }
 
     @Test
@@ -141,13 +141,26 @@ class RecordedHearingTest {
     }
 
     @Test
-    void withoutStructureEverySubmissionAnswersTheClaim() {
+    void withoutStructureEverySubmissionAnswersItsSidesDecision() {
         List<Object> events = RecordedHearing.replay(CASE, ASSESSMENT);
 
         Presented g1 = (Presented) events.get(2);
-        assertEquals(List.of(new Edge("G1", "C", Relation.ATTACK)), g1.edges());
-        // תומכים 0.4, 0.3 → 0.58; תוקף 0.6 → σ(C) = 0.5 − 0.5·0.02 = 0.49
-        assertEquals(0.49, ((Verdict) events.get(6)).claimStrength(), 1e-9);
+        // בלי מבנה, טענה של הממשלה תומכת ב-NV (ההחלטה שהממשלה מבקשת)
+        assertEquals(List.of(new Edge("G1", "NV", Relation.SUPPORT)), g1.edges());
+        // V: תומכים 0.4, 0.3 → 0.58 → σ(V) = 0.5 + 0.5·0.58 = 0.79. NV: תומך 0.6 → σ(NV) = 0.8
+        assertEquals(0.79, ((Verdict) events.get(6)).violationStrength(), 1e-9);
+        assertEquals(0.8, ((Verdict) events.get(6)).noViolationStrength(), 1e-9);
         assertEquals(LegalCase.NO_VIOLATION, ((Verdict) events.get(6)).predicted());
+    }
+
+    @Test
+    void aStructureSavedWithTheOldClaimNodeMapsCToEachSidesDecision() {
+        // מבנה מהגרסה עם טענה מרכזית אחת C: A1 → C, G1 → C ו-A1
+        Built built = RecordedHearing.build(CASE, ASSESSMENT,
+                Map.of("A1", List.of("C"), "G1", List.of("C", "A1"), "A2", List.of("C")));
+
+        assertEquals(List.of(new Edge("A1", "V", Relation.SUPPORT)), built.graph().edgesFrom("A1"));
+        assertEquals(List.of(new Edge("G1", "NV", Relation.SUPPORT), new Edge("G1", "A1", Relation.ATTACK)),
+                built.graph().edgesFrom("G1"));
     }
 }

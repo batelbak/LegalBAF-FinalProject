@@ -40,8 +40,8 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * הדיון המזויף הבסיסי: סבב 1 — P1 ו-P2 תומכים ב-C, D1 תוקף את P1.
- * סבב 2 — P3 תוקף את D1, P4 תומך ב-C, D2 תוקף את C.
+ * הדיון המזויף הבסיסי: סבב 1 — P1 ו-P2 תומכים ב-V, D1 תוקף את P1.
+ * סבב 2 — P3 תוקף את D1, P4 תומך ב-V, D2 תוקף את V.
  * השופט: טיעון של המבקש τ = 0.4, טיעון של הממשלה τ = 0.9.
  */
 class TrialSimulationTest {
@@ -57,11 +57,11 @@ class TrialSimulationTest {
     private final List<String> judgeMessages = new ArrayList<>();
 
     private static final List<List<Draft>> PROSECUTION = List.of(
-            List.of(new Draft("pros 1", "C"), new Draft("pros 2", "C")),
-            List.of(new Draft("pros 3", "D1"), new Draft("pros 4", "C")));
+            List.of(new Draft("pros 1", "V"), new Draft("pros 2", "V")),
+            List.of(new Draft("pros 3", "D1"), new Draft("pros 4", "V")));
     private static final List<List<Draft>> DEFENCE = List.of(
             List.of(new Draft("def 1", "P1")),
-            List.of(new Draft("def 2", "C")));
+            List.of(new Draft("def 2", "V")));
 
     private TrialSimulation simulation() {
         return simulation(PROSECUTION, DEFENCE, Map.of());
@@ -108,7 +108,7 @@ class TrialSimulationTest {
         }
         assertTrue(prosecutorMessages.get(0).contains("You open the hearing"));
         // ההגנה רואה את טיעוני התביעה מאותו סבב, עם היחס שלהם
-        assertTrue(defenseMessages.get(0).contains("P1 (applicant) supports C: pros 1"));
+        assertTrue(defenseMessages.get(0).contains("P1 (applicant) supports V: pros 1"));
         // בסבב 2 התביעה רואה את ההתקפה של ההגנה
         assertTrue(prosecutorMessages.get(1).contains("D1 (government) attacks P1: def 1"));
     }
@@ -121,7 +121,7 @@ class TrialSimulationTest {
         String secondRound = judgeMessages.get(1).substring(judgeMessages.get(1).indexOf("<arguments to assess>"));
         assertFalse(secondRound.contains("P1 (applicant)"));
         assertTrue(secondRound.contains("P3 (applicant) attacks D1"));
-        assertTrue(secondRound.contains("D2 (government) attacks C"));
+        assertTrue(secondRound.contains("D2 (government) attacks V"));
     }
 
     @Test
@@ -134,13 +134,13 @@ class TrialSimulationTest {
         assertEquals("D1", d1.argumentId());
         assertEquals(List.of(new Edge("D1", "P1", Relation.ATTACK)), d1.edges());
 
-        // אחרי P1: σ(C) = 0.5 + 0.5·0.4 = 0.7; אחרי P2: 0.82
-        assertEquals(0.7, ((Weighed) events.get(3)).claimStrength(), 1e-9);
-        assertEquals(0.82, ((Weighed) events.get(4)).claimStrength(), 1e-9);
+        // אחרי P1: σ(V) = 0.5 + 0.5·0.4 = 0.7; אחרי P2: 0.82
+        assertEquals(0.7, ((Weighed) events.get(3)).violationStrength(), 1e-9);
+        assertEquals(0.82, ((Weighed) events.get(4)).violationStrength(), 1e-9);
         // אחרי D1: P1 = 0.4·0.1 = 0.04 → תומכים 0.424 → 0.712
         Weighed afterD1 = (Weighed) events.get(5);
         assertEquals(0.04, afterD1.strengths().get("P1"), 1e-9);
-        assertEquals(0.712, afterD1.claimStrength(), 1e-9);
+        assertEquals(0.712, afterD1.violationStrength(), 1e-9);
 
         Presented p3 = (Presented) events.get(6);
         assertEquals(2, p3.round());
@@ -148,24 +148,24 @@ class TrialSimulationTest {
 
         // סוף: D1 = 0.9·0.6 = 0.54, P1 = 0.4·0.46 = 0.184, תומכים 0.70624, תוקף 0.9 → 0.40312
         Verdict verdict = (Verdict) events.get(12);
-        assertEquals(0.40312, verdict.claimStrength(), 1e-9);
+        assertEquals(0.40312, verdict.violationStrength(), 1e-9);
         assertEquals(LegalCase.NO_VIOLATION, verdict.predicted());
         assertEquals(LegalCase.VIOLATION, verdict.actual());
         assertEquals("DF-QuAD", result.semantics());
-        assertEquals(0.40312, result.alternatives().get("df-quad").claimStrength(), 1e-9);
+        assertEquals(0.40312, result.alternatives().get("df-quad").violationStrength(), 1e-9);
         assertTrue(result.alternatives().containsKey("quad") && result.alternatives().containsKey("euler"));
     }
 
     @Test
     void multiTargetArgumentsReuseAndPruningAllShapeTheGraph() {
-        // סבב 1: P1, P2 → C. D1 תוקף גם את P1 וגם את P2; D2 → C.
-        // סבב 2: P3 תוקף את D1; התביעה משתמשת שוב ב-P2, הפעם נגד D2. D3 → C, והשופט קובע שהוא חוזר על D2.
+        // סבב 1: P1, P2 → V. D1 תוקף גם את P1 וגם את P2; D2 → V.
+        // סבב 2: P3 תוקף את D1; התביעה משתמשת שוב ב-P2, הפעם נגד D2. D3 → V, והשופט קובע שהוא חוזר על D2.
         List<List<Draft>> prosecution = List.of(
-                List.of(new Draft("pros 1", "C"), new Draft("pros 2", "C")),
+                List.of(new Draft("pros 1", "V"), new Draft("pros 2", "V")),
                 List.of(new Draft("pros 3", "D1"), new Draft("", List.of("D2"), "P2")));
         List<List<Draft>> defence = List.of(
-                List.of(new Draft("def 1", List.of("P1", "P2")), new Draft("def 2", "C")),
-                List.of(new Draft("def 3", "C")));
+                List.of(new Draft("def 1", List.of("P1", "P2")), new Draft("def 2", "V")),
+                List.of(new Draft("def 3", "V")));
 
         Result result = simulation(prosecution, defence, Map.of("D3", "D2")).run(CASE, 2);
         List<Object> events = result.events();
@@ -175,22 +175,22 @@ class TrialSimulationTest {
         assertEquals(List.of(new Edge("D1", "P1", Relation.ATTACK), new Edge("D1", "P2", Relation.ATTACK)),
                 ((Presented) events.get(2)).edges());
         // סוף סבב 1: P1 = P2 = 0.04, תומכים 0.0784, תוקף 0.9 → 0.0892
-        assertEquals(0.0892, ((Weighed) events.get(7)).claimStrength(), 1e-9);
+        assertEquals(0.0892, ((Weighed) events.get(7)).violationStrength(), 1e-9);
 
-        // השימוש החוזר משפיע מיד: D2 = 0.9·0.96 = 0.864 → σ(C) = 0.5 − 0.5·0.7856 = 0.1072
+        // השימוש החוזר משפיע מיד: D2 = 0.9·0.96 = 0.864 → σ(V) = 0.5 − 0.5·0.7856 = 0.1072
         Linked linked = (Linked) events.get(9);
         assertEquals("P2", linked.argumentId());
         assertEquals(List.of(new Edge("P2", "D2", Relation.ATTACK)), linked.edges());
-        assertEquals(0.1072, linked.claimStrength(), 1e-9);
+        assertEquals(0.1072, linked.violationStrength(), 1e-9);
 
         // אחרי P3: D1 = 0.54, P1 = P2 = 0.184, D2 = 0.7344, תומכים 0.334144 → 0.299872
-        assertEquals(0.299872, ((Weighed) events.get(11)).claimStrength(), 1e-9);
+        assertEquals(0.299872, ((Weighed) events.get(11)).violationStrength(), 1e-9);
         Pruned pruned = (Pruned) events.get(12);
         assertEquals("D3", pruned.argumentId());
         assertEquals("D2", pruned.duplicateOf());
         // D3 לא נספר: ההכרעה לא זזה
-        assertEquals(0.299872, pruned.claimStrength(), 1e-9);
-        assertEquals(0.299872, result.claimStrength(), 1e-9);
+        assertEquals(0.299872, pruned.violationStrength(), 1e-9);
+        assertEquals(0.299872, result.violationStrength(), 1e-9);
 
         assertEquals(Map.of("D3", "D2"), result.pruned());
         assertEquals(List.of("D3"), result.graph().pruned().stream().map(p -> p.id()).toList());
@@ -212,9 +212,9 @@ class TrialSimulationTest {
     @Test
     void timelineAndComparisonDescribeTheHearing() {
         QbafGraph recorded = LegalCase.emptyGraph();
-        recorded.addArgument("A1", "a", "applicant", QbafGraph.CLAIM, Relation.SUPPORT);
+        recorded.addArgument("A1", "a", "applicant", QbafGraph.VIOLATION, Relation.SUPPORT);
         recorded.score("A1", ArgumentCategory.PUBLIC_INTEREST, 0.7);
-        recorded.addArgument("G1", "g", "government", QbafGraph.CLAIM, Relation.ATTACK);
+        recorded.addArgument("G1", "g", "government", QbafGraph.VIOLATION, Relation.ATTACK);
         recorded.score("G1", ArgumentCategory.OTHER, 0.2);
 
         Result result = simulation().run(CASE, 2, 3, recorded);
@@ -254,15 +254,16 @@ class TrialSimulationTest {
     }
 
     @Test
-    void unknownTargetFallsBackToTheClaim() {
+    void unknownTargetFallsBackToTheSidesDecision() {
         DefenseAgent defense = new DefenseAgent(m -> new Move(List.of(new Draft("def", "P99"))));
-        ProsecutorAgent prosecutor = new ProsecutorAgent(m -> new Move(List.of(new Draft("pros", "C"))));
+        ProsecutorAgent prosecutor = new ProsecutorAgent(m -> new Move(List.of(new Draft("pros", "V"))));
         JudgeAgent judge = new JudgeAgent(m -> new Assessment(List.of(
                 new ArgumentScore("P1", "other", 0.5, "r"), new ArgumentScore("D1", "other", 0.5, "r"))));
 
         Result result = new TrialSimulation(prosecutor, defense, judge).run(CASE, 1);
 
-        assertEquals(List.of(new Edge("D1", "C", Relation.ATTACK)), result.transcript().get(1).edges());
+        // בלי יעד תקין, טיעון של ההגנה עובר ל-NV (ההחלטה שההגנה מבקשת) ותומך בו
+        assertEquals(List.of(new Edge("D1", "NV", Relation.SUPPORT)), result.transcript().get(1).edges());
     }
 
     @Test
@@ -294,7 +295,7 @@ class TrialSimulationTest {
         Result again = service.simulate("001-1", 2, false);
         assertEquals(1, runs.get());
         assertEquals(first.predicted(), again.predicted());
-        assertEquals(first.claimStrength(), again.claimStrength(), 1e-12);
+        assertEquals(first.violationStrength(), again.violationStrength(), 1e-12);
         assertEquals(first.transcript(), again.transcript());
         assertEquals(first.alternatives(), again.alternatives());
 

@@ -23,7 +23,7 @@ import java.util.Map;
 /**
  * מצב א': הטענות האמיתיות מפסק הדין, בלי סימולציה, כגרף QBAF.
  * <ol>
- *   <li>מבנה: כל סוכן קובע לכל טענה של הצד שלו על מה היא עונה — C ו/או טענות קודמות (נשמר ב-structures).</li>
+ *   <li>מבנה: כל סוכן קובע לכל טענה של הצד שלו על מה היא עונה — V / NV ו/או טענות אחרות (נשמר ב-structures).</li>
  *   <li>הסוכנים מכניסים את הטענות לגרף לסירוגין, עם קשתות התקפה ותמיכה לפי המבנה.</li>
  *   <li>השופט קובע ציון בסיס לכל טענה ומסמן כפילויות (נשמר ב-assessments). כפילויות ממוזגות,
  *   וההכרעה מחושבת בסמנטיקה שנבחרה (ברירת מחדל DF-QuAD).</li>
@@ -74,14 +74,15 @@ public final class RealGraphRun {
 
             Path html = GraphReport.write(results.resolve("graphs"),
                     GraphReport.build(legalCase, scored, weighed, ruling));
-            long between = weighed.edges().stream().filter(e -> !QbafGraph.CLAIM.equals(e.to())).count();
-            System.out.printf("%s  predicted=%s  actual=%s  sigma(C)=%.3f  (%d arguments, %d edges between arguments, %d merged as duplicates)%n  %s%n",
-                    id, ruling.leading(), legalCase.outcome(), ruling.claimStrength(),
+            long between = weighed.edges().stream().filter(e -> !QbafGraph.isDecision(e.to())).count();
+            System.out.printf("%s  predicted=%s  actual=%s  sigma(V)=%.3f  sigma(NV)=%.3f  (%d arguments, %d edges between arguments, %d merged as duplicates)%n  %s%n",
+                    id, ruling.leading(), legalCase.outcome(), ruling.violationStrength(),
+                    ruling.noViolationStrength(),
                     weighed.partyArguments().size(), between, built.pruned().size(), html.toAbsolutePath());
             Map<String, Map<Integer, Integer>> layers = new java.util.TreeMap<>();
             weighed.partyArguments().forEach(a -> layers.computeIfAbsent(a.side(), s -> new java.util.TreeMap<>())
                     .merge(weighed.depth(a.id()), 1, Integer::sum));
-            System.out.println("  arguments per layer (1 = answers C directly): " + layers);
+            System.out.println("  arguments per layer (1 = answers a decision directly): " + layers);
         }
     }
 

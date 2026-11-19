@@ -21,27 +21,54 @@ import java.util.Set;
  * <p>
  * כמו ב-QuAD (Baroni et al. 2015, הגדרה 2.1) היחס הוא <b>כל יחס חסר מעגלים</b>, לא רק עץ:
  * טיעון אחד יכול לתקוף או לתמוך בכמה קודקודים (באיור 3 שם P1 תומך גם ב-A1 וגם ב-A2, ו-C1 תוקף גם את A2
- * וגם את P1), וקודקוד יכול לקבל כמה תוקפים ותומכים. בשורש יש הטענה המרכזית C — "ההתערבות הפרה את סעיף 10".
+ * וגם את P1), וקודקוד יכול לקבל כמה תוקפים ותומכים.
+ * <p>
+ * בשורש יש <b>שני קודקודי החלטה</b>: V — "יש הפרה של סעיף 10" ו-NV — "אין הפרה". שניהם מתחילים בציון בסיס
+ * ניטרלי 0.5, ורק הטיעונים מזיזים אותם. ההכרעה היא ההחלטה שהעוצמה הסופית שלה σ גבוהה יותר (QbafSemantics).
  * <p>
  * אינווריאנטים שהמחלקה אוכפת:
  * <ul>
  *   <li>אין מעגלים: קשת נדחית אם היעד שלה כבר מגיע אל המקור.</li>
- *   <li>לכל טיעון יש לפחות קשת יוצאת אחת, ולכן כל טיעון מגיע בסוף אל C.</li>
+ *   <li>לכל טיעון יש לפחות קשת יוצאת אחת, ולכן כל טיעון מגיע בסוף אל קודקוד החלטה.</li>
  *   <li>בין שני קודקודים יש לכל היותר קשת אחת (טיעון לא יכול גם לתקוף וגם לתמוך באותו יעד).</li>
- *   <li>ל-C אין קשתות יוצאות, וציון הבסיס שלה קבוע וניטרלי.</li>
+ *   <li>לקודקודי ההחלטה אין קשתות יוצאות, וציון הבסיס שלהם קבוע וניטרלי.</li>
  * </ul>
  * חלוקת התפקידים: הסוכנים מוסיפים טיעונים וקשתות בלי ציון. רק השופט קובע את ציון הבסיס τ של כל טיעון
  * ואת הקטגוריה שלו (score). לקשתות אין משקל: ההשפעה של טיעון על היעדים שלו נקבעת על ידי העוצמה הסופית
  * שלו σ, שהסמנטיקה מחשבת.
  */
 public class QbafGraph {
-    /** מזהה הטענה המרכזית. */
-    public static final String CLAIM = "C";
+    /** קודקוד ההחלטה "יש הפרה". הצד שמבקש אותו: המבקש (applicant). */
+    public static final String VIOLATION = "V";
+    /** קודקוד ההחלטה "אין הפרה". הצד שמבקש אותו: הממשלה (government). */
+    public static final String NO_VIOLATION = "NV";
+    /** שני קודקודי ההחלטה, לפי הסדר. */
+    public static final List<String> DECISIONS = List.of(VIOLATION, NO_VIOLATION);
     /**
-     * τ(C): ציון הבסיס של הטענה. 0.5 הוא "הערך הנכון כשאין עמדה מוקדמת בעד או נגד" (QuAD, סעיף 4.3),
-     * כך שרק הטיעונים מזיזים אותה.
+     * τ של קודקוד החלטה. 0.5 הוא "הערך הנכון כשאין עמדה מוקדמת בעד או נגד" (QuAD, סעיף 4.3),
+     * כך שרק הטיעונים מזיזים את ההחלטות.
      */
     public static final double NEUTRAL = 0.5;
+
+    public static boolean isDecision(String id) {
+        return VIOLATION.equals(id) || NO_VIOLATION.equals(id);
+    }
+
+    /** הצד שמבקש את ההחלטה: applicant ל-V, government ל-NV. */
+    public static String sideOf(String decisionId) {
+        if (VIOLATION.equals(decisionId)) {
+            return "applicant";
+        }
+        if (NO_VIOLATION.equals(decisionId)) {
+            return "government";
+        }
+        throw new IllegalArgumentException("Not a decision: " + decisionId);
+    }
+
+    /** קודקוד ההחלטה שהצד מבקש: V למבקש, NV לממשלה. */
+    public static String decisionOf(String side) {
+        return "applicant".equals(side) ? VIOLATION : NO_VIOLATION;
+    }
 
     public enum Relation {
         ATTACK("attack"), SUPPORT("support");
@@ -59,12 +86,12 @@ public class QbafGraph {
     }
 
     /**
-     * קודקוד בגרף. side: applicant / government, או null לטענה המרכזית.
+     * קודקוד בגרף. side: applicant / government, או null לקודקוד החלטה.
      * baseScore (τ) ו-category הם null עד שהשופט מעריך את הטיעון.
      */
     public record Argument(String id, String text, String side, ArgumentCategory category, Double baseScore) {
-        public boolean isClaim() {
-            return CLAIM.equals(id);
+        public boolean isDecision() {
+            return QbafGraph.isDecision(id);
         }
     }
 
@@ -75,8 +102,10 @@ public class QbafGraph {
     private Map<String, Argument> arguments = new LinkedHashMap<>();
     private List<Edge> edges = new ArrayList<>();
 
-    public QbafGraph(String claimText) {
-        arguments.put(CLAIM, new Argument(CLAIM, claimText, null, null, NEUTRAL));
+    /** גרף עם שני קודקודי ההחלטה בלבד. */
+    public QbafGraph(String violationText, String noViolationText) {
+        arguments.put(VIOLATION, new Argument(VIOLATION, violationText, null, null, NEUTRAL));
+        arguments.put(NO_VIOLATION, new Argument(NO_VIOLATION, noViolationText, null, null, NEUTRAL));
     }
 
     /**
@@ -116,11 +145,11 @@ public class QbafGraph {
     }
 
     /**
-     * האם אפשר להוסיף קשת מטיעון קיים אל קודקוד קיים: לא מהטענה המרכזית, לא אל עצמו,
+     * האם אפשר להוסיף קשת מטיעון קיים אל קודקוד קיים: לא מקודקוד החלטה, לא אל עצמו,
      * לא כפולה, ולא כזאת שסוגרת מעגל.
      */
     public boolean canAddEdge(String from, String to) {
-        if (!arguments.containsKey(from) || !arguments.containsKey(to) || CLAIM.equals(from) || from.equals(to)) {
+        if (!arguments.containsKey(from) || !arguments.containsKey(to) || isDecision(from) || from.equals(to)) {
             return false;
         }
         for (Edge edge : edges) {
@@ -163,11 +192,11 @@ public class QbafGraph {
         return false;
     }
 
-    /** הערכת השופט: קטגוריה וציון בסיס τ ∈ [0, 1]. לטענה המרכזית יש τ קבוע. */
+    /** הערכת השופט: קטגוריה וציון בסיס τ ∈ [0, 1]. לקודקודי ההחלטה יש τ קבוע. */
     public void score(String id, ArgumentCategory category, double baseScore) {
         Argument argument = argument(id);
-        if (argument.isClaim()) {
-            throw new IllegalArgumentException("The claim has a fixed neutral base score");
+        if (argument.isDecision()) {
+            throw new IllegalArgumentException("A decision node has a fixed neutral base score");
         }
         if (category == null) {
             throw new IllegalArgumentException("category must not be null");
@@ -185,14 +214,14 @@ public class QbafGraph {
      * הקשתות של הכפיל עוברות אל המקור: מי שתקף או תמך בכפיל תוקף או תומך עכשיו במקור, והיעדים של הכפיל
      * נעשים יעדים של המקור. קשת שהייתה יוצרת לולאה עצמית, כפילות או מעגל מושמטת. הכפיל נמחק מהגרף.
      * <p>
-     * המיזוג נדחה (Optional.empty, והגרף לא משתנה) אם: אחד מהם לא קיים או שהוא הטענה המרכזית; הם אותו קודקוד;
+     * המיזוג נדחה (Optional.empty, והגרף לא משתנה) אם: אחד מהם לא קיים או שהוא קודקוד החלטה; הם אותו קודקוד;
      * הצדדים שונים; המקור לא קודם לכפיל; או שטיעון כלשהו היה נשאר בלי קשת יוצאת.
      *
      * @return הקשתות שנוספו בעקבות המיזוג
      */
     public Optional<List<Edge>> merge(String duplicate, String original) {
         if (!arguments.containsKey(duplicate) || !arguments.containsKey(original)
-                || duplicate.equals(original) || CLAIM.equals(duplicate) || CLAIM.equals(original)) {
+                || duplicate.equals(original) || isDecision(duplicate) || isDecision(original)) {
             return Optional.empty();
         }
         Argument dup = arguments.get(duplicate);
@@ -230,7 +259,7 @@ public class QbafGraph {
             }
         }
         for (Argument argument : merged.arguments.values()) {
-            if (!argument.isClaim() && merged.edgesFrom(argument.id()).isEmpty()) {
+            if (!argument.isDecision() && merged.edgesFrom(argument.id()).isEmpty()) {
                 return Optional.empty();
             }
         }
@@ -251,21 +280,22 @@ public class QbafGraph {
         return id != null && arguments.containsKey(id);
     }
 
-    public Argument claim() {
-        return arguments.get(CLAIM);
+    /** שני קודקודי ההחלטה: V ואז NV. */
+    public List<Argument> decisions() {
+        return List.of(arguments.get(VIOLATION), arguments.get(NO_VIOLATION));
     }
 
-    /** כל הקודקודים, הטענה המרכזית ראשונה ואז הטיעונים לפי סדר ההוספה. */
+    /** כל הקודקודים: שני קודקודי ההחלטה ראשונים, ואז הטיעונים לפי סדר ההוספה. */
     public Collection<Argument> arguments() {
         return Collections.unmodifiableCollection(arguments.values());
     }
 
-    /** הטיעונים של הצדדים, בלי הטענה המרכזית. */
+    /** הטיעונים של הצדדים, בלי קודקודי ההחלטה. */
     public List<Argument> partyArguments() {
-        return arguments.values().stream().filter(a -> !a.isClaim()).toList();
+        return arguments.values().stream().filter(a -> !a.isDecision()).toList();
     }
 
-    /** המקום של קודקוד בסדר ההוספה (C הוא 0). */
+    /** המקום של קודקוד בסדר ההוספה (V הוא 0, NV הוא 1). */
     public int position(String id) {
         int index = 0;
         for (String key : arguments.keySet()) {
@@ -281,7 +311,7 @@ public class QbafGraph {
         return Collections.unmodifiableList(edges);
     }
 
-    /** הקשתות היוצאות מטיעון, לפי סדר ההוספה (לטענה המרכזית אין). */
+    /** הקשתות היוצאות מטיעון, לפי סדר ההוספה (לקודקודי ההחלטה אין). */
     public List<Edge> edgesFrom(String id) {
         argument(id);
         return edges.stream().filter(e -> e.from().equals(id)).toList();
@@ -297,7 +327,7 @@ public class QbafGraph {
         return incoming(id, Relation.SUPPORT);
     }
 
-    /** אורך המסלול הקצר ביותר אל הטענה המרכזית: 0 ל-C, 1 למי שמצביע עליה, וכן הלאה. */
+    /** אורך המסלול הקצר ביותר אל קודקוד החלטה: 0 להחלטה, 1 למי שמצביע ישירות על החלטה, וכן הלאה. */
     public int depth(String id) {
         argument(id);
         Map<String, Integer> depth = new LinkedHashMap<>();
@@ -305,7 +335,7 @@ public class QbafGraph {
         Deque<String> queue = new ArrayDeque<>(List.of(id));
         while (!queue.isEmpty()) {
             String current = queue.poll();
-            if (CLAIM.equals(current)) {
+            if (isDecision(current)) {
                 return depth.get(current);
             }
             for (Edge edge : edges) {
@@ -315,17 +345,17 @@ public class QbafGraph {
                 }
             }
         }
-        throw new IllegalStateException(id + " does not reach the claim");
+        throw new IllegalStateException(id + " does not reach a decision");
     }
 
     /**
-     * הגרף כפי שהשופט רואה אותו כרגע: רק הקודקודים שכבר יש להם ציון בסיס (ו-C), והקשתות שביניהם.
+     * הגרף כפי שהשופט רואה אותו כרגע: רק הקודקודים שכבר יש להם ציון בסיס (ושתי ההחלטות), והקשתות שביניהם.
      * ממנו מחושבת ההכרעה באמצע הדיון, כשחלק מהטיעונים עוד מחכים להערכה.
      */
     public QbafGraph scoredSubgraph() {
-        QbafGraph sub = new QbafGraph(claim().text());
+        QbafGraph sub = new QbafGraph(arguments.get(VIOLATION).text(), arguments.get(NO_VIOLATION).text());
         for (Argument argument : arguments.values()) {
-            if (!argument.isClaim() && argument.baseScore() != null) {
+            if (!argument.isDecision() && argument.baseScore() != null) {
                 sub.arguments.put(argument.id(), argument);
             }
         }
@@ -338,7 +368,7 @@ public class QbafGraph {
     }
 
     public QbafGraph copy() {
-        QbafGraph copy = new QbafGraph(claim().text());
+        QbafGraph copy = new QbafGraph(arguments.get(VIOLATION).text(), arguments.get(NO_VIOLATION).text());
         copy.arguments = new LinkedHashMap<>(arguments);
         copy.edges = new ArrayList<>(edges);
         return copy;

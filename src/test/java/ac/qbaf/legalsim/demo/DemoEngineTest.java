@@ -48,7 +48,7 @@ class DemoEngineTest {
         Result b = new DemoEngine(CASE.id()).simulation().run(CASE, 3);
 
         assertEquals(a.transcript(), b.transcript());
-        assertEquals(a.claimStrength(), b.claimStrength(), 1e-12);
+        assertEquals(a.violationStrength(), b.violationStrength(), 1e-12);
     }
 
     @Test
@@ -58,7 +58,7 @@ class DemoEngineTest {
         List<Presented> presented = events.stream().filter(e -> e instanceof Presented).map(e -> (Presented) e).toList();
         assertEquals(9, presented.size());
         assertEquals("a1", presented.get(0).text());
-        assertTrue(presented.stream().anyMatch(p -> p.edges().stream().anyMatch(e -> !"C".equals(e.to()))),
+        assertTrue(presented.stream().anyMatch(p -> p.edges().stream().anyMatch(e -> !"V".equals(e.to()))),
                 "expected some rebuttals");
         events.stream().filter(e -> e instanceof Weighed)
                 .forEach(e -> assertTrue(((Weighed) e).rationale().startsWith(DemoEngine.MARK)));

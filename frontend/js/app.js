@@ -11,7 +11,8 @@ import {
 const $ = id => document.getElementById(id);
 
 const INTRO = 'The prosecution agent argues for the applicant, the defence agent for the Government. '
-  + 'Each argument attacks or supports the claim C or an earlier argument; only the bench scores them.';
+  + 'Each argument attacks or supports a decision (V: violation, NV: no violation) or an earlier argument; '
+  + 'only the bench scores them.';
 
 let caseId = null;
 let userSide = 'applicant';
@@ -67,7 +68,7 @@ const view = {
 const player = new HearingPlayer(view);
 
 const agentName = side => side === 'applicant' ? 'Prosecution agent · Applicant' : 'Defence agent · Government';
-/** "attacks D1, supports C" */
+/** "attacks D1, supports V" */
 const edgesText = edges => edges.map(e => `${e.relation === 'attack' ? 'attacks' : 'supports'} ${e.to}`).join(', ');
 
 function setStatus(text, cls = '') {

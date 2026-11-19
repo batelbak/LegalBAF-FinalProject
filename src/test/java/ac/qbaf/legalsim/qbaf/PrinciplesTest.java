@@ -23,7 +23,7 @@ class PrinciplesTest {
     /** גרף אקראי: כל טיעון עונה ל-1–3 קודקודים קודמים, ביחס אקראי, עם ציון בסיס מ-{0, 0.05, ..., 1}. */
     private static QbafGraph randomGraph(Random r) {
         QbafGraph g = LegalCase.emptyGraph();
-        List<String> nodes = new ArrayList<>(List.of(QbafGraph.CLAIM));
+        List<String> nodes = new ArrayList<>(List.of(QbafGraph.VIOLATION));
         int n = 2 + r.nextInt(12);
         for (int i = 1; i <= n; i++) {
             String id = "N" + i;
@@ -82,11 +82,11 @@ class PrinciplesTest {
     void theCheckersCatchABrokenSemantics() {
         // "סמנטיקה" שמתעלמת מהתוקפים והתומכים ומחזירה תמיד 1 − τ: לא מאוזנת ולא מונוטונית
         QbafGraph g = LegalCase.emptyGraph();
-        g.addArgument("P1", "p1", "applicant", QbafGraph.CLAIM, Relation.SUPPORT);
+        g.addArgument("P1", "p1", "applicant", QbafGraph.VIOLATION, Relation.SUPPORT);
         g.score("P1", ArgumentCategory.OTHER, 0.9);
-        g.addArgument("P2", "p2", "applicant", QbafGraph.CLAIM, Relation.SUPPORT);
+        g.addArgument("P2", "p2", "applicant", QbafGraph.VIOLATION, Relation.SUPPORT);
         g.score("P2", ArgumentCategory.OTHER, 0.2);
-        Map<String, Double> broken = Map.of("C", 0.5, "P1", 0.1, "P2", 0.8);
+        Map<String, Double> broken = Map.of("V", 0.5, "NV", 0.5, "P1", 0.1, "P2", 0.8);
 
         assertFalse(Principles.balanceViolations(g, broken).isEmpty());
         assertFalse(Principles.monotonicityViolations(g, broken).isEmpty());

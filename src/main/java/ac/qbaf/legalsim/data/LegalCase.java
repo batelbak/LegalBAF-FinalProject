@@ -30,14 +30,18 @@ public record LegalCase(
     public static final String VIOLATION = "violation";
     public static final String NO_VIOLATION = "no_violation";
 
-    public static final String CLAIM_TEXT =
-            "The interference with the applicant's freedom of expression violated Article 10 of the Convention.";
+    /** הטקסט של קודקוד ההחלטה V. */
+    public static final String VIOLATION_TEXT =
+            "There has been a violation of Article 10 of the Convention.";
+    /** הטקסט של קודקוד ההחלטה NV. */
+    public static final String NO_VIOLATION_TEXT =
+            "There has been no violation of Article 10 of the Convention.";
 
     /**
-     * גרף שיש בו רק את הטענה המרכזית C, עם ציון בסיס ניטרלי. את הטיעונים מכניסים הסוכנים:
-     * כל טיעון תוקף או תומך ב-C או בטיעון קודם.
+     * גרף שיש בו רק את שני קודקודי ההחלטה V ו-NV, עם ציון בסיס ניטרלי. את הטיעונים מכניסים הסוכנים:
+     * כל טיעון תוקף או תומך בהחלטה או בטיעון קודם.
      */
     public static QbafGraph emptyGraph() {
-        return new QbafGraph(CLAIM_TEXT);
+        return new QbafGraph(VIOLATION_TEXT, NO_VIOLATION_TEXT);
     }
 }

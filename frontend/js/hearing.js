@@ -8,9 +8,10 @@ export function emptyHearing() {
     edges: [],                       // { from, to, relation } — טיעון יכול לענות לכמה קודקודים
     baseScores: {},                  // id → τ שהשופט קבע
     strengths: {},                   // id → σ לפי הסמנטיקה
-    claimStrength: 0.5,              // σ(C)
+    violationStrength: 0.5,          // σ(V)
+    noViolationStrength: 0.5,        // σ(NV)
     leading: null,
-    history: [],                     // { id, m = σ(C) − 0.5, flip, decisive } לגרף הזמן
+    history: [],                     // { id, m = σ(V) − σ(NV), flip, decisive } לגרף הזמן
     pruned: {},                      // כפיל → המקור שאליו מוזג
     round: 0,
     verdict: null,
@@ -94,9 +95,10 @@ export class HearingPlayer {
     const flip = decided && event.leading !== h.lastLead;
     if (decided) h.lastLead = event.leading;
     h.strengths = event.strengths;
-    h.claimStrength = event.claimStrength;
+    h.violationStrength = event.violationStrength;
+    h.noViolationStrength = event.noViolationStrength;
     h.leading = event.leading;
-    h.history.push({ id: event.argumentId, m: event.claimStrength - 0.5, flip });
+    h.history.push({ id: event.argumentId, m: event.violationStrength - event.noViolationStrength, flip });
     h.history.forEach(x => { x.decisive = false; });
     const lastFlip = [...h.history].reverse().find(x => x.flip);
     if (lastFlip) lastFlip.decisive = true;

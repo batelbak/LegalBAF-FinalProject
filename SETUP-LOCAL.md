@@ -23,13 +23,13 @@ Every step saves to `data\local\ollama-gemma4-12b\` and is skipped on the next r
 
 The website has an **engine** selector next to the hearing mode:
 - **Model**: the real agents and judge. This needs Ollama running, or a Claude key.
-- **Demo data (no model)**: placeholder arguments marked `[DEMO]`, with random links and random judge scores. Everything downstream is the real code: the attack/support tree, the DF-QuAD strengths, σ(C) and the verdict rule. Use it to see the visuals and the mechanics. It is **not an analysis**. Demo results are never saved.
+- **Demo data (no model)**: placeholder arguments marked `[DEMO]`, with random links and random judge scores. Everything downstream is the real code: the attack/support tree, the DF-QuAD strengths, σ(V) and σ(NV), and the verdict rule. Use it to see the visuals and the mechanics. It is **not an analysis**. Demo results are never saved.
 
 When the model isn't running, the page selects Demo automatically and the header says "(not running)". To see only the website, run `run-local.cmd -SkipJudge -SkipSimulation`, or start the server any other way.
 
 ## Choosing the semantics
 
-The verdict is computed with **DF-QuAD** by default. To use one of the other two semantics from the paper, set the environment variable `LEGALSIM_SEMANTICS` to `quad` or `euler` before starting. Every verdict also shows σ(C) under all three, so you can see whether a case depends on the choice. See `docs/QBAF-MODEL.md`.
+The verdict is computed with **DF-QuAD** by default. To use one of the other two semantics from the paper, set the environment variable `LEGALSIM_SEMANTICS` to `quad` or `euler` before starting. Every verdict also shows σ(V) and σ(NV) under all three, so you can see whether a case depends on the choice. See `docs/QBAF-MODEL.md`.
 
 ## Why the judge pass exists
 

@@ -1,0 +1,351 @@
+{
+  "caseId" : "001-127395",
+  "title" : "Ristamäki and Korvola v. Finland",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.99671875
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.9653417379808191
+  } ],
+  "actualOutcome" : "violation",
+  "predictedOutcome" : "violation",
+  "violationStrength" : 0.99671875,
+  "noViolationStrength" : 0.9653417379808191,
+  "arguments" : [ {
+    "id" : "A1",
+    "side" : "applicant",
+    "text" : "The conviction interfered with their freedom of expression and, although the interference had a basis in domestic law, it was not necessary in a democratic society.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.4,
+    "edges" : [ {
+      "from" : "A1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "General framing claim that interference was unnecessary; relevant but conclusory."
+  }, {
+    "id" : "G1",
+    "side" : "government",
+    "text" : "The applicants' conviction, the fines, and the obligation to pay costs and damages to K.U. constituted an interference with their freedom of expression.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.0,
+    "baseScore" : 0.0,
+    "finalStrength" : 0.0,
+    "edges" : [ {
+      "from" : "G1",
+      "to" : "A1",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Concession that an interference existed; it does not actually rebut A1's necessity claim."
+  }, {
+    "id" : "A2",
+    "side" : "applicant",
+    "text" : "It was not only the right but also the duty of the media towards citizens to disclose a problem of public interest such as the lack of cooperation between the police and the tax authorities.",
+    "category" : "public_interest",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "finalStrength" : 0.9125,
+    "edges" : [ {
+      "from" : "A2",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Press duty to report on failures of cooperation between authorities in a major economic crime investigation is a strong public-interest point under the case-law."
+  }, {
+    "id" : "G2",
+    "side" : "government",
+    "text" : "The interference had a basis in Finnish law, in particular Chapter 24, section 9 of the Penal Code, and pursued the legitimate aim of protecting the private life of others.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "finalStrength" : 0.3,
+    "edges" : [ {
+      "from" : "G2",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Lawfulness and legitimate aim are uncontested, but they do not establish necessity; limited weight."
+  }, {
+    "id" : "A3",
+    "side" : "applicant",
+    "text" : "The programme discussed two separate cases which had both attracted considerable publicity, and it was unusual that the tax authorities had declined the police's request to conduct a tax inspection in those cases; the programme revealed this issue.",
+    "category" : "public_interest",
+    "strength" : 0.65,
+    "baseScore" : 0.65,
+    "finalStrength" : 0.65,
+    "edges" : [ {
+      "from" : "A3",
+      "to" : "A2",
+      "relation" : "support"
+    } ],
+    "depth" : 2,
+    "rationale" : "Supports the public interest by showing the programme exposed an unusual refusal by the tax authorities in well-publicised cases."
+  }, {
+    "id" : "G3",
+    "side" : "government",
+    "text" : "Although the programme's general subject-matter, cooperation problems between the police and tax authorities, was a matter of public interest, the applicants were convicted not for raising that issue but for indirectly alleging that K.U. was guilty of an offence, which amounted to defamation.",
+    "category" : "content_and_form",
+    "strength" : 0.45,
+    "baseScore" : 0.45,
+    "finalStrength" : 0.45,
+    "edges" : [ {
+      "from" : "G3",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Distinguishes the general topic from the alleged insinuation against K.U.; contestable since the programme itself made no direct allegation and the facts reported were true."
+  }, {
+    "id" : "A4",
+    "side" : "applicant",
+    "text" : "It was undisputed that the information in the programme was true and correct.",
+    "category" : "truth_and_verification",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "finalStrength" : 0.75,
+    "edges" : [ {
+      "from" : "A4",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "The District Court itself found nothing false as such; true facts are a strong basis for protection."
+  }, {
+    "id" : "G4",
+    "side" : "government",
+    "text" : "A large number of people saw the programme; although the applicants could have been convicted of aggravated defamation on that account, the District Court did not find the offence aggravated as a whole.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "finalStrength" : 0.3,
+    "edges" : [ {
+      "from" : "G4",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Wide reach and the courts' leniency in not finding aggravation have only modest weight in favour of proportionality."
+  }, {
+    "id" : "A9",
+    "side" : "applicant",
+    "text" : "The domestic courts failed to strike a proper balance between the competing interests.",
+    "category" : "other",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "finalStrength" : 0.5,
+    "edges" : [ {
+      "from" : "A9",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Generic balancing claim; the District Court gave limited reasons and the Court of Appeal gave none, which lends it some weight."
+  }, {
+    "id" : "G8",
+    "side" : "government",
+    "text" : "The programme as a whole gave the impression that K.U. was possibly guilty of a crime, and its message did not require showing K.U.'s photograph or mentioning his name; the whole programme was structured around him.",
+    "category" : "content_and_form",
+    "strength" : 0.45,
+    "baseScore" : 0.45,
+    "finalStrength" : 0.08639999999999998,
+    "edges" : [ {
+      "from" : "G8",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "The structure and imagery may create an impression of guilt, but K.U. was a public figure on trial and the investigation itself concerned him; moderately contestable."
+  }, {
+    "id" : "A6",
+    "side" : "applicant",
+    "text" : "The national courts accepted that the programme contained no allegation that K.U. was guilty of a crime, yet reached the erroneous conclusion that it contained a deliberate insinuation that he had invested funds to the detriment of his creditors.",
+    "category" : "truth_and_verification",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "A6",
+      "to" : "G8",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Points to the tension in convicting for an insinuation when no allegation was made and the facts were true; fairly strong."
+  }, {
+    "id" : "G10",
+    "side" : "government",
+    "text" : "The domestic courts properly found that the applicants must have considered it very likely that the programme contained a false insinuation aimed at K.U., and thus acted with intent.",
+    "category" : "truth_and_verification",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.27813280000000007,
+    "edges" : [ {
+      "from" : "G10",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Relies on the domestic finding of intent, which rests on thin reasoning given that the reported facts were true."
+  }, {
+    "id" : "A5",
+    "side" : "applicant",
+    "text" : "The applicants had learned of the issue from the police themselves, a source they considered reliable; they acted in good faith and had no intention to defame.",
+    "category" : "truth_and_verification",
+    "strength" : 0.65,
+    "baseScore" : 0.65,
+    "finalStrength" : 0.30466799999999994,
+    "edges" : [ {
+      "from" : "A5",
+      "to" : "G10",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Reliance on police information as a reliable source supports good faith in journalism."
+  }, {
+    "id" : "G6",
+    "side" : "government",
+    "text" : "The applicants ignored K.U.'s request to remove the parts concerning him and continued making an indirect allegation.",
+    "category" : "truth_and_verification",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "finalStrength" : 0.3,
+    "edges" : [ {
+      "from" : "G6",
+      "to" : "A5",
+      "relation" : "attack"
+    } ],
+    "depth" : 3,
+    "rationale" : "Refusing K.U.'s removal request does not show bad faith, particularly since a clarification was added to the rebroadcast."
+  }, {
+    "id" : "A7",
+    "side" : "applicant",
+    "text" : "It would not have been possible to criticise the tax authorities' conduct without introducing the two separate but linked cases, since it was precisely in those cases that cooperation between the authorities had failed.",
+    "category" : "public_interest",
+    "strength" : 0.65,
+    "baseScore" : 0.65,
+    "finalStrength" : 0.52,
+    "edges" : [ {
+      "from" : "A7",
+      "to" : "G8",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "The cooperation failure arose precisely in K.U.'s case, so mentioning him was necessary; this is a persuasive point."
+  }, {
+    "id" : "G7",
+    "side" : "government",
+    "text" : "The applicants did not verify the facts before the first broadcast or between the two broadcasts, although they had the possibility to do so.",
+    "category" : "truth_and_verification",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.256,
+    "edges" : [ {
+      "from" : "G7",
+      "to" : "A5",
+      "relation" : "attack"
+    } ],
+    "depth" : 3,
+    "rationale" : "Lack of verification is relevant but weakened because the facts reported, namely what the police wanted to know, were true."
+  }, {
+    "id" : "A8",
+    "side" : "applicant",
+    "text" : "After receiving new information about the financing of the sports centre, the applicants duly included it in the rebroadcast of the programme.",
+    "category" : "truth_and_verification",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.36,
+    "edges" : [ {
+      "from" : "A8",
+      "to" : "G7",
+      "relation" : "attack"
+    } ],
+    "depth" : 4,
+    "rationale" : "Including the new information in the rebroadcast and a follow-up programme shows responsible journalism."
+  }, {
+    "id" : "G5",
+    "side" : "government",
+    "text" : "The addition made to the rebroadcast stating that the money came from an insurance company did not make good the false insinuation made in the first broadcast.",
+    "category" : "truth_and_verification",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.4,
+    "edges" : [ {
+      "from" : "G5",
+      "to" : "A8",
+      "relation" : "attack"
+    } ],
+    "depth" : 5,
+    "rationale" : "The domestic court held that the addition did not cure the insinuation; this is somewhat relevant but does not negate the applicants' good faith."
+  }, {
+    "id" : "G9",
+    "side" : "government",
+    "text" : "The applicants had admitted before the Court of Appeal that K.U. was not the subject of the programme but now argued the contrary before the Court.",
+    "category" : "other",
+    "strength" : 0.2,
+    "baseScore" : 0.2,
+    "finalStrength" : 0.2,
+    "edges" : [ {
+      "from" : "G9",
+      "to" : "A7",
+      "relation" : "attack"
+    } ],
+    "depth" : 3,
+    "rationale" : "Alleged inconsistency between the applicants' positions; it does not answer the substance of A7."
+  }, {
+    "id" : "G11",
+    "side" : "government",
+    "text" : "The applicants did not seek legal advice on publishing K.U.'s name and photograph, either before the first broadcast or after K.U. contacted them.",
+    "category" : "truth_and_verification",
+    "strength" : 0.1,
+    "baseScore" : 0.1,
+    "finalStrength" : 0.1,
+    "edges" : [ {
+      "from" : "G11",
+      "to" : "A5",
+      "relation" : "attack"
+    } ],
+    "depth" : 3,
+    "rationale" : "Failure to seek legal advice is hardly relevant to journalistic good faith."
+  }, {
+    "id" : "G12",
+    "side" : "government",
+    "text" : "Even though K.U. could be considered a public figure, that did not justify making a false insinuation about him.",
+    "category" : "status_of_person",
+    "strength" : 0.35,
+    "baseScore" : 0.35,
+    "finalStrength" : 0.35,
+    "edges" : [ {
+      "from" : "G12",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "K.U. was a well-known businessman on trial, which widens the limits of acceptable criticism; the argument presupposes falsity."
+  }, {
+    "id" : "G13",
+    "side" : "government",
+    "text" : "The sanctions were modest and considerably smaller than in some previous cases, so the interference was proportionate and a fair balance was struck between the competing interests.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.4,
+    "edges" : [ {
+      "from" : "G13",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "The sanctions were modest but the conviction was criminal, which carries a chilling effect; moderate weight."
+  } ],
+  "pruned" : [ ]
+}
