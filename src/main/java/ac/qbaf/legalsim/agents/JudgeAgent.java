@@ -153,37 +153,56 @@ public class JudgeAgent extends Agent {
         }
         message.append("</arguments to assess>");
 
-        // מודל מקומי קטן לפעמים מדלג על טיעון או ממציא קטגוריה: מנסים שוב לפני שנכשלים
+        // מודל קטן לפעמים מדלג על טיעונים (gpt-oss:20b מדלג על כל הצד של הממשלה) או ממציא קטגוריה.
+        // אותה בקשה בטמפרטורה 0 תחזיר אותה תשובה, ולכן שומרים את הציונים התקינים ומבקשים במפורש את החסרים.
+        Map<String, ScoredArgument> scored = new HashMap<>();
+        String request = message.toString();
         RuntimeException last = null;
         for (int attempt = 1; attempt <= ATTEMPTS; attempt++) {
-            try {
-                return validate(arguments, llm.apply(message.toString()));
-            } catch (IllegalStateException | IllegalArgumentException e) {
-                last = e;
+            last = collect(arguments, llm.apply(request), scored);
+            if (last == null) {
+                return arguments.stream().map(a -> scored.get(a.id())).toList();
             }
+            request = message + "\n\nScores are still missing or invalid for: " + arguments.stream()
+                    .map(PartyArgument::id).filter(id -> !scored.containsKey(id)).collect(Collectors.joining(", "))
+                    + ". Return exactly one valid score for each of these ids, and only for them.";
         }
         throw last;
     }
 
-    private static List<ScoredArgument> validate(List<PartyArgument> arguments, Assessment assessment) {
+    /** מוסיף ל-scored את הציונים התקינים שעוד אין. מחזיר את הבעיה הראשונה שנשארה, או null כשיש ציון לכל טיעון. */
+    private static RuntimeException collect(List<PartyArgument> arguments, Assessment assessment,
+                                            Map<String, ScoredArgument> scored) {
         Map<String, ArgumentScore> byId = new HashMap<>();
-        for (ArgumentScore score : assessment.scores()) {
-            byId.put(score.argumentId(), score);
+        if (assessment != null && assessment.scores() != null) {
+            for (ArgumentScore score : assessment.scores()) {
+                byId.put(score.argumentId(), score);
+            }
         }
 
-        List<ScoredArgument> scored = new ArrayList<>();
+        RuntimeException problem = null;
         for (PartyArgument argument : arguments) {
-            ArgumentScore score = byId.get(argument.id());
-            if (score == null) {
-                throw new IllegalStateException("Judge returned no score for " + argument.id());
+            if (scored.containsKey(argument.id())) {
+                continue;
             }
-            if (!(score.strength() >= 0.0 && score.strength() <= 1.0)) {
-                throw new IllegalStateException("Strength out of range for " + argument.id() + ": " + score.strength());
+            try {
+                scored.put(argument.id(), validate(argument, byId.get(argument.id())));
+            } catch (IllegalStateException | IllegalArgumentException e) {
+                problem = problem == null ? e : problem;
             }
-            scored.add(new ScoredArgument(argument, ArgumentCategory.fromId(score.category()), score.strength(),
-                    score.rationale(), duplicateId(score.duplicateOf(), argument.id())));
         }
-        return scored;
+        return problem;
+    }
+
+    private static ScoredArgument validate(PartyArgument argument, ArgumentScore score) {
+        if (score == null) {
+            throw new IllegalStateException("Judge returned no score for " + argument.id());
+        }
+        if (!(score.strength() >= 0.0 && score.strength() <= 1.0)) {
+            throw new IllegalStateException("Strength out of range for " + argument.id() + ": " + score.strength());
+        }
+        return new ScoredArgument(argument, ArgumentCategory.fromId(score.category()), score.strength(),
+                score.rationale(), duplicateId(score.duplicateOf(), argument.id()));
     }
 
     /** מזהה הכפילות כפי שהמודל החזיר אותו, או null כשאין (ריק, "none", או הטיעון עצמו). */

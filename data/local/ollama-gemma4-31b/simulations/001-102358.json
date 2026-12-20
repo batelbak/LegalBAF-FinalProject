@@ -1,0 +1,1318 @@
+{
+  "caseId" : "001-102358",
+  "title" : "Novaya Gazeta v Voronezhe v. Russia",
+  "rounds" : 3,
+  "maxArguments" : 3,
+  "events" : [ {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P1",
+    "text" : "The article dealt with matters of significant public interest, namely the management of public funds and the conduct of high-ranking municipal officials, which grants the press a higher degree of protection and a wider latitude to criticize.",
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "C",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P2",
+    "text" : "The domestic courts failed to distinguish between factual statements and value judgments, erroneously requiring the applicant to provide 'proof' for conjectures and opinions that are by nature subjective.",
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "C",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P3",
+    "text" : "The trial court violated the principle of equality of arms by refusing to obtain the original audit reports, despite the applicant's demonstrated inability to secure them independently, thereby making it impossible for the applicant to establish a sufficient factual basis for the article.",
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "C",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D1",
+    "text" : "The interference was prescribed by law under Article 152 of the Russian Civil Code and the corresponding Plenary Supreme Court Resolution, which clearly define the obligations of the parties in defamation proceedings.",
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "C",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D2",
+    "text" : "The interference pursued the legitimate aim of protecting the reputation and rights of the plaintiffs, which includes not only public officials but also a private businessman, Mr F.",
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "C",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D3",
+    "text" : "The applicant failed to provide any evidence to support the factual claims in the article, and the domestic courts correctly held that the press cannot rely on unverified rumors or hearsay when making serious allegations of criminal conduct, such as embezzlement.",
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "P1",
+      "relation" : "attack"
+    }, {
+      "from" : "D3",
+      "to" : "P3",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "P1",
+    "category" : "public_interest",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "rationale" : "The article concerns the management of public funds and the conduct of municipal officials, which are classic examples of matters of high public interest under ECtHR case-law.",
+    "strengths" : {
+      "C" : 0.9,
+      "P1" : 0.8
+    },
+    "claimStrength" : 0.9,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "P2",
+    "category" : "truth_and_verification",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "rationale" : "The distinction between value judgments and statements of fact is a cornerstone of Article 10 jurisprudence; requiring proof for conjectures is generally seen as a violation.",
+    "strengths" : {
+      "C" : 0.97,
+      "P1" : 0.8,
+      "P2" : 0.7
+    },
+    "claimStrength" : 0.97,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "P3",
+    "category" : "truth_and_verification",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "rationale" : "The refusal of the court to assist in obtaining evidence that the applicant could not access independently touches upon the fairness of the proceedings and the ability to prove a factual basis.",
+    "strengths" : {
+      "C" : 0.988,
+      "P1" : 0.8,
+      "P2" : 0.7,
+      "P3" : 0.6
+    },
+    "claimStrength" : 0.988,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "D1",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "rationale" : "While the interference was based on domestic law, the 'prescribed by law' requirement also includes compliance with Convention standards, making this a formal but not decisive argument.",
+    "strengths" : {
+      "C" : 0.788,
+      "P1" : 0.8,
+      "P2" : 0.7,
+      "P3" : 0.6,
+      "D1" : 0.4
+    },
+    "claimStrength" : 0.788,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "D2",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "rationale" : "Protecting reputation is a recognized legitimate aim, but it must be balanced against freedom of expression, especially regarding public figures.",
+    "strengths" : {
+      "C" : 0.6679999999999999,
+      "P1" : 0.8,
+      "P2" : 0.7,
+      "P3" : 0.6,
+      "D1" : 0.4,
+      "D2" : 0.4
+    },
+    "claimStrength" : 0.6679999999999999,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "D3",
+    "category" : "truth_and_verification",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "rationale" : "The press must have a sufficient factual basis for their claims; however, the weight of this argument depends on whether the applicant was given a fair chance to produce that evidence.",
+    "strengths" : {
+      "C" : 0.617,
+      "P1" : 0.4,
+      "P2" : 0.7,
+      "P3" : 0.3,
+      "D1" : 0.4,
+      "D2" : 0.4,
+      "D3" : 0.5
+    },
+    "claimStrength" : 0.617,
+    "leading" : "violation"
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P4",
+    "text" : "The requirement for the press to prove the absolute truth of every statement, rather than demonstrating that they acted in good faith and conducted responsible journalism based on official reports, imposes an excessive burden that chills public interest reporting.",
+    "edges" : [ {
+      "from" : "P4",
+      "to" : "D3",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P5",
+    "text" : "The domestic courts' insistence that evidence must be collected before publication, and their refusal to admit the audit report copies or obtain originals, creates an impossible evidentiary standard that effectively penalizes the press for relying on official government documents.",
+    "edges" : [ {
+      "from" : "P5",
+      "to" : "D3",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P6",
+    "text" : "The interference was disproportionate because the domestic courts failed to account for the plaintiffs' status as public officials, who must tolerate a higher degree of scrutiny and criticism than private individuals.",
+    "edges" : [ {
+      "from" : "P6",
+      "to" : "D2",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D4",
+    "text" : "The domestic courts did not require absolute truth, but rather the presentation of evidence to support specific factual assertions of criminal behavior, such as embezzlement and misappropriation of funds, which the applicant failed to do.",
+    "edges" : [ {
+      "from" : "D4",
+      "to" : "P4",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D5",
+    "text" : "The applicant's reliance on uncertified copies of reports that it could not produce in original form does not constitute responsible journalism, as the press must ensure the accuracy of serious allegations before publication.",
+    "edges" : [ {
+      "from" : "D5",
+      "to" : "P5",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D6",
+    "text" : "The protection of reputation extends to public officials when the allegations transcend political criticism and enter the realm of unfounded factual claims regarding their private integrity and criminal conduct.",
+    "edges" : [ {
+      "from" : "D6",
+      "to" : "P1",
+      "relation" : "attack"
+    }, {
+      "from" : "D6",
+      "to" : "P6",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "P4",
+    "category" : "truth_and_verification",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "rationale" : "This argument addresses the 'responsible journalism' standard (good faith/due diligence) which the Court prioritizes over absolute truth in public interest cases.",
+    "strengths" : {
+      "C" : 0.65648,
+      "P1" : 0.68,
+      "P2" : 0.7,
+      "P3" : 0.51,
+      "D1" : 0.4,
+      "D2" : 0.4,
+      "D3" : 0.15000000000000002,
+      "P4" : 0.7
+    },
+    "claimStrength" : 0.65648,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "P5",
+    "category" : "truth_and_verification",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "rationale" : "Focuses on the evidentiary burden and the paradox of penalizing a journalist for relying on official government reports that the court then refuses to admit.",
+    "strengths" : {
+      "C" : 0.6637808,
+      "P1" : 0.752,
+      "P2" : 0.7,
+      "P3" : 0.564,
+      "D1" : 0.4,
+      "D2" : 0.4,
+      "D3" : 0.06000000000000005,
+      "P4" : 0.7,
+      "P5" : 0.6
+    },
+    "claimStrength" : 0.6637808,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "P6",
+    "category" : "status_of_person",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "rationale" : "A core principle of ECtHR case-law is that public officials must tolerate a higher degree of criticism than private individuals.",
+    "strengths" : {
+      "C" : 0.7597807999999999,
+      "P1" : 0.752,
+      "P2" : 0.7,
+      "P3" : 0.564,
+      "D1" : 0.4,
+      "D2" : 0.07999999999999996,
+      "D3" : 0.06000000000000005,
+      "P4" : 0.7,
+      "P5" : 0.6,
+      "P6" : 0.8
+    },
+    "claimStrength" : 0.7597807999999999,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "D4",
+    "category" : "truth_and_verification",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "rationale" : "A relevant counter-argument that distinguishes between political opinion and specific factual allegations of crime (embezzlement), which require a higher factual basis.",
+    "strengths" : {
+      "C" : 0.7542032,
+      "P1" : 0.6960000000000001,
+      "P2" : 0.7,
+      "P3" : 0.522,
+      "D1" : 0.4,
+      "D2" : 0.07999999999999996,
+      "D3" : 0.13,
+      "P4" : 0.35,
+      "P5" : 0.6,
+      "P6" : 0.8,
+      "D4" : 0.5
+    },
+    "claimStrength" : 0.7542032,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "D5",
+    "category" : "truth_and_verification",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "rationale" : "Argues that relying on uncertified copies is a failure of professional diligence, though this is weakened by the fact that the documents were official reports.",
+    "strengths" : {
+      "C" : 0.7471569920000001,
+      "P1" : 0.6336,
+      "P2" : 0.7,
+      "P3" : 0.47519999999999996,
+      "D1" : 0.4,
+      "D2" : 0.07999999999999996,
+      "D3" : 0.20800000000000002,
+      "P4" : 0.35,
+      "P5" : 0.36,
+      "P6" : 0.8,
+      "D4" : 0.5,
+      "D5" : 0.4
+    },
+    "claimStrength" : 0.7471569920000001,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "D6",
+    "category" : "status_of_person",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "rationale" : "Correctly notes that the 'public figure' protection is not absolute and does not cover unfounded allegations of criminal conduct.",
+    "strengths" : {
+      "C" : 0.6596307967999999,
+      "P1" : 0.25344,
+      "P2" : 0.7,
+      "P3" : 0.47519999999999996,
+      "D1" : 0.4,
+      "D2" : 0.272,
+      "D3" : 0.20800000000000002,
+      "P4" : 0.35,
+      "P5" : 0.36,
+      "P6" : 0.32000000000000006,
+      "D4" : 0.5,
+      "D5" : 0.4,
+      "D6" : 0.6
+    },
+    "claimStrength" : 0.6596307967999999,
+    "leading" : "violation"
+  }, {
+    "type" : "link",
+    "round" : 3,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P2",
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "D4",
+      "relation" : "attack"
+    }, {
+      "from" : "P2",
+      "to" : "D6",
+      "relation" : "attack"
+    } ],
+    "strengths" : {
+      "C" : 0.7279748827136,
+      "P1" : 0.5709824000000001,
+      "P2" : 0.7,
+      "P3" : 0.52224,
+      "D1" : 0.4,
+      "D2" : 0.1376,
+      "D3" : 0.1296,
+      "P4" : 0.595,
+      "P5" : 0.36,
+      "P6" : 0.656,
+      "D4" : 0.15000000000000002,
+      "D5" : 0.4,
+      "D6" : 0.18
+    },
+    "claimStrength" : 0.7279748827136,
+    "leading" : "violation"
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P7",
+    "text" : "The award of damages and the mandatory publication of an apology constitute a severe sanction that goes beyond the protection of reputation, creating a chilling effect on the press's role as a public watchdog.",
+    "edges" : [ {
+      "from" : "P7",
+      "to" : "D2",
+      "relation" : "attack"
+    }, {
+      "from" : "P7",
+      "to" : "D6",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D7",
+    "text" : "The mandatory apology and the moderate damages awarded were proportionate to the gravity of the unfounded allegations, serving to restore the plaintiffs' reputations rather than to stifle the press.",
+    "edges" : [ {
+      "from" : "D7",
+      "to" : "P7",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D8",
+    "text" : "The applicant's failure to secure the original reports or provide certified copies, despite having access to them during the drafting of the article, demonstrates a lack of due diligence that outweighs the public interest in the reporting.",
+    "edges" : [ {
+      "from" : "D8",
+      "to" : "P5",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "P7",
+    "category" : "severity_of_sanction",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "rationale" : "The mandatory publication of an apology is often viewed by the Court as a particularly intrusive sanction that can have a chilling effect on the press, especially when combined with damages.",
+    "strengths" : {
+      "C" : 0.76227939897344,
+      "P1" : 0.64618496,
+      "P2" : 0.7,
+      "P3" : 0.52224,
+      "D1" : 0.4,
+      "D2" : 0.041215999999999975,
+      "D3" : 0.1296,
+      "P4" : 0.595,
+      "P5" : 0.36,
+      "P6" : 0.7424,
+      "D4" : 0.15000000000000002,
+      "D5" : 0.4,
+      "D6" : 0.07200000000000006,
+      "P7" : 0.6
+    },
+    "claimStrength" : 0.76227939897344,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "D7",
+    "category" : "severity_of_sanction",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "rationale" : "While the damages are relatively low, the argument that a mandatory apology is proportionate is contestable given the Court's tendency to view forced self-incrimination/retraction as a severe interference.",
+    "strengths" : {
+      "C" : 0.750050584469504,
+      "P1" : 0.616103936,
+      "P2" : 0.7,
+      "P3" : 0.52224,
+      "D1" : 0.4,
+      "D2" : 0.07479296000000002,
+      "D3" : 0.1296,
+      "P4" : 0.595,
+      "P5" : 0.36,
+      "P6" : 0.70784,
+      "D4" : 0.15000000000000002,
+      "D5" : 0.4,
+      "D6" : 0.11519999999999997,
+      "P7" : 0.36,
+      "D7" : 0.4
+    },
+    "claimStrength" : 0.750050584469504,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "D8",
+    "category" : "truth_and_verification",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "rationale" : "This addresses the 'responsible journalism' standard; the failure to secure primary sources for serious allegations of embezzlement is a relevant factor in determining whether the press acted with due diligence.",
+    "strengths" : {
+      "C" : 0.7468575877741759,
+      "P1" : 0.590303168,
+      "P2" : 0.7,
+      "P3" : 0.50037,
+      "D1" : 0.4,
+      "D2" : 0.07479296000000002,
+      "D3" : 0.16605000000000003,
+      "P4" : 0.595,
+      "P5" : 0.18,
+      "P6" : 0.70784,
+      "D4" : 0.15000000000000002,
+      "D5" : 0.4,
+      "D6" : 0.11519999999999997,
+      "P7" : 0.36,
+      "D7" : 0.4,
+      "D8" : 0.5
+    },
+    "claimStrength" : 0.7468575877741759,
+    "leading" : "violation"
+  }, {
+    "type" : "verdict",
+    "claimStrength" : 0.7468575877741759,
+    "strengths" : {
+      "C" : 0.7468575877741759,
+      "P1" : 0.590303168,
+      "P2" : 0.7,
+      "P3" : 0.50037,
+      "D1" : 0.4,
+      "D2" : 0.07479296000000002,
+      "D3" : 0.16605000000000003,
+      "P4" : 0.595,
+      "P5" : 0.18,
+      "P6" : 0.70784,
+      "D4" : 0.15000000000000002,
+      "D5" : 0.4,
+      "D6" : 0.11519999999999997,
+      "P7" : 0.36,
+      "D7" : 0.4,
+      "D8" : 0.5
+    },
+    "predicted" : "violation",
+    "actual" : "violation",
+    "semantics" : "DF-QuAD",
+    "alternatives" : {
+      "df-quad" : {
+        "name" : "DF-QuAD",
+        "claimStrength" : 0.7468575877741759,
+        "leading" : "violation"
+      },
+      "quad" : {
+        "name" : "QuAD",
+        "claimStrength" : 0.6234287938870879,
+        "leading" : "violation"
+      },
+      "euler" : {
+        "name" : "Euler-based",
+        "claimStrength" : 0.742587437554847,
+        "leading" : "violation"
+      }
+    }
+  } ],
+  "transcript" : [ {
+    "round" : 1,
+    "argumentId" : "P1",
+    "side" : "applicant",
+    "text" : "The article dealt with matters of significant public interest, namely the management of public funds and the conduct of high-ranking municipal officials, which grants the press a higher degree of protection and a wider latitude to criticize.",
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "C",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "P2",
+    "side" : "applicant",
+    "text" : "The domestic courts failed to distinguish between factual statements and value judgments, erroneously requiring the applicant to provide 'proof' for conjectures and opinions that are by nature subjective.",
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "C",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "P3",
+    "side" : "applicant",
+    "text" : "The trial court violated the principle of equality of arms by refusing to obtain the original audit reports, despite the applicant's demonstrated inability to secure them independently, thereby making it impossible for the applicant to establish a sufficient factual basis for the article.",
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "C",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "D1",
+    "side" : "government",
+    "text" : "The interference was prescribed by law under Article 152 of the Russian Civil Code and the corresponding Plenary Supreme Court Resolution, which clearly define the obligations of the parties in defamation proceedings.",
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "C",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "D2",
+    "side" : "government",
+    "text" : "The interference pursued the legitimate aim of protecting the reputation and rights of the plaintiffs, which includes not only public officials but also a private businessman, Mr F.",
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "C",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "D3",
+    "side" : "government",
+    "text" : "The applicant failed to provide any evidence to support the factual claims in the article, and the domestic courts correctly held that the press cannot rely on unverified rumors or hearsay when making serious allegations of criminal conduct, such as embezzlement.",
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "P1",
+      "relation" : "attack"
+    }, {
+      "from" : "D3",
+      "to" : "P3",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "P4",
+    "side" : "applicant",
+    "text" : "The requirement for the press to prove the absolute truth of every statement, rather than demonstrating that they acted in good faith and conducted responsible journalism based on official reports, imposes an excessive burden that chills public interest reporting.",
+    "edges" : [ {
+      "from" : "P4",
+      "to" : "D3",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "P5",
+    "side" : "applicant",
+    "text" : "The domestic courts' insistence that evidence must be collected before publication, and their refusal to admit the audit report copies or obtain originals, creates an impossible evidentiary standard that effectively penalizes the press for relying on official government documents.",
+    "edges" : [ {
+      "from" : "P5",
+      "to" : "D3",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "P6",
+    "side" : "applicant",
+    "text" : "The interference was disproportionate because the domestic courts failed to account for the plaintiffs' status as public officials, who must tolerate a higher degree of scrutiny and criticism than private individuals.",
+    "edges" : [ {
+      "from" : "P6",
+      "to" : "D2",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "D4",
+    "side" : "government",
+    "text" : "The domestic courts did not require absolute truth, but rather the presentation of evidence to support specific factual assertions of criminal behavior, such as embezzlement and misappropriation of funds, which the applicant failed to do.",
+    "edges" : [ {
+      "from" : "D4",
+      "to" : "P4",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "D5",
+    "side" : "government",
+    "text" : "The applicant's reliance on uncertified copies of reports that it could not produce in original form does not constitute responsible journalism, as the press must ensure the accuracy of serious allegations before publication.",
+    "edges" : [ {
+      "from" : "D5",
+      "to" : "P5",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "D6",
+    "side" : "government",
+    "text" : "The protection of reputation extends to public officials when the allegations transcend political criticism and enter the realm of unfounded factual claims regarding their private integrity and criminal conduct.",
+    "edges" : [ {
+      "from" : "D6",
+      "to" : "P1",
+      "relation" : "attack"
+    }, {
+      "from" : "D6",
+      "to" : "P6",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "P2",
+    "side" : "applicant",
+    "text" : "The domestic courts failed to distinguish between factual statements and value judgments, erroneously requiring the applicant to provide 'proof' for conjectures and opinions that are by nature subjective.",
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "D4",
+      "relation" : "attack"
+    }, {
+      "from" : "P2",
+      "to" : "D6",
+      "relation" : "attack"
+    } ],
+    "reuse" : true,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "P7",
+    "side" : "applicant",
+    "text" : "The award of damages and the mandatory publication of an apology constitute a severe sanction that goes beyond the protection of reputation, creating a chilling effect on the press's role as a public watchdog.",
+    "edges" : [ {
+      "from" : "P7",
+      "to" : "D2",
+      "relation" : "attack"
+    }, {
+      "from" : "P7",
+      "to" : "D6",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "D7",
+    "side" : "government",
+    "text" : "The mandatory apology and the moderate damages awarded were proportionate to the gravity of the unfounded allegations, serving to restore the plaintiffs' reputations rather than to stifle the press.",
+    "edges" : [ {
+      "from" : "D7",
+      "to" : "P7",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "D8",
+    "side" : "government",
+    "text" : "The applicant's failure to secure the original reports or provide certified copies, despite having access to them during the drafting of the article, demonstrates a lack of due diligence that outweighs the public interest in the reporting.",
+    "edges" : [ {
+      "from" : "D8",
+      "to" : "P5",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  } ],
+  "timeline" : [ {
+    "round" : 1,
+    "arguments" : 6,
+    "claimStrength" : 0.617,
+    "leading" : "violation"
+  }, {
+    "round" : 2,
+    "arguments" : 12,
+    "claimStrength" : 0.6596307967999999,
+    "leading" : "violation"
+  }, {
+    "round" : 3,
+    "arguments" : 15,
+    "claimStrength" : 0.7468575877741759,
+    "leading" : "violation"
+  } ],
+  "assessment" : [ {
+    "argument" : {
+      "id" : "P1",
+      "side" : "applicant",
+      "text" : "The article dealt with matters of significant public interest, namely the management of public funds and the conduct of high-ranking municipal officials, which grants the press a higher degree of protection and a wider latitude to criticize."
+    },
+    "category" : "PUBLIC_INTEREST",
+    "strength" : 0.8,
+    "rationale" : "The article concerns the management of public funds and the conduct of municipal officials, which are classic examples of matters of high public interest under ECtHR case-law.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "P2",
+      "side" : "applicant",
+      "text" : "The domestic courts failed to distinguish between factual statements and value judgments, erroneously requiring the applicant to provide 'proof' for conjectures and opinions that are by nature subjective."
+    },
+    "category" : "TRUTH_AND_VERIFICATION",
+    "strength" : 0.7,
+    "rationale" : "The distinction between value judgments and statements of fact is a cornerstone of Article 10 jurisprudence; requiring proof for conjectures is generally seen as a violation.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "P3",
+      "side" : "applicant",
+      "text" : "The trial court violated the principle of equality of arms by refusing to obtain the original audit reports, despite the applicant's demonstrated inability to secure them independently, thereby making it impossible for the applicant to establish a sufficient factual basis for the article."
+    },
+    "category" : "TRUTH_AND_VERIFICATION",
+    "strength" : 0.6,
+    "rationale" : "The refusal of the court to assist in obtaining evidence that the applicant could not access independently touches upon the fairness of the proceedings and the ability to prove a factual basis.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "D1",
+      "side" : "government",
+      "text" : "The interference was prescribed by law under Article 152 of the Russian Civil Code and the corresponding Plenary Supreme Court Resolution, which clearly define the obligations of the parties in defamation proceedings."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.4,
+    "rationale" : "While the interference was based on domestic law, the 'prescribed by law' requirement also includes compliance with Convention standards, making this a formal but not decisive argument.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "D2",
+      "side" : "government",
+      "text" : "The interference pursued the legitimate aim of protecting the reputation and rights of the plaintiffs, which includes not only public officials but also a private businessman, Mr F."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.4,
+    "rationale" : "Protecting reputation is a recognized legitimate aim, but it must be balanced against freedom of expression, especially regarding public figures.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "D3",
+      "side" : "government",
+      "text" : "The applicant failed to provide any evidence to support the factual claims in the article, and the domestic courts correctly held that the press cannot rely on unverified rumors or hearsay when making serious allegations of criminal conduct, such as embezzlement."
+    },
+    "category" : "TRUTH_AND_VERIFICATION",
+    "strength" : 0.5,
+    "rationale" : "The press must have a sufficient factual basis for their claims; however, the weight of this argument depends on whether the applicant was given a fair chance to produce that evidence.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "P4",
+      "side" : "applicant",
+      "text" : "The requirement for the press to prove the absolute truth of every statement, rather than demonstrating that they acted in good faith and conducted responsible journalism based on official reports, imposes an excessive burden that chills public interest reporting."
+    },
+    "category" : "TRUTH_AND_VERIFICATION",
+    "strength" : 0.7,
+    "rationale" : "This argument addresses the 'responsible journalism' standard (good faith/due diligence) which the Court prioritizes over absolute truth in public interest cases.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "P5",
+      "side" : "applicant",
+      "text" : "The domestic courts' insistence that evidence must be collected before publication, and their refusal to admit the audit report copies or obtain originals, creates an impossible evidentiary standard that effectively penalizes the press for relying on official government documents."
+    },
+    "category" : "TRUTH_AND_VERIFICATION",
+    "strength" : 0.6,
+    "rationale" : "Focuses on the evidentiary burden and the paradox of penalizing a journalist for relying on official government reports that the court then refuses to admit.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "P6",
+      "side" : "applicant",
+      "text" : "The interference was disproportionate because the domestic courts failed to account for the plaintiffs' status as public officials, who must tolerate a higher degree of scrutiny and criticism than private individuals."
+    },
+    "category" : "STATUS_OF_PERSON",
+    "strength" : 0.8,
+    "rationale" : "A core principle of ECtHR case-law is that public officials must tolerate a higher degree of criticism than private individuals.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "D4",
+      "side" : "government",
+      "text" : "The domestic courts did not require absolute truth, but rather the presentation of evidence to support specific factual assertions of criminal behavior, such as embezzlement and misappropriation of funds, which the applicant failed to do."
+    },
+    "category" : "TRUTH_AND_VERIFICATION",
+    "strength" : 0.5,
+    "rationale" : "A relevant counter-argument that distinguishes between political opinion and specific factual allegations of crime (embezzlement), which require a higher factual basis.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "D5",
+      "side" : "government",
+      "text" : "The applicant's reliance on uncertified copies of reports that it could not produce in original form does not constitute responsible journalism, as the press must ensure the accuracy of serious allegations before publication."
+    },
+    "category" : "TRUTH_AND_VERIFICATION",
+    "strength" : 0.4,
+    "rationale" : "Argues that relying on uncertified copies is a failure of professional diligence, though this is weakened by the fact that the documents were official reports.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "D6",
+      "side" : "government",
+      "text" : "The protection of reputation extends to public officials when the allegations transcend political criticism and enter the realm of unfounded factual claims regarding their private integrity and criminal conduct."
+    },
+    "category" : "STATUS_OF_PERSON",
+    "strength" : 0.6,
+    "rationale" : "Correctly notes that the 'public figure' protection is not absolute and does not cover unfounded allegations of criminal conduct.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "P7",
+      "side" : "applicant",
+      "text" : "The award of damages and the mandatory publication of an apology constitute a severe sanction that goes beyond the protection of reputation, creating a chilling effect on the press's role as a public watchdog."
+    },
+    "category" : "SEVERITY_OF_SANCTION",
+    "strength" : 0.6,
+    "rationale" : "The mandatory publication of an apology is often viewed by the Court as a particularly intrusive sanction that can have a chilling effect on the press, especially when combined with damages.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "D7",
+      "side" : "government",
+      "text" : "The mandatory apology and the moderate damages awarded were proportionate to the gravity of the unfounded allegations, serving to restore the plaintiffs' reputations rather than to stifle the press."
+    },
+    "category" : "SEVERITY_OF_SANCTION",
+    "strength" : 0.4,
+    "rationale" : "While the damages are relatively low, the argument that a mandatory apology is proportionate is contestable given the Court's tendency to view forced self-incrimination/retraction as a severe interference.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "D8",
+      "side" : "government",
+      "text" : "The applicant's failure to secure the original reports or provide certified copies, despite having access to them during the drafting of the article, demonstrates a lack of due diligence that outweighs the public interest in the reporting."
+    },
+    "category" : "TRUTH_AND_VERIFICATION",
+    "strength" : 0.5,
+    "rationale" : "This addresses the 'responsible journalism' standard; the failure to secure primary sources for serious allegations of embezzlement is a relevant factor in determining whether the press acted with due diligence.",
+    "duplicateOf" : null
+  } ],
+  "pruned" : { },
+  "claimStrength" : 0.7468575877741759,
+  "strengths" : {
+    "C" : 0.7468575877741759,
+    "P1" : 0.590303168,
+    "P2" : 0.7,
+    "P3" : 0.50037,
+    "D1" : 0.4,
+    "D2" : 0.07479296000000002,
+    "D3" : 0.16605000000000003,
+    "P4" : 0.595,
+    "P5" : 0.18,
+    "P6" : 0.70784,
+    "D4" : 0.15000000000000002,
+    "D5" : 0.4,
+    "D6" : 0.11519999999999997,
+    "P7" : 0.36,
+    "D7" : 0.4,
+    "D8" : 0.5
+  },
+  "predicted" : "violation",
+  "actual" : "violation",
+  "semantics" : "DF-QuAD",
+  "alternatives" : {
+    "df-quad" : {
+      "name" : "DF-QuAD",
+      "claimStrength" : 0.7468575877741759,
+      "leading" : "violation"
+    },
+    "quad" : {
+      "name" : "QuAD",
+      "claimStrength" : 0.6234287938870879,
+      "leading" : "violation"
+    },
+    "euler" : {
+      "name" : "Euler-based",
+      "claimStrength" : 0.742587437554847,
+      "leading" : "violation"
+    }
+  },
+  "comparison" : {
+    "actual" : "violation",
+    "simulated" : {
+      "predicted" : "violation",
+      "claimStrength" : 0.7468575877741759,
+      "margin" : 0.24685758777417588,
+      "arguments" : {
+        "applicant" : 7,
+        "government" : 8
+      },
+      "attacks" : 17,
+      "supports" : 3,
+      "maxDepth" : 4,
+      "multiTarget" : 4,
+      "baseScoreByCategory" : {
+        "applicant" : {
+          "public_interest" : 0.8,
+          "severity_of_sanction" : 0.6,
+          "status_of_person" : 0.8,
+          "truth_and_verification" : 2.5999999999999996
+        },
+        "government" : {
+          "lawfulness_and_aim" : 0.8,
+          "severity_of_sanction" : 0.4,
+          "status_of_person" : 0.6,
+          "truth_and_verification" : 1.9
+        }
+      }
+    },
+    "recorded" : {
+      "predicted" : "no_violation",
+      "claimStrength" : 0.4654236800000001,
+      "margin" : -0.03457631999999988,
+      "arguments" : {
+        "applicant" : 6,
+        "government" : 7
+      },
+      "attacks" : 11,
+      "supports" : 4,
+      "maxDepth" : 2,
+      "multiTarget" : 2,
+      "baseScoreByCategory" : {
+        "applicant" : {
+          "other" : 0.3,
+          "severity_of_sanction" : 0.5,
+          "truth_and_verification" : 2.7
+        },
+        "government" : {
+          "content_and_form" : 0.5,
+          "lawfulness_and_aim" : 1.2,
+          "other" : 1.1,
+          "truth_and_verification" : 0.5
+        }
+      }
+    },
+    "simulatedMatchesActual" : true,
+    "simulatedMatchesRecorded" : false,
+    "leaderChangedInRounds" : [ ],
+    "settledFromRound" : 1
+  },
+  "graph" : {
+    "caseId" : "001-102358",
+    "title" : "Novaya Gazeta v Voronezhe v. Russia",
+    "claim" : "The interference with the applicant's freedom of expression violated Article 10 of the Convention.",
+    "actualOutcome" : "violation",
+    "predictedOutcome" : "violation",
+    "claimStrength" : 0.7468575877741759,
+    "arguments" : [ {
+      "id" : "P1",
+      "side" : "applicant",
+      "text" : "The article dealt with matters of significant public interest, namely the management of public funds and the conduct of high-ranking municipal officials, which grants the press a higher degree of protection and a wider latitude to criticize.",
+      "category" : "public_interest",
+      "strength" : 0.8,
+      "baseScore" : 0.8,
+      "finalStrength" : 0.590303168,
+      "edges" : [ {
+        "from" : "P1",
+        "to" : "C",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "The article concerns the management of public funds and the conduct of municipal officials, which are classic examples of matters of high public interest under ECtHR case-law."
+    }, {
+      "id" : "P2",
+      "side" : "applicant",
+      "text" : "The domestic courts failed to distinguish between factual statements and value judgments, erroneously requiring the applicant to provide 'proof' for conjectures and opinions that are by nature subjective.",
+      "category" : "truth_and_verification",
+      "strength" : 0.7,
+      "baseScore" : 0.7,
+      "finalStrength" : 0.7,
+      "edges" : [ {
+        "from" : "P2",
+        "to" : "C",
+        "relation" : "support"
+      }, {
+        "from" : "P2",
+        "to" : "D4",
+        "relation" : "attack"
+      }, {
+        "from" : "P2",
+        "to" : "D6",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "The distinction between value judgments and statements of fact is a cornerstone of Article 10 jurisprudence; requiring proof for conjectures is generally seen as a violation."
+    }, {
+      "id" : "P3",
+      "side" : "applicant",
+      "text" : "The trial court violated the principle of equality of arms by refusing to obtain the original audit reports, despite the applicant's demonstrated inability to secure them independently, thereby making it impossible for the applicant to establish a sufficient factual basis for the article.",
+      "category" : "truth_and_verification",
+      "strength" : 0.6,
+      "baseScore" : 0.6,
+      "finalStrength" : 0.50037,
+      "edges" : [ {
+        "from" : "P3",
+        "to" : "C",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "The refusal of the court to assist in obtaining evidence that the applicant could not access independently touches upon the fairness of the proceedings and the ability to prove a factual basis."
+    }, {
+      "id" : "D1",
+      "side" : "government",
+      "text" : "The interference was prescribed by law under Article 152 of the Russian Civil Code and the corresponding Plenary Supreme Court Resolution, which clearly define the obligations of the parties in defamation proceedings.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.4,
+      "baseScore" : 0.4,
+      "finalStrength" : 0.4,
+      "edges" : [ {
+        "from" : "D1",
+        "to" : "C",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "While the interference was based on domestic law, the 'prescribed by law' requirement also includes compliance with Convention standards, making this a formal but not decisive argument."
+    }, {
+      "id" : "D2",
+      "side" : "government",
+      "text" : "The interference pursued the legitimate aim of protecting the reputation and rights of the plaintiffs, which includes not only public officials but also a private businessman, Mr F.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.4,
+      "baseScore" : 0.4,
+      "finalStrength" : 0.07479296000000002,
+      "edges" : [ {
+        "from" : "D2",
+        "to" : "C",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "Protecting reputation is a recognized legitimate aim, but it must be balanced against freedom of expression, especially regarding public figures."
+    }, {
+      "id" : "D3",
+      "side" : "government",
+      "text" : "The applicant failed to provide any evidence to support the factual claims in the article, and the domestic courts correctly held that the press cannot rely on unverified rumors or hearsay when making serious allegations of criminal conduct, such as embezzlement.",
+      "category" : "truth_and_verification",
+      "strength" : 0.5,
+      "baseScore" : 0.5,
+      "finalStrength" : 0.16605000000000003,
+      "edges" : [ {
+        "from" : "D3",
+        "to" : "P1",
+        "relation" : "attack"
+      }, {
+        "from" : "D3",
+        "to" : "P3",
+        "relation" : "attack"
+      } ],
+      "depth" : 2,
+      "rationale" : "The press must have a sufficient factual basis for their claims; however, the weight of this argument depends on whether the applicant was given a fair chance to produce that evidence."
+    }, {
+      "id" : "P4",
+      "side" : "applicant",
+      "text" : "The requirement for the press to prove the absolute truth of every statement, rather than demonstrating that they acted in good faith and conducted responsible journalism based on official reports, imposes an excessive burden that chills public interest reporting.",
+      "category" : "truth_and_verification",
+      "strength" : 0.7,
+      "baseScore" : 0.7,
+      "finalStrength" : 0.595,
+      "edges" : [ {
+        "from" : "P4",
+        "to" : "D3",
+        "relation" : "attack"
+      } ],
+      "depth" : 3,
+      "rationale" : "This argument addresses the 'responsible journalism' standard (good faith/due diligence) which the Court prioritizes over absolute truth in public interest cases."
+    }, {
+      "id" : "P5",
+      "side" : "applicant",
+      "text" : "The domestic courts' insistence that evidence must be collected before publication, and their refusal to admit the audit report copies or obtain originals, creates an impossible evidentiary standard that effectively penalizes the press for relying on official government documents.",
+      "category" : "truth_and_verification",
+      "strength" : 0.6,
+      "baseScore" : 0.6,
+      "finalStrength" : 0.18,
+      "edges" : [ {
+        "from" : "P5",
+        "to" : "D3",
+        "relation" : "attack"
+      } ],
+      "depth" : 3,
+      "rationale" : "Focuses on the evidentiary burden and the paradox of penalizing a journalist for relying on official government reports that the court then refuses to admit."
+    }, {
+      "id" : "P6",
+      "side" : "applicant",
+      "text" : "The interference was disproportionate because the domestic courts failed to account for the plaintiffs' status as public officials, who must tolerate a higher degree of scrutiny and criticism than private individuals.",
+      "category" : "status_of_person",
+      "strength" : 0.8,
+      "baseScore" : 0.8,
+      "finalStrength" : 0.70784,
+      "edges" : [ {
+        "from" : "P6",
+        "to" : "D2",
+        "relation" : "attack"
+      } ],
+      "depth" : 2,
+      "rationale" : "A core principle of ECtHR case-law is that public officials must tolerate a higher degree of criticism than private individuals."
+    }, {
+      "id" : "D4",
+      "side" : "government",
+      "text" : "The domestic courts did not require absolute truth, but rather the presentation of evidence to support specific factual assertions of criminal behavior, such as embezzlement and misappropriation of funds, which the applicant failed to do.",
+      "category" : "truth_and_verification",
+      "strength" : 0.5,
+      "baseScore" : 0.5,
+      "finalStrength" : 0.15000000000000002,
+      "edges" : [ {
+        "from" : "D4",
+        "to" : "P4",
+        "relation" : "attack"
+      } ],
+      "depth" : 4,
+      "rationale" : "A relevant counter-argument that distinguishes between political opinion and specific factual allegations of crime (embezzlement), which require a higher factual basis."
+    }, {
+      "id" : "D5",
+      "side" : "government",
+      "text" : "The applicant's reliance on uncertified copies of reports that it could not produce in original form does not constitute responsible journalism, as the press must ensure the accuracy of serious allegations before publication.",
+      "category" : "truth_and_verification",
+      "strength" : 0.4,
+      "baseScore" : 0.4,
+      "finalStrength" : 0.4,
+      "edges" : [ {
+        "from" : "D5",
+        "to" : "P5",
+        "relation" : "attack"
+      } ],
+      "depth" : 4,
+      "rationale" : "Argues that relying on uncertified copies is a failure of professional diligence, though this is weakened by the fact that the documents were official reports."
+    }, {
+      "id" : "D6",
+      "side" : "government",
+      "text" : "The protection of reputation extends to public officials when the allegations transcend political criticism and enter the realm of unfounded factual claims regarding their private integrity and criminal conduct.",
+      "category" : "status_of_person",
+      "strength" : 0.6,
+      "baseScore" : 0.6,
+      "finalStrength" : 0.11519999999999997,
+      "edges" : [ {
+        "from" : "D6",
+        "to" : "P1",
+        "relation" : "attack"
+      }, {
+        "from" : "D6",
+        "to" : "P6",
+        "relation" : "attack"
+      } ],
+      "depth" : 2,
+      "rationale" : "Correctly notes that the 'public figure' protection is not absolute and does not cover unfounded allegations of criminal conduct."
+    }, {
+      "id" : "P7",
+      "side" : "applicant",
+      "text" : "The award of damages and the mandatory publication of an apology constitute a severe sanction that goes beyond the protection of reputation, creating a chilling effect on the press's role as a public watchdog.",
+      "category" : "severity_of_sanction",
+      "strength" : 0.6,
+      "baseScore" : 0.6,
+      "finalStrength" : 0.36,
+      "edges" : [ {
+        "from" : "P7",
+        "to" : "D2",
+        "relation" : "attack"
+      }, {
+        "from" : "P7",
+        "to" : "D6",
+        "relation" : "attack"
+      } ],
+      "depth" : 2,
+      "rationale" : "The mandatory publication of an apology is often viewed by the Court as a particularly intrusive sanction that can have a chilling effect on the press, especially when combined with damages."
+    }, {
+      "id" : "D7",
+      "side" : "government",
+      "text" : "The mandatory apology and the moderate damages awarded were proportionate to the gravity of the unfounded allegations, serving to restore the plaintiffs' reputations rather than to stifle the press.",
+      "category" : "severity_of_sanction",
+      "strength" : 0.4,
+      "baseScore" : 0.4,
+      "finalStrength" : 0.4,
+      "edges" : [ {
+        "from" : "D7",
+        "to" : "P7",
+        "relation" : "attack"
+      } ],
+      "depth" : 3,
+      "rationale" : "While the damages are relatively low, the argument that a mandatory apology is proportionate is contestable given the Court's tendency to view forced self-incrimination/retraction as a severe interference."
+    }, {
+      "id" : "D8",
+      "side" : "government",
+      "text" : "The applicant's failure to secure the original reports or provide certified copies, despite having access to them during the drafting of the article, demonstrates a lack of due diligence that outweighs the public interest in the reporting.",
+      "category" : "truth_and_verification",
+      "strength" : 0.5,
+      "baseScore" : 0.5,
+      "finalStrength" : 0.5,
+      "edges" : [ {
+        "from" : "D8",
+        "to" : "P5",
+        "relation" : "attack"
+      } ],
+      "depth" : 4,
+      "rationale" : "This addresses the 'responsible journalism' standard; the failure to secure primary sources for serious allegations of embezzlement is a relevant factor in determining whether the press acted with due diligence."
+    } ],
+    "pruned" : [ ]
+  }
+}

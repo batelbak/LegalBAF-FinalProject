@@ -1,0 +1,599 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QBAF Graph</title>
+<style>
+  :root {
+    --bg: #f7f7f5; --panel: #ffffff; --text: #1d1d1f; --muted: #6b6b70; --line: #e2e2e0;
+    --violation: #b03a2e; --no-violation: #1f6f8b;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #161618; --panel: #1f1f22; --text: #ececee; --muted: #9a9aa0; --line: #333338;
+            --violation: #e06c5f; --no-violation: #5fb3d1; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Arial, sans-serif; }
+  main { max-width: 1200px; margin: 0 auto; padding: 24px 16px 48px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  .sub { color: var(--muted); margin: 0 0 20px; }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; margin-bottom: 16px; }
+  .verdict { display: flex; flex-wrap: wrap; gap: 24px; align-items: center; }
+  .verdict .item b { display: block; font-size: 13px; color: var(--muted); font-weight: 500; }
+  .verdict .item span { font-size: 18px; font-weight: 600; }
+  .ok { color: #2e8b57; } .bad { color: #c0392b; }
+  .bars { flex: 1 1 320px; }
+  .bar { display: flex; align-items: center; gap: 8px; margin: 4px 0; }
+  .bar .label { width: 90px; font-size: 13px; }
+  .bar .track { flex: 1; height: 14px; background: var(--line); border-radius: 7px; overflow: hidden; }
+  .bar .fill { height: 100%; border-radius: 7px; }
+  .bar .num { width: 52px; font-variant-numeric: tabular-nums; font-size: 13px; text-align: left; }
+  svg { width: 100%; height: auto; display: block; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; margin-top: 8px; }
+  .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-left: 6px; vertical-align: -1px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: right; padding: 8px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 500; font-size: 13px; }
+  td.en { direction: ltr; text-align: left; }
+  tr.selected { background: color-mix(in srgb, var(--no-violation) 14%, transparent); }
+  .chip { display: inline-block; padding: 1px 8px; border-radius: 10px; color: #fff; font-size: 12px; white-space: nowrap; }
+  .table-wrap { overflow-x: auto; }
+  .node { cursor: pointer; }
+</style>
+</head>
+<body>
+<main>
+  <h1 id="title"></h1>
+  <p class="sub">גרף QBAF (Baroni, Rago &amp; Toni 2019): כל טיעון תוקף (−, מקווקו) או תומך (+, רציף) בטענה המרכזית C ו/או בטיעונים אחרים — טיעון אחד יכול לענות לכמה קודקודים.
+    השופט קובע ציון בסיס τ לכל טיעון; העוצמה הסופית σ מחושבת בסמנטיקה הדרגתית (ברירת מחדל DF-QuAD). σ(C) מעל 0.5 = הפרה.</p>
+
+  <section class="panel verdict">
+    <div class="item"><b>הכרעת המערכת</b><span id="predicted"></span></div>
+    <div class="item"><b>הכרעת בית הדין</b><span id="actual"></span></div>
+    <div class="item"><b>התאמה</b><span id="match"></span></div>
+    <div class="bars" id="bars"></div>
+  </section>
+
+  <section class="panel">
+    <svg id="graph" role="img" aria-label="QBAF graph"></svg>
+    <div class="legend" id="legend"></div>
+  </section>
+
+  <section class="panel table-wrap">
+    <table>
+      <thead><tr><th>#</th><th>צד</th><th>יחס</th><th>קטגוריה</th><th>τ</th><th>σ</th><th>טיעון</th><th>נימוק השופט</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </section>
+</main>
+<script>
+const DATA = {
+  "caseId" : "001-59207",
+  "title" : "Tammer v. Estonia",
+  "claim" : "The interference with the applicant's freedom of expression violated Article 10 of the Convention.",
+  "actualOutcome" : "no_violation",
+  "predictedOutcome" : "violation",
+  "claimStrength" : 0.6425774330101761,
+  "arguments" : [ {
+    "id" : "A1",
+    "side" : "applicant",
+    "text" : "Article 130 of the Criminal Code, on which the conviction was based, was not formulated with sufficient precision and clarity to satisfy the 'prescribed by law' requirement.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.18,
+    "edges" : [ {
+      "from" : "A1",
+      "to" : "C",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "The applicant argues that Article 130 is imprecise, a question of whether the law meets the ‘prescribed by law’ requirement. The claim is relevant but contestable, hence a moderate weight."
+  }, {
+    "id" : "G1",
+    "side" : "government",
+    "text" : "Article 130 of the Criminal Code defined the offence of insult in sufficiently precise terms to allow the applicant to regulate his professional conduct, and its interpretation by the domestic courts did not go beyond what was reasonably foreseeable.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.7,
+    "edges" : [ {
+      "from" : "G1",
+      "to" : "A1",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "The government counters that Article 130 is sufficiently precise, a direct attack on the applicant’s precision claim, so it is a strong rebuttal."
+  }, {
+    "id" : "A2",
+    "side" : "applicant",
+    "text" : "The conviction was not proportionate to the legitimate aim pursued and was not necessary in a democratic society.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.27999999999999997,
+    "edges" : [ {
+      "from" : "A2",
+      "to" : "C",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "The applicant contends the fine is disproportionate to the legitimate aim, a key proportionality issue, thus a fairly strong argument."
+  }, {
+    "id" : "G2",
+    "side" : "government",
+    "text" : "The interference pursued the legitimate aim of protecting the reputation or rights of others.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "G2",
+      "to" : "A2",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "The government’s reply that the aim was legitimate and the sanction within reason is a solid counter‑argument."
+  }, {
+    "id" : "A3",
+    "side" : "applicant",
+    "text" : "The impugned expressions should not have been qualified as insulting; the courts uncritically followed a flawed expert opinion of the Estonian Language Institute which failed to distinguish between the two terms.",
+    "category" : "truth_and_verification",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "finalStrength" : 0.2,
+    "edges" : [ {
+      "from" : "A3",
+      "to" : "C",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "The claim that the expert opinion was flawed touches on factual accuracy, but the court’s reliance on it makes the argument moderately weak."
+  }, {
+    "id" : "G3",
+    "side" : "government",
+    "text" : "The interference corresponded to a pressing social need, was proportionate, was supported by relevant and sufficient reasons, and remained within the national margin of appreciation.",
+    "category" : "content_and_form",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "G3",
+      "to" : "A3",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "The government’s defence that the interference was proportionate and within the margin of appreciation directly attacks the applicant’s content claim, giving it a moderate weight."
+  }, {
+    "id" : "A4",
+    "side" : "applicant",
+    "text" : "The term 'abielulõhkuja' was a statement of fact verifiable by the facts: Ms Laanaru's relationship was with a married man and had actually destroyed his family, as she herself admitted in her memoirs, and the relationship was in the public domain.",
+    "category" : "truth_and_verification",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.4,
+    "edges" : [ {
+      "from" : "A4",
+      "to" : "C",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "The applicant presents verifiable facts that the term ‘abielulõhkuja’ is a statement of fact, a highly relevant and strong point."
+  }, {
+    "id" : "G4",
+    "side" : "government",
+    "text" : "The wider limits of criticism applicable to politicians and civil servants did not apply to Ms Laanaru to the same extent, as she was active in politics only as Mr Savisaar's wife, collaborator and supporter, not independently; references to the private life of an ordinary citizen, even one linked to a prominent politician, did not concern a matter of serious public interest.",
+    "category" : "status_of_person",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "finalStrength" : 0.5,
+    "edges" : [ {
+      "from" : "G4",
+      "to" : "A4",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "The government argues that Ms Laanaru’s political activity was limited, a relevant but weaker counter‑point."
+  }, {
+    "id" : "A5",
+    "side" : "applicant",
+    "text" : "The term 'rongaema' was a value judgment; although traditionally carrying a strong negative connotation, in today's pragmatic usage that connotation may have disappeared given radical social changes regarding single motherhood, the interview was aimed at the general public rather than linguists, and even the traditional meaning was not vulgar or insulting; it was based on Ms Laanaru's own reflections on her relationship with her child.",
+    "category" : "content_and_form",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.3,
+    "edges" : [ {
+      "from" : "A5",
+      "to" : "C",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "The applicant claims the term is a value judgment whose negative connotation has faded, a relevant content‑based argument of moderate strength."
+  }, {
+    "id" : "G5",
+    "side" : "government",
+    "text" : "The relationship between a woman who had left the civil service and a man who had at the time withdrawn from politics was a very private matter, and insulting comments on a private person's family life served no social purpose.",
+    "category" : "content_and_form",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "finalStrength" : 0.5,
+    "edges" : [ {
+      "from" : "G5",
+      "to" : "A5",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "The government’s reply that the comments served no social purpose attacks the content claim, but is less forceful."
+  }, {
+    "id" : "A6",
+    "side" : "applicant",
+    "text" : "Both expressions were not disproportionate to the underlying facts and should not have been regarded as offensive.",
+    "category" : "content_and_form",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "finalStrength" : 0.2,
+    "edges" : [ {
+      "from" : "A6",
+      "to" : "C",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "The applicant says the expressions were not disproportionate; this is a moderate content claim."
+  }, {
+    "id" : "G6",
+    "side" : "government",
+    "text" : "The applicant chose the words to provoke and create sensational headlines and did not act in good faith; in any event an alleged need to inform the public could not exonerate him from respecting journalistic ethics and defamation law.",
+    "category" : "content_and_form",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "G6",
+      "to" : "A6",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "The government’s attack that the applicant chose provocative words and lacked good faith is a stronger rebuttal."
+  }, {
+    "id" : "A7",
+    "side" : "applicant",
+    "text" : "He did not intend to offend Ms Laanaru; the question was meant to provoke a reaction from Mr Russak rather than to state his own opinion, and concerned the attitude of the press towards a particular type of personality in Estonian society rather than Ms Laanaru as an individual.",
+    "category" : "content_and_form",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.2,
+    "edges" : [ {
+      "from" : "A7",
+      "to" : "C",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "The applicant’s claim of no intent to offend is a weak content claim, given the court’s findings."
+  }, {
+    "id" : "G7",
+    "side" : "government",
+    "text" : "The applicant was not convicted for describing facts or expressing critical opinion about Ms Laanaru's personality or private life, but for his choice of insulting words; describing her as having broken up a marriage or not caring for her child would not have been an insult, as the Court of Appeal pointed out.",
+    "category" : "content_and_form",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "finalStrength" : 0.5,
+    "edges" : [ {
+      "from" : "G7",
+      "to" : "A7",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "The government’s counter that the words were insulting, not merely factual, is a moderate rebuttal."
+  }, {
+    "id" : "A8",
+    "side" : "applicant",
+    "text" : "The dispute was civil in nature and should not have been tried in a criminal court; the Supreme Court wrongly held that honour could be protected against value judgments only through criminal law, a position it reversed on 1 December 1997, and the availability of civil remedies made his criminal conviction a grave injustice.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "finalStrength" : 0.25,
+    "edges" : [ {
+      "from" : "A8",
+      "to" : "C",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "The applicant argues the dispute was civil, not criminal; this is a relevant but not decisive legal point."
+  }, {
+    "id" : "G8",
+    "side" : "government",
+    "text" : "The words 'rongaema' and 'abielulõhkuja' have a very special meaning in Estonian with no English equivalent, and their specific linguistic and cultural nature must be taken into account.",
+    "category" : "content_and_form",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "finalStrength" : 0.5,
+    "edges" : [ {
+      "from" : "G8",
+      "to" : "A8",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "The government’s reply that the terms have special linguistic meaning attacks the applicant’s content claim with moderate force."
+  }, {
+    "id" : "A9",
+    "side" : "applicant",
+    "text" : "Ms Laanaru was a public figure in her own right, having held the influential post of counsellor to the Minister of the Interior, been an active social figure and editor, and having placed herself at the centre of the secret tape-recording scandal to gain publicity; she was therefore open to heightened criticism and press scrutiny.",
+    "category" : "status_of_person",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.42,
+    "edges" : [ {
+      "from" : "A9",
+      "to" : "C",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "The applicant asserts Ms Laanaru is a public figure, a strong status claim."
+  }, {
+    "id" : "G9",
+    "side" : "government",
+    "text" : "The words were used to denigrate Ms Laanaru in public opinion rather than to describe known aspects of her life; entrusting a child to grandparents is quite common in Estonia.",
+    "category" : "status_of_person",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.4,
+    "edges" : [ {
+      "from" : "G9",
+      "to" : "A9",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "The government’s reply that the remarks were about private life is a weaker counter‑argument."
+  }, {
+    "id" : "A10",
+    "side" : "applicant",
+    "text" : "By making her role in Mr Savisaar's first marriage and her relationship with her child a public issue herself, Ms Laanaru lessened the scope of her privacy.",
+    "category" : "status_of_person",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "finalStrength" : 0.3,
+    "edges" : [ {
+      "from" : "A10",
+      "to" : "C",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "The applicant’s claim that Ms Laanaru reduced privacy is a moderate status‑related point."
+  }, {
+    "id" : "G10",
+    "side" : "government",
+    "text" : "Ms Laanaru had not placed her private life in the public domain: the interview was with another journalist, not her, and she had obtained a court order on 29 March 1996 preventing publication of her memoirs, no longer intending to make them public.",
+    "category" : "status_of_person",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.4,
+    "edges" : [ {
+      "from" : "G10",
+      "to" : "A10",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "The government’s reply that she did not publicise her private life is a weaker counter‑point."
+  }, {
+    "id" : "A11",
+    "side" : "applicant",
+    "text" : "The question pursued a legitimate motive on a matter of public interest, as the tape-recording affair and other controversial measures involving Mr Savisaar while Ms Laanaru was his counsellor raised legitimate questions about the ethics and values of those in power; the expressions served the public interest in receiving information and not mere curiosity.",
+    "category" : "public_interest",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.4,
+    "edges" : [ {
+      "from" : "A11",
+      "to" : "C",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "The applicant argues the question served a legitimate public‑interest motive, a highly relevant and strong claim."
+  }, {
+    "id" : "G11",
+    "side" : "government",
+    "text" : "The proceedings were a private prosecution initiated by Ms Laanaru; the City Court attempted a settlement which the applicant refused by declining to apologise, the public prosecutor never intervened despite being invited, and the executive remained entirely neutral.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "finalStrength" : 0.5,
+    "edges" : [ {
+      "from" : "G11",
+      "to" : "A11",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "The government’s attack that the prosecution was private and lacked state involvement is a moderate rebuttal."
+  }, {
+    "id" : "A12",
+    "side" : "applicant",
+    "text" : "He did not exceed the limits of acceptable criticism, his journalistic freedom outweighed Ms Laanaru's right to respect for private and family life, and the courts' decisions amounted to a form of censure likely to discourage journalists from similar criticism in the future.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.36,
+    "edges" : [ {
+      "from" : "A12",
+      "to" : "C",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "The applicant claims journalistic freedom outweighs privacy, a solid but not decisive legal argument."
+  }, {
+    "id" : "G12",
+    "side" : "government",
+    "text" : "The sanction was only a modest fine of 220 kroons, ten times the minimum daily salary.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.4,
+    "edges" : [ {
+      "from" : "G12",
+      "to" : "A12",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "The government’s reply that the fine was modest is a weak counter‑argument."
+  }, {
+    "id" : "G13",
+    "side" : "government",
+    "text" : "The domestic courts balanced the Article 8 rights of Ms Laanaru against the applicant's Article 10 rights, and the Supreme Court applied the same test as the Strasbourg Court with ample reference to its case-law in a thoroughly reasoned judgment.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.7,
+    "edges" : [ {
+      "from" : "G13",
+      "to" : "C",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "The government’s attack on the central claim that the courts applied the correct test is a strong rebuttal."
+  } ],
+  "pruned" : [ ]
+};
+
+const COLORS = {
+  public_interest: "#2f7fc1", status_of_person: "#8e5bb5", prior_conduct: "#c2408a",
+  truth_and_verification: "#1a9a7f", content_and_form: "#d3732a", severity_of_sanction: "#b8962e",
+  lawfulness_and_aim: "#6b7785", other: "#9aa1a8"
+};
+const LABELS = { violation: "הפרה", no_violation: "אין הפרה" };
+const css = getComputedStyle(document.documentElement);
+const decisionColor = d => css.getPropertyValue(d === "violation" ? "--violation" : "--no-violation").trim();
+
+document.getElementById("title").textContent = DATA.title + " (" + DATA.caseId + ")";
+document.getElementById("predicted").textContent = LABELS[DATA.predictedOutcome] || DATA.predictedOutcome;
+document.getElementById("actual").textContent = LABELS[DATA.actualOutcome];
+const match = document.getElementById("match");
+match.textContent = DATA.predictedOutcome === DATA.actualOutcome ? "✓ נכון" : "✗ לא נכון";
+match.className = DATA.predictedOutcome === DATA.actualOutcome ? "ok" : "bad";
+
+const c = DATA.claimStrength;
+document.getElementById("bars").innerHTML =
+  `<div class="bar"><span class="label">σ(C)</span>
+     <span class="track"><span class="fill" style="display:block;width:${c * 100}%;background:${decisionColor(c > 0.5 ? "violation" : "no_violation")}"></span></span>
+     <span class="num">${c.toFixed(3)}</span></div>
+   <div class="bar"><span class="label">סף τ(C)</span><span class="track"><span class="fill" style="display:block;width:50%;background:var(--muted)"></span></span><span class="num">0.500</span></div>`;
+
+// שכבות לפי המרחק הקצר מ-C. טיעון יכול לענות לכמה קודקודים: היעד הקרוב ביותר ל-C קובע את מקומו בפריסה
+const EDGES = DATA.arguments.flatMap(a => a.edges);
+const depth = { C: 0 }, parent = {};
+for (let changed = true; changed;) {
+  changed = false;
+  for (const e of EDGES) {
+    if (depth[e.to] == null) continue;
+    if (depth[e.from] == null || depth[e.to] + 1 < depth[e.from]) { depth[e.from] = depth[e.to] + 1; parent[e.from] = e.to; changed = true; }
+  }
+}
+const children = { C: [] };
+DATA.arguments.forEach(a => { children[a.id] = []; });
+DATA.arguments.forEach(a => children[parent[a.id] ?? "C"].push(a.id));
+let leaf = 0;
+const col = {};
+const place = id => {
+  if (!children[id].length) return (col[id] = leaf++);
+  const cs = children[id].map(place);
+  return (col[id] = (cs[0] + cs[cs.length - 1]) / 2);
+};
+place("C");
+const maxDepth = Math.max(1, ...Object.values(depth));
+const W = Math.max(1000, leaf * 64 + 80), gapX = (W - 80) / Math.max(1, leaf), gapY = 110, R = 20;
+const height = 90 + maxDepth * gapY + 50;
+const pos = id => ({ x: 40 + gapX * (col[id] + 0.5), y: 50 + (depth[id] ?? 1) * gapY });
+const svg = document.getElementById("graph");
+svg.setAttribute("viewBox", `0 0 ${W} ${height}`);
+const NS = "http://www.w3.org/2000/svg";
+const el = (tag, attrs, parentNode = svg) => {
+  const e = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  parentNode.appendChild(e);
+  return e;
+};
+const ATTACK = "#B5532A", SUPPORT = "#2E7D4F";
+const defs = el("defs", {});
+for (const [id, color] of [["attack", ATTACK], ["support", SUPPORT]]) {
+  const m = el("marker", { id: "arrow-" + id, viewBox: "0 0 10 10", refX: 8.5, refY: 5, markerWidth: 8, markerHeight: 8,
+                           markerUnits: "userSpaceOnUse", orient: "auto-start-reverse" }, defs);
+  el("path", { d: "M 0 1 L 9 5 L 0 9 z", fill: color }, m);
+}
+const strengthOf = Object.fromEntries(DATA.arguments.map(a => [a.id, a.finalStrength]));
+const anchor = (t, from, isClaim) => {
+  if (isClaim) return { x: Math.max(t.x - 96, Math.min(t.x + 96, from.x)), y: t.y + 30 };
+  const dx = from.x - t.x, dy = from.y - t.y, d = Math.hypot(dx, dy) || 1;
+  return { x: t.x + (dx / d) * (R + 3), y: t.y + (dy / d) * (R + 3) };
+};
+
+for (const e of EDGES) {
+  const p = pos(e.from), t = pos(e.to);
+  const attack = e.relation === "attack";
+  const end = anchor(t, p, e.to === "C");
+  let d, mx, my;
+  if (parent[e.from] === e.to) {
+    const sy = p.y - R, cy = (sy + end.y) / 2;
+    d = `M ${p.x} ${sy} C ${p.x} ${cy}, ${end.x} ${cy}, ${end.x} ${end.y}`;
+    mx = (p.x + end.x) / 2; my = cy;
+  } else {
+    const start = anchor(p, t, false);
+    const dx = end.x - start.x, dy = end.y - start.y, len = Math.hypot(dx, dy) || 1, bend = Math.min(60, len * 0.22);
+    const cx = (start.x + end.x) / 2 - (dy / len) * bend, cy = (start.y + end.y) / 2 + (dx / len) * bend;
+    d = `M ${start.x} ${start.y} Q ${cx} ${cy}, ${end.x} ${end.y}`;
+    mx = 0.25 * start.x + 0.5 * cx + 0.25 * end.x; my = 0.25 * start.y + 0.5 * cy + 0.25 * end.y;
+  }
+  el("path", { d, fill: "none", stroke: attack ? ATTACK : SUPPORT, "stroke-width": 1.2 + strengthOf[e.from] * 5,
+               "stroke-dasharray": attack ? "7 4" : "none", "stroke-opacity": parent[e.from] === e.to ? 0.85 : 0.6,
+               "marker-end": `url(#arrow-${attack ? "attack" : "support"})` });
+  el("text", { x: mx, y: my + 5, "text-anchor": "middle", "font-size": 16, "font-weight": 700,
+               fill: attack ? ATTACK : SUPPORT }).textContent = attack ? "−" : "+";
+}
+
+const cp = pos("C");
+el("rect", { x: cp.x - 110, y: cp.y - 30, width: 220, height: 60, rx: 10, fill: decisionColor(c > 0.5 ? "violation" : "no_violation") });
+const ct = el("text", { x: cp.x, y: cp.y + 7, "text-anchor": "middle", fill: "#fff", "font-size": 17, "font-weight": 600 });
+ct.textContent = `C · σ = ${c.toFixed(3)}`;
+el("title", {}, ct).textContent = DATA.claim;
+
+const edgesText = a => a.edges.map(e => `${e.relation === "attack" ? "תוקף את" : "תומך ב-"}${e.relation === "attack" ? " " : ""}${e.to}`).join(", ");
+for (const a of DATA.arguments) {
+  const p = pos(a.id);
+  const g = el("g", { class: "node", "data-id": a.id });
+  el("circle", { cx: p.x, cy: p.y, r: R, fill: COLORS[a.category] || "#9aa1a8",
+                 stroke: decisionColor(a.side === "applicant" ? "violation" : "no_violation"), "stroke-width": 3 }, g);
+  el("text", { x: p.x, y: p.y + 5, "text-anchor": "middle", fill: "#fff", "font-size": 13, "font-weight": 600 }, g).textContent = a.id;
+  el("text", { x: p.x + R + 5, y: p.y + 4, fill: css.getPropertyValue("--muted").trim(), "font-size": 11 }, g)
+    .textContent = a.finalStrength.toFixed(2);
+  el("title", {}, g).textContent = `${a.id} · ${a.edges.map(e => e.relation + "s " + e.to).join(", ")} · ${a.category} · τ ${a.baseScore.toFixed(2)} · σ ${a.finalStrength.toFixed(2)}\n${a.text}`;
+  g.addEventListener("click", () => select(a.id));
+}
+
+document.getElementById("legend").innerHTML =
+  `<span><i style="background:${SUPPORT}"></i>+ תמיכה</span><span><i style="background:${ATTACK}"></i>− התקפה</span>` +
+  Object.entries(COLORS).map(([k, color]) => `<span><i style="background:${color}"></i>${k}</span>`).join("");
+
+const rows = document.getElementById("rows");
+rows.innerHTML = DATA.arguments.map(a =>
+  `<tr id="row-${a.id}"><td><b>${a.id}</b></td><td>${a.side === "applicant" ? "המבקש" : "הממשלה"}</td>
+     <td>${edgesText(a)}</td>
+     <td><span class="chip" style="background:${COLORS[a.category] || "#9aa1a8"}">${a.category}</span></td>
+     <td>${a.baseScore.toFixed(2)}</td><td>${a.finalStrength.toFixed(2)}</td><td class="en"></td><td class="en"></td></tr>`).join("") +
+  (DATA.pruned || []).map(p =>
+  `<tr id="row-${p.id}" style="opacity:0.55"><td><b>${p.id}</b></td><td>${p.side === "applicant" ? "המבקש" : "הממשלה"}</td>
+     <td colspan="4">מוזג אל ${p.duplicateOf} (חוזר על אותה טענה, לא נספר פעמיים)</td><td class="en"></td><td class="en"></td></tr>`).join("");
+DATA.arguments.forEach(a => {
+  const cells = document.querySelectorAll(`#row-${a.id} td.en`);
+  cells[0].textContent = a.text;
+  cells[1].textContent = a.rationale || "";
+});
+(DATA.pruned || []).forEach(p => { document.querySelectorAll(`#row-${p.id} td.en`)[0].textContent = p.text; });
+
+function select(id) {
+  document.querySelectorAll("tr.selected").forEach(r => r.classList.remove("selected"));
+  const row = document.getElementById("row-" + id);
+  row.classList.add("selected");
+  row.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+</script>
+</body>
+</html>

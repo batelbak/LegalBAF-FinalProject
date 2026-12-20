@@ -1,35 +1,39 @@
 <#
-  LegalBAF - run everything with a local LLM (Ollama). No API key, no cost.
+  LegalBAF - run everything with the faculty's Ollama server (needs the university VPN).
+  No API key, no cost. Add -Local to use Ollama on this PC instead.
 
   What it does, in order:
-    1. Checks Java 17+ and Ollama (offers to install them with winget if missing)
-    2. Starts the Ollama server if it is not running, downloads the model once
+    1. Checks Java 17+ (offers to install it with winget if missing)
+    2. Checks the faculty server is reachable and has the model
+       (-Local: installs/starts Ollama on this PC and downloads the model once)
     3. Builds the project (the Maven wrapper downloads Maven by itself the first time)
-    4. Judge pass: the local judge weighs the REAL submissions of every case
+    4. Judge pass: the model's judge weighs the REAL submissions of every case
        (so the simulation is compared against the same judge, not against Claude)
-    5. Simulation: the local agents argue every case for 3 rounds
+    5. Simulation: the model's agents argue every case for 3 rounds
     6. Starts the website at http://localhost:8080 and opens it
 
   Every step saves its results under data\local\<model>\ and is skipped next time.
   Usage (from this folder):   .\run-local.cmd
-  Options:  -Model gemma4:26b   -Cases 001-164453,001-59207   -Fresh
-            -SkipJudge   -SkipSimulation   -NoServer   -Think
+  Options:  -Model gpt-oss:20b   -Cases 001-164453,001-59207   -Fresh
+            -SkipJudge   -SkipSimulation   -NoServer   -Think   -Local
 #>
 param(
-    [string]$Model = $(if ($env:LEGALSIM_MODEL) { $env:LEGALSIM_MODEL } else { 'gemma4:12b' }),
+    [string]$Model = $env:LEGALSIM_MODEL,
     [string[]]$Cases = @(),
     [switch]$Fresh,
     [switch]$SkipJudge,
     [switch]$SkipSimulation,
     [switch]$NoServer,
-    [switch]$Think
+    [switch]$Think,
+    [switch]$Local
 )
 
 $ErrorActionPreference = 'Stop'
 Set-Location -LiteralPath $PSScriptRoot
 # through run-local.cmd, "-Cases a,b" arrives as one string
 $Cases = @($Cases | ForEach-Object { $_ -split '[,\s]+' } | Where-Object { $_ })
-$OllamaUrl = 'http://localhost:11434'
+$OllamaUrl = if ($Local) { 'http://localhost:11434' } else { 'https://132.73.84.84' }
+if (-not $Model) { $Model = if ($Local) { 'gemma4:12b' } else { 'gemma4:31b' } }
 
 function Step($text) { Write-Host ''; Write-Host "==> $text" -ForegroundColor Cyan }
 function Fail($text) { Write-Host ''; Write-Host "ERROR: $text" -ForegroundColor Red; exit 1 }
@@ -71,34 +75,50 @@ if ($javaVersion -match 'version "(\d+)') {
 }
 Write-Host $javaVersion
 
-# ---------------------------------------------------------------- 2. Ollama + model
-Step 'Checking Ollama'
-if (-not (Get-Command ollama -ErrorAction SilentlyContinue)) {
-    Ask-Install 'Ollama' 'Ollama.Ollama'
-}
-function Test-Ollama {
-    try { Invoke-RestMethod "$OllamaUrl/api/version" -TimeoutSec 3 } catch { $null }
-}
-$version = Test-Ollama
-if (-not $version) {
-    Write-Host 'Ollama is not running - starting it...'
-    Start-Process ollama -ArgumentList 'serve' -WindowStyle Hidden
-    for ($i = 0; $i -lt 30 -and -not $version; $i++) { Start-Sleep -Seconds 1; $version = Test-Ollama }
-    if (-not $version) { Fail 'Could not start Ollama. Open the Ollama app from the Start menu and try again.' }
-}
-Write-Host "Ollama $($version.version) is running"
+# ---------------------------------------------------------------- 2. model server
+if ($Local) {
+    Step 'Checking Ollama'
+    if (-not (Get-Command ollama -ErrorAction SilentlyContinue)) {
+        Ask-Install 'Ollama' 'Ollama.Ollama'
+    }
+    function Test-Ollama {
+        try { Invoke-RestMethod "$OllamaUrl/api/version" -TimeoutSec 3 } catch { $null }
+    }
+    $version = Test-Ollama
+    if (-not $version) {
+        Write-Host 'Ollama is not running - starting it...'
+        Start-Process ollama -ArgumentList 'serve' -WindowStyle Hidden
+        for ($i = 0; $i -lt 30 -and -not $version; $i++) { Start-Sleep -Seconds 1; $version = Test-Ollama }
+        if (-not $version) { Fail 'Could not start Ollama. Open the Ollama app from the Start menu and try again.' }
+    }
+    Write-Host "Ollama $($version.version) is running"
 
-$installed = (Invoke-RestMethod "$OllamaUrl/api/tags").models | ForEach-Object { $_.name }
-if ($installed -notcontains $Model -and $installed -notcontains "$($Model):latest") {
-    Step "Downloading $Model (one time, several GB)"
-    & ollama pull $Model
-    if ($LASTEXITCODE -ne 0) {
-        Fail "Could not download $Model. If Ollama says it needs a newer version, update Ollama (winget upgrade Ollama.Ollama)."
+    $installed = (Invoke-RestMethod "$OllamaUrl/api/tags").models | ForEach-Object { $_.name }
+    if ($installed -notcontains $Model -and $installed -notcontains "$($Model):latest") {
+        Step "Downloading $Model (one time, several GB)"
+        & ollama pull $Model
+        if ($LASTEXITCODE -ne 0) {
+            Fail "Could not download $Model. If Ollama says it needs a newer version, update Ollama (winget upgrade Ollama.Ollama)."
+        }
+    } else {
+        Write-Host "Model $Model is installed"
     }
 } else {
-    Write-Host "Model $Model is installed"
+    Step 'Checking the faculty Ollama server'
+    # -k: the server has a self-signed certificate. This only lists model names;
+    # the Java code that sends the cases accepts that one certificate only.
+    $tags = & curl.exe -k -s --connect-timeout 10 -m 30 "$OllamaUrl/api/tags"
+    if ($LASTEXITCODE -ne 0 -or -not $tags) {
+        Fail "Cannot reach $OllamaUrl. Connect to the university VPN and try again, or use -Local to run on this PC."
+    }
+    $installed = @(($tags | ConvertFrom-Json).models | ForEach-Object { $_.name })
+    if ($installed -notcontains $Model -and $installed -notcontains "$($Model):latest") {
+        Fail "$Model is not on the faculty server. Available: $($installed -join ', ')"
+    }
+    Write-Host "Connected. Model $Model is available"
 }
 
+$env:OLLAMA_HOST = $OllamaUrl
 $env:LEGALSIM_LLM = 'ollama'
 $env:LEGALSIM_MODEL = $Model
 $env:LEGALSIM_THINK = if ($Think) { 'true' } else { 'false' }

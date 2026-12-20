@@ -178,6 +178,27 @@ class JudgeAgentTest {
     }
 
     @Test
+    void asksAgainOnlyForTheSkippedArguments() {
+        List<PartyArgument> arguments = JudgeAgent.argumentsIn(presentedGraph());
+        List<String> requests = new java.util.ArrayList<>();
+        JudgeAgent judge = new JudgeAgent(message -> {
+            requests.add(message);
+            return new JudgeAgent.Assessment(requests.size() == 1
+                    ? List.of(new ArgumentScore("A1", "other", 0.5, "r"), new ArgumentScore("A2", "other", 0.6, "r"))
+                    : List.of(new ArgumentScore("G1", "other", 0.7, "r"), new ArgumentScore("A1", "other", 0.1, "r")));
+        });
+
+        var scored = judge.assess(CASE.facts(), arguments);
+
+        assertEquals(2, requests.size());
+        assertTrue(requests.get(1).contains("missing or invalid for: G1. "));
+        assertEquals(arguments.stream().map(PartyArgument::id).toList(),
+                scored.stream().map(s -> s.argument().id()).toList());
+        // הציון הראשון של A1 נשמר
+        assertEquals(0.5, scored.stream().filter(s -> s.argument().id().equals("A1")).findFirst().orElseThrow().strength());
+    }
+
+    @Test
     void submissionsMayAnswerAnyOtherSubmission() {
         String[] seen = new String[1];
         List<PartyAgent.Submission> order = List.of(

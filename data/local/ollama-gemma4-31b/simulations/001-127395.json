@@ -1,0 +1,1048 @@
+{
+  "caseId" : "001-127395",
+  "title" : "Ristamäki and Korvola v. Finland",
+  "rounds" : 3,
+  "maxArguments" : 3,
+  "events" : [ {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P1",
+    "text" : "The programme addressed a matter of significant public interest—namely, the lack of cooperation between the National Bureau of Investigation and the tax authorities—which warrants a high level of protection under Article 10.",
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "C",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P2",
+    "text" : "The applicants acted in accordance with the principles of responsible journalism, as the information presented was based on factual requests made by the police and the applicants took immediate steps to include contradictory information in the rebroadcast.",
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "C",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P3",
+    "text" : "The domestic courts failed to distinguish between a 'false insinuation' and a value judgment or a factual report on a police investigation, thereby penalizing the applicants for reporting on the suspicions of law enforcement agencies.",
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "C",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D1",
+    "text" : "The interference was prescribed by law under Chapter 24, section 9 of the Penal Code and pursued the legitimate aim of protecting the reputation and rights of K.U.",
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "C",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D2",
+    "text" : "While the general topic of official cooperation is of public interest, the domestic courts correctly found that this did not justify the use of a false insinuation implying K.U. had committed a specific crime, as the issue could have been reported without such an implication.",
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "P1",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D3",
+    "text" : "The applicants failed the test of responsible journalism because they did not verify the accuracy of the insinuation despite the seriousness of the allegation and the availability of contradictory information prior to the broadcast.",
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "P2",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "P1",
+    "category" : "public_interest",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "rationale" : "The lack of cooperation between law enforcement and tax authorities is a classic matter of public interest concerning the functioning of the state and the rule of law.",
+    "strengths" : {
+      "C" : 0.85,
+      "P1" : 0.7
+    },
+    "claimStrength" : 0.85,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "P2",
+    "category" : "truth_and_verification",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "rationale" : "Reporting on official police requests provides a factual basis, and the prompt inclusion of a correction in the rebroadcast demonstrates an attempt to maintain journalistic balance.",
+    "strengths" : {
+      "C" : 0.94,
+      "P1" : 0.7,
+      "P2" : 0.6
+    },
+    "claimStrength" : 0.94,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "P3",
+    "category" : "truth_and_verification",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "rationale" : "This touches on the critical distinction between reporting on the existence of an investigation (fact) and asserting the guilt of the subject (insinuation), which is central to Article 10 case-law.",
+    "strengths" : {
+      "C" : 0.97,
+      "P1" : 0.7,
+      "P2" : 0.6,
+      "P3" : 0.5
+    },
+    "claimStrength" : 0.97,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "D1",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.9,
+    "baseScore" : 0.9,
+    "rationale" : "The interference is based on a clear statutory provision of the Penal Code and the protection of reputation is a recognized legitimate aim under the Convention.",
+    "strengths" : {
+      "C" : 0.52,
+      "P1" : 0.7,
+      "P2" : 0.6,
+      "P3" : 0.5,
+      "D1" : 0.9
+    },
+    "claimStrength" : 0.52,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "D2",
+    "category" : "public_interest",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "rationale" : "The government argues that the public interest in the general topic does not grant a 'blank check' to use false insinuations against individuals, a relevant but contestable limitation.",
+    "strengths" : {
+      "C" : 0.485,
+      "P1" : 0.35,
+      "P2" : 0.6,
+      "P3" : 0.5,
+      "D1" : 0.9,
+      "D2" : 0.5
+    },
+    "claimStrength" : 0.485,
+    "leading" : "no_violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "D3",
+    "category" : "truth_and_verification",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "rationale" : "Under the 'responsible journalism' test, the failure to verify a serious allegation of crime when contradictory information is available is a strong point for the government.",
+    "strengths" : {
+      "C" : 0.41675,
+      "P1" : 0.35,
+      "P2" : 0.18,
+      "P3" : 0.5,
+      "D1" : 0.9,
+      "D2" : 0.5,
+      "D3" : 0.7
+    },
+    "claimStrength" : 0.41675,
+    "leading" : "no_violation"
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D4",
+    "text" : "The domestic courts' finding that the programme created a false impression of criminal guilt was based on a holistic assessment of the script, the trial footage, and the diagram, rather than a mischaracterization of a factual report.",
+    "edges" : [ {
+      "from" : "D4",
+      "to" : "P3",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D5",
+    "text" : "The applicants' decision to proceed with the broadcast despite K.U.'s warnings and the lack of verification of the funding source demonstrates a reckless disregard for the truth that exceeds the bounds of responsible journalism.",
+    "edges" : [ {
+      "from" : "D5",
+      "to" : "P2",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D6",
+    "text" : "The interference was necessary in a democratic society to protect the reputation of an individual against a broadcast that reached 750,000 viewers and falsely implied a criminal act, which outweighs the applicants' interest in the specific manner of presentation chosen.",
+    "edges" : [ {
+      "from" : "D6",
+      "to" : "C",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "D4",
+    "category" : "truth_and_verification",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "rationale" : "The argument addresses the distinction between a factual report and a false insinuation by emphasizing the 'holistic' context (visuals and script), which is a key factor in the Court's assessment of whether a publication conveys a specific meaning.",
+    "strengths" : {
+      "C" : 0.3368,
+      "P1" : 0.35,
+      "P2" : 0.18,
+      "P3" : 0.2,
+      "D1" : 0.9,
+      "D2" : 0.5,
+      "D3" : 0.7,
+      "D4" : 0.6
+    },
+    "claimStrength" : 0.3368,
+    "leading" : "no_violation"
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "D5",
+    "category" : "truth_and_verification",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "rationale" : "Under the 'responsible journalism' test, ignoring a direct warning from the subject and failing to verify a critical fact before broadcast is a strong indicator of a lack of due diligence.",
+    "strengths" : {
+      "C" : 0.30404,
+      "P1" : 0.35,
+      "P2" : 0.05400000000000005,
+      "P3" : 0.2,
+      "D1" : 0.9,
+      "D2" : 0.5,
+      "D3" : 0.7,
+      "D4" : 0.6,
+      "D5" : 0.7
+    },
+    "claimStrength" : 0.30404,
+    "leading" : "no_violation"
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "D6",
+    "category" : "severity_of_sanction",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "rationale" : "While the reach of the broadcast (750,000 viewers) increases the potential harm to reputation, the argument is a general balancing claim and less specific than the arguments regarding journalistic ethics or factual basis.",
+    "strengths" : {
+      "C" : 0.28404,
+      "P1" : 0.35,
+      "P2" : 0.05400000000000005,
+      "P3" : 0.2,
+      "D1" : 0.9,
+      "D2" : 0.5,
+      "D3" : 0.7,
+      "D4" : 0.6,
+      "D5" : 0.7,
+      "D6" : 0.4
+    },
+    "claimStrength" : 0.28404,
+    "leading" : "no_violation"
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P4",
+    "text" : "The domestic courts' finding that the issue could be reported without reference to K.U. ignores the reality that the failure of cooperation occurred specifically within the context of the K.U. investigation, making his involvement an essential factual element of the public interest story.",
+    "edges" : [ {
+      "from" : "P4",
+      "to" : "D2",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P5",
+    "text" : "The applicants adhered to the standards of responsible journalism by reporting on the documented suspicions of the National Bureau of Investigation, and the rapid inclusion of the business partner's contradictory version in the rebroadcast demonstrates a commitment to fairness and accuracy.",
+    "edges" : [ {
+      "from" : "P5",
+      "to" : "D3",
+      "relation" : "attack"
+    }, {
+      "from" : "P5",
+      "to" : "D5",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P6",
+    "text" : "The imposition of criminal sanctions for a report that the District Court itself admitted contained no 'false information as such' is disproportionate and creates a chilling effect on the press's role as a public watchdog.",
+    "edges" : [ {
+      "from" : "P6",
+      "to" : "D6",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "link",
+    "round" : 3,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D4",
+    "edges" : [ {
+      "from" : "D4",
+      "to" : "P6",
+      "relation" : "attack"
+    } ],
+    "strengths" : {
+      "C" : 0.28404,
+      "P1" : 0.35,
+      "P2" : 0.05400000000000005,
+      "P3" : 0.2,
+      "D1" : 0.9,
+      "D2" : 0.5,
+      "D3" : 0.7,
+      "D4" : 0.6,
+      "D5" : 0.7,
+      "D6" : 0.4
+    },
+    "claimStrength" : 0.28404,
+    "leading" : "no_violation"
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "P4",
+    "category" : "public_interest",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "rationale" : "This argument challenges the domestic court's logic on the necessity of including the specific person to illustrate the public interest issue. It is a strong point because the Court often recognizes that public interest stories are tied to specific factual contexts.",
+    "strengths" : {
+      "C" : 0.36350400000000005,
+      "P1" : 0.5599999999999999,
+      "P2" : 0.05400000000000005,
+      "P3" : 0.2,
+      "D1" : 0.9,
+      "D2" : 0.2,
+      "D3" : 0.7,
+      "D4" : 0.6,
+      "D5" : 0.7,
+      "D6" : 0.4,
+      "P4" : 0.6
+    },
+    "claimStrength" : 0.36350400000000005,
+    "leading" : "no_violation"
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "P5",
+    "category" : "truth_and_verification",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "rationale" : "The argument addresses the 'responsible journalism' standard. While reporting police suspicions is a valid basis, the failure to verify the funding source before the first broadcast weakens the claim, making it contestable.",
+    "strengths" : {
+      "C" : 0.398616,
+      "P1" : 0.5599999999999999,
+      "P2" : 0.2535,
+      "P3" : 0.2,
+      "D1" : 0.9,
+      "D2" : 0.2,
+      "D3" : 0.35,
+      "D4" : 0.6,
+      "D5" : 0.35,
+      "D6" : 0.4,
+      "P4" : 0.6,
+      "P5" : 0.5
+    },
+    "claimStrength" : 0.398616,
+    "leading" : "no_violation"
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "P6",
+    "category" : "severity_of_sanction",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "rationale" : "The use of criminal law (fines) for a broadcast where the court admitted no facts were 'false as such' is a significant point regarding proportionality and the 'chilling effect' on the press.",
+    "strengths" : {
+      "C" : 0.40421599999999996,
+      "P1" : 0.5599999999999999,
+      "P2" : 0.2535,
+      "P3" : 0.2,
+      "D1" : 0.9,
+      "D2" : 0.2,
+      "D3" : 0.35,
+      "D4" : 0.6,
+      "D5" : 0.35,
+      "D6" : 0.28800000000000003,
+      "P4" : 0.6,
+      "P5" : 0.5,
+      "P6" : 0.27999999999999997
+    },
+    "claimStrength" : 0.40421599999999996,
+    "leading" : "no_violation"
+  }, {
+    "type" : "verdict",
+    "claimStrength" : 0.40421599999999996,
+    "strengths" : {
+      "C" : 0.40421599999999996,
+      "P1" : 0.5599999999999999,
+      "P2" : 0.2535,
+      "P3" : 0.2,
+      "D1" : 0.9,
+      "D2" : 0.2,
+      "D3" : 0.35,
+      "D4" : 0.6,
+      "D5" : 0.35,
+      "D6" : 0.28800000000000003,
+      "P4" : 0.6,
+      "P5" : 0.5,
+      "P6" : 0.27999999999999997
+    },
+    "predicted" : "no_violation",
+    "actual" : "violation",
+    "semantics" : "DF-QuAD",
+    "alternatives" : {
+      "df-quad" : {
+        "name" : "DF-QuAD",
+        "claimStrength" : 0.40421599999999996,
+        "leading" : "no_violation"
+      },
+      "quad" : {
+        "name" : "QuAD",
+        "claimStrength" : 0.452108,
+        "leading" : "no_violation"
+      },
+      "euler" : {
+        "name" : "Euler-based",
+        "claimStrength" : 0.5534750460277282,
+        "leading" : "violation"
+      }
+    }
+  } ],
+  "transcript" : [ {
+    "round" : 1,
+    "argumentId" : "P1",
+    "side" : "applicant",
+    "text" : "The programme addressed a matter of significant public interest—namely, the lack of cooperation between the National Bureau of Investigation and the tax authorities—which warrants a high level of protection under Article 10.",
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "C",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "P2",
+    "side" : "applicant",
+    "text" : "The applicants acted in accordance with the principles of responsible journalism, as the information presented was based on factual requests made by the police and the applicants took immediate steps to include contradictory information in the rebroadcast.",
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "C",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "P3",
+    "side" : "applicant",
+    "text" : "The domestic courts failed to distinguish between a 'false insinuation' and a value judgment or a factual report on a police investigation, thereby penalizing the applicants for reporting on the suspicions of law enforcement agencies.",
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "C",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "D1",
+    "side" : "government",
+    "text" : "The interference was prescribed by law under Chapter 24, section 9 of the Penal Code and pursued the legitimate aim of protecting the reputation and rights of K.U.",
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "C",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "D2",
+    "side" : "government",
+    "text" : "While the general topic of official cooperation is of public interest, the domestic courts correctly found that this did not justify the use of a false insinuation implying K.U. had committed a specific crime, as the issue could have been reported without such an implication.",
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "P1",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "D3",
+    "side" : "government",
+    "text" : "The applicants failed the test of responsible journalism because they did not verify the accuracy of the insinuation despite the seriousness of the allegation and the availability of contradictory information prior to the broadcast.",
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "P2",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "D4",
+    "side" : "government",
+    "text" : "The domestic courts' finding that the programme created a false impression of criminal guilt was based on a holistic assessment of the script, the trial footage, and the diagram, rather than a mischaracterization of a factual report.",
+    "edges" : [ {
+      "from" : "D4",
+      "to" : "P3",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "D5",
+    "side" : "government",
+    "text" : "The applicants' decision to proceed with the broadcast despite K.U.'s warnings and the lack of verification of the funding source demonstrates a reckless disregard for the truth that exceeds the bounds of responsible journalism.",
+    "edges" : [ {
+      "from" : "D5",
+      "to" : "P2",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "D6",
+    "side" : "government",
+    "text" : "The interference was necessary in a democratic society to protect the reputation of an individual against a broadcast that reached 750,000 viewers and falsely implied a criminal act, which outweighs the applicants' interest in the specific manner of presentation chosen.",
+    "edges" : [ {
+      "from" : "D6",
+      "to" : "C",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "P4",
+    "side" : "applicant",
+    "text" : "The domestic courts' finding that the issue could be reported without reference to K.U. ignores the reality that the failure of cooperation occurred specifically within the context of the K.U. investigation, making his involvement an essential factual element of the public interest story.",
+    "edges" : [ {
+      "from" : "P4",
+      "to" : "D2",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "P5",
+    "side" : "applicant",
+    "text" : "The applicants adhered to the standards of responsible journalism by reporting on the documented suspicions of the National Bureau of Investigation, and the rapid inclusion of the business partner's contradictory version in the rebroadcast demonstrates a commitment to fairness and accuracy.",
+    "edges" : [ {
+      "from" : "P5",
+      "to" : "D3",
+      "relation" : "attack"
+    }, {
+      "from" : "P5",
+      "to" : "D5",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "P6",
+    "side" : "applicant",
+    "text" : "The imposition of criminal sanctions for a report that the District Court itself admitted contained no 'false information as such' is disproportionate and creates a chilling effect on the press's role as a public watchdog.",
+    "edges" : [ {
+      "from" : "P6",
+      "to" : "D6",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "D4",
+    "side" : "government",
+    "text" : "The domestic courts' finding that the programme created a false impression of criminal guilt was based on a holistic assessment of the script, the trial footage, and the diagram, rather than a mischaracterization of a factual report.",
+    "edges" : [ {
+      "from" : "D4",
+      "to" : "P6",
+      "relation" : "attack"
+    } ],
+    "reuse" : true,
+    "duplicateOf" : null
+  } ],
+  "timeline" : [ {
+    "round" : 1,
+    "arguments" : 6,
+    "claimStrength" : 0.41675,
+    "leading" : "no_violation"
+  }, {
+    "round" : 2,
+    "arguments" : 9,
+    "claimStrength" : 0.28404,
+    "leading" : "no_violation"
+  }, {
+    "round" : 3,
+    "arguments" : 12,
+    "claimStrength" : 0.40421599999999996,
+    "leading" : "no_violation"
+  } ],
+  "assessment" : [ {
+    "argument" : {
+      "id" : "P1",
+      "side" : "applicant",
+      "text" : "The programme addressed a matter of significant public interest—namely, the lack of cooperation between the National Bureau of Investigation and the tax authorities—which warrants a high level of protection under Article 10."
+    },
+    "category" : "PUBLIC_INTEREST",
+    "strength" : 0.7,
+    "rationale" : "The lack of cooperation between law enforcement and tax authorities is a classic matter of public interest concerning the functioning of the state and the rule of law.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "P2",
+      "side" : "applicant",
+      "text" : "The applicants acted in accordance with the principles of responsible journalism, as the information presented was based on factual requests made by the police and the applicants took immediate steps to include contradictory information in the rebroadcast."
+    },
+    "category" : "TRUTH_AND_VERIFICATION",
+    "strength" : 0.6,
+    "rationale" : "Reporting on official police requests provides a factual basis, and the prompt inclusion of a correction in the rebroadcast demonstrates an attempt to maintain journalistic balance.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "P3",
+      "side" : "applicant",
+      "text" : "The domestic courts failed to distinguish between a 'false insinuation' and a value judgment or a factual report on a police investigation, thereby penalizing the applicants for reporting on the suspicions of law enforcement agencies."
+    },
+    "category" : "TRUTH_AND_VERIFICATION",
+    "strength" : 0.5,
+    "rationale" : "This touches on the critical distinction between reporting on the existence of an investigation (fact) and asserting the guilt of the subject (insinuation), which is central to Article 10 case-law.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "D1",
+      "side" : "government",
+      "text" : "The interference was prescribed by law under Chapter 24, section 9 of the Penal Code and pursued the legitimate aim of protecting the reputation and rights of K.U."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.9,
+    "rationale" : "The interference is based on a clear statutory provision of the Penal Code and the protection of reputation is a recognized legitimate aim under the Convention.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "D2",
+      "side" : "government",
+      "text" : "While the general topic of official cooperation is of public interest, the domestic courts correctly found that this did not justify the use of a false insinuation implying K.U. had committed a specific crime, as the issue could have been reported without such an implication."
+    },
+    "category" : "PUBLIC_INTEREST",
+    "strength" : 0.5,
+    "rationale" : "The government argues that the public interest in the general topic does not grant a 'blank check' to use false insinuations against individuals, a relevant but contestable limitation.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "D3",
+      "side" : "government",
+      "text" : "The applicants failed the test of responsible journalism because they did not verify the accuracy of the insinuation despite the seriousness of the allegation and the availability of contradictory information prior to the broadcast."
+    },
+    "category" : "TRUTH_AND_VERIFICATION",
+    "strength" : 0.7,
+    "rationale" : "Under the 'responsible journalism' test, the failure to verify a serious allegation of crime when contradictory information is available is a strong point for the government.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "D4",
+      "side" : "government",
+      "text" : "The domestic courts' finding that the programme created a false impression of criminal guilt was based on a holistic assessment of the script, the trial footage, and the diagram, rather than a mischaracterization of a factual report."
+    },
+    "category" : "TRUTH_AND_VERIFICATION",
+    "strength" : 0.6,
+    "rationale" : "The argument addresses the distinction between a factual report and a false insinuation by emphasizing the 'holistic' context (visuals and script), which is a key factor in the Court's assessment of whether a publication conveys a specific meaning.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "D5",
+      "side" : "government",
+      "text" : "The applicants' decision to proceed with the broadcast despite K.U.'s warnings and the lack of verification of the funding source demonstrates a reckless disregard for the truth that exceeds the bounds of responsible journalism."
+    },
+    "category" : "TRUTH_AND_VERIFICATION",
+    "strength" : 0.7,
+    "rationale" : "Under the 'responsible journalism' test, ignoring a direct warning from the subject and failing to verify a critical fact before broadcast is a strong indicator of a lack of due diligence.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "D6",
+      "side" : "government",
+      "text" : "The interference was necessary in a democratic society to protect the reputation of an individual against a broadcast that reached 750,000 viewers and falsely implied a criminal act, which outweighs the applicants' interest in the specific manner of presentation chosen."
+    },
+    "category" : "SEVERITY_OF_SANCTION",
+    "strength" : 0.4,
+    "rationale" : "While the reach of the broadcast (750,000 viewers) increases the potential harm to reputation, the argument is a general balancing claim and less specific than the arguments regarding journalistic ethics or factual basis.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "P4",
+      "side" : "applicant",
+      "text" : "The domestic courts' finding that the issue could be reported without reference to K.U. ignores the reality that the failure of cooperation occurred specifically within the context of the K.U. investigation, making his involvement an essential factual element of the public interest story."
+    },
+    "category" : "PUBLIC_INTEREST",
+    "strength" : 0.6,
+    "rationale" : "This argument challenges the domestic court's logic on the necessity of including the specific person to illustrate the public interest issue. It is a strong point because the Court often recognizes that public interest stories are tied to specific factual contexts.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "P5",
+      "side" : "applicant",
+      "text" : "The applicants adhered to the standards of responsible journalism by reporting on the documented suspicions of the National Bureau of Investigation, and the rapid inclusion of the business partner's contradictory version in the rebroadcast demonstrates a commitment to fairness and accuracy."
+    },
+    "category" : "TRUTH_AND_VERIFICATION",
+    "strength" : 0.5,
+    "rationale" : "The argument addresses the 'responsible journalism' standard. While reporting police suspicions is a valid basis, the failure to verify the funding source before the first broadcast weakens the claim, making it contestable.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "P6",
+      "side" : "applicant",
+      "text" : "The imposition of criminal sanctions for a report that the District Court itself admitted contained no 'false information as such' is disproportionate and creates a chilling effect on the press's role as a public watchdog."
+    },
+    "category" : "SEVERITY_OF_SANCTION",
+    "strength" : 0.7,
+    "rationale" : "The use of criminal law (fines) for a broadcast where the court admitted no facts were 'false as such' is a significant point regarding proportionality and the 'chilling effect' on the press.",
+    "duplicateOf" : null
+  } ],
+  "pruned" : { },
+  "claimStrength" : 0.40421599999999996,
+  "strengths" : {
+    "C" : 0.40421599999999996,
+    "P1" : 0.5599999999999999,
+    "P2" : 0.2535,
+    "P3" : 0.2,
+    "D1" : 0.9,
+    "D2" : 0.2,
+    "D3" : 0.35,
+    "D4" : 0.6,
+    "D5" : 0.35,
+    "D6" : 0.28800000000000003,
+    "P4" : 0.6,
+    "P5" : 0.5,
+    "P6" : 0.27999999999999997
+  },
+  "predicted" : "no_violation",
+  "actual" : "violation",
+  "semantics" : "DF-QuAD",
+  "alternatives" : {
+    "df-quad" : {
+      "name" : "DF-QuAD",
+      "claimStrength" : 0.40421599999999996,
+      "leading" : "no_violation"
+    },
+    "quad" : {
+      "name" : "QuAD",
+      "claimStrength" : 0.452108,
+      "leading" : "no_violation"
+    },
+    "euler" : {
+      "name" : "Euler-based",
+      "claimStrength" : 0.5534750460277282,
+      "leading" : "violation"
+    }
+  },
+  "comparison" : {
+    "actual" : "violation",
+    "simulated" : {
+      "predicted" : "no_violation",
+      "claimStrength" : 0.40421599999999996,
+      "margin" : -0.09578400000000004,
+      "arguments" : {
+        "applicant" : 6,
+        "government" : 6
+      },
+      "attacks" : 11,
+      "supports" : 3,
+      "maxDepth" : 3,
+      "multiTarget" : 2,
+      "baseScoreByCategory" : {
+        "applicant" : {
+          "public_interest" : 1.2999999999999998,
+          "severity_of_sanction" : 0.7,
+          "truth_and_verification" : 1.6
+        },
+        "government" : {
+          "lawfulness_and_aim" : 0.9,
+          "public_interest" : 0.5,
+          "severity_of_sanction" : 0.4,
+          "truth_and_verification" : 1.9999999999999998
+        }
+      }
+    },
+    "recorded" : {
+      "predicted" : "violation",
+      "claimStrength" : 0.5099518303600001,
+      "margin" : 0.009951830360000136,
+      "arguments" : {
+        "applicant" : 9,
+        "government" : 13
+      },
+      "attacks" : 19,
+      "supports" : 5,
+      "maxDepth" : 3,
+      "multiTarget" : 2,
+      "baseScoreByCategory" : {
+        "applicant" : {
+          "lawfulness_and_aim" : 0.5,
+          "public_interest" : 1.9,
+          "severity_of_sanction" : 0.4,
+          "truth_and_verification" : 2.2
+        },
+        "government" : {
+          "content_and_form" : 1.2,
+          "lawfulness_and_aim" : 0.6,
+          "other" : 0.3,
+          "prior_conduct" : 0.4,
+          "severity_of_sanction" : 0.8,
+          "status_of_person" : 0.5,
+          "truth_and_verification" : 2.3
+        }
+      }
+    },
+    "simulatedMatchesActual" : false,
+    "simulatedMatchesRecorded" : false,
+    "leaderChangedInRounds" : [ ],
+    "settledFromRound" : 1
+  },
+  "graph" : {
+    "caseId" : "001-127395",
+    "title" : "Ristamäki and Korvola v. Finland",
+    "claim" : "The interference with the applicant's freedom of expression violated Article 10 of the Convention.",
+    "actualOutcome" : "violation",
+    "predictedOutcome" : "no_violation",
+    "claimStrength" : 0.40421599999999996,
+    "arguments" : [ {
+      "id" : "P1",
+      "side" : "applicant",
+      "text" : "The programme addressed a matter of significant public interest—namely, the lack of cooperation between the National Bureau of Investigation and the tax authorities—which warrants a high level of protection under Article 10.",
+      "category" : "public_interest",
+      "strength" : 0.7,
+      "baseScore" : 0.7,
+      "finalStrength" : 0.5599999999999999,
+      "edges" : [ {
+        "from" : "P1",
+        "to" : "C",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "The lack of cooperation between law enforcement and tax authorities is a classic matter of public interest concerning the functioning of the state and the rule of law."
+    }, {
+      "id" : "P2",
+      "side" : "applicant",
+      "text" : "The applicants acted in accordance with the principles of responsible journalism, as the information presented was based on factual requests made by the police and the applicants took immediate steps to include contradictory information in the rebroadcast.",
+      "category" : "truth_and_verification",
+      "strength" : 0.6,
+      "baseScore" : 0.6,
+      "finalStrength" : 0.2535,
+      "edges" : [ {
+        "from" : "P2",
+        "to" : "C",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "Reporting on official police requests provides a factual basis, and the prompt inclusion of a correction in the rebroadcast demonstrates an attempt to maintain journalistic balance."
+    }, {
+      "id" : "P3",
+      "side" : "applicant",
+      "text" : "The domestic courts failed to distinguish between a 'false insinuation' and a value judgment or a factual report on a police investigation, thereby penalizing the applicants for reporting on the suspicions of law enforcement agencies.",
+      "category" : "truth_and_verification",
+      "strength" : 0.5,
+      "baseScore" : 0.5,
+      "finalStrength" : 0.2,
+      "edges" : [ {
+        "from" : "P3",
+        "to" : "C",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "This touches on the critical distinction between reporting on the existence of an investigation (fact) and asserting the guilt of the subject (insinuation), which is central to Article 10 case-law."
+    }, {
+      "id" : "D1",
+      "side" : "government",
+      "text" : "The interference was prescribed by law under Chapter 24, section 9 of the Penal Code and pursued the legitimate aim of protecting the reputation and rights of K.U.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.9,
+      "baseScore" : 0.9,
+      "finalStrength" : 0.9,
+      "edges" : [ {
+        "from" : "D1",
+        "to" : "C",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "The interference is based on a clear statutory provision of the Penal Code and the protection of reputation is a recognized legitimate aim under the Convention."
+    }, {
+      "id" : "D2",
+      "side" : "government",
+      "text" : "While the general topic of official cooperation is of public interest, the domestic courts correctly found that this did not justify the use of a false insinuation implying K.U. had committed a specific crime, as the issue could have been reported without such an implication.",
+      "category" : "public_interest",
+      "strength" : 0.5,
+      "baseScore" : 0.5,
+      "finalStrength" : 0.2,
+      "edges" : [ {
+        "from" : "D2",
+        "to" : "P1",
+        "relation" : "attack"
+      } ],
+      "depth" : 2,
+      "rationale" : "The government argues that the public interest in the general topic does not grant a 'blank check' to use false insinuations against individuals, a relevant but contestable limitation."
+    }, {
+      "id" : "D3",
+      "side" : "government",
+      "text" : "The applicants failed the test of responsible journalism because they did not verify the accuracy of the insinuation despite the seriousness of the allegation and the availability of contradictory information prior to the broadcast.",
+      "category" : "truth_and_verification",
+      "strength" : 0.7,
+      "baseScore" : 0.7,
+      "finalStrength" : 0.35,
+      "edges" : [ {
+        "from" : "D3",
+        "to" : "P2",
+        "relation" : "attack"
+      } ],
+      "depth" : 2,
+      "rationale" : "Under the 'responsible journalism' test, the failure to verify a serious allegation of crime when contradictory information is available is a strong point for the government."
+    }, {
+      "id" : "D4",
+      "side" : "government",
+      "text" : "The domestic courts' finding that the programme created a false impression of criminal guilt was based on a holistic assessment of the script, the trial footage, and the diagram, rather than a mischaracterization of a factual report.",
+      "category" : "truth_and_verification",
+      "strength" : 0.6,
+      "baseScore" : 0.6,
+      "finalStrength" : 0.6,
+      "edges" : [ {
+        "from" : "D4",
+        "to" : "P3",
+        "relation" : "attack"
+      }, {
+        "from" : "D4",
+        "to" : "P6",
+        "relation" : "attack"
+      } ],
+      "depth" : 2,
+      "rationale" : "The argument addresses the distinction between a factual report and a false insinuation by emphasizing the 'holistic' context (visuals and script), which is a key factor in the Court's assessment of whether a publication conveys a specific meaning."
+    }, {
+      "id" : "D5",
+      "side" : "government",
+      "text" : "The applicants' decision to proceed with the broadcast despite K.U.'s warnings and the lack of verification of the funding source demonstrates a reckless disregard for the truth that exceeds the bounds of responsible journalism.",
+      "category" : "truth_and_verification",
+      "strength" : 0.7,
+      "baseScore" : 0.7,
+      "finalStrength" : 0.35,
+      "edges" : [ {
+        "from" : "D5",
+        "to" : "P2",
+        "relation" : "attack"
+      } ],
+      "depth" : 2,
+      "rationale" : "Under the 'responsible journalism' test, ignoring a direct warning from the subject and failing to verify a critical fact before broadcast is a strong indicator of a lack of due diligence."
+    }, {
+      "id" : "D6",
+      "side" : "government",
+      "text" : "The interference was necessary in a democratic society to protect the reputation of an individual against a broadcast that reached 750,000 viewers and falsely implied a criminal act, which outweighs the applicants' interest in the specific manner of presentation chosen.",
+      "category" : "severity_of_sanction",
+      "strength" : 0.4,
+      "baseScore" : 0.4,
+      "finalStrength" : 0.28800000000000003,
+      "edges" : [ {
+        "from" : "D6",
+        "to" : "C",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "While the reach of the broadcast (750,000 viewers) increases the potential harm to reputation, the argument is a general balancing claim and less specific than the arguments regarding journalistic ethics or factual basis."
+    }, {
+      "id" : "P4",
+      "side" : "applicant",
+      "text" : "The domestic courts' finding that the issue could be reported without reference to K.U. ignores the reality that the failure of cooperation occurred specifically within the context of the K.U. investigation, making his involvement an essential factual element of the public interest story.",
+      "category" : "public_interest",
+      "strength" : 0.6,
+      "baseScore" : 0.6,
+      "finalStrength" : 0.6,
+      "edges" : [ {
+        "from" : "P4",
+        "to" : "D2",
+        "relation" : "attack"
+      } ],
+      "depth" : 3,
+      "rationale" : "This argument challenges the domestic court's logic on the necessity of including the specific person to illustrate the public interest issue. It is a strong point because the Court often recognizes that public interest stories are tied to specific factual contexts."
+    }, {
+      "id" : "P5",
+      "side" : "applicant",
+      "text" : "The applicants adhered to the standards of responsible journalism by reporting on the documented suspicions of the National Bureau of Investigation, and the rapid inclusion of the business partner's contradictory version in the rebroadcast demonstrates a commitment to fairness and accuracy.",
+      "category" : "truth_and_verification",
+      "strength" : 0.5,
+      "baseScore" : 0.5,
+      "finalStrength" : 0.5,
+      "edges" : [ {
+        "from" : "P5",
+        "to" : "D3",
+        "relation" : "attack"
+      }, {
+        "from" : "P5",
+        "to" : "D5",
+        "relation" : "attack"
+      } ],
+      "depth" : 3,
+      "rationale" : "The argument addresses the 'responsible journalism' standard. While reporting police suspicions is a valid basis, the failure to verify the funding source before the first broadcast weakens the claim, making it contestable."
+    }, {
+      "id" : "P6",
+      "side" : "applicant",
+      "text" : "The imposition of criminal sanctions for a report that the District Court itself admitted contained no 'false information as such' is disproportionate and creates a chilling effect on the press's role as a public watchdog.",
+      "category" : "severity_of_sanction",
+      "strength" : 0.7,
+      "baseScore" : 0.7,
+      "finalStrength" : 0.27999999999999997,
+      "edges" : [ {
+        "from" : "P6",
+        "to" : "D6",
+        "relation" : "attack"
+      } ],
+      "depth" : 2,
+      "rationale" : "The use of criminal law (fines) for a broadcast where the court admitted no facts were 'false as such' is a significant point regarding proportionality and the 'chilling effect' on the press."
+    } ],
+    "pruned" : [ ]
+  }
+}

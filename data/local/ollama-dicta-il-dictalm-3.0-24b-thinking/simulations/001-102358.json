@@ -1,0 +1,1553 @@
+{
+  "caseId" : "001-102358",
+  "title" : "Novaya Gazeta v Voronezhe v. Russia",
+  "rounds" : 3,
+  "maxArguments" : 3,
+  "events" : [ {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P1",
+    "text" : "The Russian courts did not adequately assess the factual basis of the plaintiffs' claims, as they relied on the mere existence of a police decision to open a criminal investigation rather than examining the merits of the audit report.",
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "C",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P2",
+    "text" : "The courts' insistence that the applicant prove the truthfulness of every statement in the article, including conjectures and value judgments, contradicts the European Court's standard that defamation claims must be proportionate and not unduly restrict freedom of expression.",
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "C",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P3",
+    "text" : "The plaintiffs' status as public figures and State officials means that the information published about them concerning their official duties should be subject to a higher threshold for defamation, as public scrutiny is essential for accountability.",
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "C",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D1",
+    "text" : "The trial court's reliance on the police decision to open a criminal investigation was not unreasonable. The police decision indicated that the facts in the audit report were under official scrutiny, providing a basis for the court to conclude that the article's statements were defamatory.",
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "P1",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D2",
+    "text" : "The requirement to prove the truthfulness of every statement, including conjectures and value judgments, reflects the Russian Civil Code's Article 152, which obliges the defendant to substantiate the accuracy of the disseminated information. This legal framework is not inconsistent with European Court practice, which also requires defamation claims to be assessed within the domestic legal system.",
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "P2",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D3",
+    "text" : "The plaintiffs' status as public figures and State officials does not automatically lower the threshold for defamation. While public scrutiny is important, it does not exempt the media from responsibility to publish accurate information. The courts correctly balanced the need for public accountability with the protection of reputation.",
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "P3",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "P1",
+    "category" : "truth_and_verification",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "rationale" : "The argument focuses on the factual basis of the plaintiffs' claims and the adequacy of the court's assessment of the audit report. It is relevant to the central claim about interference with freedom of expression, but its strength is limited because it does not directly address the legal standard for defamation or the proportionality of the sanction.",
+    "strengths" : {
+      "C" : 0.8,
+      "P1" : 0.6
+    },
+    "claimStrength" : 0.8,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "P2",
+    "category" : "content_and_form",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "rationale" : "This argument challenges the courts' requirement to prove the truthfulness of every statement, including conjectures and value judgments. It aligns with the European Court's emphasis on proportionality in defamation cases, making it a strong point in support of the central claim.",
+    "strengths" : {
+      "C" : 0.94,
+      "P1" : 0.6,
+      "P2" : 0.7
+    },
+    "claimStrength" : 0.94,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "P3",
+    "category" : "status_of_person",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "rationale" : "The argument asserts that public figures and State officials should be subject to a higher threshold for defamation. While it acknowledges the importance of public scrutiny, its strength is reduced because it does not fully consider the balance between freedom of expression and the protection of reputation.",
+    "strengths" : {
+      "C" : 0.97,
+      "P1" : 0.6,
+      "P2" : 0.7,
+      "P3" : 0.5
+    },
+    "claimStrength" : 0.97,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "D1",
+    "category" : "truth_and_verification",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "rationale" : "D1 defends the court's reliance on the police decision to open a criminal investigation. While it provides a legal justification, its strength is limited because it does not address the broader issue of whether the court adequately examined the merits of the audit report.",
+    "strengths" : {
+      "C" : 0.952,
+      "P1" : 0.36,
+      "P2" : 0.7,
+      "P3" : 0.5,
+      "D1" : 0.4
+    },
+    "claimStrength" : 0.952,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "D2",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "rationale" : "D2 argues that the Russian Civil Code's Article 152 requires proof of truthfulness for all statements, including conjectures and value judgments. It is a moderate strength argument because it correctly cites domestic law but does not fully engage with the European Court's proportionality standards.",
+    "strengths" : {
+      "C" : 0.896,
+      "P1" : 0.36,
+      "P2" : 0.35,
+      "P3" : 0.5,
+      "D1" : 0.4,
+      "D2" : 0.5
+    },
+    "claimStrength" : 0.896,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "D3",
+    "category" : "status_of_person",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "rationale" : "D3 contends that the plaintiffs' status as public figures does not automatically lower the threshold for defamation. It acknowledges the need for public accountability while emphasizing the media's responsibility to publish accurate information, making it a strong counter-argument.",
+    "strengths" : {
+      "C" : 0.8336,
+      "P1" : 0.36,
+      "P2" : 0.35,
+      "P3" : 0.2,
+      "D1" : 0.4,
+      "D2" : 0.5,
+      "D3" : 0.6
+    },
+    "claimStrength" : 0.8336,
+    "leading" : "violation"
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P4",
+    "text" : "The Russian courts' demand that the applicant prove the truthfulness of every statement in the article, including conjectures and value judgments, disregards the European Court's jurisprudence that not all factual allegations must be substantiated with concrete proof. The Court has repeatedly held that defamation laws should not be applied in a manner that unduly restricts journalistic freedom, especially when the information relates to matters of public interest.",
+    "edges" : [ {
+      "from" : "P4",
+      "to" : "D2",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P5",
+    "text" : "The courts' reliance on the mere existence of a police decision to open a criminal investigation, without examining the factual basis of the audit report, demonstrates a failure to properly assess the factual basis of the plaintiffs' claims. This procedural shortcut undermines the applicant's right to present evidence and contradicts the principle that a defendant in a defamation suit must be given a fair opportunity to prove the truth of the published information.",
+    "edges" : [ {
+      "from" : "P5",
+      "to" : "D1",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P6",
+    "text" : "The plaintiffs' status as public figures and State officials, together with the fact that the article addressed alleged abuses in public administration, should have justified a higher threshold for defamation claims. In the European Court's case-law, public officials are held to a higher standard of tolerance for criticism, and the courts' failure to apply this principle constitutes a disproportionate interference with the applicant's freedom of expression.",
+    "edges" : [ {
+      "from" : "P6",
+      "to" : "D3",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D4",
+    "text" : "The Russian courts' reliance on the police decision to open a criminal investigation was a reasonable procedural step, as it indicated that the facts in the audit report were under official scrutiny. This provides a legitimate basis for concluding that the statements in the article were defamatory.",
+    "edges" : [ {
+      "from" : "D4",
+      "to" : "P1",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D5",
+    "text" : "The requirement under Article 152 of the Russian Civil Code that the defendant prove the truthfulness of every statement, including conjectures and value judgments, reflects a long-standing legal principle in Russia. This requirement is not inconsistent with European Court practice, which also demands that defamation claims be assessed within the domestic legal system.",
+    "edges" : [ {
+      "from" : "D5",
+      "to" : "P2",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D6",
+    "text" : "The plaintiffs' status as public figures and State officials does not automatically lower the threshold for defamation. While public scrutiny is important, it does not exempt the media from the responsibility to publish accurate information. The courts correctly balanced the need for public accountability with the protection of reputation.",
+    "edges" : [ {
+      "from" : "D6",
+      "to" : "P3",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "P4",
+    "category" : "truth_and_verification",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "rationale" : "The argument correctly identifies that the Russian courts' demand to prove the truthfulness of every statement, including conjectures and value judgments, goes beyond the European Court's standard that not all factual allegations must be substantiated. It highlights the need for a higher threshold for defamation claims when the information relates to matters of public interest.",
+    "strengths" : {
+      "C" : 0.89632,
+      "P1" : 0.36,
+      "P2" : 0.595,
+      "P3" : 0.2,
+      "D1" : 0.4,
+      "D2" : 0.15000000000000002,
+      "D3" : 0.6,
+      "P4" : 0.7
+    },
+    "claimStrength" : 0.89632,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "P5",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "rationale" : "This argument points out that the courts' reliance on a police decision to open a criminal investigation, without examining the factual basis of the audit report, undermines the applicant's right to present evidence. It correctly notes that a defendant in a defamation suit must be given a fair opportunity to prove the truth of the published information.",
+    "strengths" : {
+      "C" : 0.919648,
+      "P1" : 0.504,
+      "P2" : 0.595,
+      "P3" : 0.2,
+      "D1" : 0.16000000000000003,
+      "D2" : 0.15000000000000002,
+      "D3" : 0.6,
+      "P4" : 0.7,
+      "P5" : 0.6
+    },
+    "claimStrength" : 0.919648,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "P6",
+    "category" : "status_of_person",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "rationale" : "While the argument correctly notes that public officials should tolerate more criticism, it does not fully explain why the courts' failure to apply this principle constitutes a disproportionate interference. The strength is moderate because it lacks a clear legal basis for the higher threshold claim.",
+    "strengths" : {
+      "C" : 0.9347139999999999,
+      "P1" : 0.504,
+      "P2" : 0.595,
+      "P3" : 0.35,
+      "D1" : 0.16000000000000003,
+      "D2" : 0.15000000000000002,
+      "D3" : 0.3,
+      "P4" : 0.7,
+      "P5" : 0.6,
+      "P6" : 0.5
+    },
+    "claimStrength" : 0.9347139999999999,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "D4",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "rationale" : "The government's argument that the police decision to open a criminal investigation was a reasonable procedural step is weak because it does not address the need for the courts to examine the factual basis of the audit report. It fails to show why this reliance was proportionate.",
+    "strengths" : {
+      "C" : 0.9081783999999999,
+      "P1" : 0.30239999999999995,
+      "P2" : 0.595,
+      "P3" : 0.35,
+      "D1" : 0.16000000000000003,
+      "D2" : 0.15000000000000002,
+      "D3" : 0.3,
+      "P4" : 0.7,
+      "P5" : 0.6,
+      "P6" : 0.5,
+      "D4" : 0.4
+    },
+    "claimStrength" : 0.9081783999999999,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "D5",
+    "category" : "truth_and_verification",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "rationale" : "This argument attempts to justify the Russian courts' demand to prove the truthfulness of every statement, but it does not adequately consider the European Court's jurisprudence on the need for proportionality in defamation claims. It is therefore of limited persuasive value.",
+    "strengths" : {
+      "C" : 0.8677088799999999,
+      "P1" : 0.30239999999999995,
+      "P2" : 0.4165,
+      "P3" : 0.35,
+      "D1" : 0.16000000000000003,
+      "D2" : 0.15000000000000002,
+      "D3" : 0.3,
+      "P4" : 0.7,
+      "P5" : 0.6,
+      "P6" : 0.5,
+      "D4" : 0.4,
+      "D5" : 0.3
+    },
+    "claimStrength" : 0.8677088799999999,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "D6",
+    "category" : "status_of_person",
+    "strength" : 0.2,
+    "baseScore" : 0.2,
+    "rationale" : "The government's claim that the plaintiffs' status as public figures does not automatically lower the threshold for defamation is weak because it does not engage with the European Court's case-law on the higher standard of tolerance for criticism of public officials.",
+    "strengths" : {
+      "C" : 0.853462144,
+      "P1" : 0.30239999999999995,
+      "P2" : 0.4165,
+      "P3" : 0.28,
+      "D1" : 0.16000000000000003,
+      "D2" : 0.15000000000000002,
+      "D3" : 0.3,
+      "P4" : 0.7,
+      "P5" : 0.6,
+      "P6" : 0.5,
+      "D4" : 0.4,
+      "D5" : 0.3,
+      "D6" : 0.2
+    },
+    "claimStrength" : 0.853462144,
+    "leading" : "violation"
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P7",
+    "text" : "The trial court's reliance on the police decision to open a criminal investigation without assessing the factual basis of the audit report demonstrates a failure to provide the applicant with a fair opportunity to present evidence, contradicting the principle that a defendant in a defamation suit must be given a fair opportunity to prove the truth of the published information.",
+    "edges" : [ {
+      "from" : "P7",
+      "to" : "D1",
+      "relation" : "attack"
+    }, {
+      "from" : "P7",
+      "to" : "D4",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P8",
+    "text" : "The requirement under Russian law that the defendant prove the truthfulness of every statement, including conjectures and value judgments, disregards the European Court's jurisprudence that not all factual allegations must be substantiated with concrete proof, and that defamation laws should not be applied in a manner that unduly restricts journalistic freedom, especially when the information relates to matters of public interest.",
+    "edges" : [ {
+      "from" : "P8",
+      "to" : "D2",
+      "relation" : "attack"
+    }, {
+      "from" : "P8",
+      "to" : "D5",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P9",
+    "text" : "The plaintiffs' status as public figures and State officials, together with the fact that the article addressed alleged abuses in public administration, justifies a higher threshold for defamation claims under the European Court's case-law, which holds that public officials are held to a higher standard of tolerance for criticism, and the courts' failure to apply this principle constitutes a disproportionate interference with the applicant's freedom of expression.",
+    "edges" : [ {
+      "from" : "P9",
+      "to" : "D3",
+      "relation" : "attack"
+    }, {
+      "from" : "P9",
+      "to" : "D6",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D7",
+    "text" : "The Russian Civil Code's Article 152 explicitly obliges the defendant in a defamation suit to prove the truthfulness of all information disseminated, including conjectures and value judgments. This legal framework is not inconsistent with the European Court's practice, which also requires that defamation claims be assessed within the domestic legal system.",
+    "edges" : [ {
+      "from" : "D7",
+      "to" : "P2",
+      "relation" : "attack"
+    }, {
+      "from" : "D7",
+      "to" : "P8",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D8",
+    "text" : "The trial court's reliance on the police decision to open a criminal investigation was a reasonable procedural step, as it indicated that the facts in the audit report were under official scrutiny. This provides a legitimate basis for concluding that the statements in the article were defamatory.",
+    "edges" : [ {
+      "from" : "D8",
+      "to" : "P1",
+      "relation" : "attack"
+    }, {
+      "from" : "D8",
+      "to" : "P7",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D9",
+    "text" : "The plaintiffs' status as public figures and State officials does not automatically lower the threshold for defamation. While public scrutiny is important, it does not exempt the media from responsibility to publish accurate information. The courts correctly balanced the need for public accountability with the protection of reputation.",
+    "edges" : [ {
+      "from" : "D9",
+      "to" : "P3",
+      "relation" : "attack"
+    }, {
+      "from" : "D9",
+      "to" : "P6",
+      "relation" : "attack"
+    }, {
+      "from" : "D9",
+      "to" : "P9",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "P7",
+    "category" : "public_interest",
+    "strength" : 0.65,
+    "baseScore" : 0.65,
+    "rationale" : "The argument highlights the importance of public scrutiny of public officials, which is a key factor in assessing the public interest of the information published.",
+    "strengths" : {
+      "C" : 0.89226106624,
+      "P1" : 0.487104,
+      "P2" : 0.4165,
+      "P3" : 0.28,
+      "D1" : 0.055999999999999994,
+      "D2" : 0.15000000000000002,
+      "D3" : 0.3,
+      "P4" : 0.7,
+      "P5" : 0.6,
+      "P6" : 0.5,
+      "D4" : 0.14,
+      "D5" : 0.3,
+      "D6" : 0.2,
+      "P7" : 0.65
+    },
+    "claimStrength" : 0.89226106624,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "P8",
+    "category" : "truth_and_verification",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "rationale" : "It correctly points out that not all statements in a journalistic piece need to be proven with concrete evidence, especially when the information relates to matters of public interest.",
+    "strengths" : {
+      "C" : 0.9276819717375999,
+      "P1" : 0.487104,
+      "P2" : 0.608335,
+      "P3" : 0.28,
+      "D1" : 0.055999999999999994,
+      "D2" : 0.04500000000000004,
+      "D3" : 0.3,
+      "P4" : 0.7,
+      "P5" : 0.6,
+      "P6" : 0.5,
+      "D4" : 0.14,
+      "D5" : 0.09,
+      "D6" : 0.2,
+      "P7" : 0.65,
+      "P8" : 0.7
+    },
+    "claimStrength" : 0.9276819717375999,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "P9",
+    "category" : "status_of_person",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "rationale" : "The argument emphasizes that public officials should tolerate a higher level of criticism, which aligns with the European Court's jurisprudence on defamation involving public figures.",
+    "strengths" : {
+      "C" : 0.940217096636416,
+      "P1" : 0.487104,
+      "P2" : 0.608335,
+      "P3" : 0.4048,
+      "D1" : 0.055999999999999994,
+      "D2" : 0.04500000000000004,
+      "D3" : 0.12,
+      "P4" : 0.7,
+      "P5" : 0.6,
+      "P6" : 0.5,
+      "D4" : 0.14,
+      "D5" : 0.09,
+      "D6" : 0.08000000000000002,
+      "P7" : 0.65,
+      "P8" : 0.7,
+      "P9" : 0.6
+    },
+    "claimStrength" : 0.940217096636416,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "D7",
+    "category" : "truth_and_verification",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "rationale" : "While it correctly cites Russian law, it fails to acknowledge the European Court's broader standard that not all factual allegations must be substantiated with concrete proof.",
+    "strengths" : {
+      "C" : 0.8816373633164731,
+      "P1" : 0.487104,
+      "P2" : 0.224552514375,
+      "P3" : 0.4048,
+      "D1" : 0.055999999999999994,
+      "D2" : 0.10275000000000001,
+      "D3" : 0.12,
+      "P4" : 0.7,
+      "P5" : 0.6,
+      "P6" : 0.5,
+      "D4" : 0.14,
+      "D5" : 0.20550000000000002,
+      "D6" : 0.08000000000000002,
+      "P7" : 0.65,
+      "P8" : 0.31499999999999995,
+      "P9" : 0.6,
+      "D7" : 0.55
+    },
+    "claimStrength" : 0.8816373633164731,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "D8",
+    "category" : "public_interest",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "rationale" : "The argument justifies the trial court's reliance on a police decision, but it does not fully consider the need for a fair opportunity to present evidence in defamation cases.",
+    "strengths" : {
+      "C" : 0.8143079058275493,
+      "P1" : 0.19534799999999997,
+      "P2" : 0.224552514375,
+      "P3" : 0.4048,
+      "D1" : 0.10800000000000004,
+      "D2" : 0.10275000000000001,
+      "D3" : 0.12,
+      "P4" : 0.7,
+      "P5" : 0.6,
+      "P6" : 0.5,
+      "D4" : 0.27,
+      "D5" : 0.20550000000000002,
+      "D6" : 0.08000000000000002,
+      "P7" : 0.325,
+      "P8" : 0.31499999999999995,
+      "P9" : 0.6,
+      "D7" : 0.55,
+      "D8" : 0.5
+    },
+    "claimStrength" : 0.8143079058275493,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "D9",
+    "category" : "status_of_person",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "rationale" : "It correctly notes that public officials are not automatically exempt from defamation claims, but it does not fully address the higher tolerance for criticism that the European Court expects in such cases.",
+    "strengths" : {
+      "C" : 0.7276156181504497,
+      "P1" : 0.19534799999999997,
+      "P2" : 0.224552514375,
+      "P3" : 0.1269246825,
+      "D1" : 0.10800000000000004,
+      "D2" : 0.10275000000000001,
+      "D3" : 0.33945000000000003,
+      "P4" : 0.7,
+      "P5" : 0.6,
+      "P6" : 0.22499999999999998,
+      "D4" : 0.27,
+      "D5" : 0.20550000000000002,
+      "D6" : 0.14600000000000002,
+      "P7" : 0.325,
+      "P8" : 0.31499999999999995,
+      "P9" : 0.26999999999999996,
+      "D7" : 0.55,
+      "D8" : 0.5,
+      "D9" : 0.55
+    },
+    "claimStrength" : 0.7276156181504497,
+    "leading" : "violation"
+  }, {
+    "type" : "verdict",
+    "claimStrength" : 0.7276156181504497,
+    "strengths" : {
+      "C" : 0.7276156181504497,
+      "P1" : 0.19534799999999997,
+      "P2" : 0.224552514375,
+      "P3" : 0.1269246825,
+      "D1" : 0.10800000000000004,
+      "D2" : 0.10275000000000001,
+      "D3" : 0.33945000000000003,
+      "P4" : 0.7,
+      "P5" : 0.6,
+      "P6" : 0.22499999999999998,
+      "D4" : 0.27,
+      "D5" : 0.20550000000000002,
+      "D6" : 0.14600000000000002,
+      "P7" : 0.325,
+      "P8" : 0.31499999999999995,
+      "P9" : 0.26999999999999996,
+      "D7" : 0.55,
+      "D8" : 0.5,
+      "D9" : 0.55
+    },
+    "predicted" : "violation",
+    "actual" : "violation",
+    "semantics" : "DF-QuAD",
+    "alternatives" : {
+      "df-quad" : {
+        "name" : "DF-QuAD",
+        "claimStrength" : 0.7276156181504497,
+        "leading" : "violation"
+      },
+      "quad" : {
+        "name" : "QuAD",
+        "claimStrength" : 0.7276156181504497,
+        "leading" : "violation"
+      },
+      "euler" : {
+        "name" : "Euler-based",
+        "claimStrength" : 0.7533535163783118,
+        "leading" : "violation"
+      }
+    }
+  } ],
+  "transcript" : [ {
+    "round" : 1,
+    "argumentId" : "P1",
+    "side" : "applicant",
+    "text" : "The Russian courts did not adequately assess the factual basis of the plaintiffs' claims, as they relied on the mere existence of a police decision to open a criminal investigation rather than examining the merits of the audit report.",
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "C",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "P2",
+    "side" : "applicant",
+    "text" : "The courts' insistence that the applicant prove the truthfulness of every statement in the article, including conjectures and value judgments, contradicts the European Court's standard that defamation claims must be proportionate and not unduly restrict freedom of expression.",
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "C",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "P3",
+    "side" : "applicant",
+    "text" : "The plaintiffs' status as public figures and State officials means that the information published about them concerning their official duties should be subject to a higher threshold for defamation, as public scrutiny is essential for accountability.",
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "C",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "D1",
+    "side" : "government",
+    "text" : "The trial court's reliance on the police decision to open a criminal investigation was not unreasonable. The police decision indicated that the facts in the audit report were under official scrutiny, providing a basis for the court to conclude that the article's statements were defamatory.",
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "P1",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "D2",
+    "side" : "government",
+    "text" : "The requirement to prove the truthfulness of every statement, including conjectures and value judgments, reflects the Russian Civil Code's Article 152, which obliges the defendant to substantiate the accuracy of the disseminated information. This legal framework is not inconsistent with European Court practice, which also requires defamation claims to be assessed within the domestic legal system.",
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "P2",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "D3",
+    "side" : "government",
+    "text" : "The plaintiffs' status as public figures and State officials does not automatically lower the threshold for defamation. While public scrutiny is important, it does not exempt the media from responsibility to publish accurate information. The courts correctly balanced the need for public accountability with the protection of reputation.",
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "P3",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "P4",
+    "side" : "applicant",
+    "text" : "The Russian courts' demand that the applicant prove the truthfulness of every statement in the article, including conjectures and value judgments, disregards the European Court's jurisprudence that not all factual allegations must be substantiated with concrete proof. The Court has repeatedly held that defamation laws should not be applied in a manner that unduly restricts journalistic freedom, especially when the information relates to matters of public interest.",
+    "edges" : [ {
+      "from" : "P4",
+      "to" : "D2",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "P5",
+    "side" : "applicant",
+    "text" : "The courts' reliance on the mere existence of a police decision to open a criminal investigation, without examining the factual basis of the audit report, demonstrates a failure to properly assess the factual basis of the plaintiffs' claims. This procedural shortcut undermines the applicant's right to present evidence and contradicts the principle that a defendant in a defamation suit must be given a fair opportunity to prove the truth of the published information.",
+    "edges" : [ {
+      "from" : "P5",
+      "to" : "D1",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "P6",
+    "side" : "applicant",
+    "text" : "The plaintiffs' status as public figures and State officials, together with the fact that the article addressed alleged abuses in public administration, should have justified a higher threshold for defamation claims. In the European Court's case-law, public officials are held to a higher standard of tolerance for criticism, and the courts' failure to apply this principle constitutes a disproportionate interference with the applicant's freedom of expression.",
+    "edges" : [ {
+      "from" : "P6",
+      "to" : "D3",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "D4",
+    "side" : "government",
+    "text" : "The Russian courts' reliance on the police decision to open a criminal investigation was a reasonable procedural step, as it indicated that the facts in the audit report were under official scrutiny. This provides a legitimate basis for concluding that the statements in the article were defamatory.",
+    "edges" : [ {
+      "from" : "D4",
+      "to" : "P1",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "D5",
+    "side" : "government",
+    "text" : "The requirement under Article 152 of the Russian Civil Code that the defendant prove the truthfulness of every statement, including conjectures and value judgments, reflects a long-standing legal principle in Russia. This requirement is not inconsistent with European Court practice, which also demands that defamation claims be assessed within the domestic legal system.",
+    "edges" : [ {
+      "from" : "D5",
+      "to" : "P2",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "D6",
+    "side" : "government",
+    "text" : "The plaintiffs' status as public figures and State officials does not automatically lower the threshold for defamation. While public scrutiny is important, it does not exempt the media from the responsibility to publish accurate information. The courts correctly balanced the need for public accountability with the protection of reputation.",
+    "edges" : [ {
+      "from" : "D6",
+      "to" : "P3",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "P7",
+    "side" : "applicant",
+    "text" : "The trial court's reliance on the police decision to open a criminal investigation without assessing the factual basis of the audit report demonstrates a failure to provide the applicant with a fair opportunity to present evidence, contradicting the principle that a defendant in a defamation suit must be given a fair opportunity to prove the truth of the published information.",
+    "edges" : [ {
+      "from" : "P7",
+      "to" : "D1",
+      "relation" : "attack"
+    }, {
+      "from" : "P7",
+      "to" : "D4",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "P8",
+    "side" : "applicant",
+    "text" : "The requirement under Russian law that the defendant prove the truthfulness of every statement, including conjectures and value judgments, disregards the European Court's jurisprudence that not all factual allegations must be substantiated with concrete proof, and that defamation laws should not be applied in a manner that unduly restricts journalistic freedom, especially when the information relates to matters of public interest.",
+    "edges" : [ {
+      "from" : "P8",
+      "to" : "D2",
+      "relation" : "attack"
+    }, {
+      "from" : "P8",
+      "to" : "D5",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "P9",
+    "side" : "applicant",
+    "text" : "The plaintiffs' status as public figures and State officials, together with the fact that the article addressed alleged abuses in public administration, justifies a higher threshold for defamation claims under the European Court's case-law, which holds that public officials are held to a higher standard of tolerance for criticism, and the courts' failure to apply this principle constitutes a disproportionate interference with the applicant's freedom of expression.",
+    "edges" : [ {
+      "from" : "P9",
+      "to" : "D3",
+      "relation" : "attack"
+    }, {
+      "from" : "P9",
+      "to" : "D6",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "D7",
+    "side" : "government",
+    "text" : "The Russian Civil Code's Article 152 explicitly obliges the defendant in a defamation suit to prove the truthfulness of all information disseminated, including conjectures and value judgments. This legal framework is not inconsistent with the European Court's practice, which also requires that defamation claims be assessed within the domestic legal system.",
+    "edges" : [ {
+      "from" : "D7",
+      "to" : "P2",
+      "relation" : "attack"
+    }, {
+      "from" : "D7",
+      "to" : "P8",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "D8",
+    "side" : "government",
+    "text" : "The trial court's reliance on the police decision to open a criminal investigation was a reasonable procedural step, as it indicated that the facts in the audit report were under official scrutiny. This provides a legitimate basis for concluding that the statements in the article were defamatory.",
+    "edges" : [ {
+      "from" : "D8",
+      "to" : "P1",
+      "relation" : "attack"
+    }, {
+      "from" : "D8",
+      "to" : "P7",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "D9",
+    "side" : "government",
+    "text" : "The plaintiffs' status as public figures and State officials does not automatically lower the threshold for defamation. While public scrutiny is important, it does not exempt the media from responsibility to publish accurate information. The courts correctly balanced the need for public accountability with the protection of reputation.",
+    "edges" : [ {
+      "from" : "D9",
+      "to" : "P3",
+      "relation" : "attack"
+    }, {
+      "from" : "D9",
+      "to" : "P6",
+      "relation" : "attack"
+    }, {
+      "from" : "D9",
+      "to" : "P9",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  } ],
+  "timeline" : [ {
+    "round" : 1,
+    "arguments" : 6,
+    "claimStrength" : 0.8336,
+    "leading" : "violation"
+  }, {
+    "round" : 2,
+    "arguments" : 12,
+    "claimStrength" : 0.853462144,
+    "leading" : "violation"
+  }, {
+    "round" : 3,
+    "arguments" : 18,
+    "claimStrength" : 0.7276156181504497,
+    "leading" : "violation"
+  } ],
+  "assessment" : [ {
+    "argument" : {
+      "id" : "P1",
+      "side" : "applicant",
+      "text" : "The Russian courts did not adequately assess the factual basis of the plaintiffs' claims, as they relied on the mere existence of a police decision to open a criminal investigation rather than examining the merits of the audit report."
+    },
+    "category" : "TRUTH_AND_VERIFICATION",
+    "strength" : 0.6,
+    "rationale" : "The argument focuses on the factual basis of the plaintiffs' claims and the adequacy of the court's assessment of the audit report. It is relevant to the central claim about interference with freedom of expression, but its strength is limited because it does not directly address the legal standard for defamation or the proportionality of the sanction.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "P2",
+      "side" : "applicant",
+      "text" : "The courts' insistence that the applicant prove the truthfulness of every statement in the article, including conjectures and value judgments, contradicts the European Court's standard that defamation claims must be proportionate and not unduly restrict freedom of expression."
+    },
+    "category" : "CONTENT_AND_FORM",
+    "strength" : 0.7,
+    "rationale" : "This argument challenges the courts' requirement to prove the truthfulness of every statement, including conjectures and value judgments. It aligns with the European Court's emphasis on proportionality in defamation cases, making it a strong point in support of the central claim.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "P3",
+      "side" : "applicant",
+      "text" : "The plaintiffs' status as public figures and State officials means that the information published about them concerning their official duties should be subject to a higher threshold for defamation, as public scrutiny is essential for accountability."
+    },
+    "category" : "STATUS_OF_PERSON",
+    "strength" : 0.5,
+    "rationale" : "The argument asserts that public figures and State officials should be subject to a higher threshold for defamation. While it acknowledges the importance of public scrutiny, its strength is reduced because it does not fully consider the balance between freedom of expression and the protection of reputation.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "D1",
+      "side" : "government",
+      "text" : "The trial court's reliance on the police decision to open a criminal investigation was not unreasonable. The police decision indicated that the facts in the audit report were under official scrutiny, providing a basis for the court to conclude that the article's statements were defamatory."
+    },
+    "category" : "TRUTH_AND_VERIFICATION",
+    "strength" : 0.4,
+    "rationale" : "D1 defends the court's reliance on the police decision to open a criminal investigation. While it provides a legal justification, its strength is limited because it does not address the broader issue of whether the court adequately examined the merits of the audit report.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "D2",
+      "side" : "government",
+      "text" : "The requirement to prove the truthfulness of every statement, including conjectures and value judgments, reflects the Russian Civil Code's Article 152, which obliges the defendant to substantiate the accuracy of the disseminated information. This legal framework is not inconsistent with European Court practice, which also requires defamation claims to be assessed within the domestic legal system."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.5,
+    "rationale" : "D2 argues that the Russian Civil Code's Article 152 requires proof of truthfulness for all statements, including conjectures and value judgments. It is a moderate strength argument because it correctly cites domestic law but does not fully engage with the European Court's proportionality standards.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "D3",
+      "side" : "government",
+      "text" : "The plaintiffs' status as public figures and State officials does not automatically lower the threshold for defamation. While public scrutiny is important, it does not exempt the media from responsibility to publish accurate information. The courts correctly balanced the need for public accountability with the protection of reputation."
+    },
+    "category" : "STATUS_OF_PERSON",
+    "strength" : 0.6,
+    "rationale" : "D3 contends that the plaintiffs' status as public figures does not automatically lower the threshold for defamation. It acknowledges the need for public accountability while emphasizing the media's responsibility to publish accurate information, making it a strong counter-argument.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "P4",
+      "side" : "applicant",
+      "text" : "The Russian courts' demand that the applicant prove the truthfulness of every statement in the article, including conjectures and value judgments, disregards the European Court's jurisprudence that not all factual allegations must be substantiated with concrete proof. The Court has repeatedly held that defamation laws should not be applied in a manner that unduly restricts journalistic freedom, especially when the information relates to matters of public interest."
+    },
+    "category" : "TRUTH_AND_VERIFICATION",
+    "strength" : 0.7,
+    "rationale" : "The argument correctly identifies that the Russian courts' demand to prove the truthfulness of every statement, including conjectures and value judgments, goes beyond the European Court's standard that not all factual allegations must be substantiated. It highlights the need for a higher threshold for defamation claims when the information relates to matters of public interest.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "P5",
+      "side" : "applicant",
+      "text" : "The courts' reliance on the mere existence of a police decision to open a criminal investigation, without examining the factual basis of the audit report, demonstrates a failure to properly assess the factual basis of the plaintiffs' claims. This procedural shortcut undermines the applicant's right to present evidence and contradicts the principle that a defendant in a defamation suit must be given a fair opportunity to prove the truth of the published information."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.6,
+    "rationale" : "This argument points out that the courts' reliance on a police decision to open a criminal investigation, without examining the factual basis of the audit report, undermines the applicant's right to present evidence. It correctly notes that a defendant in a defamation suit must be given a fair opportunity to prove the truth of the published information.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "P6",
+      "side" : "applicant",
+      "text" : "The plaintiffs' status as public figures and State officials, together with the fact that the article addressed alleged abuses in public administration, should have justified a higher threshold for defamation claims. In the European Court's case-law, public officials are held to a higher standard of tolerance for criticism, and the courts' failure to apply this principle constitutes a disproportionate interference with the applicant's freedom of expression."
+    },
+    "category" : "STATUS_OF_PERSON",
+    "strength" : 0.5,
+    "rationale" : "While the argument correctly notes that public officials should tolerate more criticism, it does not fully explain why the courts' failure to apply this principle constitutes a disproportionate interference. The strength is moderate because it lacks a clear legal basis for the higher threshold claim.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "D4",
+      "side" : "government",
+      "text" : "The Russian courts' reliance on the police decision to open a criminal investigation was a reasonable procedural step, as it indicated that the facts in the audit report were under official scrutiny. This provides a legitimate basis for concluding that the statements in the article were defamatory."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.4,
+    "rationale" : "The government's argument that the police decision to open a criminal investigation was a reasonable procedural step is weak because it does not address the need for the courts to examine the factual basis of the audit report. It fails to show why this reliance was proportionate.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "D5",
+      "side" : "government",
+      "text" : "The requirement under Article 152 of the Russian Civil Code that the defendant prove the truthfulness of every statement, including conjectures and value judgments, reflects a long-standing legal principle in Russia. This requirement is not inconsistent with European Court practice, which also demands that defamation claims be assessed within the domestic legal system."
+    },
+    "category" : "TRUTH_AND_VERIFICATION",
+    "strength" : 0.3,
+    "rationale" : "This argument attempts to justify the Russian courts' demand to prove the truthfulness of every statement, but it does not adequately consider the European Court's jurisprudence on the need for proportionality in defamation claims. It is therefore of limited persuasive value.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "D6",
+      "side" : "government",
+      "text" : "The plaintiffs' status as public figures and State officials does not automatically lower the threshold for defamation. While public scrutiny is important, it does not exempt the media from the responsibility to publish accurate information. The courts correctly balanced the need for public accountability with the protection of reputation."
+    },
+    "category" : "STATUS_OF_PERSON",
+    "strength" : 0.2,
+    "rationale" : "The government's claim that the plaintiffs' status as public figures does not automatically lower the threshold for defamation is weak because it does not engage with the European Court's case-law on the higher standard of tolerance for criticism of public officials.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "P7",
+      "side" : "applicant",
+      "text" : "The trial court's reliance on the police decision to open a criminal investigation without assessing the factual basis of the audit report demonstrates a failure to provide the applicant with a fair opportunity to present evidence, contradicting the principle that a defendant in a defamation suit must be given a fair opportunity to prove the truth of the published information."
+    },
+    "category" : "PUBLIC_INTEREST",
+    "strength" : 0.65,
+    "rationale" : "The argument highlights the importance of public scrutiny of public officials, which is a key factor in assessing the public interest of the information published.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "P8",
+      "side" : "applicant",
+      "text" : "The requirement under Russian law that the defendant prove the truthfulness of every statement, including conjectures and value judgments, disregards the European Court's jurisprudence that not all factual allegations must be substantiated with concrete proof, and that defamation laws should not be applied in a manner that unduly restricts journalistic freedom, especially when the information relates to matters of public interest."
+    },
+    "category" : "TRUTH_AND_VERIFICATION",
+    "strength" : 0.7,
+    "rationale" : "It correctly points out that not all statements in a journalistic piece need to be proven with concrete evidence, especially when the information relates to matters of public interest.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "P9",
+      "side" : "applicant",
+      "text" : "The plaintiffs' status as public figures and State officials, together with the fact that the article addressed alleged abuses in public administration, justifies a higher threshold for defamation claims under the European Court's case-law, which holds that public officials are held to a higher standard of tolerance for criticism, and the courts' failure to apply this principle constitutes a disproportionate interference with the applicant's freedom of expression."
+    },
+    "category" : "STATUS_OF_PERSON",
+    "strength" : 0.6,
+    "rationale" : "The argument emphasizes that public officials should tolerate a higher level of criticism, which aligns with the European Court's jurisprudence on defamation involving public figures.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "D7",
+      "side" : "government",
+      "text" : "The Russian Civil Code's Article 152 explicitly obliges the defendant in a defamation suit to prove the truthfulness of all information disseminated, including conjectures and value judgments. This legal framework is not inconsistent with the European Court's practice, which also requires that defamation claims be assessed within the domestic legal system."
+    },
+    "category" : "TRUTH_AND_VERIFICATION",
+    "strength" : 0.55,
+    "rationale" : "While it correctly cites Russian law, it fails to acknowledge the European Court's broader standard that not all factual allegations must be substantiated with concrete proof.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "D8",
+      "side" : "government",
+      "text" : "The trial court's reliance on the police decision to open a criminal investigation was a reasonable procedural step, as it indicated that the facts in the audit report were under official scrutiny. This provides a legitimate basis for concluding that the statements in the article were defamatory."
+    },
+    "category" : "PUBLIC_INTEREST",
+    "strength" : 0.5,
+    "rationale" : "The argument justifies the trial court's reliance on a police decision, but it does not fully consider the need for a fair opportunity to present evidence in defamation cases.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "D9",
+      "side" : "government",
+      "text" : "The plaintiffs' status as public figures and State officials does not automatically lower the threshold for defamation. While public scrutiny is important, it does not exempt the media from responsibility to publish accurate information. The courts correctly balanced the need for public accountability with the protection of reputation."
+    },
+    "category" : "STATUS_OF_PERSON",
+    "strength" : 0.55,
+    "rationale" : "It correctly notes that public officials are not automatically exempt from defamation claims, but it does not fully address the higher tolerance for criticism that the European Court expects in such cases.",
+    "duplicateOf" : null
+  } ],
+  "pruned" : { },
+  "claimStrength" : 0.7276156181504497,
+  "strengths" : {
+    "C" : 0.7276156181504497,
+    "P1" : 0.19534799999999997,
+    "P2" : 0.224552514375,
+    "P3" : 0.1269246825,
+    "D1" : 0.10800000000000004,
+    "D2" : 0.10275000000000001,
+    "D3" : 0.33945000000000003,
+    "P4" : 0.7,
+    "P5" : 0.6,
+    "P6" : 0.22499999999999998,
+    "D4" : 0.27,
+    "D5" : 0.20550000000000002,
+    "D6" : 0.14600000000000002,
+    "P7" : 0.325,
+    "P8" : 0.31499999999999995,
+    "P9" : 0.26999999999999996,
+    "D7" : 0.55,
+    "D8" : 0.5,
+    "D9" : 0.55
+  },
+  "predicted" : "violation",
+  "actual" : "violation",
+  "semantics" : "DF-QuAD",
+  "alternatives" : {
+    "df-quad" : {
+      "name" : "DF-QuAD",
+      "claimStrength" : 0.7276156181504497,
+      "leading" : "violation"
+    },
+    "quad" : {
+      "name" : "QuAD",
+      "claimStrength" : 0.7276156181504497,
+      "leading" : "violation"
+    },
+    "euler" : {
+      "name" : "Euler-based",
+      "claimStrength" : 0.7533535163783118,
+      "leading" : "violation"
+    }
+  },
+  "comparison" : {
+    "actual" : "violation",
+    "simulated" : {
+      "predicted" : "violation",
+      "claimStrength" : 0.7276156181504497,
+      "margin" : 0.22761561815044973,
+      "arguments" : {
+        "applicant" : 9,
+        "government" : 9
+      },
+      "attacks" : 22,
+      "supports" : 3,
+      "maxDepth" : 3,
+      "multiTarget" : 6,
+      "baseScoreByCategory" : {
+        "applicant" : {
+          "content_and_form" : 0.7,
+          "lawfulness_and_aim" : 0.6,
+          "public_interest" : 0.65,
+          "status_of_person" : 1.6,
+          "truth_and_verification" : 1.9999999999999998
+        },
+        "government" : {
+          "lawfulness_and_aim" : 0.9,
+          "public_interest" : 0.5,
+          "status_of_person" : 1.35,
+          "truth_and_verification" : 1.25
+        }
+      }
+    },
+    "recorded" : {
+      "predicted" : "no_violation",
+      "claimStrength" : 0.40527305131520003,
+      "margin" : -0.09472694868479997,
+      "arguments" : {
+        "applicant" : 6,
+        "government" : 7
+      },
+      "attacks" : 11,
+      "supports" : 6,
+      "maxDepth" : 2,
+      "multiTarget" : 4,
+      "baseScoreByCategory" : {
+        "applicant" : {
+          "content_and_form" : 0.6,
+          "severity_of_sanction" : 0.8,
+          "truth_and_verification" : 1.6
+        },
+        "government" : {
+          "content_and_form" : 0.7,
+          "lawfulness_and_aim" : 1.5,
+          "severity_of_sanction" : 2.5999999999999996
+        }
+      }
+    },
+    "simulatedMatchesActual" : true,
+    "simulatedMatchesRecorded" : false,
+    "leaderChangedInRounds" : [ ],
+    "settledFromRound" : 1
+  },
+  "graph" : {
+    "caseId" : "001-102358",
+    "title" : "Novaya Gazeta v Voronezhe v. Russia",
+    "claim" : "The interference with the applicant's freedom of expression violated Article 10 of the Convention.",
+    "actualOutcome" : "violation",
+    "predictedOutcome" : "violation",
+    "claimStrength" : 0.7276156181504497,
+    "arguments" : [ {
+      "id" : "P1",
+      "side" : "applicant",
+      "text" : "The Russian courts did not adequately assess the factual basis of the plaintiffs' claims, as they relied on the mere existence of a police decision to open a criminal investigation rather than examining the merits of the audit report.",
+      "category" : "truth_and_verification",
+      "strength" : 0.6,
+      "baseScore" : 0.6,
+      "finalStrength" : 0.19534799999999997,
+      "edges" : [ {
+        "from" : "P1",
+        "to" : "C",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "The argument focuses on the factual basis of the plaintiffs' claims and the adequacy of the court's assessment of the audit report. It is relevant to the central claim about interference with freedom of expression, but its strength is limited because it does not directly address the legal standard for defamation or the proportionality of the sanction."
+    }, {
+      "id" : "P2",
+      "side" : "applicant",
+      "text" : "The courts' insistence that the applicant prove the truthfulness of every statement in the article, including conjectures and value judgments, contradicts the European Court's standard that defamation claims must be proportionate and not unduly restrict freedom of expression.",
+      "category" : "content_and_form",
+      "strength" : 0.7,
+      "baseScore" : 0.7,
+      "finalStrength" : 0.224552514375,
+      "edges" : [ {
+        "from" : "P2",
+        "to" : "C",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "This argument challenges the courts' requirement to prove the truthfulness of every statement, including conjectures and value judgments. It aligns with the European Court's emphasis on proportionality in defamation cases, making it a strong point in support of the central claim."
+    }, {
+      "id" : "P3",
+      "side" : "applicant",
+      "text" : "The plaintiffs' status as public figures and State officials means that the information published about them concerning their official duties should be subject to a higher threshold for defamation, as public scrutiny is essential for accountability.",
+      "category" : "status_of_person",
+      "strength" : 0.5,
+      "baseScore" : 0.5,
+      "finalStrength" : 0.1269246825,
+      "edges" : [ {
+        "from" : "P3",
+        "to" : "C",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "The argument asserts that public figures and State officials should be subject to a higher threshold for defamation. While it acknowledges the importance of public scrutiny, its strength is reduced because it does not fully consider the balance between freedom of expression and the protection of reputation."
+    }, {
+      "id" : "D1",
+      "side" : "government",
+      "text" : "The trial court's reliance on the police decision to open a criminal investigation was not unreasonable. The police decision indicated that the facts in the audit report were under official scrutiny, providing a basis for the court to conclude that the article's statements were defamatory.",
+      "category" : "truth_and_verification",
+      "strength" : 0.4,
+      "baseScore" : 0.4,
+      "finalStrength" : 0.10800000000000004,
+      "edges" : [ {
+        "from" : "D1",
+        "to" : "P1",
+        "relation" : "attack"
+      } ],
+      "depth" : 2,
+      "rationale" : "D1 defends the court's reliance on the police decision to open a criminal investigation. While it provides a legal justification, its strength is limited because it does not address the broader issue of whether the court adequately examined the merits of the audit report."
+    }, {
+      "id" : "D2",
+      "side" : "government",
+      "text" : "The requirement to prove the truthfulness of every statement, including conjectures and value judgments, reflects the Russian Civil Code's Article 152, which obliges the defendant to substantiate the accuracy of the disseminated information. This legal framework is not inconsistent with European Court practice, which also requires defamation claims to be assessed within the domestic legal system.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.5,
+      "baseScore" : 0.5,
+      "finalStrength" : 0.10275000000000001,
+      "edges" : [ {
+        "from" : "D2",
+        "to" : "P2",
+        "relation" : "attack"
+      } ],
+      "depth" : 2,
+      "rationale" : "D2 argues that the Russian Civil Code's Article 152 requires proof of truthfulness for all statements, including conjectures and value judgments. It is a moderate strength argument because it correctly cites domestic law but does not fully engage with the European Court's proportionality standards."
+    }, {
+      "id" : "D3",
+      "side" : "government",
+      "text" : "The plaintiffs' status as public figures and State officials does not automatically lower the threshold for defamation. While public scrutiny is important, it does not exempt the media from responsibility to publish accurate information. The courts correctly balanced the need for public accountability with the protection of reputation.",
+      "category" : "status_of_person",
+      "strength" : 0.6,
+      "baseScore" : 0.6,
+      "finalStrength" : 0.33945000000000003,
+      "edges" : [ {
+        "from" : "D3",
+        "to" : "P3",
+        "relation" : "attack"
+      } ],
+      "depth" : 2,
+      "rationale" : "D3 contends that the plaintiffs' status as public figures does not automatically lower the threshold for defamation. It acknowledges the need for public accountability while emphasizing the media's responsibility to publish accurate information, making it a strong counter-argument."
+    }, {
+      "id" : "P4",
+      "side" : "applicant",
+      "text" : "The Russian courts' demand that the applicant prove the truthfulness of every statement in the article, including conjectures and value judgments, disregards the European Court's jurisprudence that not all factual allegations must be substantiated with concrete proof. The Court has repeatedly held that defamation laws should not be applied in a manner that unduly restricts journalistic freedom, especially when the information relates to matters of public interest.",
+      "category" : "truth_and_verification",
+      "strength" : 0.7,
+      "baseScore" : 0.7,
+      "finalStrength" : 0.7,
+      "edges" : [ {
+        "from" : "P4",
+        "to" : "D2",
+        "relation" : "attack"
+      } ],
+      "depth" : 3,
+      "rationale" : "The argument correctly identifies that the Russian courts' demand to prove the truthfulness of every statement, including conjectures and value judgments, goes beyond the European Court's standard that not all factual allegations must be substantiated. It highlights the need for a higher threshold for defamation claims when the information relates to matters of public interest."
+    }, {
+      "id" : "P5",
+      "side" : "applicant",
+      "text" : "The courts' reliance on the mere existence of a police decision to open a criminal investigation, without examining the factual basis of the audit report, demonstrates a failure to properly assess the factual basis of the plaintiffs' claims. This procedural shortcut undermines the applicant's right to present evidence and contradicts the principle that a defendant in a defamation suit must be given a fair opportunity to prove the truth of the published information.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.6,
+      "baseScore" : 0.6,
+      "finalStrength" : 0.6,
+      "edges" : [ {
+        "from" : "P5",
+        "to" : "D1",
+        "relation" : "attack"
+      } ],
+      "depth" : 3,
+      "rationale" : "This argument points out that the courts' reliance on a police decision to open a criminal investigation, without examining the factual basis of the audit report, undermines the applicant's right to present evidence. It correctly notes that a defendant in a defamation suit must be given a fair opportunity to prove the truth of the published information."
+    }, {
+      "id" : "P6",
+      "side" : "applicant",
+      "text" : "The plaintiffs' status as public figures and State officials, together with the fact that the article addressed alleged abuses in public administration, should have justified a higher threshold for defamation claims. In the European Court's case-law, public officials are held to a higher standard of tolerance for criticism, and the courts' failure to apply this principle constitutes a disproportionate interference with the applicant's freedom of expression.",
+      "category" : "status_of_person",
+      "strength" : 0.5,
+      "baseScore" : 0.5,
+      "finalStrength" : 0.22499999999999998,
+      "edges" : [ {
+        "from" : "P6",
+        "to" : "D3",
+        "relation" : "attack"
+      } ],
+      "depth" : 3,
+      "rationale" : "While the argument correctly notes that public officials should tolerate more criticism, it does not fully explain why the courts' failure to apply this principle constitutes a disproportionate interference. The strength is moderate because it lacks a clear legal basis for the higher threshold claim."
+    }, {
+      "id" : "D4",
+      "side" : "government",
+      "text" : "The Russian courts' reliance on the police decision to open a criminal investigation was a reasonable procedural step, as it indicated that the facts in the audit report were under official scrutiny. This provides a legitimate basis for concluding that the statements in the article were defamatory.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.4,
+      "baseScore" : 0.4,
+      "finalStrength" : 0.27,
+      "edges" : [ {
+        "from" : "D4",
+        "to" : "P1",
+        "relation" : "attack"
+      } ],
+      "depth" : 2,
+      "rationale" : "The government's argument that the police decision to open a criminal investigation was a reasonable procedural step is weak because it does not address the need for the courts to examine the factual basis of the audit report. It fails to show why this reliance was proportionate."
+    }, {
+      "id" : "D5",
+      "side" : "government",
+      "text" : "The requirement under Article 152 of the Russian Civil Code that the defendant prove the truthfulness of every statement, including conjectures and value judgments, reflects a long-standing legal principle in Russia. This requirement is not inconsistent with European Court practice, which also demands that defamation claims be assessed within the domestic legal system.",
+      "category" : "truth_and_verification",
+      "strength" : 0.3,
+      "baseScore" : 0.3,
+      "finalStrength" : 0.20550000000000002,
+      "edges" : [ {
+        "from" : "D5",
+        "to" : "P2",
+        "relation" : "attack"
+      } ],
+      "depth" : 2,
+      "rationale" : "This argument attempts to justify the Russian courts' demand to prove the truthfulness of every statement, but it does not adequately consider the European Court's jurisprudence on the need for proportionality in defamation claims. It is therefore of limited persuasive value."
+    }, {
+      "id" : "D6",
+      "side" : "government",
+      "text" : "The plaintiffs' status as public figures and State officials does not automatically lower the threshold for defamation. While public scrutiny is important, it does not exempt the media from the responsibility to publish accurate information. The courts correctly balanced the need for public accountability with the protection of reputation.",
+      "category" : "status_of_person",
+      "strength" : 0.2,
+      "baseScore" : 0.2,
+      "finalStrength" : 0.14600000000000002,
+      "edges" : [ {
+        "from" : "D6",
+        "to" : "P3",
+        "relation" : "attack"
+      } ],
+      "depth" : 2,
+      "rationale" : "The government's claim that the plaintiffs' status as public figures does not automatically lower the threshold for defamation is weak because it does not engage with the European Court's case-law on the higher standard of tolerance for criticism of public officials."
+    }, {
+      "id" : "P7",
+      "side" : "applicant",
+      "text" : "The trial court's reliance on the police decision to open a criminal investigation without assessing the factual basis of the audit report demonstrates a failure to provide the applicant with a fair opportunity to present evidence, contradicting the principle that a defendant in a defamation suit must be given a fair opportunity to prove the truth of the published information.",
+      "category" : "public_interest",
+      "strength" : 0.65,
+      "baseScore" : 0.65,
+      "finalStrength" : 0.325,
+      "edges" : [ {
+        "from" : "P7",
+        "to" : "D1",
+        "relation" : "attack"
+      }, {
+        "from" : "P7",
+        "to" : "D4",
+        "relation" : "attack"
+      } ],
+      "depth" : 3,
+      "rationale" : "The argument highlights the importance of public scrutiny of public officials, which is a key factor in assessing the public interest of the information published."
+    }, {
+      "id" : "P8",
+      "side" : "applicant",
+      "text" : "The requirement under Russian law that the defendant prove the truthfulness of every statement, including conjectures and value judgments, disregards the European Court's jurisprudence that not all factual allegations must be substantiated with concrete proof, and that defamation laws should not be applied in a manner that unduly restricts journalistic freedom, especially when the information relates to matters of public interest.",
+      "category" : "truth_and_verification",
+      "strength" : 0.7,
+      "baseScore" : 0.7,
+      "finalStrength" : 0.31499999999999995,
+      "edges" : [ {
+        "from" : "P8",
+        "to" : "D2",
+        "relation" : "attack"
+      }, {
+        "from" : "P8",
+        "to" : "D5",
+        "relation" : "attack"
+      } ],
+      "depth" : 3,
+      "rationale" : "It correctly points out that not all statements in a journalistic piece need to be proven with concrete evidence, especially when the information relates to matters of public interest."
+    }, {
+      "id" : "P9",
+      "side" : "applicant",
+      "text" : "The plaintiffs' status as public figures and State officials, together with the fact that the article addressed alleged abuses in public administration, justifies a higher threshold for defamation claims under the European Court's case-law, which holds that public officials are held to a higher standard of tolerance for criticism, and the courts' failure to apply this principle constitutes a disproportionate interference with the applicant's freedom of expression.",
+      "category" : "status_of_person",
+      "strength" : 0.6,
+      "baseScore" : 0.6,
+      "finalStrength" : 0.26999999999999996,
+      "edges" : [ {
+        "from" : "P9",
+        "to" : "D3",
+        "relation" : "attack"
+      }, {
+        "from" : "P9",
+        "to" : "D6",
+        "relation" : "attack"
+      } ],
+      "depth" : 3,
+      "rationale" : "The argument emphasizes that public officials should tolerate a higher level of criticism, which aligns with the European Court's jurisprudence on defamation involving public figures."
+    }, {
+      "id" : "D7",
+      "side" : "government",
+      "text" : "The Russian Civil Code's Article 152 explicitly obliges the defendant in a defamation suit to prove the truthfulness of all information disseminated, including conjectures and value judgments. This legal framework is not inconsistent with the European Court's practice, which also requires that defamation claims be assessed within the domestic legal system.",
+      "category" : "truth_and_verification",
+      "strength" : 0.55,
+      "baseScore" : 0.55,
+      "finalStrength" : 0.55,
+      "edges" : [ {
+        "from" : "D7",
+        "to" : "P2",
+        "relation" : "attack"
+      }, {
+        "from" : "D7",
+        "to" : "P8",
+        "relation" : "attack"
+      } ],
+      "depth" : 2,
+      "rationale" : "While it correctly cites Russian law, it fails to acknowledge the European Court's broader standard that not all factual allegations must be substantiated with concrete proof."
+    }, {
+      "id" : "D8",
+      "side" : "government",
+      "text" : "The trial court's reliance on the police decision to open a criminal investigation was a reasonable procedural step, as it indicated that the facts in the audit report were under official scrutiny. This provides a legitimate basis for concluding that the statements in the article were defamatory.",
+      "category" : "public_interest",
+      "strength" : 0.5,
+      "baseScore" : 0.5,
+      "finalStrength" : 0.5,
+      "edges" : [ {
+        "from" : "D8",
+        "to" : "P1",
+        "relation" : "attack"
+      }, {
+        "from" : "D8",
+        "to" : "P7",
+        "relation" : "attack"
+      } ],
+      "depth" : 2,
+      "rationale" : "The argument justifies the trial court's reliance on a police decision, but it does not fully consider the need for a fair opportunity to present evidence in defamation cases."
+    }, {
+      "id" : "D9",
+      "side" : "government",
+      "text" : "The plaintiffs' status as public figures and State officials does not automatically lower the threshold for defamation. While public scrutiny is important, it does not exempt the media from responsibility to publish accurate information. The courts correctly balanced the need for public accountability with the protection of reputation.",
+      "category" : "status_of_person",
+      "strength" : 0.55,
+      "baseScore" : 0.55,
+      "finalStrength" : 0.55,
+      "edges" : [ {
+        "from" : "D9",
+        "to" : "P3",
+        "relation" : "attack"
+      }, {
+        "from" : "D9",
+        "to" : "P6",
+        "relation" : "attack"
+      }, {
+        "from" : "D9",
+        "to" : "P9",
+        "relation" : "attack"
+      } ],
+      "depth" : 2,
+      "rationale" : "It correctly notes that public officials are not automatically exempt from defamation claims, but it does not fully address the higher tolerance for criticism that the European Court expects in such cases."
+    } ],
+    "pruned" : [ ]
+  }
+}

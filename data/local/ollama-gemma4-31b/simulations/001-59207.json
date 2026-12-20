@@ -1,0 +1,1233 @@
+{
+  "caseId" : "001-59207",
+  "title" : "Tammer v. Estonia",
+  "rounds" : 3,
+  "maxArguments" : 3,
+  "events" : [ {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P1",
+    "text" : "The applicant was acting in his capacity as a journalist, contributing to a debate of general public interest regarding the conduct of a high-ranking political figure's close associate and former government counsellor.",
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "C",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P2",
+    "text" : "The contested expressions were value judgments based on a sufficient factual basis, namely the victim's own admissions in her memoirs regarding her relationship with Mr Savisaar and her child's upbringing.",
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "C",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P3",
+    "text" : "The use of criminal sanctions to punish a journalist for value judgments is disproportionate and creates a chilling effect on the press, especially when the expressions were not indecent or vulgar.",
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "C",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D1",
+    "text" : "The interference was prescribed by Article 130 of the Criminal Code and pursued the legitimate aim of protecting the reputation and dignity of Ms Laanaru.",
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "C",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "P1",
+    "category" : "public_interest",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "rationale" : "The applicant's role as a journalist and the victim's role as a former government counsellor and partner of a Prime Minister make the publication relevant to public interest, though the personal nature of the comments slightly mitigates this.",
+    "strengths" : {
+      "C" : 0.8,
+      "P1" : 0.6
+    },
+    "claimStrength" : 0.8,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "P2",
+    "category" : "truth_and_verification",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "rationale" : "Under ECtHR case-law, value judgments are protected if they have a sufficient factual basis; the fact that the victim admitted these points in her own memoirs provides a strong basis for the judgments.",
+    "strengths" : {
+      "C" : 0.94,
+      "P1" : 0.6,
+      "P2" : 0.7
+    },
+    "claimStrength" : 0.94,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "P3",
+    "category" : "severity_of_sanction",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "rationale" : "The use of criminal law (conviction and fine) for non-vulgar value judgments is generally viewed by the Court as disproportionate and likely to produce a chilling effect on press freedom.",
+    "strengths" : {
+      "C" : 0.988,
+      "P1" : 0.6,
+      "P2" : 0.7,
+      "P3" : 0.8
+    },
+    "claimStrength" : 0.988,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "D1",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "rationale" : "The interference has a clear legal basis in the Criminal Code and the protection of reputation is a recognized legitimate aim, but this is a threshold argument that does not address proportionality.",
+    "strengths" : {
+      "C" : 0.738,
+      "P1" : 0.6,
+      "P2" : 0.7,
+      "P3" : 0.8,
+      "D1" : 0.5
+    },
+    "claimStrength" : 0.738,
+    "leading" : "violation"
+  }, {
+    "type" : "link",
+    "round" : 2,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P2",
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "D1",
+      "relation" : "attack"
+    } ],
+    "strengths" : {
+      "C" : 0.913,
+      "P1" : 0.6,
+      "P2" : 0.7,
+      "P3" : 0.8,
+      "D1" : 0.15000000000000002
+    },
+    "claimStrength" : 0.913,
+    "leading" : "violation"
+  }, {
+    "type" : "link",
+    "round" : 2,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P1",
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "D1",
+      "relation" : "attack"
+    } ],
+    "strengths" : {
+      "C" : 0.958,
+      "P1" : 0.6,
+      "P2" : 0.7,
+      "P3" : 0.8,
+      "D1" : 0.06000000000000005
+    },
+    "claimStrength" : 0.958,
+    "leading" : "violation"
+  }, {
+    "type" : "link",
+    "round" : 2,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P3",
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "D1",
+      "relation" : "attack"
+    } ],
+    "strengths" : {
+      "C" : 0.982,
+      "P1" : 0.6,
+      "P2" : 0.7,
+      "P3" : 0.8,
+      "D1" : 0.01200000000000001
+    },
+    "claimStrength" : 0.982,
+    "leading" : "violation"
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D2",
+    "text" : "The domestic courts correctly determined that the expressions 'abielulõhkuja' and 'rongaema' went beyond mere value judgments on a matter of public interest and constituted an improper, degrading form of expression that attacked the victim's human dignity.",
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "P1",
+      "relation" : "attack"
+    }, {
+      "from" : "D2",
+      "to" : "P2",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D3",
+    "text" : "While the victim was associated with a politician, she remained a private individual in this context, and the press's interest in her does not grant a license to use abusive language that degrades her dignity.",
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "P1",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D4",
+    "text" : "The sanction imposed was proportionate, consisting of a modest fine, and the applicant's refusal to offer an apology—which the victim was willing to accept—demonstrated a direct intent to insult rather than a desire to inform the public.",
+    "edges" : [ {
+      "from" : "D4",
+      "to" : "P3",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "D2",
+    "category" : "content_and_form",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "rationale" : "The Court distinguishes between value judgments based on facts and those that are purely insulting or degrading. The argument that the form was 'improper' is a central pillar of the domestic ruling and a key factor in the Article 10 proportionality test.",
+    "strengths" : {
+      "C" : 0.9179200000000001,
+      "P1" : 0.24,
+      "P2" : 0.27999999999999997,
+      "P3" : 0.8,
+      "D1" : 0.05471999999999999,
+      "D2" : 0.6
+    },
+    "claimStrength" : 0.9179200000000001,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "D3",
+    "category" : "status_of_person",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "rationale" : "The status of the person (public figure vs. private individual) is highly relevant, but the victim's role as a government counsellor and political party editor suggests she had a degree of public visibility, making the 'private individual' claim contestable.",
+    "strengths" : {
+      "C" : 0.907552,
+      "P1" : 0.14400000000000002,
+      "P2" : 0.27999999999999997,
+      "P3" : 0.8,
+      "D1" : 0.061631999999999965,
+      "D2" : 0.6,
+      "D3" : 0.4
+    },
+    "claimStrength" : 0.907552,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "D4",
+    "category" : "severity_of_sanction",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "rationale" : "The nature of the sanction (fine) and the applicant's conduct (refusal to apologize) are relevant to the proportionality of the interference and the assessment of intent, though criminal sanctions generally carry a higher risk of a 'chilling effect'.",
+    "strengths" : {
+      "C" : 0.722656,
+      "P1" : 0.14400000000000002,
+      "P2" : 0.27999999999999997,
+      "P3" : 0.4,
+      "D1" : 0.18489600000000006,
+      "D2" : 0.6,
+      "D3" : 0.4,
+      "D4" : 0.5
+    },
+    "claimStrength" : 0.722656,
+    "leading" : "violation"
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P4",
+    "text" : "Ms Laanaru's status as a former government counsellor and political activist, combined with her public statement taking responsibility for the tape recordings, makes her a public figure who must tolerate a higher degree of criticism than a private individual.",
+    "edges" : [ {
+      "from" : "P4",
+      "to" : "D3",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P5",
+    "text" : "The domestic courts' finding that the form was 'improper' is contradictory, as the expert opinion explicitly stated the words were not linguistically improper, merely negative value judgments.",
+    "edges" : [ {
+      "from" : "P5",
+      "to" : "D2",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P6",
+    "text" : "The use of criminal law to punish a journalist for a value judgment is inherently disproportionate, regardless of the fine's amount, as it stigmatizes the journalist and suppresses the press's role as a public watchdog.",
+    "edges" : [ {
+      "from" : "P6",
+      "to" : "D4",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D5",
+    "text" : "The domestic courts clarified that the 'improper form' prohibited by Article 130 does not require linguistic vulgarity, but encompasses the use of figurative expressions that are grossly degrading to human dignity, thus resolving any perceived contradiction with the expert opinion.",
+    "edges" : [ {
+      "from" : "D5",
+      "to" : "P5",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D6",
+    "text" : "The applicant's role as a public watchdog does not justify the use of language that attacks the core of a person's human dignity, as the right to freedom of expression does not encompass a right to insult or degrade individuals, regardless of their public or private status.",
+    "edges" : [ {
+      "from" : "D6",
+      "to" : "P1",
+      "relation" : "attack"
+    }, {
+      "from" : "D6",
+      "to" : "P4",
+      "relation" : "attack"
+    }, {
+      "from" : "D6",
+      "to" : "P6",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D7",
+    "text" : "The criminal sanction was a necessary and proportionate response because the applicant's refusal to apologize, despite the victim's willingness to accept one, confirmed that the purpose of the publication was not to contribute to a public debate but to intentionally insult the victim.",
+    "edges" : [ {
+      "from" : "D7",
+      "to" : "P3",
+      "relation" : "attack"
+    }, {
+      "from" : "D7",
+      "to" : "P6",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "P4",
+    "category" : "status_of_person",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "rationale" : "The victim's role as a government counsellor and her public admission of responsibility for the recordings strongly suggest she is a public figure, which under ECtHR case-law means she must tolerate more criticism.",
+    "strengths" : {
+      "C" : 0.7444288,
+      "P1" : 0.21120000000000005,
+      "P2" : 0.27999999999999997,
+      "P3" : 0.4,
+      "D1" : 0.1703808,
+      "D2" : 0.6,
+      "D3" : 0.12000000000000005,
+      "D4" : 0.5,
+      "P4" : 0.7
+    },
+    "claimStrength" : 0.7444288,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "P5",
+    "category" : "content_and_form",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "rationale" : "Points out a logical tension between the linguistic expert's finding (not improper) and the court's legal finding (improper), which is a relevant point regarding the predictability of the law.",
+    "strengths" : {
+      "C" : 0.8739095680000001,
+      "P1" : 0.40127999999999997,
+      "P2" : 0.532,
+      "P3" : 0.4,
+      "D1" : 0.08406028799999993,
+      "D2" : 0.24,
+      "D3" : 0.12000000000000005,
+      "D4" : 0.5,
+      "P4" : 0.7,
+      "P5" : 0.6
+    },
+    "claimStrength" : 0.8739095680000001,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "P6",
+    "category" : "severity_of_sanction",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "rationale" : "The use of criminal law to punish value judgments is a classic 'chilling effect' argument that the Court views with high scrutiny, regardless of the fine's size.",
+    "strengths" : {
+      "C" : 0.9411577983999999,
+      "P1" : 0.40127999999999997,
+      "P2" : 0.532,
+      "P3" : 0.7200000000000001,
+      "D1" : 0.03922813440000006,
+      "D2" : 0.24,
+      "D3" : 0.12000000000000005,
+      "D4" : 0.09999999999999998,
+      "P4" : 0.7,
+      "P5" : 0.6,
+      "P6" : 0.8
+    },
+    "claimStrength" : 0.9411577983999999,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "D5",
+    "category" : "content_and_form",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "rationale" : "Provides a legal interpretation to resolve the contradiction in P5, but the distinction between 'linguistically improper' and 'legally improper' can be seen as subjective.",
+    "strengths" : {
+      "C" : 0.9134603776000001,
+      "P1" : 0.30623999999999996,
+      "P2" : 0.40599999999999997,
+      "P3" : 0.7200000000000001,
+      "D1" : 0.05769308159999992,
+      "D2" : 0.42,
+      "D3" : 0.12000000000000005,
+      "D4" : 0.09999999999999998,
+      "P4" : 0.7,
+      "P5" : 0.3,
+      "P6" : 0.8,
+      "D5" : 0.5
+    },
+    "claimStrength" : 0.9134603776000001,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "D6",
+    "category" : "content_and_form",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "rationale" : "While the Court protects dignity, it generally holds that public figures must tolerate even provocative or offensive language, provided there is a factual basis.",
+    "strengths" : {
+      "C" : 0.8473833842176,
+      "P1" : 0.16035839999999996,
+      "P2" : 0.40599999999999997,
+      "P3" : 0.5920000000000001,
+      "D1" : 0.10174441052159999,
+      "D2" : 0.42,
+      "D3" : 0.232,
+      "D4" : 0.26,
+      "P4" : 0.42,
+      "P5" : 0.3,
+      "P6" : 0.48,
+      "D5" : 0.5,
+      "D6" : 0.4
+    },
+    "claimStrength" : 0.8473833842176,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "D7",
+    "category" : "severity_of_sanction",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "rationale" : "The refusal to apologize may show intent, but it rarely justifies the use of criminal sanctions for a journalist expressing a value judgment on a public figure.",
+    "strengths" : {
+      "C" : 0.7658681564938241,
+      "P1" : 0.16035839999999996,
+      "P2" : 0.40599999999999997,
+      "P3" : 0.37408000000000013,
+      "D1" : 0.15608789567078396,
+      "D2" : 0.42,
+      "D3" : 0.232,
+      "D4" : 0.33199999999999996,
+      "P4" : 0.42,
+      "P5" : 0.3,
+      "P6" : 0.3360000000000001,
+      "D5" : 0.5,
+      "D6" : 0.4,
+      "D7" : 0.3
+    },
+    "claimStrength" : 0.7658681564938241,
+    "leading" : "violation"
+  }, {
+    "type" : "verdict",
+    "claimStrength" : 0.7658681564938241,
+    "strengths" : {
+      "C" : 0.7658681564938241,
+      "P1" : 0.16035839999999996,
+      "P2" : 0.40599999999999997,
+      "P3" : 0.37408000000000013,
+      "D1" : 0.15608789567078396,
+      "D2" : 0.42,
+      "D3" : 0.232,
+      "D4" : 0.33199999999999996,
+      "P4" : 0.42,
+      "P5" : 0.3,
+      "P6" : 0.3360000000000001,
+      "D5" : 0.5,
+      "D6" : 0.4,
+      "D7" : 0.3
+    },
+    "predicted" : "violation",
+    "actual" : "no_violation",
+    "semantics" : "DF-QuAD",
+    "alternatives" : {
+      "df-quad" : {
+        "name" : "DF-QuAD",
+        "claimStrength" : 0.7658681564938241,
+        "leading" : "violation"
+      },
+      "quad" : {
+        "name" : "QuAD",
+        "claimStrength" : 0.632934078246912,
+        "leading" : "violation"
+      },
+      "euler" : {
+        "name" : "Euler-based",
+        "claimStrength" : 0.7736614224799288,
+        "leading" : "violation"
+      }
+    }
+  } ],
+  "transcript" : [ {
+    "round" : 1,
+    "argumentId" : "P1",
+    "side" : "applicant",
+    "text" : "The applicant was acting in his capacity as a journalist, contributing to a debate of general public interest regarding the conduct of a high-ranking political figure's close associate and former government counsellor.",
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "C",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "P2",
+    "side" : "applicant",
+    "text" : "The contested expressions were value judgments based on a sufficient factual basis, namely the victim's own admissions in her memoirs regarding her relationship with Mr Savisaar and her child's upbringing.",
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "C",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "P3",
+    "side" : "applicant",
+    "text" : "The use of criminal sanctions to punish a journalist for value judgments is disproportionate and creates a chilling effect on the press, especially when the expressions were not indecent or vulgar.",
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "C",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "D1",
+    "side" : "government",
+    "text" : "The interference was prescribed by Article 130 of the Criminal Code and pursued the legitimate aim of protecting the reputation and dignity of Ms Laanaru.",
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "C",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "P2",
+    "side" : "applicant",
+    "text" : "The contested expressions were value judgments based on a sufficient factual basis, namely the victim's own admissions in her memoirs regarding her relationship with Mr Savisaar and her child's upbringing.",
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "D1",
+      "relation" : "attack"
+    } ],
+    "reuse" : true,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "P1",
+    "side" : "applicant",
+    "text" : "The applicant was acting in his capacity as a journalist, contributing to a debate of general public interest regarding the conduct of a high-ranking political figure's close associate and former government counsellor.",
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "D1",
+      "relation" : "attack"
+    } ],
+    "reuse" : true,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "P3",
+    "side" : "applicant",
+    "text" : "The use of criminal sanctions to punish a journalist for value judgments is disproportionate and creates a chilling effect on the press, especially when the expressions were not indecent or vulgar.",
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "D1",
+      "relation" : "attack"
+    } ],
+    "reuse" : true,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "D2",
+    "side" : "government",
+    "text" : "The domestic courts correctly determined that the expressions 'abielulõhkuja' and 'rongaema' went beyond mere value judgments on a matter of public interest and constituted an improper, degrading form of expression that attacked the victim's human dignity.",
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "P1",
+      "relation" : "attack"
+    }, {
+      "from" : "D2",
+      "to" : "P2",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "D3",
+    "side" : "government",
+    "text" : "While the victim was associated with a politician, she remained a private individual in this context, and the press's interest in her does not grant a license to use abusive language that degrades her dignity.",
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "P1",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "D4",
+    "side" : "government",
+    "text" : "The sanction imposed was proportionate, consisting of a modest fine, and the applicant's refusal to offer an apology—which the victim was willing to accept—demonstrated a direct intent to insult rather than a desire to inform the public.",
+    "edges" : [ {
+      "from" : "D4",
+      "to" : "P3",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "P4",
+    "side" : "applicant",
+    "text" : "Ms Laanaru's status as a former government counsellor and political activist, combined with her public statement taking responsibility for the tape recordings, makes her a public figure who must tolerate a higher degree of criticism than a private individual.",
+    "edges" : [ {
+      "from" : "P4",
+      "to" : "D3",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "P5",
+    "side" : "applicant",
+    "text" : "The domestic courts' finding that the form was 'improper' is contradictory, as the expert opinion explicitly stated the words were not linguistically improper, merely negative value judgments.",
+    "edges" : [ {
+      "from" : "P5",
+      "to" : "D2",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "P6",
+    "side" : "applicant",
+    "text" : "The use of criminal law to punish a journalist for a value judgment is inherently disproportionate, regardless of the fine's amount, as it stigmatizes the journalist and suppresses the press's role as a public watchdog.",
+    "edges" : [ {
+      "from" : "P6",
+      "to" : "D4",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "D5",
+    "side" : "government",
+    "text" : "The domestic courts clarified that the 'improper form' prohibited by Article 130 does not require linguistic vulgarity, but encompasses the use of figurative expressions that are grossly degrading to human dignity, thus resolving any perceived contradiction with the expert opinion.",
+    "edges" : [ {
+      "from" : "D5",
+      "to" : "P5",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "D6",
+    "side" : "government",
+    "text" : "The applicant's role as a public watchdog does not justify the use of language that attacks the core of a person's human dignity, as the right to freedom of expression does not encompass a right to insult or degrade individuals, regardless of their public or private status.",
+    "edges" : [ {
+      "from" : "D6",
+      "to" : "P1",
+      "relation" : "attack"
+    }, {
+      "from" : "D6",
+      "to" : "P4",
+      "relation" : "attack"
+    }, {
+      "from" : "D6",
+      "to" : "P6",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "D7",
+    "side" : "government",
+    "text" : "The criminal sanction was a necessary and proportionate response because the applicant's refusal to apologize, despite the victim's willingness to accept one, confirmed that the purpose of the publication was not to contribute to a public debate but to intentionally insult the victim.",
+    "edges" : [ {
+      "from" : "D7",
+      "to" : "P3",
+      "relation" : "attack"
+    }, {
+      "from" : "D7",
+      "to" : "P6",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  } ],
+  "timeline" : [ {
+    "round" : 1,
+    "arguments" : 4,
+    "claimStrength" : 0.738,
+    "leading" : "violation"
+  }, {
+    "round" : 2,
+    "arguments" : 7,
+    "claimStrength" : 0.722656,
+    "leading" : "violation"
+  }, {
+    "round" : 3,
+    "arguments" : 13,
+    "claimStrength" : 0.7658681564938241,
+    "leading" : "violation"
+  } ],
+  "assessment" : [ {
+    "argument" : {
+      "id" : "P1",
+      "side" : "applicant",
+      "text" : "The applicant was acting in his capacity as a journalist, contributing to a debate of general public interest regarding the conduct of a high-ranking political figure's close associate and former government counsellor."
+    },
+    "category" : "PUBLIC_INTEREST",
+    "strength" : 0.6,
+    "rationale" : "The applicant's role as a journalist and the victim's role as a former government counsellor and partner of a Prime Minister make the publication relevant to public interest, though the personal nature of the comments slightly mitigates this.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "P2",
+      "side" : "applicant",
+      "text" : "The contested expressions were value judgments based on a sufficient factual basis, namely the victim's own admissions in her memoirs regarding her relationship with Mr Savisaar and her child's upbringing."
+    },
+    "category" : "TRUTH_AND_VERIFICATION",
+    "strength" : 0.7,
+    "rationale" : "Under ECtHR case-law, value judgments are protected if they have a sufficient factual basis; the fact that the victim admitted these points in her own memoirs provides a strong basis for the judgments.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "P3",
+      "side" : "applicant",
+      "text" : "The use of criminal sanctions to punish a journalist for value judgments is disproportionate and creates a chilling effect on the press, especially when the expressions were not indecent or vulgar."
+    },
+    "category" : "SEVERITY_OF_SANCTION",
+    "strength" : 0.8,
+    "rationale" : "The use of criminal law (conviction and fine) for non-vulgar value judgments is generally viewed by the Court as disproportionate and likely to produce a chilling effect on press freedom.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "D1",
+      "side" : "government",
+      "text" : "The interference was prescribed by Article 130 of the Criminal Code and pursued the legitimate aim of protecting the reputation and dignity of Ms Laanaru."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.5,
+    "rationale" : "The interference has a clear legal basis in the Criminal Code and the protection of reputation is a recognized legitimate aim, but this is a threshold argument that does not address proportionality.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "D2",
+      "side" : "government",
+      "text" : "The domestic courts correctly determined that the expressions 'abielulõhkuja' and 'rongaema' went beyond mere value judgments on a matter of public interest and constituted an improper, degrading form of expression that attacked the victim's human dignity."
+    },
+    "category" : "CONTENT_AND_FORM",
+    "strength" : 0.6,
+    "rationale" : "The Court distinguishes between value judgments based on facts and those that are purely insulting or degrading. The argument that the form was 'improper' is a central pillar of the domestic ruling and a key factor in the Article 10 proportionality test.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "D3",
+      "side" : "government",
+      "text" : "While the victim was associated with a politician, she remained a private individual in this context, and the press's interest in her does not grant a license to use abusive language that degrades her dignity."
+    },
+    "category" : "STATUS_OF_PERSON",
+    "strength" : 0.4,
+    "rationale" : "The status of the person (public figure vs. private individual) is highly relevant, but the victim's role as a government counsellor and political party editor suggests she had a degree of public visibility, making the 'private individual' claim contestable.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "D4",
+      "side" : "government",
+      "text" : "The sanction imposed was proportionate, consisting of a modest fine, and the applicant's refusal to offer an apology—which the victim was willing to accept—demonstrated a direct intent to insult rather than a desire to inform the public."
+    },
+    "category" : "SEVERITY_OF_SANCTION",
+    "strength" : 0.5,
+    "rationale" : "The nature of the sanction (fine) and the applicant's conduct (refusal to apologize) are relevant to the proportionality of the interference and the assessment of intent, though criminal sanctions generally carry a higher risk of a 'chilling effect'.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "P4",
+      "side" : "applicant",
+      "text" : "Ms Laanaru's status as a former government counsellor and political activist, combined with her public statement taking responsibility for the tape recordings, makes her a public figure who must tolerate a higher degree of criticism than a private individual."
+    },
+    "category" : "STATUS_OF_PERSON",
+    "strength" : 0.7,
+    "rationale" : "The victim's role as a government counsellor and her public admission of responsibility for the recordings strongly suggest she is a public figure, which under ECtHR case-law means she must tolerate more criticism.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "P5",
+      "side" : "applicant",
+      "text" : "The domestic courts' finding that the form was 'improper' is contradictory, as the expert opinion explicitly stated the words were not linguistically improper, merely negative value judgments."
+    },
+    "category" : "CONTENT_AND_FORM",
+    "strength" : 0.6,
+    "rationale" : "Points out a logical tension between the linguistic expert's finding (not improper) and the court's legal finding (improper), which is a relevant point regarding the predictability of the law.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "P6",
+      "side" : "applicant",
+      "text" : "The use of criminal law to punish a journalist for a value judgment is inherently disproportionate, regardless of the fine's amount, as it stigmatizes the journalist and suppresses the press's role as a public watchdog."
+    },
+    "category" : "SEVERITY_OF_SANCTION",
+    "strength" : 0.8,
+    "rationale" : "The use of criminal law to punish value judgments is a classic 'chilling effect' argument that the Court views with high scrutiny, regardless of the fine's size.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "D5",
+      "side" : "government",
+      "text" : "The domestic courts clarified that the 'improper form' prohibited by Article 130 does not require linguistic vulgarity, but encompasses the use of figurative expressions that are grossly degrading to human dignity, thus resolving any perceived contradiction with the expert opinion."
+    },
+    "category" : "CONTENT_AND_FORM",
+    "strength" : 0.5,
+    "rationale" : "Provides a legal interpretation to resolve the contradiction in P5, but the distinction between 'linguistically improper' and 'legally improper' can be seen as subjective.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "D6",
+      "side" : "government",
+      "text" : "The applicant's role as a public watchdog does not justify the use of language that attacks the core of a person's human dignity, as the right to freedom of expression does not encompass a right to insult or degrade individuals, regardless of their public or private status."
+    },
+    "category" : "CONTENT_AND_FORM",
+    "strength" : 0.4,
+    "rationale" : "While the Court protects dignity, it generally holds that public figures must tolerate even provocative or offensive language, provided there is a factual basis.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "D7",
+      "side" : "government",
+      "text" : "The criminal sanction was a necessary and proportionate response because the applicant's refusal to apologize, despite the victim's willingness to accept one, confirmed that the purpose of the publication was not to contribute to a public debate but to intentionally insult the victim."
+    },
+    "category" : "SEVERITY_OF_SANCTION",
+    "strength" : 0.3,
+    "rationale" : "The refusal to apologize may show intent, but it rarely justifies the use of criminal sanctions for a journalist expressing a value judgment on a public figure.",
+    "duplicateOf" : null
+  } ],
+  "pruned" : { },
+  "claimStrength" : 0.7658681564938241,
+  "strengths" : {
+    "C" : 0.7658681564938241,
+    "P1" : 0.16035839999999996,
+    "P2" : 0.40599999999999997,
+    "P3" : 0.37408000000000013,
+    "D1" : 0.15608789567078396,
+    "D2" : 0.42,
+    "D3" : 0.232,
+    "D4" : 0.33199999999999996,
+    "P4" : 0.42,
+    "P5" : 0.3,
+    "P6" : 0.3360000000000001,
+    "D5" : 0.5,
+    "D6" : 0.4,
+    "D7" : 0.3
+  },
+  "predicted" : "violation",
+  "actual" : "no_violation",
+  "semantics" : "DF-QuAD",
+  "alternatives" : {
+    "df-quad" : {
+      "name" : "DF-QuAD",
+      "claimStrength" : 0.7658681564938241,
+      "leading" : "violation"
+    },
+    "quad" : {
+      "name" : "QuAD",
+      "claimStrength" : 0.632934078246912,
+      "leading" : "violation"
+    },
+    "euler" : {
+      "name" : "Euler-based",
+      "claimStrength" : 0.7736614224799288,
+      "leading" : "violation"
+    }
+  },
+  "comparison" : {
+    "actual" : "no_violation",
+    "simulated" : {
+      "predicted" : "violation",
+      "claimStrength" : 0.7658681564938241,
+      "margin" : 0.2658681564938241,
+      "arguments" : {
+        "applicant" : 6,
+        "government" : 7
+      },
+      "attacks" : 17,
+      "supports" : 3,
+      "maxDepth" : 4,
+      "multiTarget" : 6,
+      "baseScoreByCategory" : {
+        "applicant" : {
+          "content_and_form" : 0.6,
+          "public_interest" : 0.6,
+          "severity_of_sanction" : 1.6,
+          "status_of_person" : 0.7,
+          "truth_and_verification" : 0.7
+        },
+        "government" : {
+          "content_and_form" : 1.5,
+          "lawfulness_and_aim" : 0.5,
+          "severity_of_sanction" : 0.8,
+          "status_of_person" : 0.4
+        }
+      }
+    },
+    "recorded" : {
+      "predicted" : "no_violation",
+      "claimStrength" : 0.3806295055999999,
+      "margin" : -0.11937049440000008,
+      "arguments" : {
+        "applicant" : 12,
+        "government" : 13
+      },
+      "attacks" : 22,
+      "supports" : 5,
+      "maxDepth" : 4,
+      "multiTarget" : 2,
+      "baseScoreByCategory" : {
+        "applicant" : {
+          "content_and_form" : 1.0,
+          "lawfulness_and_aim" : 0.3,
+          "prior_conduct" : 0.6,
+          "public_interest" : 0.7,
+          "severity_of_sanction" : 1.7999999999999998,
+          "status_of_person" : 0.7,
+          "truth_and_verification" : 1.4
+        },
+        "government" : {
+          "content_and_form" : 2.1,
+          "lawfulness_and_aim" : 1.2999999999999998,
+          "other" : 0.5,
+          "prior_conduct" : 0.6,
+          "public_interest" : 0.6,
+          "severity_of_sanction" : 1.5,
+          "status_of_person" : 0.5
+        }
+      }
+    },
+    "simulatedMatchesActual" : false,
+    "simulatedMatchesRecorded" : false,
+    "leaderChangedInRounds" : [ ],
+    "settledFromRound" : 1
+  },
+  "graph" : {
+    "caseId" : "001-59207",
+    "title" : "Tammer v. Estonia",
+    "claim" : "The interference with the applicant's freedom of expression violated Article 10 of the Convention.",
+    "actualOutcome" : "no_violation",
+    "predictedOutcome" : "violation",
+    "claimStrength" : 0.7658681564938241,
+    "arguments" : [ {
+      "id" : "P1",
+      "side" : "applicant",
+      "text" : "The applicant was acting in his capacity as a journalist, contributing to a debate of general public interest regarding the conduct of a high-ranking political figure's close associate and former government counsellor.",
+      "category" : "public_interest",
+      "strength" : 0.6,
+      "baseScore" : 0.6,
+      "finalStrength" : 0.16035839999999996,
+      "edges" : [ {
+        "from" : "P1",
+        "to" : "C",
+        "relation" : "support"
+      }, {
+        "from" : "P1",
+        "to" : "D1",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "The applicant's role as a journalist and the victim's role as a former government counsellor and partner of a Prime Minister make the publication relevant to public interest, though the personal nature of the comments slightly mitigates this."
+    }, {
+      "id" : "P2",
+      "side" : "applicant",
+      "text" : "The contested expressions were value judgments based on a sufficient factual basis, namely the victim's own admissions in her memoirs regarding her relationship with Mr Savisaar and her child's upbringing.",
+      "category" : "truth_and_verification",
+      "strength" : 0.7,
+      "baseScore" : 0.7,
+      "finalStrength" : 0.40599999999999997,
+      "edges" : [ {
+        "from" : "P2",
+        "to" : "C",
+        "relation" : "support"
+      }, {
+        "from" : "P2",
+        "to" : "D1",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "Under ECtHR case-law, value judgments are protected if they have a sufficient factual basis; the fact that the victim admitted these points in her own memoirs provides a strong basis for the judgments."
+    }, {
+      "id" : "P3",
+      "side" : "applicant",
+      "text" : "The use of criminal sanctions to punish a journalist for value judgments is disproportionate and creates a chilling effect on the press, especially when the expressions were not indecent or vulgar.",
+      "category" : "severity_of_sanction",
+      "strength" : 0.8,
+      "baseScore" : 0.8,
+      "finalStrength" : 0.37408000000000013,
+      "edges" : [ {
+        "from" : "P3",
+        "to" : "C",
+        "relation" : "support"
+      }, {
+        "from" : "P3",
+        "to" : "D1",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "The use of criminal law (conviction and fine) for non-vulgar value judgments is generally viewed by the Court as disproportionate and likely to produce a chilling effect on press freedom."
+    }, {
+      "id" : "D1",
+      "side" : "government",
+      "text" : "The interference was prescribed by Article 130 of the Criminal Code and pursued the legitimate aim of protecting the reputation and dignity of Ms Laanaru.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.5,
+      "baseScore" : 0.5,
+      "finalStrength" : 0.15608789567078396,
+      "edges" : [ {
+        "from" : "D1",
+        "to" : "C",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "The interference has a clear legal basis in the Criminal Code and the protection of reputation is a recognized legitimate aim, but this is a threshold argument that does not address proportionality."
+    }, {
+      "id" : "D2",
+      "side" : "government",
+      "text" : "The domestic courts correctly determined that the expressions 'abielulõhkuja' and 'rongaema' went beyond mere value judgments on a matter of public interest and constituted an improper, degrading form of expression that attacked the victim's human dignity.",
+      "category" : "content_and_form",
+      "strength" : 0.6,
+      "baseScore" : 0.6,
+      "finalStrength" : 0.42,
+      "edges" : [ {
+        "from" : "D2",
+        "to" : "P1",
+        "relation" : "attack"
+      }, {
+        "from" : "D2",
+        "to" : "P2",
+        "relation" : "attack"
+      } ],
+      "depth" : 2,
+      "rationale" : "The Court distinguishes between value judgments based on facts and those that are purely insulting or degrading. The argument that the form was 'improper' is a central pillar of the domestic ruling and a key factor in the Article 10 proportionality test."
+    }, {
+      "id" : "D3",
+      "side" : "government",
+      "text" : "While the victim was associated with a politician, she remained a private individual in this context, and the press's interest in her does not grant a license to use abusive language that degrades her dignity.",
+      "category" : "status_of_person",
+      "strength" : 0.4,
+      "baseScore" : 0.4,
+      "finalStrength" : 0.232,
+      "edges" : [ {
+        "from" : "D3",
+        "to" : "P1",
+        "relation" : "attack"
+      } ],
+      "depth" : 2,
+      "rationale" : "The status of the person (public figure vs. private individual) is highly relevant, but the victim's role as a government counsellor and political party editor suggests she had a degree of public visibility, making the 'private individual' claim contestable."
+    }, {
+      "id" : "D4",
+      "side" : "government",
+      "text" : "The sanction imposed was proportionate, consisting of a modest fine, and the applicant's refusal to offer an apology—which the victim was willing to accept—demonstrated a direct intent to insult rather than a desire to inform the public.",
+      "category" : "severity_of_sanction",
+      "strength" : 0.5,
+      "baseScore" : 0.5,
+      "finalStrength" : 0.33199999999999996,
+      "edges" : [ {
+        "from" : "D4",
+        "to" : "P3",
+        "relation" : "attack"
+      } ],
+      "depth" : 2,
+      "rationale" : "The nature of the sanction (fine) and the applicant's conduct (refusal to apologize) are relevant to the proportionality of the interference and the assessment of intent, though criminal sanctions generally carry a higher risk of a 'chilling effect'."
+    }, {
+      "id" : "P4",
+      "side" : "applicant",
+      "text" : "Ms Laanaru's status as a former government counsellor and political activist, combined with her public statement taking responsibility for the tape recordings, makes her a public figure who must tolerate a higher degree of criticism than a private individual.",
+      "category" : "status_of_person",
+      "strength" : 0.7,
+      "baseScore" : 0.7,
+      "finalStrength" : 0.42,
+      "edges" : [ {
+        "from" : "P4",
+        "to" : "D3",
+        "relation" : "attack"
+      } ],
+      "depth" : 3,
+      "rationale" : "The victim's role as a government counsellor and her public admission of responsibility for the recordings strongly suggest she is a public figure, which under ECtHR case-law means she must tolerate more criticism."
+    }, {
+      "id" : "P5",
+      "side" : "applicant",
+      "text" : "The domestic courts' finding that the form was 'improper' is contradictory, as the expert opinion explicitly stated the words were not linguistically improper, merely negative value judgments.",
+      "category" : "content_and_form",
+      "strength" : 0.6,
+      "baseScore" : 0.6,
+      "finalStrength" : 0.3,
+      "edges" : [ {
+        "from" : "P5",
+        "to" : "D2",
+        "relation" : "attack"
+      } ],
+      "depth" : 3,
+      "rationale" : "Points out a logical tension between the linguistic expert's finding (not improper) and the court's legal finding (improper), which is a relevant point regarding the predictability of the law."
+    }, {
+      "id" : "P6",
+      "side" : "applicant",
+      "text" : "The use of criminal law to punish a journalist for a value judgment is inherently disproportionate, regardless of the fine's amount, as it stigmatizes the journalist and suppresses the press's role as a public watchdog.",
+      "category" : "severity_of_sanction",
+      "strength" : 0.8,
+      "baseScore" : 0.8,
+      "finalStrength" : 0.3360000000000001,
+      "edges" : [ {
+        "from" : "P6",
+        "to" : "D4",
+        "relation" : "attack"
+      } ],
+      "depth" : 3,
+      "rationale" : "The use of criminal law to punish value judgments is a classic 'chilling effect' argument that the Court views with high scrutiny, regardless of the fine's size."
+    }, {
+      "id" : "D5",
+      "side" : "government",
+      "text" : "The domestic courts clarified that the 'improper form' prohibited by Article 130 does not require linguistic vulgarity, but encompasses the use of figurative expressions that are grossly degrading to human dignity, thus resolving any perceived contradiction with the expert opinion.",
+      "category" : "content_and_form",
+      "strength" : 0.5,
+      "baseScore" : 0.5,
+      "finalStrength" : 0.5,
+      "edges" : [ {
+        "from" : "D5",
+        "to" : "P5",
+        "relation" : "attack"
+      } ],
+      "depth" : 4,
+      "rationale" : "Provides a legal interpretation to resolve the contradiction in P5, but the distinction between 'linguistically improper' and 'legally improper' can be seen as subjective."
+    }, {
+      "id" : "D6",
+      "side" : "government",
+      "text" : "The applicant's role as a public watchdog does not justify the use of language that attacks the core of a person's human dignity, as the right to freedom of expression does not encompass a right to insult or degrade individuals, regardless of their public or private status.",
+      "category" : "content_and_form",
+      "strength" : 0.4,
+      "baseScore" : 0.4,
+      "finalStrength" : 0.4,
+      "edges" : [ {
+        "from" : "D6",
+        "to" : "P1",
+        "relation" : "attack"
+      }, {
+        "from" : "D6",
+        "to" : "P4",
+        "relation" : "attack"
+      }, {
+        "from" : "D6",
+        "to" : "P6",
+        "relation" : "attack"
+      } ],
+      "depth" : 2,
+      "rationale" : "While the Court protects dignity, it generally holds that public figures must tolerate even provocative or offensive language, provided there is a factual basis."
+    }, {
+      "id" : "D7",
+      "side" : "government",
+      "text" : "The criminal sanction was a necessary and proportionate response because the applicant's refusal to apologize, despite the victim's willingness to accept one, confirmed that the purpose of the publication was not to contribute to a public debate but to intentionally insult the victim.",
+      "category" : "severity_of_sanction",
+      "strength" : 0.3,
+      "baseScore" : 0.3,
+      "finalStrength" : 0.3,
+      "edges" : [ {
+        "from" : "D7",
+        "to" : "P3",
+        "relation" : "attack"
+      }, {
+        "from" : "D7",
+        "to" : "P6",
+        "relation" : "attack"
+      } ],
+      "depth" : 2,
+      "rationale" : "The refusal to apologize may show intent, but it rarely justifies the use of criminal sanctions for a journalist expressing a value judgment on a public figure."
+    } ],
+    "pruned" : [ ]
+  }
+}

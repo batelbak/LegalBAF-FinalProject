@@ -1,0 +1,1239 @@
+{
+  "caseId" : "001-127395",
+  "title" : "Ristamäki and Korvola v. Finland",
+  "rounds" : 3,
+  "maxArguments" : 3,
+  "events" : [ {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D1",
+    "text" : "The Finnish Penal Code’s provisions on defamation are duly prescribed by law, and the state’s interference with the applicants’ broadcast activity was carried out in accordance with those legal norms, thereby satisfying the requirement of legality under Article 10(2).",
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "C",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D2",
+    "text" : "The legitimate aim pursued was the protection of an individual’s reputation and the public’s right to accurate information regarding alleged economic offences, which is a recognised legitimate aim under Article 10(2)(b).",
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "C",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D3",
+    "text" : "The measures taken were necessary in a democratic society because the programme contained a false insinuation that could materially harm the reputation of a public figure; the courts found that the applicants had acted with criminal intent, making the restriction proportionate and necessary.",
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "C",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "D1",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "rationale" : "D1 argues that the Penal Code’s defamation provisions are duly prescribed by law, satisfying Article 10(2)’s legality requirement. The point is a legal‑norm claim, not a factual or content‑based claim, so it falls squarely under the lawfulness_and_aim category. The argument is well‑grounded in the Court’s jurisprudence on the necessity of a clear legal basis for restrictions, but it is contestable because the Court may find that the law itself is not sufficiently tailored to the circumstances. Hence a rating of 0.8.",
+    "strengths" : {
+      "C" : 0.09999999999999998,
+      "D1" : 0.8
+    },
+    "claimStrength" : 0.09999999999999998,
+    "leading" : "no_violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "D2",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "rationale" : "D2 contends that the legitimate aim pursued is the protection of an individual’s reputation and the public’s right to accurate information about alleged economic offences, a recognised legitimate aim under Article 10(2)(b). This is a legal‑norm argument about the purpose of the restriction, so it belongs to lawfulness_and_aim. The argument is credible but not decisive, as the Court may weigh the public‑interest value of the broadcast more heavily. Thus a rating of 0.7.",
+    "strengths" : {
+      "C" : 0.02999999999999997,
+      "D1" : 0.8,
+      "D2" : 0.7
+    },
+    "claimStrength" : 0.02999999999999997,
+    "leading" : "no_violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "D3",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "rationale" : "D3 claims that the measures were necessary because the programme contained a false insinuation that could materially harm a public figure’s reputation, and that criminal intent was established by the courts. This is again a legal‑norm argument about necessity and proportionality, fitting the lawfulness_and_aim category. The argument is weaker because it relies on the Court’s findings of intent, which may be contested, so a rating of 0.6.",
+    "strengths" : {
+      "C" : 0.01200000000000001,
+      "D1" : 0.8,
+      "D2" : 0.7,
+      "D3" : 0.6
+    },
+    "claimStrength" : 0.01200000000000001,
+    "leading" : "no_violation"
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P1",
+    "text" : "The Court’s conclusion that the applicants ‘had acted with criminal intent’ is unsupported by the factual record.  Under Article 10(2)(b) the protection of reputation is a legitimate aim, but criminal intent is not a prerequisite for a restriction on expression.  The applicants merely broadcast information that could be verified; the courts’ inference of intent is speculative and therefore the restriction fails the proportionality test.",
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "D3",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P2",
+    "text" : "Even if criminal intent were presumed, the restriction is disproportionate because the programme dealt with a matter of major public interest – the co‑operation between police and tax authorities – and the alleged linkage to K.U. was a necessary contextual detail.  Article 10(2)(b) requires that any interference be the least restrictive means; a criminal conviction for defamation is an excessively punitive measure for a broadcast that, though contentious, was not demonstrably false.",
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "D2",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P3",
+    "text" : "The domestic legal framework itself is incompatible with Article 10.  The Penal Code’s defamation provisions are not sufficiently narrow; they criminalise the dissemination of unverified allegations made in a broadcast, without a requirement for the accused to suffer actual damage or for the publisher to have acted with knowledge of falsity.  This overbroad application violates the ‘minimum interference’ principle in Article 10(2).",
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "D1",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D4",
+    "text" : "The Penal Code’s defamation provisions are drafted with sufficient precision to satisfy the ‘minimum interference’ requirement of Article 10(2)(2): they criminalise only statements that are demonstrably false, that are made with the knowledge or reckless disregard of their falsity, and that are capable of harming a person’s honour.  The courts’ application of these criteria to the applicants’ broadcast—by finding that the programme contained a false insinuation about K.U.’s use of illicit funds—shows that the restriction was not a blanket prohibition but a narrowly tailored limitation imposed only on the specific unlawful content.  Hence the interference is prescribed by law, meets the legality requirement, and is thus defensible under D1.",
+    "edges" : [ {
+      "from" : "D4",
+      "to" : "D1",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D5",
+    "text" : "The protection of reputation, as pursued in this case, is a well‑established legitimate aim under Article 10(2)(b) because it safeguards the integrity of public discourse and prevents the spread of harmful rumors that could distort judicial proceedings and public opinion.  The programme linked K.U., a defendant in an ongoing criminal trial, to alleged illicit financing of a sports centre—information that, if false, could prejudice both the trial and K.U.’s future reputation.  The state therefore had a legitimate interest in preventing such potentially defamatory allegations, and the restriction was aimed at that specific aim, satisfying the legitimacy requirement of D2.",
+    "edges" : [ {
+      "from" : "D5",
+      "to" : "D2",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D6",
+    "text" : "The courts’ finding that the applicants acted with criminal intent is supported by the fact that they deliberately chose to present a narrative that implicated K.U. in a crime, despite the availability of contrary evidence presented in the subsequent rebroadcast and follow‑up programme.  By retaining the original insinuation and refusing to remove the defamatory content, the applicants demonstrated a willful disregard of the veracity of the claim, which is the very element the Penal Code requires for a conviction of aggravated defamation.  This intentionality renders the restriction necessary in a democratic society, as it protects the public from knowingly disseminated falsehoods that could undermine trust in the justice system, thereby meeting the proportionality test and justifying D3.",
+    "edges" : [ {
+      "from" : "D6",
+      "to" : "D3",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "P1",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "rationale" : "P1 argues that criminal intent is not a prerequisite for a restriction on expression and that the inference of intent is speculative, thereby challenging the legality and proportionality of the interference. This concerns the legal basis and aim of the restriction, i.e. the ‘lawfulness and aim’ dimension.",
+    "strengths" : {
+      "C" : 0.02279999999999993,
+      "D1" : 0.8,
+      "D2" : 0.7,
+      "D3" : 0.24,
+      "P1" : 0.6
+    },
+    "claimStrength" : 0.02279999999999993,
+    "leading" : "no_violation"
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "P2",
+    "category" : "public_interest",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "rationale" : "P2 contends that the programme dealt with a major public‑interest matter (co‑operation between police and tax authorities) and that a criminal conviction is an excessively punitive response. The argument is centred on the public‑interest nature of the content and its impact on proportionality.",
+    "strengths" : {
+      "C" : 0.052059999999999995,
+      "D1" : 0.8,
+      "D2" : 0.31499999999999995,
+      "D3" : 0.24,
+      "P1" : 0.6,
+      "P2" : 0.55
+    },
+    "claimStrength" : 0.052059999999999995,
+    "leading" : "no_violation"
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "P3",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "rationale" : "P3 claims that the Penal Code’s defamation provisions are overbroad and not sufficiently narrow, thereby violating the minimum‑interference principle. This is a direct challenge to the legal framework’s adequacy, i.e. the ‘lawfulness and aim’ category.",
+    "strengths" : {
+      "C" : 0.15617999999999999,
+      "D1" : 0.4,
+      "D2" : 0.31499999999999995,
+      "D3" : 0.24,
+      "P1" : 0.6,
+      "P2" : 0.55,
+      "P3" : 0.5
+    },
+    "claimStrength" : 0.15617999999999999,
+    "leading" : "no_violation"
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "D4",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "rationale" : "D4 defends the Penal Code’s precision, arguing that it criminalises only demonstrably false statements made with knowledge or reckless disregard, satisfying the minimum‑interference requirement. It addresses the legal basis and aim of the restriction.",
+    "strengths" : {
+      "C" : 0.04164799999999996,
+      "D1" : 0.8400000000000001,
+      "D2" : 0.31499999999999995,
+      "D3" : 0.24,
+      "P1" : 0.6,
+      "P2" : 0.55,
+      "P3" : 0.5,
+      "D4" : 0.7
+    },
+    "claimStrength" : 0.04164799999999996,
+    "leading" : "no_violation"
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "D5",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "rationale" : "D5 supports the legitimacy of protecting reputation as a recognised aim under Article 10(2)(b), arguing that the restriction is aimed at preventing harmful rumors that could distort judicial proceedings. This is a legal‑aim argument.",
+    "strengths" : {
+      "C" : 0.015503999999999962,
+      "D1" : 0.8400000000000001,
+      "D2" : 0.7449999999999999,
+      "D3" : 0.24,
+      "P1" : 0.6,
+      "P2" : 0.55,
+      "P3" : 0.5,
+      "D4" : 0.7,
+      "D5" : 0.7
+    },
+    "claimStrength" : 0.015503999999999962,
+    "leading" : "no_violation"
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "D6",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "rationale" : "D6 justifies the restriction by citing the applicants’ intentional disregard of veracity, thereby meeting the proportionality test. It focuses on the legal justification and necessity of the interference.",
+    "strengths" : {
+      "C" : 0.007343999999999962,
+      "D1" : 0.8400000000000001,
+      "D2" : 0.7449999999999999,
+      "D3" : 0.64,
+      "P1" : 0.6,
+      "P2" : 0.55,
+      "P3" : 0.5,
+      "D4" : 0.7,
+      "D5" : 0.7,
+      "D6" : 0.7
+    },
+    "claimStrength" : 0.007343999999999962,
+    "leading" : "no_violation"
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P4",
+    "text" : "The Penal Code’s defamation provision is not sufficiently narrow to satisfy the ‘minimum interference’ requirement of Article 10(2)(2). It criminalises any unverified allegation broadcast in a programme, irrespective of whether the plaintiff suffered concrete harm or the publisher acted with knowledge of falsity. Consequently, the interference is not limited to the unlawful content but extends to the entire broadcast, rendering it disproportionate and incompatible with the Convention’s minimum‑interference principle.",
+    "edges" : [ {
+      "from" : "P4",
+      "to" : "D1",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P5",
+    "text" : "Even if the state’s aim of protecting reputation is legitimate under Article 10(2)(b), the restriction must be the least restrictive means. Criminal conviction for defamation is a severe sanction that has no analogue in the domestic regulatory framework for broadcasting; a civil liability or a regulatory fine would suffice. The courts’ choice of criminal punishment therefore fails the proportionality test and violates the least‑restrictive‑means requirement.",
+    "edges" : [ {
+      "from" : "P5",
+      "to" : "D2",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P6",
+    "text" : "The Court’s inference of criminal intent is unsupported by the factual record. The applicants merely broadcast information that was later confirmed to be true in the subsequent rebroadcast and follow‑up programme. The notion of ‘criminal intent’ is a legal fiction that the Court imposed on the applicants’ editorial judgment, which is protected by Article 10. Thus the alleged intent does not justify the interference.",
+    "edges" : [ {
+      "from" : "P6",
+      "to" : "D3",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D7",
+    "text" : "The Court’s conclusion that the applicants acted with criminal intent is fully justified by the fact that they retained the original false insinuation about K.U. in the rebroadcast despite the availability of contrary evidence, thereby demonstrating a willful disregard of veracity and satisfying the knowledge‑or‑reckless‑disregard requirement of the Penal Code. This intentionality renders the restriction necessary in a democratic society, as it protects the public from knowingly disseminated falsehoods that could undermine trust in the justice system.",
+    "edges" : [ {
+      "from" : "D7",
+      "to" : "D6",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D8",
+    "text" : "The protection of reputation pursued here is a well‑established legitimate aim under Article 10(2)(b). The programme linked K.U., a defendant in an ongoing criminal trial, to alleged illicit financing of a sports centre—information that, if false, could prejudice the trial and K.U.’s future reputation. The state’s aim to prevent such potentially defamatory allegations, which could distort judicial proceedings and public opinion, is therefore legitimate and satisfies the legitimacy requirement.",
+    "edges" : [ {
+      "from" : "D8",
+      "to" : "D5",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D9",
+    "text" : "The applicant’s claim that criminal conviction is an excessively punitive measure fails the proportionality test because the content in question is demonstrably false, was disseminated with knowledge of its falsity, and caused real harm to K.U.’s honour. Article 10(2)(b) permits the use of the most stringent means where the interference is necessary to protect reputation; the criminal sanction is a proportionate and appropriate response to the unlawful conduct.",
+    "edges" : [ {
+      "from" : "D9",
+      "to" : "P2",
+      "relation" : "attack"
+    }, {
+      "from" : "D9",
+      "to" : "P5",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "P4",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "rationale" : "P4 argues that the Penal Code’s defamation provision is too broad and therefore fails the minimum‑interference requirement of Article 10(2)(2). This is a legal‑norm argument that directly challenges the lawfulness of the interference, so it falls under the ‘lawfulness_and_aim’ category. The argument is relevant and well‑grounded in Article 10 jurisprudence, giving it a moderate‑to‑strong intrinsic weight of 0.7.",
+    "strengths" : {
+      "C" : 0.01468800000000009,
+      "D1" : 0.68,
+      "D2" : 0.7449999999999999,
+      "D3" : 0.64,
+      "P1" : 0.6,
+      "P2" : 0.55,
+      "P3" : 0.5,
+      "D4" : 0.7,
+      "D5" : 0.7,
+      "D6" : 0.7,
+      "P4" : 0.7
+    },
+    "claimStrength" : 0.01468800000000009,
+    "leading" : "no_violation"
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "P5",
+    "category" : "severity_of_sanction",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "rationale" : "P5 contests the proportionality of the criminal sanction, claiming it is excessively punitive and that a less restrictive remedy would suffice. This is a sanction‑related argument, hence the ‘severity_of_sanction’ category. While important, it is somewhat less decisive than a direct challenge to the legality of the law, so its intrinsic weight is 0.6.",
+    "strengths" : {
+      "C" : 0.022118399999999927,
+      "D1" : 0.68,
+      "D2" : 0.6160000000000001,
+      "D3" : 0.64,
+      "P1" : 0.6,
+      "P2" : 0.55,
+      "P3" : 0.5,
+      "D4" : 0.7,
+      "D5" : 0.7,
+      "D6" : 0.7,
+      "P4" : 0.7,
+      "P5" : 0.6
+    },
+    "claimStrength" : 0.022118399999999927,
+    "leading" : "no_violation"
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "P6",
+    "category" : "truth_and_verification",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "rationale" : "P6 questions the court’s inference of criminal intent, arguing that the broadcast was later confirmed to be true and that intent was a legal fiction. This directly addresses the factual basis and intent required for defamation, placing it in the ‘truth_and_verification’ category. The claim strikes at the core of the criminal conviction, giving it a strong intrinsic weight of 0.8.",
+    "strengths" : {
+      "C" : 0.03268607999999995,
+      "D1" : 0.68,
+      "D2" : 0.6160000000000001,
+      "D3" : 0.46799999999999997,
+      "P1" : 0.6,
+      "P2" : 0.55,
+      "P3" : 0.5,
+      "D4" : 0.7,
+      "D5" : 0.7,
+      "D6" : 0.7,
+      "P4" : 0.7,
+      "P5" : 0.6,
+      "P6" : 0.8
+    },
+    "claimStrength" : 0.03268607999999995,
+    "leading" : "no_violation"
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "D7",
+    "category" : "truth_and_verification",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "rationale" : "D7 supports the court’s conclusion of criminal intent by citing the retention of the false insinuation in the rebroadcast. It is a factual‑intent argument, so it belongs to ‘truth_and_verification’. It is a solid rebuttal to P6 but not as decisive as P6’s challenge, hence a weight of 0.7.",
+    "strengths" : {
+      "C" : 0.024944640000000018,
+      "D1" : 0.68,
+      "D2" : 0.6160000000000001,
+      "D3" : 0.594,
+      "P1" : 0.6,
+      "P2" : 0.55,
+      "P3" : 0.5,
+      "D4" : 0.7,
+      "D5" : 0.7,
+      "D6" : 0.9099999999999999,
+      "P4" : 0.7,
+      "P5" : 0.6,
+      "P6" : 0.8,
+      "D7" : 0.7
+    },
+    "claimStrength" : 0.024944640000000018,
+    "leading" : "no_violation"
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "D8",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "rationale" : "D8 justifies the legitimate aim of protecting reputation, arguing that the programme could prejudice the ongoing trial. This is a legal‑aim argument, thus ‘lawfulness_and_aim’. It is a standard justification, so its intrinsic weight is 0.6.",
+    "strengths" : {
+      "C" : 0.0183187199999999,
+      "D1" : 0.68,
+      "D2" : 0.718,
+      "D3" : 0.594,
+      "P1" : 0.6,
+      "P2" : 0.55,
+      "P3" : 0.5,
+      "D4" : 0.7,
+      "D5" : 0.88,
+      "D6" : 0.9099999999999999,
+      "P4" : 0.7,
+      "P5" : 0.6,
+      "P6" : 0.8,
+      "D7" : 0.7,
+      "D8" : 0.6
+    },
+    "claimStrength" : 0.0183187199999999,
+    "leading" : "no_violation"
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "D9",
+    "category" : "severity_of_sanction",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "rationale" : "D9 attacks the proportionality of the criminal conviction, asserting that the sanction is appropriate because the content was false and caused harm. It is a sanction‑proportionality argument, so it falls under ‘severity_of_sanction’. Its intrinsic weight is 0.6.",
+    "strengths" : {
+      "C" : 0.010274073599999933,
+      "D1" : 0.68,
+      "D2" : 0.8418399999999999,
+      "D3" : 0.594,
+      "P1" : 0.6,
+      "P2" : 0.22000000000000003,
+      "P3" : 0.5,
+      "D4" : 0.7,
+      "D5" : 0.88,
+      "D6" : 0.9099999999999999,
+      "P4" : 0.7,
+      "P5" : 0.24,
+      "P6" : 0.8,
+      "D7" : 0.7,
+      "D8" : 0.6,
+      "D9" : 0.6
+    },
+    "claimStrength" : 0.010274073599999933,
+    "leading" : "no_violation"
+  }, {
+    "type" : "verdict",
+    "claimStrength" : 0.010274073599999933,
+    "strengths" : {
+      "C" : 0.010274073599999933,
+      "D1" : 0.68,
+      "D2" : 0.8418399999999999,
+      "D3" : 0.594,
+      "P1" : 0.6,
+      "P2" : 0.22000000000000003,
+      "P3" : 0.5,
+      "D4" : 0.7,
+      "D5" : 0.88,
+      "D6" : 0.9099999999999999,
+      "P4" : 0.7,
+      "P5" : 0.24,
+      "P6" : 0.8,
+      "D7" : 0.7,
+      "D8" : 0.6,
+      "D9" : 0.6
+    },
+    "predicted" : "no_violation",
+    "actual" : "violation",
+    "semantics" : "DF-QuAD",
+    "alternatives" : {
+      "df-quad" : {
+        "name" : "DF-QuAD",
+        "claimStrength" : 0.010274073599999933,
+        "leading" : "no_violation"
+      },
+      "quad" : {
+        "name" : "QuAD",
+        "claimStrength" : 0.0360482668,
+        "leading" : "no_violation"
+      },
+      "euler" : {
+        "name" : "Euler-based",
+        "claimStrength" : 0.29982089191154226,
+        "leading" : "no_violation"
+      }
+    }
+  } ],
+  "transcript" : [ {
+    "round" : 1,
+    "argumentId" : "D1",
+    "side" : "government",
+    "text" : "The Finnish Penal Code’s provisions on defamation are duly prescribed by law, and the state’s interference with the applicants’ broadcast activity was carried out in accordance with those legal norms, thereby satisfying the requirement of legality under Article 10(2).",
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "C",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "D2",
+    "side" : "government",
+    "text" : "The legitimate aim pursued was the protection of an individual’s reputation and the public’s right to accurate information regarding alleged economic offences, which is a recognised legitimate aim under Article 10(2)(b).",
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "C",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "D3",
+    "side" : "government",
+    "text" : "The measures taken were necessary in a democratic society because the programme contained a false insinuation that could materially harm the reputation of a public figure; the courts found that the applicants had acted with criminal intent, making the restriction proportionate and necessary.",
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "C",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "P1",
+    "side" : "applicant",
+    "text" : "The Court’s conclusion that the applicants ‘had acted with criminal intent’ is unsupported by the factual record.  Under Article 10(2)(b) the protection of reputation is a legitimate aim, but criminal intent is not a prerequisite for a restriction on expression.  The applicants merely broadcast information that could be verified; the courts’ inference of intent is speculative and therefore the restriction fails the proportionality test.",
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "D3",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "P2",
+    "side" : "applicant",
+    "text" : "Even if criminal intent were presumed, the restriction is disproportionate because the programme dealt with a matter of major public interest – the co‑operation between police and tax authorities – and the alleged linkage to K.U. was a necessary contextual detail.  Article 10(2)(b) requires that any interference be the least restrictive means; a criminal conviction for defamation is an excessively punitive measure for a broadcast that, though contentious, was not demonstrably false.",
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "D2",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "P3",
+    "side" : "applicant",
+    "text" : "The domestic legal framework itself is incompatible with Article 10.  The Penal Code’s defamation provisions are not sufficiently narrow; they criminalise the dissemination of unverified allegations made in a broadcast, without a requirement for the accused to suffer actual damage or for the publisher to have acted with knowledge of falsity.  This overbroad application violates the ‘minimum interference’ principle in Article 10(2).",
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "D1",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "D4",
+    "side" : "government",
+    "text" : "The Penal Code’s defamation provisions are drafted with sufficient precision to satisfy the ‘minimum interference’ requirement of Article 10(2)(2): they criminalise only statements that are demonstrably false, that are made with the knowledge or reckless disregard of their falsity, and that are capable of harming a person’s honour.  The courts’ application of these criteria to the applicants’ broadcast—by finding that the programme contained a false insinuation about K.U.’s use of illicit funds—shows that the restriction was not a blanket prohibition but a narrowly tailored limitation imposed only on the specific unlawful content.  Hence the interference is prescribed by law, meets the legality requirement, and is thus defensible under D1.",
+    "edges" : [ {
+      "from" : "D4",
+      "to" : "D1",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "D5",
+    "side" : "government",
+    "text" : "The protection of reputation, as pursued in this case, is a well‑established legitimate aim under Article 10(2)(b) because it safeguards the integrity of public discourse and prevents the spread of harmful rumors that could distort judicial proceedings and public opinion.  The programme linked K.U., a defendant in an ongoing criminal trial, to alleged illicit financing of a sports centre—information that, if false, could prejudice both the trial and K.U.’s future reputation.  The state therefore had a legitimate interest in preventing such potentially defamatory allegations, and the restriction was aimed at that specific aim, satisfying the legitimacy requirement of D2.",
+    "edges" : [ {
+      "from" : "D5",
+      "to" : "D2",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "D6",
+    "side" : "government",
+    "text" : "The courts’ finding that the applicants acted with criminal intent is supported by the fact that they deliberately chose to present a narrative that implicated K.U. in a crime, despite the availability of contrary evidence presented in the subsequent rebroadcast and follow‑up programme.  By retaining the original insinuation and refusing to remove the defamatory content, the applicants demonstrated a willful disregard of the veracity of the claim, which is the very element the Penal Code requires for a conviction of aggravated defamation.  This intentionality renders the restriction necessary in a democratic society, as it protects the public from knowingly disseminated falsehoods that could undermine trust in the justice system, thereby meeting the proportionality test and justifying D3.",
+    "edges" : [ {
+      "from" : "D6",
+      "to" : "D3",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "P4",
+    "side" : "applicant",
+    "text" : "The Penal Code’s defamation provision is not sufficiently narrow to satisfy the ‘minimum interference’ requirement of Article 10(2)(2). It criminalises any unverified allegation broadcast in a programme, irrespective of whether the plaintiff suffered concrete harm or the publisher acted with knowledge of falsity. Consequently, the interference is not limited to the unlawful content but extends to the entire broadcast, rendering it disproportionate and incompatible with the Convention’s minimum‑interference principle.",
+    "edges" : [ {
+      "from" : "P4",
+      "to" : "D1",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "P5",
+    "side" : "applicant",
+    "text" : "Even if the state’s aim of protecting reputation is legitimate under Article 10(2)(b), the restriction must be the least restrictive means. Criminal conviction for defamation is a severe sanction that has no analogue in the domestic regulatory framework for broadcasting; a civil liability or a regulatory fine would suffice. The courts’ choice of criminal punishment therefore fails the proportionality test and violates the least‑restrictive‑means requirement.",
+    "edges" : [ {
+      "from" : "P5",
+      "to" : "D2",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "P6",
+    "side" : "applicant",
+    "text" : "The Court’s inference of criminal intent is unsupported by the factual record. The applicants merely broadcast information that was later confirmed to be true in the subsequent rebroadcast and follow‑up programme. The notion of ‘criminal intent’ is a legal fiction that the Court imposed on the applicants’ editorial judgment, which is protected by Article 10. Thus the alleged intent does not justify the interference.",
+    "edges" : [ {
+      "from" : "P6",
+      "to" : "D3",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "D7",
+    "side" : "government",
+    "text" : "The Court’s conclusion that the applicants acted with criminal intent is fully justified by the fact that they retained the original false insinuation about K.U. in the rebroadcast despite the availability of contrary evidence, thereby demonstrating a willful disregard of veracity and satisfying the knowledge‑or‑reckless‑disregard requirement of the Penal Code. This intentionality renders the restriction necessary in a democratic society, as it protects the public from knowingly disseminated falsehoods that could undermine trust in the justice system.",
+    "edges" : [ {
+      "from" : "D7",
+      "to" : "D6",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "D8",
+    "side" : "government",
+    "text" : "The protection of reputation pursued here is a well‑established legitimate aim under Article 10(2)(b). The programme linked K.U., a defendant in an ongoing criminal trial, to alleged illicit financing of a sports centre—information that, if false, could prejudice the trial and K.U.’s future reputation. The state’s aim to prevent such potentially defamatory allegations, which could distort judicial proceedings and public opinion, is therefore legitimate and satisfies the legitimacy requirement.",
+    "edges" : [ {
+      "from" : "D8",
+      "to" : "D5",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "D9",
+    "side" : "government",
+    "text" : "The applicant’s claim that criminal conviction is an excessively punitive measure fails the proportionality test because the content in question is demonstrably false, was disseminated with knowledge of its falsity, and caused real harm to K.U.’s honour. Article 10(2)(b) permits the use of the most stringent means where the interference is necessary to protect reputation; the criminal sanction is a proportionate and appropriate response to the unlawful conduct.",
+    "edges" : [ {
+      "from" : "D9",
+      "to" : "P2",
+      "relation" : "attack"
+    }, {
+      "from" : "D9",
+      "to" : "P5",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  } ],
+  "timeline" : [ {
+    "round" : 1,
+    "arguments" : 3,
+    "claimStrength" : 0.01200000000000001,
+    "leading" : "no_violation"
+  }, {
+    "round" : 2,
+    "arguments" : 9,
+    "claimStrength" : 0.007343999999999962,
+    "leading" : "no_violation"
+  }, {
+    "round" : 3,
+    "arguments" : 15,
+    "claimStrength" : 0.010274073599999933,
+    "leading" : "no_violation"
+  } ],
+  "assessment" : [ {
+    "argument" : {
+      "id" : "D1",
+      "side" : "government",
+      "text" : "The Finnish Penal Code’s provisions on defamation are duly prescribed by law, and the state’s interference with the applicants’ broadcast activity was carried out in accordance with those legal norms, thereby satisfying the requirement of legality under Article 10(2)."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.8,
+    "rationale" : "D1 argues that the Penal Code’s defamation provisions are duly prescribed by law, satisfying Article 10(2)’s legality requirement. The point is a legal‑norm claim, not a factual or content‑based claim, so it falls squarely under the lawfulness_and_aim category. The argument is well‑grounded in the Court’s jurisprudence on the necessity of a clear legal basis for restrictions, but it is contestable because the Court may find that the law itself is not sufficiently tailored to the circumstances. Hence a rating of 0.8.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "D2",
+      "side" : "government",
+      "text" : "The legitimate aim pursued was the protection of an individual’s reputation and the public’s right to accurate information regarding alleged economic offences, which is a recognised legitimate aim under Article 10(2)(b)."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.7,
+    "rationale" : "D2 contends that the legitimate aim pursued is the protection of an individual’s reputation and the public’s right to accurate information about alleged economic offences, a recognised legitimate aim under Article 10(2)(b). This is a legal‑norm argument about the purpose of the restriction, so it belongs to lawfulness_and_aim. The argument is credible but not decisive, as the Court may weigh the public‑interest value of the broadcast more heavily. Thus a rating of 0.7.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "D3",
+      "side" : "government",
+      "text" : "The measures taken were necessary in a democratic society because the programme contained a false insinuation that could materially harm the reputation of a public figure; the courts found that the applicants had acted with criminal intent, making the restriction proportionate and necessary."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.6,
+    "rationale" : "D3 claims that the measures were necessary because the programme contained a false insinuation that could materially harm a public figure’s reputation, and that criminal intent was established by the courts. This is again a legal‑norm argument about necessity and proportionality, fitting the lawfulness_and_aim category. The argument is weaker because it relies on the Court’s findings of intent, which may be contested, so a rating of 0.6.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "P1",
+      "side" : "applicant",
+      "text" : "The Court’s conclusion that the applicants ‘had acted with criminal intent’ is unsupported by the factual record.  Under Article 10(2)(b) the protection of reputation is a legitimate aim, but criminal intent is not a prerequisite for a restriction on expression.  The applicants merely broadcast information that could be verified; the courts’ inference of intent is speculative and therefore the restriction fails the proportionality test."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.6,
+    "rationale" : "P1 argues that criminal intent is not a prerequisite for a restriction on expression and that the inference of intent is speculative, thereby challenging the legality and proportionality of the interference. This concerns the legal basis and aim of the restriction, i.e. the ‘lawfulness and aim’ dimension.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "P2",
+      "side" : "applicant",
+      "text" : "Even if criminal intent were presumed, the restriction is disproportionate because the programme dealt with a matter of major public interest – the co‑operation between police and tax authorities – and the alleged linkage to K.U. was a necessary contextual detail.  Article 10(2)(b) requires that any interference be the least restrictive means; a criminal conviction for defamation is an excessively punitive measure for a broadcast that, though contentious, was not demonstrably false."
+    },
+    "category" : "PUBLIC_INTEREST",
+    "strength" : 0.55,
+    "rationale" : "P2 contends that the programme dealt with a major public‑interest matter (co‑operation between police and tax authorities) and that a criminal conviction is an excessively punitive response. The argument is centred on the public‑interest nature of the content and its impact on proportionality.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "P3",
+      "side" : "applicant",
+      "text" : "The domestic legal framework itself is incompatible with Article 10.  The Penal Code’s defamation provisions are not sufficiently narrow; they criminalise the dissemination of unverified allegations made in a broadcast, without a requirement for the accused to suffer actual damage or for the publisher to have acted with knowledge of falsity.  This overbroad application violates the ‘minimum interference’ principle in Article 10(2)."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.5,
+    "rationale" : "P3 claims that the Penal Code’s defamation provisions are overbroad and not sufficiently narrow, thereby violating the minimum‑interference principle. This is a direct challenge to the legal framework’s adequacy, i.e. the ‘lawfulness and aim’ category.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "D4",
+      "side" : "government",
+      "text" : "The Penal Code’s defamation provisions are drafted with sufficient precision to satisfy the ‘minimum interference’ requirement of Article 10(2)(2): they criminalise only statements that are demonstrably false, that are made with the knowledge or reckless disregard of their falsity, and that are capable of harming a person’s honour.  The courts’ application of these criteria to the applicants’ broadcast—by finding that the programme contained a false insinuation about K.U.’s use of illicit funds—shows that the restriction was not a blanket prohibition but a narrowly tailored limitation imposed only on the specific unlawful content.  Hence the interference is prescribed by law, meets the legality requirement, and is thus defensible under D1."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.7,
+    "rationale" : "D4 defends the Penal Code’s precision, arguing that it criminalises only demonstrably false statements made with knowledge or reckless disregard, satisfying the minimum‑interference requirement. It addresses the legal basis and aim of the restriction.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "D5",
+      "side" : "government",
+      "text" : "The protection of reputation, as pursued in this case, is a well‑established legitimate aim under Article 10(2)(b) because it safeguards the integrity of public discourse and prevents the spread of harmful rumors that could distort judicial proceedings and public opinion.  The programme linked K.U., a defendant in an ongoing criminal trial, to alleged illicit financing of a sports centre—information that, if false, could prejudice both the trial and K.U.’s future reputation.  The state therefore had a legitimate interest in preventing such potentially defamatory allegations, and the restriction was aimed at that specific aim, satisfying the legitimacy requirement of D2."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.7,
+    "rationale" : "D5 supports the legitimacy of protecting reputation as a recognised aim under Article 10(2)(b), arguing that the restriction is aimed at preventing harmful rumors that could distort judicial proceedings. This is a legal‑aim argument.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "D6",
+      "side" : "government",
+      "text" : "The courts’ finding that the applicants acted with criminal intent is supported by the fact that they deliberately chose to present a narrative that implicated K.U. in a crime, despite the availability of contrary evidence presented in the subsequent rebroadcast and follow‑up programme.  By retaining the original insinuation and refusing to remove the defamatory content, the applicants demonstrated a willful disregard of the veracity of the claim, which is the very element the Penal Code requires for a conviction of aggravated defamation.  This intentionality renders the restriction necessary in a democratic society, as it protects the public from knowingly disseminated falsehoods that could undermine trust in the justice system, thereby meeting the proportionality test and justifying D3."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.7,
+    "rationale" : "D6 justifies the restriction by citing the applicants’ intentional disregard of veracity, thereby meeting the proportionality test. It focuses on the legal justification and necessity of the interference.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "P4",
+      "side" : "applicant",
+      "text" : "The Penal Code’s defamation provision is not sufficiently narrow to satisfy the ‘minimum interference’ requirement of Article 10(2)(2). It criminalises any unverified allegation broadcast in a programme, irrespective of whether the plaintiff suffered concrete harm or the publisher acted with knowledge of falsity. Consequently, the interference is not limited to the unlawful content but extends to the entire broadcast, rendering it disproportionate and incompatible with the Convention’s minimum‑interference principle."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.7,
+    "rationale" : "P4 argues that the Penal Code’s defamation provision is too broad and therefore fails the minimum‑interference requirement of Article 10(2)(2). This is a legal‑norm argument that directly challenges the lawfulness of the interference, so it falls under the ‘lawfulness_and_aim’ category. The argument is relevant and well‑grounded in Article 10 jurisprudence, giving it a moderate‑to‑strong intrinsic weight of 0.7.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "P5",
+      "side" : "applicant",
+      "text" : "Even if the state’s aim of protecting reputation is legitimate under Article 10(2)(b), the restriction must be the least restrictive means. Criminal conviction for defamation is a severe sanction that has no analogue in the domestic regulatory framework for broadcasting; a civil liability or a regulatory fine would suffice. The courts’ choice of criminal punishment therefore fails the proportionality test and violates the least‑restrictive‑means requirement."
+    },
+    "category" : "SEVERITY_OF_SANCTION",
+    "strength" : 0.6,
+    "rationale" : "P5 contests the proportionality of the criminal sanction, claiming it is excessively punitive and that a less restrictive remedy would suffice. This is a sanction‑related argument, hence the ‘severity_of_sanction’ category. While important, it is somewhat less decisive than a direct challenge to the legality of the law, so its intrinsic weight is 0.6.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "P6",
+      "side" : "applicant",
+      "text" : "The Court’s inference of criminal intent is unsupported by the factual record. The applicants merely broadcast information that was later confirmed to be true in the subsequent rebroadcast and follow‑up programme. The notion of ‘criminal intent’ is a legal fiction that the Court imposed on the applicants’ editorial judgment, which is protected by Article 10. Thus the alleged intent does not justify the interference."
+    },
+    "category" : "TRUTH_AND_VERIFICATION",
+    "strength" : 0.8,
+    "rationale" : "P6 questions the court’s inference of criminal intent, arguing that the broadcast was later confirmed to be true and that intent was a legal fiction. This directly addresses the factual basis and intent required for defamation, placing it in the ‘truth_and_verification’ category. The claim strikes at the core of the criminal conviction, giving it a strong intrinsic weight of 0.8.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "D7",
+      "side" : "government",
+      "text" : "The Court’s conclusion that the applicants acted with criminal intent is fully justified by the fact that they retained the original false insinuation about K.U. in the rebroadcast despite the availability of contrary evidence, thereby demonstrating a willful disregard of veracity and satisfying the knowledge‑or‑reckless‑disregard requirement of the Penal Code. This intentionality renders the restriction necessary in a democratic society, as it protects the public from knowingly disseminated falsehoods that could undermine trust in the justice system."
+    },
+    "category" : "TRUTH_AND_VERIFICATION",
+    "strength" : 0.7,
+    "rationale" : "D7 supports the court’s conclusion of criminal intent by citing the retention of the false insinuation in the rebroadcast. It is a factual‑intent argument, so it belongs to ‘truth_and_verification’. It is a solid rebuttal to P6 but not as decisive as P6’s challenge, hence a weight of 0.7.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "D8",
+      "side" : "government",
+      "text" : "The protection of reputation pursued here is a well‑established legitimate aim under Article 10(2)(b). The programme linked K.U., a defendant in an ongoing criminal trial, to alleged illicit financing of a sports centre—information that, if false, could prejudice the trial and K.U.’s future reputation. The state’s aim to prevent such potentially defamatory allegations, which could distort judicial proceedings and public opinion, is therefore legitimate and satisfies the legitimacy requirement."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.6,
+    "rationale" : "D8 justifies the legitimate aim of protecting reputation, arguing that the programme could prejudice the ongoing trial. This is a legal‑aim argument, thus ‘lawfulness_and_aim’. It is a standard justification, so its intrinsic weight is 0.6.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "D9",
+      "side" : "government",
+      "text" : "The applicant’s claim that criminal conviction is an excessively punitive measure fails the proportionality test because the content in question is demonstrably false, was disseminated with knowledge of its falsity, and caused real harm to K.U.’s honour. Article 10(2)(b) permits the use of the most stringent means where the interference is necessary to protect reputation; the criminal sanction is a proportionate and appropriate response to the unlawful conduct."
+    },
+    "category" : "SEVERITY_OF_SANCTION",
+    "strength" : 0.6,
+    "rationale" : "D9 attacks the proportionality of the criminal conviction, asserting that the sanction is appropriate because the content was false and caused harm. It is a sanction‑proportionality argument, so it falls under ‘severity_of_sanction’. Its intrinsic weight is 0.6.",
+    "duplicateOf" : null
+  } ],
+  "pruned" : { },
+  "claimStrength" : 0.010274073599999933,
+  "strengths" : {
+    "C" : 0.010274073599999933,
+    "D1" : 0.68,
+    "D2" : 0.8418399999999999,
+    "D3" : 0.594,
+    "P1" : 0.6,
+    "P2" : 0.22000000000000003,
+    "P3" : 0.5,
+    "D4" : 0.7,
+    "D5" : 0.88,
+    "D6" : 0.9099999999999999,
+    "P4" : 0.7,
+    "P5" : 0.24,
+    "P6" : 0.8,
+    "D7" : 0.7,
+    "D8" : 0.6,
+    "D9" : 0.6
+  },
+  "predicted" : "no_violation",
+  "actual" : "violation",
+  "semantics" : "DF-QuAD",
+  "alternatives" : {
+    "df-quad" : {
+      "name" : "DF-QuAD",
+      "claimStrength" : 0.010274073599999933,
+      "leading" : "no_violation"
+    },
+    "quad" : {
+      "name" : "QuAD",
+      "claimStrength" : 0.0360482668,
+      "leading" : "no_violation"
+    },
+    "euler" : {
+      "name" : "Euler-based",
+      "claimStrength" : 0.29982089191154226,
+      "leading" : "no_violation"
+    }
+  },
+  "comparison" : {
+    "actual" : "violation",
+    "simulated" : {
+      "predicted" : "no_violation",
+      "claimStrength" : 0.010274073599999933,
+      "margin" : -0.48972592640000007,
+      "arguments" : {
+        "government" : 9,
+        "applicant" : 6
+      },
+      "attacks" : 11,
+      "supports" : 5,
+      "maxDepth" : 3,
+      "multiTarget" : 1,
+      "baseScoreByCategory" : {
+        "government" : {
+          "lawfulness_and_aim" : 4.8,
+          "severity_of_sanction" : 0.6,
+          "truth_and_verification" : 0.7
+        },
+        "applicant" : {
+          "lawfulness_and_aim" : 1.8,
+          "public_interest" : 0.55,
+          "severity_of_sanction" : 0.6,
+          "truth_and_verification" : 0.8
+        }
+      }
+    },
+    "recorded" : {
+      "predicted" : "violation",
+      "claimStrength" : 0.50003294,
+      "margin" : 3.293999999998132E-5,
+      "arguments" : {
+        "applicant" : 9,
+        "government" : 13
+      },
+      "attacks" : 13,
+      "supports" : 9,
+      "maxDepth" : 1,
+      "multiTarget" : 0,
+      "baseScoreByCategory" : {
+        "applicant" : {
+          "lawfulness_and_aim" : 0.6,
+          "other" : 0.5,
+          "public_interest" : 1.9,
+          "truth_and_verification" : 2.8
+        },
+        "government" : {
+          "content_and_form" : 2.5,
+          "lawfulness_and_aim" : 1.7000000000000002,
+          "other" : 0.4,
+          "severity_of_sanction" : 0.8,
+          "truth_and_verification" : 1.0
+        }
+      }
+    },
+    "simulatedMatchesActual" : false,
+    "simulatedMatchesRecorded" : false,
+    "leaderChangedInRounds" : [ ],
+    "settledFromRound" : 1
+  },
+  "graph" : {
+    "caseId" : "001-127395",
+    "title" : "Ristamäki and Korvola v. Finland",
+    "claim" : "The interference with the applicant's freedom of expression violated Article 10 of the Convention.",
+    "actualOutcome" : "violation",
+    "predictedOutcome" : "no_violation",
+    "claimStrength" : 0.010274073599999933,
+    "arguments" : [ {
+      "id" : "D1",
+      "side" : "government",
+      "text" : "The Finnish Penal Code’s provisions on defamation are duly prescribed by law, and the state’s interference with the applicants’ broadcast activity was carried out in accordance with those legal norms, thereby satisfying the requirement of legality under Article 10(2).",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.8,
+      "baseScore" : 0.8,
+      "finalStrength" : 0.68,
+      "edges" : [ {
+        "from" : "D1",
+        "to" : "C",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "D1 argues that the Penal Code’s defamation provisions are duly prescribed by law, satisfying Article 10(2)’s legality requirement. The point is a legal‑norm claim, not a factual or content‑based claim, so it falls squarely under the lawfulness_and_aim category. The argument is well‑grounded in the Court’s jurisprudence on the necessity of a clear legal basis for restrictions, but it is contestable because the Court may find that the law itself is not sufficiently tailored to the circumstances. Hence a rating of 0.8."
+    }, {
+      "id" : "D2",
+      "side" : "government",
+      "text" : "The legitimate aim pursued was the protection of an individual’s reputation and the public’s right to accurate information regarding alleged economic offences, which is a recognised legitimate aim under Article 10(2)(b).",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.7,
+      "baseScore" : 0.7,
+      "finalStrength" : 0.8418399999999999,
+      "edges" : [ {
+        "from" : "D2",
+        "to" : "C",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "D2 contends that the legitimate aim pursued is the protection of an individual’s reputation and the public’s right to accurate information about alleged economic offences, a recognised legitimate aim under Article 10(2)(b). This is a legal‑norm argument about the purpose of the restriction, so it belongs to lawfulness_and_aim. The argument is credible but not decisive, as the Court may weigh the public‑interest value of the broadcast more heavily. Thus a rating of 0.7."
+    }, {
+      "id" : "D3",
+      "side" : "government",
+      "text" : "The measures taken were necessary in a democratic society because the programme contained a false insinuation that could materially harm the reputation of a public figure; the courts found that the applicants had acted with criminal intent, making the restriction proportionate and necessary.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.6,
+      "baseScore" : 0.6,
+      "finalStrength" : 0.594,
+      "edges" : [ {
+        "from" : "D3",
+        "to" : "C",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "D3 claims that the measures were necessary because the programme contained a false insinuation that could materially harm a public figure’s reputation, and that criminal intent was established by the courts. This is again a legal‑norm argument about necessity and proportionality, fitting the lawfulness_and_aim category. The argument is weaker because it relies on the Court’s findings of intent, which may be contested, so a rating of 0.6."
+    }, {
+      "id" : "P1",
+      "side" : "applicant",
+      "text" : "The Court’s conclusion that the applicants ‘had acted with criminal intent’ is unsupported by the factual record.  Under Article 10(2)(b) the protection of reputation is a legitimate aim, but criminal intent is not a prerequisite for a restriction on expression.  The applicants merely broadcast information that could be verified; the courts’ inference of intent is speculative and therefore the restriction fails the proportionality test.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.6,
+      "baseScore" : 0.6,
+      "finalStrength" : 0.6,
+      "edges" : [ {
+        "from" : "P1",
+        "to" : "D3",
+        "relation" : "attack"
+      } ],
+      "depth" : 2,
+      "rationale" : "P1 argues that criminal intent is not a prerequisite for a restriction on expression and that the inference of intent is speculative, thereby challenging the legality and proportionality of the interference. This concerns the legal basis and aim of the restriction, i.e. the ‘lawfulness and aim’ dimension."
+    }, {
+      "id" : "P2",
+      "side" : "applicant",
+      "text" : "Even if criminal intent were presumed, the restriction is disproportionate because the programme dealt with a matter of major public interest – the co‑operation between police and tax authorities – and the alleged linkage to K.U. was a necessary contextual detail.  Article 10(2)(b) requires that any interference be the least restrictive means; a criminal conviction for defamation is an excessively punitive measure for a broadcast that, though contentious, was not demonstrably false.",
+      "category" : "public_interest",
+      "strength" : 0.55,
+      "baseScore" : 0.55,
+      "finalStrength" : 0.22000000000000003,
+      "edges" : [ {
+        "from" : "P2",
+        "to" : "D2",
+        "relation" : "attack"
+      } ],
+      "depth" : 2,
+      "rationale" : "P2 contends that the programme dealt with a major public‑interest matter (co‑operation between police and tax authorities) and that a criminal conviction is an excessively punitive response. The argument is centred on the public‑interest nature of the content and its impact on proportionality."
+    }, {
+      "id" : "P3",
+      "side" : "applicant",
+      "text" : "The domestic legal framework itself is incompatible with Article 10.  The Penal Code’s defamation provisions are not sufficiently narrow; they criminalise the dissemination of unverified allegations made in a broadcast, without a requirement for the accused to suffer actual damage or for the publisher to have acted with knowledge of falsity.  This overbroad application violates the ‘minimum interference’ principle in Article 10(2).",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.5,
+      "baseScore" : 0.5,
+      "finalStrength" : 0.5,
+      "edges" : [ {
+        "from" : "P3",
+        "to" : "D1",
+        "relation" : "attack"
+      } ],
+      "depth" : 2,
+      "rationale" : "P3 claims that the Penal Code’s defamation provisions are overbroad and not sufficiently narrow, thereby violating the minimum‑interference principle. This is a direct challenge to the legal framework’s adequacy, i.e. the ‘lawfulness and aim’ category."
+    }, {
+      "id" : "D4",
+      "side" : "government",
+      "text" : "The Penal Code’s defamation provisions are drafted with sufficient precision to satisfy the ‘minimum interference’ requirement of Article 10(2)(2): they criminalise only statements that are demonstrably false, that are made with the knowledge or reckless disregard of their falsity, and that are capable of harming a person’s honour.  The courts’ application of these criteria to the applicants’ broadcast—by finding that the programme contained a false insinuation about K.U.’s use of illicit funds—shows that the restriction was not a blanket prohibition but a narrowly tailored limitation imposed only on the specific unlawful content.  Hence the interference is prescribed by law, meets the legality requirement, and is thus defensible under D1.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.7,
+      "baseScore" : 0.7,
+      "finalStrength" : 0.7,
+      "edges" : [ {
+        "from" : "D4",
+        "to" : "D1",
+        "relation" : "support"
+      } ],
+      "depth" : 2,
+      "rationale" : "D4 defends the Penal Code’s precision, arguing that it criminalises only demonstrably false statements made with knowledge or reckless disregard, satisfying the minimum‑interference requirement. It addresses the legal basis and aim of the restriction."
+    }, {
+      "id" : "D5",
+      "side" : "government",
+      "text" : "The protection of reputation, as pursued in this case, is a well‑established legitimate aim under Article 10(2)(b) because it safeguards the integrity of public discourse and prevents the spread of harmful rumors that could distort judicial proceedings and public opinion.  The programme linked K.U., a defendant in an ongoing criminal trial, to alleged illicit financing of a sports centre—information that, if false, could prejudice both the trial and K.U.’s future reputation.  The state therefore had a legitimate interest in preventing such potentially defamatory allegations, and the restriction was aimed at that specific aim, satisfying the legitimacy requirement of D2.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.7,
+      "baseScore" : 0.7,
+      "finalStrength" : 0.88,
+      "edges" : [ {
+        "from" : "D5",
+        "to" : "D2",
+        "relation" : "support"
+      } ],
+      "depth" : 2,
+      "rationale" : "D5 supports the legitimacy of protecting reputation as a recognised aim under Article 10(2)(b), arguing that the restriction is aimed at preventing harmful rumors that could distort judicial proceedings. This is a legal‑aim argument."
+    }, {
+      "id" : "D6",
+      "side" : "government",
+      "text" : "The courts’ finding that the applicants acted with criminal intent is supported by the fact that they deliberately chose to present a narrative that implicated K.U. in a crime, despite the availability of contrary evidence presented in the subsequent rebroadcast and follow‑up programme.  By retaining the original insinuation and refusing to remove the defamatory content, the applicants demonstrated a willful disregard of the veracity of the claim, which is the very element the Penal Code requires for a conviction of aggravated defamation.  This intentionality renders the restriction necessary in a democratic society, as it protects the public from knowingly disseminated falsehoods that could undermine trust in the justice system, thereby meeting the proportionality test and justifying D3.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.7,
+      "baseScore" : 0.7,
+      "finalStrength" : 0.9099999999999999,
+      "edges" : [ {
+        "from" : "D6",
+        "to" : "D3",
+        "relation" : "support"
+      } ],
+      "depth" : 2,
+      "rationale" : "D6 justifies the restriction by citing the applicants’ intentional disregard of veracity, thereby meeting the proportionality test. It focuses on the legal justification and necessity of the interference."
+    }, {
+      "id" : "P4",
+      "side" : "applicant",
+      "text" : "The Penal Code’s defamation provision is not sufficiently narrow to satisfy the ‘minimum interference’ requirement of Article 10(2)(2). It criminalises any unverified allegation broadcast in a programme, irrespective of whether the plaintiff suffered concrete harm or the publisher acted with knowledge of falsity. Consequently, the interference is not limited to the unlawful content but extends to the entire broadcast, rendering it disproportionate and incompatible with the Convention’s minimum‑interference principle.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.7,
+      "baseScore" : 0.7,
+      "finalStrength" : 0.7,
+      "edges" : [ {
+        "from" : "P4",
+        "to" : "D1",
+        "relation" : "attack"
+      } ],
+      "depth" : 2,
+      "rationale" : "P4 argues that the Penal Code’s defamation provision is too broad and therefore fails the minimum‑interference requirement of Article 10(2)(2). This is a legal‑norm argument that directly challenges the lawfulness of the interference, so it falls under the ‘lawfulness_and_aim’ category. The argument is relevant and well‑grounded in Article 10 jurisprudence, giving it a moderate‑to‑strong intrinsic weight of 0.7."
+    }, {
+      "id" : "P5",
+      "side" : "applicant",
+      "text" : "Even if the state’s aim of protecting reputation is legitimate under Article 10(2)(b), the restriction must be the least restrictive means. Criminal conviction for defamation is a severe sanction that has no analogue in the domestic regulatory framework for broadcasting; a civil liability or a regulatory fine would suffice. The courts’ choice of criminal punishment therefore fails the proportionality test and violates the least‑restrictive‑means requirement.",
+      "category" : "severity_of_sanction",
+      "strength" : 0.6,
+      "baseScore" : 0.6,
+      "finalStrength" : 0.24,
+      "edges" : [ {
+        "from" : "P5",
+        "to" : "D2",
+        "relation" : "attack"
+      } ],
+      "depth" : 2,
+      "rationale" : "P5 contests the proportionality of the criminal sanction, claiming it is excessively punitive and that a less restrictive remedy would suffice. This is a sanction‑related argument, hence the ‘severity_of_sanction’ category. While important, it is somewhat less decisive than a direct challenge to the legality of the law, so its intrinsic weight is 0.6."
+    }, {
+      "id" : "P6",
+      "side" : "applicant",
+      "text" : "The Court’s inference of criminal intent is unsupported by the factual record. The applicants merely broadcast information that was later confirmed to be true in the subsequent rebroadcast and follow‑up programme. The notion of ‘criminal intent’ is a legal fiction that the Court imposed on the applicants’ editorial judgment, which is protected by Article 10. Thus the alleged intent does not justify the interference.",
+      "category" : "truth_and_verification",
+      "strength" : 0.8,
+      "baseScore" : 0.8,
+      "finalStrength" : 0.8,
+      "edges" : [ {
+        "from" : "P6",
+        "to" : "D3",
+        "relation" : "attack"
+      } ],
+      "depth" : 2,
+      "rationale" : "P6 questions the court’s inference of criminal intent, arguing that the broadcast was later confirmed to be true and that intent was a legal fiction. This directly addresses the factual basis and intent required for defamation, placing it in the ‘truth_and_verification’ category. The claim strikes at the core of the criminal conviction, giving it a strong intrinsic weight of 0.8."
+    }, {
+      "id" : "D7",
+      "side" : "government",
+      "text" : "The Court’s conclusion that the applicants acted with criminal intent is fully justified by the fact that they retained the original false insinuation about K.U. in the rebroadcast despite the availability of contrary evidence, thereby demonstrating a willful disregard of veracity and satisfying the knowledge‑or‑reckless‑disregard requirement of the Penal Code. This intentionality renders the restriction necessary in a democratic society, as it protects the public from knowingly disseminated falsehoods that could undermine trust in the justice system.",
+      "category" : "truth_and_verification",
+      "strength" : 0.7,
+      "baseScore" : 0.7,
+      "finalStrength" : 0.7,
+      "edges" : [ {
+        "from" : "D7",
+        "to" : "D6",
+        "relation" : "support"
+      } ],
+      "depth" : 3,
+      "rationale" : "D7 supports the court’s conclusion of criminal intent by citing the retention of the false insinuation in the rebroadcast. It is a factual‑intent argument, so it belongs to ‘truth_and_verification’. It is a solid rebuttal to P6 but not as decisive as P6’s challenge, hence a weight of 0.7."
+    }, {
+      "id" : "D8",
+      "side" : "government",
+      "text" : "The protection of reputation pursued here is a well‑established legitimate aim under Article 10(2)(b). The programme linked K.U., a defendant in an ongoing criminal trial, to alleged illicit financing of a sports centre—information that, if false, could prejudice the trial and K.U.’s future reputation. The state’s aim to prevent such potentially defamatory allegations, which could distort judicial proceedings and public opinion, is therefore legitimate and satisfies the legitimacy requirement.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.6,
+      "baseScore" : 0.6,
+      "finalStrength" : 0.6,
+      "edges" : [ {
+        "from" : "D8",
+        "to" : "D5",
+        "relation" : "support"
+      } ],
+      "depth" : 3,
+      "rationale" : "D8 justifies the legitimate aim of protecting reputation, arguing that the programme could prejudice the ongoing trial. This is a legal‑aim argument, thus ‘lawfulness_and_aim’. It is a standard justification, so its intrinsic weight is 0.6."
+    }, {
+      "id" : "D9",
+      "side" : "government",
+      "text" : "The applicant’s claim that criminal conviction is an excessively punitive measure fails the proportionality test because the content in question is demonstrably false, was disseminated with knowledge of its falsity, and caused real harm to K.U.’s honour. Article 10(2)(b) permits the use of the most stringent means where the interference is necessary to protect reputation; the criminal sanction is a proportionate and appropriate response to the unlawful conduct.",
+      "category" : "severity_of_sanction",
+      "strength" : 0.6,
+      "baseScore" : 0.6,
+      "finalStrength" : 0.6,
+      "edges" : [ {
+        "from" : "D9",
+        "to" : "P2",
+        "relation" : "attack"
+      }, {
+        "from" : "D9",
+        "to" : "P5",
+        "relation" : "attack"
+      } ],
+      "depth" : 3,
+      "rationale" : "D9 attacks the proportionality of the criminal conviction, asserting that the sanction is appropriate because the content was false and caused harm. It is a sanction‑proportionality argument, so it falls under ‘severity_of_sanction’. Its intrinsic weight is 0.6."
+    } ],
+    "pruned" : [ ]
+  }
+}

@@ -1,0 +1,275 @@
+{
+  "caseId" : "001-59207",
+  "title" : "Tammer v. Estonia",
+  "claim" : "The interference with the applicant's freedom of expression violated Article 10 of the Convention.",
+  "actualOutcome" : "no_violation",
+  "predictedOutcome" : "no_violation",
+  "claimStrength" : 0.25124389397711033,
+  "arguments" : [ {
+    "id" : "P1",
+    "side" : "applicant",
+    "text" : "The expressions used were not indecent but merely descriptive, and the omission of the question mark was a printing error rather than an intent to insult.",
+    "category" : "content_and_form",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.448,
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "C",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "The argument focuses on the descriptive nature of the words and the omission of a question mark, which are matters of content and form. While it raises a plausible point, it does not fully address the broader legal context of insult under Article 130 of the Criminal Code."
+  }, {
+    "id" : "P2",
+    "side" : "applicant",
+    "text" : "The use of the words \"rongaema\" and \"abielulõhkuja\" in the interview did not constitute a factual statement, but a figurative expression of an opinion, which is protected under Article 10.",
+    "category" : "truth_and_verification",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.05629271040000006,
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "C",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "This argument correctly identifies that the words were figurative expressions of opinion rather than factual statements, which is a key distinction in Article 10 case-law. It acknowledges the protection afforded to value judgments, giving it moderate strength."
+  }, {
+    "id" : "P3",
+    "side" : "applicant",
+    "text" : "The Court's finding that the words were a value judgment rather than a question, and that the omission of the question mark constituted an editorial error, demonstrates that the interference was not necessary in a democratic society.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "finalStrength" : 0.02077439999999997,
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "C",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "The argument links the Court's finding to the necessity of the interference, but it does not directly address the proportionality of the sanction or the balance between freedom of expression and the protection of reputation. Its relevance is limited."
+  }, {
+    "id" : "D1",
+    "side" : "government",
+    "text" : "The interference with the applicant's freedom of expression was prescribed by law, as Article 130 of the Estonian Criminal Code explicitly criminalises improper degradations of another person's honour and dignity. The Court's judgment was based on that provision, which is a clear legal rule rather than a discretionary policy.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.7479999999999999,
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "C",
+      "relation" : "attack"
+    }, {
+      "from" : "D1",
+      "to" : "P2",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "This argument emphasizes that the interference was prescribed by law, which is a strong legal basis for restricting freedom of expression. It cites the specific criminal provision, giving it a high rating."
+  }, {
+    "id" : "D2",
+    "side" : "government",
+    "text" : "The Court did not act in an arbitrary manner when it found that the expressions 'abielulõhkuja' and 'rongaema' were figurative value judgments, not factual statements. In its reasoning, the Supreme Court relied on the expert opinion of the Estonian Language Institute, which confirmed that those words are value-laden and negative in character.",
+    "category" : "truth_and_verification",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.2784,
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "C",
+      "relation" : "attack"
+    }, {
+      "from" : "D2",
+      "to" : "P2",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "The argument supports the Court's finding that the expressions were value judgments, relying on expert linguistic evidence. This reinforces the legal justification for the interference, earning a moderate-high rating."
+  }, {
+    "id" : "D3",
+    "side" : "government",
+    "text" : "The Court's conclusion that the words constituted an improper form of insult was necessary in a democratic society to protect the victim's right to reputation and dignity, which is a legitimate aim under Article 10(2) of the Convention. The judgment balanced the press's interest in covering public figures against the need to prevent degrading language, which is essential for maintaining respect for others in a pluralistic society.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.930752,
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "C",
+      "relation" : "attack"
+    }, {
+      "from" : "D3",
+      "to" : "P3",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "This argument directly addresses the legitimate aim of protecting reputation and dignity, which is a core justification under Article 10(2). It also balances the press's interest with the need to prevent degrading language, making it a strong argument."
+  }, {
+    "id" : "P4",
+    "side" : "applicant",
+    "text" : "The Court's finding that the expressions 'abielulõhkuja' and 'rongaema' were figurative value judgments rather than factual statements contradicts the Supreme Court's own reasoning, which relied on the expert opinion of the Estonian Language Institute to assert that these words are negative and value-laden. This demonstrates that the Court's interpretation was flawed, as it ignored the linguistic evidence supporting the fact that the words were intended to convey a factual description of Ms Laanaru's conduct.",
+    "category" : "content_and_form",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.07200000000000006,
+    "edges" : [ {
+      "from" : "P4",
+      "to" : "D2",
+      "relation" : "attack"
+    }, {
+      "from" : "P4",
+      "to" : "D3",
+      "relation" : "attack"
+    }, {
+      "from" : "P4",
+      "to" : "P2",
+      "relation" : "support"
+    } ],
+    "depth" : 2,
+    "rationale" : "The argument highlights the inconsistency between the Court's finding and the expert opinion, focusing on the linguistic evidence. It is relevant but not decisive."
+  }, {
+    "id" : "P5",
+    "side" : "applicant",
+    "text" : "The Supreme Court's assertion that the use of these words constituted an improper form of insult is inconsistent with the Estonian Criminal Code's requirement that any act be 'improper' in order to be punishable under Article 130. The Court failed to establish that the words 'abielulõhkuja' and 'rongaema' were improper, relying instead on a subjective interpretation of their meaning that was not supported by any legal precedent.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "finalStrength" : 0.5,
+    "edges" : [ {
+      "from" : "P5",
+      "to" : "D1",
+      "relation" : "attack"
+    }, {
+      "from" : "P5",
+      "to" : "D2",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "P5 challenges the legal basis of the insult charge, arguing that the words were not 'improper' under Estonian law. It raises a legal point but lacks strong evidence."
+  }, {
+    "id" : "P6",
+    "side" : "applicant",
+    "text" : "The Court's conclusion that the omission of the question mark was not a printing error but an intentional act of insult is unfounded. The chief editor's letter of 16 May 1996 explicitly states that the omission was due to a printing mistake, and the Court's reliance on this letter to support its finding of direct intent is inconsistent with the evidence presented.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.07999999999999996,
+    "edges" : [ {
+      "from" : "P6",
+      "to" : "D3",
+      "relation" : "attack"
+    }, {
+      "from" : "P6",
+      "to" : "P1",
+      "relation" : "support"
+    }, {
+      "from" : "P6",
+      "to" : "D1",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "P6 disputes the Court's interpretation of the omission of the question mark, but the evidence from the chief editor's letter is ambiguous. It is a weaker point."
+  }, {
+    "id" : "D4",
+    "side" : "government",
+    "text" : "The Supreme Court's reliance on the Estonian Language Institute's expert opinion demonstrates that the expressions 'abielulõhkuja' and 'rongaema' were not merely neutral descriptive terms but carried a strong negative and disapproving connotation. This linguistic evidence confirms that the words are not protected under Article 10 as factual statements, but rather constitute a value judgment that can legitimately be punished under Estonian criminal law.",
+    "category" : "content_and_form",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.7,
+    "edges" : [ {
+      "from" : "D4",
+      "to" : "P2",
+      "relation" : "attack"
+    }, {
+      "from" : "D4",
+      "to" : "P4",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "D4 supports the government's position by emphasizing the linguistic evidence that the words are negative and value-laden, reinforcing the Court's finding."
+  }, {
+    "id" : "D5",
+    "side" : "government",
+    "text" : "The Court's finding that the omission of the question mark was not a printing error but an intentional act of insult is consistent with the evidence provided by the chief editor's letter of 16 May 1996. The letter acknowledges that the question mark was missing, but it does not state that this was a mere typographical mistake; rather, it suggests that the editor may have deliberately omitted it to give the question a more declarative tone, thereby reinforcing the insulting intent.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.8,
+    "edges" : [ {
+      "from" : "D5",
+      "to" : "P6",
+      "relation" : "attack"
+    } ],
+    "depth" : 3,
+    "rationale" : "D5 argues that the omission of the question mark was intentional, aligning with the Court's conclusion. It provides a plausible interpretation of the evidence."
+  }, {
+    "id" : "D6",
+    "side" : "government",
+    "text" : "The Supreme Court's judgment explicitly states that the interference with the applicant's freedom of expression was necessary in a democratic society to protect the victim's right to reputation and dignity. This reasoning reflects a legitimate aim under Article 10(2) of the Convention, as it prevents the degradation of human dignity and ensures respect for others in a pluralistic society, which is essential for the functioning of a democratic legal order.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.8,
+    "edges" : [ {
+      "from" : "D6",
+      "to" : "D3",
+      "relation" : "support"
+    } ],
+    "depth" : 2,
+    "rationale" : "D6 directly supports the government's claim that the interference was necessary in a democratic society to protect reputation and dignity, a legitimate aim under Article 10(2)."
+  }, {
+    "id" : "D7",
+    "side" : "government",
+    "text" : "The Court correctly relied on the expert opinion of the Estonian Language Institute, which confirms that the words 'abielulõhkuja' and 'rongaema' are negative value judgments, not neutral descriptions. This linguistic evidence supports the Supreme Court's conclusion that the expressions were improperly used in a defamatory manner.",
+    "category" : "truth_and_verification",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "D7",
+      "to" : "P2",
+      "relation" : "attack"
+    }, {
+      "from" : "D7",
+      "to" : "P4",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "The argument relies on the expert opinion of the Estonian Language Institute to assert that the words are negative value judgments. This linguistic evidence is relevant but not decisive, as it does not directly prove that the words were used improperly in a defamatory manner."
+  }, {
+    "id" : "D8",
+    "side" : "government",
+    "text" : "The Court's judgment was based on Article 130 of the Criminal Code, which expressly criminalises improper degradation of another person's honour and dignity. The interference was therefore prescribed by law, as required by Article 10(2) of the Convention.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.7,
+    "edges" : [ {
+      "from" : "D8",
+      "to" : "D1",
+      "relation" : "support"
+    } ],
+    "depth" : 2,
+    "rationale" : "The argument correctly notes that the interference was prescribed by law under Article 130 of the Criminal Code. This is a strong point, but the strength is limited because it does not address whether the law's application was necessary in a democratic society."
+  }, {
+    "id" : "D9",
+    "side" : "government",
+    "text" : "The Supreme Court's reasoning that the omission of the question mark was not a typographical error but an intentional act of insult is consistent with the chief editor's letter of 16 May 1996, which suggests that the omission was deliberate and not merely a mistake.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "finalStrength" : 0.5,
+    "edges" : [ {
+      "from" : "D9",
+      "to" : "D5",
+      "relation" : "support"
+    } ],
+    "depth" : 4,
+    "rationale" : "The argument suggests that the omission of the question mark was intentional, based on the chief editor's letter. This is a plausible interpretation, but the evidence is not conclusive, and the argument does not fully consider the possibility of a printing error."
+  } ],
+  "pruned" : [ ]
+}

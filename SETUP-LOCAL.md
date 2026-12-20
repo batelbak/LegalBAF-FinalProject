@@ -1,28 +1,47 @@
-# Running LegalBAF with a local model
+# Running LegalBAF
 
-Everything runs on your own PC through [Ollama](https://ollama.com). You don't need an API key and it costs nothing.
-The default model is **Gemma 4 12B** (`gemma4:12b`, about 8 GB). It fits an 8 GB card like an RTX 4060, with a little spilling into system RAM.
+By default the project uses the **faculty's Ollama server** (`https://132.73.84.84`). It is free, needs no API key and downloads no model. Connect to the **university VPN** first.
+The default model is **Gemma 4 31B** (`gemma4:31b`). To run a model on your own PC instead, add `-Local` (see below).
 
-## On the 4060 PC: the short version
+## The short version
 
-1. Get this folder onto the PC, with your uncommitted changes (see *Getting the code there* below).
+1. Connect to the university VPN.
 2. Double-click **`run-local.cmd`**, or run it from a terminal in this folder.
 3. That's it. The script:
-   - checks for **Java 17+** and **Ollama**, and if one is missing offers to install it with `winget` (type `yes`, then reopen the window and run it again)
-   - starts Ollama and downloads `gemma4:12b` once (about 8 GB)
+   - checks for **Java 17+**, and if it is missing offers to install it with `winget` (type `yes`, then reopen the window and run it again)
+   - checks that the faculty server is reachable and has the model
    - builds the project (the Maven wrapper downloads Maven itself, so nothing else is needed)
-   - **judge pass:** the local judge weighs the real submissions of all 5 cases
-   - **simulation:** the local agents argue all 5 cases for 3 rounds
+   - **judge pass:** the model's judge weighs the real submissions of all 5 cases
+   - **simulation:** the model's agents argue all 5 cases for 3 rounds
    - opens the website at http://localhost:8080
 
-Every step saves to `data\local\ollama-gemma4-12b\` and is skipped on the next run, so the second run opens the site almost immediately.
+Every step saves to `data\local\ollama-gemma4-31b\` and is skipped on the next run, so the second run opens the site almost immediately.
 
-**How long it takes:** expect very roughly 10–30 minutes per case for the first full run (one judge pass plus 3 rounds × 3 calls). It depends on how much of the model spills from the GPU into RAM. Leave it running.
+**How long it takes:** on 20 December 2026 the 5 cases took roughly 2 hours with `gemma4:31b` and 8 minutes with `gpt-oss:20b`. The server is shared, so times vary.
+
+## Which model
+
+Verdicts that matched the real judgment, over the 5 sample cases:
+
+| Model | Real submissions | Simulation |
+|---|---|---|
+| `gemma4:31b` (default) | 3 of 5 | 3 of 5 |
+| `dicta-il/DictaLM-3.0-24B-Thinking` | 2 of 5 | 2 of 5 |
+| `gpt-oss:20b` | 2 of 5 | 2 of 5 |
+| Claude (stage A, saved) | 5 of 5 | not run |
+
+Five cases and one run each is a small sample, so treat this as a first impression. Pick another model with `-Model`, for example `run-local.cmd -Model gpt-oss:20b`. If the model isn't on the server, the script lists the ones that are.
+
+## Running on your own PC instead
+
+`run-local.cmd -Local` uses Ollama on this PC: it offers to install Ollama if it is missing, starts it and downloads `gemma4:12b` once (about 8 GB). That model fits an 8 GB card like an RTX 4060, with a little spilling into system RAM. Expect very roughly 10-30 minutes per case.
+
+If you start the Java classes yourself rather than through the script, set `OLLAMA_HOST=http://localhost:11434` to use your own PC.
 
 ## Seeing the graphs without a model (demo data)
 
 The website has an **engine** selector next to the hearing mode:
-- **Model**: the real agents and judge. This needs Ollama running, or a Claude key.
+- **Model**: the real agents and judge. This needs the faculty server (VPN), a local Ollama, or a Claude key.
 - **Demo data (no model)**: placeholder arguments marked `[DEMO]`, with random links and random judge scores. Everything downstream is the real code: the attack/support tree, the DF-QuAD strengths, σ(C) and the verdict rule. Use it to see the visuals and the mechanics. It is **not an analysis**. Demo results are never saved.
 
 When the model isn't running, the page selects Demo automatically and the header says "(not running)". To see only the website, run `run-local.cmd -SkipJudge -SkipSimulation`, or start the server any other way.
@@ -33,13 +52,13 @@ The verdict is computed with **DF-QuAD** by default. To use one of the other two
 
 ## Why the judge pass exists
 
-The stage-A scores in `data\assessments\` were made by Claude. Comparing a Gemma-judged simulation against a Claude-judged baseline would compare two judges, not real arguments against simulated ones. So the local model judges the real submissions again, and each model keeps its own folder:
+The stage-A scores in `data\assessments\` were made by Claude. Comparing a Gemma-judged simulation against a Claude-judged baseline would compare two judges, not real arguments against simulated ones. So the Ollama model judges the real submissions again, and each model keeps its own folder:
 
 | Folder | Contents |
 |---|---|
 | `data\cases`, `data\raw` | The cases, shared by all models |
 | `data\assessments`, `data\graphs` | Stage A, judged by Claude (unchanged) |
-| `data\local\<model>\assessments`, `graphs` | The real submissions, judged by the local model |
+| `data\local\<model>\assessments`, `graphs` | The real submissions, judged by that model |
 | `data\local\<model>\simulations` | Simulations: transcript, events, timeline, comparison, graph |
 
 ## Options
@@ -50,18 +69,19 @@ run-local.cmd -Fresh                       # run the simulations again even if s
 run-local.cmd -SkipJudge -SkipSimulation   # just open the website
 run-local.cmd -NoServer                    # compute everything, don't start the site
 run-local.cmd -Think                       # thinking mode: maybe a better judge, much slower
-run-local.cmd -Model gemma4:26b            # a different model (see below)
+run-local.cmd -Model gpt-oss:20b           # a different model on the faculty server
+run-local.cmd -Local                       # use Ollama on this PC
 ```
 
 A good first test is `run-local.cmd -Cases 001-164453`, which runs one case end to end.
 
-## Trying a bigger model
+## Trying a bigger model on your own PC
 
-`gemma4:26b` is a mixture-of-experts model with about 26B parameters, but only about 4B are active per token. On the 32 GB PC it should run at a usable speed even though most of it sits in system RAM, and it should be noticeably smarter. Run `run-local.cmd -Model gemma4:26b`. Its results go to their own folder, so you can compare the two models.
+`gemma4:26b` is a mixture-of-experts model with about 26B parameters, but only about 4B are active per token. On the 32 GB PC it should run at a usable speed even though most of it sits in system RAM, and it should be noticeably smarter. Run `run-local.cmd -Local -Model gemma4:26b`. Its results go to their own folder, so you can compare the two models.
 
-Any model from https://ollama.com/library works the same way.
+Any model from https://ollama.com/library works the same way with `-Local`.
 
-## If it's slow or runs out of memory
+## If it's slow or runs out of memory (with `-Local`)
 
 - Close games and browsers that use the GPU.
 - Turn on Ollama's memory savers: set these as user environment variables in Windows, then restart Ollama from the tray icon:
@@ -73,15 +93,17 @@ Any model from https://ollama.com/library works the same way.
 
 | Message | What to do |
 |---|---|
+| `Cannot reach the faculty Ollama server` or `Cannot reach https://132.73.84.84` | Connect to the university VPN |
+| `The Ollama server's certificate changed` | The project accepts only the faculty's current certificate, which expires on 12 January 2027. Once the faculty confirms a new one, set `OLLAMA_CERT_SHA256` to its SHA-256 fingerprint |
 | `Ollama is not running` | Open the Ollama app from the Start menu, or run `ollama serve` |
 | `Model ... is not installed` | `ollama pull gemma4:12b` |
 | Ollama says the model needs a newer version | `winget upgrade Ollama.Ollama` |
-| `Judge returned no score for ...` | The model skipped an argument 3 times in a row. Run again, or try `-Think` or a bigger model |
+| `Judge returned no score for ...` | The model skipped an argument 3 times in a row. Run again, or try another model |
 | The site says the judge has not assessed a case | Run `run-local.cmd` without `-SkipJudge` |
 
 ## Switching back to Claude
 
-Set `LEGALSIM_LLM=claude` and `LEGALSIM_API_KEY=<your key>`. Results then go to the original `data\` folders. All settings live in `src/main/java/ac/qbaf/legalsim/llm/Llm.java`.
+Set `LEGALSIM_LLM=claude` and `LEGALSIM_API_KEY=<your key>`. Results then go to the original `data\` folders. All model settings live in `src/main/java/ac/qbaf/legalsim/llm/Llm.java`.
 
 ## Getting the code there
 

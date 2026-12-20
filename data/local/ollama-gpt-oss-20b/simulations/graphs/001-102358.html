@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QBAF Graph</title>
+<style>
+  :root {
+    --bg: #f7f7f5; --panel: #ffffff; --text: #1d1d1f; --muted: #6b6b70; --line: #e2e2e0;
+    --violation: #b03a2e; --no-violation: #1f6f8b;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #161618; --panel: #1f1f22; --text: #ececee; --muted: #9a9aa0; --line: #333338;
+            --violation: #e06c5f; --no-violation: #5fb3d1; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Arial, sans-serif; }
+  main { max-width: 1200px; margin: 0 auto; padding: 24px 16px 48px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  .sub { color: var(--muted); margin: 0 0 20px; }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; margin-bottom: 16px; }
+  .verdict { display: flex; flex-wrap: wrap; gap: 24px; align-items: center; }
+  .verdict .item b { display: block; font-size: 13px; color: var(--muted); font-weight: 500; }
+  .verdict .item span { font-size: 18px; font-weight: 600; }
+  .ok { color: #2e8b57; } .bad { color: #c0392b; }
+  .bars { flex: 1 1 320px; }
+  .bar { display: flex; align-items: center; gap: 8px; margin: 4px 0; }
+  .bar .label { width: 90px; font-size: 13px; }
+  .bar .track { flex: 1; height: 14px; background: var(--line); border-radius: 7px; overflow: hidden; }
+  .bar .fill { height: 100%; border-radius: 7px; }
+  .bar .num { width: 52px; font-variant-numeric: tabular-nums; font-size: 13px; text-align: left; }
+  svg { width: 100%; height: auto; display: block; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; margin-top: 8px; }
+  .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-left: 6px; vertical-align: -1px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: right; padding: 8px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 500; font-size: 13px; }
+  td.en { direction: ltr; text-align: left; }
+  tr.selected { background: color-mix(in srgb, var(--no-violation) 14%, transparent); }
+  .chip { display: inline-block; padding: 1px 8px; border-radius: 10px; color: #fff; font-size: 12px; white-space: nowrap; }
+  .table-wrap { overflow-x: auto; }
+  .node { cursor: pointer; }
+</style>
+</head>
+<body>
+<main>
+  <h1 id="title"></h1>
+  <p class="sub">גרף QBAF (Baroni, Rago &amp; Toni 2019): כל טיעון תוקף (−, מקווקו) או תומך (+, רציף) בטענה המרכזית C ו/או בטיעונים אחרים — טיעון אחד יכול לענות לכמה קודקודים.
+    השופט קובע ציון בסיס τ לכל טיעון; העוצמה הסופית σ מחושבת בסמנטיקה הדרגתית (ברירת מחדל DF-QuAD). σ(C) מעל 0.5 = הפרה.</p>
+
+  <section class="panel verdict">
+    <div class="item"><b>הכרעת המערכת</b><span id="predicted"></span></div>
+    <div class="item"><b>הכרעת בית הדין</b><span id="actual"></span></div>
+    <div class="item"><b>התאמה</b><span id="match"></span></div>
+    <div class="bars" id="bars"></div>
+  </section>
+
+  <section class="panel">
+    <svg id="graph" role="img" aria-label="QBAF graph"></svg>
+    <div class="legend" id="legend"></div>
+  </section>
+
+  <section class="panel table-wrap">
+    <table>
+      <thead><tr><th>#</th><th>צד</th><th>יחס</th><th>קטגוריה</th><th>τ</th><th>σ</th><th>טיעון</th><th>נימוק השופט</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </section>
+</main>
+<script>
+const DATA = {
+  "caseId" : "001-102358",
+  "title" : "Novaya Gazeta v Voronezhe v. Russia",
+  "claim" : "The interference with the applicant's freedom of expression violated Article 10 of the Convention.",
+  "actualOutcome" : "violation",
+  "predictedOutcome" : "no_violation",
+  "claimStrength" : 0.4974823962000001,
+  "arguments" : [ {
+    "id" : "P1",
+    "side" : "applicant",
+    "text" : "The publication concerned a matter of public interest – the alleged abuse of public funds by municipal officials – and the defendants were public servants. Under Article 10(2) the courts may impose limitations only when the restriction is necessary in a democratic society for the protection of the reputation of others. Here the interference was disproportionate: the applicant was denied the originals of the audit report, the court did not give a meaningful opportunity to prove the truthfulness of the allegations, and the injunction to publish an apology was imposed without a prior hearing on the merits.",
+    "category" : "public_interest",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "finalStrength" : 0.75,
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "C",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "P1 argues that the article dealt with a public‑interest matter (alleged misuse of public funds) and that the defendants were public servants, which is a key public‑interest element under Article 10(2). The claim of disproportionate interference is contestable but relevant, hence a moderate‑high weight."
+  }, {
+    "id" : "P2",
+    "side" : "applicant",
+    "text" : "The trial court’s reliance on the defendant’s failure to provide evidence, rather than on an objective assessment of the alleged facts, amounts to a factual error. The Court’s jurisprudence (e.g., *Khasanov v. Russia* (2011)) holds that a judgment based solely on the defendant’s lack of proof is insufficient to justify a restriction of Article 10 rights, especially when the facts in question are of public concern and the defendant’s claim of untruth is itself subject to proof.",
+    "category" : "truth_and_verification",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.7,
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "C",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "P2 focuses on the court’s reliance on the defendant’s lack of proof rather than an objective assessment of facts, touching on the requirement that truthfulness be proven. This is a central legal point, giving it a strong but not decisive weight."
+  }, {
+    "id" : "P3",
+    "side" : "applicant",
+    "text" : "The appellate courts failed to apply the “reasonable limits” test. They treated the publication as a mere “value judgment” requiring proof of truth, ignoring the fact that the article was largely grounded in an official audit report. Article 10 protects “public interest” reporting even when it includes strong criticism, and the courts’ failure to distinguish between a factual claim and a value judgment violated the proportionality principle established in *Khasanov* and *Kuzmin* (2012).",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.65,
+    "baseScore" : 0.65,
+    "finalStrength" : 0.65,
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "C",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "P3 deals with the proportionality test and the distinction between factual claims and value judgments, which is a core Article 10 issue. The argument is relevant but somewhat less forceful than P1 and P2, hence a moderate weight."
+  }, {
+    "id" : "D1",
+    "side" : "government",
+    "text" : "The court correctly applied the principle that a public‑interest statement must be proven truthful before a restriction may be imposed; the applicant failed to provide any credible evidence that the allegations were true, thereby justifying the injunction and apology.",
+    "category" : "truth_and_verification",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.8,
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "C",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "D1 asserts that the court correctly applied the principle that a public‑interest statement must be proven truthful before restriction, directly addressing the truth‑verification requirement. This is a decisive point for the government side, warranting a high weight."
+  }, {
+    "id" : "D2",
+    "side" : "government",
+    "text" : "The alleged abuse of public funds was a matter of public concern, but the defendant’s claims of untruth were themselves allegations that required proof; the trial court’s refusal to allow the applicant to present the originals of the audit report was a lawful, proportionate measure under Article 10(2) because the applicant had no reasonable alternative to obtain them.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.504,
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "C",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "D2 argues that the refusal to allow the applicant to obtain originals was a lawful, proportionate measure under Article 10(2). It addresses the legal basis and proportionality, giving it a strong but not decisive weight."
+  }, {
+    "id" : "D3",
+    "side" : "government",
+    "text" : "The appellate courts correctly applied the proportionality test, recognizing that the publication contained multiple defamatory statements that could damage the reputation of public officials; the courts’ decision to order an apology and damages was a proportionate response to the proven harm caused by the unverified allegations.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "finalStrength" : 0.870818625,
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "C",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "D3 focuses on the proportionality of the sanction (apology and damages) relative to the defamatory content, which is a key Article 10 consideration. The argument is highly relevant, thus a strong weight."
+  }, {
+    "id" : "P4",
+    "side" : "applicant",
+    "text" : "P4 (applicant) attacks D2: The court’s refusal to grant access to the original audit report violated the applicant’s right to prove the truth of the allegations. Under *Khasanov* the defendant must be given a real chance to substantiate claims; denying access to the only document that could confirm or refute the statements renders the restriction disproportionate and arbitrary.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.27999999999999997,
+    "edges" : [ {
+      "from" : "P4",
+      "to" : "D2",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "P4 argues that the court’s refusal to grant access to the original audit report violated the applicant’s right to prove the truth of the allegations, a procedural safeguard under Article 10(2). The point concerns whether the restriction was lawful and proportionate, hence it falls under ‘lawfulness_and_aim’. The argument is well‑supported by *Khasanov* and the facts that the applicant repeatedly sought the originals, so it carries a moderate‑high weight (0.70)."
+  }, {
+    "id" : "P5",
+    "side" : "applicant",
+    "text" : "P5 (applicant) attacks D3: The appellate courts’ assessment of “multiple defamatory statements” fails to consider the context and the fact that the article was based on an official audit, a primary source of public information. *Kuzmin* emphasizes that criticism grounded in public documents is protected even when it is harsh; the order for damages and apology therefore exceeds what is necessary to safeguard reputation.",
+    "category" : "truth_and_verification",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.08910000000000007,
+    "edges" : [ {
+      "from" : "P5",
+      "to" : "D3",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "P5 contends that the appellate courts failed to consider the context that the article was based on an official audit, and that criticism grounded in public documents is protected. This is a question of whether the statements were factual or merely value judgments, i.e. ‘truth and verification’. The argument is relevant but contestable, giving it a weight of 0.60."
+  }, {
+    "id" : "P6",
+    "side" : "applicant",
+    "text" : "P6 (applicant) supports C: The denial of the originals and the lack of a pre‑judgment hearing on the merits constitutes a violation of the procedural safeguards required under Article 10(2). The court’s “proof‑by‑failure” doctrine is inconsistent with the Convention’s requirement that restrictions be justified by an objective assessment of the facts, not merely by the absence of evidence.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.32000000000000006,
+    "edges" : [ {
+      "from" : "P6",
+      "to" : "C",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "P6 claims that denial of the originals and lack of a pre‑judgment hearing violate procedural safeguards required under Article 10(2). This directly addresses the legality and proportionality of the restriction, so it belongs to ‘lawfulness_and_aim’. The argument is strong because it cites the court’s ‘proof‑by‑failure’ doctrine and the Convention’s requirement for an objective assessment, warranting a weight of 0.80."
+  }, {
+    "id" : "D4",
+    "side" : "government",
+    "text" : "The trial court’s refusal to grant the applicant access to the original audit report was a lawful, proportionate limitation under Article 10(2). The applicant was fully entitled to request the documents and was given repeated opportunities; the refusal was grounded in the court’s statutory obligation to prevent the publication of unverified allegations, not on an arbitrary denial of evidence.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "D4",
+      "to" : "P4",
+      "relation" : "attack"
+    } ],
+    "depth" : 3,
+    "rationale" : "D4 counters P4 by asserting that the court’s refusal to grant access was lawful and proportionate under Article 10(2). It is a direct challenge to the legality of the restriction, fitting ‘lawfulness_and_aim’. The argument is plausible but less forceful than P4’s, so it receives a weight of 0.60."
+  }, {
+    "id" : "D5",
+    "side" : "government",
+    "text" : "The appellate courts’ assessment of the publication as containing multiple defamatory statements is consistent with the proportionality test. The statements in question were not merely value judgments but factual claims that, if untrue, could irreparably damage the officials’ reputations. The order for damages and an apology is the minimum necessary to compensate for the proven harm.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.8514999999999999,
+    "edges" : [ {
+      "from" : "D5",
+      "to" : "P5",
+      "relation" : "attack"
+    } ],
+    "depth" : 3,
+    "rationale" : "D5 attacks P5 by arguing that the appellate courts correctly applied the proportionality test and that the statements were factual claims capable of irreparable harm. This is a legal assessment of the restriction’s proportionality, hence ‘lawfulness_and_aim’. The argument is reasonably strong, meriting a weight of 0.70."
+  }, {
+    "id" : "D6",
+    "side" : "government",
+    "text" : "The applicant’s claim that the article was ‘public‑interest reporting’ is insufficient to override the requirement that truthfulness be proven. Under the Court’s jurisprudence, even when a matter concerns public officials, a publication that makes unverified allegations must be substantiated; failure to do so justifies the restriction imposed.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "D6",
+      "to" : "P6",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "D6 challenges P6’s claim that public‑interest reporting overrides the need for truthfulness. It is a legal argument about the necessity of proving truth before imposing restrictions, so it falls under ‘lawfulness_and_aim’. The argument is credible but not decisive, giving it a weight of 0.60."
+  }, {
+    "id" : "P7",
+    "side" : "applicant",
+    "text" : "P7 (applicant) attacks D3 and D5: The appellate courts’ conclusion that the statements were defamatory relied solely on the trial court’s finding that the applicant failed to prove truthfulness, without an independent, objective assessment of the allegations against the officials. In *Khasanov v. Russia* the Court held that a restriction based on a ‘proof‑by‑failure’ doctrine is incompatible with Article 10(2) because it does not provide a realistic opportunity for the defendant to rebut the claims. The absence of the original audit report and the lack of any other credible evidence do not constitute proof that the allegations were false; they merely indicate that the applicant could not present the evidence that would have allowed a fair assessment. Consequently, the order for damages and an apology is disproportionate and violates the proportionality principle established in *Kuzmin* and *Khasanov*.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.65,
+    "baseScore" : 0.65,
+    "finalStrength" : 0.19500000000000006,
+    "edges" : [ {
+      "from" : "P7",
+      "to" : "D3",
+      "relation" : "attack"
+    }, {
+      "from" : "P7",
+      "to" : "D5",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "P7 argues that the appellate courts’ restriction was based on a ‘proof‑by‑failure’ doctrine, which is incompatible with Article 10(2). The point concerns whether the interference was lawful and pursued a legitimate aim (protecting reputation) – hence the ‘lawfulness_and_aim’ category. The argument is relevant but contestable: the Court’s jurisprudence allows a restriction when the defendant fails to prove truth, so the weight is moderate (0.65)."
+  }, {
+    "id" : "D7",
+    "side" : "government",
+    "text" : "The courts’ conclusion that the statements were defamatory is based on an objective, independent assessment of the facts, not merely on the applicant’s failure to provide evidence. In *Khasanov v. Russia* the Court clarified that a restriction may be justified when the defendant’s statements are objectively false and damaging. The trial court examined each claim, found that it could not be corroborated by any admissible evidence, and therefore deemed the statements untrue. The lack of original audit copies does not automatically render the statements false; it only indicates that the applicant was unable to prove their truth. The courts’ reliance on the absence of proof is consistent with the jurisprudence that requires the defendant to establish the truth of each factual claim before it can be protected under Article 10(2).",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "finalStrength" : 0.75,
+    "edges" : [ {
+      "from" : "D7",
+      "to" : "D3",
+      "relation" : "support"
+    } ],
+    "depth" : 2,
+    "rationale" : "D7 supports the claim that the courts’ conclusion was based on an objective, independent assessment of the facts, not merely on the applicant’s failure to provide evidence. This is a direct counter‑argument to P7 about the lawfulness and aim of the restriction, so it falls under ‘lawfulness_and_aim’. The argument is fairly strong because it cites *Khasanov* and explains the court’s reasoning, but it is still contestable, hence 0.75. In the absence of an earlier identical argument, duplicateOf is empty."
+  }, {
+    "id" : "D8",
+    "side" : "government",
+    "text" : "The appellate courts’ assessment of the publication as containing multiple defamatory statements is consistent with the proportionality test under Article 10(2). The statements in question are not merely value judgments but factual allegations that, if untrue, would irreparably damage the officials’ reputations. The order for damages and an apology is the minimum necessary to compensate for the proven harm, as established in *Kuzmin* and *Khasanov*. The applicant’s argument that the article was based on an official audit does not negate the fact that the claims were not substantiated at the time of publication, and therefore the restriction remains proportionate.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.7,
+    "edges" : [ {
+      "from" : "D8",
+      "to" : "D5",
+      "relation" : "support"
+    } ],
+    "depth" : 4,
+    "rationale" : "D8 supports the proportionality of the appellate courts’ assessment of multiple defamatory statements. It addresses the legality and aim of the restriction, so it is also in the ‘lawfulness_and_aim’ category. The argument is solid but not decisive, so a rating of 0.70 is appropriate. No duplicate exists. "
+  }, {
+    "id" : "D9",
+    "side" : "government",
+    "text" : "P7’s criticism that the appellate courts relied solely on the trial court’s finding of untruthfulness is misplaced. The appellate courts performed an independent review of the evidence and found that the allegations could not be verified by any admissible source. Under Article 10(2) the defendant must prove the truth of each statement, and the courts’ decision to order an apology and damages follows the principle that a publication that fails to meet this burden is subject to restriction. Thus, P7’s claim that the restriction is disproportionate is unsupported by the Court’s jurisprudence, which consistently upholds the need for factual substantiation before protecting freedom of expression.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.7,
+    "edges" : [ {
+      "from" : "D9",
+      "to" : "P7",
+      "relation" : "attack"
+    } ],
+    "depth" : 3,
+    "rationale" : "D9 argues that the appellate courts conducted an independent assessment of the evidence and therefore the restriction is lawful and proportionate. This is a substantive legal claim about the justification of the interference, fitting the \"lawfulness_and_aim\" category. The argument is reasonably strong, as it relies on established jurisprudence (Khasanov, Kuzmin) and the factual record that the courts found the statements unverified, but it is not decisive because the applicant’s counter‑arguments raise legitimate concerns about the proof‑by‑failure doctrine. Hence a rating of 0.7."
+  } ],
+  "pruned" : [ ]
+};
+
+const COLORS = {
+  public_interest: "#2f7fc1", status_of_person: "#8e5bb5", prior_conduct: "#c2408a",
+  truth_and_verification: "#1a9a7f", content_and_form: "#d3732a", severity_of_sanction: "#b8962e",
+  lawfulness_and_aim: "#6b7785", other: "#9aa1a8"
+};
+const LABELS = { violation: "הפרה", no_violation: "אין הפרה" };
+const css = getComputedStyle(document.documentElement);
+const decisionColor = d => css.getPropertyValue(d === "violation" ? "--violation" : "--no-violation").trim();
+
+document.getElementById("title").textContent = DATA.title + " (" + DATA.caseId + ")";
+document.getElementById("predicted").textContent = LABELS[DATA.predictedOutcome] || DATA.predictedOutcome;
+document.getElementById("actual").textContent = LABELS[DATA.actualOutcome];
+const match = document.getElementById("match");
+match.textContent = DATA.predictedOutcome === DATA.actualOutcome ? "✓ נכון" : "✗ לא נכון";
+match.className = DATA.predictedOutcome === DATA.actualOutcome ? "ok" : "bad";
+
+const c = DATA.claimStrength;
+document.getElementById("bars").innerHTML =
+  `<div class="bar"><span class="label">σ(C)</span>
+     <span class="track"><span class="fill" style="display:block;width:${c * 100}%;background:${decisionColor(c > 0.5 ? "violation" : "no_violation")}"></span></span>
+     <span class="num">${c.toFixed(3)}</span></div>
+   <div class="bar"><span class="label">סף τ(C)</span><span class="track"><span class="fill" style="display:block;width:50%;background:var(--muted)"></span></span><span class="num">0.500</span></div>`;
+
+// שכבות לפי המרחק הקצר מ-C. טיעון יכול לענות לכמה קודקודים: היעד הקרוב ביותר ל-C קובע את מקומו בפריסה
+const EDGES = DATA.arguments.flatMap(a => a.edges);
+const depth = { C: 0 }, parent = {};
+for (let changed = true; changed;) {
+  changed = false;
+  for (const e of EDGES) {
+    if (depth[e.to] == null) continue;
+    if (depth[e.from] == null || depth[e.to] + 1 < depth[e.from]) { depth[e.from] = depth[e.to] + 1; parent[e.from] = e.to; changed = true; }
+  }
+}
+const children = { C: [] };
+DATA.arguments.forEach(a => { children[a.id] = []; });
+DATA.arguments.forEach(a => children[parent[a.id] ?? "C"].push(a.id));
+let leaf = 0;
+const col = {};
+const place = id => {
+  if (!children[id].length) return (col[id] = leaf++);
+  const cs = children[id].map(place);
+  return (col[id] = (cs[0] + cs[cs.length - 1]) / 2);
+};
+place("C");
+const maxDepth = Math.max(1, ...Object.values(depth));
+const W = Math.max(1000, leaf * 64 + 80), gapX = (W - 80) / Math.max(1, leaf), gapY = 110, R = 20;
+const height = 90 + maxDepth * gapY + 50;
+const pos = id => ({ x: 40 + gapX * (col[id] + 0.5), y: 50 + (depth[id] ?? 1) * gapY });
+const svg = document.getElementById("graph");
+svg.setAttribute("viewBox", `0 0 ${W} ${height}`);
+const NS = "http://www.w3.org/2000/svg";
+const el = (tag, attrs, parentNode = svg) => {
+  const e = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  parentNode.appendChild(e);
+  return e;
+};
+const ATTACK = "#B5532A", SUPPORT = "#2E7D4F";
+const defs = el("defs", {});
+for (const [id, color] of [["attack", ATTACK], ["support", SUPPORT]]) {
+  const m = el("marker", { id: "arrow-" + id, viewBox: "0 0 10 10", refX: 8.5, refY: 5, markerWidth: 8, markerHeight: 8,
+                           markerUnits: "userSpaceOnUse", orient: "auto-start-reverse" }, defs);
+  el("path", { d: "M 0 1 L 9 5 L 0 9 z", fill: color }, m);
+}
+const strengthOf = Object.fromEntries(DATA.arguments.map(a => [a.id, a.finalStrength]));
+const anchor = (t, from, isClaim) => {
+  if (isClaim) return { x: Math.max(t.x - 96, Math.min(t.x + 96, from.x)), y: t.y + 30 };
+  const dx = from.x - t.x, dy = from.y - t.y, d = Math.hypot(dx, dy) || 1;
+  return { x: t.x + (dx / d) * (R + 3), y: t.y + (dy / d) * (R + 3) };
+};
+
+for (const e of EDGES) {
+  const p = pos(e.from), t = pos(e.to);
+  const attack = e.relation === "attack";
+  const end = anchor(t, p, e.to === "C");
+  let d, mx, my;
+  if (parent[e.from] === e.to) {
+    const sy = p.y - R, cy = (sy + end.y) / 2;
+    d = `M ${p.x} ${sy} C ${p.x} ${cy}, ${end.x} ${cy}, ${end.x} ${end.y}`;
+    mx = (p.x + end.x) / 2; my = cy;
+  } else {
+    const start = anchor(p, t, false);
+    const dx = end.x - start.x, dy = end.y - start.y, len = Math.hypot(dx, dy) || 1, bend = Math.min(60, len * 0.22);
+    const cx = (start.x + end.x) / 2 - (dy / len) * bend, cy = (start.y + end.y) / 2 + (dx / len) * bend;
+    d = `M ${start.x} ${start.y} Q ${cx} ${cy}, ${end.x} ${end.y}`;
+    mx = 0.25 * start.x + 0.5 * cx + 0.25 * end.x; my = 0.25 * start.y + 0.5 * cy + 0.25 * end.y;
+  }
+  el("path", { d, fill: "none", stroke: attack ? ATTACK : SUPPORT, "stroke-width": 1.2 + strengthOf[e.from] * 5,
+               "stroke-dasharray": attack ? "7 4" : "none", "stroke-opacity": parent[e.from] === e.to ? 0.85 : 0.6,
+               "marker-end": `url(#arrow-${attack ? "attack" : "support"})` });
+  el("text", { x: mx, y: my + 5, "text-anchor": "middle", "font-size": 16, "font-weight": 700,
+               fill: attack ? ATTACK : SUPPORT }).textContent = attack ? "−" : "+";
+}
+
+const cp = pos("C");
+el("rect", { x: cp.x - 110, y: cp.y - 30, width: 220, height: 60, rx: 10, fill: decisionColor(c > 0.5 ? "violation" : "no_violation") });
+const ct = el("text", { x: cp.x, y: cp.y + 7, "text-anchor": "middle", fill: "#fff", "font-size": 17, "font-weight": 600 });
+ct.textContent = `C · σ = ${c.toFixed(3)}`;
+el("title", {}, ct).textContent = DATA.claim;
+
+const edgesText = a => a.edges.map(e => `${e.relation === "attack" ? "תוקף את" : "תומך ב-"}${e.relation === "attack" ? " " : ""}${e.to}`).join(", ");
+for (const a of DATA.arguments) {
+  const p = pos(a.id);
+  const g = el("g", { class: "node", "data-id": a.id });
+  el("circle", { cx: p.x, cy: p.y, r: R, fill: COLORS[a.category] || "#9aa1a8",
+                 stroke: decisionColor(a.side === "applicant" ? "violation" : "no_violation"), "stroke-width": 3 }, g);
+  el("text", { x: p.x, y: p.y + 5, "text-anchor": "middle", fill: "#fff", "font-size": 13, "font-weight": 600 }, g).textContent = a.id;
+  el("text", { x: p.x + R + 5, y: p.y + 4, fill: css.getPropertyValue("--muted").trim(), "font-size": 11 }, g)
+    .textContent = a.finalStrength.toFixed(2);
+  el("title", {}, g).textContent = `${a.id} · ${a.edges.map(e => e.relation + "s " + e.to).join(", ")} · ${a.category} · τ ${a.baseScore.toFixed(2)} · σ ${a.finalStrength.toFixed(2)}\n${a.text}`;
+  g.addEventListener("click", () => select(a.id));
+}
+
+document.getElementById("legend").innerHTML =
+  `<span><i style="background:${SUPPORT}"></i>+ תמיכה</span><span><i style="background:${ATTACK}"></i>− התקפה</span>` +
+  Object.entries(COLORS).map(([k, color]) => `<span><i style="background:${color}"></i>${k}</span>`).join("");
+
+const rows = document.getElementById("rows");
+rows.innerHTML = DATA.arguments.map(a =>
+  `<tr id="row-${a.id}"><td><b>${a.id}</b></td><td>${a.side === "applicant" ? "המבקש" : "הממשלה"}</td>
+     <td>${edgesText(a)}</td>
+     <td><span class="chip" style="background:${COLORS[a.category] || "#9aa1a8"}">${a.category}</span></td>
+     <td>${a.baseScore.toFixed(2)}</td><td>${a.finalStrength.toFixed(2)}</td><td class="en"></td><td class="en"></td></tr>`).join("") +
+  (DATA.pruned || []).map(p =>
+  `<tr id="row-${p.id}" style="opacity:0.55"><td><b>${p.id}</b></td><td>${p.side === "applicant" ? "המבקש" : "הממשלה"}</td>
+     <td colspan="4">מוזג אל ${p.duplicateOf} (חוזר על אותה טענה, לא נספר פעמיים)</td><td class="en"></td><td class="en"></td></tr>`).join("");
+DATA.arguments.forEach(a => {
+  const cells = document.querySelectorAll(`#row-${a.id} td.en`);
+  cells[0].textContent = a.text;
+  cells[1].textContent = a.rationale || "";
+});
+(DATA.pruned || []).forEach(p => { document.querySelectorAll(`#row-${p.id} td.en`)[0].textContent = p.text; });
+
+function select(id) {
+  document.querySelectorAll("tr.selected").forEach(r => r.classList.remove("selected"));
+  const row = document.getElementById("row-" + id);
+  row.classList.add("selected");
+  row.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+</script>
+</body>
+</html>

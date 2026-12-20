@@ -1,0 +1,265 @@
+{
+  "caseId" : "001-85085",
+  "title" : "Rumyana Ivanova v. Bulgaria",
+  "claim" : "The interference with the applicant's freedom of expression violated Article 10 of the Convention.",
+  "actualOutcome" : "no_violation",
+  "predictedOutcome" : "violation",
+  "claimStrength" : 0.6220872168,
+  "arguments" : [ {
+    "id" : "A1",
+    "side" : "applicant",
+    "text" : "In a democratic society it is not necessary to resort to penal sanctions to curtail freedom of expression; criminal law has an unduly chilling effect on freedom of expression, particularly for journalists, who do not have their own sources but rely on others for information.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.5249999999999999,
+    "edges" : [ {
+      "from" : "A1",
+      "to" : "C",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "The chilling effect of criminal sanctions on press freedom is a central pillar of ECtHR case-law, especially regarding journalists' reliance on sources."
+  }, {
+    "id" : "G1",
+    "side" : "government",
+    "text" : "Journalists' freedom of expression should not be exercised by damaging individuals' reputations. The key question is whether the journalist fulfilled her duty to ensure the accuracy of the information. Here the public was misled because the information was untrue.",
+    "category" : "truth_and_verification",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "G1",
+      "to" : "C",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "The Court emphasizes the duty of journalists to verify facts; however, this must be balanced against the public interest and the nature of the person concerned."
+  }, {
+    "id" : "A2",
+    "side" : "applicant",
+    "text" : "Criminal liability is problematic because journalists work and verify information in teams, whereas penal sanctions are individual.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "finalStrength" : 0.15,
+    "edges" : [ {
+      "from" : "A2",
+      "to" : "A1",
+      "relation" : "support"
+    } ],
+    "depth" : 2,
+    "rationale" : "While a practical point about newsroom dynamics, it is less a legal principle and more a contextual observation."
+  }, {
+    "id" : "G6",
+    "side" : "government",
+    "text" : "The remedy used by Mr M. D., a private criminal complaint with a civil claim, was ordinary and available to anyone whose reputation is attacked.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.4,
+    "edges" : [ {
+      "from" : "G6",
+      "to" : "A1",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "The availability of a legal remedy is relevant, but does not negate the potential 'chilling effect' of the criminal nature of that remedy."
+  }, {
+    "id" : "A3",
+    "side" : "applicant",
+    "text" : "Requiring defendants in defamation proceedings to prove the truth of their statements is disproportionate. The courts examine only the truth of the statements and do not examine the reputation of the person allegedly defamed, which is wrongly assumed to be good. This leads to abuse of rights and de facto no-fault liability.",
+    "category" : "other",
+    "strength" : 0.2,
+    "baseScore" : 0.2,
+    "finalStrength" : 0.2,
+    "edges" : [ {
+      "from" : "A3",
+      "to" : "C",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "This is a general critique of defamation law rather than a specific application to the facts of this case."
+  }, {
+    "id" : "G7",
+    "side" : "government",
+    "text" : "The courts waived the applicant's criminal liability and imposed only an administrative punishment, and the damages awarded were not unreasonable.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "finalStrength" : 0.5,
+    "edges" : [ {
+      "from" : "G7",
+      "to" : "A2",
+      "relation" : "attack"
+    } ],
+    "depth" : 3,
+    "rationale" : "The fact that the sanction was reduced to an administrative fine and damages were modest mitigates the 'chilling effect' argument."
+  }, {
+    "id" : "A5",
+    "side" : "applicant",
+    "text" : "The publication did not materially affect Mr M. D.'s standing in society. Its purpose was to inform the public about the candidates for deputy Minister of Finance, and the availability of information on that topic mattered more than the identity of the company through which he featured on the list.",
+    "category" : "public_interest",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.51,
+    "edges" : [ {
+      "from" : "A5",
+      "to" : "C",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "The candidacy of a high-ranking official (Deputy Minister of Finance) is a matter of significant public interest, which lowers the threshold for protection of reputation."
+  }, {
+    "id" : "G4",
+    "side" : "government",
+    "text" : "The statement was negative, led to grave public disapproval of Mr M. D., and was presented as a statement of fact. It therefore required serious proof.",
+    "category" : "content_and_form",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "finalStrength" : 0.15000000000000002,
+    "edges" : [ {
+      "from" : "G4",
+      "to" : "A5",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "The government correctly notes that statements of fact (as opposed to value judgments) require a higher degree of factual basis."
+  }, {
+    "id" : "A4",
+    "side" : "applicant",
+    "text" : "The courts did not consider the extent to which the allegations actually affected Mr M. D.'s reputation. They wrongly held him defamed because of a simple mistake in the names of the companies through which he featured on the bad debtors' list.",
+    "category" : "truth_and_verification",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.4,
+    "edges" : [ {
+      "from" : "A4",
+      "to" : "G4",
+      "relation" : "attack"
+    } ],
+    "depth" : 3,
+    "rationale" : "Argues that the 'core' of the allegation was true despite technical errors, which is a relevant distinction in proportionality."
+  }, {
+    "id" : "A9",
+    "side" : "applicant",
+    "text" : "The domestic courts erred in not calling the Members of Parliament she had spoken to, whose names emerged from Ms N.'s testimony. These MPs, one of whom was a business associate of Mr M. D., tricked her into publishing inaccurate information in order to procure a judgment declaring that he was not a 'credit millionaire' and to conceal his involvement in Vitaplant OOD.",
+    "category" : "truth_and_verification",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "finalStrength" : 0.163128,
+    "edges" : [ {
+      "from" : "A9",
+      "to" : "C",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Claims of being 'tricked' by sources are relevant to good faith, but the journalist still bears a primary duty of verification."
+  }, {
+    "id" : "G5",
+    "side" : "government",
+    "text" : "Both domestic courts allowed the parties to adduce evidence on the truth of the allegation and found it untrue, giving ample reasons. The Sofia City Court specifically addressed the argument concerning Mr M. D.'s participation in another company.",
+    "category" : "truth_and_verification",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.45624,
+    "edges" : [ {
+      "from" : "G5",
+      "to" : "A9",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "The domestic courts' active examination of the evidence is a strong point in favor of the state's margin of appreciation."
+  }, {
+    "id" : "A6",
+    "side" : "applicant",
+    "text" : "The finding that the statement was untrue was erroneous. Only the names of the companies were wrong; Mr M. D. was in fact a 'credit millionaire', as shown by his participation in Vitaplant OOD. Her error was induced by the Members of Parliament who tipped her off.",
+    "category" : "truth_and_verification",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "finalStrength" : 0.23960000000000004,
+    "edges" : [ {
+      "from" : "A6",
+      "to" : "G5",
+      "relation" : "attack"
+    } ],
+    "depth" : 3,
+    "rationale" : "If the person was indeed a 'credit millionaire' via another company, the essence of the public interest story remains valid."
+  }, {
+    "id" : "G3",
+    "side" : "government",
+    "text" : "The applicant failed to carry out a proper journalistic enquiry. She supported her allegation with specific but untrue statements that created a false impression of verified, authentic information, and she admitted at trial that she had not properly verified it.",
+    "category" : "truth_and_verification",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.5207999999999999,
+    "edges" : [ {
+      "from" : "G3",
+      "to" : "A6",
+      "relation" : "attack"
+    } ],
+    "depth" : 4,
+    "rationale" : "The use of specific, false figures and documents to create an impression of authenticity is viewed severely by the Court as a failure of journalistic diligence."
+  }, {
+    "id" : "A8",
+    "side" : "applicant",
+    "text" : "The Sofia City Court's ruling that she had to check the register of companies was excessive. No such obligation existed, and the check would have been unfeasible given the time it would have taken.",
+    "category" : "truth_and_verification",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.256,
+    "edges" : [ {
+      "from" : "A8",
+      "to" : "G3",
+      "relation" : "attack"
+    } ],
+    "depth" : 5,
+    "rationale" : "The feasibility of verification within a news cycle is a relevant factor in determining whether a journalist acted in good faith."
+  }, {
+    "id" : "G2",
+    "side" : "government",
+    "text" : "Journalists relying on an official document need not verify its accuracy. However, the applicant neither consulted the official BNB list nor checked the register of companies. She trusted her sources without verification, although Trud's book and its preface were not an official publication.",
+    "category" : "truth_and_verification",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.36,
+    "edges" : [ {
+      "from" : "G2",
+      "to" : "A8",
+      "relation" : "attack"
+    } ],
+    "depth" : 6,
+    "rationale" : "Distinguishes between official documents and third-party summaries (Trud's book), emphasizing the need for primary source verification."
+  }, {
+    "id" : "A7",
+    "side" : "applicant",
+    "text" : "The Government's claim that she did not consult the Bulgarian National Bank list conflicts with the Sofia City Court's own finding that Mr M. D. featured on that list through Vitaplant OOD, which she proved.",
+    "category" : "truth_and_verification",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.4,
+    "edges" : [ {
+      "from" : "A7",
+      "to" : "G2",
+      "relation" : "attack"
+    } ],
+    "depth" : 7,
+    "rationale" : "Points out a potential contradiction in the government's logic regarding the BNB list."
+  }, {
+    "id" : "A10",
+    "side" : "applicant",
+    "text" : "Mr M. D. suffered no real prejudice to his reputation, because through Vitaplant OOD he had taken out loans and failed to repay them, as shown by contracts he himself produced in court.",
+    "category" : "status_of_person",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "finalStrength" : 0.5,
+    "edges" : [ {
+      "from" : "A10",
+      "to" : "G4",
+      "relation" : "attack"
+    } ],
+    "depth" : 3,
+    "rationale" : "If the person's reputation was already compromised by the facts of the debt, the degree of harm caused by the publication is reduced."
+  } ],
+  "pruned" : [ ]
+}

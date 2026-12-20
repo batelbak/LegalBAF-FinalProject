@@ -1,0 +1,255 @@
+{
+  "caseId" : "001-85085",
+  "title" : "Rumyana Ivanova v. Bulgaria",
+  "claim" : "The interference with the applicant's freedom of expression violated Article 10 of the Convention.",
+  "actualOutcome" : "no_violation",
+  "predictedOutcome" : "violation",
+  "claimStrength" : 0.715902876143462,
+  "arguments" : [ {
+    "id" : "P1",
+    "side" : "applicant",
+    "text" : "The Sofia District Court's decision to fine the applicant for libel was not justified under Article 10 of the Convention, as the statements made were part of a legitimate journalistic inquiry. The applicant's investigation included checking official records, consulting press officers, and contacting the MP who raised the issue, indicating that she acted in good faith and with due diligence.",
+    "category" : "public_interest",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.48520890000000005,
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "C",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "The argument highlights the public interest in the investigation and the applicant's diligence, which are relevant to the assessment of freedom of expression under Article 10."
+  }, {
+    "id" : "P2",
+    "side" : "applicant",
+    "text" : "The court's reliance on the fact that the applicant failed to verify the information against the public register of companies is questionable, as such verification was not feasible within the time constraints of a news story. Moreover, the applicant's reliance on two independent sources (the MP and the press officer) satisfies the journalistic standards required for protecting freedom of expression under Article 10.",
+    "category" : "public_interest",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "finalStrength" : 0.37803686250000007,
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "C",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "While the argument raises a valid point about the feasibility of verification, it does not fully address the need for journalistic due diligence, which is a key factor in the Court's jurisprudence."
+  }, {
+    "id" : "D1",
+    "side" : "government",
+    "text" : "The applicant's statements were made with reckless disregard for the truth, as she failed to verify the alleged \"credit millionaire\" status through the official public register of companies. The European Court has consistently held that where a journalist omits to check official records, the protection of Article 10 is reduced.",
+    "category" : "truth_and_verification",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.07999999999999996,
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "C",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "The argument correctly identifies the lack of verification as a key factor reducing the protection of Article 10, aligning with the Court's consistent jurisprudence on journalistic responsibility."
+  }, {
+    "id" : "D2",
+    "side" : "government",
+    "text" : "The Sofia District Court's finding that the applicant acted with recklessness is consistent with the Court's jurisprudence, which holds that a journalist must act with due diligence and cannot rely solely on hearsay or unverified sources. The requirement for journalistic verification is a key element in the assessment of whether a statement is protected under Article 10.",
+    "category" : "truth_and_verification",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.06999999999999995,
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "P1",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "The argument reinforces the requirement for due diligence, which is essential for the protection of freedom of expression under Article 10."
+  }, {
+    "id" : "D3",
+    "side" : "government",
+    "text" : "The domestic courts correctly assessed that the applicant's reliance on an MP's off-the-record information and a press officer's unverified statements did not constitute sufficient diligence. The Court has repeatedly held that mere reliance on a single source, especially when the source is a political figure, is insufficient to guarantee the protection of the right to freedom of expression.",
+    "category" : "truth_and_verification",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "finalStrength" : 0.07499999999999996,
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "P2",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "The argument highlights the insufficiency of relying on a single political source, which is a well-established principle in the Court's case law."
+  }, {
+    "id" : "D4",
+    "side" : "government",
+    "text" : "The applicant's failure to verify the information about Mr M. D.'s alleged 'credit millionaire' status through the official public register of companies demonstrates a reckless disregard for the truth, which is a key factor in assessing whether a statement is protected under Article 10.",
+    "category" : "truth_and_verification",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.06999999999999995,
+    "edges" : [ {
+      "from" : "D4",
+      "to" : "P1",
+      "relation" : "attack"
+    }, {
+      "from" : "D4",
+      "to" : "P2",
+      "relation" : "attack"
+    }, {
+      "from" : "D4",
+      "to" : "C",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "The argument focuses on the journalist's failure to verify the information through official records, which is a key factor in assessing whether a statement is protected under Article 10. This aligns with the Court's jurisprudence that a journalist must act with due diligence."
+  }, {
+    "id" : "D5",
+    "side" : "government",
+    "text" : "The domestic court's reliance on the lack of official verification, rather than on the subjective good faith of the journalist, aligns with the Court's consistent jurisprudence that a journalist must act with due diligence and cannot rely solely on unverified sources.",
+    "category" : "truth_and_verification",
+    "strength" : 0.65,
+    "baseScore" : 0.65,
+    "finalStrength" : 0.06499999999999995,
+    "edges" : [ {
+      "from" : "D5",
+      "to" : "P1",
+      "relation" : "attack"
+    }, {
+      "from" : "D5",
+      "to" : "P2",
+      "relation" : "attack"
+    }, {
+      "from" : "D5",
+      "to" : "C",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "This argument emphasizes the domestic court's reliance on the lack of official verification rather than on the journalist's subjective good faith. It aligns with the Court's consistent jurisprudence that a journalist must act with due diligence and cannot rely solely on unverified sources."
+  }, {
+    "id" : "D6",
+    "side" : "government",
+    "text" : "The applicant's reliance on a single, off-the-record source – an MP – and a press officer's unverified statements does not meet the standard of diligence required for journalistic work, as the Court has repeatedly held that mere reliance on such sources is insufficient to guarantee protection under Article 10.",
+    "category" : "truth_and_verification",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.05999999999999994,
+    "edges" : [ {
+      "from" : "D6",
+      "to" : "P2",
+      "relation" : "attack"
+    }, {
+      "from" : "D6",
+      "to" : "C",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "The argument highlights the applicant's reliance on a single, off-the-record source (an MP) and a press officer's unverified statements, which does not meet the standard of diligence required for journalistic work. This aligns with the Court's jurisprudence that mere reliance on such sources is insufficient to guarantee protection under Article 10."
+  }, {
+    "id" : "P3",
+    "side" : "applicant",
+    "text" : "The Court’s jurisprudence does not require that a journalist consult the public register of companies in every case, especially when dealing with a time-sensitive news story. The applicant’s investigation, which included checking official documents and consulting two independent sources, satisfies the standard of journalistic diligence required under Article 10.",
+    "category" : "public_interest",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "D1",
+      "relation" : "attack"
+    }, {
+      "from" : "P3",
+      "to" : "D2",
+      "relation" : "attack"
+    }, {
+      "from" : "P3",
+      "to" : "D3",
+      "relation" : "attack"
+    }, {
+      "from" : "P3",
+      "to" : "D4",
+      "relation" : "attack"
+    }, {
+      "from" : "P3",
+      "to" : "D5",
+      "relation" : "attack"
+    }, {
+      "from" : "P3",
+      "to" : "D6",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "The argument highlights the public interest in the story, which is a key factor in assessing whether the interference with freedom of expression was justified."
+  }, {
+    "id" : "P4",
+    "side" : "applicant",
+    "text" : "The domestic court’s finding that the applicant acted with recklessness is inconsistent with the principle that Article 10 protects freedom of expression even when a journalist’s investigation may have gaps, provided that the journalist acted in good faith and in a timely manner. The applicant’s reliance on sources that appeared credible at the time cannot be retroactively judged as reckless.",
+    "category" : "truth_and_verification",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "finalStrength" : 0.5,
+    "edges" : [ {
+      "from" : "P4",
+      "to" : "D1",
+      "relation" : "attack"
+    }, {
+      "from" : "P4",
+      "to" : "D2",
+      "relation" : "attack"
+    }, {
+      "from" : "P4",
+      "to" : "D3",
+      "relation" : "attack"
+    }, {
+      "from" : "P4",
+      "to" : "D4",
+      "relation" : "attack"
+    }, {
+      "from" : "P4",
+      "to" : "D5",
+      "relation" : "attack"
+    }, {
+      "from" : "P4",
+      "to" : "D6",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "The argument emphasizes the good-faith effort of the journalist and the timeliness of the investigation, which are relevant to the assessment of whether the statements were made with reckless disregard for the truth."
+  }, {
+    "id" : "P5",
+    "side" : "applicant",
+    "text" : "The applicant’s failure to verify the information against the public register of companies does not automatically negate the protection of Article 10, as the Court has repeatedly held that a journalist’s failure to check official records does not necessarily lead to a finding of recklessness. The applicant’s good-faith effort to verify the information through other means should be considered in the overall assessment.",
+    "category" : "truth_and_verification",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "finalStrength" : 0.5,
+    "edges" : [ {
+      "from" : "P5",
+      "to" : "D1",
+      "relation" : "attack"
+    }, {
+      "from" : "P5",
+      "to" : "D2",
+      "relation" : "attack"
+    }, {
+      "from" : "P5",
+      "to" : "D3",
+      "relation" : "attack"
+    }, {
+      "from" : "P5",
+      "to" : "D4",
+      "relation" : "attack"
+    }, {
+      "from" : "P5",
+      "to" : "D5",
+      "relation" : "attack"
+    }, {
+      "from" : "P5",
+      "to" : "D6",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "The argument points out that the failure to check the public register does not automatically negate the protection of Article 10, which is a relevant consideration in the overall assessment."
+  } ],
+  "pruned" : [ ]
+}

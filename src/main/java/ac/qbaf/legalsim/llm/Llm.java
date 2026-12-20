@@ -3,13 +3,14 @@ package ac.qbaf.legalsim.llm;
 import java.nio.file.Path;
 
 /**
- * הנקודה היחידה שבה הקוד פונה למודל שפה. ברירת המחדל: מודל מקומי דרך Ollama, בלי מפתח API ובלי עלות.
+ * הנקודה היחידה שבה הקוד פונה למודל שפה. ברירת המחדל: שרת ה-Ollama של הפקולטה (דרך ה-VPN), בלי מפתח API ובלי עלות.
  * <p>
  * משתני סביבה (כולם אופציונליים):
  * <ul>
  *   <li>LEGALSIM_LLM — ollama (ברירת מחדל) או claude</li>
- *   <li>LEGALSIM_MODEL — המודל המקומי, ברירת מחדל gemma4:12b</li>
- *   <li>OLLAMA_HOST — כתובת שרת Ollama, ברירת מחדל http://localhost:11434</li>
+ *   <li>LEGALSIM_MODEL — המודל ב-Ollama, ברירת מחדל gemma4:31b</li>
+ *   <li>OLLAMA_HOST — כתובת שרת Ollama, ברירת מחדל שרת הפקולטה. למודל מקומי: http://localhost:11434</li>
+ *   <li>OLLAMA_CERT_SHA256 — טביעת התעודה של שרת הפקולטה, אם הוחלפה</li>
  *   <li>LEGALSIM_THINK — true כדי להפעיל מצב חשיבה במודלים שתומכים בו (איטי יותר)</li>
  *   <li>LEGALSIM_API_KEY — רק עם LEGALSIM_LLM=claude</li>
  * </ul>
@@ -21,8 +22,14 @@ public final class Llm {
     public static final String PROVIDER_ENV = "LEGALSIM_LLM";
     public static final String MODEL_ENV = "LEGALSIM_MODEL";
     public static final String THINK_ENV = "LEGALSIM_THINK";
-    public static final String DEFAULT_MODEL = "gemma4:12b";
-    public static final String DEFAULT_HOST = "http://localhost:11434";
+    public static final String DEFAULT_MODEL = "gemma4:31b";
+    public static final String CERT_ENV = "OLLAMA_CERT_SHA256";
+    /** שרת ה-Ollama של הפקולטה. נגיש רק מרשת האוניברסיטה או דרך ה-VPN. */
+    public static final String FACULTY_HOST = "https://132.73.84.84";
+    /** התעודה של שרת הפקולטה (red-ollama.bgu.ac.il), בתוקף עד 12.1.2027. */
+    private static final String FACULTY_CERT_SHA256 =
+            "ad981b862fd2466fc5abde4e5addebca95ace6cf8f0cb1b405709b34314a23f4";
+    public static final String DEFAULT_HOST = FACULTY_HOST;
 
     /** טמפרטורה לשופט ולחילוץ: עקביות. */
     public static final double PRECISE = 0.0;
@@ -72,8 +79,9 @@ public final class Llm {
 
     private static synchronized Ollama ollama() {
         if (ollama == null) {
-            ollama = new Ollama(env("OLLAMA_HOST", DEFAULT_HOST), model(),
-                    Boolean.parseBoolean(env(THINK_ENV, "false")));
+            String host = env("OLLAMA_HOST", DEFAULT_HOST);
+            ollama = new Ollama(host, model(), Boolean.parseBoolean(env(THINK_ENV, "false")),
+                    host.startsWith(FACULTY_HOST) ? env(CERT_ENV, FACULTY_CERT_SHA256) : null);
         }
         return ollama;
     }

@@ -1,0 +1,165 @@
+{
+  "caseId" : "001-85085",
+  "title" : "Rumyana Ivanova v. Bulgaria",
+  "claim" : "The interference with the applicant's freedom of expression violated Article 10 of the Convention.",
+  "actualOutcome" : "no_violation",
+  "predictedOutcome" : "no_violation",
+  "claimStrength" : 0.4225493982481613,
+  "arguments" : [ {
+    "id" : "P1",
+    "side" : "applicant",
+    "text" : "The applicant acted in good faith and without recklessness, having taken multiple diligent steps to verify the information, including consulting a press officer, checking a law database, and attempting to contact the subject.",
+    "category" : "truth_and_verification",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.18,
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "C",
+      "relation" : "support"
+    }, {
+      "from" : "P1",
+      "to" : "D3",
+      "relation" : "attack"
+    }, {
+      "from" : "P1",
+      "to" : "D4",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "The applicant took several active steps to verify the information (press officer, database, attempting contact), which is a key factor in determining journalistic diligence under Article 10."
+  }, {
+    "id" : "P2",
+    "side" : "applicant",
+    "text" : "The subject of the article, Mr M. D., is a public figure and a potential high-ranking government official; therefore, the public's interest in his financial integrity is paramount, granting the press a wider latitude to report on such matters.",
+    "category" : "status_of_person",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.40640000000000004,
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "C",
+      "relation" : "support"
+    }, {
+      "from" : "P2",
+      "to" : "D5",
+      "relation" : "attack"
+    }, {
+      "from" : "P2",
+      "to" : "D6",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Mr M. D. was a former MP and a candidate for a high-ranking government position (Deputy Minister of Finance), making his financial integrity a matter of significant public interest."
+  }, {
+    "id" : "P3",
+    "side" : "applicant",
+    "text" : "The applicant demonstrated a commitment to journalistic ethics and the right to reply by promptly amending the article and publishing a full response from Mr M. D. in a significantly larger circulation.",
+    "category" : "content_and_form",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.34367664128000003,
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "C",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Promptly correcting the record and providing a right of reply in a larger circulation demonstrates good faith and mitigates the potential harm to the subject's reputation."
+  }, {
+    "id" : "D1",
+    "side" : "government",
+    "text" : "The interference was prescribed by law under the Bulgarian Criminal Code and pursued the legitimate aim of protecting the reputation of Mr M. D., which is a recognized objective under Article 10.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.4,
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "C",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "While the interference was likely prescribed by law and aimed at protecting reputation, this is a threshold requirement and usually carries less weight than the proportionality analysis of the interference."
+  }, {
+    "id" : "D2",
+    "side" : "government",
+    "text" : "The applicant's verification steps were insufficient as she relied on an off-the-record source and a third-party newspaper's preface rather than consulting the public register of companies, the only definitive source for shareholder information.",
+    "category" : "truth_and_verification",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.7,
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "P1",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "The failure to consult the public register of companies—a definitive and accessible source—is a strong point regarding the lack of due diligence for specific factual claims."
+  }, {
+    "id" : "D3",
+    "side" : "government",
+    "text" : "While public figures must tolerate more criticism, this protection does not extend to the publication of factual inaccuracies concerning specific debt amounts and official documents that the applicant had not personally verified.",
+    "category" : "truth_and_verification",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.492,
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "P2",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "The Court distinguishes between value judgments and factual statements; the publication of specific, incorrect debt figures and references to non-existent official documents is harder to justify than general criticism."
+  }, {
+    "id" : "D4",
+    "side" : "government",
+    "text" : "The interference was necessary in a democratic society because the applicant published specific, quantified financial debts and attributed them to an official document she had never seen, crossing the line from value judgment to the dissemination of false factual assertions.",
+    "category" : "truth_and_verification",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.574,
+    "edges" : [ {
+      "from" : "D4",
+      "to" : "C",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "The distinction between value judgments and factual assertions is central to Article 10 case-law; publishing specific, quantified figures and citing a non-existent official document constitutes a factual claim that requires a high standard of verification."
+  }, {
+    "id" : "D5",
+    "side" : "government",
+    "text" : "The prompt amendment and right of reply do not erase the initial damage caused by the first version of the article, nor do they excuse the recklessness involved in publishing specific falsehoods about a person's financial standing.",
+    "category" : "content_and_form",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.23743999999999998,
+    "edges" : [ {
+      "from" : "D5",
+      "to" : "P3",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "While the right of reply is a mitigating factor, it does not automatically negate the initial illegality of a defamatory statement, though its weight is often balanced against the severity of the error."
+  }, {
+    "id" : "D6",
+    "side" : "government",
+    "text" : "The domestic courts properly balanced the public interest against the individual's reputation by imposing a minimum administrative fine rather than a prison sentence, ensuring the sanction was proportionate to the interference.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.35616,
+    "edges" : [ {
+      "from" : "D6",
+      "to" : "C",
+      "relation" : "attack"
+    }, {
+      "from" : "D6",
+      "to" : "P3",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "The nature of the sanction (administrative fine vs. imprisonment) is a key factor in determining whether the interference was proportionate and whether it had a chilling effect on press freedom."
+  } ],
+  "pruned" : [ ]
+}

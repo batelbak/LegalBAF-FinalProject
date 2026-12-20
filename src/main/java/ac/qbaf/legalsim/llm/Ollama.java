@@ -9,6 +9,7 @@ import java.io.IOException;
 import java.net.ConnectException;
 import java.net.URI;
 import java.net.http.HttpClient;
+import java.net.http.HttpConnectTimeoutException;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.nio.charset.StandardCharsets;
@@ -18,7 +19,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * מודל מקומי דרך Ollama (https://ollama.com), עם structured outputs: התשובה חייבת להתאים ל-JSON Schema
+ * מודל דרך Ollama, מקומי או בשרת הפקולטה (https://ollama.com), עם structured outputs: התשובה חייבת להתאים ל-JSON Schema
  * שנגזר מהמחלקה, ולכן היא תמיד JSON תקין במבנה הנכון.
  * <p>
  * חלון ההקשר (num_ctx) מחושב לפי אורך ההודעה. ברירת המחדל של Ollama קטנה, והוא חותך הודעות ארוכות בשקט.
@@ -35,9 +36,19 @@ public final class Ollama {
     private final String host;
     private final String model;
     private final boolean think;
-    private final HttpClient http = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(10)).build();
+    private final HttpClient http;
 
     public Ollama(String host, String model, boolean think) {
+        this(host, model, think, null);
+    }
+
+    /** certSha256: טביעת התעודה היחידה שמתקבלת מהשרת, או null לבדיקה הרגילה של Java. */
+    public Ollama(String host, String model, boolean think, String certSha256) {
+        HttpClient.Builder client = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(10));
+        if (certSha256 != null) {
+            client.sslContext(PinnedCertificate.context(certSha256));
+        }
+        this.http = client.build();
         this.host = host.endsWith("/") ? host.substring(0, host.length() - 1) : host;
         this.model = model;
         this.think = think;
@@ -52,8 +63,7 @@ public final class Ollama {
         try {
             HttpRequest request = HttpRequest.newBuilder(URI.create(host + "/api/tags"))
                     .timeout(Duration.ofSeconds(2)).GET().build();
-            HttpResponse<String> response = HttpClient.newBuilder().connectTimeout(Duration.ofMillis(1500)).build()
-                    .send(request, HttpResponse.BodyHandlers.ofString(StandardCharsets.UTF_8));
+            HttpResponse<String> response = http.send(request, HttpResponse.BodyHandlers.ofString(StandardCharsets.UTF_8));
             if (response.statusCode() != 200) {
                 return false;
             }
@@ -129,9 +139,10 @@ public final class Ollama {
         HttpResponse<String> response;
         try {
             response = http.send(request, HttpResponse.BodyHandlers.ofString(StandardCharsets.UTF_8));
-        } catch (ConnectException e) {
-            throw new IllegalStateException("Ollama is not running at " + host
-                    + ". Start it (the Ollama app, or 'ollama serve') and try again.");
+        } catch (ConnectException | HttpConnectTimeoutException e) {
+            throw new IllegalStateException(host.startsWith(Llm.FACULTY_HOST)
+                    ? "Cannot reach the faculty Ollama server at " + host + ". Connect to the university VPN and try again."
+                    : "Ollama is not running at " + host + ". Start it (the Ollama app, or 'ollama serve') and try again.");
         } catch (IOException e) {
             throw new IllegalStateException("Ollama request failed: " + e.getMessage(), e);
         } catch (InterruptedException e) {
@@ -148,7 +159,9 @@ public final class Ollama {
         if (response.statusCode() != 200) {
             String error = json.path("error").asText(response.body());
             if (response.statusCode() == 404 && error.contains("not found")) {
-                throw new IllegalStateException("Model " + model + " is not installed. Run: ollama pull " + model);
+                throw new IllegalStateException(host.startsWith(Llm.FACULTY_HOST)
+                        ? "Model " + model + " is not installed on the faculty server"
+                        : "Model " + model + " is not installed. Run: ollama pull " + model);
             }
             throw new IllegalStateException("Ollama returned HTTP " + response.statusCode() + ": " + error);
         }

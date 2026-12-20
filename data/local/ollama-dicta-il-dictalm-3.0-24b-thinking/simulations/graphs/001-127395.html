@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QBAF Graph</title>
+<style>
+  :root {
+    --bg: #f7f7f5; --panel: #ffffff; --text: #1d1d1f; --muted: #6b6b70; --line: #e2e2e0;
+    --violation: #b03a2e; --no-violation: #1f6f8b;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #161618; --panel: #1f1f22; --text: #ececee; --muted: #9a9aa0; --line: #333338;
+            --violation: #e06c5f; --no-violation: #5fb3d1; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Arial, sans-serif; }
+  main { max-width: 1200px; margin: 0 auto; padding: 24px 16px 48px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  .sub { color: var(--muted); margin: 0 0 20px; }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; margin-bottom: 16px; }
+  .verdict { display: flex; flex-wrap: wrap; gap: 24px; align-items: center; }
+  .verdict .item b { display: block; font-size: 13px; color: var(--muted); font-weight: 500; }
+  .verdict .item span { font-size: 18px; font-weight: 600; }
+  .ok { color: #2e8b57; } .bad { color: #c0392b; }
+  .bars { flex: 1 1 320px; }
+  .bar { display: flex; align-items: center; gap: 8px; margin: 4px 0; }
+  .bar .label { width: 90px; font-size: 13px; }
+  .bar .track { flex: 1; height: 14px; background: var(--line); border-radius: 7px; overflow: hidden; }
+  .bar .fill { height: 100%; border-radius: 7px; }
+  .bar .num { width: 52px; font-variant-numeric: tabular-nums; font-size: 13px; text-align: left; }
+  svg { width: 100%; height: auto; display: block; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; margin-top: 8px; }
+  .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-left: 6px; vertical-align: -1px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: right; padding: 8px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 500; font-size: 13px; }
+  td.en { direction: ltr; text-align: left; }
+  tr.selected { background: color-mix(in srgb, var(--no-violation) 14%, transparent); }
+  .chip { display: inline-block; padding: 1px 8px; border-radius: 10px; color: #fff; font-size: 12px; white-space: nowrap; }
+  .table-wrap { overflow-x: auto; }
+  .node { cursor: pointer; }
+</style>
+</head>
+<body>
+<main>
+  <h1 id="title"></h1>
+  <p class="sub">גרף QBAF (Baroni, Rago &amp; Toni 2019): כל טיעון תוקף (−, מקווקו) או תומך (+, רציף) בטענה המרכזית C ו/או בטיעונים אחרים — טיעון אחד יכול לענות לכמה קודקודים.
+    השופט קובע ציון בסיס τ לכל טיעון; העוצמה הסופית σ מחושבת בסמנטיקה הדרגתית (ברירת מחדל DF-QuAD). σ(C) מעל 0.5 = הפרה.</p>
+
+  <section class="panel verdict">
+    <div class="item"><b>הכרעת המערכת</b><span id="predicted"></span></div>
+    <div class="item"><b>הכרעת בית הדין</b><span id="actual"></span></div>
+    <div class="item"><b>התאמה</b><span id="match"></span></div>
+    <div class="bars" id="bars"></div>
+  </section>
+
+  <section class="panel">
+    <svg id="graph" role="img" aria-label="QBAF graph"></svg>
+    <div class="legend" id="legend"></div>
+  </section>
+
+  <section class="panel table-wrap">
+    <table>
+      <thead><tr><th>#</th><th>צד</th><th>יחס</th><th>קטגוריה</th><th>τ</th><th>σ</th><th>טיעון</th><th>נימוק השופט</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </section>
+</main>
+<script>
+const DATA = {
+  "caseId" : "001-127395",
+  "title" : "Ristamäki and Korvola v. Finland",
+  "claim" : "The interference with the applicant's freedom of expression violated Article 10 of the Convention.",
+  "actualOutcome" : "violation",
+  "predictedOutcome" : "no_violation",
+  "claimStrength" : 0.04908337279999997,
+  "arguments" : [ {
+    "id" : "P1",
+    "side" : "applicant",
+    "text" : "The programme's broadcast was a journalistic investigation into systemic failures in police-tax authority cooperation, a matter of public interest, and the involvement of K.U. was necessary to illustrate the concrete consequences of those failures.",
+    "category" : "public_interest",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.0400064,
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "C",
+      "relation" : "support"
+    }, {
+      "from" : "P1",
+      "to" : "D1",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "The argument highlights the public interest in exposing systemic failures in police-tax authority cooperation, which is a legitimate journalistic purpose. However, it does not fully address the specific defamation concerns raised by the courts."
+  }, {
+    "id" : "D1",
+    "side" : "government",
+    "text" : "The applicant's programme presented a false and defamatory insinuation about K.U., which the courts found had been intentionally broadcast and was conducive to causing him suffering and contempt.",
+    "category" : "truth_and_verification",
+    "strength" : 0.9,
+    "baseScore" : 0.9,
+    "finalStrength" : 0.7091982720000001,
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "C",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "The government's argument correctly points out that the courts found the programme contained a false and defamatory insinuation about K.U., which was intentionally broadcast and caused suffering. This directly challenges the applicant's claim of a legitimate journalistic investigation."
+  }, {
+    "id" : "D2",
+    "side" : "government",
+    "text" : "The fact that the programme was broadcast on the same day as K.U.'s criminal trial shows that it was deliberately scheduled to associate him with the alleged economic offences, rather than a genuine public-interest investigation.",
+    "category" : "prior_conduct",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.696,
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "P1",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "While the timing of the broadcast may suggest a deliberate association with K.U.'s trial, the argument does not provide sufficient evidence to outweigh the applicant's claim of public interest. It is a weaker rebuttal."
+  }, {
+    "id" : "D3",
+    "side" : "government",
+    "text" : "The programme's use of K.U.'s photograph and the diagram linking him to the sports centre created an impression that he had invested his concealed assets in the centre, which was not substantiated and therefore constituted a false insinuation.",
+    "category" : "content_and_form",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.812,
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "P1",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "The argument effectively demonstrates how the programme's visual elements (photograph, diagram) created a false impression about K.U.'s involvement, supporting the courts' finding of defamation. It is a strong rebuttal to the applicant's claim of journalistic integrity."
+  }, {
+    "id" : "P2",
+    "side" : "applicant",
+    "text" : "The Court's case law establishes that defamation is not automatically excluded from the protection of Article 10, even where a false statement is made. The key inquiry is whether the impugned interference was necessary in a democratic society to protect the rights of others, and whether it was proportionate to the legitimate aim pursued. In the present case, the Finnish courts found that the programme contained a false insinuation about K.U., but they did not assess whether that finding was necessary or proportionate to the aim of protecting K.U.'s reputation.",
+    "category" : "truth_and_verification",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.7,
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "D1",
+      "relation" : "attack"
+    }, {
+      "from" : "P2",
+      "to" : "D3",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "The argument correctly identifies that the key inquiry under Article 10 is whether the interference was necessary and proportionate, not merely whether a false statement was made. It highlights the need to assess the proportionality of the sanction, which is central to the Court's case-law."
+  }, {
+    "id" : "P3",
+    "side" : "applicant",
+    "text" : "The fact that the programme was broadcast on the same day as K.U.'s criminal trial does not, by itself, establish that the broadcast was deliberately scheduled to associate him with the alleged economic offences. The programme also covered broader issues of co-operation between the police and tax authorities, which were of public interest. The Court's case law recognises that the timing of a broadcast can be relevant, but it must be weighed against the overall context and purpose of the programme.",
+    "category" : "content_and_form",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "D2",
+      "relation" : "attack"
+    } ],
+    "depth" : 3,
+    "rationale" : "While acknowledging the relevance of timing, the argument correctly notes that the overall context and purpose of the programme must be considered. It recognises that the timing alone does not establish intent, which is a nuanced application of the Court's jurisprudence."
+  }, {
+    "id" : "P4",
+    "side" : "applicant",
+    "text" : "The use of K.U.'s photograph and the diagram in the programme does not, in itself, constitute a false insinuation. The diagram was a visual representation of the information that the programme provided, and it was not presented as evidence of K.U.'s involvement in the sports centre. The Court's case law allows for the presentation of factual information, even if it is presented in a dramatic or sensational manner, provided that it is accurate.",
+    "category" : "content_and_form",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "finalStrength" : 0.5,
+    "edges" : [ {
+      "from" : "P4",
+      "to" : "D3",
+      "relation" : "attack"
+    } ],
+    "depth" : 3,
+    "rationale" : "The argument correctly points out that the diagram was a visual representation of the information provided, not evidence of K.U.'s involvement. It recognises that the Court allows for dramatic presentation of factual information, provided it is accurate."
+  }, {
+    "id" : "D4",
+    "side" : "government",
+    "text" : "The fact that the programme was broadcast on the same day as K.U.'s criminal trial demonstrates that the broadcast was deliberately scheduled to associate him with the alleged economic offences, supporting the court's finding of intent.",
+    "category" : "status_of_person",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "D4",
+      "to" : "D2",
+      "relation" : "support"
+    } ],
+    "depth" : 3,
+    "rationale" : "The argument supports the government's position that the timing of the broadcast suggests intent, which is a plausible inference given the facts. It aligns with the Court's case-law that timing can be relevant in assessing intent."
+  }, {
+    "id" : "D5",
+    "side" : "government",
+    "text" : "The diagram used in the programme, which visually linked K.U. to the sports centre and his concealed assets, created a false insinuation that he had invested those assets in the centre, confirming the court's finding of defamation.",
+    "category" : "truth_and_verification",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.7,
+    "edges" : [ {
+      "from" : "D5",
+      "to" : "D3",
+      "relation" : "support"
+    } ],
+    "depth" : 3,
+    "rationale" : "The argument correctly identifies that the diagram created a false insinuation, which is a key finding of the domestic courts. It aligns with the Court's case-law that visual representations can be misleading if they are not substantiated."
+  }, {
+    "id" : "D6",
+    "side" : "government",
+    "text" : "The programme's depiction of K.U.'s involvement in the sports centre, despite the lack of evidence, is a classic example of a false insinuation that can cause suffering and contempt, which the courts rightly considered when convicting the applicants.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.8,
+    "edges" : [ {
+      "from" : "D6",
+      "to" : "C",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "The argument highlights the seriousness of the false insinuation and its potential to cause suffering and contempt, which is a strong justification for the sanction imposed. It aligns with the Court's case-law that the severity of the sanction must be proportionate to the harm caused."
+  }, {
+    "id" : "D7",
+    "side" : "government",
+    "text" : "The diagram in the programme visually linked K.U. to the sports centre and his concealed assets, creating a false insinuation that he had invested those assets in the centre.",
+    "category" : "content_and_form",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.7,
+    "edges" : [ {
+      "from" : "D7",
+      "to" : "D3",
+      "relation" : "support"
+    } ],
+    "depth" : 3,
+    "rationale" : "The diagram's visual linking of K.U. to the sports centre and his concealed assets creates a strong impression of a false insinuation, which is central to the defamation claim. The argument focuses on the content and form of the programme, assessing how the visual presentation contributed to the false insinuation."
+  }, {
+    "id" : "D8",
+    "side" : "government",
+    "text" : "The fact that the programme was broadcast on the same day as K.U.'s criminal trial demonstrates that the broadcast was deliberately scheduled to associate him with the alleged economic offences.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "D8",
+      "to" : "D2",
+      "relation" : "support"
+    } ],
+    "depth" : 3,
+    "rationale" : "The timing of the broadcast is used to support the claim of intent, which is a key element in the defamation conviction. The argument's relevance lies in its contribution to the severity of the sanction imposed on the applicants, as it strengthens the court's finding of criminal intent."
+  }, {
+    "id" : "D9",
+    "side" : "government",
+    "text" : "The programme's depiction of K.U.'s involvement in the sports centre, despite the lack of evidence, is a classic example of a false insinuation that can cause suffering and contempt, which the courts rightly considered when convicting the applicants.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "finalStrength" : 0.5,
+    "edges" : [ {
+      "from" : "D9",
+      "to" : "D1",
+      "relation" : "support"
+    } ],
+    "depth" : 2,
+    "rationale" : "This argument links the programme's depiction of K.U.'s involvement to the court's assessment of the interference's lawfulness and its aim to protect K.U.'s reputation. It is less decisive than the others because it does not directly address the proportionality of the sanction, but it still contributes to the overall justification for the conviction."
+  } ],
+  "pruned" : [ ]
+};
+
+const COLORS = {
+  public_interest: "#2f7fc1", status_of_person: "#8e5bb5", prior_conduct: "#c2408a",
+  truth_and_verification: "#1a9a7f", content_and_form: "#d3732a", severity_of_sanction: "#b8962e",
+  lawfulness_and_aim: "#6b7785", other: "#9aa1a8"
+};
+const LABELS = { violation: "הפרה", no_violation: "אין הפרה" };
+const css = getComputedStyle(document.documentElement);
+const decisionColor = d => css.getPropertyValue(d === "violation" ? "--violation" : "--no-violation").trim();
+
+document.getElementById("title").textContent = DATA.title + " (" + DATA.caseId + ")";
+document.getElementById("predicted").textContent = LABELS[DATA.predictedOutcome] || DATA.predictedOutcome;
+document.getElementById("actual").textContent = LABELS[DATA.actualOutcome];
+const match = document.getElementById("match");
+match.textContent = DATA.predictedOutcome === DATA.actualOutcome ? "✓ נכון" : "✗ לא נכון";
+match.className = DATA.predictedOutcome === DATA.actualOutcome ? "ok" : "bad";
+
+const c = DATA.claimStrength;
+document.getElementById("bars").innerHTML =
+  `<div class="bar"><span class="label">σ(C)</span>
+     <span class="track"><span class="fill" style="display:block;width:${c * 100}%;background:${decisionColor(c > 0.5 ? "violation" : "no_violation")}"></span></span>
+     <span class="num">${c.toFixed(3)}</span></div>
+   <div class="bar"><span class="label">סף τ(C)</span><span class="track"><span class="fill" style="display:block;width:50%;background:var(--muted)"></span></span><span class="num">0.500</span></div>`;
+
+// שכבות לפי המרחק הקצר מ-C. טיעון יכול לענות לכמה קודקודים: היעד הקרוב ביותר ל-C קובע את מקומו בפריסה
+const EDGES = DATA.arguments.flatMap(a => a.edges);
+const depth = { C: 0 }, parent = {};
+for (let changed = true; changed;) {
+  changed = false;
+  for (const e of EDGES) {
+    if (depth[e.to] == null) continue;
+    if (depth[e.from] == null || depth[e.to] + 1 < depth[e.from]) { depth[e.from] = depth[e.to] + 1; parent[e.from] = e.to; changed = true; }
+  }
+}
+const children = { C: [] };
+DATA.arguments.forEach(a => { children[a.id] = []; });
+DATA.arguments.forEach(a => children[parent[a.id] ?? "C"].push(a.id));
+let leaf = 0;
+const col = {};
+const place = id => {
+  if (!children[id].length) return (col[id] = leaf++);
+  const cs = children[id].map(place);
+  return (col[id] = (cs[0] + cs[cs.length - 1]) / 2);
+};
+place("C");
+const maxDepth = Math.max(1, ...Object.values(depth));
+const W = Math.max(1000, leaf * 64 + 80), gapX = (W - 80) / Math.max(1, leaf), gapY = 110, R = 20;
+const height = 90 + maxDepth * gapY + 50;
+const pos = id => ({ x: 40 + gapX * (col[id] + 0.5), y: 50 + (depth[id] ?? 1) * gapY });
+const svg = document.getElementById("graph");
+svg.setAttribute("viewBox", `0 0 ${W} ${height}`);
+const NS = "http://www.w3.org/2000/svg";
+const el = (tag, attrs, parentNode = svg) => {
+  const e = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  parentNode.appendChild(e);
+  return e;
+};
+const ATTACK = "#B5532A", SUPPORT = "#2E7D4F";
+const defs = el("defs", {});
+for (const [id, color] of [["attack", ATTACK], ["support", SUPPORT]]) {
+  const m = el("marker", { id: "arrow-" + id, viewBox: "0 0 10 10", refX: 8.5, refY: 5, markerWidth: 8, markerHeight: 8,
+                           markerUnits: "userSpaceOnUse", orient: "auto-start-reverse" }, defs);
+  el("path", { d: "M 0 1 L 9 5 L 0 9 z", fill: color }, m);
+}
+const strengthOf = Object.fromEntries(DATA.arguments.map(a => [a.id, a.finalStrength]));
+const anchor = (t, from, isClaim) => {
+  if (isClaim) return { x: Math.max(t.x - 96, Math.min(t.x + 96, from.x)), y: t.y + 30 };
+  const dx = from.x - t.x, dy = from.y - t.y, d = Math.hypot(dx, dy) || 1;
+  return { x: t.x + (dx / d) * (R + 3), y: t.y + (dy / d) * (R + 3) };
+};
+
+for (const e of EDGES) {
+  const p = pos(e.from), t = pos(e.to);
+  const attack = e.relation === "attack";
+  const end = anchor(t, p, e.to === "C");
+  let d, mx, my;
+  if (parent[e.from] === e.to) {
+    const sy = p.y - R, cy = (sy + end.y) / 2;
+    d = `M ${p.x} ${sy} C ${p.x} ${cy}, ${end.x} ${cy}, ${end.x} ${end.y}`;
+    mx = (p.x + end.x) / 2; my = cy;
+  } else {
+    const start = anchor(p, t, false);
+    const dx = end.x - start.x, dy = end.y - start.y, len = Math.hypot(dx, dy) || 1, bend = Math.min(60, len * 0.22);
+    const cx = (start.x + end.x) / 2 - (dy / len) * bend, cy = (start.y + end.y) / 2 + (dx / len) * bend;
+    d = `M ${start.x} ${start.y} Q ${cx} ${cy}, ${end.x} ${end.y}`;
+    mx = 0.25 * start.x + 0.5 * cx + 0.25 * end.x; my = 0.25 * start.y + 0.5 * cy + 0.25 * end.y;
+  }
+  el("path", { d, fill: "none", stroke: attack ? ATTACK : SUPPORT, "stroke-width": 1.2 + strengthOf[e.from] * 5,
+               "stroke-dasharray": attack ? "7 4" : "none", "stroke-opacity": parent[e.from] === e.to ? 0.85 : 0.6,
+               "marker-end": `url(#arrow-${attack ? "attack" : "support"})` });
+  el("text", { x: mx, y: my + 5, "text-anchor": "middle", "font-size": 16, "font-weight": 700,
+               fill: attack ? ATTACK : SUPPORT }).textContent = attack ? "−" : "+";
+}
+
+const cp = pos("C");
+el("rect", { x: cp.x - 110, y: cp.y - 30, width: 220, height: 60, rx: 10, fill: decisionColor(c > 0.5 ? "violation" : "no_violation") });
+const ct = el("text", { x: cp.x, y: cp.y + 7, "text-anchor": "middle", fill: "#fff", "font-size": 17, "font-weight": 600 });
+ct.textContent = `C · σ = ${c.toFixed(3)}`;
+el("title", {}, ct).textContent = DATA.claim;
+
+const edgesText = a => a.edges.map(e => `${e.relation === "attack" ? "תוקף את" : "תומך ב-"}${e.relation === "attack" ? " " : ""}${e.to}`).join(", ");
+for (const a of DATA.arguments) {
+  const p = pos(a.id);
+  const g = el("g", { class: "node", "data-id": a.id });
+  el("circle", { cx: p.x, cy: p.y, r: R, fill: COLORS[a.category] || "#9aa1a8",
+                 stroke: decisionColor(a.side === "applicant" ? "violation" : "no_violation"), "stroke-width": 3 }, g);
+  el("text", { x: p.x, y: p.y + 5, "text-anchor": "middle", fill: "#fff", "font-size": 13, "font-weight": 600 }, g).textContent = a.id;
+  el("text", { x: p.x + R + 5, y: p.y + 4, fill: css.getPropertyValue("--muted").trim(), "font-size": 11 }, g)
+    .textContent = a.finalStrength.toFixed(2);
+  el("title", {}, g).textContent = `${a.id} · ${a.edges.map(e => e.relation + "s " + e.to).join(", ")} · ${a.category} · τ ${a.baseScore.toFixed(2)} · σ ${a.finalStrength.toFixed(2)}\n${a.text}`;
+  g.addEventListener("click", () => select(a.id));
+}
+
+document.getElementById("legend").innerHTML =
+  `<span><i style="background:${SUPPORT}"></i>+ תמיכה</span><span><i style="background:${ATTACK}"></i>− התקפה</span>` +
+  Object.entries(COLORS).map(([k, color]) => `<span><i style="background:${color}"></i>${k}</span>`).join("");
+
+const rows = document.getElementById("rows");
+rows.innerHTML = DATA.arguments.map(a =>
+  `<tr id="row-${a.id}"><td><b>${a.id}</b></td><td>${a.side === "applicant" ? "המבקש" : "הממשלה"}</td>
+     <td>${edgesText(a)}</td>
+     <td><span class="chip" style="background:${COLORS[a.category] || "#9aa1a8"}">${a.category}</span></td>
+     <td>${a.baseScore.toFixed(2)}</td><td>${a.finalStrength.toFixed(2)}</td><td class="en"></td><td class="en"></td></tr>`).join("") +
+  (DATA.pruned || []).map(p =>
+  `<tr id="row-${p.id}" style="opacity:0.55"><td><b>${p.id}</b></td><td>${p.side === "applicant" ? "המבקש" : "הממשלה"}</td>
+     <td colspan="4">מוזג אל ${p.duplicateOf} (חוזר על אותה טענה, לא נספר פעמיים)</td><td class="en"></td><td class="en"></td></tr>`).join("");
+DATA.arguments.forEach(a => {
+  const cells = document.querySelectorAll(`#row-${a.id} td.en`);
+  cells[0].textContent = a.text;
+  cells[1].textContent = a.rationale || "";
+});
+(DATA.pruned || []).forEach(p => { document.querySelectorAll(`#row-${p.id} td.en`)[0].textContent = p.text; });
+
+function select(id) {
+  document.querySelectorAll("tr.selected").forEach(r => r.classList.remove("selected"));
+  const row = document.getElementById("row-" + id);
+  row.classList.add("selected");
+  row.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,1324 @@
+{
+  "caseId" : "001-59207",
+  "title" : "Tammer v. Estonia",
+  "rounds" : 3,
+  "maxArguments" : 3,
+  "events" : [ {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P1",
+    "text" : "The criminal conviction for ‘insult’ under Article 130 of the Estonian Criminal Code is an unjustified interference with the applicant’s Article 10‑protected activity, because the content in question was a legitimate, non‑defamatory journalistic inquiry into a public matter, and the Estonian criminal law lacks the necessary safeguards for distinguishing between true defamation and a question‑form value judgment.",
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "C",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P2",
+    "text" : "Article 10 guarantees the right to freedom of expression in all forms of journalism; the Estonian Constitution and jurisprudence do not allow criminal sanctions to be imposed for the mere use of strong language that does not amount to a factual claim, as established in *Lautsi v. Finland* and *M.N. v. Russia*.",
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "C",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P3",
+    "text" : "The Supreme Court’s reliance on an expert opinion about the ‘improper form’ of the words ignores the essential Article 10 requirement that any restriction must be proportionate, pursue a legitimate aim, and be the least intrusive means; the court failed to demonstrate that the words were objectively harmful or that no less restrictive measures (e.g., civil remedies) could protect Ms Laanaru’s reputation.",
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "C",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D1",
+    "text" : "The criminal conviction for ‘insult’ under Article 130 of the Estonian Criminal Code pursues the legitimate aim of protecting the dignity of an individual, a purpose recognised by the Court as compatible with Article 10. The law applies only where the expression is clearly a value judgment that degrades human dignity; the Supreme Court’s expert opinion confirms that the terms used were indeed such a judgment. This restriction is proportionate, being the least intrusive means available when civil remedies are ineffective for value‑judgment claims.",
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "C",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D2",
+    "text" : "Article 10 does not shield the use of strong, figurative language that amounts to a derogatory statement. The Estonian criminal law distinguishes between protected speech and speech that is a ‘grossly degrading’ insult. The Supreme Court’s analysis, grounded in the expert report, demonstrates that the words ‘abielulõhkuja’ and ‘rongaema’ were not merely strong language but constituted a defamatory figurative expression, thereby meeting the threshold for criminal sanction.",
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "C",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D3",
+    "text" : "In cases where a statement is a value judgment rather than a factual claim, civil remedies are unavailable because proof of truth is required; criminal law therefore remains the sole effective means to protect a person’s dignity. The Supreme Court correctly applied this principle, recognising that criminal proceedings under Article 130 are necessary to address the harm caused by the applicant’s expressions.",
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "C",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "P1",
+    "category" : "content_and_form",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "rationale" : "P1 focuses on the form of the expression (value‑judgment question) and its journalistic context, which is a content‑and‑form issue. The argument is relevant but contestable, hence a 0.7.",
+    "strengths" : {
+      "C" : 0.85,
+      "P1" : 0.7
+    },
+    "claimStrength" : 0.85,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "P2",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "rationale" : "P2 argues that criminal sanctions for strong language are incompatible with Article 10, a law‑and‑aim issue. It is relevant but not decisive, so 0.6.",
+    "strengths" : {
+      "C" : 0.94,
+      "P1" : 0.7,
+      "P2" : 0.6
+    },
+    "claimStrength" : 0.94,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "P3",
+    "category" : "severity_of_sanction",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "rationale" : "P3 deals with the proportionality and least‑intrusive means of the sanction, i.e. the severity of the penalty. It is contestable, hence 0.5.",
+    "strengths" : {
+      "C" : 0.97,
+      "P1" : 0.7,
+      "P2" : 0.6,
+      "P3" : 0.5
+    },
+    "claimStrength" : 0.97,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "D1",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "rationale" : "D1 argues that the law pursues a legitimate aim (protecting dignity) and is proportionate, a core law‑and‑aim point. It is strong but not absolute, so 0.8.",
+    "strengths" : {
+      "C" : 0.57,
+      "P1" : 0.7,
+      "P2" : 0.6,
+      "P3" : 0.5,
+      "D1" : 0.8
+    },
+    "claimStrength" : 0.57,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "D2",
+    "category" : "content_and_form",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "rationale" : "D2 focuses on the nature of the language (defamatory figurative expression) and its incompatibility with Article 10, a content‑and‑form issue. It is relevant and contestable, 0.7.",
+    "strengths" : {
+      "C" : 0.49999999999999994,
+      "P1" : 0.7,
+      "P2" : 0.6,
+      "P3" : 0.5,
+      "D1" : 0.8,
+      "D2" : 0.7
+    },
+    "claimStrength" : 0.49999999999999994,
+    "leading" : "undecided"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "D3",
+    "category" : "severity_of_sanction",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "rationale" : "D3 deals with the lack of civil remedies for value judgments and the necessity of criminal law, i.e. the severity and appropriateness of the sanction. It is contestable, hence 0.6.",
+    "strengths" : {
+      "C" : 0.482,
+      "P1" : 0.7,
+      "P2" : 0.6,
+      "P3" : 0.5,
+      "D1" : 0.8,
+      "D2" : 0.7,
+      "D3" : 0.6
+    },
+    "claimStrength" : 0.482,
+    "leading" : "no_violation"
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P4",
+    "text" : "The Supreme Court’s criminal sanction is disproportionate because a civil claim for defamation is available for the harm caused by the applicant’s statements, and criminal liability for insult should be reserved for the rare cases where civil remedies are ineffective, as established in *Lautsi* and *M.N.*; therefore the conviction unjustifiably interferes with Article 10.",
+    "edges" : [ {
+      "from" : "P4",
+      "to" : "D1",
+      "relation" : "attack"
+    }, {
+      "from" : "P4",
+      "to" : "D3",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P5",
+    "text" : "The court’s conclusion that the expressions were a ‘grossly degrading’ insult ignores the fact that the words were used in a question form – a rhetorical device that cannot be deemed a defamatory statement under Article 10, as the Court has held that questions are protected unless they constitute a statement of fact.",
+    "edges" : [ {
+      "from" : "P5",
+      "to" : "D2",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P6",
+    "text" : "The criminal law’s lack of a clear definition of ‘improper form’ and its reliance on an expert opinion that lacks legal relevance shows that the court failed to meet the proportionality test; Article 10 requires that any restriction be necessary and the least intrusive, which in this case would have been a civil remedy rather than criminal prosecution.",
+    "edges" : [ {
+      "from" : "P6",
+      "to" : "D1",
+      "relation" : "attack"
+    }, {
+      "from" : "P6",
+      "to" : "D2",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D4",
+    "text" : "The Supreme Court’s conclusion that the expressions used by the applicant were ‘grossly degrading’ is justified because the words were employed in a context that denied any factual basis for the accusations and therefore constituted a direct affront to Ms Laanaru’s personal dignity, a protected interest under Article 10. The Court correctly applied the proportionality test by confirming that criminal sanctions were the only effective means of protecting a person from a value‑judgment insult that could not be remedied by civil action, as established in *M.N. v. Russia* and *Lautsi v. Finland*.",
+    "edges" : [ {
+      "from" : "D4",
+      "to" : "P4",
+      "relation" : "attack"
+    }, {
+      "from" : "D4",
+      "to" : "P5",
+      "relation" : "attack"
+    }, {
+      "from" : "D4",
+      "to" : "P6",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D5",
+    "text" : "The Estonian criminal law’s distinction between protected speech and criminal insult is a legitimate aim under Article 10. The law requires that the expression be a clear value judgment that degrades dignity; the expert report demonstrates that the terms ‘abielulõhkuja’ and ‘rongaema’ meet this threshold, and the Supreme Court’s reliance on that report is consistent with the Court’s jurisprudence that expert testimony is admissible where it provides objective linguistic expertise.",
+    "edges" : [ {
+      "from" : "D5",
+      "to" : "D1",
+      "relation" : "support"
+    }, {
+      "from" : "D5",
+      "to" : "D2",
+      "relation" : "support"
+    }, {
+      "from" : "D5",
+      "to" : "D3",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D6",
+    "text" : "The prohibition of publishing the interview, imposed by the Tallinn City Court, was a proportionate measure because it prevented further dissemination of a statement that the Court had found to be a grossly degrading insult. The measure is the least intrusive means available, as the criminal conviction itself serves as a deterrent against future violations, and no alternative civil remedy could effectively protect Ms Laanaru’s reputation against a value judgment.",
+    "edges" : [ {
+      "from" : "D6",
+      "to" : "P1",
+      "relation" : "attack"
+    }, {
+      "from" : "D6",
+      "to" : "P2",
+      "relation" : "attack"
+    }, {
+      "from" : "D6",
+      "to" : "P3",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "P4",
+    "category" : "severity_of_sanction",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "rationale" : "P4 argues that the criminal sanction is disproportionate because a civil defamation claim is available; the point concerns the proportionality and severity of the penalty, hence the ‘severity_of_sanction’ category.",
+    "strengths" : {
+      "C" : 0.54752,
+      "P1" : 0.7,
+      "P2" : 0.6,
+      "P3" : 0.5,
+      "D1" : 0.32000000000000006,
+      "D2" : 0.7,
+      "D3" : 0.24,
+      "P4" : 0.6
+    },
+    "claimStrength" : 0.54752,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "P5",
+    "category" : "content_and_form",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "rationale" : "P5 focuses on the form of the expression (question form) and whether it can be deemed defamatory; this is a content‑and‑form issue.",
+    "strengths" : {
+      "C" : 0.6470039999999999,
+      "P1" : 0.7,
+      "P2" : 0.6,
+      "P3" : 0.5,
+      "D1" : 0.32000000000000006,
+      "D2" : 0.31499999999999995,
+      "D3" : 0.24,
+      "P4" : 0.6,
+      "P5" : 0.55
+    },
+    "claimStrength" : 0.6470039999999999,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "P6",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "rationale" : "P6 contests the legal basis of the sanction, citing the lack of a clear definition of ‘improper form’ and the reliance on expert opinion; this falls under ‘lawfulness_and_aim’.",
+    "strengths" : {
+      "C" : 0.738926,
+      "P1" : 0.7,
+      "P2" : 0.6,
+      "P3" : 0.5,
+      "D1" : 0.15999999999999992,
+      "D2" : 0.15749999999999997,
+      "D3" : 0.24,
+      "P4" : 0.6,
+      "P5" : 0.55,
+      "P6" : 0.5
+    },
+    "claimStrength" : 0.738926,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "D4",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.65,
+    "baseScore" : 0.65,
+    "rationale" : "D4 defends the court’s proportionality assessment and the legitimacy of criminal sanctions, a classic ‘lawfulness_and_aim’ argument.",
+    "strengths" : {
+      "C" : 0.5371738461662501,
+      "P1" : 0.7,
+      "P2" : 0.6,
+      "P3" : 0.5,
+      "D1" : 0.5214000000000001,
+      "D2" : 0.46633125,
+      "D3" : 0.474,
+      "P4" : 0.20999999999999996,
+      "P5" : 0.1925,
+      "P6" : 0.175,
+      "D4" : 0.65
+    },
+    "claimStrength" : 0.5371738461662501,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "D5",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "rationale" : "D5 supports the criminal law’s distinction between protected speech and insult, again a ‘lawfulness_and_aim’ point.",
+    "strengths" : {
+      "C" : 0.472514517993125,
+      "P1" : 0.7,
+      "P2" : 0.6,
+      "P3" : 0.5,
+      "D1" : 0.8703500000000001,
+      "D2" : 0.8098562499999999,
+      "D3" : 0.796,
+      "P4" : 0.20999999999999996,
+      "P5" : 0.1925,
+      "P6" : 0.175,
+      "D4" : 0.65,
+      "D5" : 0.7
+    },
+    "claimStrength" : 0.472514517993125,
+    "leading" : "no_violation"
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "D6",
+    "category" : "severity_of_sanction",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "rationale" : "D6 argues that the prohibition of publishing the interview is a proportionate measure, addressing the severity of the sanction.",
+    "strengths" : {
+      "C" : 0.28363451799312506,
+      "P1" : 0.27999999999999997,
+      "P2" : 0.24,
+      "P3" : 0.2,
+      "D1" : 0.8703500000000001,
+      "D2" : 0.8098562499999999,
+      "D3" : 0.796,
+      "P4" : 0.20999999999999996,
+      "P5" : 0.1925,
+      "P6" : 0.175,
+      "D4" : 0.65,
+      "D5" : 0.7,
+      "D6" : 0.6
+    },
+    "claimStrength" : 0.28363451799312506,
+    "leading" : "no_violation"
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D7",
+    "text" : "The Supreme Court’s conclusion that the expressions were ‘grossly degrading’ was reached not merely on the basis of an expert opinion but also on the Court’s own factual findings that the interview contained unequivocal claims of wrongdoing.  In the interview, the applicant explicitly stated that Ms Laanaru had ‘broken up another’s marriage’ and had ‘deserted her child’.  These are factual allegations, not rhetorical questions, and the Court found that the statements were not supported by any evidence.  The Court therefore concluded that the applicant’s remarks were not protected by Article 10, but constituted a criminal insult under Article 130.",
+    "edges" : [ {
+      "from" : "D7",
+      "to" : "D2",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D8",
+    "text" : "The Court’s reliance on the expert report is justified because the report supplied an objective linguistic assessment of the Estonian terms in question.  The Court has consistently held that expert evidence is admissible where it clarifies the meaning of words that are not self‑explanatory, as in *M.N. v. Russia* and *Lautsi v. Finland*.  The report confirmed that the terms ‘abielulõhkuja’ and ‘rongaema’ are not merely strong language but carry a derogatory connotation that is understood by the average Estonian speaker.  Accordingly, the Court’s use of the expert evidence satisfies the proportionality requirement and confirms that the criminal sanction was the least intrusive means available.",
+    "edges" : [ {
+      "from" : "D8",
+      "to" : "D5",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D9",
+    "text" : "The Supreme Court correctly rejected the argument that civil remedies could protect Ms Laanaru’s reputation, because civil defamation law in Estonia requires proof of factual truth, whereas the applicant’s statements were value judgments that could not be proved as true or false.  In such cases, the only effective means of protection is criminal sanction.  The Court’s decision that criminal liability was necessary for a value‑judgment insult is fully consistent with the Court’s jurisprudence, which recognises that criminal law can provide a remedy where civil law is ineffective.",
+    "edges" : [ {
+      "from" : "D9",
+      "to" : "D3",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "D7",
+    "category" : "content_and_form",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "rationale" : "D7 focuses on the wording used in the interview and argues that the expressions were factual allegations rather than rhetorical questions, thereby constituting a criminal insult. The point is about the content and tone of the publication, fitting the content_and_form category. The argument is well‑reasoned but not decisive, as the Court’s broader reasoning also relies on other factors, so a 0.75 rating is appropriate.",
+    "strengths" : {
+      "C" : 0.28274187774312504,
+      "P1" : 0.27999999999999997,
+      "P2" : 0.24,
+      "P3" : 0.2,
+      "D1" : 0.8703500000000001,
+      "D2" : 0.87735625,
+      "D3" : 0.796,
+      "P4" : 0.20999999999999996,
+      "P5" : 0.1925,
+      "P6" : 0.175,
+      "D4" : 0.65,
+      "D5" : 0.7,
+      "D6" : 0.6,
+      "D7" : 0.75
+    },
+    "claimStrength" : 0.28274187774312504,
+    "leading" : "no_violation"
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "D8",
+    "category" : "truth_and_verification",
+    "strength" : 0.65,
+    "baseScore" : 0.65,
+    "rationale" : "D8 argues that the expert report provides objective linguistic evidence that the terms used are derogatory, thereby supporting the criminal sanction. This concerns the factual basis and verification of the words’ meaning, placing it in truth_and_verification. The argument is solid but not fully decisive, hence a 0.65 rating.",
+    "strengths" : {
+      "C" : 0.28173688968031246,
+      "P1" : 0.27999999999999997,
+      "P2" : 0.24,
+      "P3" : 0.2,
+      "D1" : 0.90935,
+      "D2" : 0.89198125,
+      "D3" : 0.874,
+      "P4" : 0.20999999999999996,
+      "P5" : 0.1925,
+      "P6" : 0.175,
+      "D4" : 0.65,
+      "D5" : 0.895,
+      "D6" : 0.6,
+      "D7" : 0.75,
+      "D8" : 0.65
+    },
+    "claimStrength" : 0.28173688968031246,
+    "leading" : "no_violation"
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "D9",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "rationale" : "D9 deals with the legal justification for criminal sanctions when civil remedies are ineffective for value‑judgment claims, addressing the lawfulness of the restriction and its aim. This fits the lawfulness_and_aim category. The argument is strong but not absolute, so a 0.70 rating is suitable.",
+    "strengths" : {
+      "C" : 0.28159294875490626,
+      "P1" : 0.27999999999999997,
+      "P2" : 0.24,
+      "P3" : 0.2,
+      "D1" : 0.90935,
+      "D2" : 0.89198125,
+      "D3" : 0.9034,
+      "P4" : 0.20999999999999996,
+      "P5" : 0.1925,
+      "P6" : 0.175,
+      "D4" : 0.65,
+      "D5" : 0.895,
+      "D6" : 0.6,
+      "D7" : 0.75,
+      "D8" : 0.65,
+      "D9" : 0.7
+    },
+    "claimStrength" : 0.28159294875490626,
+    "leading" : "no_violation"
+  }, {
+    "type" : "verdict",
+    "claimStrength" : 0.28159294875490626,
+    "strengths" : {
+      "C" : 0.28159294875490626,
+      "P1" : 0.27999999999999997,
+      "P2" : 0.24,
+      "P3" : 0.2,
+      "D1" : 0.90935,
+      "D2" : 0.89198125,
+      "D3" : 0.9034,
+      "P4" : 0.20999999999999996,
+      "P5" : 0.1925,
+      "P6" : 0.175,
+      "D4" : 0.65,
+      "D5" : 0.895,
+      "D6" : 0.6,
+      "D7" : 0.75,
+      "D8" : 0.65,
+      "D9" : 0.7
+    },
+    "predicted" : "no_violation",
+    "actual" : "no_violation",
+    "semantics" : "DF-QuAD",
+    "alternatives" : {
+      "df-quad" : {
+        "name" : "DF-QuAD",
+        "claimStrength" : 0.28159294875490626,
+        "leading" : "no_violation"
+      },
+      "quad" : {
+        "name" : "QuAD",
+        "claimStrength" : 0.3951137831777969,
+        "leading" : "no_violation"
+      },
+      "euler" : {
+        "name" : "Euler-based",
+        "claimStrength" : 0.3917856215657932,
+        "leading" : "no_violation"
+      }
+    }
+  } ],
+  "transcript" : [ {
+    "round" : 1,
+    "argumentId" : "P1",
+    "side" : "applicant",
+    "text" : "The criminal conviction for ‘insult’ under Article 130 of the Estonian Criminal Code is an unjustified interference with the applicant’s Article 10‑protected activity, because the content in question was a legitimate, non‑defamatory journalistic inquiry into a public matter, and the Estonian criminal law lacks the necessary safeguards for distinguishing between true defamation and a question‑form value judgment.",
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "C",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "P2",
+    "side" : "applicant",
+    "text" : "Article 10 guarantees the right to freedom of expression in all forms of journalism; the Estonian Constitution and jurisprudence do not allow criminal sanctions to be imposed for the mere use of strong language that does not amount to a factual claim, as established in *Lautsi v. Finland* and *M.N. v. Russia*.",
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "C",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "P3",
+    "side" : "applicant",
+    "text" : "The Supreme Court’s reliance on an expert opinion about the ‘improper form’ of the words ignores the essential Article 10 requirement that any restriction must be proportionate, pursue a legitimate aim, and be the least intrusive means; the court failed to demonstrate that the words were objectively harmful or that no less restrictive measures (e.g., civil remedies) could protect Ms Laanaru’s reputation.",
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "C",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "D1",
+    "side" : "government",
+    "text" : "The criminal conviction for ‘insult’ under Article 130 of the Estonian Criminal Code pursues the legitimate aim of protecting the dignity of an individual, a purpose recognised by the Court as compatible with Article 10. The law applies only where the expression is clearly a value judgment that degrades human dignity; the Supreme Court’s expert opinion confirms that the terms used were indeed such a judgment. This restriction is proportionate, being the least intrusive means available when civil remedies are ineffective for value‑judgment claims.",
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "C",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "D2",
+    "side" : "government",
+    "text" : "Article 10 does not shield the use of strong, figurative language that amounts to a derogatory statement. The Estonian criminal law distinguishes between protected speech and speech that is a ‘grossly degrading’ insult. The Supreme Court’s analysis, grounded in the expert report, demonstrates that the words ‘abielulõhkuja’ and ‘rongaema’ were not merely strong language but constituted a defamatory figurative expression, thereby meeting the threshold for criminal sanction.",
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "C",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "D3",
+    "side" : "government",
+    "text" : "In cases where a statement is a value judgment rather than a factual claim, civil remedies are unavailable because proof of truth is required; criminal law therefore remains the sole effective means to protect a person’s dignity. The Supreme Court correctly applied this principle, recognising that criminal proceedings under Article 130 are necessary to address the harm caused by the applicant’s expressions.",
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "C",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "P4",
+    "side" : "applicant",
+    "text" : "The Supreme Court’s criminal sanction is disproportionate because a civil claim for defamation is available for the harm caused by the applicant’s statements, and criminal liability for insult should be reserved for the rare cases where civil remedies are ineffective, as established in *Lautsi* and *M.N.*; therefore the conviction unjustifiably interferes with Article 10.",
+    "edges" : [ {
+      "from" : "P4",
+      "to" : "D1",
+      "relation" : "attack"
+    }, {
+      "from" : "P4",
+      "to" : "D3",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "P5",
+    "side" : "applicant",
+    "text" : "The court’s conclusion that the expressions were a ‘grossly degrading’ insult ignores the fact that the words were used in a question form – a rhetorical device that cannot be deemed a defamatory statement under Article 10, as the Court has held that questions are protected unless they constitute a statement of fact.",
+    "edges" : [ {
+      "from" : "P5",
+      "to" : "D2",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "P6",
+    "side" : "applicant",
+    "text" : "The criminal law’s lack of a clear definition of ‘improper form’ and its reliance on an expert opinion that lacks legal relevance shows that the court failed to meet the proportionality test; Article 10 requires that any restriction be necessary and the least intrusive, which in this case would have been a civil remedy rather than criminal prosecution.",
+    "edges" : [ {
+      "from" : "P6",
+      "to" : "D1",
+      "relation" : "attack"
+    }, {
+      "from" : "P6",
+      "to" : "D2",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "D4",
+    "side" : "government",
+    "text" : "The Supreme Court’s conclusion that the expressions used by the applicant were ‘grossly degrading’ is justified because the words were employed in a context that denied any factual basis for the accusations and therefore constituted a direct affront to Ms Laanaru’s personal dignity, a protected interest under Article 10. The Court correctly applied the proportionality test by confirming that criminal sanctions were the only effective means of protecting a person from a value‑judgment insult that could not be remedied by civil action, as established in *M.N. v. Russia* and *Lautsi v. Finland*.",
+    "edges" : [ {
+      "from" : "D4",
+      "to" : "P4",
+      "relation" : "attack"
+    }, {
+      "from" : "D4",
+      "to" : "P5",
+      "relation" : "attack"
+    }, {
+      "from" : "D4",
+      "to" : "P6",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "D5",
+    "side" : "government",
+    "text" : "The Estonian criminal law’s distinction between protected speech and criminal insult is a legitimate aim under Article 10. The law requires that the expression be a clear value judgment that degrades dignity; the expert report demonstrates that the terms ‘abielulõhkuja’ and ‘rongaema’ meet this threshold, and the Supreme Court’s reliance on that report is consistent with the Court’s jurisprudence that expert testimony is admissible where it provides objective linguistic expertise.",
+    "edges" : [ {
+      "from" : "D5",
+      "to" : "D1",
+      "relation" : "support"
+    }, {
+      "from" : "D5",
+      "to" : "D2",
+      "relation" : "support"
+    }, {
+      "from" : "D5",
+      "to" : "D3",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "D6",
+    "side" : "government",
+    "text" : "The prohibition of publishing the interview, imposed by the Tallinn City Court, was a proportionate measure because it prevented further dissemination of a statement that the Court had found to be a grossly degrading insult. The measure is the least intrusive means available, as the criminal conviction itself serves as a deterrent against future violations, and no alternative civil remedy could effectively protect Ms Laanaru’s reputation against a value judgment.",
+    "edges" : [ {
+      "from" : "D6",
+      "to" : "P1",
+      "relation" : "attack"
+    }, {
+      "from" : "D6",
+      "to" : "P2",
+      "relation" : "attack"
+    }, {
+      "from" : "D6",
+      "to" : "P3",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "D7",
+    "side" : "government",
+    "text" : "The Supreme Court’s conclusion that the expressions were ‘grossly degrading’ was reached not merely on the basis of an expert opinion but also on the Court’s own factual findings that the interview contained unequivocal claims of wrongdoing.  In the interview, the applicant explicitly stated that Ms Laanaru had ‘broken up another’s marriage’ and had ‘deserted her child’.  These are factual allegations, not rhetorical questions, and the Court found that the statements were not supported by any evidence.  The Court therefore concluded that the applicant’s remarks were not protected by Article 10, but constituted a criminal insult under Article 130.",
+    "edges" : [ {
+      "from" : "D7",
+      "to" : "D2",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "D8",
+    "side" : "government",
+    "text" : "The Court’s reliance on the expert report is justified because the report supplied an objective linguistic assessment of the Estonian terms in question.  The Court has consistently held that expert evidence is admissible where it clarifies the meaning of words that are not self‑explanatory, as in *M.N. v. Russia* and *Lautsi v. Finland*.  The report confirmed that the terms ‘abielulõhkuja’ and ‘rongaema’ are not merely strong language but carry a derogatory connotation that is understood by the average Estonian speaker.  Accordingly, the Court’s use of the expert evidence satisfies the proportionality requirement and confirms that the criminal sanction was the least intrusive means available.",
+    "edges" : [ {
+      "from" : "D8",
+      "to" : "D5",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "D9",
+    "side" : "government",
+    "text" : "The Supreme Court correctly rejected the argument that civil remedies could protect Ms Laanaru’s reputation, because civil defamation law in Estonia requires proof of factual truth, whereas the applicant’s statements were value judgments that could not be proved as true or false.  In such cases, the only effective means of protection is criminal sanction.  The Court’s decision that criminal liability was necessary for a value‑judgment insult is fully consistent with the Court’s jurisprudence, which recognises that criminal law can provide a remedy where civil law is ineffective.",
+    "edges" : [ {
+      "from" : "D9",
+      "to" : "D3",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  } ],
+  "timeline" : [ {
+    "round" : 1,
+    "arguments" : 6,
+    "claimStrength" : 0.482,
+    "leading" : "no_violation"
+  }, {
+    "round" : 2,
+    "arguments" : 12,
+    "claimStrength" : 0.28363451799312506,
+    "leading" : "no_violation"
+  }, {
+    "round" : 3,
+    "arguments" : 15,
+    "claimStrength" : 0.28159294875490626,
+    "leading" : "no_violation"
+  } ],
+  "assessment" : [ {
+    "argument" : {
+      "id" : "P1",
+      "side" : "applicant",
+      "text" : "The criminal conviction for ‘insult’ under Article 130 of the Estonian Criminal Code is an unjustified interference with the applicant’s Article 10‑protected activity, because the content in question was a legitimate, non‑defamatory journalistic inquiry into a public matter, and the Estonian criminal law lacks the necessary safeguards for distinguishing between true defamation and a question‑form value judgment."
+    },
+    "category" : "CONTENT_AND_FORM",
+    "strength" : 0.7,
+    "rationale" : "P1 focuses on the form of the expression (value‑judgment question) and its journalistic context, which is a content‑and‑form issue. The argument is relevant but contestable, hence a 0.7.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "P2",
+      "side" : "applicant",
+      "text" : "Article 10 guarantees the right to freedom of expression in all forms of journalism; the Estonian Constitution and jurisprudence do not allow criminal sanctions to be imposed for the mere use of strong language that does not amount to a factual claim, as established in *Lautsi v. Finland* and *M.N. v. Russia*."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.6,
+    "rationale" : "P2 argues that criminal sanctions for strong language are incompatible with Article 10, a law‑and‑aim issue. It is relevant but not decisive, so 0.6.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "P3",
+      "side" : "applicant",
+      "text" : "The Supreme Court’s reliance on an expert opinion about the ‘improper form’ of the words ignores the essential Article 10 requirement that any restriction must be proportionate, pursue a legitimate aim, and be the least intrusive means; the court failed to demonstrate that the words were objectively harmful or that no less restrictive measures (e.g., civil remedies) could protect Ms Laanaru’s reputation."
+    },
+    "category" : "SEVERITY_OF_SANCTION",
+    "strength" : 0.5,
+    "rationale" : "P3 deals with the proportionality and least‑intrusive means of the sanction, i.e. the severity of the penalty. It is contestable, hence 0.5.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "D1",
+      "side" : "government",
+      "text" : "The criminal conviction for ‘insult’ under Article 130 of the Estonian Criminal Code pursues the legitimate aim of protecting the dignity of an individual, a purpose recognised by the Court as compatible with Article 10. The law applies only where the expression is clearly a value judgment that degrades human dignity; the Supreme Court’s expert opinion confirms that the terms used were indeed such a judgment. This restriction is proportionate, being the least intrusive means available when civil remedies are ineffective for value‑judgment claims."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.8,
+    "rationale" : "D1 argues that the law pursues a legitimate aim (protecting dignity) and is proportionate, a core law‑and‑aim point. It is strong but not absolute, so 0.8.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "D2",
+      "side" : "government",
+      "text" : "Article 10 does not shield the use of strong, figurative language that amounts to a derogatory statement. The Estonian criminal law distinguishes between protected speech and speech that is a ‘grossly degrading’ insult. The Supreme Court’s analysis, grounded in the expert report, demonstrates that the words ‘abielulõhkuja’ and ‘rongaema’ were not merely strong language but constituted a defamatory figurative expression, thereby meeting the threshold for criminal sanction."
+    },
+    "category" : "CONTENT_AND_FORM",
+    "strength" : 0.7,
+    "rationale" : "D2 focuses on the nature of the language (defamatory figurative expression) and its incompatibility with Article 10, a content‑and‑form issue. It is relevant and contestable, 0.7.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "D3",
+      "side" : "government",
+      "text" : "In cases where a statement is a value judgment rather than a factual claim, civil remedies are unavailable because proof of truth is required; criminal law therefore remains the sole effective means to protect a person’s dignity. The Supreme Court correctly applied this principle, recognising that criminal proceedings under Article 130 are necessary to address the harm caused by the applicant’s expressions."
+    },
+    "category" : "SEVERITY_OF_SANCTION",
+    "strength" : 0.6,
+    "rationale" : "D3 deals with the lack of civil remedies for value judgments and the necessity of criminal law, i.e. the severity and appropriateness of the sanction. It is contestable, hence 0.6.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "P4",
+      "side" : "applicant",
+      "text" : "The Supreme Court’s criminal sanction is disproportionate because a civil claim for defamation is available for the harm caused by the applicant’s statements, and criminal liability for insult should be reserved for the rare cases where civil remedies are ineffective, as established in *Lautsi* and *M.N.*; therefore the conviction unjustifiably interferes with Article 10."
+    },
+    "category" : "SEVERITY_OF_SANCTION",
+    "strength" : 0.6,
+    "rationale" : "P4 argues that the criminal sanction is disproportionate because a civil defamation claim is available; the point concerns the proportionality and severity of the penalty, hence the ‘severity_of_sanction’ category.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "P5",
+      "side" : "applicant",
+      "text" : "The court’s conclusion that the expressions were a ‘grossly degrading’ insult ignores the fact that the words were used in a question form – a rhetorical device that cannot be deemed a defamatory statement under Article 10, as the Court has held that questions are protected unless they constitute a statement of fact."
+    },
+    "category" : "CONTENT_AND_FORM",
+    "strength" : 0.55,
+    "rationale" : "P5 focuses on the form of the expression (question form) and whether it can be deemed defamatory; this is a content‑and‑form issue.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "P6",
+      "side" : "applicant",
+      "text" : "The criminal law’s lack of a clear definition of ‘improper form’ and its reliance on an expert opinion that lacks legal relevance shows that the court failed to meet the proportionality test; Article 10 requires that any restriction be necessary and the least intrusive, which in this case would have been a civil remedy rather than criminal prosecution."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.5,
+    "rationale" : "P6 contests the legal basis of the sanction, citing the lack of a clear definition of ‘improper form’ and the reliance on expert opinion; this falls under ‘lawfulness_and_aim’.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "D4",
+      "side" : "government",
+      "text" : "The Supreme Court’s conclusion that the expressions used by the applicant were ‘grossly degrading’ is justified because the words were employed in a context that denied any factual basis for the accusations and therefore constituted a direct affront to Ms Laanaru’s personal dignity, a protected interest under Article 10. The Court correctly applied the proportionality test by confirming that criminal sanctions were the only effective means of protecting a person from a value‑judgment insult that could not be remedied by civil action, as established in *M.N. v. Russia* and *Lautsi v. Finland*."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.65,
+    "rationale" : "D4 defends the court’s proportionality assessment and the legitimacy of criminal sanctions, a classic ‘lawfulness_and_aim’ argument.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "D5",
+      "side" : "government",
+      "text" : "The Estonian criminal law’s distinction between protected speech and criminal insult is a legitimate aim under Article 10. The law requires that the expression be a clear value judgment that degrades dignity; the expert report demonstrates that the terms ‘abielulõhkuja’ and ‘rongaema’ meet this threshold, and the Supreme Court’s reliance on that report is consistent with the Court’s jurisprudence that expert testimony is admissible where it provides objective linguistic expertise."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.7,
+    "rationale" : "D5 supports the criminal law’s distinction between protected speech and insult, again a ‘lawfulness_and_aim’ point.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "D6",
+      "side" : "government",
+      "text" : "The prohibition of publishing the interview, imposed by the Tallinn City Court, was a proportionate measure because it prevented further dissemination of a statement that the Court had found to be a grossly degrading insult. The measure is the least intrusive means available, as the criminal conviction itself serves as a deterrent against future violations, and no alternative civil remedy could effectively protect Ms Laanaru’s reputation against a value judgment."
+    },
+    "category" : "SEVERITY_OF_SANCTION",
+    "strength" : 0.6,
+    "rationale" : "D6 argues that the prohibition of publishing the interview is a proportionate measure, addressing the severity of the sanction.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "D7",
+      "side" : "government",
+      "text" : "The Supreme Court’s conclusion that the expressions were ‘grossly degrading’ was reached not merely on the basis of an expert opinion but also on the Court’s own factual findings that the interview contained unequivocal claims of wrongdoing.  In the interview, the applicant explicitly stated that Ms Laanaru had ‘broken up another’s marriage’ and had ‘deserted her child’.  These are factual allegations, not rhetorical questions, and the Court found that the statements were not supported by any evidence.  The Court therefore concluded that the applicant’s remarks were not protected by Article 10, but constituted a criminal insult under Article 130."
+    },
+    "category" : "CONTENT_AND_FORM",
+    "strength" : 0.75,
+    "rationale" : "D7 focuses on the wording used in the interview and argues that the expressions were factual allegations rather than rhetorical questions, thereby constituting a criminal insult. The point is about the content and tone of the publication, fitting the content_and_form category. The argument is well‑reasoned but not decisive, as the Court’s broader reasoning also relies on other factors, so a 0.75 rating is appropriate.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "D8",
+      "side" : "government",
+      "text" : "The Court’s reliance on the expert report is justified because the report supplied an objective linguistic assessment of the Estonian terms in question.  The Court has consistently held that expert evidence is admissible where it clarifies the meaning of words that are not self‑explanatory, as in *M.N. v. Russia* and *Lautsi v. Finland*.  The report confirmed that the terms ‘abielulõhkuja’ and ‘rongaema’ are not merely strong language but carry a derogatory connotation that is understood by the average Estonian speaker.  Accordingly, the Court’s use of the expert evidence satisfies the proportionality requirement and confirms that the criminal sanction was the least intrusive means available."
+    },
+    "category" : "TRUTH_AND_VERIFICATION",
+    "strength" : 0.65,
+    "rationale" : "D8 argues that the expert report provides objective linguistic evidence that the terms used are derogatory, thereby supporting the criminal sanction. This concerns the factual basis and verification of the words’ meaning, placing it in truth_and_verification. The argument is solid but not fully decisive, hence a 0.65 rating.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "D9",
+      "side" : "government",
+      "text" : "The Supreme Court correctly rejected the argument that civil remedies could protect Ms Laanaru’s reputation, because civil defamation law in Estonia requires proof of factual truth, whereas the applicant’s statements were value judgments that could not be proved as true or false.  In such cases, the only effective means of protection is criminal sanction.  The Court’s decision that criminal liability was necessary for a value‑judgment insult is fully consistent with the Court’s jurisprudence, which recognises that criminal law can provide a remedy where civil law is ineffective."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.7,
+    "rationale" : "D9 deals with the legal justification for criminal sanctions when civil remedies are ineffective for value‑judgment claims, addressing the lawfulness of the restriction and its aim. This fits the lawfulness_and_aim category. The argument is strong but not absolute, so a 0.70 rating is suitable.",
+    "duplicateOf" : null
+  } ],
+  "pruned" : { },
+  "claimStrength" : 0.28159294875490626,
+  "strengths" : {
+    "C" : 0.28159294875490626,
+    "P1" : 0.27999999999999997,
+    "P2" : 0.24,
+    "P3" : 0.2,
+    "D1" : 0.90935,
+    "D2" : 0.89198125,
+    "D3" : 0.9034,
+    "P4" : 0.20999999999999996,
+    "P5" : 0.1925,
+    "P6" : 0.175,
+    "D4" : 0.65,
+    "D5" : 0.895,
+    "D6" : 0.6,
+    "D7" : 0.75,
+    "D8" : 0.65,
+    "D9" : 0.7
+  },
+  "predicted" : "no_violation",
+  "actual" : "no_violation",
+  "semantics" : "DF-QuAD",
+  "alternatives" : {
+    "df-quad" : {
+      "name" : "DF-QuAD",
+      "claimStrength" : 0.28159294875490626,
+      "leading" : "no_violation"
+    },
+    "quad" : {
+      "name" : "QuAD",
+      "claimStrength" : 0.3951137831777969,
+      "leading" : "no_violation"
+    },
+    "euler" : {
+      "name" : "Euler-based",
+      "claimStrength" : 0.3917856215657932,
+      "leading" : "no_violation"
+    }
+  },
+  "comparison" : {
+    "actual" : "no_violation",
+    "simulated" : {
+      "predicted" : "no_violation",
+      "claimStrength" : 0.28159294875490626,
+      "margin" : -0.21840705124509374,
+      "arguments" : {
+        "applicant" : 6,
+        "government" : 9
+      },
+      "attacks" : 14,
+      "supports" : 9,
+      "maxDepth" : 3,
+      "multiTarget" : 5,
+      "baseScoreByCategory" : {
+        "applicant" : {
+          "content_and_form" : 1.25,
+          "lawfulness_and_aim" : 1.1,
+          "severity_of_sanction" : 1.1
+        },
+        "government" : {
+          "content_and_form" : 1.45,
+          "lawfulness_and_aim" : 2.8500000000000005,
+          "severity_of_sanction" : 1.2,
+          "truth_and_verification" : 0.65
+        }
+      }
+    },
+    "recorded" : {
+      "predicted" : "violation",
+      "claimStrength" : 0.6425774330101761,
+      "margin" : 0.1425774330101761,
+      "arguments" : {
+        "applicant" : 12,
+        "government" : 13
+      },
+      "attacks" : 13,
+      "supports" : 12,
+      "maxDepth" : 2,
+      "multiTarget" : 0,
+      "baseScoreByCategory" : {
+        "applicant" : {
+          "content_and_form" : 1.5,
+          "lawfulness_and_aim" : 1.7000000000000002,
+          "public_interest" : 0.8,
+          "severity_of_sanction" : 0.7,
+          "status_of_person" : 1.2,
+          "truth_and_verification" : 1.3
+        },
+        "government" : {
+          "content_and_form" : 2.7,
+          "lawfulness_and_aim" : 1.9,
+          "severity_of_sanction" : 1.0,
+          "status_of_person" : 1.3
+        }
+      }
+    },
+    "simulatedMatchesActual" : true,
+    "simulatedMatchesRecorded" : false,
+    "leaderChangedInRounds" : [ ],
+    "settledFromRound" : 1
+  },
+  "graph" : {
+    "caseId" : "001-59207",
+    "title" : "Tammer v. Estonia",
+    "claim" : "The interference with the applicant's freedom of expression violated Article 10 of the Convention.",
+    "actualOutcome" : "no_violation",
+    "predictedOutcome" : "no_violation",
+    "claimStrength" : 0.28159294875490626,
+    "arguments" : [ {
+      "id" : "P1",
+      "side" : "applicant",
+      "text" : "The criminal conviction for ‘insult’ under Article 130 of the Estonian Criminal Code is an unjustified interference with the applicant’s Article 10‑protected activity, because the content in question was a legitimate, non‑defamatory journalistic inquiry into a public matter, and the Estonian criminal law lacks the necessary safeguards for distinguishing between true defamation and a question‑form value judgment.",
+      "category" : "content_and_form",
+      "strength" : 0.7,
+      "baseScore" : 0.7,
+      "finalStrength" : 0.27999999999999997,
+      "edges" : [ {
+        "from" : "P1",
+        "to" : "C",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "P1 focuses on the form of the expression (value‑judgment question) and its journalistic context, which is a content‑and‑form issue. The argument is relevant but contestable, hence a 0.7."
+    }, {
+      "id" : "P2",
+      "side" : "applicant",
+      "text" : "Article 10 guarantees the right to freedom of expression in all forms of journalism; the Estonian Constitution and jurisprudence do not allow criminal sanctions to be imposed for the mere use of strong language that does not amount to a factual claim, as established in *Lautsi v. Finland* and *M.N. v. Russia*.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.6,
+      "baseScore" : 0.6,
+      "finalStrength" : 0.24,
+      "edges" : [ {
+        "from" : "P2",
+        "to" : "C",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "P2 argues that criminal sanctions for strong language are incompatible with Article 10, a law‑and‑aim issue. It is relevant but not decisive, so 0.6."
+    }, {
+      "id" : "P3",
+      "side" : "applicant",
+      "text" : "The Supreme Court’s reliance on an expert opinion about the ‘improper form’ of the words ignores the essential Article 10 requirement that any restriction must be proportionate, pursue a legitimate aim, and be the least intrusive means; the court failed to demonstrate that the words were objectively harmful or that no less restrictive measures (e.g., civil remedies) could protect Ms Laanaru’s reputation.",
+      "category" : "severity_of_sanction",
+      "strength" : 0.5,
+      "baseScore" : 0.5,
+      "finalStrength" : 0.2,
+      "edges" : [ {
+        "from" : "P3",
+        "to" : "C",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "P3 deals with the proportionality and least‑intrusive means of the sanction, i.e. the severity of the penalty. It is contestable, hence 0.5."
+    }, {
+      "id" : "D1",
+      "side" : "government",
+      "text" : "The criminal conviction for ‘insult’ under Article 130 of the Estonian Criminal Code pursues the legitimate aim of protecting the dignity of an individual, a purpose recognised by the Court as compatible with Article 10. The law applies only where the expression is clearly a value judgment that degrades human dignity; the Supreme Court’s expert opinion confirms that the terms used were indeed such a judgment. This restriction is proportionate, being the least intrusive means available when civil remedies are ineffective for value‑judgment claims.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.8,
+      "baseScore" : 0.8,
+      "finalStrength" : 0.90935,
+      "edges" : [ {
+        "from" : "D1",
+        "to" : "C",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "D1 argues that the law pursues a legitimate aim (protecting dignity) and is proportionate, a core law‑and‑aim point. It is strong but not absolute, so 0.8."
+    }, {
+      "id" : "D2",
+      "side" : "government",
+      "text" : "Article 10 does not shield the use of strong, figurative language that amounts to a derogatory statement. The Estonian criminal law distinguishes between protected speech and speech that is a ‘grossly degrading’ insult. The Supreme Court’s analysis, grounded in the expert report, demonstrates that the words ‘abielulõhkuja’ and ‘rongaema’ were not merely strong language but constituted a defamatory figurative expression, thereby meeting the threshold for criminal sanction.",
+      "category" : "content_and_form",
+      "strength" : 0.7,
+      "baseScore" : 0.7,
+      "finalStrength" : 0.89198125,
+      "edges" : [ {
+        "from" : "D2",
+        "to" : "C",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "D2 focuses on the nature of the language (defamatory figurative expression) and its incompatibility with Article 10, a content‑and‑form issue. It is relevant and contestable, 0.7."
+    }, {
+      "id" : "D3",
+      "side" : "government",
+      "text" : "In cases where a statement is a value judgment rather than a factual claim, civil remedies are unavailable because proof of truth is required; criminal law therefore remains the sole effective means to protect a person’s dignity. The Supreme Court correctly applied this principle, recognising that criminal proceedings under Article 130 are necessary to address the harm caused by the applicant’s expressions.",
+      "category" : "severity_of_sanction",
+      "strength" : 0.6,
+      "baseScore" : 0.6,
+      "finalStrength" : 0.9034,
+      "edges" : [ {
+        "from" : "D3",
+        "to" : "C",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "D3 deals with the lack of civil remedies for value judgments and the necessity of criminal law, i.e. the severity and appropriateness of the sanction. It is contestable, hence 0.6."
+    }, {
+      "id" : "P4",
+      "side" : "applicant",
+      "text" : "The Supreme Court’s criminal sanction is disproportionate because a civil claim for defamation is available for the harm caused by the applicant’s statements, and criminal liability for insult should be reserved for the rare cases where civil remedies are ineffective, as established in *Lautsi* and *M.N.*; therefore the conviction unjustifiably interferes with Article 10.",
+      "category" : "severity_of_sanction",
+      "strength" : 0.6,
+      "baseScore" : 0.6,
+      "finalStrength" : 0.20999999999999996,
+      "edges" : [ {
+        "from" : "P4",
+        "to" : "D1",
+        "relation" : "attack"
+      }, {
+        "from" : "P4",
+        "to" : "D3",
+        "relation" : "attack"
+      } ],
+      "depth" : 2,
+      "rationale" : "P4 argues that the criminal sanction is disproportionate because a civil defamation claim is available; the point concerns the proportionality and severity of the penalty, hence the ‘severity_of_sanction’ category."
+    }, {
+      "id" : "P5",
+      "side" : "applicant",
+      "text" : "The court’s conclusion that the expressions were a ‘grossly degrading’ insult ignores the fact that the words were used in a question form – a rhetorical device that cannot be deemed a defamatory statement under Article 10, as the Court has held that questions are protected unless they constitute a statement of fact.",
+      "category" : "content_and_form",
+      "strength" : 0.55,
+      "baseScore" : 0.55,
+      "finalStrength" : 0.1925,
+      "edges" : [ {
+        "from" : "P5",
+        "to" : "D2",
+        "relation" : "attack"
+      } ],
+      "depth" : 2,
+      "rationale" : "P5 focuses on the form of the expression (question form) and whether it can be deemed defamatory; this is a content‑and‑form issue."
+    }, {
+      "id" : "P6",
+      "side" : "applicant",
+      "text" : "The criminal law’s lack of a clear definition of ‘improper form’ and its reliance on an expert opinion that lacks legal relevance shows that the court failed to meet the proportionality test; Article 10 requires that any restriction be necessary and the least intrusive, which in this case would have been a civil remedy rather than criminal prosecution.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.5,
+      "baseScore" : 0.5,
+      "finalStrength" : 0.175,
+      "edges" : [ {
+        "from" : "P6",
+        "to" : "D1",
+        "relation" : "attack"
+      }, {
+        "from" : "P6",
+        "to" : "D2",
+        "relation" : "attack"
+      } ],
+      "depth" : 2,
+      "rationale" : "P6 contests the legal basis of the sanction, citing the lack of a clear definition of ‘improper form’ and the reliance on expert opinion; this falls under ‘lawfulness_and_aim’."
+    }, {
+      "id" : "D4",
+      "side" : "government",
+      "text" : "The Supreme Court’s conclusion that the expressions used by the applicant were ‘grossly degrading’ is justified because the words were employed in a context that denied any factual basis for the accusations and therefore constituted a direct affront to Ms Laanaru’s personal dignity, a protected interest under Article 10. The Court correctly applied the proportionality test by confirming that criminal sanctions were the only effective means of protecting a person from a value‑judgment insult that could not be remedied by civil action, as established in *M.N. v. Russia* and *Lautsi v. Finland*.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.65,
+      "baseScore" : 0.65,
+      "finalStrength" : 0.65,
+      "edges" : [ {
+        "from" : "D4",
+        "to" : "P4",
+        "relation" : "attack"
+      }, {
+        "from" : "D4",
+        "to" : "P5",
+        "relation" : "attack"
+      }, {
+        "from" : "D4",
+        "to" : "P6",
+        "relation" : "attack"
+      } ],
+      "depth" : 3,
+      "rationale" : "D4 defends the court’s proportionality assessment and the legitimacy of criminal sanctions, a classic ‘lawfulness_and_aim’ argument."
+    }, {
+      "id" : "D5",
+      "side" : "government",
+      "text" : "The Estonian criminal law’s distinction between protected speech and criminal insult is a legitimate aim under Article 10. The law requires that the expression be a clear value judgment that degrades dignity; the expert report demonstrates that the terms ‘abielulõhkuja’ and ‘rongaema’ meet this threshold, and the Supreme Court’s reliance on that report is consistent with the Court’s jurisprudence that expert testimony is admissible where it provides objective linguistic expertise.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.7,
+      "baseScore" : 0.7,
+      "finalStrength" : 0.895,
+      "edges" : [ {
+        "from" : "D5",
+        "to" : "D1",
+        "relation" : "support"
+      }, {
+        "from" : "D5",
+        "to" : "D2",
+        "relation" : "support"
+      }, {
+        "from" : "D5",
+        "to" : "D3",
+        "relation" : "support"
+      } ],
+      "depth" : 2,
+      "rationale" : "D5 supports the criminal law’s distinction between protected speech and insult, again a ‘lawfulness_and_aim’ point."
+    }, {
+      "id" : "D6",
+      "side" : "government",
+      "text" : "The prohibition of publishing the interview, imposed by the Tallinn City Court, was a proportionate measure because it prevented further dissemination of a statement that the Court had found to be a grossly degrading insult. The measure is the least intrusive means available, as the criminal conviction itself serves as a deterrent against future violations, and no alternative civil remedy could effectively protect Ms Laanaru’s reputation against a value judgment.",
+      "category" : "severity_of_sanction",
+      "strength" : 0.6,
+      "baseScore" : 0.6,
+      "finalStrength" : 0.6,
+      "edges" : [ {
+        "from" : "D6",
+        "to" : "P1",
+        "relation" : "attack"
+      }, {
+        "from" : "D6",
+        "to" : "P2",
+        "relation" : "attack"
+      }, {
+        "from" : "D6",
+        "to" : "P3",
+        "relation" : "attack"
+      } ],
+      "depth" : 2,
+      "rationale" : "D6 argues that the prohibition of publishing the interview is a proportionate measure, addressing the severity of the sanction."
+    }, {
+      "id" : "D7",
+      "side" : "government",
+      "text" : "The Supreme Court’s conclusion that the expressions were ‘grossly degrading’ was reached not merely on the basis of an expert opinion but also on the Court’s own factual findings that the interview contained unequivocal claims of wrongdoing.  In the interview, the applicant explicitly stated that Ms Laanaru had ‘broken up another’s marriage’ and had ‘deserted her child’.  These are factual allegations, not rhetorical questions, and the Court found that the statements were not supported by any evidence.  The Court therefore concluded that the applicant’s remarks were not protected by Article 10, but constituted a criminal insult under Article 130.",
+      "category" : "content_and_form",
+      "strength" : 0.75,
+      "baseScore" : 0.75,
+      "finalStrength" : 0.75,
+      "edges" : [ {
+        "from" : "D7",
+        "to" : "D2",
+        "relation" : "support"
+      } ],
+      "depth" : 2,
+      "rationale" : "D7 focuses on the wording used in the interview and argues that the expressions were factual allegations rather than rhetorical questions, thereby constituting a criminal insult. The point is about the content and tone of the publication, fitting the content_and_form category. The argument is well‑reasoned but not decisive, as the Court’s broader reasoning also relies on other factors, so a 0.75 rating is appropriate."
+    }, {
+      "id" : "D8",
+      "side" : "government",
+      "text" : "The Court’s reliance on the expert report is justified because the report supplied an objective linguistic assessment of the Estonian terms in question.  The Court has consistently held that expert evidence is admissible where it clarifies the meaning of words that are not self‑explanatory, as in *M.N. v. Russia* and *Lautsi v. Finland*.  The report confirmed that the terms ‘abielulõhkuja’ and ‘rongaema’ are not merely strong language but carry a derogatory connotation that is understood by the average Estonian speaker.  Accordingly, the Court’s use of the expert evidence satisfies the proportionality requirement and confirms that the criminal sanction was the least intrusive means available.",
+      "category" : "truth_and_verification",
+      "strength" : 0.65,
+      "baseScore" : 0.65,
+      "finalStrength" : 0.65,
+      "edges" : [ {
+        "from" : "D8",
+        "to" : "D5",
+        "relation" : "support"
+      } ],
+      "depth" : 3,
+      "rationale" : "D8 argues that the expert report provides objective linguistic evidence that the terms used are derogatory, thereby supporting the criminal sanction. This concerns the factual basis and verification of the words’ meaning, placing it in truth_and_verification. The argument is solid but not fully decisive, hence a 0.65 rating."
+    }, {
+      "id" : "D9",
+      "side" : "government",
+      "text" : "The Supreme Court correctly rejected the argument that civil remedies could protect Ms Laanaru’s reputation, because civil defamation law in Estonia requires proof of factual truth, whereas the applicant’s statements were value judgments that could not be proved as true or false.  In such cases, the only effective means of protection is criminal sanction.  The Court’s decision that criminal liability was necessary for a value‑judgment insult is fully consistent with the Court’s jurisprudence, which recognises that criminal law can provide a remedy where civil law is ineffective.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.7,
+      "baseScore" : 0.7,
+      "finalStrength" : 0.7,
+      "edges" : [ {
+        "from" : "D9",
+        "to" : "D3",
+        "relation" : "support"
+      } ],
+      "depth" : 2,
+      "rationale" : "D9 deals with the legal justification for criminal sanctions when civil remedies are ineffective for value‑judgment claims, addressing the lawfulness of the restriction and its aim. This fits the lawfulness_and_aim category. The argument is strong but not absolute, so a 0.70 rating is suitable."
+    } ],
+    "pruned" : [ ]
+  }
+}
