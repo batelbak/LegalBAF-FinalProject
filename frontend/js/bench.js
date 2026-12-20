@@ -7,7 +7,7 @@ const $ = id => document.getElementById(id);
  * σ(V) מול σ(NV) על סרגל אחד: החלק האדום הוא החלק של V מסך שתי העוצמות, הכחול של NV.
  * שתי ההחלטות מתחילות בציון בסיס ניטרלי 0.5, ומנצחת ההחלטה שה-σ שלה גבוה יותר.
  */
-export function renderBalance(hearing) {
+export function renderBalance(hearing, { decides = true } = {}) {
   const v = hearing.violationStrength ?? 0.5, nv = hearing.noViolationStrength ?? 0.5;
   const share = v + nv > 0 ? v / (v + nv) : 0.5;
   $('bar-p').style.width = share * 100 + '%';
@@ -16,6 +16,10 @@ export function renderBalance(hearing) {
   $('score-d').textContent = fmt(nv);
   if (!hearing.history.length) {
     $('lead').textContent = 'No arguments weighed yet. Both decisions start at their neutral base score 0.50.';
+  } else if (!decides) {
+    // פונקציונליות 1: ההכרעה היא של בית הדין, והגרף רק מציג את מאזן הכוחות
+    $('lead').innerHTML = `σ(V) <span class="mono">${fmt(v)}</span> · σ(NV) <span class="mono">${fmt(nv)}</span>. `
+      + 'The balance of the arguments; the decision is the Court\'s own, shown when the hearing closes.';
   } else if (hearing.leading === VIOLATION || hearing.leading === NO_VIOLATION) {
     $('lead').innerHTML = `<strong>${decisionName(hearing.leading)}</strong> · σ(V) <span class="mono">${fmt(v)}</span> ${v > nv ? '&gt;' : '&lt;'} σ(NV) <span class="mono">${fmt(nv)}</span>`;
   } else {
@@ -34,7 +38,7 @@ export function renderAssessment(event) {
     <div class="strength"><i style="width:${event.baseScore * 100}%"></i></div>
     <div class="assess-row"><span class="muted">Base score τ</span><span class="mono">${fmt(event.baseScore)}</span></div>
     <div class="assess-row" style="margin-bottom:6px"><span class="muted">Final strength σ</span><span class="mono">${fmt(event.strengths?.[event.argumentId])}</span></div>
-    <p>${escapeHtml(event.rationale)}</p>`;
+    <p dir="auto">${escapeHtml(event.rationale)}</p>`;
 }
 
 /** history: [{ id, m, flip, decisive }], m = σ(V) − σ(NV) אחרי כל שקילה. */
@@ -71,15 +75,29 @@ export function setTips(html) {
 
 export const pendingTip = text => `<div class="tip pending">${escapeHtml(text)}</div>`;
 
-/** verdict: אירוע verdict מהשרת. */
-export function showVerdict(wrap, verdict) {
+/**
+ * verdict: אירוע verdict מהשרת. decides == false (פונקציונליות 1): מוצגת רק ההכרעה האמיתית של בית הדין,
+ * והגרף לא מכריע.
+ */
+export function showVerdict(wrap, verdict, { decides = true } = {}) {
   let box = wrap.querySelector('.verdict');
   if (!box) {
     box = document.createElement('div');
     box.className = 'verdict';
     wrap.appendChild(box);
   }
+  if (!decides) {
+    box.innerHTML = `<div class="verdict-k">Judgment of the European Court of Human Rights</div>
+      <div class="verdict-v">${decisionName(verdict.actual)}</div>
+      <div class="verdict-s">The decision as given in the judgment.<br>
+      <span class="muted">Balance of the arguments in the graph: σ(V) = <span class="mono">${fmt(verdict.violationStrength)}</span> · σ(NV) = <span class="mono">${fmt(verdict.noViolationStrength)}</span></span></div>`;
+    return;
+  }
   const match = verdict.predicted === verdict.actual;
+  // פונקציונליות 2: הטיעונים של המשתמש, בלי תיק — אין פסק דין אמיתי להשוות אליו
+  const actualLine = verdict.actual
+    ? `Strasbourg Court's actual judgment: <strong>${decisionName(verdict.actual)}</strong> ${match ? '✓' : '✗'}`
+    : '';
   // אותה שאלה תחת שלוש הסמנטיקות שבמאמר: אם ההכרעה משתנה ביניהן, התיק שביר
   const others = Object.values(verdict.alternatives || {})
     .map(a => `${escapeHtml(a.name)} <span class="mono">${fmt(a.violationStrength)} / ${fmt(a.noViolationStrength)}</span>${a.leading === verdict.predicted ? '' : ' ≠'}`)
@@ -88,7 +106,7 @@ export function showVerdict(wrap, verdict) {
     <div class="verdict-v">${decisionName(verdict.predicted)}</div>
     <div class="verdict-s">σ(V) = <span class="mono">${fmt(verdict.violationStrength)}</span> · σ(NV) = <span class="mono">${fmt(verdict.noViolationStrength)}</span> under ${escapeHtml(verdict.semantics || 'DF-QuAD')} (the higher one wins)<br>
     ${others ? `<span class="muted">σ(V) / σ(NV) by semantics: ${others}</span><br>` : ''}
-    Strasbourg Court's actual judgment: <strong>${decisionName(verdict.actual)}</strong> ${match ? '✓' : '✗'}</div>`;
+    ${actualLine}</div>`;
 }
 
 export function clearVerdict(wrap) {

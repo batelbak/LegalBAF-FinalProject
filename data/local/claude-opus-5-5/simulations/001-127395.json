@@ -9,7 +9,7 @@
     "agent" : "prosecutor",
     "side" : "applicant",
     "argumentId" : "P1",
-    "text" : "The programme addressed a matter of serious public interest, namely the failure of the tax authorities to co-operate with the police in Finland's largest money-laundering investigation, so the margin of appreciation was narrow and any restriction required the most careful scrutiny. Because the obstruction occurred in the investigation of K.U.'s own case, he could not be omitted without emptying the report of its substance.",
+    "text" : "The programme addressed a matter of serious public interest, namely the failure of tax authorities to co-operate with the police in a major economic-crime investigation, and the domestic courts themselves found that none of the information broadcast was false. Under the Court's case-law, the margin of appreciation is narrow for journalism on such matters, and criminal liability for factually accurate reporting requires particularly compelling reasons, which were absent here.",
     "edges" : [ {
       "from" : "P1",
       "to" : "V",
@@ -21,12 +21,8 @@
     "agent" : "prosecutor",
     "side" : "applicant",
     "argumentId" : "P2",
-    "text" : "The domestic courts expressly found that nothing in the programme was false, and that K.U. was never directly accused of any offence. The applicants were nonetheless convicted on the basis of an 'impression' derived from footage and a diagram. Punishing journalists for accurately reporting that the police were investigating whether a well-known businessman, then on trial for concealing assets, had financed a purchase confuses factual reporting of a suspicion with an assertion of guilt.",
+    "text" : "The District Court's assertion that the subject could have been reported without connecting K.U. disregards that the refused tax inspection arose in the very investigation into K.U.'s affairs. It is not for national courts to substitute their own views for those of the press as to what reporting technique to adopt, and mentioning K.U., a well-known businessman with prior convictions who was then on trial, was inherent to an accurate account.",
     "edges" : [ {
-      "from" : "P2",
-      "to" : "V",
-      "relation" : "support"
-    }, {
       "from" : "P2",
       "to" : "NV",
       "relation" : "attack"
@@ -37,15 +33,11 @@
     "agent" : "prosecutor",
     "side" : "applicant",
     "argumentId" : "P3",
-    "text" : "The applicants were criminally convicted and ordered to pay damages, even though K.U. was a public figure with previous convictions for economic crime. In addition, the rebroadcast and the follow-up programme gave his associate's version, which satisfies the requirements of responsible journalism. A criminal sanction of this kind has a chilling effect on the press's watchdog role and is disproportionate, particularly as the Court of Appeal gave no reasons of its own.",
+    "text" : "The applicants acted in good faith and responsibly: the programme accurately stated that the police merely 'wanted to know' whether K.U.'s money was used. On learning of K.U.'s objection they added his business partner's explanation to the very next broadcast and aired a follow-up a week later, so criminal convictions, day-fines and damages were disproportionate and liable to chill public-interest journalism.",
     "edges" : [ {
       "from" : "P3",
       "to" : "V",
       "relation" : "support"
-    }, {
-      "from" : "P3",
-      "to" : "NV",
-      "relation" : "attack"
     } ]
   }, {
     "type" : "present",
@@ -53,10 +45,10 @@
     "agent" : "defense",
     "side" : "government",
     "argumentId" : "D1",
-    "text" : "Under the Court's case-law, defamatory content may be conveyed by insinuation and by the overall presentation, not only by literal statements. Here the District Court found that the trial footage, the diagram with K.U.'s photograph and the narration together suggested that he had committed a further offence by hiding assets in the sports centre. The accuracy of isolated facts does not cure a misleading overall impression, and the applicants had no factual basis for that impression.",
+    "text" : "Accuracy of individual statements does not exhaust the journalist's duties: the Court accepts that a defamatory impression may arise from the overall presentation, juxtaposition of footage and insinuation, not only from explicit assertions. The District Court found that opening with footage from K.U.'s trial and repeatedly showing his photograph in a diagram created the false impression that he had committed an offence by using concealed assets to buy the sports centre, an insinuation of a serious crime that lacked any sufficient factual basis.",
     "edges" : [ {
       "from" : "D1",
-      "to" : "P2",
+      "to" : "P1",
       "relation" : "attack"
     }, {
       "from" : "D1",
@@ -69,15 +61,15 @@
     "agent" : "defense",
     "side" : "government",
     "argumentId" : "D2",
-    "text" : "The Government accepts that co-operation between the police and the tax authorities was a matter of public interest. However, the domestic court reasonably found that reporting it did not require building the programme around K.U. and portraying him as having financed the purchase. The protection of journalism is conditional on acting in good faith and on an accurate factual basis, and the applicants failed to verify information that was readily available, as their own later addition and follow-up programme showed.",
+    "text" : "The applicants were not convicted for mentioning K.U. but for structuring the programme around him, so that it implied his guilt of an offence, when the subject of the programme was inter-authority co-operation. The rebroadcast addition was made only after K.U. objected, the applicants refused his request to remove the passage, and the domestic court found that information disproving the insinuation could have been verified beforehand, which falls short of the responsible journalism required by Article 10 § 2.",
     "edges" : [ {
       "from" : "D2",
-      "to" : "P1",
+      "to" : "P2",
       "relation" : "attack"
     }, {
       "from" : "D2",
-      "to" : "NV",
-      "relation" : "support"
+      "to" : "P3",
+      "relation" : "attack"
     } ]
   }, {
     "type" : "present",
@@ -85,12 +77,8 @@
     "agent" : "defense",
     "side" : "government",
     "argumentId" : "D3",
-    "text" : "The sanction was modest: the courts rejected the charge of aggravated defamation, imposed 30 day-fines and awarded only EUR 1,800 in damages. The applicants knowingly refused K.U.'s request before the rebroadcast, and the brief closing addition did not dispel the insinuation. By adopting the District Court's detailed reasoning, which expressly weighed freedom of expression and K.U.'s public status, the Court of Appeal provided relevant and sufficient reasons within the State's margin of appreciation.",
+    "text" : "The interference was prescribed by Chapter 24, section 9 of the Penal Code and pursued the protection of K.U.'s reputation, a right protected by Article 8, including the presumption of innocence of a person then on trial. The courts at three levels balanced the competing interests, declined to find aggravated defamation, and imposed only modest day-fines and EUR 1,800 in compensation, a proportionate response well within the State's margin of appreciation.",
     "edges" : [ {
-      "from" : "D3",
-      "to" : "P3",
-      "relation" : "attack"
-    }, {
       "from" : "D3",
       "to" : "NV",
       "relation" : "support"
@@ -102,7 +90,7 @@
     "category" : "public_interest",
     "strength" : 0.8,
     "baseScore" : 0.8,
-    "rationale" : "The programme concerned co-operation failures between authorities in a major economic crime investigation, a matter of serious public interest. Since the obstruction arose in K.U.'s own case, his mention was inherent to the story. This is strong under the case-law.",
+    "rationale" : "The programme dealt with inter-authority co-operation in a major economic-crime investigation, a matter of clear public interest. The domestic courts also accepted that the facts were accurate, so under the case-law the margin is narrow and criminal liability needs compelling reasons.",
     "strengths" : {
       "V" : 0.9,
       "NV" : 0.5,
@@ -115,96 +103,96 @@
     "type" : "weigh",
     "round" : 1,
     "argumentId" : "P2",
-    "category" : "truth_and_verification",
-    "strength" : 0.75,
-    "baseScore" : 0.75,
-    "rationale" : "The domestic courts admitted that no information was false and that K.U. was not directly accused. Convicting on the basis of an 'impression' created by accurately reporting a police inquiry carries significant weight.",
+    "category" : "content_and_form",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "rationale" : "Choice of reporting technique belongs to journalists, and the refused inspection arose in K.U.'s own investigation, so linking him was inherent to the story. K.U.'s public-figure status and pending trial strengthen this point.",
     "strengths" : {
-      "V" : 0.975,
-      "NV" : 0.125,
+      "V" : 0.9,
+      "NV" : 0.15000000000000002,
       "P1" : 0.8,
-      "P2" : 0.75
+      "P2" : 0.7
     },
-    "violationStrength" : 0.975,
-    "noViolationStrength" : 0.125,
+    "violationStrength" : 0.9,
+    "noViolationStrength" : 0.15000000000000002,
     "leading" : "violation"
   }, {
     "type" : "weigh",
     "round" : 1,
     "argumentId" : "P3",
-    "category" : "severity_of_sanction",
-    "strength" : 0.65,
-    "baseScore" : 0.65,
-    "rationale" : "A criminal conviction has a chilling effect, especially regarding a public figure with prior convictions, and the associate's version was aired. The point about the Court of Appeal's lack of reasons adds weight. The argument is relevant, though the sanction itself was moderate.",
+    "category" : "truth_and_verification",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "rationale" : "The programme accurately reported the police's question, and the swift addition and follow-up programme show good faith and responsible conduct. The argument also adds a legitimate chilling-effect concern about criminal sanctions.",
     "strengths" : {
-      "V" : 0.9912500000000001,
-      "NV" : 0.04375000000000007,
+      "V" : 0.96,
+      "NV" : 0.15000000000000002,
       "P1" : 0.8,
-      "P2" : 0.75,
-      "P3" : 0.65
+      "P2" : 0.7,
+      "P3" : 0.6
     },
-    "violationStrength" : 0.9912500000000001,
-    "noViolationStrength" : 0.04375000000000007,
+    "violationStrength" : 0.96,
+    "noViolationStrength" : 0.15000000000000002,
     "leading" : "violation"
   }, {
     "type" : "weigh",
     "round" : 1,
     "argumentId" : "D1",
-    "category" : "truth_and_verification",
+    "category" : "content_and_form",
     "strength" : 0.45,
     "baseScore" : 0.45,
-    "rationale" : "Insinuation through overall presentation can be defamatory. However, the impression here rested on a true fact: the police were in fact investigating the source of the funds. The claim of no factual basis is therefore contestable.",
+    "rationale" : "A defamatory impression can arise from presentation and juxtaposition, which gives this argument some weight. However, the domestic finding of insinuation rests on the overall impression rather than on any false fact, and it insufficiently accounts for the public-interest context.",
     "strengths" : {
-      "V" : 0.7544374999999999,
-      "NV" : 0.10281249999999997,
-      "P1" : 0.8,
-      "P2" : 0.4125,
-      "P3" : 0.65,
+      "V" : 0.663,
+      "NV" : 0.15000000000000002,
+      "P1" : 0.44,
+      "P2" : 0.7,
+      "P3" : 0.6,
       "D1" : 0.45
     },
-    "violationStrength" : 0.7544374999999999,
-    "noViolationStrength" : 0.10281249999999997,
+    "violationStrength" : 0.663,
+    "noViolationStrength" : 0.15000000000000002,
     "leading" : "violation"
   }, {
     "type" : "weigh",
     "round" : 1,
     "argumentId" : "D2",
-    "category" : "public_interest",
-    "strength" : 0.35,
-    "baseScore" : 0.35,
-    "rationale" : "The argument concedes public interest but claims K.U. was unnecessary to the story. That position is weak, because the obstruction concerned his very investigation. The verification point is partly relevant.",
+    "category" : "truth_and_verification",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "rationale" : "The criticism that the applicants failed to verify beforehand and refused removal is relevant. It is weakened, though, because the programme only reported a police query and K.U.'s side was promptly aired.",
     "strengths" : {
-      "V" : 0.7256499999999999,
-      "NV" : 0.27781249999999996,
-      "P1" : 0.52,
-      "P2" : 0.4125,
-      "P3" : 0.65,
+      "V" : 0.5958,
+      "NV" : 0.29000000000000004,
+      "P1" : 0.44,
+      "P2" : 0.42,
+      "P3" : 0.36,
       "D1" : 0.45,
-      "D2" : 0.35
+      "D2" : 0.4
     },
-    "violationStrength" : 0.7256499999999999,
-    "noViolationStrength" : 0.27781249999999996,
+    "violationStrength" : 0.5958,
+    "noViolationStrength" : 0.29000000000000004,
     "leading" : "violation"
   }, {
     "type" : "weigh",
     "round" : 1,
     "argumentId" : "D3",
     "category" : "severity_of_sanction",
-    "strength" : 0.4,
-    "baseScore" : 0.4,
-    "rationale" : "The sanction was relatively modest and the charge was downgraded. Yet any criminal conviction of journalists has a chilling effect. The domestic balancing was cursory, and the Court of Appeal gave no reasons of its own.",
+    "strength" : 0.35,
+    "baseScore" : 0.35,
+    "rationale" : "Lawfulness and legitimate aim are uncontested, and the sanctions were modest. Nonetheless, a criminal conviction for journalism on a public-interest matter carries a chilling effect, and the brief domestic reasoning limits deference.",
     "strengths" : {
-      "V" : 0.6889900000000001,
-      "NV" : 0.4841875,
-      "P1" : 0.52,
-      "P2" : 0.4125,
-      "P3" : 0.39,
+      "V" : 0.5958,
+      "NV" : 0.46499999999999997,
+      "P1" : 0.44,
+      "P2" : 0.42,
+      "P3" : 0.36,
       "D1" : 0.45,
-      "D2" : 0.35,
-      "D3" : 0.4
+      "D2" : 0.4,
+      "D3" : 0.35
     },
-    "violationStrength" : 0.6889900000000001,
-    "noViolationStrength" : 0.4841875,
+    "violationStrength" : 0.5958,
+    "noViolationStrength" : 0.46499999999999997,
     "leading" : "violation"
   }, {
     "type" : "present",
@@ -212,14 +200,14 @@
     "agent" : "prosecutor",
     "side" : "applicant",
     "argumentId" : "P4",
-    "text" : "The insinuation found by the District Court was not one the programme made: it reported, accurately, that the police wanted to know whether K.U.'s money had been used, which is a statement that a suspicion existed and was being investigated, not that it was well-founded. A value-laden 'impression' of guilt cannot require proof of the underlying suspicion when the journalists' factual statement, that the police were investigating it, was admittedly true, and K.U.'s trial for concealing assets gave a sufficient factual basis for reporting that line of inquiry.",
+    "text" : "The alleged insinuation was not unfounded: the programme accurately reported that the National Bureau of Investigation itself suspected K.U.'s money had funded the sports centre, and a journalist reporting a genuine police suspicion is not required to prove that suspicion true. The impression that K.U. was under suspicion therefore had a sufficient factual basis in the official investigation, and the domestic courts merely asserted otherwise without identifying any statement exceeding what the police had actually suspected.",
     "edges" : [ {
       "from" : "P4",
       "to" : "D1",
       "relation" : "attack"
     }, {
       "from" : "P4",
-      "to" : "D2",
+      "to" : "NV",
       "relation" : "attack"
     } ]
   }, {
@@ -228,10 +216,14 @@
     "agent" : "prosecutor",
     "side" : "applicant",
     "argumentId" : "P5",
-    "text" : "The later addition and follow-up programme do not show a failure to verify; they show that the applicants promptly published K.U.'s associate's denial and documents once these were offered. The associate's assertion that the money came from an insurance loan did not make the police suspicion false at the time of broadcast, and under the Court's case-law journalists reporting on an official investigation are not required to establish the truth of the suspicion before reporting that it exists.",
+    "text" : "The domestic courts did not perform the balancing Article 10 requires: the District Court dismissed the public-interest dimension in a single sentence, and the Court of Appeal upheld the judgment without reasons despite specific appeal grounds on accuracy and public interest. Without relevant and sufficient reasons the State cannot rely on its margin of appreciation, and a criminal conviction remains a serious sanction with a chilling effect, however modest the fine.",
     "edges" : [ {
       "from" : "P5",
-      "to" : "D2",
+      "to" : "D3",
+      "relation" : "attack"
+    }, {
+      "from" : "P5",
+      "to" : "NV",
       "relation" : "attack"
     } ]
   }, {
@@ -240,14 +232,14 @@
     "agent" : "prosecutor",
     "side" : "applicant",
     "argumentId" : "P6",
-    "text" : "What matters is not only the amount but the criminal nature of the conviction for reporting accurate facts on a matter of serious public concern; a criminal record and joint liability for damages and costs are liable to deter journalists from investigating official obstruction. Moreover, the domestic courts never examined how K.U.'s own pending trial for the very conduct alluded to and his prior convictions diminished his reputational interest. Nor did they explain why naming the subject of the obstructed investigation exceeded journalistic freedom, so their reasons were not relevant and sufficient.",
+    "text" : "K.U.'s legitimate expectation of protection was limited: he was a well-known businessman with previous convictions for economic offences, already publicly on trial for concealing assets from creditors, so the programme added little to the reputational harm, as the District Court itself recognised in refusing to find the defamation aggravated. The presumption of innocence binds State authorities, not the press reporting truthfully on an ongoing investigation.",
     "edges" : [ {
       "from" : "P6",
-      "to" : "D3",
+      "to" : "D2",
       "relation" : "attack"
     }, {
       "from" : "P6",
-      "to" : "NV",
+      "to" : "D3",
       "relation" : "attack"
     } ]
   }, {
@@ -256,14 +248,10 @@
     "agent" : "defense",
     "side" : "government",
     "argumentId" : "D4",
-    "text" : "The programme did not merely report that a police inquiry existed: it stated as fact that K.U.'s associate's own assets 'would not have been sufficient', opened with footage of K.U.'s trial for concealing assets and twice displayed a diagram running from K.U. to the sports centre. Journalists who choose such a presentation adopt the suspicion as their own, and they cannot rely on the police inquiry as a factual basis when the inquiry had been dormant since 2001 and the funding source could have been checked with the associate before broadcast.",
+    "text" : "The programme did not merely report a police suspicion: framed by footage of K.U.'s trial for concealing assets and the statement that his associate's own funds 'would not have been sufficient', it implied as established that concealed assets had been funnelled into the sports centre. The applicants never sought K.U.'s or his associate's version before the first broadcast, although contracts showing an insurance-company loan were readily available, as the follow-up programme demonstrated; reporting a suspicion responsibly requires such verification when a serious offence is imputed to a named individual.",
     "edges" : [ {
       "from" : "D4",
       "to" : "P4",
-      "relation" : "attack"
-    }, {
-      "from" : "D4",
-      "to" : "P5",
       "relation" : "attack"
     } ]
   }, {
@@ -272,10 +260,10 @@
     "agent" : "defense",
     "side" : "government",
     "argumentId" : "D5",
-    "text" : "The District Court did weigh K.U.'s pending trial and previous record: it relied on precisely these factors to reduce the offence from aggravated to simple defamation and to keep the sanction low. Being a defendant in one criminal case does not deprive a person of the protection of Article 8 against being publicly linked, without basis, to a further offence; the presumption of innocence also applies to him.",
+    "text" : "The District Court's reasoning was detailed: it analysed the script, footage and diagram, found the information accurate as such, examined intent, K.U.'s public-figure status and the public-interest argument, and reduced the charge from aggravated defamation. An appellate court endorsing a reasoned first-instance judgment need not repeat those reasons, and where domestic courts have balanced the competing rights in conformity with the Court's criteria, strong reasons are required for the Court to substitute its view.",
     "edges" : [ {
       "from" : "D5",
-      "to" : "P6",
+      "to" : "P5",
       "relation" : "attack"
     } ]
   }, {
@@ -284,12 +272,8 @@
     "agent" : "defense",
     "side" : "government",
     "argumentId" : "D6",
-    "text" : "The sanctions were imposed on the editor and his supervisor for their own editorial choices after an adversarial trial in which their public-interest defence was heard and answered. Ordinary day-fines and a modest compensation award, with no imprisonment or ban on journalistic activity, fall at the lowest end of the criminal scale. They are not the kind of sanction the Court has found to have a chilling effect, particularly where the Court of Appeal endorsed reasons already fully stated at first instance.",
+    "text" : "A person's prior convictions and pending trial do not strip him of protection against new, unfounded imputations of distinct criminal conduct; an insinuation that he committed a further offence by hiding assets in the sports centre caused separate harm, which the courts acknowledged in awarding compensation. Moreover, the press, when reporting on pending criminal proceedings, must itself refrain from statements prejudging guilt, as the Court has repeatedly recognised in protecting the fairness of trials and the reputation of accused persons.",
     "edges" : [ {
-      "from" : "D6",
-      "to" : "P3",
-      "relation" : "attack"
-    }, {
       "from" : "D6",
       "to" : "P6",
       "relation" : "attack"
@@ -301,145 +285,145 @@
     "category" : "truth_and_verification",
     "strength" : 0.7,
     "baseScore" : 0.7,
-    "rationale" : "This concerns factual basis and the distinction between reporting a suspicion and asserting guilt. The programme accurately reported a police inquiry into K.U., who was then on trial for concealing assets, so the argument carries real weight under the Court's case-law on reporting official investigations.",
+    "rationale" : "Concerns the factual basis of the insinuation: the police suspicion was genuine and accurately reported, which under the case-law gives a sufficient factual basis for reporting a suspicion. This is a strong point given that the domestic court found nothing false.",
     "strengths" : {
-      "V" : 0.9020747250000001,
-      "NV" : 0.33863125000000005,
-      "P1" : 0.716,
-      "P2" : 0.6487499999999999,
-      "P3" : 0.39,
+      "V" : 0.83394,
+      "NV" : 0.26200000000000007,
+      "P1" : 0.6920000000000001,
+      "P2" : 0.42,
+      "P3" : 0.36,
       "D1" : 0.135,
-      "D2" : 0.10500000000000001,
-      "D3" : 0.4,
+      "D2" : 0.4,
+      "D3" : 0.35,
       "P4" : 0.7
     },
-    "violationStrength" : 0.9020747250000001,
-    "noViolationStrength" : 0.33863125000000005,
+    "violationStrength" : 0.83394,
+    "noViolationStrength" : 0.26200000000000007,
     "leading" : "violation"
   }, {
     "type" : "weigh",
     "round" : 2,
     "argumentId" : "P5",
-    "category" : "truth_and_verification",
-    "strength" : 0.55,
-    "baseScore" : 0.55,
-    "rationale" : "This concerns verification and good faith: the prompt publication of the associate's denial indicates responsible journalism. However, the argument does not fully answer why the funding source was not checked with the associate before the first broadcast.",
+    "category" : "other",
+    "strength" : 0.65,
+    "baseScore" : 0.65,
+    "rationale" : "Concerns the quality of the domestic balancing exercise and the absence of relevant and sufficient reasons, which the Court weighs heavily; the cursory treatment of the public interest is a real deficiency. The argument also touches on chilling effect.",
     "strengths" : {
-      "V" : 0.9070241887500001,
-      "NV" : 0.32130625000000007,
-      "P1" : 0.7622,
-      "P2" : 0.6487499999999999,
-      "P3" : 0.39,
+      "V" : 0.83394,
+      "NV" : 0.0917,
+      "P1" : 0.6920000000000001,
+      "P2" : 0.42,
+      "P3" : 0.36,
       "D1" : 0.135,
-      "D2" : 0.047250000000000014,
-      "D3" : 0.4,
+      "D2" : 0.4,
+      "D3" : 0.1225,
       "P4" : 0.7,
-      "P5" : 0.55
+      "P5" : 0.65
     },
-    "violationStrength" : 0.9070241887500001,
-    "noViolationStrength" : 0.32130625000000007,
+    "violationStrength" : 0.83394,
+    "noViolationStrength" : 0.0917,
     "leading" : "violation"
   }, {
     "type" : "weigh",
     "round" : 2,
     "argumentId" : "P6",
-    "category" : "severity_of_sanction",
-    "strength" : 0.65,
-    "baseScore" : 0.65,
-    "rationale" : "The main thrust is the criminal nature of the conviction and its chilling effect on reporting accurate facts of public concern, which the Court's case-law weighs heavily. The further point about inadequate domestic reasoning is partly undercut by the District Court's explicit consideration of K.U.'s pending trial and record.",
+    "category" : "status_of_person",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "rationale" : "Relies on K.U.'s status as a well-known businessman with prior convictions who was already on trial, which reduces the protection he could expect. The point that the presumption of innocence binds the State rather than the press is broadly correct, though somewhat overstated.",
     "strengths" : {
-      "V" : 0.914082241375,
-      "NV" : 0.11742521875,
-      "P1" : 0.7622,
-      "P2" : 0.6487499999999999,
-      "P3" : 0.559,
+      "V" : 0.8561160000000001,
+      "NV" : 0.046130000000000115,
+      "P1" : 0.6920000000000001,
+      "P2" : 0.588,
+      "P3" : 0.504,
       "D1" : 0.135,
-      "D2" : 0.047250000000000014,
-      "D3" : 0.14,
+      "D2" : 0.16000000000000003,
+      "D3" : 0.04899999999999999,
       "P4" : 0.7,
-      "P5" : 0.55,
-      "P6" : 0.65
+      "P5" : 0.65,
+      "P6" : 0.6
     },
-    "violationStrength" : 0.914082241375,
-    "noViolationStrength" : 0.11742521875,
+    "violationStrength" : 0.8561160000000001,
+    "noViolationStrength" : 0.046130000000000115,
     "leading" : "violation"
   }, {
     "type" : "weigh",
     "round" : 2,
     "argumentId" : "D4",
-    "category" : "content_and_form",
+    "category" : "truth_and_verification",
     "strength" : 0.5,
     "baseScore" : 0.5,
-    "rationale" : "This addresses the presentation of the programme: trial footage, the diagram and the claim that the associate's assets were insufficient arguably adopted the suspicion as the journalists' own. It is relevant but contestable, since the narration itself remained factually accurate.",
+    "rationale" : "Addresses verification and framing: the applicants did not seek K.U.'s side before the first broadcast, and the contrary information was available. This is relevant but contestable, since the programme reported only that the police 'wanted to know'.",
     "strengths" : {
-      "V" : 0.819394108609375,
-      "NV" : 0.17714714062499998,
-      "P1" : 0.66805,
-      "P2" : 0.530625,
-      "P3" : 0.559,
+      "V" : 0.7461180000000001,
+      "NV" : 0.0713649999999999,
+      "P1" : 0.5660000000000001,
+      "P2" : 0.588,
+      "P3" : 0.504,
       "D1" : 0.2925,
-      "D2" : 0.16493749999999996,
-      "D3" : 0.14,
+      "D2" : 0.16000000000000003,
+      "D3" : 0.04899999999999999,
       "P4" : 0.35,
-      "P5" : 0.275,
-      "P6" : 0.65,
+      "P5" : 0.65,
+      "P6" : 0.6,
       "D4" : 0.5
     },
-    "violationStrength" : 0.819394108609375,
-    "noViolationStrength" : 0.17714714062499998,
+    "violationStrength" : 0.7461180000000001,
+    "noViolationStrength" : 0.0713649999999999,
     "leading" : "violation"
   }, {
     "type" : "weigh",
     "round" : 2,
     "argumentId" : "D5",
-    "category" : "status_of_person",
-    "strength" : 0.45,
-    "baseScore" : 0.45,
-    "rationale" : "This concerns how K.U.'s position as a defendant with prior convictions bears on his reputational protection. The point that the court used these factors to mitigate the offence and sanction is factually supported, but it does not engage with whether the conviction was necessary at all.",
+    "category" : "other",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "rationale" : "Defends the adequacy of the domestic reasoning and invokes the 'strong reasons' standard for the Court to substitute its view. It overstates the depth of the public-interest analysis, which was in fact a single sentence.",
     "strengths" : {
-      "V" : 0.8134694701960938,
-      "NV" : 0.2677385541796875,
-      "P1" : 0.66805,
-      "P2" : 0.530625,
-      "P3" : 0.48295,
+      "V" : 0.7461180000000001,
+      "NV" : 0.12437900000000002,
+      "P1" : 0.5660000000000001,
+      "P2" : 0.588,
+      "P3" : 0.504,
       "D1" : 0.2925,
-      "D2" : 0.16493749999999996,
-      "D3" : 0.257,
+      "D2" : 0.16000000000000003,
+      "D3" : 0.08539999999999998,
       "P4" : 0.35,
-      "P5" : 0.275,
-      "P6" : 0.3575,
+      "P5" : 0.39,
+      "P6" : 0.6,
       "D4" : 0.5,
-      "D5" : 0.45
+      "D5" : 0.4
     },
-    "violationStrength" : 0.8134694701960938,
-    "noViolationStrength" : 0.2677385541796875,
+    "violationStrength" : 0.7461180000000001,
+    "noViolationStrength" : 0.12437900000000002,
     "leading" : "violation"
   }, {
     "type" : "weigh",
     "round" : 2,
     "argumentId" : "D6",
-    "category" : "severity_of_sanction",
-    "strength" : 0.35,
-    "baseScore" : 0.35,
-    "rationale" : "The sanction was modest, but the Court has repeatedly held that even light criminal convictions of journalists may have a chilling effect. This limits the argument's weight.",
+    "category" : "status_of_person",
+    "strength" : 0.45,
+    "baseScore" : 0.45,
+    "rationale" : "Correctly notes that prior convictions do not remove all protection and that the press must avoid prejudging guilt. However, the separate harm is modest, as reflected in the courts' refusal to find aggravated defamation.",
     "strengths" : {
-      "V" : 0.7986536965332403,
-      "NV" : 0.3380803660382764,
-      "P1" : 0.66805,
-      "P2" : 0.530625,
-      "P3" : 0.292771375,
+      "V" : 0.7320564,
+      "NV" : 0.16818920000000004,
+      "P1" : 0.5660000000000001,
+      "P2" : 0.5124,
+      "P3" : 0.4392,
       "D1" : 0.2925,
-      "D2" : 0.16493749999999996,
-      "D3" : 0.30705000000000005,
+      "D2" : 0.268,
+      "D3" : 0.143045,
       "P4" : 0.35,
-      "P5" : 0.275,
-      "P6" : 0.23237499999999994,
+      "P5" : 0.39,
+      "P6" : 0.32999999999999996,
       "D4" : 0.5,
-      "D5" : 0.45,
-      "D6" : 0.35
+      "D5" : 0.4,
+      "D6" : 0.45
     },
-    "violationStrength" : 0.7986536965332403,
-    "noViolationStrength" : 0.3380803660382764,
+    "violationStrength" : 0.7320564,
+    "noViolationStrength" : 0.16818920000000004,
     "leading" : "violation"
   }, {
     "type" : "present",
@@ -447,10 +431,14 @@
     "agent" : "prosecutor",
     "side" : "applicant",
     "argumentId" : "P7",
-    "text" : "The statement that the associate's own assets 'would not have been sufficient' was not the journalists' own allegation but an explanation of why the National Bureau of Investigation had sought a tax inspection, which the District Court accepted was not false. The diagram and trial footage merely illustrated the chain of the police inquiry. Presenting an official investigative hypothesis vividly does not convert it into an accusation of guilt, since the choice of reporting technique is for journalists, not courts.",
+    "text" : "The statement that the associate's own assets 'would not have been sufficient' and the police wish to know whether K.U.'s money was used were themselves accurate descriptions of the National Bureau of Investigation's reasons for requesting the inspection, which the District Court found not false. Journalists may rely on official police information without independent verification, and the later insurance-loan contracts show only that the suspicion was answered, not that reporting it was irresponsible at the time.",
     "edges" : [ {
       "from" : "P7",
       "to" : "D4",
+      "relation" : "attack"
+    }, {
+      "from" : "P7",
+      "to" : "NV",
       "relation" : "attack"
     } ]
   }, {
@@ -459,14 +447,18 @@
     "agent" : "prosecutor",
     "side" : "applicant",
     "argumentId" : "P8",
-    "text" : "That the inspection request had lain dormant since 2001 was the very subject of the report: the programme's point was that the funding question was never answered because the tax authorities refused to inspect. Requiring journalists to resolve, before broadcasting, the question that the State's own authorities had obstructed would make reporting on official obstruction impossible and imposes a verification burden beyond what responsible journalism demands.",
+    "text" : "The District Court acknowledged that K.U. was never directly accused of an offence. Liability rested solely on its own subjective reading of the programme's 'overall impression', which is the most contestable basis for criminal punishment of the press. Where a programme expressly frames a matter as an unresolved police question, a court cannot treat that framing as prejudging guilt. Doing so penalises the presentation technique rather than any falsehood.",
     "edges" : [ {
       "from" : "P8",
-      "to" : "D4",
+      "to" : "D1",
       "relation" : "attack"
     }, {
       "from" : "P8",
-      "to" : "D2",
+      "to" : "D6",
+      "relation" : "attack"
+    }, {
+      "from" : "P8",
+      "to" : "NV",
       "relation" : "attack"
     } ]
   }, {
@@ -475,14 +467,14 @@
     "agent" : "prosecutor",
     "side" : "applicant",
     "argumentId" : "P9",
-    "text" : "Reducing the charge from aggravated to simple defamation concerned sentencing, not the Article 10 balance; the District Court never weighed K.U.'s pending trial and record against the public interest in exposing obstruction, dismissing freedom of expression in a single sentence. The presumption of innocence binds State authorities, not the press reporting truthfully on an investigation. Even a modest criminal conviction of journalists for true statements is a serious interference that the Court has repeatedly found capable of a chilling effect.",
+    "text" : "The finding of criminal intent, that the applicants 'must have considered it very likely' the programme contained a false insinuation, was inferred solely from information that surfaced after the broadcast. The Court of Appeal never answered the applicants' specific challenge to that inference. Imposing criminal liability for intentional defamation on such a retrospective basis shows that the domestic reasons were not 'relevant and sufficient' to justify the interference.",
     "edges" : [ {
       "from" : "P9",
-      "to" : "D5",
+      "to" : "D2",
       "relation" : "attack"
     }, {
       "from" : "P9",
-      "to" : "D6",
+      "to" : "D5",
       "relation" : "attack"
     } ]
   }, {
@@ -491,14 +483,10 @@
     "agent" : "defense",
     "side" : "government",
     "argumentId" : "D7",
-    "text" : "The applicants did not confine themselves to reporting the tax authorities' refusal: the opening narration that 'spanners were thrown into the works of the K.U. investigation' and the closing remark that 'since nothing was done, nothing was found out', shown again over K.U.'s photograph, left viewers with the unresolved suggestion that K.U.'s concealed assets lay behind the purchase. Journalistic freedom over presentation is not unlimited. Where the chosen technique itself creates a defamatory imputation against an identified private businessman, it engages the duties and responsibilities under Article 10 § 2.",
+    "text" : "The 'official information' doctrine covers reliance on official reports or public statements; it does not cover a 2001 police query that had gone dormant being recast in 2006 as a live suspicion and edited around footage of K.U.'s ongoing trial. The applicants were held liable not for repeating what the police had said but for their own editorial framing, which the police source did not supply and which carried its own journalistic responsibility.",
     "edges" : [ {
       "from" : "D7",
       "to" : "P7",
-      "relation" : "attack"
-    }, {
-      "from" : "D7",
-      "to" : "P8",
       "relation" : "attack"
     } ]
   }, {
@@ -507,7 +495,7 @@
     "agent" : "defense",
     "side" : "government",
     "argumentId" : "D8",
-    "text" : "The applicants were not required to answer the question that the tax authorities had left open. Responsible journalism required only an elementary step: asking K.U. or his associate before broadcast where the money had come from. That step took a few days and produced contracts showing an insurance-company loan. Reporting on official obstruction remained entirely possible without presenting K.U. as the presumptive source of the funds.",
+    "text" : "Determining the meaning a broadcast conveys to the ordinary viewer is a question of fact best assessed by domestic courts that viewed the material. Here a bench including three lay judges did so and pointed to concrete features: the opening trial footage, the diagram with K.U.'s photograph, and that diagram being shown again at the close of a segment that otherwise concerned other persons. Such a reasoned finding is neither arbitrary nor merely subjective, and the Court does not substitute its own reading.",
     "edges" : [ {
       "from" : "D8",
       "to" : "P8",
@@ -519,7 +507,7 @@
     "agent" : "defense",
     "side" : "government",
     "argumentId" : "D9",
-    "text" : "The District Court's balancing is not confined to one sentence. It expressly addressed the applicants' public-interest defence, K.U.'s status as a public figure and whether linking him was necessary to report the co-operation issue. Where domestic courts have weighed the competing Article 8 and Article 10 interests consistently with the Court's criteria, the Court requires strong reasons to substitute its own view. Moreover, the State's positive obligation to protect a person's reputation applies even where the attack comes from private media.",
+    "text" : "The intent finding did not rest solely on later events: before the rebroadcast, K.U. personally objected, and the second applicant and the editor-in-chief deliberately refused to remove the passage, so at least for the 28 February broadcast the applicants knowingly maintained the contested insinuation. The court's reference to the follow-up material showed only that the business associate's explanation could have been obtained by asking him, which was possible before either broadcast.",
     "edges" : [ {
       "from" : "D9",
       "to" : "P9",
@@ -529,210 +517,210 @@
     "type" : "weigh",
     "round" : 3,
     "argumentId" : "P7",
-    "category" : "content_and_form",
-    "strength" : 0.6,
-    "baseScore" : 0.6,
-    "rationale" : "This concerns the presentation technique. Under Jersild-type case-law the choice of reporting method belongs to journalists, and the contested statement explained the police's reasons for seeking an inspection, which the domestic court accepted was not false. It is a solid reply to D4, though the vivid framing around K.U. remains contestable.",
+    "category" : "truth_and_verification",
+    "strength" : 0.65,
+    "baseScore" : 0.65,
+    "rationale" : "Reliance on accurate description of the police's reasons for the inspection request is a strong verification point; the domestic court found the facts not false, and journalists may generally rely on official information.",
     "strengths" : {
-      "V" : 0.8630949106725221,
-      "NV" : 0.2915751138731758,
-      "P1" : 0.7310080000000001,
-      "P2" : 0.6014999999999999,
-      "P3" : 0.292771375,
-      "D1" : 0.198,
-      "D2" : 0.08623999999999998,
-      "D3" : 0.30705000000000005,
-      "P4" : 0.5599999999999999,
-      "P5" : 0.44000000000000006,
-      "P6" : 0.23237499999999994,
-      "D4" : 0.2,
-      "D5" : 0.45,
-      "D6" : 0.35,
-      "P7" : 0.6
+      "V" : 0.80620866,
+      "NV" : 0.09351417425000003,
+      "P1" : 0.6479,
+      "P2" : 0.5124,
+      "P3" : 0.4392,
+      "D1" : 0.190125,
+      "D2" : 0.268,
+      "D3" : 0.143045,
+      "P4" : 0.5775,
+      "P5" : 0.39,
+      "P6" : 0.32999999999999996,
+      "D4" : 0.175,
+      "D5" : 0.4,
+      "D6" : 0.45,
+      "P7" : 0.65
     },
-    "violationStrength" : 0.8630949106725221,
-    "noViolationStrength" : 0.2915751138731758,
+    "violationStrength" : 0.80620866,
+    "noViolationStrength" : 0.09351417425000003,
     "leading" : "violation"
   }, {
     "type" : "weigh",
     "round" : 3,
     "argumentId" : "P8",
-    "category" : "truth_and_verification",
+    "category" : "content_and_form",
     "strength" : 0.6,
     "baseScore" : 0.6,
-    "rationale" : "This concerns the verification burden. It persuasively argues that journalists reporting official obstruction cannot be required to resolve the very question the authorities left unanswered. It is somewhat weakened because a simple inquiry to the associate was possible.",
+    "rationale" : "Challenges liability based on overall impression and presentation technique rather than falsehood; the Court protects journalists' choice of technique, but insinuation by framing can be legitimately sanctioned.",
     "strengths" : {
-      "V" : 0.8911438158290907,
-      "NV" : 0.2625302426481356,
-      "P1" : 0.7803032320000001,
-      "P2" : 0.6298499999999999,
-      "P3" : 0.292771375,
-      "D1" : 0.16020000000000006,
-      "D2" : 0.024620960000000025,
-      "D3" : 0.30705000000000005,
-      "P4" : 0.6439999999999999,
-      "P5" : 0.506,
-      "P6" : 0.23237499999999994,
-      "D4" : 0.08000000000000002,
-      "D5" : 0.45,
-      "D6" : 0.35,
-      "P7" : 0.6,
+      "V" : 0.8939061936,
+      "NV" : 0.062207341279999995,
+      "P1" : 0.73916,
+      "P2" : 0.5577599999999999,
+      "P3" : 0.47807999999999995,
+      "D1" : 0.07605,
+      "D2" : 0.20320000000000002,
+      "D3" : 0.10845799999999997,
+      "P4" : 0.5775,
+      "P5" : 0.39,
+      "P6" : 0.492,
+      "D4" : 0.175,
+      "D5" : 0.4,
+      "D6" : 0.18,
+      "P7" : 0.65,
       "P8" : 0.6
     },
-    "violationStrength" : 0.8911438158290907,
-    "noViolationStrength" : 0.2625302426481356,
+    "violationStrength" : 0.8939061936,
+    "noViolationStrength" : 0.062207341279999995,
     "leading" : "violation"
   }, {
     "type" : "weigh",
     "round" : 3,
     "argumentId" : "P9",
-    "category" : "other",
-    "strength" : 0.65,
-    "baseScore" : 0.65,
-    "rationale" : "This mainly challenges the adequacy of the domestic Article 10 balancing and adds the chilling effect of any criminal conviction of journalists for true statements. Both points align closely with the Court's case-law; the domestic courts' terse treatment of freedom of expression was a key weakness.",
+    "category" : "truth_and_verification",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "rationale" : "Questions the good-faith and intent finding as retrospective and unanswered on appeal; relevant to the sufficiency of reasons, though partly contestable given K.U.'s pre-rebroadcast objection.",
     "strengths" : {
-      "V" : 0.8976124365394982,
-      "NV" : 0.16634190542074523,
-      "P1" : 0.7803032320000001,
-      "P2" : 0.6298499999999999,
-      "P3" : 0.451860414890625,
-      "D1" : 0.16020000000000006,
-      "D2" : 0.024620960000000025,
-      "D3" : 0.207783625,
-      "P4" : 0.6439999999999999,
-      "P5" : 0.506,
-      "P6" : 0.48054093750000004,
-      "D4" : 0.08000000000000002,
-      "D5" : 0.15749999999999997,
-      "D6" : 0.1225,
-      "P7" : 0.6,
+      "V" : 0.90265163712,
+      "NV" : 0.04654380559220006,
+      "P1" : 0.73916,
+      "P2" : 0.635992,
+      "P3" : 0.545136,
+      "D1" : 0.07605,
+      "D2" : 0.09143999999999997,
+      "D3" : 0.08303260000000001,
+      "P4" : 0.5775,
+      "P5" : 0.533,
+      "P6" : 0.492,
+      "D4" : 0.175,
+      "D5" : 0.18,
+      "D6" : 0.18,
+      "P7" : 0.65,
       "P8" : 0.6,
-      "P9" : 0.65
+      "P9" : 0.55
     },
-    "violationStrength" : 0.8976124365394982,
-    "noViolationStrength" : 0.16634190542074523,
+    "violationStrength" : 0.90265163712,
+    "noViolationStrength" : 0.04654380559220006,
     "leading" : "violation"
   }, {
     "type" : "weigh",
     "round" : 3,
     "argumentId" : "D7",
-    "category" : "content_and_form",
+    "category" : "truth_and_verification",
     "strength" : 0.45,
     "baseScore" : 0.45,
-    "rationale" : "The overall framing could indeed suggest an imputation, so this is a relevant point on presentation. However, it mischaracterises K.U. as a private businessman when the domestic court itself treated him as a public figure, which weakens it.",
+    "rationale" : "Distinguishes reliance on official sources from the journalists' own editorial framing of a dormant 2001 query as a live suspicion; a plausible but somewhat strained limitation of the official-information doctrine.",
     "strengths" : {
-      "V" : 0.8695404582902801,
-      "NV" : 0.18579653906303395,
-      "P1" : 0.750824139236635,
-      "P2" : 0.5957236875,
-      "P3" : 0.451860414890625,
-      "D1" : 0.20570175000000002,
-      "D2" : 0.06146982595420625,
-      "D3" : 0.207783625,
-      "P4" : 0.542885,
-      "P5" : 0.4265525,
-      "P6" : 0.48054093750000004,
-      "D4" : 0.22445000000000004,
-      "D5" : 0.15749999999999997,
-      "D6" : 0.1225,
-      "P7" : 0.32999999999999996,
-      "P8" : 0.32999999999999996,
-      "P9" : 0.65,
+      "V" : 0.8900850845759999,
+      "NV" : 0.05298163699764058,
+      "P1" : 0.724418,
+      "P2" : 0.635992,
+      "P3" : 0.545136,
+      "D1" : 0.09447750000000005,
+      "D2" : 0.09143999999999997,
+      "D3" : 0.08303260000000001,
+      "P4" : 0.4751249999999999,
+      "P5" : 0.533,
+      "P6" : 0.492,
+      "D4" : 0.32125000000000004,
+      "D5" : 0.18,
+      "D6" : 0.18,
+      "P7" : 0.3575,
+      "P8" : 0.6,
+      "P9" : 0.55,
       "D7" : 0.45
     },
-    "violationStrength" : 0.8695404582902801,
-    "noViolationStrength" : 0.18579653906303395,
+    "violationStrength" : 0.8900850845759999,
+    "noViolationStrength" : 0.05298163699764058,
     "leading" : "violation"
   }, {
     "type" : "weigh",
     "round" : 3,
     "argumentId" : "D8",
-    "category" : "truth_and_verification",
+    "category" : "content_and_form",
     "strength" : 0.45,
     "baseScore" : 0.45,
-    "rationale" : "Contacting the person concerned before broadcast is a recognised element of responsible journalism, and it was feasible here. The point carries less weight because the programme reported a true fact about a police suspicion, not an allegation of the journalists' own.",
+    "rationale" : "Defers to the domestic courts' factual reading of the broadcast's meaning based on concrete features; relevant, but the Court reviews whether that reading is acceptable under Article 10 and does not simply defer.",
     "strengths" : {
-      "V" : 0.858786290800857,
-      "NV" : 0.19665985033062178,
-      "P1" : 0.7322633887892219,
-      "P2" : 0.5839708406249999,
-      "P3" : 0.451860414890625,
-      "D1" : 0.22137221250000003,
-      "D2" : 0.08467076401347268,
-      "D3" : 0.207783625,
-      "P4" : 0.50806175,
-      "P5" : 0.399191375,
-      "P6" : 0.48054093750000004,
-      "D4" : 0.2741975,
-      "D5" : 0.15749999999999997,
-      "D6" : 0.1225,
-      "P7" : 0.32999999999999996,
-      "P8" : 0.1815,
-      "P9" : 0.65,
+      "V" : 0.84531014369529,
+      "NV" : 0.0671630979640957,
+      "P1" : 0.67340015,
+      "P2" : 0.6268066,
+      "P3" : 0.5372627999999999,
+      "D1" : 0.15824981250000003,
+      "D2" : 0.10456199999999999,
+      "D3" : 0.09494810499999995,
+      "P4" : 0.4751249999999999,
+      "P5" : 0.533,
+      "P6" : 0.41910000000000003,
+      "D4" : 0.32125000000000004,
+      "D5" : 0.18,
+      "D6" : 0.3015,
+      "P7" : 0.3575,
+      "P8" : 0.32999999999999996,
+      "P9" : 0.55,
       "D7" : 0.45,
       "D8" : 0.45
     },
-    "violationStrength" : 0.858786290800857,
-    "noViolationStrength" : 0.19665985033062178,
+    "violationStrength" : 0.84531014369529,
+    "noViolationStrength" : 0.0671630979640957,
     "leading" : "violation"
   }, {
     "type" : "weigh",
     "round" : 3,
     "argumentId" : "D9",
-    "category" : "other",
-    "strength" : 0.4,
-    "baseScore" : 0.4,
-    "rationale" : "This invokes deference to domestic balancing and the State's positive obligations under Article 8. But the District Court's actual weighing of the Article 10 criteria was cursory, and the Court of Appeal added no reasons, so the deference argument is only moderately persuasive.",
+    "category" : "truth_and_verification",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "rationale" : "Points to the refusal to remove the passage after K.U.'s objection as evidence of knowing maintenance; this partly rebuts the retrospectivity claim, though the applicants did add K.U.'s associate's explanation.",
     "strengths" : {
-      "V" : 0.8549277961040815,
-      "NV" : 0.23830097900016717,
-      "P1" : 0.7322633887892219,
-      "P2" : 0.5839708406249999,
-      "P3" : 0.382579060381375,
-      "D1" : 0.22137221250000003,
-      "D2" : 0.08467076401347268,
-      "D3" : 0.25164250499999996,
-      "P4" : 0.50806175,
-      "P5" : 0.399191375,
-      "P6" : 0.37089373750000004,
-      "D4" : 0.2741975,
-      "D5" : 0.27449999999999997,
-      "D6" : 0.2135,
-      "P7" : 0.32999999999999996,
-      "P8" : 0.1815,
-      "P9" : 0.39,
+      "V" : 0.8390493225507449,
+      "NV" : 0.080167243740908,
+      "P1" : 0.67340015,
+      "P2" : 0.5820773,
+      "P3" : 0.4989234,
+      "D1" : 0.15824981250000003,
+      "D2" : 0.16846099999999997,
+      "D3" : 0.10948512749999997,
+      "P4" : 0.4751249999999999,
+      "P5" : 0.4615,
+      "P6" : 0.41910000000000003,
+      "D4" : 0.32125000000000004,
+      "D5" : 0.29000000000000004,
+      "D6" : 0.3015,
+      "P7" : 0.3575,
+      "P8" : 0.32999999999999996,
+      "P9" : 0.275,
       "D7" : 0.45,
       "D8" : 0.45,
-      "D9" : 0.4
+      "D9" : 0.5
     },
-    "violationStrength" : 0.8549277961040815,
-    "noViolationStrength" : 0.23830097900016717,
+    "violationStrength" : 0.8390493225507449,
+    "noViolationStrength" : 0.080167243740908,
     "leading" : "violation"
   }, {
     "type" : "verdict",
-    "violationStrength" : 0.8549277961040815,
-    "noViolationStrength" : 0.23830097900016717,
+    "violationStrength" : 0.8390493225507449,
+    "noViolationStrength" : 0.080167243740908,
     "strengths" : {
-      "V" : 0.8549277961040815,
-      "NV" : 0.23830097900016717,
-      "P1" : 0.7322633887892219,
-      "P2" : 0.5839708406249999,
-      "P3" : 0.382579060381375,
-      "D1" : 0.22137221250000003,
-      "D2" : 0.08467076401347268,
-      "D3" : 0.25164250499999996,
-      "P4" : 0.50806175,
-      "P5" : 0.399191375,
-      "P6" : 0.37089373750000004,
-      "D4" : 0.2741975,
-      "D5" : 0.27449999999999997,
-      "D6" : 0.2135,
-      "P7" : 0.32999999999999996,
-      "P8" : 0.1815,
-      "P9" : 0.39,
+      "V" : 0.8390493225507449,
+      "NV" : 0.080167243740908,
+      "P1" : 0.67340015,
+      "P2" : 0.5820773,
+      "P3" : 0.4989234,
+      "D1" : 0.15824981250000003,
+      "D2" : 0.16846099999999997,
+      "D3" : 0.10948512749999997,
+      "P4" : 0.4751249999999999,
+      "P5" : 0.4615,
+      "P6" : 0.41910000000000003,
+      "D4" : 0.32125000000000004,
+      "D5" : 0.29000000000000004,
+      "D6" : 0.3015,
+      "P7" : 0.3575,
+      "P8" : 0.32999999999999996,
+      "P9" : 0.275,
       "D7" : 0.45,
       "D8" : 0.45,
-      "D9" : 0.4
+      "D9" : 0.5
     },
     "predicted" : "violation",
     "actual" : "violation",
@@ -740,20 +728,20 @@
     "alternatives" : {
       "df-quad" : {
         "name" : "DF-QuAD",
-        "violationStrength" : 0.8549277961040815,
-        "noViolationStrength" : 0.23830097900016717,
+        "violationStrength" : 0.8390493225507449,
+        "noViolationStrength" : 0.080167243740908,
         "leading" : "violation"
       },
       "quad" : {
         "name" : "QuAD",
-        "violationStrength" : 0.6774638980520408,
-        "noViolationStrength" : 0.36915048950008356,
+        "violationStrength" : 0.6695246612753725,
+        "noViolationStrength" : 0.290083621870454,
         "leading" : "violation"
       },
       "euler" : {
         "name" : "Euler-based",
-        "violationStrength" : 0.802392750441268,
-        "noViolationStrength" : 0.3346563357355564,
+        "violationStrength" : 0.6888634996330877,
+        "noViolationStrength" : 0.27117341041279386,
         "leading" : "violation"
       }
     }
@@ -762,7 +750,7 @@
     "round" : 1,
     "argumentId" : "P1",
     "side" : "applicant",
-    "text" : "The programme addressed a matter of serious public interest, namely the failure of the tax authorities to co-operate with the police in Finland's largest money-laundering investigation, so the margin of appreciation was narrow and any restriction required the most careful scrutiny. Because the obstruction occurred in the investigation of K.U.'s own case, he could not be omitted without emptying the report of its substance.",
+    "text" : "The programme addressed a matter of serious public interest, namely the failure of tax authorities to co-operate with the police in a major economic-crime investigation, and the domestic courts themselves found that none of the information broadcast was false. Under the Court's case-law, the margin of appreciation is narrow for journalism on such matters, and criminal liability for factually accurate reporting requires particularly compelling reasons, which were absent here.",
     "edges" : [ {
       "from" : "P1",
       "to" : "V",
@@ -774,12 +762,8 @@
     "round" : 1,
     "argumentId" : "P2",
     "side" : "applicant",
-    "text" : "The domestic courts expressly found that nothing in the programme was false, and that K.U. was never directly accused of any offence. The applicants were nonetheless convicted on the basis of an 'impression' derived from footage and a diagram. Punishing journalists for accurately reporting that the police were investigating whether a well-known businessman, then on trial for concealing assets, had financed a purchase confuses factual reporting of a suspicion with an assertion of guilt.",
+    "text" : "The District Court's assertion that the subject could have been reported without connecting K.U. disregards that the refused tax inspection arose in the very investigation into K.U.'s affairs. It is not for national courts to substitute their own views for those of the press as to what reporting technique to adopt, and mentioning K.U., a well-known businessman with prior convictions who was then on trial, was inherent to an accurate account.",
     "edges" : [ {
-      "from" : "P2",
-      "to" : "V",
-      "relation" : "support"
-    }, {
       "from" : "P2",
       "to" : "NV",
       "relation" : "attack"
@@ -790,15 +774,11 @@
     "round" : 1,
     "argumentId" : "P3",
     "side" : "applicant",
-    "text" : "The applicants were criminally convicted and ordered to pay damages, even though K.U. was a public figure with previous convictions for economic crime. In addition, the rebroadcast and the follow-up programme gave his associate's version, which satisfies the requirements of responsible journalism. A criminal sanction of this kind has a chilling effect on the press's watchdog role and is disproportionate, particularly as the Court of Appeal gave no reasons of its own.",
+    "text" : "The applicants acted in good faith and responsibly: the programme accurately stated that the police merely 'wanted to know' whether K.U.'s money was used. On learning of K.U.'s objection they added his business partner's explanation to the very next broadcast and aired a follow-up a week later, so criminal convictions, day-fines and damages were disproportionate and liable to chill public-interest journalism.",
     "edges" : [ {
       "from" : "P3",
       "to" : "V",
       "relation" : "support"
-    }, {
-      "from" : "P3",
-      "to" : "NV",
-      "relation" : "attack"
     } ],
     "reuse" : false,
     "duplicateOf" : null
@@ -806,10 +786,10 @@
     "round" : 1,
     "argumentId" : "D1",
     "side" : "government",
-    "text" : "Under the Court's case-law, defamatory content may be conveyed by insinuation and by the overall presentation, not only by literal statements. Here the District Court found that the trial footage, the diagram with K.U.'s photograph and the narration together suggested that he had committed a further offence by hiding assets in the sports centre. The accuracy of isolated facts does not cure a misleading overall impression, and the applicants had no factual basis for that impression.",
+    "text" : "Accuracy of individual statements does not exhaust the journalist's duties: the Court accepts that a defamatory impression may arise from the overall presentation, juxtaposition of footage and insinuation, not only from explicit assertions. The District Court found that opening with footage from K.U.'s trial and repeatedly showing his photograph in a diagram created the false impression that he had committed an offence by using concealed assets to buy the sports centre, an insinuation of a serious crime that lacked any sufficient factual basis.",
     "edges" : [ {
       "from" : "D1",
-      "to" : "P2",
+      "to" : "P1",
       "relation" : "attack"
     }, {
       "from" : "D1",
@@ -822,15 +802,15 @@
     "round" : 1,
     "argumentId" : "D2",
     "side" : "government",
-    "text" : "The Government accepts that co-operation between the police and the tax authorities was a matter of public interest. However, the domestic court reasonably found that reporting it did not require building the programme around K.U. and portraying him as having financed the purchase. The protection of journalism is conditional on acting in good faith and on an accurate factual basis, and the applicants failed to verify information that was readily available, as their own later addition and follow-up programme showed.",
+    "text" : "The applicants were not convicted for mentioning K.U. but for structuring the programme around him, so that it implied his guilt of an offence, when the subject of the programme was inter-authority co-operation. The rebroadcast addition was made only after K.U. objected, the applicants refused his request to remove the passage, and the domestic court found that information disproving the insinuation could have been verified beforehand, which falls short of the responsible journalism required by Article 10 § 2.",
     "edges" : [ {
       "from" : "D2",
-      "to" : "P1",
+      "to" : "P2",
       "relation" : "attack"
     }, {
       "from" : "D2",
-      "to" : "NV",
-      "relation" : "support"
+      "to" : "P3",
+      "relation" : "attack"
     } ],
     "reuse" : false,
     "duplicateOf" : null
@@ -838,12 +818,8 @@
     "round" : 1,
     "argumentId" : "D3",
     "side" : "government",
-    "text" : "The sanction was modest: the courts rejected the charge of aggravated defamation, imposed 30 day-fines and awarded only EUR 1,800 in damages. The applicants knowingly refused K.U.'s request before the rebroadcast, and the brief closing addition did not dispel the insinuation. By adopting the District Court's detailed reasoning, which expressly weighed freedom of expression and K.U.'s public status, the Court of Appeal provided relevant and sufficient reasons within the State's margin of appreciation.",
+    "text" : "The interference was prescribed by Chapter 24, section 9 of the Penal Code and pursued the protection of K.U.'s reputation, a right protected by Article 8, including the presumption of innocence of a person then on trial. The courts at three levels balanced the competing interests, declined to find aggravated defamation, and imposed only modest day-fines and EUR 1,800 in compensation, a proportionate response well within the State's margin of appreciation.",
     "edges" : [ {
-      "from" : "D3",
-      "to" : "P3",
-      "relation" : "attack"
-    }, {
       "from" : "D3",
       "to" : "NV",
       "relation" : "support"
@@ -854,14 +830,14 @@
     "round" : 2,
     "argumentId" : "P4",
     "side" : "applicant",
-    "text" : "The insinuation found by the District Court was not one the programme made: it reported, accurately, that the police wanted to know whether K.U.'s money had been used, which is a statement that a suspicion existed and was being investigated, not that it was well-founded. A value-laden 'impression' of guilt cannot require proof of the underlying suspicion when the journalists' factual statement, that the police were investigating it, was admittedly true, and K.U.'s trial for concealing assets gave a sufficient factual basis for reporting that line of inquiry.",
+    "text" : "The alleged insinuation was not unfounded: the programme accurately reported that the National Bureau of Investigation itself suspected K.U.'s money had funded the sports centre, and a journalist reporting a genuine police suspicion is not required to prove that suspicion true. The impression that K.U. was under suspicion therefore had a sufficient factual basis in the official investigation, and the domestic courts merely asserted otherwise without identifying any statement exceeding what the police had actually suspected.",
     "edges" : [ {
       "from" : "P4",
       "to" : "D1",
       "relation" : "attack"
     }, {
       "from" : "P4",
-      "to" : "D2",
+      "to" : "NV",
       "relation" : "attack"
     } ],
     "reuse" : false,
@@ -870,10 +846,14 @@
     "round" : 2,
     "argumentId" : "P5",
     "side" : "applicant",
-    "text" : "The later addition and follow-up programme do not show a failure to verify; they show that the applicants promptly published K.U.'s associate's denial and documents once these were offered. The associate's assertion that the money came from an insurance loan did not make the police suspicion false at the time of broadcast, and under the Court's case-law journalists reporting on an official investigation are not required to establish the truth of the suspicion before reporting that it exists.",
+    "text" : "The domestic courts did not perform the balancing Article 10 requires: the District Court dismissed the public-interest dimension in a single sentence, and the Court of Appeal upheld the judgment without reasons despite specific appeal grounds on accuracy and public interest. Without relevant and sufficient reasons the State cannot rely on its margin of appreciation, and a criminal conviction remains a serious sanction with a chilling effect, however modest the fine.",
     "edges" : [ {
       "from" : "P5",
-      "to" : "D2",
+      "to" : "D3",
+      "relation" : "attack"
+    }, {
+      "from" : "P5",
+      "to" : "NV",
       "relation" : "attack"
     } ],
     "reuse" : false,
@@ -882,14 +862,14 @@
     "round" : 2,
     "argumentId" : "P6",
     "side" : "applicant",
-    "text" : "What matters is not only the amount but the criminal nature of the conviction for reporting accurate facts on a matter of serious public concern; a criminal record and joint liability for damages and costs are liable to deter journalists from investigating official obstruction. Moreover, the domestic courts never examined how K.U.'s own pending trial for the very conduct alluded to and his prior convictions diminished his reputational interest. Nor did they explain why naming the subject of the obstructed investigation exceeded journalistic freedom, so their reasons were not relevant and sufficient.",
+    "text" : "K.U.'s legitimate expectation of protection was limited: he was a well-known businessman with previous convictions for economic offences, already publicly on trial for concealing assets from creditors, so the programme added little to the reputational harm, as the District Court itself recognised in refusing to find the defamation aggravated. The presumption of innocence binds State authorities, not the press reporting truthfully on an ongoing investigation.",
     "edges" : [ {
       "from" : "P6",
-      "to" : "D3",
+      "to" : "D2",
       "relation" : "attack"
     }, {
       "from" : "P6",
-      "to" : "NV",
+      "to" : "D3",
       "relation" : "attack"
     } ],
     "reuse" : false,
@@ -898,14 +878,10 @@
     "round" : 2,
     "argumentId" : "D4",
     "side" : "government",
-    "text" : "The programme did not merely report that a police inquiry existed: it stated as fact that K.U.'s associate's own assets 'would not have been sufficient', opened with footage of K.U.'s trial for concealing assets and twice displayed a diagram running from K.U. to the sports centre. Journalists who choose such a presentation adopt the suspicion as their own, and they cannot rely on the police inquiry as a factual basis when the inquiry had been dormant since 2001 and the funding source could have been checked with the associate before broadcast.",
+    "text" : "The programme did not merely report a police suspicion: framed by footage of K.U.'s trial for concealing assets and the statement that his associate's own funds 'would not have been sufficient', it implied as established that concealed assets had been funnelled into the sports centre. The applicants never sought K.U.'s or his associate's version before the first broadcast, although contracts showing an insurance-company loan were readily available, as the follow-up programme demonstrated; reporting a suspicion responsibly requires such verification when a serious offence is imputed to a named individual.",
     "edges" : [ {
       "from" : "D4",
       "to" : "P4",
-      "relation" : "attack"
-    }, {
-      "from" : "D4",
-      "to" : "P5",
       "relation" : "attack"
     } ],
     "reuse" : false,
@@ -914,10 +890,10 @@
     "round" : 2,
     "argumentId" : "D5",
     "side" : "government",
-    "text" : "The District Court did weigh K.U.'s pending trial and previous record: it relied on precisely these factors to reduce the offence from aggravated to simple defamation and to keep the sanction low. Being a defendant in one criminal case does not deprive a person of the protection of Article 8 against being publicly linked, without basis, to a further offence; the presumption of innocence also applies to him.",
+    "text" : "The District Court's reasoning was detailed: it analysed the script, footage and diagram, found the information accurate as such, examined intent, K.U.'s public-figure status and the public-interest argument, and reduced the charge from aggravated defamation. An appellate court endorsing a reasoned first-instance judgment need not repeat those reasons, and where domestic courts have balanced the competing rights in conformity with the Court's criteria, strong reasons are required for the Court to substitute its view.",
     "edges" : [ {
       "from" : "D5",
-      "to" : "P6",
+      "to" : "P5",
       "relation" : "attack"
     } ],
     "reuse" : false,
@@ -926,12 +902,8 @@
     "round" : 2,
     "argumentId" : "D6",
     "side" : "government",
-    "text" : "The sanctions were imposed on the editor and his supervisor for their own editorial choices after an adversarial trial in which their public-interest defence was heard and answered. Ordinary day-fines and a modest compensation award, with no imprisonment or ban on journalistic activity, fall at the lowest end of the criminal scale. They are not the kind of sanction the Court has found to have a chilling effect, particularly where the Court of Appeal endorsed reasons already fully stated at first instance.",
+    "text" : "A person's prior convictions and pending trial do not strip him of protection against new, unfounded imputations of distinct criminal conduct; an insinuation that he committed a further offence by hiding assets in the sports centre caused separate harm, which the courts acknowledged in awarding compensation. Moreover, the press, when reporting on pending criminal proceedings, must itself refrain from statements prejudging guilt, as the Court has repeatedly recognised in protecting the fairness of trials and the reputation of accused persons.",
     "edges" : [ {
-      "from" : "D6",
-      "to" : "P3",
-      "relation" : "attack"
-    }, {
       "from" : "D6",
       "to" : "P6",
       "relation" : "attack"
@@ -942,10 +914,14 @@
     "round" : 3,
     "argumentId" : "P7",
     "side" : "applicant",
-    "text" : "The statement that the associate's own assets 'would not have been sufficient' was not the journalists' own allegation but an explanation of why the National Bureau of Investigation had sought a tax inspection, which the District Court accepted was not false. The diagram and trial footage merely illustrated the chain of the police inquiry. Presenting an official investigative hypothesis vividly does not convert it into an accusation of guilt, since the choice of reporting technique is for journalists, not courts.",
+    "text" : "The statement that the associate's own assets 'would not have been sufficient' and the police wish to know whether K.U.'s money was used were themselves accurate descriptions of the National Bureau of Investigation's reasons for requesting the inspection, which the District Court found not false. Journalists may rely on official police information without independent verification, and the later insurance-loan contracts show only that the suspicion was answered, not that reporting it was irresponsible at the time.",
     "edges" : [ {
       "from" : "P7",
       "to" : "D4",
+      "relation" : "attack"
+    }, {
+      "from" : "P7",
+      "to" : "NV",
       "relation" : "attack"
     } ],
     "reuse" : false,
@@ -954,14 +930,18 @@
     "round" : 3,
     "argumentId" : "P8",
     "side" : "applicant",
-    "text" : "That the inspection request had lain dormant since 2001 was the very subject of the report: the programme's point was that the funding question was never answered because the tax authorities refused to inspect. Requiring journalists to resolve, before broadcasting, the question that the State's own authorities had obstructed would make reporting on official obstruction impossible and imposes a verification burden beyond what responsible journalism demands.",
+    "text" : "The District Court acknowledged that K.U. was never directly accused of an offence. Liability rested solely on its own subjective reading of the programme's 'overall impression', which is the most contestable basis for criminal punishment of the press. Where a programme expressly frames a matter as an unresolved police question, a court cannot treat that framing as prejudging guilt. Doing so penalises the presentation technique rather than any falsehood.",
     "edges" : [ {
       "from" : "P8",
-      "to" : "D4",
+      "to" : "D1",
       "relation" : "attack"
     }, {
       "from" : "P8",
-      "to" : "D2",
+      "to" : "D6",
+      "relation" : "attack"
+    }, {
+      "from" : "P8",
+      "to" : "NV",
       "relation" : "attack"
     } ],
     "reuse" : false,
@@ -970,14 +950,14 @@
     "round" : 3,
     "argumentId" : "P9",
     "side" : "applicant",
-    "text" : "Reducing the charge from aggravated to simple defamation concerned sentencing, not the Article 10 balance; the District Court never weighed K.U.'s pending trial and record against the public interest in exposing obstruction, dismissing freedom of expression in a single sentence. The presumption of innocence binds State authorities, not the press reporting truthfully on an investigation. Even a modest criminal conviction of journalists for true statements is a serious interference that the Court has repeatedly found capable of a chilling effect.",
+    "text" : "The finding of criminal intent, that the applicants 'must have considered it very likely' the programme contained a false insinuation, was inferred solely from information that surfaced after the broadcast. The Court of Appeal never answered the applicants' specific challenge to that inference. Imposing criminal liability for intentional defamation on such a retrospective basis shows that the domestic reasons were not 'relevant and sufficient' to justify the interference.",
     "edges" : [ {
       "from" : "P9",
-      "to" : "D5",
+      "to" : "D2",
       "relation" : "attack"
     }, {
       "from" : "P9",
-      "to" : "D6",
+      "to" : "D5",
       "relation" : "attack"
     } ],
     "reuse" : false,
@@ -986,14 +966,10 @@
     "round" : 3,
     "argumentId" : "D7",
     "side" : "government",
-    "text" : "The applicants did not confine themselves to reporting the tax authorities' refusal: the opening narration that 'spanners were thrown into the works of the K.U. investigation' and the closing remark that 'since nothing was done, nothing was found out', shown again over K.U.'s photograph, left viewers with the unresolved suggestion that K.U.'s concealed assets lay behind the purchase. Journalistic freedom over presentation is not unlimited. Where the chosen technique itself creates a defamatory imputation against an identified private businessman, it engages the duties and responsibilities under Article 10 § 2.",
+    "text" : "The 'official information' doctrine covers reliance on official reports or public statements; it does not cover a 2001 police query that had gone dormant being recast in 2006 as a live suspicion and edited around footage of K.U.'s ongoing trial. The applicants were held liable not for repeating what the police had said but for their own editorial framing, which the police source did not supply and which carried its own journalistic responsibility.",
     "edges" : [ {
       "from" : "D7",
       "to" : "P7",
-      "relation" : "attack"
-    }, {
-      "from" : "D7",
-      "to" : "P8",
       "relation" : "attack"
     } ],
     "reuse" : false,
@@ -1002,7 +978,7 @@
     "round" : 3,
     "argumentId" : "D8",
     "side" : "government",
-    "text" : "The applicants were not required to answer the question that the tax authorities had left open. Responsible journalism required only an elementary step: asking K.U. or his associate before broadcast where the money had come from. That step took a few days and produced contracts showing an insurance-company loan. Reporting on official obstruction remained entirely possible without presenting K.U. as the presumptive source of the funds.",
+    "text" : "Determining the meaning a broadcast conveys to the ordinary viewer is a question of fact best assessed by domestic courts that viewed the material. Here a bench including three lay judges did so and pointed to concrete features: the opening trial footage, the diagram with K.U.'s photograph, and that diagram being shown again at the close of a segment that otherwise concerned other persons. Such a reasoned finding is neither arbitrary nor merely subjective, and the Court does not substitute its own reading.",
     "edges" : [ {
       "from" : "D8",
       "to" : "P8",
@@ -1014,7 +990,7 @@
     "round" : 3,
     "argumentId" : "D9",
     "side" : "government",
-    "text" : "The District Court's balancing is not confined to one sentence. It expressly addressed the applicants' public-interest defence, K.U.'s status as a public figure and whether linking him was necessary to report the co-operation issue. Where domestic courts have weighed the competing Article 8 and Article 10 interests consistently with the Court's criteria, the Court requires strong reasons to substitute its own view. Moreover, the State's positive obligation to protect a person's reputation applies even where the attack comes from private media.",
+    "text" : "The intent finding did not rest solely on later events: before the rebroadcast, K.U. personally objected, and the second applicant and the editor-in-chief deliberately refused to remove the passage, so at least for the 28 February broadcast the applicants knowingly maintained the contested insinuation. The court's reference to the follow-up material showed only that the business associate's explanation could have been obtained by asking him, which was possible before either broadcast.",
     "edges" : [ {
       "from" : "D9",
       "to" : "P9",
@@ -1026,227 +1002,227 @@
   "timeline" : [ {
     "round" : 1,
     "arguments" : 6,
-    "violationStrength" : 0.6889900000000001,
-    "noViolationStrength" : 0.4841875,
+    "violationStrength" : 0.5958,
+    "noViolationStrength" : 0.46499999999999997,
     "leading" : "violation"
   }, {
     "round" : 2,
     "arguments" : 12,
-    "violationStrength" : 0.7986536965332403,
-    "noViolationStrength" : 0.3380803660382764,
+    "violationStrength" : 0.7320564,
+    "noViolationStrength" : 0.16818920000000004,
     "leading" : "violation"
   }, {
     "round" : 3,
     "arguments" : 18,
-    "violationStrength" : 0.8549277961040815,
-    "noViolationStrength" : 0.23830097900016717,
+    "violationStrength" : 0.8390493225507449,
+    "noViolationStrength" : 0.080167243740908,
     "leading" : "violation"
   } ],
   "assessment" : [ {
     "argument" : {
       "id" : "P1",
       "side" : "applicant",
-      "text" : "The programme addressed a matter of serious public interest, namely the failure of the tax authorities to co-operate with the police in Finland's largest money-laundering investigation, so the margin of appreciation was narrow and any restriction required the most careful scrutiny. Because the obstruction occurred in the investigation of K.U.'s own case, he could not be omitted without emptying the report of its substance."
+      "text" : "The programme addressed a matter of serious public interest, namely the failure of tax authorities to co-operate with the police in a major economic-crime investigation, and the domestic courts themselves found that none of the information broadcast was false. Under the Court's case-law, the margin of appreciation is narrow for journalism on such matters, and criminal liability for factually accurate reporting requires particularly compelling reasons, which were absent here."
     },
     "category" : "PUBLIC_INTEREST",
     "strength" : 0.8,
-    "rationale" : "The programme concerned co-operation failures between authorities in a major economic crime investigation, a matter of serious public interest. Since the obstruction arose in K.U.'s own case, his mention was inherent to the story. This is strong under the case-law.",
+    "rationale" : "The programme dealt with inter-authority co-operation in a major economic-crime investigation, a matter of clear public interest. The domestic courts also accepted that the facts were accurate, so under the case-law the margin is narrow and criminal liability needs compelling reasons.",
     "duplicateOf" : null
   }, {
     "argument" : {
       "id" : "P2",
       "side" : "applicant",
-      "text" : "The domestic courts expressly found that nothing in the programme was false, and that K.U. was never directly accused of any offence. The applicants were nonetheless convicted on the basis of an 'impression' derived from footage and a diagram. Punishing journalists for accurately reporting that the police were investigating whether a well-known businessman, then on trial for concealing assets, had financed a purchase confuses factual reporting of a suspicion with an assertion of guilt."
+      "text" : "The District Court's assertion that the subject could have been reported without connecting K.U. disregards that the refused tax inspection arose in the very investigation into K.U.'s affairs. It is not for national courts to substitute their own views for those of the press as to what reporting technique to adopt, and mentioning K.U., a well-known businessman with prior convictions who was then on trial, was inherent to an accurate account."
     },
-    "category" : "TRUTH_AND_VERIFICATION",
-    "strength" : 0.75,
-    "rationale" : "The domestic courts admitted that no information was false and that K.U. was not directly accused. Convicting on the basis of an 'impression' created by accurately reporting a police inquiry carries significant weight.",
+    "category" : "CONTENT_AND_FORM",
+    "strength" : 0.7,
+    "rationale" : "Choice of reporting technique belongs to journalists, and the refused inspection arose in K.U.'s own investigation, so linking him was inherent to the story. K.U.'s public-figure status and pending trial strengthen this point.",
     "duplicateOf" : null
   }, {
     "argument" : {
       "id" : "P3",
       "side" : "applicant",
-      "text" : "The applicants were criminally convicted and ordered to pay damages, even though K.U. was a public figure with previous convictions for economic crime. In addition, the rebroadcast and the follow-up programme gave his associate's version, which satisfies the requirements of responsible journalism. A criminal sanction of this kind has a chilling effect on the press's watchdog role and is disproportionate, particularly as the Court of Appeal gave no reasons of its own."
+      "text" : "The applicants acted in good faith and responsibly: the programme accurately stated that the police merely 'wanted to know' whether K.U.'s money was used. On learning of K.U.'s objection they added his business partner's explanation to the very next broadcast and aired a follow-up a week later, so criminal convictions, day-fines and damages were disproportionate and liable to chill public-interest journalism."
     },
-    "category" : "SEVERITY_OF_SANCTION",
-    "strength" : 0.65,
-    "rationale" : "A criminal conviction has a chilling effect, especially regarding a public figure with prior convictions, and the associate's version was aired. The point about the Court of Appeal's lack of reasons adds weight. The argument is relevant, though the sanction itself was moderate.",
+    "category" : "TRUTH_AND_VERIFICATION",
+    "strength" : 0.6,
+    "rationale" : "The programme accurately reported the police's question, and the swift addition and follow-up programme show good faith and responsible conduct. The argument also adds a legitimate chilling-effect concern about criminal sanctions.",
     "duplicateOf" : null
   }, {
     "argument" : {
       "id" : "D1",
       "side" : "government",
-      "text" : "Under the Court's case-law, defamatory content may be conveyed by insinuation and by the overall presentation, not only by literal statements. Here the District Court found that the trial footage, the diagram with K.U.'s photograph and the narration together suggested that he had committed a further offence by hiding assets in the sports centre. The accuracy of isolated facts does not cure a misleading overall impression, and the applicants had no factual basis for that impression."
+      "text" : "Accuracy of individual statements does not exhaust the journalist's duties: the Court accepts that a defamatory impression may arise from the overall presentation, juxtaposition of footage and insinuation, not only from explicit assertions. The District Court found that opening with footage from K.U.'s trial and repeatedly showing his photograph in a diagram created the false impression that he had committed an offence by using concealed assets to buy the sports centre, an insinuation of a serious crime that lacked any sufficient factual basis."
     },
-    "category" : "TRUTH_AND_VERIFICATION",
+    "category" : "CONTENT_AND_FORM",
     "strength" : 0.45,
-    "rationale" : "Insinuation through overall presentation can be defamatory. However, the impression here rested on a true fact: the police were in fact investigating the source of the funds. The claim of no factual basis is therefore contestable.",
+    "rationale" : "A defamatory impression can arise from presentation and juxtaposition, which gives this argument some weight. However, the domestic finding of insinuation rests on the overall impression rather than on any false fact, and it insufficiently accounts for the public-interest context.",
     "duplicateOf" : null
   }, {
     "argument" : {
       "id" : "D2",
       "side" : "government",
-      "text" : "The Government accepts that co-operation between the police and the tax authorities was a matter of public interest. However, the domestic court reasonably found that reporting it did not require building the programme around K.U. and portraying him as having financed the purchase. The protection of journalism is conditional on acting in good faith and on an accurate factual basis, and the applicants failed to verify information that was readily available, as their own later addition and follow-up programme showed."
+      "text" : "The applicants were not convicted for mentioning K.U. but for structuring the programme around him, so that it implied his guilt of an offence, when the subject of the programme was inter-authority co-operation. The rebroadcast addition was made only after K.U. objected, the applicants refused his request to remove the passage, and the domestic court found that information disproving the insinuation could have been verified beforehand, which falls short of the responsible journalism required by Article 10 § 2."
     },
-    "category" : "PUBLIC_INTEREST",
-    "strength" : 0.35,
-    "rationale" : "The argument concedes public interest but claims K.U. was unnecessary to the story. That position is weak, because the obstruction concerned his very investigation. The verification point is partly relevant.",
+    "category" : "TRUTH_AND_VERIFICATION",
+    "strength" : 0.4,
+    "rationale" : "The criticism that the applicants failed to verify beforehand and refused removal is relevant. It is weakened, though, because the programme only reported a police query and K.U.'s side was promptly aired.",
     "duplicateOf" : null
   }, {
     "argument" : {
       "id" : "D3",
       "side" : "government",
-      "text" : "The sanction was modest: the courts rejected the charge of aggravated defamation, imposed 30 day-fines and awarded only EUR 1,800 in damages. The applicants knowingly refused K.U.'s request before the rebroadcast, and the brief closing addition did not dispel the insinuation. By adopting the District Court's detailed reasoning, which expressly weighed freedom of expression and K.U.'s public status, the Court of Appeal provided relevant and sufficient reasons within the State's margin of appreciation."
+      "text" : "The interference was prescribed by Chapter 24, section 9 of the Penal Code and pursued the protection of K.U.'s reputation, a right protected by Article 8, including the presumption of innocence of a person then on trial. The courts at three levels balanced the competing interests, declined to find aggravated defamation, and imposed only modest day-fines and EUR 1,800 in compensation, a proportionate response well within the State's margin of appreciation."
     },
     "category" : "SEVERITY_OF_SANCTION",
-    "strength" : 0.4,
-    "rationale" : "The sanction was relatively modest and the charge was downgraded. Yet any criminal conviction of journalists has a chilling effect. The domestic balancing was cursory, and the Court of Appeal gave no reasons of its own.",
+    "strength" : 0.35,
+    "rationale" : "Lawfulness and legitimate aim are uncontested, and the sanctions were modest. Nonetheless, a criminal conviction for journalism on a public-interest matter carries a chilling effect, and the brief domestic reasoning limits deference.",
     "duplicateOf" : null
   }, {
     "argument" : {
       "id" : "P4",
       "side" : "applicant",
-      "text" : "The insinuation found by the District Court was not one the programme made: it reported, accurately, that the police wanted to know whether K.U.'s money had been used, which is a statement that a suspicion existed and was being investigated, not that it was well-founded. A value-laden 'impression' of guilt cannot require proof of the underlying suspicion when the journalists' factual statement, that the police were investigating it, was admittedly true, and K.U.'s trial for concealing assets gave a sufficient factual basis for reporting that line of inquiry."
+      "text" : "The alleged insinuation was not unfounded: the programme accurately reported that the National Bureau of Investigation itself suspected K.U.'s money had funded the sports centre, and a journalist reporting a genuine police suspicion is not required to prove that suspicion true. The impression that K.U. was under suspicion therefore had a sufficient factual basis in the official investigation, and the domestic courts merely asserted otherwise without identifying any statement exceeding what the police had actually suspected."
     },
     "category" : "TRUTH_AND_VERIFICATION",
     "strength" : 0.7,
-    "rationale" : "This concerns factual basis and the distinction between reporting a suspicion and asserting guilt. The programme accurately reported a police inquiry into K.U., who was then on trial for concealing assets, so the argument carries real weight under the Court's case-law on reporting official investigations.",
+    "rationale" : "Concerns the factual basis of the insinuation: the police suspicion was genuine and accurately reported, which under the case-law gives a sufficient factual basis for reporting a suspicion. This is a strong point given that the domestic court found nothing false.",
     "duplicateOf" : null
   }, {
     "argument" : {
       "id" : "P5",
       "side" : "applicant",
-      "text" : "The later addition and follow-up programme do not show a failure to verify; they show that the applicants promptly published K.U.'s associate's denial and documents once these were offered. The associate's assertion that the money came from an insurance loan did not make the police suspicion false at the time of broadcast, and under the Court's case-law journalists reporting on an official investigation are not required to establish the truth of the suspicion before reporting that it exists."
+      "text" : "The domestic courts did not perform the balancing Article 10 requires: the District Court dismissed the public-interest dimension in a single sentence, and the Court of Appeal upheld the judgment without reasons despite specific appeal grounds on accuracy and public interest. Without relevant and sufficient reasons the State cannot rely on its margin of appreciation, and a criminal conviction remains a serious sanction with a chilling effect, however modest the fine."
     },
-    "category" : "TRUTH_AND_VERIFICATION",
-    "strength" : 0.55,
-    "rationale" : "This concerns verification and good faith: the prompt publication of the associate's denial indicates responsible journalism. However, the argument does not fully answer why the funding source was not checked with the associate before the first broadcast.",
+    "category" : "OTHER",
+    "strength" : 0.65,
+    "rationale" : "Concerns the quality of the domestic balancing exercise and the absence of relevant and sufficient reasons, which the Court weighs heavily; the cursory treatment of the public interest is a real deficiency. The argument also touches on chilling effect.",
     "duplicateOf" : null
   }, {
     "argument" : {
       "id" : "P6",
       "side" : "applicant",
-      "text" : "What matters is not only the amount but the criminal nature of the conviction for reporting accurate facts on a matter of serious public concern; a criminal record and joint liability for damages and costs are liable to deter journalists from investigating official obstruction. Moreover, the domestic courts never examined how K.U.'s own pending trial for the very conduct alluded to and his prior convictions diminished his reputational interest. Nor did they explain why naming the subject of the obstructed investigation exceeded journalistic freedom, so their reasons were not relevant and sufficient."
+      "text" : "K.U.'s legitimate expectation of protection was limited: he was a well-known businessman with previous convictions for economic offences, already publicly on trial for concealing assets from creditors, so the programme added little to the reputational harm, as the District Court itself recognised in refusing to find the defamation aggravated. The presumption of innocence binds State authorities, not the press reporting truthfully on an ongoing investigation."
     },
-    "category" : "SEVERITY_OF_SANCTION",
-    "strength" : 0.65,
-    "rationale" : "The main thrust is the criminal nature of the conviction and its chilling effect on reporting accurate facts of public concern, which the Court's case-law weighs heavily. The further point about inadequate domestic reasoning is partly undercut by the District Court's explicit consideration of K.U.'s pending trial and record.",
+    "category" : "STATUS_OF_PERSON",
+    "strength" : 0.6,
+    "rationale" : "Relies on K.U.'s status as a well-known businessman with prior convictions who was already on trial, which reduces the protection he could expect. The point that the presumption of innocence binds the State rather than the press is broadly correct, though somewhat overstated.",
     "duplicateOf" : null
   }, {
     "argument" : {
       "id" : "D4",
       "side" : "government",
-      "text" : "The programme did not merely report that a police inquiry existed: it stated as fact that K.U.'s associate's own assets 'would not have been sufficient', opened with footage of K.U.'s trial for concealing assets and twice displayed a diagram running from K.U. to the sports centre. Journalists who choose such a presentation adopt the suspicion as their own, and they cannot rely on the police inquiry as a factual basis when the inquiry had been dormant since 2001 and the funding source could have been checked with the associate before broadcast."
+      "text" : "The programme did not merely report a police suspicion: framed by footage of K.U.'s trial for concealing assets and the statement that his associate's own funds 'would not have been sufficient', it implied as established that concealed assets had been funnelled into the sports centre. The applicants never sought K.U.'s or his associate's version before the first broadcast, although contracts showing an insurance-company loan were readily available, as the follow-up programme demonstrated; reporting a suspicion responsibly requires such verification when a serious offence is imputed to a named individual."
     },
-    "category" : "CONTENT_AND_FORM",
+    "category" : "TRUTH_AND_VERIFICATION",
     "strength" : 0.5,
-    "rationale" : "This addresses the presentation of the programme: trial footage, the diagram and the claim that the associate's assets were insufficient arguably adopted the suspicion as the journalists' own. It is relevant but contestable, since the narration itself remained factually accurate.",
+    "rationale" : "Addresses verification and framing: the applicants did not seek K.U.'s side before the first broadcast, and the contrary information was available. This is relevant but contestable, since the programme reported only that the police 'wanted to know'.",
     "duplicateOf" : null
   }, {
     "argument" : {
       "id" : "D5",
       "side" : "government",
-      "text" : "The District Court did weigh K.U.'s pending trial and previous record: it relied on precisely these factors to reduce the offence from aggravated to simple defamation and to keep the sanction low. Being a defendant in one criminal case does not deprive a person of the protection of Article 8 against being publicly linked, without basis, to a further offence; the presumption of innocence also applies to him."
+      "text" : "The District Court's reasoning was detailed: it analysed the script, footage and diagram, found the information accurate as such, examined intent, K.U.'s public-figure status and the public-interest argument, and reduced the charge from aggravated defamation. An appellate court endorsing a reasoned first-instance judgment need not repeat those reasons, and where domestic courts have balanced the competing rights in conformity with the Court's criteria, strong reasons are required for the Court to substitute its view."
     },
-    "category" : "STATUS_OF_PERSON",
-    "strength" : 0.45,
-    "rationale" : "This concerns how K.U.'s position as a defendant with prior convictions bears on his reputational protection. The point that the court used these factors to mitigate the offence and sanction is factually supported, but it does not engage with whether the conviction was necessary at all.",
+    "category" : "OTHER",
+    "strength" : 0.4,
+    "rationale" : "Defends the adequacy of the domestic reasoning and invokes the 'strong reasons' standard for the Court to substitute its view. It overstates the depth of the public-interest analysis, which was in fact a single sentence.",
     "duplicateOf" : null
   }, {
     "argument" : {
       "id" : "D6",
       "side" : "government",
-      "text" : "The sanctions were imposed on the editor and his supervisor for their own editorial choices after an adversarial trial in which their public-interest defence was heard and answered. Ordinary day-fines and a modest compensation award, with no imprisonment or ban on journalistic activity, fall at the lowest end of the criminal scale. They are not the kind of sanction the Court has found to have a chilling effect, particularly where the Court of Appeal endorsed reasons already fully stated at first instance."
+      "text" : "A person's prior convictions and pending trial do not strip him of protection against new, unfounded imputations of distinct criminal conduct; an insinuation that he committed a further offence by hiding assets in the sports centre caused separate harm, which the courts acknowledged in awarding compensation. Moreover, the press, when reporting on pending criminal proceedings, must itself refrain from statements prejudging guilt, as the Court has repeatedly recognised in protecting the fairness of trials and the reputation of accused persons."
     },
-    "category" : "SEVERITY_OF_SANCTION",
-    "strength" : 0.35,
-    "rationale" : "The sanction was modest, but the Court has repeatedly held that even light criminal convictions of journalists may have a chilling effect. This limits the argument's weight.",
+    "category" : "STATUS_OF_PERSON",
+    "strength" : 0.45,
+    "rationale" : "Correctly notes that prior convictions do not remove all protection and that the press must avoid prejudging guilt. However, the separate harm is modest, as reflected in the courts' refusal to find aggravated defamation.",
     "duplicateOf" : null
   }, {
     "argument" : {
       "id" : "P7",
       "side" : "applicant",
-      "text" : "The statement that the associate's own assets 'would not have been sufficient' was not the journalists' own allegation but an explanation of why the National Bureau of Investigation had sought a tax inspection, which the District Court accepted was not false. The diagram and trial footage merely illustrated the chain of the police inquiry. Presenting an official investigative hypothesis vividly does not convert it into an accusation of guilt, since the choice of reporting technique is for journalists, not courts."
+      "text" : "The statement that the associate's own assets 'would not have been sufficient' and the police wish to know whether K.U.'s money was used were themselves accurate descriptions of the National Bureau of Investigation's reasons for requesting the inspection, which the District Court found not false. Journalists may rely on official police information without independent verification, and the later insurance-loan contracts show only that the suspicion was answered, not that reporting it was irresponsible at the time."
     },
-    "category" : "CONTENT_AND_FORM",
-    "strength" : 0.6,
-    "rationale" : "This concerns the presentation technique. Under Jersild-type case-law the choice of reporting method belongs to journalists, and the contested statement explained the police's reasons for seeking an inspection, which the domestic court accepted was not false. It is a solid reply to D4, though the vivid framing around K.U. remains contestable.",
+    "category" : "TRUTH_AND_VERIFICATION",
+    "strength" : 0.65,
+    "rationale" : "Reliance on accurate description of the police's reasons for the inspection request is a strong verification point; the domestic court found the facts not false, and journalists may generally rely on official information.",
     "duplicateOf" : null
   }, {
     "argument" : {
       "id" : "P8",
       "side" : "applicant",
-      "text" : "That the inspection request had lain dormant since 2001 was the very subject of the report: the programme's point was that the funding question was never answered because the tax authorities refused to inspect. Requiring journalists to resolve, before broadcasting, the question that the State's own authorities had obstructed would make reporting on official obstruction impossible and imposes a verification burden beyond what responsible journalism demands."
+      "text" : "The District Court acknowledged that K.U. was never directly accused of an offence. Liability rested solely on its own subjective reading of the programme's 'overall impression', which is the most contestable basis for criminal punishment of the press. Where a programme expressly frames a matter as an unresolved police question, a court cannot treat that framing as prejudging guilt. Doing so penalises the presentation technique rather than any falsehood."
     },
-    "category" : "TRUTH_AND_VERIFICATION",
+    "category" : "CONTENT_AND_FORM",
     "strength" : 0.6,
-    "rationale" : "This concerns the verification burden. It persuasively argues that journalists reporting official obstruction cannot be required to resolve the very question the authorities left unanswered. It is somewhat weakened because a simple inquiry to the associate was possible.",
+    "rationale" : "Challenges liability based on overall impression and presentation technique rather than falsehood; the Court protects journalists' choice of technique, but insinuation by framing can be legitimately sanctioned.",
     "duplicateOf" : null
   }, {
     "argument" : {
       "id" : "P9",
       "side" : "applicant",
-      "text" : "Reducing the charge from aggravated to simple defamation concerned sentencing, not the Article 10 balance; the District Court never weighed K.U.'s pending trial and record against the public interest in exposing obstruction, dismissing freedom of expression in a single sentence. The presumption of innocence binds State authorities, not the press reporting truthfully on an investigation. Even a modest criminal conviction of journalists for true statements is a serious interference that the Court has repeatedly found capable of a chilling effect."
+      "text" : "The finding of criminal intent, that the applicants 'must have considered it very likely' the programme contained a false insinuation, was inferred solely from information that surfaced after the broadcast. The Court of Appeal never answered the applicants' specific challenge to that inference. Imposing criminal liability for intentional defamation on such a retrospective basis shows that the domestic reasons were not 'relevant and sufficient' to justify the interference."
     },
-    "category" : "OTHER",
-    "strength" : 0.65,
-    "rationale" : "This mainly challenges the adequacy of the domestic Article 10 balancing and adds the chilling effect of any criminal conviction of journalists for true statements. Both points align closely with the Court's case-law; the domestic courts' terse treatment of freedom of expression was a key weakness.",
+    "category" : "TRUTH_AND_VERIFICATION",
+    "strength" : 0.55,
+    "rationale" : "Questions the good-faith and intent finding as retrospective and unanswered on appeal; relevant to the sufficiency of reasons, though partly contestable given K.U.'s pre-rebroadcast objection.",
     "duplicateOf" : null
   }, {
     "argument" : {
       "id" : "D7",
       "side" : "government",
-      "text" : "The applicants did not confine themselves to reporting the tax authorities' refusal: the opening narration that 'spanners were thrown into the works of the K.U. investigation' and the closing remark that 'since nothing was done, nothing was found out', shown again over K.U.'s photograph, left viewers with the unresolved suggestion that K.U.'s concealed assets lay behind the purchase. Journalistic freedom over presentation is not unlimited. Where the chosen technique itself creates a defamatory imputation against an identified private businessman, it engages the duties and responsibilities under Article 10 § 2."
+      "text" : "The 'official information' doctrine covers reliance on official reports or public statements; it does not cover a 2001 police query that had gone dormant being recast in 2006 as a live suspicion and edited around footage of K.U.'s ongoing trial. The applicants were held liable not for repeating what the police had said but for their own editorial framing, which the police source did not supply and which carried its own journalistic responsibility."
     },
-    "category" : "CONTENT_AND_FORM",
+    "category" : "TRUTH_AND_VERIFICATION",
     "strength" : 0.45,
-    "rationale" : "The overall framing could indeed suggest an imputation, so this is a relevant point on presentation. However, it mischaracterises K.U. as a private businessman when the domestic court itself treated him as a public figure, which weakens it.",
+    "rationale" : "Distinguishes reliance on official sources from the journalists' own editorial framing of a dormant 2001 query as a live suspicion; a plausible but somewhat strained limitation of the official-information doctrine.",
     "duplicateOf" : null
   }, {
     "argument" : {
       "id" : "D8",
       "side" : "government",
-      "text" : "The applicants were not required to answer the question that the tax authorities had left open. Responsible journalism required only an elementary step: asking K.U. or his associate before broadcast where the money had come from. That step took a few days and produced contracts showing an insurance-company loan. Reporting on official obstruction remained entirely possible without presenting K.U. as the presumptive source of the funds."
+      "text" : "Determining the meaning a broadcast conveys to the ordinary viewer is a question of fact best assessed by domestic courts that viewed the material. Here a bench including three lay judges did so and pointed to concrete features: the opening trial footage, the diagram with K.U.'s photograph, and that diagram being shown again at the close of a segment that otherwise concerned other persons. Such a reasoned finding is neither arbitrary nor merely subjective, and the Court does not substitute its own reading."
     },
-    "category" : "TRUTH_AND_VERIFICATION",
+    "category" : "CONTENT_AND_FORM",
     "strength" : 0.45,
-    "rationale" : "Contacting the person concerned before broadcast is a recognised element of responsible journalism, and it was feasible here. The point carries less weight because the programme reported a true fact about a police suspicion, not an allegation of the journalists' own.",
+    "rationale" : "Defers to the domestic courts' factual reading of the broadcast's meaning based on concrete features; relevant, but the Court reviews whether that reading is acceptable under Article 10 and does not simply defer.",
     "duplicateOf" : null
   }, {
     "argument" : {
       "id" : "D9",
       "side" : "government",
-      "text" : "The District Court's balancing is not confined to one sentence. It expressly addressed the applicants' public-interest defence, K.U.'s status as a public figure and whether linking him was necessary to report the co-operation issue. Where domestic courts have weighed the competing Article 8 and Article 10 interests consistently with the Court's criteria, the Court requires strong reasons to substitute its own view. Moreover, the State's positive obligation to protect a person's reputation applies even where the attack comes from private media."
+      "text" : "The intent finding did not rest solely on later events: before the rebroadcast, K.U. personally objected, and the second applicant and the editor-in-chief deliberately refused to remove the passage, so at least for the 28 February broadcast the applicants knowingly maintained the contested insinuation. The court's reference to the follow-up material showed only that the business associate's explanation could have been obtained by asking him, which was possible before either broadcast."
     },
-    "category" : "OTHER",
-    "strength" : 0.4,
-    "rationale" : "This invokes deference to domestic balancing and the State's positive obligations under Article 8. But the District Court's actual weighing of the Article 10 criteria was cursory, and the Court of Appeal added no reasons, so the deference argument is only moderately persuasive.",
+    "category" : "TRUTH_AND_VERIFICATION",
+    "strength" : 0.5,
+    "rationale" : "Points to the refusal to remove the passage after K.U.'s objection as evidence of knowing maintenance; this partly rebuts the retrospectivity claim, though the applicants did add K.U.'s associate's explanation.",
     "duplicateOf" : null
   } ],
   "pruned" : { },
-  "violationStrength" : 0.8549277961040815,
-  "noViolationStrength" : 0.23830097900016717,
+  "violationStrength" : 0.8390493225507449,
+  "noViolationStrength" : 0.080167243740908,
   "strengths" : {
-    "V" : 0.8549277961040815,
-    "NV" : 0.23830097900016717,
-    "P1" : 0.7322633887892219,
-    "P2" : 0.5839708406249999,
-    "P3" : 0.382579060381375,
-    "D1" : 0.22137221250000003,
-    "D2" : 0.08467076401347268,
-    "D3" : 0.25164250499999996,
-    "P4" : 0.50806175,
-    "P5" : 0.399191375,
-    "P6" : 0.37089373750000004,
-    "D4" : 0.2741975,
-    "D5" : 0.27449999999999997,
-    "D6" : 0.2135,
-    "P7" : 0.32999999999999996,
-    "P8" : 0.1815,
-    "P9" : 0.39,
+    "V" : 0.8390493225507449,
+    "NV" : 0.080167243740908,
+    "P1" : 0.67340015,
+    "P2" : 0.5820773,
+    "P3" : 0.4989234,
+    "D1" : 0.15824981250000003,
+    "D2" : 0.16846099999999997,
+    "D3" : 0.10948512749999997,
+    "P4" : 0.4751249999999999,
+    "P5" : 0.4615,
+    "P6" : 0.41910000000000003,
+    "D4" : 0.32125000000000004,
+    "D5" : 0.29000000000000004,
+    "D6" : 0.3015,
+    "P7" : 0.3575,
+    "P8" : 0.32999999999999996,
+    "P9" : 0.275,
     "D7" : 0.45,
     "D8" : 0.45,
-    "D9" : 0.4
+    "D9" : 0.5
   },
   "predicted" : "violation",
   "actual" : "violation",
@@ -1254,20 +1230,20 @@
   "alternatives" : {
     "df-quad" : {
       "name" : "DF-QuAD",
-      "violationStrength" : 0.8549277961040815,
-      "noViolationStrength" : 0.23830097900016717,
+      "violationStrength" : 0.8390493225507449,
+      "noViolationStrength" : 0.080167243740908,
       "leading" : "violation"
     },
     "quad" : {
       "name" : "QuAD",
-      "violationStrength" : 0.6774638980520408,
-      "noViolationStrength" : 0.36915048950008356,
+      "violationStrength" : 0.6695246612753725,
+      "noViolationStrength" : 0.290083621870454,
       "leading" : "violation"
     },
     "euler" : {
       "name" : "Euler-based",
-      "violationStrength" : 0.802392750441268,
-      "noViolationStrength" : 0.3346563357355564,
+      "violationStrength" : 0.6888634996330877,
+      "noViolationStrength" : 0.27117341041279386,
       "leading" : "violation"
     }
   },
@@ -1275,32 +1251,31 @@
     "actual" : "violation",
     "simulated" : {
       "predicted" : "violation",
-      "violationStrength" : 0.8549277961040815,
-      "noViolationStrength" : 0.23830097900016717,
-      "margin" : 0.6166268171039144,
+      "violationStrength" : 0.8390493225507449,
+      "noViolationStrength" : 0.080167243740908,
+      "margin" : 0.7588820788098369,
       "arguments" : {
         "applicant" : 9,
         "government" : 9
       },
-      "attacks" : 25,
-      "supports" : 5,
+      "attacks" : 24,
+      "supports" : 3,
       "maxDepth" : 4,
-      "multiTarget" : 12,
+      "multiTarget" : 8,
       "baseScoreByCategory" : {
         "applicant" : {
-          "content_and_form" : 0.6,
+          "content_and_form" : 1.2999999999999998,
           "other" : 0.65,
           "public_interest" : 0.8,
-          "severity_of_sanction" : 1.3,
-          "truth_and_verification" : 2.6
+          "status_of_person" : 0.6,
+          "truth_and_verification" : 2.5
         },
         "government" : {
-          "content_and_form" : 0.95,
+          "content_and_form" : 0.9,
           "other" : 0.4,
-          "public_interest" : 0.35,
-          "severity_of_sanction" : 0.75,
+          "severity_of_sanction" : 0.35,
           "status_of_person" : 0.45,
-          "truth_and_verification" : 0.9
+          "truth_and_verification" : 1.85
         }
       }
     },
@@ -1346,81 +1321,73 @@
       "id" : "V",
       "text" : "There has been a violation of Article 10 of the Convention.",
       "outcome" : "violation",
-      "strength" : 0.8549277961040815
+      "strength" : 0.8390493225507449
     }, {
       "id" : "NV",
       "text" : "There has been no violation of Article 10 of the Convention.",
       "outcome" : "no_violation",
-      "strength" : 0.23830097900016717
+      "strength" : 0.080167243740908
     } ],
     "actualOutcome" : "violation",
     "predictedOutcome" : "violation",
-    "violationStrength" : 0.8549277961040815,
-    "noViolationStrength" : 0.23830097900016717,
+    "violationStrength" : 0.8390493225507449,
+    "noViolationStrength" : 0.080167243740908,
     "arguments" : [ {
       "id" : "P1",
       "side" : "applicant",
-      "text" : "The programme addressed a matter of serious public interest, namely the failure of the tax authorities to co-operate with the police in Finland's largest money-laundering investigation, so the margin of appreciation was narrow and any restriction required the most careful scrutiny. Because the obstruction occurred in the investigation of K.U.'s own case, he could not be omitted without emptying the report of its substance.",
+      "text" : "The programme addressed a matter of serious public interest, namely the failure of tax authorities to co-operate with the police in a major economic-crime investigation, and the domestic courts themselves found that none of the information broadcast was false. Under the Court's case-law, the margin of appreciation is narrow for journalism on such matters, and criminal liability for factually accurate reporting requires particularly compelling reasons, which were absent here.",
       "category" : "public_interest",
       "strength" : 0.8,
       "baseScore" : 0.8,
-      "finalStrength" : 0.7322633887892219,
+      "finalStrength" : 0.67340015,
       "edges" : [ {
         "from" : "P1",
         "to" : "V",
         "relation" : "support"
       } ],
       "depth" : 1,
-      "rationale" : "The programme concerned co-operation failures between authorities in a major economic crime investigation, a matter of serious public interest. Since the obstruction arose in K.U.'s own case, his mention was inherent to the story. This is strong under the case-law."
+      "rationale" : "The programme dealt with inter-authority co-operation in a major economic-crime investigation, a matter of clear public interest. The domestic courts also accepted that the facts were accurate, so under the case-law the margin is narrow and criminal liability needs compelling reasons."
     }, {
       "id" : "P2",
       "side" : "applicant",
-      "text" : "The domestic courts expressly found that nothing in the programme was false, and that K.U. was never directly accused of any offence. The applicants were nonetheless convicted on the basis of an 'impression' derived from footage and a diagram. Punishing journalists for accurately reporting that the police were investigating whether a well-known businessman, then on trial for concealing assets, had financed a purchase confuses factual reporting of a suspicion with an assertion of guilt.",
-      "category" : "truth_and_verification",
-      "strength" : 0.75,
-      "baseScore" : 0.75,
-      "finalStrength" : 0.5839708406249999,
+      "text" : "The District Court's assertion that the subject could have been reported without connecting K.U. disregards that the refused tax inspection arose in the very investigation into K.U.'s affairs. It is not for national courts to substitute their own views for those of the press as to what reporting technique to adopt, and mentioning K.U., a well-known businessman with prior convictions who was then on trial, was inherent to an accurate account.",
+      "category" : "content_and_form",
+      "strength" : 0.7,
+      "baseScore" : 0.7,
+      "finalStrength" : 0.5820773,
       "edges" : [ {
-        "from" : "P2",
-        "to" : "V",
-        "relation" : "support"
-      }, {
         "from" : "P2",
         "to" : "NV",
         "relation" : "attack"
       } ],
       "depth" : 1,
-      "rationale" : "The domestic courts admitted that no information was false and that K.U. was not directly accused. Convicting on the basis of an 'impression' created by accurately reporting a police inquiry carries significant weight."
+      "rationale" : "Choice of reporting technique belongs to journalists, and the refused inspection arose in K.U.'s own investigation, so linking him was inherent to the story. K.U.'s public-figure status and pending trial strengthen this point."
     }, {
       "id" : "P3",
       "side" : "applicant",
-      "text" : "The applicants were criminally convicted and ordered to pay damages, even though K.U. was a public figure with previous convictions for economic crime. In addition, the rebroadcast and the follow-up programme gave his associate's version, which satisfies the requirements of responsible journalism. A criminal sanction of this kind has a chilling effect on the press's watchdog role and is disproportionate, particularly as the Court of Appeal gave no reasons of its own.",
-      "category" : "severity_of_sanction",
-      "strength" : 0.65,
-      "baseScore" : 0.65,
-      "finalStrength" : 0.382579060381375,
+      "text" : "The applicants acted in good faith and responsibly: the programme accurately stated that the police merely 'wanted to know' whether K.U.'s money was used. On learning of K.U.'s objection they added his business partner's explanation to the very next broadcast and aired a follow-up a week later, so criminal convictions, day-fines and damages were disproportionate and liable to chill public-interest journalism.",
+      "category" : "truth_and_verification",
+      "strength" : 0.6,
+      "baseScore" : 0.6,
+      "finalStrength" : 0.4989234,
       "edges" : [ {
         "from" : "P3",
         "to" : "V",
         "relation" : "support"
-      }, {
-        "from" : "P3",
-        "to" : "NV",
-        "relation" : "attack"
       } ],
       "depth" : 1,
-      "rationale" : "A criminal conviction has a chilling effect, especially regarding a public figure with prior convictions, and the associate's version was aired. The point about the Court of Appeal's lack of reasons adds weight. The argument is relevant, though the sanction itself was moderate."
+      "rationale" : "The programme accurately reported the police's question, and the swift addition and follow-up programme show good faith and responsible conduct. The argument also adds a legitimate chilling-effect concern about criminal sanctions."
     }, {
       "id" : "D1",
       "side" : "government",
-      "text" : "Under the Court's case-law, defamatory content may be conveyed by insinuation and by the overall presentation, not only by literal statements. Here the District Court found that the trial footage, the diagram with K.U.'s photograph and the narration together suggested that he had committed a further offence by hiding assets in the sports centre. The accuracy of isolated facts does not cure a misleading overall impression, and the applicants had no factual basis for that impression.",
-      "category" : "truth_and_verification",
+      "text" : "Accuracy of individual statements does not exhaust the journalist's duties: the Court accepts that a defamatory impression may arise from the overall presentation, juxtaposition of footage and insinuation, not only from explicit assertions. The District Court found that opening with footage from K.U.'s trial and repeatedly showing his photograph in a diagram created the false impression that he had committed an offence by using concealed assets to buy the sports centre, an insinuation of a serious crime that lacked any sufficient factual basis.",
+      "category" : "content_and_form",
       "strength" : 0.45,
       "baseScore" : 0.45,
-      "finalStrength" : 0.22137221250000003,
+      "finalStrength" : 0.15824981250000003,
       "edges" : [ {
         "from" : "D1",
-        "to" : "P2",
+        "to" : "P1",
         "relation" : "attack"
       }, {
         "from" : "D1",
@@ -1428,209 +1395,209 @@
         "relation" : "attack"
       } ],
       "depth" : 1,
-      "rationale" : "Insinuation through overall presentation can be defamatory. However, the impression here rested on a true fact: the police were in fact investigating the source of the funds. The claim of no factual basis is therefore contestable."
+      "rationale" : "A defamatory impression can arise from presentation and juxtaposition, which gives this argument some weight. However, the domestic finding of insinuation rests on the overall impression rather than on any false fact, and it insufficiently accounts for the public-interest context."
     }, {
       "id" : "D2",
       "side" : "government",
-      "text" : "The Government accepts that co-operation between the police and the tax authorities was a matter of public interest. However, the domestic court reasonably found that reporting it did not require building the programme around K.U. and portraying him as having financed the purchase. The protection of journalism is conditional on acting in good faith and on an accurate factual basis, and the applicants failed to verify information that was readily available, as their own later addition and follow-up programme showed.",
-      "category" : "public_interest",
-      "strength" : 0.35,
-      "baseScore" : 0.35,
-      "finalStrength" : 0.08467076401347268,
+      "text" : "The applicants were not convicted for mentioning K.U. but for structuring the programme around him, so that it implied his guilt of an offence, when the subject of the programme was inter-authority co-operation. The rebroadcast addition was made only after K.U. objected, the applicants refused his request to remove the passage, and the domestic court found that information disproving the insinuation could have been verified beforehand, which falls short of the responsible journalism required by Article 10 § 2.",
+      "category" : "truth_and_verification",
+      "strength" : 0.4,
+      "baseScore" : 0.4,
+      "finalStrength" : 0.16846099999999997,
       "edges" : [ {
         "from" : "D2",
-        "to" : "P1",
+        "to" : "P2",
         "relation" : "attack"
       }, {
         "from" : "D2",
-        "to" : "NV",
-        "relation" : "support"
+        "to" : "P3",
+        "relation" : "attack"
       } ],
-      "depth" : 1,
-      "rationale" : "The argument concedes public interest but claims K.U. was unnecessary to the story. That position is weak, because the obstruction concerned his very investigation. The verification point is partly relevant."
+      "depth" : 2,
+      "rationale" : "The criticism that the applicants failed to verify beforehand and refused removal is relevant. It is weakened, though, because the programme only reported a police query and K.U.'s side was promptly aired."
     }, {
       "id" : "D3",
       "side" : "government",
-      "text" : "The sanction was modest: the courts rejected the charge of aggravated defamation, imposed 30 day-fines and awarded only EUR 1,800 in damages. The applicants knowingly refused K.U.'s request before the rebroadcast, and the brief closing addition did not dispel the insinuation. By adopting the District Court's detailed reasoning, which expressly weighed freedom of expression and K.U.'s public status, the Court of Appeal provided relevant and sufficient reasons within the State's margin of appreciation.",
+      "text" : "The interference was prescribed by Chapter 24, section 9 of the Penal Code and pursued the protection of K.U.'s reputation, a right protected by Article 8, including the presumption of innocence of a person then on trial. The courts at three levels balanced the competing interests, declined to find aggravated defamation, and imposed only modest day-fines and EUR 1,800 in compensation, a proportionate response well within the State's margin of appreciation.",
       "category" : "severity_of_sanction",
-      "strength" : 0.4,
-      "baseScore" : 0.4,
-      "finalStrength" : 0.25164250499999996,
+      "strength" : 0.35,
+      "baseScore" : 0.35,
+      "finalStrength" : 0.10948512749999997,
       "edges" : [ {
-        "from" : "D3",
-        "to" : "P3",
-        "relation" : "attack"
-      }, {
         "from" : "D3",
         "to" : "NV",
         "relation" : "support"
       } ],
       "depth" : 1,
-      "rationale" : "The sanction was relatively modest and the charge was downgraded. Yet any criminal conviction of journalists has a chilling effect. The domestic balancing was cursory, and the Court of Appeal gave no reasons of its own."
+      "rationale" : "Lawfulness and legitimate aim are uncontested, and the sanctions were modest. Nonetheless, a criminal conviction for journalism on a public-interest matter carries a chilling effect, and the brief domestic reasoning limits deference."
     }, {
       "id" : "P4",
       "side" : "applicant",
-      "text" : "The insinuation found by the District Court was not one the programme made: it reported, accurately, that the police wanted to know whether K.U.'s money had been used, which is a statement that a suspicion existed and was being investigated, not that it was well-founded. A value-laden 'impression' of guilt cannot require proof of the underlying suspicion when the journalists' factual statement, that the police were investigating it, was admittedly true, and K.U.'s trial for concealing assets gave a sufficient factual basis for reporting that line of inquiry.",
+      "text" : "The alleged insinuation was not unfounded: the programme accurately reported that the National Bureau of Investigation itself suspected K.U.'s money had funded the sports centre, and a journalist reporting a genuine police suspicion is not required to prove that suspicion true. The impression that K.U. was under suspicion therefore had a sufficient factual basis in the official investigation, and the domestic courts merely asserted otherwise without identifying any statement exceeding what the police had actually suspected.",
       "category" : "truth_and_verification",
       "strength" : 0.7,
       "baseScore" : 0.7,
-      "finalStrength" : 0.50806175,
+      "finalStrength" : 0.4751249999999999,
       "edges" : [ {
         "from" : "P4",
         "to" : "D1",
         "relation" : "attack"
       }, {
         "from" : "P4",
-        "to" : "D2",
-        "relation" : "attack"
-      } ],
-      "depth" : 2,
-      "rationale" : "This concerns factual basis and the distinction between reporting a suspicion and asserting guilt. The programme accurately reported a police inquiry into K.U., who was then on trial for concealing assets, so the argument carries real weight under the Court's case-law on reporting official investigations."
-    }, {
-      "id" : "P5",
-      "side" : "applicant",
-      "text" : "The later addition and follow-up programme do not show a failure to verify; they show that the applicants promptly published K.U.'s associate's denial and documents once these were offered. The associate's assertion that the money came from an insurance loan did not make the police suspicion false at the time of broadcast, and under the Court's case-law journalists reporting on an official investigation are not required to establish the truth of the suspicion before reporting that it exists.",
-      "category" : "truth_and_verification",
-      "strength" : 0.55,
-      "baseScore" : 0.55,
-      "finalStrength" : 0.399191375,
-      "edges" : [ {
-        "from" : "P5",
-        "to" : "D2",
-        "relation" : "attack"
-      } ],
-      "depth" : 2,
-      "rationale" : "This concerns verification and good faith: the prompt publication of the associate's denial indicates responsible journalism. However, the argument does not fully answer why the funding source was not checked with the associate before the first broadcast."
-    }, {
-      "id" : "P6",
-      "side" : "applicant",
-      "text" : "What matters is not only the amount but the criminal nature of the conviction for reporting accurate facts on a matter of serious public concern; a criminal record and joint liability for damages and costs are liable to deter journalists from investigating official obstruction. Moreover, the domestic courts never examined how K.U.'s own pending trial for the very conduct alluded to and his prior convictions diminished his reputational interest. Nor did they explain why naming the subject of the obstructed investigation exceeded journalistic freedom, so their reasons were not relevant and sufficient.",
-      "category" : "severity_of_sanction",
-      "strength" : 0.65,
-      "baseScore" : 0.65,
-      "finalStrength" : 0.37089373750000004,
-      "edges" : [ {
-        "from" : "P6",
-        "to" : "D3",
-        "relation" : "attack"
-      }, {
-        "from" : "P6",
         "to" : "NV",
         "relation" : "attack"
       } ],
       "depth" : 1,
-      "rationale" : "The main thrust is the criminal nature of the conviction and its chilling effect on reporting accurate facts of public concern, which the Court's case-law weighs heavily. The further point about inadequate domestic reasoning is partly undercut by the District Court's explicit consideration of K.U.'s pending trial and record."
+      "rationale" : "Concerns the factual basis of the insinuation: the police suspicion was genuine and accurately reported, which under the case-law gives a sufficient factual basis for reporting a suspicion. This is a strong point given that the domestic court found nothing false."
+    }, {
+      "id" : "P5",
+      "side" : "applicant",
+      "text" : "The domestic courts did not perform the balancing Article 10 requires: the District Court dismissed the public-interest dimension in a single sentence, and the Court of Appeal upheld the judgment without reasons despite specific appeal grounds on accuracy and public interest. Without relevant and sufficient reasons the State cannot rely on its margin of appreciation, and a criminal conviction remains a serious sanction with a chilling effect, however modest the fine.",
+      "category" : "other",
+      "strength" : 0.65,
+      "baseScore" : 0.65,
+      "finalStrength" : 0.4615,
+      "edges" : [ {
+        "from" : "P5",
+        "to" : "D3",
+        "relation" : "attack"
+      }, {
+        "from" : "P5",
+        "to" : "NV",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "Concerns the quality of the domestic balancing exercise and the absence of relevant and sufficient reasons, which the Court weighs heavily; the cursory treatment of the public interest is a real deficiency. The argument also touches on chilling effect."
+    }, {
+      "id" : "P6",
+      "side" : "applicant",
+      "text" : "K.U.'s legitimate expectation of protection was limited: he was a well-known businessman with previous convictions for economic offences, already publicly on trial for concealing assets from creditors, so the programme added little to the reputational harm, as the District Court itself recognised in refusing to find the defamation aggravated. The presumption of innocence binds State authorities, not the press reporting truthfully on an ongoing investigation.",
+      "category" : "status_of_person",
+      "strength" : 0.6,
+      "baseScore" : 0.6,
+      "finalStrength" : 0.41910000000000003,
+      "edges" : [ {
+        "from" : "P6",
+        "to" : "D2",
+        "relation" : "attack"
+      }, {
+        "from" : "P6",
+        "to" : "D3",
+        "relation" : "attack"
+      } ],
+      "depth" : 2,
+      "rationale" : "Relies on K.U.'s status as a well-known businessman with prior convictions who was already on trial, which reduces the protection he could expect. The point that the presumption of innocence binds the State rather than the press is broadly correct, though somewhat overstated."
     }, {
       "id" : "D4",
       "side" : "government",
-      "text" : "The programme did not merely report that a police inquiry existed: it stated as fact that K.U.'s associate's own assets 'would not have been sufficient', opened with footage of K.U.'s trial for concealing assets and twice displayed a diagram running from K.U. to the sports centre. Journalists who choose such a presentation adopt the suspicion as their own, and they cannot rely on the police inquiry as a factual basis when the inquiry had been dormant since 2001 and the funding source could have been checked with the associate before broadcast.",
-      "category" : "content_and_form",
+      "text" : "The programme did not merely report a police suspicion: framed by footage of K.U.'s trial for concealing assets and the statement that his associate's own funds 'would not have been sufficient', it implied as established that concealed assets had been funnelled into the sports centre. The applicants never sought K.U.'s or his associate's version before the first broadcast, although contracts showing an insurance-company loan were readily available, as the follow-up programme demonstrated; reporting a suspicion responsibly requires such verification when a serious offence is imputed to a named individual.",
+      "category" : "truth_and_verification",
       "strength" : 0.5,
       "baseScore" : 0.5,
-      "finalStrength" : 0.2741975,
+      "finalStrength" : 0.32125000000000004,
       "edges" : [ {
         "from" : "D4",
         "to" : "P4",
         "relation" : "attack"
-      }, {
-        "from" : "D4",
-        "to" : "P5",
-        "relation" : "attack"
       } ],
-      "depth" : 3,
-      "rationale" : "This addresses the presentation of the programme: trial footage, the diagram and the claim that the associate's assets were insufficient arguably adopted the suspicion as the journalists' own. It is relevant but contestable, since the narration itself remained factually accurate."
+      "depth" : 2,
+      "rationale" : "Addresses verification and framing: the applicants did not seek K.U.'s side before the first broadcast, and the contrary information was available. This is relevant but contestable, since the programme reported only that the police 'wanted to know'."
     }, {
       "id" : "D5",
       "side" : "government",
-      "text" : "The District Court did weigh K.U.'s pending trial and previous record: it relied on precisely these factors to reduce the offence from aggravated to simple defamation and to keep the sanction low. Being a defendant in one criminal case does not deprive a person of the protection of Article 8 against being publicly linked, without basis, to a further offence; the presumption of innocence also applies to him.",
-      "category" : "status_of_person",
-      "strength" : 0.45,
-      "baseScore" : 0.45,
-      "finalStrength" : 0.27449999999999997,
+      "text" : "The District Court's reasoning was detailed: it analysed the script, footage and diagram, found the information accurate as such, examined intent, K.U.'s public-figure status and the public-interest argument, and reduced the charge from aggravated defamation. An appellate court endorsing a reasoned first-instance judgment need not repeat those reasons, and where domestic courts have balanced the competing rights in conformity with the Court's criteria, strong reasons are required for the Court to substitute its view.",
+      "category" : "other",
+      "strength" : 0.4,
+      "baseScore" : 0.4,
+      "finalStrength" : 0.29000000000000004,
       "edges" : [ {
         "from" : "D5",
-        "to" : "P6",
+        "to" : "P5",
         "relation" : "attack"
       } ],
       "depth" : 2,
-      "rationale" : "This concerns how K.U.'s position as a defendant with prior convictions bears on his reputational protection. The point that the court used these factors to mitigate the offence and sanction is factually supported, but it does not engage with whether the conviction was necessary at all."
+      "rationale" : "Defends the adequacy of the domestic reasoning and invokes the 'strong reasons' standard for the Court to substitute its view. It overstates the depth of the public-interest analysis, which was in fact a single sentence."
     }, {
       "id" : "D6",
       "side" : "government",
-      "text" : "The sanctions were imposed on the editor and his supervisor for their own editorial choices after an adversarial trial in which their public-interest defence was heard and answered. Ordinary day-fines and a modest compensation award, with no imprisonment or ban on journalistic activity, fall at the lowest end of the criminal scale. They are not the kind of sanction the Court has found to have a chilling effect, particularly where the Court of Appeal endorsed reasons already fully stated at first instance.",
-      "category" : "severity_of_sanction",
-      "strength" : 0.35,
-      "baseScore" : 0.35,
-      "finalStrength" : 0.2135,
+      "text" : "A person's prior convictions and pending trial do not strip him of protection against new, unfounded imputations of distinct criminal conduct; an insinuation that he committed a further offence by hiding assets in the sports centre caused separate harm, which the courts acknowledged in awarding compensation. Moreover, the press, when reporting on pending criminal proceedings, must itself refrain from statements prejudging guilt, as the Court has repeatedly recognised in protecting the fairness of trials and the reputation of accused persons.",
+      "category" : "status_of_person",
+      "strength" : 0.45,
+      "baseScore" : 0.45,
+      "finalStrength" : 0.3015,
       "edges" : [ {
-        "from" : "D6",
-        "to" : "P3",
-        "relation" : "attack"
-      }, {
         "from" : "D6",
         "to" : "P6",
         "relation" : "attack"
       } ],
-      "depth" : 2,
-      "rationale" : "The sanction was modest, but the Court has repeatedly held that even light criminal convictions of journalists may have a chilling effect. This limits the argument's weight."
+      "depth" : 3,
+      "rationale" : "Correctly notes that prior convictions do not remove all protection and that the press must avoid prejudging guilt. However, the separate harm is modest, as reflected in the courts' refusal to find aggravated defamation."
     }, {
       "id" : "P7",
       "side" : "applicant",
-      "text" : "The statement that the associate's own assets 'would not have been sufficient' was not the journalists' own allegation but an explanation of why the National Bureau of Investigation had sought a tax inspection, which the District Court accepted was not false. The diagram and trial footage merely illustrated the chain of the police inquiry. Presenting an official investigative hypothesis vividly does not convert it into an accusation of guilt, since the choice of reporting technique is for journalists, not courts.",
+      "text" : "The statement that the associate's own assets 'would not have been sufficient' and the police wish to know whether K.U.'s money was used were themselves accurate descriptions of the National Bureau of Investigation's reasons for requesting the inspection, which the District Court found not false. Journalists may rely on official police information without independent verification, and the later insurance-loan contracts show only that the suspicion was answered, not that reporting it was irresponsible at the time.",
+      "category" : "truth_and_verification",
+      "strength" : 0.65,
+      "baseScore" : 0.65,
+      "finalStrength" : 0.3575,
+      "edges" : [ {
+        "from" : "P7",
+        "to" : "D4",
+        "relation" : "attack"
+      }, {
+        "from" : "P7",
+        "to" : "NV",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "Reliance on accurate description of the police's reasons for the inspection request is a strong verification point; the domestic court found the facts not false, and journalists may generally rely on official information."
+    }, {
+      "id" : "P8",
+      "side" : "applicant",
+      "text" : "The District Court acknowledged that K.U. was never directly accused of an offence. Liability rested solely on its own subjective reading of the programme's 'overall impression', which is the most contestable basis for criminal punishment of the press. Where a programme expressly frames a matter as an unresolved police question, a court cannot treat that framing as prejudging guilt. Doing so penalises the presentation technique rather than any falsehood.",
       "category" : "content_and_form",
       "strength" : 0.6,
       "baseScore" : 0.6,
       "finalStrength" : 0.32999999999999996,
       "edges" : [ {
-        "from" : "P7",
-        "to" : "D4",
-        "relation" : "attack"
-      } ],
-      "depth" : 4,
-      "rationale" : "This concerns the presentation technique. Under Jersild-type case-law the choice of reporting method belongs to journalists, and the contested statement explained the police's reasons for seeking an inspection, which the domestic court accepted was not false. It is a solid reply to D4, though the vivid framing around K.U. remains contestable."
-    }, {
-      "id" : "P8",
-      "side" : "applicant",
-      "text" : "That the inspection request had lain dormant since 2001 was the very subject of the report: the programme's point was that the funding question was never answered because the tax authorities refused to inspect. Requiring journalists to resolve, before broadcasting, the question that the State's own authorities had obstructed would make reporting on official obstruction impossible and imposes a verification burden beyond what responsible journalism demands.",
-      "category" : "truth_and_verification",
-      "strength" : 0.6,
-      "baseScore" : 0.6,
-      "finalStrength" : 0.1815,
-      "edges" : [ {
         "from" : "P8",
-        "to" : "D4",
+        "to" : "D1",
         "relation" : "attack"
       }, {
         "from" : "P8",
-        "to" : "D2",
+        "to" : "D6",
+        "relation" : "attack"
+      }, {
+        "from" : "P8",
+        "to" : "NV",
         "relation" : "attack"
       } ],
-      "depth" : 2,
-      "rationale" : "This concerns the verification burden. It persuasively argues that journalists reporting official obstruction cannot be required to resolve the very question the authorities left unanswered. It is somewhat weakened because a simple inquiry to the associate was possible."
+      "depth" : 1,
+      "rationale" : "Challenges liability based on overall impression and presentation technique rather than falsehood; the Court protects journalists' choice of technique, but insinuation by framing can be legitimately sanctioned."
     }, {
       "id" : "P9",
       "side" : "applicant",
-      "text" : "Reducing the charge from aggravated to simple defamation concerned sentencing, not the Article 10 balance; the District Court never weighed K.U.'s pending trial and record against the public interest in exposing obstruction, dismissing freedom of expression in a single sentence. The presumption of innocence binds State authorities, not the press reporting truthfully on an investigation. Even a modest criminal conviction of journalists for true statements is a serious interference that the Court has repeatedly found capable of a chilling effect.",
-      "category" : "other",
-      "strength" : 0.65,
-      "baseScore" : 0.65,
-      "finalStrength" : 0.39,
+      "text" : "The finding of criminal intent, that the applicants 'must have considered it very likely' the programme contained a false insinuation, was inferred solely from information that surfaced after the broadcast. The Court of Appeal never answered the applicants' specific challenge to that inference. Imposing criminal liability for intentional defamation on such a retrospective basis shows that the domestic reasons were not 'relevant and sufficient' to justify the interference.",
+      "category" : "truth_and_verification",
+      "strength" : 0.55,
+      "baseScore" : 0.55,
+      "finalStrength" : 0.275,
       "edges" : [ {
         "from" : "P9",
-        "to" : "D5",
+        "to" : "D2",
         "relation" : "attack"
       }, {
         "from" : "P9",
-        "to" : "D6",
+        "to" : "D5",
         "relation" : "attack"
       } ],
       "depth" : 3,
-      "rationale" : "This mainly challenges the adequacy of the domestic Article 10 balancing and adds the chilling effect of any criminal conviction of journalists for true statements. Both points align closely with the Court's case-law; the domestic courts' terse treatment of freedom of expression was a key weakness."
+      "rationale" : "Questions the good-faith and intent finding as retrospective and unanswered on appeal; relevant to the sufficiency of reasons, though partly contestable given K.U.'s pre-rebroadcast objection."
     }, {
       "id" : "D7",
       "side" : "government",
-      "text" : "The applicants did not confine themselves to reporting the tax authorities' refusal: the opening narration that 'spanners were thrown into the works of the K.U. investigation' and the closing remark that 'since nothing was done, nothing was found out', shown again over K.U.'s photograph, left viewers with the unresolved suggestion that K.U.'s concealed assets lay behind the purchase. Journalistic freedom over presentation is not unlimited. Where the chosen technique itself creates a defamatory imputation against an identified private businessman, it engages the duties and responsibilities under Article 10 § 2.",
-      "category" : "content_and_form",
+      "text" : "The 'official information' doctrine covers reliance on official reports or public statements; it does not cover a 2001 police query that had gone dormant being recast in 2006 as a live suspicion and edited around footage of K.U.'s ongoing trial. The applicants were held liable not for repeating what the police had said but for their own editorial framing, which the police source did not supply and which carried its own journalistic responsibility.",
+      "category" : "truth_and_verification",
       "strength" : 0.45,
       "baseScore" : 0.45,
       "finalStrength" : 0.45,
@@ -1638,18 +1605,14 @@
         "from" : "D7",
         "to" : "P7",
         "relation" : "attack"
-      }, {
-        "from" : "D7",
-        "to" : "P8",
-        "relation" : "attack"
       } ],
-      "depth" : 3,
-      "rationale" : "The overall framing could indeed suggest an imputation, so this is a relevant point on presentation. However, it mischaracterises K.U. as a private businessman when the domestic court itself treated him as a public figure, which weakens it."
+      "depth" : 2,
+      "rationale" : "Distinguishes reliance on official sources from the journalists' own editorial framing of a dormant 2001 query as a live suspicion; a plausible but somewhat strained limitation of the official-information doctrine."
     }, {
       "id" : "D8",
       "side" : "government",
-      "text" : "The applicants were not required to answer the question that the tax authorities had left open. Responsible journalism required only an elementary step: asking K.U. or his associate before broadcast where the money had come from. That step took a few days and produced contracts showing an insurance-company loan. Reporting on official obstruction remained entirely possible without presenting K.U. as the presumptive source of the funds.",
-      "category" : "truth_and_verification",
+      "text" : "Determining the meaning a broadcast conveys to the ordinary viewer is a question of fact best assessed by domestic courts that viewed the material. Here a bench including three lay judges did so and pointed to concrete features: the opening trial footage, the diagram with K.U.'s photograph, and that diagram being shown again at the close of a segment that otherwise concerned other persons. Such a reasoned finding is neither arbitrary nor merely subjective, and the Court does not substitute its own reading.",
+      "category" : "content_and_form",
       "strength" : 0.45,
       "baseScore" : 0.45,
       "finalStrength" : 0.45,
@@ -1658,23 +1621,23 @@
         "to" : "P8",
         "relation" : "attack"
       } ],
-      "depth" : 3,
-      "rationale" : "Contacting the person concerned before broadcast is a recognised element of responsible journalism, and it was feasible here. The point carries less weight because the programme reported a true fact about a police suspicion, not an allegation of the journalists' own."
+      "depth" : 2,
+      "rationale" : "Defers to the domestic courts' factual reading of the broadcast's meaning based on concrete features; relevant, but the Court reviews whether that reading is acceptable under Article 10 and does not simply defer."
     }, {
       "id" : "D9",
       "side" : "government",
-      "text" : "The District Court's balancing is not confined to one sentence. It expressly addressed the applicants' public-interest defence, K.U.'s status as a public figure and whether linking him was necessary to report the co-operation issue. Where domestic courts have weighed the competing Article 8 and Article 10 interests consistently with the Court's criteria, the Court requires strong reasons to substitute its own view. Moreover, the State's positive obligation to protect a person's reputation applies even where the attack comes from private media.",
-      "category" : "other",
-      "strength" : 0.4,
-      "baseScore" : 0.4,
-      "finalStrength" : 0.4,
+      "text" : "The intent finding did not rest solely on later events: before the rebroadcast, K.U. personally objected, and the second applicant and the editor-in-chief deliberately refused to remove the passage, so at least for the 28 February broadcast the applicants knowingly maintained the contested insinuation. The court's reference to the follow-up material showed only that the business associate's explanation could have been obtained by asking him, which was possible before either broadcast.",
+      "category" : "truth_and_verification",
+      "strength" : 0.5,
+      "baseScore" : 0.5,
+      "finalStrength" : 0.5,
       "edges" : [ {
         "from" : "D9",
         "to" : "P9",
         "relation" : "attack"
       } ],
       "depth" : 4,
-      "rationale" : "This invokes deference to domestic balancing and the State's positive obligations under Article 8. But the District Court's actual weighing of the Article 10 criteria was cursory, and the Court of Appeal added no reasons, so the deference argument is only moderately persuasive."
+      "rationale" : "Points to the refusal to remove the passage after K.U.'s objection as evidence of knowing maintenance; this partly rebuts the retrospectivity claim, though the applicants did add K.U.'s associate's explanation."
     } ],
     "pruned" : [ ]
   }

@@ -3,6 +3,7 @@ package ac.qbaf.legalsim.simulation;
 import ac.qbaf.legalsim.agents.DefenseAgent;
 import ac.qbaf.legalsim.agents.JudgeAgent;
 import ac.qbaf.legalsim.agents.JudgeAgent.ScoredArgument;
+import ac.qbaf.legalsim.agents.Language;
 import ac.qbaf.legalsim.agents.PartyAgent;
 import ac.qbaf.legalsim.agents.PartyAgent.Submission;
 import ac.qbaf.legalsim.agents.ProsecutorAgent;
@@ -246,6 +247,23 @@ public final class RecordedHearing {
             events.add(verdict(judge, graph, legalCase));
         }
         return new Built(graph, events, pruned);
+    }
+
+    /**
+     * כל התהליך על טענות של תיק, בלי שמירה: הסוכנים מקשרים את הטענות (מי עונה למי), השופט קובע ציון בסיס
+     * לכל טענה, והדיון נבנה. משמש לטיעונים שהמשתמש מכניס באתר — אותו תהליך כמו לטענות מפסק הדין.
+     */
+    public static Built fromSubmissions(LegalCase legalCase, ProsecutorAgent prosecutor, DefenseAgent defense,
+                                        JudgeAgent judge, Language language) {
+        List<Submission> base = order(legalCase);
+        Map<String, List<String>> structure = new LinkedHashMap<>();
+        structure.putAll(prosecutor.linkSubmissions(legalCase.facts(), base));
+        structure.putAll(defense.linkSubmissions(legalCase.facts(), base));
+        structure = acyclic(base, structure);
+        QbafGraph graph = graph(legalCase, structure);
+        List<ScoredArgument> assessment = judge.assess(legalCase.facts(), JudgeAgent.argumentsIn(graph), graph,
+                language.forJudge());
+        return build(legalCase, assessment, structure);
     }
 
     public static List<Object> replay(LegalCase legalCase, List<ScoredArgument> assessment,

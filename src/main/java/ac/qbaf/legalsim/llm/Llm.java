@@ -56,18 +56,19 @@ public final class Llm {
         return usesClaude() ? Claude.MODEL : env(MODEL_ENV, DEFAULT_MODEL);
     }
 
-    /** שם קצר לתיקייה: ollama-gemma4-12b. */
+    /** שם קצר לתיקייה: ollama-gemma4-12b או claude-opus-5-5. */
     public static String profile() {
-        return usesClaude() ? "claude" : "ollama-" + model().replaceAll("[^A-Za-z0-9.]+", "-").toLowerCase();
+        String name = model().replaceAll("[^A-Za-z0-9.]+", "-").toLowerCase();
+        return usesClaude() ? name : "ollama-" + name;
     }
 
     /**
-     * איפה נשמרים ההערכות, הגרפים והסימולציות של המודל הנוכחי.
-     * Claude: ישירות ב-data (המבנה המקורי של שלב א'). מודל מקומי: data/local/&lt;profile&gt;.
+     * איפה נשמרים ההערכות, הגרפים והסימולציות של המודל הנוכחי: data/local/&lt;profile&gt;, לכל מודל בנפרד —
+     * גם ל-Claude, כדי לא לדרוס את הקבצים של שלב א' שב-data/assessments ו-data/graphs.
      * התיקים עצמם (data/cases, data/raw) משותפים לכל המודלים.
      */
     public static Path resultsDir(Path dataDir) {
-        return usesClaude() ? dataDir : dataDir.resolve("local").resolve(profile());
+        return dataDir.resolve("local").resolve(profile());
     }
 
     private static synchronized Ollama ollama() {

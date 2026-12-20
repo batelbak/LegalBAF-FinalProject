@@ -43,6 +43,11 @@ export class HearingPlayer {
     this.totalRounds = Math.max(0, ...events.map(e => e.round || 0));
   }
 
+  /** דיון אינטראקטיבי: אירועים נוספים אחרי אלה שכבר נוגנו. */
+  append(events) {
+    this.events = this.events.concat(events);
+  }
+
   get finished() {
     return this.pos >= this.events.length;
   }
@@ -113,9 +118,10 @@ export class HearingPlayer {
     }
     const prosecution = event.side === 'applicant';
     if (event.type === 'present') {
-      this.view.status(prosecution ? 'Prosecution agent is drafting…' : 'Defence agent is drafting…', 'live');
+      const byUser = event.agent === 'user';
+      this.view.status(byUser ? 'Your argument enters the graph…' : prosecution ? 'Prosecution agent is drafting…' : 'Defence agent is drafting…', 'live');
       const entry = this.view.drafting(event);
-      await this.wait(DRAFT_MS);
+      await this.wait(byUser ? ROUND_MS : DRAFT_MS);
       entry.fill();
       h.nodes.push({ id: event.argumentId, text: event.text, side: event.side });
       h.edges.push(...event.edges);

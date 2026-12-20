@@ -39,7 +39,7 @@ The stage-A scores in `data\assessments\` were made by Claude. Comparing a Gemma
 |---|---|
 | `data\cases`, `data\raw` | The cases, shared by all models |
 | `data\assessments`, `data\graphs` | Stage A, judged by Claude (unchanged) |
-| `data\local\<model>\assessments`, `graphs` | The real submissions, judged by the local model |
+| `data\local\<model>\assessments`, `structures`, `graphs` | The real submissions, linked and judged by that model (a local model, or `claude-opus-5-5` with `LEGALSIM_LLM=claude`) |
 | `data\local\<model>\simulations` | Simulations: transcript, events, timeline, comparison, graph |
 
 ## Options

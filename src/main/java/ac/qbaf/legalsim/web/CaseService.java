@@ -1,11 +1,19 @@
 package ac.qbaf.legalsim.web;
 
+import ac.qbaf.legalsim.agents.DefenseAgent;
+import ac.qbaf.legalsim.agents.JudgeAgent;
 import ac.qbaf.legalsim.agents.JudgeAgent.ScoredArgument;
+import ac.qbaf.legalsim.agents.Language;
+import ac.qbaf.legalsim.agents.ProsecutorAgent;
 import ac.qbaf.legalsim.agents.PartyAgent;
 import ac.qbaf.legalsim.data.CaseLoader;
+import ac.qbaf.legalsim.data.JudgmentSource;
+import ac.qbaf.legalsim.qbaf.QbafGraph;
 import ac.qbaf.legalsim.demo.DemoEngine;
 import ac.qbaf.legalsim.data.LegalCase;
 import ac.qbaf.legalsim.llm.Llm;
+import ac.qbaf.legalsim.simulation.HearingTranslator;
+import ac.qbaf.legalsim.simulation.InteractiveHearing;
 import ac.qbaf.legalsim.simulation.LitigationStrategy;
 import ac.qbaf.legalsim.simulation.RecordedHearing;
 import ac.qbaf.legalsim.simulation.SimulationStore;
@@ -26,8 +34,9 @@ import java.util.function.Supplier;
 import java.util.stream.Stream;
 
 /**
- * הלוגיקה שמאחורי ה-API. קוראת רק מ-data (תיקים והערכות שמורות) ולא מורידה או מחלצת תיקים.
- * ההערכות והסימולציות נקראות מתיקיית התוצאות של המודל הנוכחי (Llm.resultsDir); התיקים מ-data/cases.
+ * הלוגיקה שמאחורי ה-API. התיקים ב-data/cases; תיק חדש נטען מ-HUDOC (importCase) ונשמר שם, וכך נשאר ברשימה.
+ * ההערכות והסימולציות נקראות מתיקיית התוצאות של המודל הנוכחי (Llm.resultsDir), ותיק שעוד לא נותח מנותח
+ * בפעם הראשונה שפותחים אותו (analyze).
  * הסימולציה האדברסרית קוראת למודל השפה ושומרת את התוצאה שם.
  * פעולות שעוד לא מומשו (אסטרטגיה, נקודות מפנה) זורקות UnsupportedOperationException,
  * וה-API מחזיר עליהן 501.
@@ -56,22 +65,68 @@ public class CaseService {
     private final Supplier<TrialSimulation> simulation;
 
     public CaseService(Path dataDir) {
-        this(dataDir, Llm.resultsDir(dataDir), TrialSimulation::new);
+        this(dataDir, Llm.resultsDir(dataDir), TrialSimulation::new,
+                new CaseLoader(dataDir, new JudgmentSource()::fetchText, null));
     }
 
-    /** simulation: יוצר את הסימולציה. בטסטים זו סימולציה עם סוכנים מזויפים. */
+    /** simulation: יוצר את הסימולציה. בטסטים זו סימולציה עם סוכנים מזויפים, ואין הורדה של תיקים. */
     public CaseService(Path dataDir, Path resultsDir, Supplier<TrialSimulation> simulation) {
+        this(dataDir, resultsDir, simulation, new CaseLoader(dataDir,
+                id -> {
+                    throw new IOException("This server does not download judgments");
+                },
+                (id, text) -> {
+                    throw new IllegalStateException("This server does not extract judgments");
+                }));
+    }
+
+    /** loader: טוען תיקים מ-data/cases, ותיק חסר מוריד ומחלץ (CaseLoader). */
+    public CaseService(Path dataDir, Path resultsDir, Supplier<TrialSimulation> simulation, CaseLoader loader) {
         this.dataDir = dataDir;
         this.resultsDir = resultsDir;
         this.simulations = new SimulationStore(resultsDir);
         this.simulation = simulation;
-        this.loader = new CaseLoader(dataDir,
-                id -> {
-                    throw new IOException("The web server does not download judgments");
-                },
-                (id, text) -> {
-                    throw new IllegalStateException("The web server does not extract judgments");
-                });
+        this.loader = loader;
+    }
+
+    /** מזהה HUDOC, למשל 001-127395. */
+    private static final java.util.regex.Pattern CASE_ID = java.util.regex.Pattern.compile("\\b(\\d{3}-\\d{3,})\\b");
+
+    /**
+     * המזהה מתוך כתובת HUDOC, למשל https://hudoc.echr.coe.int/eng#{"itemid":["001-127395"]} (גם כשהיא מקודדת,
+     * %22), או המזהה עצמו.
+     */
+    static String caseIdFrom(String urlOrId) {
+        if (urlOrId == null) {
+            throw new IllegalArgumentException("Paste a HUDOC link or a case id");
+        }
+        String decoded = java.net.URLDecoder.decode(urlOrId.replace("+", "%2B"), java.nio.charset.StandardCharsets.UTF_8);
+        java.util.regex.Matcher m = CASE_ID.matcher(decoded);
+        if (!m.find()) {
+            throw new IllegalArgumentException("No case id (such as 001-127395) in: " + urlOrId.strip());
+        }
+        return m.group(1);
+    }
+
+    /**
+     * טוען תיק מ-HUDOC לפי הקישור: מוריד את פסק הדין, וסוכן מחלץ ממנו את העובדות, טענות הצדדים וההכרעה.
+     * התיק נשמר ב-data/cases ונשאר ברשימה. תיק שכבר נטען מוחזר מיד.
+     */
+    public CaseSummary importCase(String urlOrId) {
+        String id = caseIdFrom(urlOrId);
+        if (!Files.exists(dataDir.resolve("cases").resolve(id + ".json")) && !Llm.available()) {
+            throw new IllegalStateException("Loading a new case needs the model (" + Llm.model()
+                    + "), which is not running.");
+        }
+        LegalCase legalCase;
+        try {
+            legalCase = loader.load(id);
+        } catch (IllegalStateException e) {
+            Throwable cause = e.getCause() == null ? e : e.getCause();
+            throw new IllegalStateException("Could not load " + id + ": " + cause.getMessage()
+                    + ". The judgment may not be available, or it may not be an Article 10 judgment.");
+        }
+        return new CaseSummary(id, legalCase.title(), legalCase.outcome(), isAssessed(id));
     }
 
     /** התיקים שב-data/cases, התיקים של שלב א' קודם. */
@@ -108,20 +163,175 @@ public class CaseService {
         return hearing(caseId, false);
     }
 
+    /** הדיון של מצב א' בשפה שנבחרה. התרגום לעברית נעשה פעם אחת ונשמר; הציונים זהים בשתי השפות. */
+    public List<Object> hearing(String caseId, boolean demo, Language language) throws IOException {
+        return new HearingTranslator(resultsDir, null).translate(caseId, hearing(caseId, demo), language, demo);
+    }
+
     /** demo: מבנה וציונים מזויפים (DemoEngine), בלי מודל ובלי קבצים. */
     public List<Object> hearing(String caseId, boolean demo) throws IOException {
         LegalCase legalCase = load(caseId);
         if (demo) {
             return new DemoEngine(caseId).hearing(legalCase);
         }
-        Path path = assessmentPath(caseId);
-        if (!Files.exists(path)) {
-            throw new NotFoundException("The judge has not assessed " + caseId
-                    + " yet with " + Llm.model() + ". Run run-local.cmd (or RealGraphRun " + caseId + ") first.");
+        if (!isAssessed(caseId)) {
+            analyze(legalCase);
         }
-        List<ScoredArgument> assessment = JSON.readValue(path.toFile(), new TypeReference<>() {
-        });
+        List<ScoredArgument> assessment = simulations.recordedAssessment(caseId);
         return RecordedHearing.replay(legalCase, assessment, simulations.structure(caseId));
+    }
+
+    /**
+     * ניתוח ראשון של תיק: הסוכנים מקשרים את הטענות מפסק הדין (מי עונה למי) והשופט קובע ציון בסיס לכל טענה.
+     * נשמר בתיקיית התוצאות של המודל, כך שבפעם הבאה התיק נפתח מיד. כמו RealGraphRun.
+     */
+    private synchronized void analyze(LegalCase legalCase) throws IOException {
+        if (isAssessed(legalCase.id())) {
+            return;
+        }
+        if (!Llm.available()) {
+            throw new NotFoundException(legalCase.id() + " has not been analysed with " + Llm.model()
+                    + " yet, and the model is not running. Start it, or switch the engine to \"Demo data (no model)\".");
+        }
+        Map<String, List<String>> structure = simulations.structure(legalCase.id());
+        if (structure == null) {
+            List<PartyAgent.Submission> order = RecordedHearing.order(legalCase);
+            structure = new java.util.LinkedHashMap<>();
+            structure.putAll(new ProsecutorAgent().linkSubmissions(legalCase.facts(), order));
+            structure.putAll(new DefenseAgent().linkSubmissions(legalCase.facts(), order));
+            structure = RecordedHearing.acyclic(order, structure);
+            simulations.saveStructure(legalCase.id(), structure);
+        }
+        QbafGraph graph = RecordedHearing.graph(legalCase, structure);
+        simulations.saveAssessment(legalCase.id(),
+                new JudgeAgent().assess(legalCase.facts(), JudgeAgent.argumentsIn(graph), graph));
+    }
+
+    /** מקסימום טיעונים לכל צד, ואורך מקסימלי של טיעון, בתיק שהמשתמש מכניס. */
+    static final int MAX_USER_ARGUMENTS = 25;
+    static final int MAX_ARGUMENT_LENGTH = 2000;
+
+    /** מזהה התיק של הטיעונים שהמשתמש מכניס (פונקציונליות 2). הוא לא קשור לשום תיק ב-data/cases. */
+    static final String USER_CASE_ID = "user";
+    /** מה שהשופט והסוכנים מקבלים כשהמשתמש לא תיאר את העובדות. */
+    static final String NO_FACTS = "No facts were provided. Assess each argument on its own terms, under the general "
+            + "principles of the Court's Article 10 case-law on freedom of expression.";
+
+    /**
+     * פונקציונליות 2: הטיעונים של המשתמש לשני הצדדים, באותו תהליך כמו הטענות מפסק הדין — הסוכנים מקשרים (מי
+     * תומך במי ומי תוקף את מי), השופט שוקל, והגרף מכריע. לא קשור לשום תיק: העובדות (אופציונליות) הן מה שהמשתמש
+     * כתב, ואין הכרעה אמיתית להשוות אליה. לא נשמר.
+     * demo: קישור וציונים מזויפים (DemoEngine), בלי מודל.
+     */
+    public List<Object> userHearing(String facts, List<String> applicant, List<String> government, boolean demo,
+                                    Language language) {
+        List<String> a = clean(applicant, "applicant");
+        List<String> g = clean(government, "Government");
+        if (a.isEmpty() && g.isEmpty()) {
+            throw new IllegalArgumentException("Enter at least one argument");
+        }
+        LegalCase legalCase = userCase(facts, NO_FACTS, a, g);
+        if (demo) {
+            return new DemoEngine(USER_CASE_ID).hearing(legalCase);
+        }
+        if (!Llm.available()) {
+            throw new IllegalStateException("The model (" + Llm.model() + ") is not running. "
+                    + "Start it, or switch the engine to \"Demo data (no model)\".");
+        }
+        return RecordedHearing.fromSubmissions(legalCase, new ProsecutorAgent(), new DefenseAgent(), new JudgeAgent(),
+                        language)
+                .events();
+    }
+
+    /** מה שהסוכן היריב והשופט מקבלים בדיון אינטראקטיבי כשהמשתמש לא תיאר את המקרה. */
+    static final String NO_FACTS_LIVE = "No facts were provided: counsel is preparing for a hearing and is testing "
+            + "arguments. Treat the factual statements in the arguments as the only known facts of the case. Do not "
+            + "invent facts; answer on the law, on the weaknesses of the argument itself, and, where it matters, by "
+            + "pointing out which fact is missing or unproven. Assess each argument under the general principles of "
+            + "the Court's Article 10 case-law on freedom of expression.";
+
+    /** מקסימום דיונים אינטראקטיביים פתוחים בזיכרון; מעבר לזה הישן ביותר נמחק. */
+    private static final int MAX_LIVE_HEARINGS = 50;
+
+    private final Map<String, InteractiveHearing> liveHearings = java.util.Collections.synchronizedMap(
+            new java.util.LinkedHashMap<>() {
+                @Override
+                protected boolean removeEldestEntry(Map.Entry<String, InteractiveHearing> eldest) {
+                    return size() > MAX_LIVE_HEARINGS;
+                }
+            });
+
+    /**
+     * תשובה לכל פעולה בדיון אינטראקטיבי: רק האירועים החדשים, ונקודות המפנה עד עכשיו.
+     */
+    public record LiveUpdate(String hearingId, List<Object> events,
+                             List<InteractiveHearing.TippingPoint> tippingPoints) {
+    }
+
+    /**
+     * פונקציונליות 3: כלי הכנה לדיון, לא קשור לשום תיק. המשתמש טוען בשם side כל טיעון שירצה, והסוכן של הצד
+     * השני משיב. facts (אופציונלי): תיאור המקרה של המשתמש.
+     * הדיון נשמר בזיכרון בלבד. demo: סוכנים ושופט מזויפים, בלי מודל.
+     */
+    public LiveUpdate openInteractive(String facts, String side, boolean demo, Language language) {
+        LegalCase legalCase = userCase(facts, NO_FACTS_LIVE, List.of(), List.of());
+        if (!demo && !Llm.available()) {
+            throw new IllegalStateException("The model (" + Llm.model() + ") is not running. "
+                    + "Start it, or switch the engine to \"Demo data (no model)\".");
+        }
+        InteractiveHearing hearing = demo ? new DemoEngine(USER_CASE_ID).interactive(legalCase, side)
+                : new InteractiveHearing(legalCase, side, new ProsecutorAgent(), new DefenseAgent(),
+                new JudgeAgent(), language);
+        String id = java.util.UUID.randomUUID().toString();
+        liveHearings.put(id, hearing);
+        return new LiveUpdate(id, List.of(), List.of());
+    }
+
+    /** טיעון של המשתמש בדיון פתוח, והתשובה של הסוכן היריב. */
+    public LiveUpdate argueInteractive(String hearingId, String text) {
+        InteractiveHearing hearing = liveHearing(hearingId);
+        if (text.strip().length() > MAX_ARGUMENT_LENGTH) {
+            throw new IllegalArgumentException("Each argument may be at most " + MAX_ARGUMENT_LENGTH + " characters");
+        }
+        List<Object> events = hearing.argue(text);
+        return new LiveUpdate(hearingId, events, hearing.tippingPoints());
+    }
+
+    /** סוגר את הדיון: ההכרעה ונקודות המפנה. */
+    public LiveUpdate closeInteractive(String hearingId) {
+        InteractiveHearing hearing = liveHearing(hearingId);
+        LiveUpdate update = new LiveUpdate(hearingId, hearing.close(), hearing.tippingPoints());
+        liveHearings.remove(hearingId);
+        return update;
+    }
+
+    private InteractiveHearing liveHearing(String hearingId) {
+        InteractiveHearing hearing = liveHearings.get(hearingId);
+        if (hearing == null) {
+            throw new NotFoundException("This hearing is no longer open on the server. Reset and begin a new one.");
+        }
+        return hearing;
+    }
+
+    /** "תיק" של המשתמש: העובדות שכתב, או noFacts אם לא כתב. אין פסק דין אמיתי להשוות אליו. */
+    private static LegalCase userCase(String facts, String noFacts, List<String> applicant, List<String> government) {
+        String text = facts == null || facts.isBlank() ? noFacts : facts.strip();
+        if (text.length() > 20_000) {
+            throw new IllegalArgumentException("The facts may be at most 20,000 characters");
+        }
+        return new LegalCase(USER_CASE_ID, "Your arguments", text, applicant, government, true, null);
+    }
+
+    private static List<String> clean(List<String> arguments, String side) {
+        List<String> kept = arguments == null ? List.of()
+                : arguments.stream().filter(t -> t != null && !t.isBlank()).map(String::strip).toList();
+        if (kept.size() > MAX_USER_ARGUMENTS) {
+            throw new IllegalArgumentException("At most " + MAX_USER_ARGUMENTS + " arguments for the " + side);
+        }
+        if (kept.stream().anyMatch(t -> t.length() > MAX_ARGUMENT_LENGTH)) {
+            throw new IllegalArgumentException("Each argument may be at most " + MAX_ARGUMENT_LENGTH + " characters");
+        }
+        return kept;
     }
 
     /**

@@ -5,6 +5,7 @@ import ac.qbaf.legalsim.agents.JudgeAgent;
 import ac.qbaf.legalsim.agents.JudgeAgent.ArgumentScore;
 import ac.qbaf.legalsim.agents.JudgeAgent.Assessment;
 import ac.qbaf.legalsim.agents.JudgeAgent.ScoredArgument;
+import ac.qbaf.legalsim.agents.Language;
 import ac.qbaf.legalsim.agents.PartyAgent;
 import ac.qbaf.legalsim.agents.PartyAgent.Draft;
 import ac.qbaf.legalsim.agents.PartyAgent.Link;
@@ -14,6 +15,7 @@ import ac.qbaf.legalsim.agents.ProsecutorAgent;
 import ac.qbaf.legalsim.data.LegalCase;
 import ac.qbaf.legalsim.qbaf.ArgumentCategory;
 import ac.qbaf.legalsim.qbaf.QbafGraph;
+import ac.qbaf.legalsim.simulation.InteractiveHearing;
 import ac.qbaf.legalsim.simulation.RecordedHearing;
 import ac.qbaf.legalsim.simulation.TrialSimulation;
 
@@ -56,6 +58,13 @@ public final class DemoEngine {
     public TrialSimulation simulation() {
         return new TrialSimulation(new ProsecutorAgent(party("applicant"), linker()),
                 new DefenseAgent(party("government"), linker()), judge());
+    }
+
+    /** דיון אינטראקטיבי עם סוכנים ושופט מזויפים. */
+    public InteractiveHearing interactive(LegalCase legalCase, String userSide) {
+        return new InteractiveHearing(legalCase, userSide, new ProsecutorAgent(party("applicant"), linker()),
+                new DefenseAgent(party("government"), linker()), judge(),
+                Language.ENGLISH);
     }
 
     /** מצב א' בהדגמה: הטענות האמיתיות, עם מבנה וציונים מזויפים. */

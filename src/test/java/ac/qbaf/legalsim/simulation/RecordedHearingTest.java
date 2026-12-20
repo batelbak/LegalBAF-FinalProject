@@ -1,6 +1,13 @@
 package ac.qbaf.legalsim.simulation;
 
+import ac.qbaf.legalsim.agents.DefenseAgent;
+import ac.qbaf.legalsim.agents.JudgeAgent;
+import ac.qbaf.legalsim.agents.JudgeAgent.ArgumentScore;
+import ac.qbaf.legalsim.agents.JudgeAgent.Assessment;
 import ac.qbaf.legalsim.agents.JudgeAgent.PartyArgument;
+import ac.qbaf.legalsim.agents.PartyAgent.Link;
+import ac.qbaf.legalsim.agents.PartyAgent.Links;
+import ac.qbaf.legalsim.agents.ProsecutorAgent;
 import ac.qbaf.legalsim.agents.JudgeAgent.ScoredArgument;
 import ac.qbaf.legalsim.data.LegalCase;
 import ac.qbaf.legalsim.qbaf.ArgumentCategory;
@@ -151,6 +158,29 @@ class RecordedHearingTest {
         assertEquals(0.79, ((Verdict) events.get(6)).violationStrength(), 1e-9);
         assertEquals(0.8, ((Verdict) events.get(6)).noViolationStrength(), 1e-9);
         assertEquals(LegalCase.NO_VIOLATION, ((Verdict) events.get(6)).predicted());
+    }
+
+    @Test
+    void userArgumentsGoThroughTheSameProcessAsTheJudgment() {
+        // המשתמש כתב שתי טענות למבקש ואחת לממשלה. הסוכנים מקשרים: A1 → V, A2 תוקף את G1, G1 → NV
+        ProsecutorAgent prosecutor = new ProsecutorAgent(m -> null,
+                m -> new Links(List.of(new Link("A1", List.of("V")), new Link("A2", List.of("G1")))));
+        DefenseAgent defense = new DefenseAgent(m -> null, m -> new Links(List.of(new Link("G1", List.of("NV")))));
+        JudgeAgent judge = new JudgeAgent(m -> new Assessment(List.of(
+                new ArgumentScore("A1", "other", 0.4, "r"), new ArgumentScore("A2", "other", 0.3, "r"),
+                new ArgumentScore("G1", "other", 0.6, "r"))));
+
+        Built built = RecordedHearing.fromSubmissions(CASE, prosecutor, defense, judge,
+                ac.qbaf.legalsim.agents.Language.ENGLISH);
+
+        assertEquals(List.of(new Edge("A2", "G1", Relation.ATTACK)), built.graph().edgesFrom("A2"));
+        assertEquals(List.of(new Edge("G1", "NV", Relation.SUPPORT)), built.graph().edgesFrom("G1"));
+        assertEquals(0.6, built.graph().argument("G1").baseScore());
+        // σ(V) = 0.5 + 0.5·0.4 = 0.7. G1 = 0.6 − 0.6·0.3 = 0.42 → σ(NV) = 0.5 + 0.5·0.42 = 0.71
+        Verdict verdict = (Verdict) built.events().get(built.events().size() - 1);
+        assertEquals(0.7, verdict.violationStrength(), 1e-9);
+        assertEquals(0.71, verdict.noViolationStrength(), 1e-9);
+        assertEquals(LegalCase.NO_VIOLATION, verdict.predicted());
     }
 
     @Test

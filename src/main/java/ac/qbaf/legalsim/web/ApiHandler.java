@@ -1,5 +1,6 @@
 package ac.qbaf.legalsim.web;
 
+import ac.qbaf.legalsim.agents.Language;
 import ac.qbaf.legalsim.llm.Llm;
 import ac.qbaf.legalsim.qbaf.QbafSemantics;
 import ac.qbaf.legalsim.simulation.TrialSimulation;
@@ -20,16 +21,25 @@ import java.util.regex.Pattern;
  * <pre>
  * GET  /api/health
  * GET  /api/cases
+ * POST /api/cases                       {url} — טוען תיק מ-HUDOC (מוריד, מחלץ ושומר); נשאר ברשימה
  * GET  /api/cases/{id}
- * GET  /api/cases/{id}/hearing[?demo=true]  מצב א': הטענות האמיתיות והשקילה של השופט (demo: מזויף, בלי מודל)
+ * GET  /api/cases/{id}/hearing[?demo=true&language=he]  מצב א': הטענות האמיתיות והשקילה של השופט (demo: מזויף, בלי מודל)
  * GET  /api/cases/{id}/tipping-points   501 עד שיש TippingPointAnalyzer
  * POST /api/simulations                 {caseId, rounds, fresh?, demo?} — הסימולציה האדברסרית (שמורה אם יש)
  * POST /api/strategy                    {caseId, side, text} — 501 עד שיש LitigationStrategy
+ * POST /api/user-hearing               {facts?, applicant: [...], government: [...], demo?} — פונקציונליות 2:
+ *                                       הטיעונים של המשתמש לשני הצדדים, בלי תיק. הסוכנים מקשרים, השופט שוקל,
+ *                                       ומוחזר דיון כמו בפסק דין
+ * POST /api/interactive                 {facts?, side, demo?, language?} — פונקציונליות 3: דיון מול הסוכן היריב, בלי תיק
+ * POST /api/interactive/{id}/argument   {text} — טיעון של המשתמש; מוחזרים האירועים החדשים, כולל תשובת הסוכן
+ * POST /api/interactive/{id}/close      ההכרעה ונקודות המפנה
  * </pre>
  */
 public class ApiHandler implements HttpHandler {
     private static final ObjectMapper JSON = new ObjectMapper();
     private static final Pattern CASE_PATH = Pattern.compile("/api/cases/([^/]+)(/[a-z-]+)?/?");
+
+    private static final Pattern LIVE_PATH = Pattern.compile("/api/interactive/([0-9a-f-]+)/(argument|close)");
 
     private final CaseService cases;
 
@@ -61,6 +71,13 @@ public class ApiHandler implements HttpHandler {
                     "semantics", QbafSemantics.configured().name());
         }
         if (path.equals("/api/cases") || path.equals("/api/cases/")) {
+            if (method.equals("POST")) {
+                try {
+                    return cases.importCase(text(readBody(exchange), "url"));
+                } catch (IllegalArgumentException e) {
+                    throw new BadRequestException(e.getMessage());
+                }
+            }
             requireMethod(method, "GET");
             return cases.list();
         }
@@ -73,11 +90,47 @@ public class ApiHandler implements HttpHandler {
                 case "":
                     return cases.details(id);
                 case "/hearing":
-                    return cases.hearing(id, demo(exchange));
+                    try {
+                        return cases.hearing(id, demo(exchange), language(exchange));
+                    } catch (IllegalArgumentException e) {
+                        throw new BadRequestException(e.getMessage());
+                    }
                 case "/tipping-points":
                     return cases.tippingPoints(id);
                 default:
                     break;
+            }
+        }
+        if (path.equals("/api/user-hearing")) {
+            requireMethod(method, "POST");
+            JsonNode request = readBody(exchange);
+            try {
+                return cases.userHearing(request.path("facts").asText(""), strings(request.path("applicant")),
+                        strings(request.path("government")), request.path("demo").asBoolean(false),
+                        Language.fromCode(request.path("language").asText("")));
+            } catch (IllegalArgumentException e) {
+                throw new BadRequestException(e.getMessage());
+            }
+        }
+        if (path.equals("/api/interactive")) {
+            requireMethod(method, "POST");
+            JsonNode request = readBody(exchange);
+            try {
+                return cases.openInteractive(request.path("facts").asText(""), text(request, "side"),
+                        request.path("demo").asBoolean(false),
+                        Language.fromCode(request.path("language").asText("")));
+            } catch (IllegalArgumentException e) {
+                throw new BadRequestException(e.getMessage());
+            }
+        }
+        Matcher live = LIVE_PATH.matcher(path);
+        if (live.matches()) {
+            requireMethod(method, "POST");
+            try {
+                return live.group(2).equals("close") ? cases.closeInteractive(live.group(1))
+                        : cases.argueInteractive(live.group(1), text(readBody(exchange), "text"));
+            } catch (IllegalArgumentException e) {
+                throw new BadRequestException(e.getMessage());
             }
         }
         if (path.equals("/api/simulations")) {
@@ -98,6 +151,17 @@ public class ApiHandler implements HttpHandler {
         throw new CaseService.NotFoundException("No such endpoint: " + method + " " + path);
     }
 
+    /** ?language=he בכתובת. בלי הפרמטר: אנגלית. */
+    private static Language language(HttpExchange exchange) {
+        String query = exchange.getRequestURI().getQuery();
+        for (String part : query == null ? new String[0] : query.split("&")) {
+            if (part.startsWith("language=")) {
+                return Language.fromCode(part.substring("language=".length()));
+            }
+        }
+        return Language.ENGLISH;
+    }
+
     /** ?demo=true בכתובת. */
     private static boolean demo(HttpExchange exchange) {
         String query = exchange.getRequestURI().getQuery();
@@ -116,6 +180,12 @@ public class ApiHandler implements HttpHandler {
         } catch (IOException e) {
             throw new BadRequestException("The request body is not valid JSON");
         }
+    }
+
+    private static java.util.List<String> strings(JsonNode array) {
+        java.util.List<String> result = new java.util.ArrayList<>();
+        array.forEach(item -> result.add(item.asText("")));
+        return result;
     }
 
     private static String text(JsonNode request, String field) {

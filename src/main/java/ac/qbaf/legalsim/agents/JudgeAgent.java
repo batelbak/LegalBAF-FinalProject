@@ -140,6 +140,12 @@ public class JudgeAgent extends Agent {
      * בשורה של כל טיעון מופיעים הצד והיחס, למשל "D1 (government) attacks P1: ...".
      */
     public List<ScoredArgument> assess(String facts, List<PartyArgument> arguments, QbafGraph graph) {
+        return assess(facts, arguments, graph, "");
+    }
+
+    /** instruction: הוראה נוספת בסוף ההודעה, למשל שפת הנימוקים. ריק אם אין. */
+    public List<ScoredArgument> assess(String facts, List<PartyArgument> arguments, QbafGraph graph,
+                                       String instruction) {
         StringBuilder message = new StringBuilder("<facts>\n").append(facts).append("\n</facts>\n\n");
         if (graph != null) {
             message.append("<graph>\n").append(PartyAgent.describe(graph)).append("</graph>\n\n");
@@ -153,6 +159,9 @@ public class JudgeAgent extends Agent {
             message.append(": ").append(argument.text()).append('\n');
         }
         message.append("</arguments to assess>");
+        if (!instruction.isBlank()) {
+            message.append("\n\n").append(instruction);
+        }
 
         // מודל מקומי קטן לפעמים מדלג על טיעון או ממציא קטגוריה: מנסים שוב לפני שנכשלים
         RuntimeException last = null;

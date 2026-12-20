@@ -250,8 +250,14 @@ public abstract class PartyAgent extends Agent {
                 Rules for every turn:
                 - Give at most %d items; fewer is better than weak ones.
                 - Each new argument is one self-contained claim of one to three sentences.
-                - Choose the targets the argument really answers. Answering the other side's strongest \
-                arguments directly is usually more effective than adding another point under a decision.
+                - Each item is one of three kinds of move, and none is preferred over the others:
+                  a main point: a reason for or against a decision (targets V and/or NV);
+                  a rebuttal: it attacks a specific argument of the other side;
+                  a reinforcement: it supports one of your own arguments with a NEW, independent reason \
+                (a further fact, authority or principle), typically when that argument has been attacked.
+                  Choose whichever the case calls for, and choose the targets the argument really answers.
+                - A reinforcement is not a repetition: restating or rephrasing the same reason is forbidden, \
+                adding a new reason for the same conclusion is not.
                 - Never repeat or rephrase an argument already made by either side. If one of YOUR earlier \
                 arguments already answers a newer node, do not restate it: add an item with reuse set to that \
                 argument's id and targets set to the further nodes it answers. An argument cannot answer a node \
@@ -323,6 +329,11 @@ public abstract class PartyAgent extends Agent {
      * שימוש חוזר — טיעון קיים של הצד הזה ולפחות יעד אחד שאפשר להוסיף אליו קשת. פריט לא תקין נזרק.
      */
     public List<Draft> argue(String facts, QbafGraph graph, int round, int maxArguments) {
+        return argue(facts, graph, round, maxArguments, "");
+    }
+
+    /** instruction: הוראה נוספת בסוף ההודעה, למשל שפת הדיון. ריק אם אין. */
+    public List<Draft> argue(String facts, QbafGraph graph, int round, int maxArguments, String instruction) {
         StringBuilder message = new StringBuilder("<facts>\n").append(facts).append("\n</facts>\n\n<graph>\n");
         message.append(describe(graph));
         if (graph.partyArguments().isEmpty()) {
@@ -330,6 +341,9 @@ public abstract class PartyAgent extends Agent {
         }
         message.append("</graph>\n\nThis is round ").append(round).append(". You speak for the ").append(side())
                 .append(". Give at most ").append(maxArguments).append(" items, each with its targets.");
+        if (!instruction.isBlank()) {
+            message.append("\n\n").append(instruction);
+        }
 
         Move move = llm.apply(message.toString());
         List<Draft> drafts = move == null ? null : move.arguments();
@@ -443,6 +457,34 @@ public abstract class PartyAgent extends Agent {
             }
         }
         return result;
+    }
+
+    /**
+     * דיון אינטראקטיבי: קובע על מה עונה טיעון חדש אחד של הצד הזה, שהמשתמש ניסח, מול הגרף עד עכשיו.
+     * אותם כללים כמו ב-linkSubmissions: נקודה עיקרית (החלטות בלבד) או תגובה ל-1–MAX_LINK_TARGETS טיעונים.
+     * בלי תשובה תקינה: ההחלטה שהצד מבקש.
+     */
+    public List<String> linkArgument(String facts, QbafGraph graph, String id, String text) {
+        List<String> fallback = List.of(decisionNode());
+        if (linker == null) {
+            return fallback;
+        }
+        Set<String> targets = new LinkedHashSet<>(QbafGraph.DECISIONS);
+        graph.partyArguments().forEach(a -> targets.add(a.id()));
+        Map<String, Set<String>> allowed = Map.of(id, targets);
+        String message = "<facts>\n" + facts + "\n</facts>\n\n<graph>\n" + describe(graph) + "</graph>\n\n"
+                + "This is a live hearing, so you have exactly one new submission, made after everything in the "
+                + "graph. Classify only this one. It may be a main point or a response, whichever it really is; "
+                + "your side does not need a main point in this turn.\n" + id + " (" + side() + "): " + text
+                + "\n\nYour submissions and the ids each may respond to:\n" + id + ": "
+                + String.join(", ", targets) + "\n";
+        Map<String, List<String>> result = new LinkedHashMap<>();
+        if (!applyLinks(linker.apply(message), allowed, result).isEmpty()) {
+            applyLinks(linker.apply(message + "\nYour previous answer gave more than " + MAX_LINK_TARGETS
+                    + " targets, which is not a real link. Give only the one or two arguments it directly answers, "
+                    + "or decision targets only."), allowed, result);
+        }
+        return result.getOrDefault(id, fallback);
     }
 
     private static boolean hasMainPoint(Map<String, List<String>> links) {
