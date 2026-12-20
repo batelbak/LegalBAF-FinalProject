@@ -25,14 +25,14 @@ export function addRoundMark(text) {
 export function addEntry(cls, head, argumentId, bodyHtml) {
   const el = document.createElement('div');
   el.className = 'entry ' + cls;
-  el.innerHTML = `<div class="entry-head">${escapeHtml(head)}${argumentId ? ` <span class="entry-id">${escapeHtml(argumentId)}</span>` : ''}</div>` +
-    (bodyHtml == null ? '<div class="typing" aria-label="drafting"><i></i><i></i><i></i></div>' : `<p class="entry-text">${bodyHtml}</p>`);
+  el.innerHTML = `<div class="entry-head" dir="auto">${escapeHtml(head)}${argumentId ? ` <span class="entry-id">${escapeHtml(argumentId)}</span>` : ''}</div>` +
+    (bodyHtml == null ? '<div class="typing" aria-label="drafting"><i></i><i></i><i></i></div>' : `<p class="entry-text" dir="auto">${bodyHtml}</p>`);
   if (argumentId) el.dataset.id = argumentId;
   return append(el);
 }
 
 export function fillEntry(el, text) {
-  el.querySelector('.typing').outerHTML = `<p class="entry-text">${escapeHtml(text)}</p>`;
+  el.querySelector('.typing').outerHTML = `<p class="entry-text" dir="auto">${escapeHtml(text)}</p>`;
   record().scrollTop = record().scrollHeight;
 }
 

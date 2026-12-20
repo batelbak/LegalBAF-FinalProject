@@ -5,6 +5,7 @@ import ac.qbaf.legalsim.agents.JudgeAgent;
 import ac.qbaf.legalsim.agents.JudgeAgent.ArgumentScore;
 import ac.qbaf.legalsim.agents.JudgeAgent.Assessment;
 import ac.qbaf.legalsim.agents.JudgeAgent.ScoredArgument;
+import ac.qbaf.legalsim.agents.Language;
 import ac.qbaf.legalsim.agents.PartyAgent;
 import ac.qbaf.legalsim.agents.PartyAgent.Draft;
 import ac.qbaf.legalsim.agents.PartyAgent.Link;
@@ -14,6 +15,7 @@ import ac.qbaf.legalsim.agents.ProsecutorAgent;
 import ac.qbaf.legalsim.data.LegalCase;
 import ac.qbaf.legalsim.qbaf.ArgumentCategory;
 import ac.qbaf.legalsim.qbaf.QbafGraph;
+import ac.qbaf.legalsim.simulation.InteractiveHearing;
 import ac.qbaf.legalsim.simulation.RecordedHearing;
 import ac.qbaf.legalsim.simulation.TrialSimulation;
 
@@ -56,6 +58,13 @@ public final class DemoEngine {
     public TrialSimulation simulation() {
         return new TrialSimulation(new ProsecutorAgent(party("applicant"), linker()),
                 new DefenseAgent(party("government"), linker()), judge());
+    }
+
+    /** דיון אינטראקטיבי עם סוכנים ושופט מזויפים. */
+    public InteractiveHearing interactive(LegalCase legalCase, String userSide) {
+        return new InteractiveHearing(legalCase, userSide, new ProsecutorAgent(party("applicant"), linker()),
+                new DefenseAgent(party("government"), linker()), judge(),
+                Language.ENGLISH);
     }
 
     /** מצב א' בהדגמה: הטענות האמיתיות, עם מבנה וציונים מזויפים. */
@@ -110,10 +119,14 @@ public final class DemoEngine {
                 } else if (!own.isEmpty() && roll < 0.75) {
                     targets.add(own.get(random.nextInt(own.size())));
                 } else {
-                    targets.add(QbafGraph.CLAIM);
+                    // נקודה עיקרית: בעד ההחלטה של הצד, לפעמים גם נגד ההחלטה של הצד השני
+                    targets.add(QbafGraph.decisionOf(side));
+                    if (random.nextDouble() < 0.25) {
+                        targets.add(otherDecision(side));
+                    }
                 }
-                if (!targets.contains(QbafGraph.CLAIM) && random.nextDouble() < 0.15) {
-                    targets.add(QbafGraph.CLAIM);
+                if (targets.stream().noneMatch(QbafGraph::isDecision) && random.nextDouble() < 0.15) {
+                    targets.add(QbafGraph.decisionOf(side));
                 }
                 drafts.add(new Draft(MARK + " Placeholder " + who + " argument responding to "
                         + String.join(" and ", targets) + ". No model was run, so this text carries no legal content.",
@@ -123,13 +136,20 @@ public final class DemoEngine {
         };
     }
 
+    private static String otherDecision(String side) {
+        return QbafGraph.VIOLATION.equals(QbafGraph.decisionOf(side)) ? QbafGraph.NO_VIOLATION : QbafGraph.VIOLATION;
+    }
+
     /** אחד משלושת הטיעונים האחרונים ברשימה. */
     private String recent(List<String> ids) {
         int from = Math.max(0, ids.size() - 3);
         return ids.get(from + random.nextInt(ids.size() - from));
     }
 
-    /** קישור מזויף של טענות אמיתיות: בערך מחצית עונות לטענה קודמת של הצד השני (לפעמים לשתיים), השאר ל-C. */
+    /**
+     * קישור מזויף של טענות אמיתיות: בערך מחצית עונות לטענה קודמת של הצד השני (לפעמים לשתיים), השאר הן נקודות
+     * עיקריות אל ההחלטה של הצד (ולפעמים גם נגד ההחלטה של הצד השני).
+     */
     private Function<String, Links> linker() {
         return message -> {
             String allowedPart = message.substring(Math.max(0, message.indexOf("Your submissions and the ids")));
@@ -140,7 +160,7 @@ public final class DemoEngine {
                 List<String> options = new ArrayList<>();
                 for (String option : m.group(2).split(",\\s*")) {
                     // רק טענות של הצד השני (אות ראשונה שונה) — כך מתקבלות התקפות
-                    if (!option.equals(QbafGraph.CLAIM) && option.charAt(0) != id.charAt(0)) {
+                    if (!QbafGraph.isDecision(option) && option.charAt(0) != id.charAt(0)) {
                         options.add(option);
                     }
                 }
@@ -151,7 +171,11 @@ public final class DemoEngine {
                         targets.add(recent(options));
                     }
                 } else {
-                    targets.add(QbafGraph.CLAIM);
+                    String side = id.startsWith("A") ? "applicant" : "government";
+                    targets.add(QbafGraph.decisionOf(side));
+                    if (random.nextDouble() < 0.25) {
+                        targets.add(otherDecision(side));
+                    }
                 }
                 links.add(new Link(id, List.copyOf(targets)));
             }

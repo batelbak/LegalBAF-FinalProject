@@ -14,7 +14,18 @@ export const CATEGORY_LABELS = {
   other: 'Other',
 };
 
-export const categoryLabel = id => CATEGORY_LABELS[id] || id;
+const CATEGORY_LABELS_HE = {
+  public_interest: 'עניין ציבורי',
+  status_of_person: 'מעמד האדם',
+  prior_conduct: 'התנהגות קודמת',
+  truth_and_verification: 'אמת ואימות',
+  content_and_form: 'תוכן וצורה',
+  severity_of_sanction: 'חומרת העונש',
+  lawfulness_and_aim: 'חוקיות ותכלית',
+  other: 'אחר',
+};
+
+export const categoryLabel = (id, hebrew = false) => (hebrew ? CATEGORY_LABELS_HE : CATEGORY_LABELS)[id] || id;
 
 export const decisionName = d => d === VIOLATION ? 'Violation of Article 10'
   : d === NO_VIOLATION ? 'No violation of Article 10' : 'Undecided';

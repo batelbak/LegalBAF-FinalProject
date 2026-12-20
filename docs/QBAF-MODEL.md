@@ -11,7 +11,7 @@ A QBAF is a quadruple ⟨X, R⁻, R⁺, τ⟩:
 
 | Paper | Code (`qbaf/QbafGraph.java`) |
 |---|---|
-| X, the arguments | `arguments()`: the claim C plus every argument the agents enter |
+| X, the arguments | `arguments()`: the two decision nodes V and NV plus every argument the agents enter |
 | R⁻, attack | an `Edge` with `Relation.ATTACK` |
 | R⁺, support | an `Edge` with `Relation.SUPPORT` |
 | τ, the base score in [0,1] | `Argument.baseScore`, set **only** by the judge (`score`) |
@@ -23,33 +23,36 @@ A QBAF is a quadruple ⟨X, R⁻, R⁺, τ⟩:
 
 QuAD requires only that the relation is **acyclic**. It is not restricted to a tree: in QuAD Figure 3, P1 supports both A1 and A2, and C1 attacks both A2 and P1. The code follows that definition.
 
-- **One argument can answer several nodes.** Each argument has one or more outgoing edges, to C and/or to earlier arguments.
+- **One argument can answer several nodes.** Each argument has one or more outgoing edges, to a decision and/or to other arguments.
 - **One node can receive many attackers and supporters.**
-- **The root is the central claim C**: "The interference with the applicant's freedom of expression violated Article 10."
-  - τ(C) = 0.5, which QuAD §4.3 identifies as the right base score "when there is no a-priori attitude".
-  - Only the arguments move it.
+- **There are two roots, the decision nodes:**
+  - **V**: "There has been a violation of Article 10."
+  - **NV**: "There has been no violation of Article 10."
+  - τ(V) = τ(NV) = 0.5, which QuAD §4.3 identifies as the right base score "when there is no a-priori attitude".
+  - Only the arguments move them. The decision with the higher final strength σ wins (see "The verdict").
 
 `QbafGraph` enforces these invariants, whatever the agents ask for:
 
 | Invariant | How |
 |---|---|
 | No cycles | An edge is refused if its target already reaches its source (`canAddEdge`) |
-| Every argument reaches C | Every argument keeps at least one outgoing edge |
+| Every argument reaches a decision | Every argument keeps at least one outgoing edge |
 | At most one edge between two nodes | An argument cannot both attack and support the same target |
-| C answers nothing, and τ(C) is fixed | `addEdge` and `score` refuse |
+| V and NV answer nothing, and their τ is fixed | `addEdge` and `score` refuse |
 
-The relation of each edge follows from the sides (`PartyAgent.relationTo`) and is not a free choice:
-- applicant → C: support; government → C: attack;
+The agent chooses **which** decision or decisions an argument answers: V, NV, or both. The relation of each edge then follows from the sides (`PartyAgent.relationTo`):
+- an argument → the decision its own side seeks (applicant → V, government → NV): support;
+- an argument → the decision the other side seeks (applicant → NV, government → V): attack;
 - an argument → the other side's argument: attack;
 - an argument → its own side's argument: support.
 
-So one argument can attack one node and support another (for example, attack D2 and support C). That is allowed in a QBAF, where R⁻ and R⁺ are independent relations. It is more general than strict QuAD, where each argument is either a pro or a con for everything it points at.
+So one argument can attack one node and support another (for example, support V and attack NV, or attack D2 and support V). That is allowed in a QBAF, where R⁻ and R⁺ are independent relations. It is more general than strict QuAD, where each argument is either a pro or a con for everything it points at.
 
 ## What is open to the agents
 
 | Decision | Who | In the code |
 |---|---|---|
-| Which nodes an argument answers (one or several) | Party agents | `Draft.targets` |
+| Which nodes an argument answers (one or several), including which decision(s) | Party agents | `Draft.targets` |
 | Reuse an earlier argument of its own against further nodes, instead of restating it | Party agents | `Draft.reuse` → `PartyAgent.reuse` → `QbafGraph.addEdge` |
 | Which nodes each real submission answers (stage A) | Party agents | `Link.targets` → `structures/<case>.json` |
 | Category and base score τ of each argument | Judge | `ArgumentScore.category`, `strength` |
@@ -80,7 +83,7 @@ The code realises "one argument, one node" in two ways:
 
 ## The semantics
 
-IJAR Table 1 lists three semantics for a general QBAF on [0,1]. All three are implemented, selectable with the environment variable `LEGALSIM_SEMANTICS` (`df-quad`, `quad`, `euler`). Every verdict also reports σ(C) under all three; if the verdict changes between them, the case is fragile.
+IJAR Table 1 lists three semantics for a general QBAF on [0,1]. All three are implemented, selectable with the environment variable `LEGALSIM_SEMANTICS` (`df-quad`, `quad`, `euler`). Every verdict also reports σ(V) and σ(NV) under all three; if the verdict changes between them, the case is fragile.
 
 | Semantics | Source | Balanced | Monotonic | Code |
 |---|---|---|---|---|
@@ -110,10 +113,14 @@ IJAR §4 reduces its 11 group properties to two principles. `qbaf/Principles.jav
 
 ## The verdict
 
-`qbaf/QbafSemantics.java` reads the verdict off σ(C):
-- above 0.5 means **violation**;
-- below 0.5 means **no violation**;
-- exactly 0.5 means **undecided** (under a balanced semantics, the attacks and supports on C cancel out).
+`qbaf/QbafSemantics.java` compares the final strengths of the two decision nodes:
+- σ(V) > σ(NV) means **violation**;
+- σ(V) < σ(NV) means **no violation**;
+- σ(V) = σ(NV) means **undecided**.
+
+The margin σ(V) − σ(NV) is reported with every verdict.
+
+**Saturation.** Under DF-QuAD the supporters of a node aggregate as 1 − Π(1 − σᵢ). When each side places many main points directly under its own decision, both σ(V) and σ(NV) approach 1, and the margin between them becomes small. This is a property of the semantics, not of the code. Main points that attack the other side's decision, and responses that attack the other side's arguments, are what separate the two decisions.
 
 During a hearing the ruling is computed on `QbafGraph.scoredSubgraph()`: the arguments the judge has already weighed, and the edges among them.
 
@@ -127,7 +134,6 @@ During a hearing the ruling is computed on `QbafGraph.scoredSubgraph()`: the arg
 
 ## What the papers define that is not used here
 
-- **Several answer nodes.** QuAD compares alternative answers to one issue. Here the issue is binary, so one claim C is enough: σ(C) against its neutral base score.
 - **Attack-only or support-only frameworks, and fixed base scores** (IJAR §3). These are restrictions of the general QBAF; the semantics that exist only for them (h-categoriser, social models, and others in IJAR §5) do not apply to a bipolar graph with judged base scores.
 - **Cycles.** Both DF-QuAD and the restricted Euler semantics are defined for acyclic graphs, so the graph refuses them.
 

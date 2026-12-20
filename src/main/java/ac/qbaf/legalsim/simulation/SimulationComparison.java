@@ -15,18 +15,20 @@ import java.util.TreeMap;
 
 /**
  * השוואה בין הגרף מהסימולציה לגרף מהטענות האמיתיות (סעיף 5.6 בסיכום שלב א').
- * מחושב כאן מה שאפשר בלי קריאה נוספת ל-LLM: הכרעה ו-σ(C), מספר טיעונים, מבנה הגרף (עומק, התקפות מול
+ * מחושב כאן מה שאפשר בלי קריאה נוספת ל-LLM: הכרעה, σ(V) ו-σ(NV), מספר טיעונים, מבנה הגרף (עומק, התקפות מול
  * תמיכות), התפלגות ציוני הבסיס לפי קטגוריה, ובאיזה סבב ההכרעה התייצבה.
  * כיסוי הטענות האמיתיות וזיהוי טיעונים חדשים דורשים התאמה סמנטית בין טקסטים ועוד לא ממומשים.
  */
 public final class SimulationComparison {
 
     /**
-     * צד אחד של ההשוואה. margin = σ(C) − 0.5 (חיובי: לטובת הפרה).
-     * attacks / supports: מספר הקשתות מכל סוג. maxDepth: המרחק הגדול ביותר מ-C (לפי המסלול הקצר של כל טיעון).
+     * צד אחד של ההשוואה. margin = σ(V) − σ(NV) (חיובי: לטובת הפרה).
+     * attacks / supports: מספר הקשתות מכל סוג. maxDepth: המרחק הגדול ביותר מקודקוד החלטה (לפי המסלול הקצר
+     * של כל טיעון).
      * multiTarget: כמה טיעונים עונים ליותר מקודקוד אחד.
      */
-    public record Side(String predicted, double claimStrength, double margin, Map<String, Integer> arguments,
+    public record Side(String predicted, double violationStrength, double noViolationStrength, double margin,
+                       Map<String, Integer> arguments,
                        int attacks, int supports, int maxDepth, int multiTarget,
                        Map<String, Map<String, Double>> baseScoreByCategory) {
     }
@@ -94,7 +96,7 @@ public final class SimulationComparison {
             }
             maxDepth = Math.max(maxDepth, graph.depth(a.id()));
         }
-        return new Side(ruling.leading(), ruling.claimStrength(), ruling.claimStrength() - QbafGraph.NEUTRAL,
+        return new Side(ruling.leading(), ruling.violationStrength(), ruling.noViolationStrength(), ruling.margin(),
                 counts, attacks, supports, maxDepth, multiTarget, byCategory);
     }
 

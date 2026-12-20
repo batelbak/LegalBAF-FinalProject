@@ -8,9 +8,10 @@ export function emptyHearing() {
     edges: [],                       // { from, to, relation } — טיעון יכול לענות לכמה קודקודים
     baseScores: {},                  // id → τ שהשופט קבע
     strengths: {},                   // id → σ לפי הסמנטיקה
-    claimStrength: 0.5,              // σ(C)
+    violationStrength: 0.5,          // σ(V)
+    noViolationStrength: 0.5,        // σ(NV)
     leading: null,
-    history: [],                     // { id, m = σ(C) − 0.5, flip, decisive } לגרף הזמן
+    history: [],                     // { id, m = σ(V) − σ(NV), flip, decisive } לגרף הזמן
     pruned: {},                      // כפיל → המקור שאליו מוזג
     round: 0,
     verdict: null,
@@ -40,6 +41,11 @@ export class HearingPlayer {
     this.busy = false;
     this.hearing = emptyHearing();
     this.totalRounds = Math.max(0, ...events.map(e => e.round || 0));
+  }
+
+  /** דיון אינטראקטיבי: אירועים נוספים אחרי אלה שכבר נוגנו. */
+  append(events) {
+    this.events = this.events.concat(events);
   }
 
   get finished() {
@@ -94,9 +100,10 @@ export class HearingPlayer {
     const flip = decided && event.leading !== h.lastLead;
     if (decided) h.lastLead = event.leading;
     h.strengths = event.strengths;
-    h.claimStrength = event.claimStrength;
+    h.violationStrength = event.violationStrength;
+    h.noViolationStrength = event.noViolationStrength;
     h.leading = event.leading;
-    h.history.push({ id: event.argumentId, m: event.claimStrength - 0.5, flip });
+    h.history.push({ id: event.argumentId, m: event.violationStrength - event.noViolationStrength, flip });
     h.history.forEach(x => { x.decisive = false; });
     const lastFlip = [...h.history].reverse().find(x => x.flip);
     if (lastFlip) lastFlip.decisive = true;
@@ -111,9 +118,10 @@ export class HearingPlayer {
     }
     const prosecution = event.side === 'applicant';
     if (event.type === 'present') {
-      this.view.status(prosecution ? 'Prosecution agent is drafting…' : 'Defence agent is drafting…', 'live');
+      const byUser = event.agent === 'user';
+      this.view.status(byUser ? 'Your argument enters the graph…' : prosecution ? 'Prosecution agent is drafting…' : 'Defence agent is drafting…', 'live');
       const entry = this.view.drafting(event);
-      await this.wait(DRAFT_MS);
+      await this.wait(byUser ? ROUND_MS : DRAFT_MS);
       entry.fill();
       h.nodes.push({ id: event.argumentId, text: event.text, side: event.side });
       h.edges.push(...event.edges);

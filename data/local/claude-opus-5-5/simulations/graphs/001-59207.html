@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QBAF Graph</title>
+<style>
+  :root {
+    --bg: #f7f7f5; --panel: #ffffff; --text: #1d1d1f; --muted: #6b6b70; --line: #e2e2e0;
+    --violation: #b03a2e; --no-violation: #1f6f8b;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #161618; --panel: #1f1f22; --text: #ececee; --muted: #9a9aa0; --line: #333338;
+            --violation: #e06c5f; --no-violation: #5fb3d1; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Arial, sans-serif; }
+  main { max-width: 1200px; margin: 0 auto; padding: 24px 16px 48px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  .sub { color: var(--muted); margin: 0 0 20px; }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; margin-bottom: 16px; }
+  .verdict { display: flex; flex-wrap: wrap; gap: 24px; align-items: center; }
+  .verdict .item b { display: block; font-size: 13px; color: var(--muted); font-weight: 500; }
+  .verdict .item span { font-size: 18px; font-weight: 600; }
+  .ok { color: #2e8b57; } .bad { color: #c0392b; }
+  .bars { flex: 1 1 320px; }
+  .bar { display: flex; align-items: center; gap: 8px; margin: 4px 0; }
+  .bar .label { width: 120px; font-size: 13px; }
+  .bar .track { flex: 1; height: 14px; background: var(--line); border-radius: 7px; overflow: hidden; }
+  .bar .fill { height: 100%; border-radius: 7px; }
+  .bar .num { width: 52px; font-variant-numeric: tabular-nums; font-size: 13px; text-align: left; }
+  svg { width: 100%; height: auto; display: block; direction: ltr; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; margin-top: 8px; }
+  .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-left: 6px; vertical-align: -1px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: right; padding: 8px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 500; font-size: 13px; }
+  td.en { direction: ltr; text-align: left; }
+  tr.selected { background: color-mix(in srgb, var(--no-violation) 14%, transparent); }
+  .chip { display: inline-block; padding: 1px 8px; border-radius: 10px; color: #fff; font-size: 12px; white-space: nowrap; }
+  .table-wrap { overflow-x: auto; }
+  .node { cursor: pointer; }
+</style>
+</head>
+<body>
+<main>
+  <h1 id="title"></h1>
+  <p class="sub">גרף QBAF (Baroni, Rago &amp; Toni 2019) עם שני קודקודי החלטה: V — הפרה, NV — אין הפרה. כל טיעון תוקף (−, מקווקו) או תומך (+, רציף) בהחלטה ו/או בטיעונים אחרים — טיעון אחד יכול לענות לכמה קודקודים.
+    השופט קובע ציון בסיס τ לכל טיעון; העוצמה הסופית σ מחושבת בסמנטיקה הדרגתית (ברירת מחדל DF-QuAD). שתי ההחלטות מתחילות ב-0.5, ומנצחת ההחלטה שה-σ שלה גבוה יותר.</p>
+
+  <section class="panel verdict">
+    <div class="item"><b>הכרעת המערכת</b><span id="predicted"></span></div>
+    <div class="item"><b>הכרעת בית הדין</b><span id="actual"></span></div>
+    <div class="item"><b>התאמה</b><span id="match"></span></div>
+    <div class="bars" id="bars"></div>
+  </section>
+
+  <section class="panel">
+    <svg id="graph" role="img" aria-label="QBAF graph"></svg>
+    <div class="legend" id="legend"></div>
+  </section>
+
+  <section class="panel table-wrap">
+    <table>
+      <thead><tr><th>#</th><th>צד</th><th>יחס</th><th>קטגוריה</th><th>τ</th><th>σ</th><th>טיעון</th><th>נימוק השופט</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </section>
+</main>
+<script>
+const DATA = {
+  "caseId" : "001-59207",
+  "title" : "Tammer v. Estonia",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.31421547717918763
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.4743523137877971
+  } ],
+  "actualOutcome" : "no_violation",
+  "predictedOutcome" : "no_violation",
+  "violationStrength" : 0.31421547717918763,
+  "noViolationStrength" : 0.4743523137877971,
+  "arguments" : [ {
+    "id" : "P1",
+    "side" : "applicant",
+    "text" : "Ms Laanaru was a public figure in her own right, not merely a politician's partner: she was a long-standing political aide and ministerial counsellor, an active Centre Party member and party newspaper editor, and she publicly claimed responsibility for the secret tape recordings that brought down a minister. The limits of acceptable criticism are therefore wider for her, and the Supreme Court erred in treating her as a mere 'person close to' a public figure.",
+    "category" : "status_of_person",
+    "strength" : 0.45,
+    "baseScore" : 0.45,
+    "finalStrength" : 0.04168755000000007,
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Her political roles and her public assumption of responsibility for the tapes give her some public status, but the Court in Tammer considered the remarks related to her private life, which limits the weight of her public role here."
+  }, {
+    "id" : "P2",
+    "side" : "applicant",
+    "text" : "The remarks were value judgments with a sufficient factual basis, drawn from Ms Laanaru's own account of breaking up a married man's family and sacrificing her child to her career, which was then being published and publicly debated. Value judgments are not susceptible of proof, and the domestic courts' holding that liability did not depend on the truth of the underlying qualities ignored the requirement that they assess the factual basis and context.",
+    "category" : "truth_and_verification",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.4,
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "The words were value judgments with some factual basis in her own memoirs. However, the Court found the applicant could have formulated criticism without such insulting expressions, so factual basis alone is not decisive."
+  }, {
+    "id" : "P3",
+    "side" : "applicant",
+    "text" : "The domestic courts failed to weigh the applicant's press freedom against Ms Laanaru's reputation. They faulted him for his choice of two words that the official expert found not linguistically improper, rejected his claim that no synonyms existed, and so substituted their own view of proper journalistic technique. That is not an acceptable reason, since Article 10 protects the form as well as the substance of expression, including a degree of exaggeration.",
+    "category" : "content_and_form",
+    "strength" : 0.35,
+    "baseScore" : 0.35,
+    "finalStrength" : 0.1245125,
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "P3",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Article 10 does protect form and a degree of exaggeration. But the domestic courts did engage in balancing, and the Court accepted that the words were gratuitous value judgments, so the argument is contestable."
+  }, {
+    "id" : "D1",
+    "side" : "government",
+    "text" : "Even if Ms Laanaru had some public role, the impugned words did not concern her political conduct, the tape-recording affair or any public function, but her private family life: her relationship with a married man and how she raised her child. Remarks of that kind contribute nothing to a debate of general interest, and the margin for protecting reputation is wider when the press intrudes into intimate matters unconnected with any public role.",
+    "category" : "public_interest",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.629444,
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "P1",
+      "relation" : "attack"
+    }, {
+      "from" : "D1",
+      "to" : "V",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "This is central to Tammer: the remarks concerned her private life and did not justify the use of the words in question in the public interest. It effectively rebuts the public-figure argument."
+  }, {
+    "id" : "D2",
+    "side" : "government",
+    "text" : "The domestic courts did weigh the competing interests. They expressly recognised press freedom under Article 45 of the Constitution and Article 10, and they confined liability to the gratuitously degrading form of the remarks, holding that the same substance stated in neutral terms would not have been an insult. A sanction on form alone, where the information itself remains free, falls within the State's margin of appreciation, and the applicant refused to settle the matter by publishing an apology.",
+    "category" : "content_and_form",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "finalStrength" : 0.64425,
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "P3",
+      "relation" : "attack"
+    }, {
+      "from" : "D2",
+      "to" : "V",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "The Court agreed that the domestic courts balanced the interests, and that the applicant could have expressed his criticism without insulting words. Liability was confined to form, which is a strong point."
+  }, {
+    "id" : "D3",
+    "side" : "government",
+    "text" : "The interference was prescribed by Article 130 of the Criminal Code, which the Supreme Court interpreted foreseeably as the only remedy for defamatory value judgments. It pursued the legitimate aim of protecting the reputation and rights of others, and the sanction was proportionate: a modest fine of 220 kroons, with no damages, imprisonment or bar on journalism, imposed by a private prosecution initiated by the victim.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.42358439999999997,
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "The modest fine and the lawfulness and legitimate aim of the interference support proportionality, as the Court noted. However, the sanction was criminal in nature, which somewhat tempers the argument."
+  }, {
+    "id" : "P4",
+    "side" : "applicant",
+    "text" : "The private matters were not intruded upon by the press but were put into the public domain by Ms Laanaru herself, whose memoirs reflecting on breaking up a married man's family and sacrificing her child to her career were being serialised and debated at the time. Having chosen to publicise these aspects of her life in connection with her political career, she cannot claim the same protection for them as for genuinely intimate matters that were never disclosed.",
+    "category" : "prior_conduct",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.14940000000000003,
+    "edges" : [ {
+      "from" : "P4",
+      "to" : "D1",
+      "relation" : "attack"
+    }, {
+      "from" : "P4",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Invokes the claimant's own role in generating the material through her memoirs, which is a prior-conduct consideration. It is weakened on these facts because publication was by Russak against her will and in breach of an injunction, so it is only moderately persuasive."
+  }, {
+    "id" : "P5",
+    "side" : "applicant",
+    "text" : "The modest amount of the fine does not render the interference proportionate: what matters is that the applicant was criminally convicted for insult merely for words used in a journalistic interview. A criminal conviction of a journalist for a value judgment carries a chilling effect on the press, regardless of the sum imposed.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.45,
+    "baseScore" : 0.45,
+    "finalStrength" : 0.17910000000000004,
+    "edges" : [ {
+      "from" : "P5",
+      "to" : "D3",
+      "relation" : "attack"
+    }, {
+      "from" : "P5",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "The chilling effect of a criminal conviction is a recognised concern even where the fine is small. Here, however, the penalty was minimal and arose from a private prosecution, so the argument is relevant but contestable."
+  }, {
+    "id" : "P6",
+    "side" : "applicant",
+    "text" : "The refusal to apologise cannot weigh against the applicant, since treating a journalist's unwillingness to retract his own value judgment as proof of direct criminal intent penalises him for maintaining his opinion. Moreover, the Court of Appeal expressly limited its examination to the offended party's claims and did not consider the remarks in the context of the whole interview, which shows that no genuine balancing of the competing interests took place.",
+    "category" : "content_and_form",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.14100000000000001,
+    "edges" : [ {
+      "from" : "P6",
+      "to" : "D2",
+      "relation" : "attack"
+    }, {
+      "from" : "P6",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Disputes whether the domestic balancing was adequate, pointing to the reliance on the refusal to apologise and the narrowed scope of the appeal court's review. The point is partly undercut because the Supreme Court did address the full context."
+  }, {
+    "id" : "D4",
+    "side" : "government",
+    "text" : "Ms Laanaru did not put these matters into the public domain: the City Court had prohibited publication of the manuscript on 29 March 1996 at her request, and Mr Russak published her confidences against her will, and she later disputed their accuracy. Information disclosed in breach of her wishes and of a court injunction cannot be treated as a waiver of her right to protection of her private life and reputation.",
+    "category" : "prior_conduct",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.6265,
+    "edges" : [ {
+      "from" : "D4",
+      "to" : "P4",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Grounded in the facts: the City Court injunction obtained at her request and the publication against her wishes directly rebut the claim that she disclosed these matters herself."
+  }, {
+    "id" : "D5",
+    "side" : "government",
+    "text" : "Recourse to criminal law in defamation matters is not in itself incompatible with Article 10. Here the Supreme Court explained that civil remedies required proof of truth and so were unavailable for value judgments, leaving a private prosecution brought by the victim as the only domestic avenue. The applicant received the minimum type of penalty, and no prosecutor, custodial sanction or professional restriction was involved, so the chilling effect alleged is speculative.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.602,
+    "edges" : [ {
+      "from" : "D5",
+      "to" : "P5",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Correctly states that criminal defamation proceedings are not per se incompatible with Article 10, and the sanction was light and arose from a private prosecution. This is a strong answer on proportionality."
+  }, {
+    "id" : "D6",
+    "side" : "government",
+    "text" : "Context was not ignored: the whole interview was in the file, and the Supreme Court examined and rejected the argument that the words were not aimed at Ms Laanaru personally. The two epithets were the applicant's own characterisation, inserted into a question about Mr Russak's book and the authorship dispute. That subject did not require them, so reading the full interview only confirms that they were gratuitous.",
+    "category" : "content_and_form",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.6475,
+    "edges" : [ {
+      "from" : "D6",
+      "to" : "P6",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Shows that the Supreme Court did examine context and that the epithets were gratuitous to the interview's actual subject. It is a convincing reply consistent with how the Court would view the remarks."
+  }, {
+    "id" : "P7",
+    "side" : "applicant",
+    "text" : "The injunction of 29 March 1996 concerned only the authorship dispute over the manuscript, not the confidentiality of its contents. By the time of the interview the account was already being published in a national daily, and the information came from Ms Laanaru herself, who had chosen to write memoirs about these matters for publication. Her later complaint was that some details were incorrect, unspecified, not that the core facts of her relationship and child-rearing were untrue, so the applicant's question rested on material already in the public domain.",
+    "category" : "prior_conduct",
+    "strength" : 0.35,
+    "baseScore" : 0.35,
+    "finalStrength" : 0.10500000000000001,
+    "edges" : [ {
+      "from" : "P7",
+      "to" : "D4",
+      "relation" : "attack"
+    } ],
+    "depth" : 3,
+    "rationale" : "Argues Ms Laanaru herself placed the private matters in the public domain through her memoirs. It has some force, since the account was already circulating, but the Court accepted that Russak published against her wishes."
+  }, {
+    "id" : "P8",
+    "side" : "applicant",
+    "text" : "The epithets were not gratuitous to the subject of the interview. The applicant asked whether Mr Russak had made the wrong person a hero, a question about the public portrayal of a politically prominent figure whose memoirs touched on the tape-recording scandal and her own admitted false statement. Questioning whether such a figure set a fit example is a legitimate journalistic comment on public life, to which the press may add a degree of provocation.",
+    "category" : "public_interest",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "finalStrength" : 0.07500000000000001,
+    "edges" : [ {
+      "from" : "P8",
+      "to" : "D6",
+      "relation" : "attack"
+    }, {
+      "from" : "P8",
+      "to" : "D1",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Seeks to link the epithets to a debate on public life and allows a degree of provocation. However, the impugned sentence concerned her private conduct as a mother and partner, so the link to a public-interest debate is weak."
+  }, {
+    "id" : "P9",
+    "side" : "applicant",
+    "text" : "The Supreme Court's reasoning confirms the problem rather than curing it: because Estonian law offered no civil remedy for value judgments, every offensive opinion published in the press exposed its author to criminal liability. Such a framework, in which criminal law is the default response to opinions, calls for particular restraint by the authorities. The dominant position of the State requires that criminal sanctions be reserved for grave attacks, not for two words the official linguistic expert found not improper.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.35,
+    "baseScore" : 0.35,
+    "finalStrength" : 0.13999999999999999,
+    "edges" : [ {
+      "from" : "P9",
+      "to" : "D5",
+      "relation" : "attack"
+    }, {
+      "from" : "P9",
+      "to" : "D3",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Invokes the chilling effect and the restraint required in criminal defamation cases. This is a relevant principle, but the penalty was a minimal fine in a private prosecution, which weakens its weight."
+  }, {
+    "id" : "D7",
+    "side" : "government",
+    "text" : "By April 1996 Ms Laanaru held no public office: she had left the Ministry after her statement of 10 October 1995 and was writing memoirs as a private person. The impugned sentence did not mention the tape-recording affair or her false statement; it judged her fitness as a mother and her role in a marriage, measured against an 'example for young girls', which is a moral verdict on her private life rather than comment on any public function.",
+    "category" : "status_of_person",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "finalStrength" : 0.75,
+    "edges" : [ {
+      "from" : "D7",
+      "to" : "P8",
+      "relation" : "attack"
+    }, {
+      "from" : "D7",
+      "to" : "P1",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Stresses that she held no public office by April 1996 and that the words were a moral verdict on her private life unrelated to any public function. This closely tracks the Court's reasoning and is strong."
+  }, {
+    "id" : "D8",
+    "side" : "government",
+    "text" : "The expert found only that the words were not vulgar or obscene; it also found them strongly negative and disapproving terms for conduct always condemned in Estonian society. The Supreme Court's reading of 'improper form' as including defamatory figurative expressions is an interpretation of domestic law and language that national courts are better placed than this Court to make. The sanction was tied to the epithets, not to any expression of opinion as such.",
+    "category" : "content_and_form",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "D8",
+      "to" : "P9",
+      "relation" : "attack"
+    } ],
+    "depth" : 3,
+    "rationale" : "Notes that the expert found the words strongly negative and disapproving, and that national courts are better placed to assess 'improper form' in their own language. This is a solid point resting on the margin of appreciation."
+  }, {
+    "id" : "D9",
+    "side" : "government",
+    "text" : "Mr Russak began publishing three days after the City Court barred him from publishing the manuscript at Ms Laanaru's request, recasting it as 'information' she had given him; that was a circumvention of her objection, not her own choice to publicise. Even if some underlying facts were circulating, the applicant did not merely report them but attached his own degrading labels. Prior circulation of private information does not oblige the State to tolerate fresh insults built upon it.",
+    "category" : "prior_conduct",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.7,
+    "edges" : [ {
+      "from" : "D9",
+      "to" : "P7",
+      "relation" : "attack"
+    } ],
+    "depth" : 4,
+    "rationale" : "Shows the publication circumvented her objection and that the applicant added his own degrading labels rather than merely reporting facts. The Court relied on both points."
+  } ],
+  "pruned" : [ ]
+};
+
+const COLORS = {
+  public_interest: "#2f7fc1", status_of_person: "#8e5bb5", prior_conduct: "#c2408a",
+  truth_and_verification: "#1a9a7f", content_and_form: "#d3732a", severity_of_sanction: "#b8962e",
+  lawfulness_and_aim: "#6b7785", other: "#9aa1a8"
+};
+const LABELS = { violation: "הפרה", no_violation: "אין הפרה" };
+const css = getComputedStyle(document.documentElement);
+const decisionColor = d => css.getPropertyValue(d === "violation" ? "--violation" : "--no-violation").trim();
+
+document.getElementById("title").textContent = DATA.title + " (" + DATA.caseId + ")";
+document.getElementById("predicted").textContent = LABELS[DATA.predictedOutcome] || DATA.predictedOutcome;
+document.getElementById("actual").textContent = LABELS[DATA.actualOutcome];
+const match = document.getElementById("match");
+match.textContent = DATA.predictedOutcome === DATA.actualOutcome ? "✓ נכון" : "✗ לא נכון";
+match.className = DATA.predictedOutcome === DATA.actualOutcome ? "ok" : "bad";
+
+const DECISIONS = ["V", "NV"];
+const isDecision = id => DECISIONS.includes(id);
+const strengthOfDecision = { V: DATA.violationStrength, NV: DATA.noViolationStrength };
+const outcomeOf = { V: "violation", NV: "no_violation" };
+const textOf = Object.fromEntries((DATA.decisions || []).map(d => [d.id, d.text]));
+const bar = id => {
+  const s = strengthOfDecision[id];
+  return `<div class="bar"><span class="label">σ(${id}) ${LABELS[outcomeOf[id]]}</span>
+     <span class="track"><span class="fill" style="display:block;width:${s * 100}%;background:${decisionColor(outcomeOf[id])}"></span></span>
+     <span class="num">${s.toFixed(3)}</span></div>`;
+};
+document.getElementById("bars").innerHTML = bar("V") + bar("NV");
+
+// שכבות לפי המרחק הקצר מקודקוד החלטה. טיעון יכול לענות לכמה קודקודים: היעד הקרוב ביותר להחלטה קובע את מקומו
+const EDGES = DATA.arguments.flatMap(a => a.edges);
+const depth = { V: 0, NV: 0 }, parent = {};
+for (let changed = true; changed;) {
+  changed = false;
+  for (const e of EDGES) {
+    if (depth[e.to] == null) continue;
+    if (depth[e.from] == null || depth[e.to] + 1 < depth[e.from]) { depth[e.from] = depth[e.to] + 1; parent[e.from] = e.to; changed = true; }
+  }
+}
+const children = { ROOT: ["V", "NV"], V: [], NV: [] };
+DATA.arguments.forEach(a => { children[a.id] = []; });
+DATA.arguments.forEach(a => children[parent[a.id] ?? (a.side === "applicant" ? "V" : "NV")].push(a.id));
+let leaf = 0;
+const col = {};
+const place = id => {
+  if (!children[id].length) return (col[id] = leaf++);
+  const cs = children[id].map(place);
+  return (col[id] = (cs[0] + cs[cs.length - 1]) / 2);
+};
+place("ROOT");
+const maxDepth = Math.max(1, ...Object.values(depth));
+const W = Math.max(1000, leaf * 64 + 80), gapX = (W - 80) / Math.max(1, leaf), gapY = 110, R = 20;
+const height = 90 + maxDepth * gapY + 50;
+const pos = id => ({ x: 40 + gapX * (col[id] + 0.5), y: 50 + (depth[id] ?? 1) * gapY });
+const svg = document.getElementById("graph");
+svg.setAttribute("viewBox", `0 0 ${W} ${height}`);
+const NS = "http://www.w3.org/2000/svg";
+const el = (tag, attrs, parentNode = svg) => {
+  const e = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  parentNode.appendChild(e);
+  return e;
+};
+const ATTACK = "#B5532A", SUPPORT = "#2E7D4F";
+const defs = el("defs", {});
+for (const [id, color] of [["attack", ATTACK], ["support", SUPPORT]]) {
+  const m = el("marker", { id: "arrow-" + id, viewBox: "0 0 10 10", refX: 8.5, refY: 5, markerWidth: 8, markerHeight: 8,
+                           markerUnits: "userSpaceOnUse", orient: "auto-start-reverse" }, defs);
+  el("path", { d: "M 0 1 L 9 5 L 0 9 z", fill: color }, m);
+}
+const strengthOf = Object.fromEntries(DATA.arguments.map(a => [a.id, a.finalStrength]));
+const BOX_W = 200, BOX_H = 60;
+const anchor = (t, from, toDecision) => {
+  if (toDecision) return { x: Math.max(t.x - BOX_W / 2 + 14, Math.min(t.x + BOX_W / 2 - 14, from.x)), y: t.y + BOX_H / 2 };
+  const dx = from.x - t.x, dy = from.y - t.y, d = Math.hypot(dx, dy) || 1;
+  return { x: t.x + (dx / d) * (R + 3), y: t.y + (dy / d) * (R + 3) };
+};
+
+for (const e of EDGES) {
+  const p = pos(e.from), t = pos(e.to);
+  const attack = e.relation === "attack";
+  const end = anchor(t, p, isDecision(e.to));
+  let d, mx, my;
+  if (parent[e.from] === e.to) {
+    const sy = p.y - R, cy = (sy + end.y) / 2;
+    d = `M ${p.x} ${sy} C ${p.x} ${cy}, ${end.x} ${cy}, ${end.x} ${end.y}`;
+    mx = (p.x + end.x) / 2; my = cy;
+  } else {
+    const start = anchor(p, t, false);
+    const dx = end.x - start.x, dy = end.y - start.y, len = Math.hypot(dx, dy) || 1, bend = Math.min(60, len * 0.22);
+    const cx = (start.x + end.x) / 2 - (dy / len) * bend, cy = (start.y + end.y) / 2 + (dx / len) * bend;
+    d = `M ${start.x} ${start.y} Q ${cx} ${cy}, ${end.x} ${end.y}`;
+    mx = 0.25 * start.x + 0.5 * cx + 0.25 * end.x; my = 0.25 * start.y + 0.5 * cy + 0.25 * end.y;
+  }
+  el("path", { d, fill: "none", stroke: attack ? ATTACK : SUPPORT, "stroke-width": 1.2 + strengthOf[e.from] * 5,
+               "stroke-dasharray": attack ? "7 4" : "none", "stroke-opacity": parent[e.from] === e.to ? 0.85 : 0.6,
+               "marker-end": `url(#arrow-${attack ? "attack" : "support"})` });
+  el("text", { x: mx, y: my + 5, "text-anchor": "middle", "font-size": 16, "font-weight": 700,
+               fill: attack ? ATTACK : SUPPORT }).textContent = attack ? "−" : "+";
+}
+
+// שני קודקודי ההחלטה. ההחלטה המנצחת מודגשת במסגרת עבה; השנייה שקופה למחצה
+for (const id of DECISIONS) {
+  const cp = pos(id), s = strengthOfDecision[id], wins = DATA.predictedOutcome === outcomeOf[id];
+  const g = el("g", { opacity: wins || DATA.predictedOutcome === "undecided" ? 1 : 0.55 });
+  el("rect", { x: cp.x - BOX_W / 2, y: cp.y - BOX_H / 2, width: BOX_W, height: BOX_H, rx: 10,
+               fill: decisionColor(outcomeOf[id]), stroke: wins ? css.getPropertyValue("--text").trim() : "none",
+               "stroke-width": wins ? 3 : 0 }, g);
+  el("text", { x: cp.x, y: cp.y - 4, "text-anchor": "middle", fill: "#fff", "font-size": 15, "font-weight": 600 }, g)
+    .textContent = `${id} · ${LABELS[outcomeOf[id]]}`;
+  el("text", { x: cp.x, y: cp.y + 18, "text-anchor": "middle", fill: "#fff", "font-size": 14 }, g)
+    .textContent = `σ = ${s.toFixed(3)}${wins ? " ✓" : ""}`;
+  el("title", {}, g).textContent = `${textOf[id] || ""}\nτ = 0.50 (ניטרלי) · σ = ${s.toFixed(3)}`;
+}
+
+const edgesText = a => a.edges.map(e => `${e.relation === "attack" ? "תוקף את" : "תומך ב-"}${e.relation === "attack" ? " " : ""}${e.to}`).join(", ");
+for (const a of DATA.arguments) {
+  const p = pos(a.id);
+  const g = el("g", { class: "node", "data-id": a.id });
+  el("circle", { cx: p.x, cy: p.y, r: R, fill: COLORS[a.category] || "#9aa1a8",
+                 stroke: decisionColor(a.side === "applicant" ? "violation" : "no_violation"), "stroke-width": 3 }, g);
+  el("text", { x: p.x, y: p.y + 5, "text-anchor": "middle", fill: "#fff", "font-size": 13, "font-weight": 600 }, g).textContent = a.id;
+  el("text", { x: p.x + R + 5, y: p.y + 4, fill: css.getPropertyValue("--muted").trim(), "font-size": 11 }, g)
+    .textContent = a.finalStrength.toFixed(2);
+  el("title", {}, g).textContent = `${a.id} · ${a.edges.map(e => e.relation + "s " + e.to).join(", ")} · ${a.category} · τ ${a.baseScore.toFixed(2)} · σ ${a.finalStrength.toFixed(2)}\n${a.text}`;
+  g.addEventListener("click", () => select(a.id));
+}
+
+document.getElementById("legend").innerHTML =
+  `<span><i style="background:${SUPPORT}"></i>+ תמיכה</span><span><i style="background:${ATTACK}"></i>− התקפה</span>` +
+  Object.entries(COLORS).map(([k, color]) => `<span><i style="background:${color}"></i>${k}</span>`).join("");
+
+const rows = document.getElementById("rows");
+rows.innerHTML = DATA.arguments.map(a =>
+  `<tr id="row-${a.id}"><td><b>${a.id}</b></td><td>${a.side === "applicant" ? "המבקש" : "הממשלה"}</td>
+     <td>${edgesText(a)}</td>
+     <td><span class="chip" style="background:${COLORS[a.category] || "#9aa1a8"}">${a.category}</span></td>
+     <td>${a.baseScore.toFixed(2)}</td><td>${a.finalStrength.toFixed(2)}</td><td class="en"></td><td class="en"></td></tr>`).join("") +
+  (DATA.pruned || []).map(p =>
+  `<tr id="row-${p.id}" style="opacity:0.55"><td><b>${p.id}</b></td><td>${p.side === "applicant" ? "המבקש" : "הממשלה"}</td>
+     <td colspan="4">מוזג אל ${p.duplicateOf} (חוזר על אותה טענה, לא נספר פעמיים)</td><td class="en"></td><td class="en"></td></tr>`).join("");
+DATA.arguments.forEach(a => {
+  const cells = document.querySelectorAll(`#row-${a.id} td.en`);
+  cells[0].textContent = a.text;
+  cells[1].textContent = a.rationale || "";
+});
+(DATA.pruned || []).forEach(p => { document.querySelectorAll(`#row-${p.id} td.en`)[0].textContent = p.text; });
+
+function select(id) {
+  document.querySelectorAll("tr.selected").forEach(r => r.classList.remove("selected"));
+  const row = document.getElementById("row-" + id);
+  row.classList.add("selected");
+  row.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+</script>
+</body>
+</html>

@@ -1,10 +1,21 @@
 {
   "caseId" : "001-102358",
   "title" : "Novaya Gazeta v Voronezhe v. Russia",
-  "claim" : "The interference with the applicant's freedom of expression violated Article 10 of the Convention.",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.9596388296875
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.96
+  } ],
   "actualOutcome" : "violation",
   "predictedOutcome" : "no_violation",
-  "claimStrength" : 0.49963882968750006,
+  "violationStrength" : 0.9596388296875,
+  "noViolationStrength" : 0.96,
   "arguments" : [ {
     "id" : "A1",
     "side" : "applicant",
@@ -15,7 +26,7 @@
     "finalStrength" : 0.6,
     "edges" : [ {
       "from" : "A1",
-      "to" : "C",
+      "to" : "V",
       "relation" : "support"
     } ],
     "depth" : 1,
@@ -30,8 +41,8 @@
     "finalStrength" : 0.5,
     "edges" : [ {
       "from" : "G2",
-      "to" : "C",
-      "relation" : "attack"
+      "to" : "NV",
+      "relation" : "support"
     } ],
     "depth" : 1,
     "rationale" : "G2 argues that the courts’ independent assessment of evidence satisfies the legitimate aim of protecting others’ rights. It is a standard legal justification, hence a moderate weight."
@@ -45,7 +56,7 @@
     "finalStrength" : 0.12374999999999997,
     "edges" : [ {
       "from" : "A2",
-      "to" : "C",
+      "to" : "V",
       "relation" : "support"
     } ],
     "depth" : 1,
@@ -60,8 +71,8 @@
     "finalStrength" : 0.6,
     "edges" : [ {
       "from" : "G6",
-      "to" : "C",
-      "relation" : "attack"
+      "to" : "NV",
+      "relation" : "support"
     } ],
     "depth" : 1,
     "rationale" : "G6 asserts that the interference pursued a legitimate aim—protecting the plaintiffs’ rights—so it is a decisive legal point."
@@ -75,7 +86,7 @@
     "finalStrength" : 0.11249999999999999,
     "edges" : [ {
       "from" : "A3",
-      "to" : "C",
+      "to" : "V",
       "relation" : "support"
     } ],
     "depth" : 1,
@@ -109,7 +120,7 @@
     "finalStrength" : 0.5,
     "edges" : [ {
       "from" : "A4",
-      "to" : "C",
+      "to" : "V",
       "relation" : "support"
     } ],
     "depth" : 1,
@@ -143,7 +154,7 @@
     "finalStrength" : 0.135,
     "edges" : [ {
       "from" : "A5",
-      "to" : "C",
+      "to" : "V",
       "relation" : "support"
     } ],
     "depth" : 1,
@@ -173,7 +184,7 @@
     "finalStrength" : 0.4,
     "edges" : [ {
       "from" : "A6",
-      "to" : "C",
+      "to" : "V",
       "relation" : "support"
     } ],
     "depth" : 1,
@@ -203,8 +214,8 @@
     "finalStrength" : 0.6,
     "edges" : [ {
       "from" : "G7",
-      "to" : "C",
-      "relation" : "attack"
+      "to" : "NV",
+      "relation" : "support"
     } ],
     "depth" : 1,
     "rationale" : "G7 claims the interference was necessary in a democratic society because the article alleged illegal acts, a strong legal justification."

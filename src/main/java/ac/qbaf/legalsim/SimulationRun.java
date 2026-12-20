@@ -66,10 +66,11 @@ public final class SimulationRun {
     }
 
     private static void print(Result r) {
-        System.out.printf("  predicted=%s  actual=%s  sigma(C)=%.3f%n", r.predicted(), r.actual(), r.claimStrength());
+        System.out.printf("  predicted=%s  actual=%s  sigma(V)=%.3f  sigma(NV)=%.3f%n", r.predicted(), r.actual(),
+                r.violationStrength(), r.noViolationStrength());
         for (RoundState s : r.timeline()) {
-            System.out.printf("  after round %d: %d arguments, leading=%s, sigma(C)=%.3f%n",
-                    s.round(), s.arguments(), s.leading(), s.claimStrength());
+            System.out.printf("  after round %d: %d arguments, leading=%s, sigma(V)=%.3f, sigma(NV)=%.3f%n",
+                    s.round(), s.arguments(), s.leading(), s.violationStrength(), s.noViolationStrength());
         }
         Comparison c = r.comparison();
         if (c.recorded() != null) {

@@ -29,7 +29,7 @@ import java.util.Optional;
 
 /**
  * סימולציה אדברסרית: סוכני התביעה וההגנה מנסחים טיעונים בעצמם מתוך העובדות בלבד, בסבבים,
- * ובונים יחד גרף QBAF שבשורשו הטענה המרכזית C.
+ * ובונים יחד גרף QBAF שבשורשו שני קודקודי ההחלטה V (הפרה) ו-NV (אין הפרה).
  * <p>
  * בכל סבב התביעה פועלת ואז ההגנה, שרואה את מה שהתביעה הוסיפה. כל פריט במהלך הוא אחד משניים:
  * <ul>
@@ -38,7 +38,7 @@ import java.util.Optional;
  * </ul>
  * בסוף כל סבב השופט מעריך רק את הטיעונים החדשים (ההערכות הקודמות נשמרות). טיעון שהוא קובע שחוזר בדיוק על
  * טיעון קודם של אותו צד ממוזג אליו ולא נספר פעמיים; לכל טיעון אחר נקבע ציון בסיס. אחרי כל צעד ההכרעה
- * מחושבת על הטיעונים שכבר נשקלו (QbafGraph.scoredSubgraph), וכך מתקבל ציר זמן של σ(C).
+ * מחושבת על הטיעונים שכבר נשקלו (QbafGraph.scoredSubgraph), וכך מתקבל ציר זמן של σ(V) ו-σ(NV).
  * <p>
  * האירועים באותו פורמט של RecordedHearing, כך שהפרונטאנד מנגן את שניהם באותה דרך.
  */
@@ -47,7 +47,8 @@ public class TrialSimulation {
     public static final int MAX_ROUNDS = 6;
 
     /** מצב הדיון בסוף סבב, אחרי שהשופט שקל את הטיעונים החדשים. arguments: כמה טיעונים יש בגרף. */
-    public record RoundState(int round, int arguments, double claimStrength, String leading) {
+    public record RoundState(int round, int arguments, double violationStrength, double noViolationStrength,
+                             String leading) {
     }
 
     /**
@@ -56,7 +57,8 @@ public class TrialSimulation {
      */
     public record Result(String caseId, String title, int rounds, int maxArguments, List<Object> events,
                          List<Turn> transcript, List<RoundState> timeline, List<ScoredArgument> assessment,
-                         Map<String, String> pruned, double claimStrength, Map<String, Double> strengths,
+                         Map<String, String> pruned, double violationStrength, double noViolationStrength,
+                         Map<String, Double> strengths,
                          String predicted, String actual, String semantics, Map<String, Alternative> alternatives,
                          SimulationComparison.Comparison comparison, GraphReport.Report graph) {
     }
@@ -114,7 +116,8 @@ public class TrialSimulation {
                         transcript.add(new Turn(round, draft.reuse(), agent.side(), draft.text(), added, true, null));
                         Ruling ruling = judge.decide(graph.scoredSubgraph());
                         events.add(new Linked("link", round, agent.role(), agent.side(), draft.reuse(), added,
-                                ruling.strengths(), ruling.claimStrength(), ruling.leading()));
+                                ruling.strengths(), ruling.violationStrength(), ruling.noViolationStrength(),
+                                ruling.leading()));
                     } else {
                         int index = raised.merge(agent, 1, Integer::sum) - 1;
                         String id = agent.simulatedArgumentId(index);
@@ -142,7 +145,8 @@ public class TrialSimulation {
                                 turn.edges(), false, original));
                         Ruling ruling = judge.decide(graph.scoredSubgraph());
                         events.add(new Pruned("prune", round, id, original, scored.rationale(), moved.get(),
-                                ruling.strengths(), ruling.claimStrength(), ruling.leading()));
+                                ruling.strengths(), ruling.violationStrength(), ruling.noViolationStrength(),
+                                ruling.leading()));
                     } else {
                         // כפילות שאי אפשר למזג (צד אחר, טיעון מאוחר יותר, מעגל): הטיעון נשאר ונשקל כרגיל
                         ScoredArgument kept = scored.withoutDuplicate();
@@ -151,14 +155,14 @@ public class TrialSimulation {
                         Ruling ruling = judge.decide(graph.scoredSubgraph());
                         events.add(new Weighed("weigh", round, id, kept.category().id(), kept.strength(),
                                 graph.argument(id).baseScore(), kept.rationale(), ruling.strengths(),
-                                ruling.claimStrength(), ruling.leading()));
+                                ruling.violationStrength(), ruling.noViolationStrength(), ruling.leading()));
                     }
                 }
             }
 
             Ruling ruling = judge.decide(graph.scoredSubgraph());
-            timeline.add(new RoundState(round, graph.partyArguments().size(), ruling.claimStrength(),
-                    ruling.leading()));
+            timeline.add(new RoundState(round, graph.partyArguments().size(), ruling.violationStrength(),
+                    ruling.noViolationStrength(), ruling.leading()));
         }
 
         Verdict verdict = RecordedHearing.verdict(judge, graph, legalCase);
@@ -169,7 +173,8 @@ public class TrialSimulation {
         SimulationComparison.Comparison comparison =
                 SimulationComparison.compare(legalCase, graph, ruling, timeline, recorded);
         return new Result(legalCase.id(), legalCase.title(), rounds, maxArguments, events, transcript, timeline,
-                assessment, pruned, ruling.claimStrength(), ruling.strengths(), ruling.leading(),
+                assessment, pruned, ruling.violationStrength(), ruling.noViolationStrength(), ruling.strengths(),
+                ruling.leading(),
                 legalCase.outcome(), verdict.semantics(), verdict.alternatives(), comparison, report);
     }
 }

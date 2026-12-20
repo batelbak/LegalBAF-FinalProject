@@ -1,6 +1,6 @@
 // מחבר בין הדף, השרת והתצוגה. כל נתון משפטי (טיעונים, משקלים, הכרעה) מגיע מהשרת דרך api.js.
 import { api } from './api.js';
-import { VIOLATION, categoryLabel, escapeHtml, fmt, summaryOf, titleHtml } from './format.js';
+import { VIOLATION, categoryLabel, decisionName, escapeHtml, fmt, summaryOf, titleHtml } from './format.js';
 import { HearingPlayer } from './hearing.js';
 import { renderGraph } from './graph.js';
 import { addEntry, addNotice, addRoundMark, clearRecord, fillEntry, focusEntry, markPruned } from './record.js';
@@ -10,32 +10,45 @@ import {
 
 const $ = id => document.getElementById(id);
 
+const USER_INTRO = 'Your arguments enter the graph in turn. The agents decided what each one answers; '
+  + 'the bench weighs each one as it enters.';
+const LIVE_INTRO = 'Choose a side below and begin the hearing. You speak first, with any argument you like; no case is needed. '
+  + 'It is a way to prepare for court: '
+  + 'the opposing agent answers every argument, the bench weighs both, and the graph updates after each move.';
 const INTRO = 'The prosecution agent argues for the applicant, the defence agent for the Government. '
-  + 'Each argument attacks or supports the claim C or an earlier argument; only the bench scores them.';
+  + 'Each argument attacks or supports a decision (V: violation, NV: no violation) or an earlier argument; '
+  + 'only the bench scores them.';
 
 let caseId = null;
 let userSide = 'applicant';
 let eventsLoaded = false;
 let loadedDemo = false;
+let caseAssessed = false;
 
 // ---------- view: מה שהנגן מצייר ----------
 const view = {
   roundMark(n, total) {
-    $('round-note').textContent = `Round ${n} of ${total}`;
+    // בדיון אינטראקטיבי אין מספר סבבים ידוע מראש
+    $('round-note').textContent = total ? `Round ${n} of ${total}` : `Round ${n}`;
     addRoundMark(`Round ${n}`);
   },
   drafting(event) {
     const prosecution = event.side === 'applicant';
-    const el = addEntry(prosecution ? 'pros' : 'def',
-      `${agentName(event.side)} · ${edgesText(event.edges)}`, event.argumentId, null);
+    const who = hebrew() && (userMode() || event.agent === 'user') ? `${prosecution ? 'המבקש' : 'הממשלה'} · הטיעון שלך` : userMode() || event.agent === 'user' ? `${prosecution ? 'Applicant' : 'Government'} · your argument` : agentName(event.side);
+    const el = addEntry(prosecution ? 'pros' : 'def', `${who} · ${edgesText(event.edges)}`, event.argumentId, null);
     return { fill: () => fillEntry(el, event.text) };
   },
   linking(event) {
-    addEntry(event.side === 'applicant' ? 'pros' : 'def', `${agentName(event.side)} · reuses`, event.argumentId,
-      `The same argument now also ${escapeHtml(edgesText(event.edges))}. It stays one node, so it is not counted twice.`);
+    addEntry(event.side === 'applicant' ? 'pros' : 'def', `${agentName(event.side)} · ${hebrew() ? 'שימוש חוזר' : 'reuses'}`, event.argumentId,
+      hebrew() ? `אותו טיעון עכשיו גם ${escapeHtml(edgesText(event.edges))}. הוא נשאר קודקוד אחד ולא נספר פעמיים.` : `The same argument now also ${escapeHtml(edgesText(event.edges))}. It stays one node, so it is not counted twice.`);
   },
   pruning(event) {
     markPruned(event.argumentId, event.duplicateOf);
+    if (hebrew()) {
+      addEntry('ruling', 'השופט · כפילות', event.argumentId,
+        `הטיעון חוזר על <span class="mono">${escapeHtml(event.duplicateOf)}</span>, ולכן אוחד איתו ולא נספר פעמיים. ${escapeHtml(event.rationale || '')}`);
+      return;
+    }
     const moved = event.edges.length
       ? ` Its links moved to ${escapeHtml(event.duplicateOf)}: ${escapeHtml(event.edges.map(e => `${e.from} ${e.relation}s ${e.to}`).join(', '))}.`
       : '';
@@ -44,19 +57,25 @@ const view = {
   },
   update(hearing, enterId) {
     renderGraph($('graph'), hearing, { enterId, onSelect: focusEntry });
-    renderBalance(hearing);
+    renderBalance(hearing, { decides: systemDecides() });
     renderTimeline($('timeline'), hearing.history);
   },
   ruling(event) {
-    addEntry('ruling', 'Bench', event.argumentId,
-      `${escapeHtml(categoryLabel(event.category))} · τ <span class="mono">${fmt(event.baseScore)}</span> · σ <span class="mono">${fmt(event.strengths?.[event.argumentId])}</span> — ${escapeHtml(event.rationale)}`);
+    addEntry('ruling', hebrew() ? 'השופט' : 'Bench', event.argumentId,
+      `${escapeHtml(categoryLabel(event.category, hebrew()))} · τ <span class="mono">${fmt(event.baseScore)}</span> · σ <span class="mono">${fmt(event.strengths?.[event.argumentId])}</span> — ${escapeHtml(event.rationale)}`);
     renderAssessment(event);
   },
   status: setStatus,
   close(hearing) {
-    showVerdict($('graph-wrap'), hearing.verdict);
-    if (loadedDemo) {
+    showVerdict($('graph-wrap'), hearing.verdict, { decides: systemDecides() });
+    if (loadedDemo && systemDecides()) {
       document.querySelector('#graph-wrap .verdict-k').textContent = 'Demo data · not a real judgment';
+    }
+    if (userMode() || interactiveMode()) {
+      // בלי תיק אין ניתוח נקודות מפנה; בדיון אינטראקטיבי הן מגיעות עם ההכרעה
+      setStatus('Hearing closed · the system has decided', 'done');
+      $('round-note').textContent = 'Closed';
+      return;
     }
     setStatus('Hearing closed · judgment delivered', 'done');
     $('round-note').textContent = 'Closed';
@@ -66,9 +85,11 @@ const view = {
 
 const player = new HearingPlayer(view);
 
-const agentName = side => side === 'applicant' ? 'Prosecution agent · Applicant' : 'Defence agent · Government';
-/** "attacks D1, supports C" */
-const edgesText = edges => edges.map(e => `${e.relation === 'attack' ? 'attacks' : 'supports'} ${e.to}`).join(', ');
+/** השפה שהמשתמש בחר לטיעונים ולנימוקים, בכל שלושת המצבים. */
+const hebrew = () => $('language').value === 'he';
+const agentName = side => hebrew() ? (side === 'applicant' ? 'סוכן התביעה · המבקש' : 'סוכן ההגנה · הממשלה') : side === 'applicant' ? 'Prosecution agent · Applicant' : 'Defence agent · Government';
+/** "attacks D1, supports V" */
+const edgesText = edges => hebrew() ? edges.map(e => `${e.relation === 'attack' ? 'תוקף את' : 'תומך ב'} ${e.to}`).join(', ') : edges.map(e => `${e.relation === 'attack' ? 'attacks' : 'supports'} ${e.to}`).join(', ');
 
 function setStatus(text, cls = '') {
   $('status-text').textContent = text;
@@ -81,18 +102,27 @@ function setServer(online, text) {
 }
 
 function syncButtons() {
-  const ready = caseId != null;
+  if (interactiveMode()) {
+    const begun = live.id != null;
+    $('btn-play').textContent = live.closed ? 'Hearing closed' : begun ? 'Close hearing & decide' : 'Begin hearing';
+    $('btn-play').disabled = live.busy || live.closed || (begun && !player.hearing.nodes.length);
+    $('btn-step').disabled = true;
+    $('btn-reset').disabled = false;
+    return;
+  }
+  // פונקציונליות 2 לא תלויה בתיק
+  const ready = caseId != null || userMode();
   const done = eventsLoaded && player.finished && !player.busy;
   $('btn-play').disabled = !ready || done;
   $('btn-play').textContent = done ? 'Hearing closed'
     : player.playing ? 'Pause'
-      : player.pos > 0 ? 'Resume' : 'Begin hearing';
+      : player.pos > 0 ? 'Resume' : userMode() && !eventsLoaded ? 'Build graph & decide' : 'Begin hearing';
   $('btn-step').disabled = !ready || done || player.playing;
   $('btn-reset').disabled = !ready;
 }
 
 // ---------- case ----------
-async function loadCases() {
+async function loadCases(selectId) {
   try {
     const health = await api.health();
     const ready = health.modelAvailable;
@@ -111,26 +141,55 @@ async function loadCases() {
   const select = $('case-select');
   select.innerHTML = cases.map(c => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.title)}</option>`).join('');
   select.disabled = !cases.length;
-  if (cases.length) await selectCase(cases[0].id);
+  const chosen = cases.find(c => c.id === selectId) ?? cases[0];
+  if (chosen) {
+    select.value = chosen.id;
+    await selectCase(chosen.id);
+  }
   else $('case-title').textContent = 'No cases in data/cases';
 }
 
+let caseDetails = null;
+
 async function selectCase(id) {
   caseId = id;
-  const details = await api.caseDetails(id);
-  $('case-eyebrow').textContent = `Article 10 · Freedom of expression · HUDOC ${details.id}`;
-  $('case-title').innerHTML = titleHtml(details.title);
-  $('case-summary').textContent = summaryOf(details.facts);
-  $('facts-title').textContent = details.title;
-  $('facts-body').textContent = details.facts;
-  $('btn-facts').hidden = false;
+  caseDetails = await api.caseDetails(id);
+  caseAssessed = caseDetails.assessed;
+  $('facts-title').textContent = caseDetails.title;
+  $('facts-body').textContent = caseDetails.facts;
   reset();
+}
+
+/** הכותרת למעלה: התיק שנבחר, או — בפונקציונליות 2 — הטיעונים של המשתמש, בלי תיק. */
+function showCaption() {
+  const user = userMode();
+  $('case-controls').hidden = user || interactiveMode();
+  if (interactiveMode()) {
+    $('case-eyebrow').textContent = 'Article 10 · Freedom of expression · Hearing preparation';
+    $('case-title').textContent = 'Interactive hearing';
+    $('case-summary').textContent = 'Test any argument of your own and see how the other side could answer it.';
+    $('btn-facts').hidden = true;
+  } else if (user) {
+    $('case-eyebrow').textContent = 'Article 10 · Freedom of expression · Your arguments';
+    $('case-title').textContent = 'Your arguments';
+    $('case-summary').textContent = 'Enter the arguments of both sides. The agents build the graph and the system decides.';
+    $('btn-facts').hidden = true;
+  } else if (caseDetails) {
+    $('case-eyebrow').textContent = `Article 10 · Freedom of expression · HUDOC ${caseDetails.id}`;
+    $('case-title').innerHTML = titleHtml(caseDetails.title);
+    $('case-summary').textContent = summaryOf(caseDetails.facts);
+    $('btn-facts').hidden = false;
+  }
 }
 
 function reset() {
   player.load([]);
   eventsLoaded = false;
-  clearRecord(INTRO);
+  live = { id: null, busy: false, closed: false };
+  $('composer-hint').textContent = '';
+  clearRecord(userMode() ? USER_INTRO : interactiveMode() ? LIVE_INTRO : INTRO);
+  showCaption();
+  showUserForm();
   clearVerdict($('graph-wrap'));
   view.update(player.hearing);
   resetAssessment();
@@ -152,23 +211,42 @@ function ensureEvents() {
 }
 
 async function fetchEvents() {
-  const simulation = $('mode').value === 'simulation';
+  const mode = $('mode').value;
+  const simulation = mode === 'simulation';
   const demo = $('engine').value === 'demo';
   const requestedCase = caseId;
+  const language = $('language').value;
+  let user = null;
+  if (mode === 'user') {
+    user = { facts: $('user-facts').value.trim(), applicant: userArguments('applicant'), government: userArguments('government') };
+    if (!user.applicant.length && !user.government.length) {
+      $('user-case-hint').textContent = 'Enter at least one argument.';
+      return false;
+    }
+  }
   setStatus(demo ? 'Preparing demo data…'
     : simulation ? 'The agents are arguing the case… a new simulation can take a few minutes'
-      : 'Opening the hearing…', 'live');
+      : user ? 'The agents are linking your arguments and the bench is weighing them… this can take a minute'
+        : caseAssessed ? (hebrew() ? 'Opening the hearing in Hebrew… the first time, translating it can take a minute' : 'Opening the hearing…')
+          : 'First time for this case: the agents are linking the arguments and the bench is weighing them… this can take a few minutes', 'live');
+  if (user) $('btn-build').disabled = true;
   try {
     const events = simulation
       ? (await api.startSimulation(requestedCase, 3, demo)).events
-      : await api.hearing(requestedCase, demo);
+      : user ? await api.userHearing(user.facts, user.applicant, user.government, demo, language)
+        : await api.hearing(requestedCase, demo, language);
     // בזמן הטעינה החליפו תיק, מצב או מנוע: לא טוענים דיון שכבר לא רלוונטי
-    if (requestedCase !== caseId || simulation !== ($('mode').value === 'simulation')
+    if (requestedCase !== caseId || mode !== $('mode').value || language !== $('language').value
       || demo !== ($('engine').value === 'demo')) return false;
     player.load(events);
     eventsLoaded = true;
     loadedDemo = demo;
-    if (demo) {
+    if (!demo && !simulation && !user) caseAssessed = true;
+    showUserForm();
+    if (demo && user) {
+      addNotice('Demo data', 'No model was run. These are your arguments, but which argument answers which '
+        + 'and every score are generated at random. Only the graph mechanics are real.');
+    } else if (demo) {
       addNotice('Demo data', simulation
         ? 'No model was run. The arguments are placeholders, and who answers whom and every score is generated at random. '
           + 'Only the graph mechanics (attack/support chains, DF-QuAD strengths, the verdict rule) are real.'
@@ -177,6 +255,11 @@ async function fetchEvents() {
     }
     return true;
   } catch (e) {
+    if (user) {
+      $('user-case-hint').textContent = e.message;
+      setStatus('Could not build the graph', '');
+      return false;
+    }
     if (e.notImplemented) {
       addNotice('Agent simulation', 'The live simulation is not available on this server. '
         + 'Choose "Judgment record" to replay the arguments from the judgment.');
@@ -191,6 +274,7 @@ async function fetchEvents() {
 }
 
 async function play() {
+  if (interactiveMode()) return live.id ? closeInteractive() : beginInteractive();
   if (player.playing) {
     player.pause();
     setStatus('Paused');
@@ -229,30 +313,163 @@ async function loadTippingPoints() {
   }
 }
 
-// ---------- litigation strategy ----------
+// ---------- your arguments ----------
+const userMode = () => $('mode').value === 'user';
+/** פונקציונליות 1 (תיק קיים): ההכרעה היא של בית הדין. בשאר המצבים הגרף מכריע. */
+const systemDecides = () => $('mode').value !== 'record';
+
+/** הטקסטים שהמשתמש כתב לצד, בלי תיבות ריקות. */
+function userArguments(side) {
+  return [...$(`args-${side}`).querySelectorAll('textarea')].map(t => t.value.trim()).filter(Boolean);
+}
+
+/** ממספר מחדש את התיבות של צד: A1, A2... / G1, G2... — אותם מזהים שיופיעו בגרף. */
+function renumber(side) {
+  $(`args-${side}`).querySelectorAll('.id').forEach((el, i) => { el.textContent = (side === 'applicant' ? 'A' : 'G') + (i + 1); });
+}
+
+function addUserArgument(side, text = '') {
+  const row = document.createElement('div');
+  row.className = 'user-arg';
+  row.innerHTML = `<span class="id"></span><textarea aria-label="Argument"></textarea>
+    <button type="button" class="remove" title="Remove this argument" aria-label="Remove">×</button>`;
+  row.querySelector('textarea').value = text;
+  row.querySelector('.remove').addEventListener('click', () => {
+    row.remove();
+    if (!$(`args-${side}`).children.length) addUserArgument(side);
+    renumber(side);
+  });
+  $(`args-${side}`).appendChild(row);
+  renumber(side);
+  return row;
+}
+
+/** בטופס כשהמצב "Your arguments" והגרף עוד לא נבנה; אחרי הבנייה מוצג הפרוטוקול. הטקסטים נשמרים גם אחרי Reset. */
+function showUserForm() {
+  const form = userMode() && !eventsLoaded;
+  $('user-case').hidden = !form;
+  $('record').hidden = form;
+  showComposer();
+  $('btn-build').disabled = false;
+  $('user-case-hint').textContent = '';
+}
+
+// ---------- load a case from HUDOC ----------
+async function importCase() {
+  const url = $('import-url').value.trim();
+  if (!url) return $('import-url').focus();
+  $('btn-import-go').disabled = true;
+  $('import-status').textContent = 'Downloading the judgment and extracting the arguments… this takes a few minutes';
+  try {
+    const loaded = await api.importCase(url);
+    $('import-status').textContent = '';
+    $('import-url').value = '';
+    $('import-dialog').close();
+    await loadCases(loaded.id);
+  } catch (e) {
+    $('import-status').textContent = e.message;
+  } finally {
+    $('btn-import-go').disabled = false;
+  }
+}
+
+// ---------- interactive hearing ----------
+const interactiveMode = () => $('mode').value === 'interactive';
+
+/** הדיון האינטראקטיבי הנוכחי. reset() מחליף את האובייקט, ותשובה שחזרה לדיון ישן נזרקת. */
+let live = { id: null, busy: false, closed: false };
+
+function showComposer() {
+  $('composer').hidden = !interactiveMode() || live.closed;
+  const started = live.id != null;
+  $('composer-label').textContent = started
+    ? `You argue for the ${userSide === 'applicant' ? 'applicant' : 'Government'}` : 'Choose your side';
+  $('side-app').disabled = $('side-gov').disabled = started || live.busy;
+  // התיבה תמיד פתוחה לכתיבה; רק השליחה ממתינה לתור של המשתמש
+  // באמצע דיון השפה קבועה; Reset משחרר אותה
+  $('language').disabled = interactiveMode() && !live.closed && (started || live.busy);
+  $('btn-submit').disabled = live.busy;
+  // תיאור המקרה נקבע לפני שהדיון מתחיל
+  $('live-facts').hidden = started || live.busy;
+  $('btn-submit').textContent = started || live.busy ? 'Submit to the court' : 'Begin hearing';
+  if (live.busy) $('composer-hint').textContent = 'Please wait for your turn. You can already write your next argument.';
+  else if (!started && !$('composer-hint').textContent) $('composer-hint').textContent = 'Choose a side, then begin the hearing.';
+}
+
+/** שולח פעולה לשרת ומנגן את האירועים שחזרו. מחזיר את התשובה, או null אם נכשלה או כבר לא רלוונטית. */
+async function liveAction(waiting, call) {
+  const current = live;
+  current.busy = true;
+  setStatus(waiting, 'live');
+  showComposer();
+  syncButtons();
+  let update = null;
+  try {
+    update = await call();
+    if (current !== live) return null;
+    current.id = update.hearingId;
+    eventsLoaded = true;
+    player.append(update.events);
+    await player.play();
+    if (current === live) $('composer-hint').textContent = '';
+  } catch (e) {
+    if (current !== live) return null;
+    $('composer-hint').textContent = e.message;
+    setStatus('The last step did not go through');
+  }
+  if (current !== live) return null;
+  current.busy = false;
+  showComposer();
+  syncButtons();
+  return update;
+}
+
+async function beginInteractive() {
+  const demo = $('engine').value === 'demo';
+  loadedDemo = demo;
+  if (demo && !document.querySelector('#record .notice')) {
+    addNotice('Demo data', 'No model was run. Your arguments are kept as you write them, but the replies are '
+      + 'placeholders, and the links and scores are generated at random. Only the graph mechanics are real.');
+  }
+  const update = await liveAction('Opening the hearing…', () => api.openInteractive($('live-facts').value.trim(), userSide, demo, $('language').value));
+  if (!update) return;
+  if ($('live-facts').value.trim()) addNotice(hebrew() ? 'המקרה שלך' : 'Your case', $('live-facts').value.trim());
+  setStatus('Your turn', 'done');
+  $('user-arg').focus();
+}
+
 async function submitArgument(text) {
+  if (live.busy) return;
+  // לפני שהדיון התחיל הכפתור פותח אותו; מה שכבר נכתב נשאר בתיבה
+  if (!live.id) return beginInteractive();
   text = text.trim();
   if (!text) return $('user-arg').focus();
-  if (player.busy || player.playing) return;
-  $('btn-submit').disabled = true;
-  try {
-    const replies = await api.counterArguments(caseId, userSide, text);
-    addRoundMark('Litigation strategy');
-    addEntry(userSide === 'applicant' ? 'pros user' : 'def user', 'Your argument', null, escapeHtml(text));
-    for (const reply of replies) {
-      const pros = userSide !== 'applicant';
-      addEntry(pros ? 'pros' : 'def', pros ? 'Prosecution agent · Applicant' : 'Defence agent · Government',
-        null, escapeHtml(reply.text ?? JSON.stringify(reply)));
-    }
-    $('user-arg').value = '';
-  } catch (e) {
-    addNotice('Litigation strategy', e.notImplemented
-      ? 'Your argument was not entered: the agent that drafts the counter-argument is not connected yet '
-        + '(LitigationStrategy on the server). Your text is kept in the box.'
-      : e.message);
-  } finally {
-    $('btn-submit').disabled = false;
+  $('user-arg').value = '';
+  const current = live;
+  const update = await liveAction('The bench is weighing your argument and the opposing agent is preparing a reply…',
+    () => api.argueInteractive(current.id, text));
+  if (!update) {
+    // השליחה נכשלה: מחזירים את הטקסט, בלי לדרוס מה שנכתב בינתיים
+    if (current === live && !$('user-arg').value) $('user-arg').value = text;
+    return;
   }
+  if (!update.events.some(e => e.side && e.side !== userSide)) {
+    addNotice(agentName(userSide === 'applicant' ? 'government' : 'applicant'), hebrew() ? 'אין טיעון נוסף בתגובה.' : 'No further argument in reply.');
+  }
+  setStatus('Your turn', 'done');
+  $('user-arg').focus();
+}
+
+async function closeInteractive() {
+  const update = await liveAction('The court is deciding…', () => api.closeInteractive(live.id));
+  if (!update) return;
+  live.closed = true;
+  showComposer();
+  syncButtons();
+  setTips(update.tippingPoints.length
+    ? update.tippingPoints.map(t => `<div class="tip"><span class="mono">${escapeHtml(t.argumentId)}</span> (round ${t.round}) `
+      + `turned the lead to <strong>${decisionName(t.to)}</strong> · σ(V) − σ(NV) = <span class="mono">${fmt(t.margin)}</span></div>`).join('')
+    : pendingTip('The lead never changed hands.'));
 }
 
 function setSide(side) {
@@ -265,6 +482,11 @@ function setSide(side) {
 $('case-select').addEventListener('change', e => selectCase(e.target.value));
 $('mode').addEventListener('change', reset);
 $('engine').addEventListener('change', reset);
+$('language').value = localStorage.getItem('legalbaf-language') === 'he' ? 'he' : 'en';
+$('language').addEventListener('change', () => {
+  localStorage.setItem('legalbaf-language', $('language').value);
+  reset();
+});
 $('btn-play').addEventListener('click', play);
 $('btn-step').addEventListener('click', step);
 $('btn-reset').addEventListener('click', reset);
@@ -272,7 +494,16 @@ $('speed').addEventListener('change', e => { player.speed = Number(e.target.valu
 $('side-app').addEventListener('click', () => setSide('applicant'));
 $('side-gov').addEventListener('click', () => setSide('government'));
 $('composer').addEventListener('submit', e => { e.preventDefault(); submitArgument($('user-arg').value); });
+$('user-case').addEventListener('submit', e => { e.preventDefault(); play(); });
+document.querySelectorAll('[data-add]').forEach(b => b.addEventListener('click', () => {
+  addUserArgument(b.dataset.add).querySelector('textarea').focus();
+}));
+addUserArgument('applicant');
+addUserArgument('government');
 $('btn-facts').addEventListener('click', () => $('facts-dialog').showModal());
+$('btn-import').addEventListener('click', () => { $('import-dialog').showModal(); $('import-url').focus(); });
+$('btn-import-close').addEventListener('click', () => $('import-dialog').close());
+$('import-form').addEventListener('submit', e => { e.preventDefault(); importCase(); });
 $('btn-facts-close').addEventListener('click', () => $('facts-dialog').close());
 
 loadCases().catch(e => {

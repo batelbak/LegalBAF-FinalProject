@@ -6,7 +6,7 @@ The default model is **Gemma 4 31B** (`gemma4:31b`). To run a model on your own 
 ## The short version
 
 1. Connect to the university VPN.
-2. Double-click **`run-local.cmd`**, or run it from a terminal in this folder.
+2. Run `run-local.cmd -SkipSimulation` from a terminal in this folder. Double-clicking **`run-local.cmd`** also works, but then it first runs any missing simulations, which can take an hour. The website no longer shows simulations.
 3. That's it. The script:
    - checks for **Java 17+**, and if it is missing offers to install it with `winget` (type `yes`, then reopen the window and run it again)
    - checks that the faculty server is reachable and has the model
@@ -21,7 +21,7 @@ Every step saves to `data\local\ollama-gemma4-31b\` and is skipped on the next r
 
 ## Which model
 
-Verdicts that matched the real judgment, over the 5 sample cases:
+Verdicts that matched the real judgment, over the 5 sample cases. The simulations were measured on 20 December 2026 with the earlier single-claim graph; they have not been repeated since the graph moved to two decisions (V and NV), and their old files were removed. The real-submission verdicts were recomputed on the new graph and did not change.
 
 | Model | Real submissions | Simulation |
 |---|---|---|
@@ -42,13 +42,13 @@ If you start the Java classes yourself rather than through the script, set `OLLA
 
 The website has an **engine** selector next to the hearing mode:
 - **Model**: the real agents and judge. This needs the faculty server (VPN), a local Ollama, or a Claude key.
-- **Demo data (no model)**: placeholder arguments marked `[DEMO]`, with random links and random judge scores. Everything downstream is the real code: the attack/support tree, the DF-QuAD strengths, σ(C) and the verdict rule. Use it to see the visuals and the mechanics. It is **not an analysis**. Demo results are never saved.
+- **Demo data (no model)**: placeholder arguments marked `[DEMO]`, with random links and random judge scores. Everything downstream is the real code: the attack/support tree, the DF-QuAD strengths, σ(V) and σ(NV), and the verdict rule. Use it to see the visuals and the mechanics. It is **not an analysis**. Demo results are never saved.
 
 When the model isn't running, the page selects Demo automatically and the header says "(not running)". To see only the website, run `run-local.cmd -SkipJudge -SkipSimulation`, or start the server any other way.
 
 ## Choosing the semantics
 
-The verdict is computed with **DF-QuAD** by default. To use one of the other two semantics from the paper, set the environment variable `LEGALSIM_SEMANTICS` to `quad` or `euler` before starting. Every verdict also shows σ(C) under all three, so you can see whether a case depends on the choice. See `docs/QBAF-MODEL.md`.
+The verdict is computed with **DF-QuAD** by default. To use one of the other two semantics from the paper, set the environment variable `LEGALSIM_SEMANTICS` to `quad` or `euler` before starting. Every verdict also shows σ(V) and σ(NV) under all three, so you can see whether a case depends on the choice. See `docs/QBAF-MODEL.md`.
 
 ## Why the judge pass exists
 
@@ -58,7 +58,7 @@ The stage-A scores in `data\assessments\` were made by Claude. Comparing a Gemma
 |---|---|
 | `data\cases`, `data\raw` | The cases, shared by all models |
 | `data\assessments`, `data\graphs` | Stage A, judged by Claude (unchanged) |
-| `data\local\<model>\assessments`, `graphs` | The real submissions, judged by that model |
+| `data\local\<model>\assessments`, `structures`, `graphs` | The real submissions, linked and judged by that model (a local model, or `claude-opus-5-5` with `LEGALSIM_LLM=claude`) |
 | `data\local\<model>\simulations` | Simulations: transcript, events, timeline, comparison, graph |
 
 ## Options

@@ -38,15 +38,23 @@
       <p class="case-summary"><span id="case-summary"></span> <button class="link" id="btn-facts" type="button" hidden>Facts of the case</button></p>
     </div>
     <div class="controls">
-      <label class="hint" for="case-select">Case</label>
-      <select id="case-select" class="select" disabled></select>
-      <select id="mode" class="select" aria-label="Hearing mode">
-        <option value="record">Judgment record</option>
-        <option value="simulation">Agent simulation</option>
+      <span class="case-controls" id="case-controls">
+        <label class="hint" for="case-select">Case</label>
+        <select id="case-select" class="select" disabled></select>
+        <button class="btn" id="btn-import" type="button">+ Load from HUDOC</button>
+      </span>
+      <select id="mode" class="select" aria-label="Functionality">
+        <option value="record">1 · Existing case</option>
+        <option value="user">2 · Your arguments</option>
+        <option value="interactive">3 · Interactive hearing</option>
       </select>
       <select id="engine" class="select" aria-label="Who produces the arguments and scores">
         <option value="model">Model</option>
         <option value="demo">Demo data (no model)</option>
+      </select>
+      <select id="language" class="select" aria-label="Language of the arguments">
+        <option value="en">English</option>
+        <option value="he">עברית</option>
       </select>
       <button class="btn primary" id="btn-play" disabled>Begin hearing</button>
       <button class="btn" id="btn-step" disabled>Next step</button>
@@ -66,18 +74,42 @@
         <h2 class="pane-title">Hearing record</h2>
         <span class="pane-note" id="round-note">Round 0</span>
       </div>
+      <form class="user-case" id="user-case" hidden>
+        <p class="user-case-intro">Enter the arguments of both sides, one argument per box. The agents link them
+          (who supports whom, who attacks whom, and which decision each one argues for), the bench weighs every
+          argument, and the graph decides.</p>
+        <div class="user-side">
+          <h3 class="user-side-title">Facts of the case <span class="hint">(optional)</span></h3>
+          <textarea class="user-facts" id="user-facts" placeholder="A short account of what happened, for the bench to weigh the arguments against. Without it, each argument is weighed on its own terms."></textarea>
+        </div>
+        <div class="user-side pros">
+          <h3 class="user-side-title">Applicant · prosecution</h3>
+          <div class="user-args" id="args-applicant"></div>
+          <button type="button" class="link" data-add="applicant">+ Add an argument</button>
+        </div>
+        <div class="user-side def">
+          <h3 class="user-side-title">Government · defence</h3>
+          <div class="user-args" id="args-government"></div>
+          <button type="button" class="link" data-add="government">+ Add an argument</button>
+        </div>
+        <div class="user-case-foot">
+          <span class="hint" id="user-case-hint"></span>
+          <button class="btn primary" id="btn-build" type="submit">Build graph &amp; decide</button>
+        </div>
+      </form>
       <div class="record" id="record" aria-live="polite"></div>
-      <form class="composer" id="composer">
+      <form class="composer" id="composer" hidden>
         <div class="composer-row">
-          <span class="composer-label">Test your own argument</span>
+          <span class="composer-label" id="composer-label">Choose your side</span>
           <div class="seg" role="group" aria-label="Argue for">
             <button type="button" class="pros" id="side-app" aria-pressed="true">Applicant</button>
             <button type="button" class="def" id="side-gov" aria-pressed="false">Government</button>
           </div>
         </div>
-        <textarea id="user-arg" placeholder="Type an argument. The opposing agent will draft a counter-argument and the bench will weigh both."></textarea>
+        <textarea id="live-facts" dir="auto" maxlength="20000" aria-label="Your case (optional)" placeholder="Optional: describe your case in a few sentences. Without it, the opposing agent relies only on what you argue."></textarea>
+        <textarea id="user-arg" dir="auto" aria-label="Your argument" maxlength="2000" placeholder="Type an argument. The opposing agent answers it and the bench weighs both."></textarea>
         <div class="composer-row">
-          <span class="hint">Litigation strategy · see the reply before the hearing</span>
+          <span class="hint" id="composer-hint" role="status"></span>
           <button class="btn primary" id="btn-submit" type="submit">Submit to the court</button>
         </div>
       </form>
@@ -107,12 +139,12 @@
       </div>
       <div class="bench" id="bench">
         <div>
-          <h3 class="block-title">Strength of the claim σ(C)</h3>
+          <h3 class="block-title">Strength of the decisions σ(V) vs σ(NV)</h3>
           <div class="balance">
             <div class="balance-bar"><span class="p" id="bar-p"></span><span class="d" id="bar-d"></span></div>
             <div class="balance-nums">
-              <div><span class="muted">σ(C)</span><b id="score-p">0.50</b></div>
-              <div class="r"><span class="muted">Threshold τ(C)</span><b id="score-d">0.50</b></div>
+              <div><span class="muted">σ(V) violation</span><b id="score-p">0.50</b></div>
+              <div class="r"><span class="muted">σ(NV) no violation</span><b id="score-d">0.50</b></div>
             </div>
             <div class="lead" id="lead">No arguments weighed yet.</div>
           </div>
@@ -122,8 +154,8 @@
           <div class="assess" id="assess"></div>
         </div>
         <div>
-          <h3 class="block-title">σ(C) over the hearing</h3>
-          <svg id="timeline" viewBox="0 0 300 130" role="img" aria-label="Strength of the claim after each assessment"></svg>
+          <h3 class="block-title">σ(V) − σ(NV) over the hearing</h3>
+          <svg id="timeline" viewBox="0 0 300 130" role="img" aria-label="Lead of violation over no violation after each assessment"></svg>
         </div>
         <div>
           <h3 class="block-title">Tipping points</h3>
@@ -134,6 +166,25 @@
   </main>
 </div>
 
+<dialog class="facts" id="import-dialog" aria-labelledby="import-title">
+  <form method="dialog" id="import-form">
+    <div class="facts-head">
+      <h2 class="pane-title" id="import-title">Load a case from HUDOC</h2>
+      <button class="btn" id="btn-import-close" type="button">Close</button>
+    </div>
+    <div class="import-body">
+      <label class="hint" for="import-url">Paste the link of an Article 10 judgment from hudoc.echr.coe.int, or its id</label>
+      <input id="import-url" class="import-url" type="text" autocomplete="off"
+        placeholder='https://hudoc.echr.coe.int/eng#{"itemid":["001-127395"]}'>
+      <p class="hint">The judgment is downloaded, and an agent extracts the facts, each party's arguments and the
+        Court's decision. This takes a few minutes. The case then stays in the list.</p>
+      <div class="import-foot">
+        <span class="hint" id="import-status"></span>
+        <button class="btn primary" id="btn-import-go" type="submit">Load case</button>
+      </div>
+    </div>
+  </form>
+</dialog>
 <dialog class="facts" id="facts-dialog" aria-labelledby="facts-title">
   <div class="facts-head">
     <h2 class="pane-title" id="facts-title">Facts of the case</h2>

@@ -11,27 +11,46 @@ import java.net.http.HttpResponse;
 import java.time.Duration;
 
 /**
- * מוריד את הטקסט המלא של פסק דין מאתר המראה ferenda.lagen.nu.
- * HUDOC עצמו מחזיר דף JavaScript ריק, ולכן לא משתמשים בו.
+ * מוריד את הטקסט המלא של פסק דין.
+ * <p>
+ * קודם מ-HUDOC: דף התיק עצמו (hudoc.echr.coe.int/eng#...) הוא אפליקציית JavaScript ריקה, אבל שירות ההמרה
+ * שהדף משתמש בו מחזיר את גוף פסק הדין כ-HTML. אם הוא נכשל — מאתר המראה ferenda.lagen.nu.
  */
 public class JudgmentSource {
+    private static final String HUDOC_URL =
+            "https://hudoc.echr.coe.int/app/conversion/docx/html/body?library=ECHR&id=";
     private static final String MIRROR_URL = "https://ferenda.lagen.nu/dom/echr/";
 
     private final HttpClient http = HttpClient.newBuilder()
-            .connectTimeout(Duration.ofSeconds(30))
+            .connectTimeout(Duration.ofSeconds(20))
             .followRedirects(HttpClient.Redirect.NORMAL)
             .build();
 
     public String fetchText(String caseId) throws IOException, InterruptedException {
-        HttpRequest request = HttpRequest.newBuilder(URI.create(MIRROR_URL + caseId))
+        try {
+            return htmlToText(get(HUDOC_URL + caseId, caseId));
+        } catch (IOException hudocFailed) {
+            try {
+                return htmlToText(get(MIRROR_URL + caseId, caseId));
+            } catch (IOException mirrorFailed) {
+                mirrorFailed.addSuppressed(hudocFailed);
+                throw new IOException("Could not download " + caseId + " from HUDOC (" + hudocFailed.getMessage()
+                        + ") or from the mirror (" + mirrorFailed.getMessage() + ")", mirrorFailed);
+            }
+        }
+    }
+
+    private String get(String url, String caseId) throws IOException, InterruptedException {
+        HttpRequest request = HttpRequest.newBuilder(URI.create(url))
                 .timeout(Duration.ofSeconds(60))
                 .GET()
                 .build();
         HttpResponse<String> response = http.send(request, HttpResponse.BodyHandlers.ofString());
-        if (response.statusCode() != 200) {
-            throw new IOException("Fetching " + caseId + " failed: HTTP " + response.statusCode());
+        // מזהה לא קיים מחזיר דף קצר או ריק
+        if (response.statusCode() != 200 || response.body().length() < 2000) {
+            throw new IOException("HTTP " + response.statusCode() + " for " + caseId);
         }
-        return htmlToText(response.body());
+        return response.body();
     }
 
     /** ממיר HTML לטקסט, שורה לכל פסקה או כותרת. */

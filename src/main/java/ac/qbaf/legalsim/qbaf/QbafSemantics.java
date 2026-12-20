@@ -7,12 +7,12 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * ההכרעה על גרף QBAF: מריצים סמנטיקה הדרגתית ובודקים את העוצמה הסופית של הטענה המרכזית C מול ציון
- * הבסיס הניטרלי שלה.
+ * ההכרעה על גרף QBAF: מריצים סמנטיקה הדרגתית ומשווים את העוצמות הסופיות של שני קודקודי ההחלטה,
+ * V ("יש הפרה") ו-NV ("אין הפרה"). שניהם מתחילים בציון בסיס ניטרלי 0.5.
  * <p>
- * σ(C) &gt; τ(C) = 0.5 — הטיעונים בעד הטענה גברו: violation.
- * σ(C) &lt; 0.5 — הטיעונים נגדה גברו: no_violation.
- * σ(C) = 0.5 — undecided. בסמנטיקה מאוזנת זה קורה כשהתוקפים והתומכים של C שקולים (עיקרון Balance).
+ * σ(V) &gt; σ(NV) — violation.
+ * σ(V) &lt; σ(NV) — no_violation.
+ * σ(V) = σ(NV) — undecided.
  * <p>
  * הסמנטיקה נבחרת במשתנה הסביבה LEGALSIM_SEMANTICS: df-quad (ברירת מחדל), quad או euler.
  */
@@ -22,12 +22,19 @@ public class QbafSemantics {
 
     private static final double EPSILON = 1e-9;
 
-    /** strengths: σ לכל קודקוד. claimStrength: σ(C). leading: ההכרעה. */
-    public record Ruling(Map<String, Double> strengths, double claimStrength, String leading) {
+    /**
+     * strengths: σ לכל קודקוד. violationStrength: σ(V). noViolationStrength: σ(NV). leading: ההכרעה.
+     */
+    public record Ruling(Map<String, Double> strengths, double violationStrength, double noViolationStrength,
+                         String leading) {
+        /** σ(V) − σ(NV): חיובי לטובת הפרה, שלילי לטובת אי-הפרה. */
+        public double margin() {
+            return violationStrength - noViolationStrength;
+        }
     }
 
     /** ההכרעה תחת סמנטיקה אחרת, להשוואה: אם ההכרעה תלויה בבחירת הסמנטיקה, התיק שביר. */
-    public record Alternative(String name, double claimStrength, String leading) {
+    public record Alternative(String name, double violationStrength, double noViolationStrength, String leading) {
     }
 
     private final GradualSemantics semantics;
@@ -68,25 +75,29 @@ public class QbafSemantics {
 
     public Ruling rule(QbafGraph graph) {
         Map<String, Double> strengths = semantics.strengths(graph);
-        double claim = strengths.get(QbafGraph.CLAIM);
-        return new Ruling(strengths, claim, decisionFor(claim));
+        double v = strengths.get(QbafGraph.VIOLATION);
+        double nv = strengths.get(QbafGraph.NO_VIOLATION);
+        return new Ruling(strengths, v, nv, decisionFor(v, nv));
     }
 
-    /** σ(C) וההכרעה תחת כל אחת מהסמנטיקות, לפי id. */
+    /** σ(V), σ(NV) וההכרעה תחת כל אחת מהסמנטיקות, לפי id. */
     public static Map<String, Alternative> alternatives(QbafGraph graph) {
         Map<String, Alternative> result = new LinkedHashMap<>();
         for (GradualSemantics s : all()) {
-            double claim = s.strengths(graph).get(QbafGraph.CLAIM);
-            result.put(s.id(), new Alternative(s.name(), claim, decisionFor(claim)));
+            Map<String, Double> strengths = s.strengths(graph);
+            double v = strengths.get(QbafGraph.VIOLATION);
+            double nv = strengths.get(QbafGraph.NO_VIOLATION);
+            result.put(s.id(), new Alternative(s.name(), v, nv, decisionFor(v, nv)));
         }
         return result;
     }
 
-    public static String decisionFor(double claimStrength) {
-        if (claimStrength > QbafGraph.NEUTRAL + EPSILON) {
+    /** ההחלטה שהעוצמה הסופית שלה גבוהה יותר, או undecided בתיקו. */
+    public static String decisionFor(double violationStrength, double noViolationStrength) {
+        if (violationStrength > noViolationStrength + EPSILON) {
             return LegalCase.VIOLATION;
         }
-        if (claimStrength < QbafGraph.NEUTRAL - EPSILON) {
+        if (noViolationStrength > violationStrength + EPSILON) {
             return LegalCase.NO_VIOLATION;
         }
         return UNDECIDED;

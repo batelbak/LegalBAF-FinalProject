@@ -3,6 +3,7 @@ package ac.qbaf.legalsim.simulation;
 import ac.qbaf.legalsim.agents.DefenseAgent;
 import ac.qbaf.legalsim.agents.JudgeAgent;
 import ac.qbaf.legalsim.agents.JudgeAgent.ScoredArgument;
+import ac.qbaf.legalsim.agents.Language;
 import ac.qbaf.legalsim.agents.PartyAgent;
 import ac.qbaf.legalsim.agents.PartyAgent.Submission;
 import ac.qbaf.legalsim.agents.ProsecutorAgent;
@@ -30,12 +31,15 @@ import java.util.Set;
  * <p>
  * כל טענה נכנסת לגרף על ידי הסוכן של הצד שלה, עם קשת אל כל קודקוד שהיא עונה לו. המבנה
  * (structure: מזהה → יעדים) נקבע מראש על ידי הסוכנים (PartyAgent.linkSubmissions) ונשמר; בלי מבנה כל טענה
- * מצביעה ישירות על C. אחרי כל טענה השופט מחיל את ההערכה השמורה שלו: טענה שהוא סימן ככפילות של טענה קודמת
+ * מצביעה ישירות על ההחלטה שהצד שלה מבקש (V למבקש, NV לממשלה). אחרי כל טענה השופט מחיל את ההערכה השמורה שלו: טענה שהוא סימן ככפילות של טענה קודמת
  * ממוזגת אליה, ולכל טענה אחרת נקבע ציון הבסיס. ההכרעה מחושבת מחדש על הגרף אחרי כל צעד.
  * <p>
  * האירועים כאן משותפים גם לסימולציה (TrialSimulation), כך שהפרונטאנד מנגן את שניהם באותה דרך.
  */
 public final class RecordedHearing {
+    /** היעד "הטענה המרכזית" במבנים שנשמרו בגרסה הקודמת, לפני שני קודקודי ההחלטה. */
+    static final String LEGACY_CLAIM = "C";
+
     /** סוכן של צד הכניס טיעון חדש לגרף, עם הקשתות שלו ובלי ציון. */
     public record Presented(String type, int round, String agent, String side, String argumentId, String text,
                             List<Edge> edges) {
@@ -45,31 +49,35 @@ public final class RecordedHearing {
      * סוכן כיוון טיעון קיים שלו אל יעדים נוספים (שימוש חוזר). הטיעון כבר נשקל, ולכן ההכרעה מתעדכנת מיד.
      */
     public record Linked(String type, int round, String agent, String side, String argumentId, List<Edge> edges,
-                         Map<String, Double> strengths, double claimStrength, String leading) {
+                         Map<String, Double> strengths, double violationStrength, double noViolationStrength,
+                         String leading) {
     }
 
     /**
      * השופט קבע שהטיעון חוזר בדיוק על duplicateOf, והוא מוזג אליו. edges: הקשתות שעברו אל המקור.
      */
     public record Pruned(String type, int round, String argumentId, String duplicateOf, String rationale,
-                         List<Edge> edges, Map<String, Double> strengths, double claimStrength, String leading) {
+                         List<Edge> edges, Map<String, Double> strengths, double violationStrength,
+                         double noViolationStrength, String leading) {
     }
 
     /**
      * השופט קבע את ציון הבסיס של הטיעון. strength: הציון שהשופט נתן; baseScore: τ אחרי θ.
-     * strengths, claimStrength ו-leading הם ההכרעה על הטיעונים שנשקלו עד עכשיו.
+     * strengths, violationStrength (σ(V)), noViolationStrength (σ(NV)) ו-leading הם ההכרעה על הטיעונים שנשקלו
+     * עד עכשיו.
      */
     public record Weighed(String type, int round, String argumentId, String category, double strength,
-                          double baseScore, String rationale, Map<String, Double> strengths, double claimStrength,
-                          String leading) {
+                          double baseScore, String rationale, Map<String, Double> strengths,
+                          double violationStrength, double noViolationStrength, String leading) {
     }
 
     /**
      * סוף הדיון: ההכרעה מול פסק הדין האמיתי. semantics: הסמנטיקה שלפיה הוכרע.
-     * alternatives: σ(C) וההכרעה תחת כל אחת מהסמנטיקות שבמאמר.
+     * alternatives: σ(V), σ(NV) וההכרעה תחת כל אחת מהסמנטיקות שבמאמר.
      */
-    public record Verdict(String type, double claimStrength, Map<String, Double> strengths, String predicted,
-                          String actual, String semantics, Map<String, Alternative> alternatives) {
+    public record Verdict(String type, double violationStrength, double noViolationStrength,
+                          Map<String, Double> strengths, String predicted, String actual, String semantics,
+                          Map<String, Alternative> alternatives) {
     }
 
     /** תוצאת הבנייה: הגרף הסופי (עם ציונים), האירועים, והטענות שמוזגו (כפיל → מקור). */
@@ -97,7 +105,9 @@ public final class RecordedHearing {
     /**
      * המבנה בלי מעגלים. בפסק הדין כל צד הגיש את הטענות שלו כמכלול, ולכן טענה יכולה לענות לכל טענה של הצד
      * השני, גם כזאת שמופיעה אחריה בסדר — וכך שתי טענות יכולות לענות זו לזו. הקשתות נבדקות לפי הסדר הבסיסי;
-     * קשת שהייתה סוגרת מעגל מושמטת, וטענה שלא נשארה לה אף קשת עוברת ל-C. structure == null: null.
+     * קשת שהייתה סוגרת מעגל מושמטת, וטענה שלא נשארה לה אף קשת עוברת להחלטה שהצד שלה מבקש.
+     * מבנה ישן (מהגרסה עם טענה מרכזית אחת) שבו היעד הוא "C" מומר להחלטה שהצד של הטענה מבקש.
+     * structure == null: null.
      */
     public static Map<String, List<String>> acyclic(List<Submission> base, Map<String, List<String>> structure) {
         if (structure == null) {
@@ -108,14 +118,15 @@ public final class RecordedHearing {
         Map<String, List<String>> accepted = new LinkedHashMap<>();
         for (Submission s : base) {
             List<String> kept = new ArrayList<>();
-            for (String target : structure.getOrDefault(s.id(), List.of())) {
-                boolean valid = QbafGraph.CLAIM.equals(target)
+            for (String raw : structure.getOrDefault(s.id(), List.of())) {
+                String target = LEGACY_CLAIM.equals(raw) ? QbafGraph.decisionOf(s.side()) : raw;
+                boolean valid = QbafGraph.isDecision(target)
                         || (ids.contains(target) && !target.equals(s.id()) && !reaches(accepted, target, s.id()));
                 if (valid && !kept.contains(target)) {
                     kept.add(target);
                 }
             }
-            accepted.put(s.id(), kept.isEmpty() ? List.of(QbafGraph.CLAIM) : List.copyOf(kept));
+            accepted.put(s.id(), kept.isEmpty() ? List.of(QbafGraph.decisionOf(s.side())) : List.copyOf(kept));
         }
         return accepted;
     }
@@ -133,12 +144,12 @@ public final class RecordedHearing {
         }
         List<Submission> remaining = new ArrayList<>(base);
         List<Submission> ordered = new ArrayList<>();
-        Set<String> placed = new HashSet<>(Set.of(QbafGraph.CLAIM));
+        Set<String> placed = new HashSet<>(QbafGraph.DECISIONS);
         String lastSide = null;
         while (!remaining.isEmpty()) {
             Submission next = null;
             for (Submission s : remaining) {
-                if (placed.containsAll(structure.getOrDefault(s.id(), List.of(QbafGraph.CLAIM)))) {
+                if (placed.containsAll(structure.getOrDefault(s.id(), List.of(QbafGraph.decisionOf(s.side()))))) {
                     if (next == null) {
                         next = s;
                     }
@@ -176,7 +187,7 @@ public final class RecordedHearing {
 
     /**
      * הגרף של כל הטענות האמיתיות לפי המבנה, בלי ציונים ובלי מיזוגים — כפי שהשופט מקבל אותו להערכה.
-     * structure == null: הכול אל C.
+     * structure == null: כל טענה אל ההחלטה שהצד שלה מבקש.
      */
     public static QbafGraph graph(LegalCase legalCase, Map<String, List<String>> raw) {
         Map<String, List<String>> structure = acyclic(order(legalCase), raw);
@@ -185,7 +196,7 @@ public final class RecordedHearing {
         DefenseAgent defense = new DefenseAgent(m -> null);
         for (Submission s : order(legalCase, structure)) {
             PartyAgent agent = s.side().equals(prosecutor.side()) ? prosecutor : defense;
-            agent.present(graph, s.id(), s.text(), targets(graph, structure, s.id(), Map.of()));
+            agent.present(graph, s.id(), s.text(), targets(graph, structure, s, Map.of()));
         }
         return graph;
     }
@@ -209,7 +220,7 @@ public final class RecordedHearing {
             if (agent == prosecutor || round == 0) {
                 round++;
             }
-            List<Edge> edges = agent.present(graph, s.id(), s.text(), targets(graph, structure, s.id(), pruned));
+            List<Edge> edges = agent.present(graph, s.id(), s.text(), targets(graph, structure, s, pruned));
             events.add(new Presented("present", round, agent.role(), agent.side(), s.id(), s.text(), edges));
 
             ScoredArgument scored = byId.get(s.id());
@@ -222,19 +233,37 @@ public final class RecordedHearing {
                 pruned.put(s.id(), original);
                 Ruling ruling = judge.decide(graph.scoredSubgraph());
                 events.add(new Pruned("prune", round, s.id(), original, scored.rationale(), moved.get(),
-                        ruling.strengths(), ruling.claimStrength(), ruling.leading()));
+                        ruling.strengths(), ruling.violationStrength(), ruling.noViolationStrength(),
+                        ruling.leading()));
             } else {
                 judge.score(graph, scored, Map.of());
                 Ruling ruling = judge.decide(graph.scoredSubgraph());
                 events.add(new Weighed("weigh", round, s.id(), scored.category().id(), scored.strength(),
                         graph.argument(s.id()).baseScore(), scored.rationale(), ruling.strengths(),
-                        ruling.claimStrength(), ruling.leading()));
+                        ruling.violationStrength(), ruling.noViolationStrength(), ruling.leading()));
             }
         }
         if (!graph.partyArguments().isEmpty()) {
             events.add(verdict(judge, graph, legalCase));
         }
         return new Built(graph, events, pruned);
+    }
+
+    /**
+     * כל התהליך על טענות של תיק, בלי שמירה: הסוכנים מקשרים את הטענות (מי עונה למי), השופט קובע ציון בסיס
+     * לכל טענה, והדיון נבנה. משמש לטיעונים שהמשתמש מכניס באתר — אותו תהליך כמו לטענות מפסק הדין.
+     */
+    public static Built fromSubmissions(LegalCase legalCase, ProsecutorAgent prosecutor, DefenseAgent defense,
+                                        JudgeAgent judge, Language language) {
+        List<Submission> base = order(legalCase);
+        Map<String, List<String>> structure = new LinkedHashMap<>();
+        structure.putAll(prosecutor.linkSubmissions(legalCase.facts(), base));
+        structure.putAll(defense.linkSubmissions(legalCase.facts(), base));
+        structure = acyclic(base, structure);
+        QbafGraph graph = graph(legalCase, structure);
+        List<ScoredArgument> assessment = judge.assess(legalCase.facts(), JudgeAgent.argumentsIn(graph), graph,
+                language.forJudge());
+        return build(legalCase, assessment, structure);
     }
 
     public static List<Object> replay(LegalCase legalCase, List<ScoredArgument> assessment,
@@ -254,15 +283,18 @@ public final class RecordedHearing {
 
     static Verdict verdict(JudgeAgent judge, QbafGraph graph, LegalCase legalCase) {
         Ruling ruling = judge.decide(graph);
-        return new Verdict("verdict", ruling.claimStrength(), ruling.strengths(), ruling.leading(),
-                legalCase.outcome(), judge.semanticsName(), QbafSemantics.alternatives(graph));
+        return new Verdict("verdict", ruling.violationStrength(), ruling.noViolationStrength(), ruling.strengths(),
+                ruling.leading(), legalCase.outcome(), judge.semanticsName(), QbafSemantics.alternatives(graph));
     }
 
-    /** היעדים מהמבנה שכבר נמצאים בגרף (יעד שמוזג מוחלף במקור שלו); בלי אף יעד תקין: C. */
-    private static List<String> targets(QbafGraph graph, Map<String, List<String>> structure, String id,
+    /**
+     * היעדים מהמבנה שכבר נמצאים בגרף (יעד שמוזג מוחלף במקור שלו); בלי אף יעד תקין: ההחלטה שהצד של הטענה
+     * מבקש.
+     */
+    private static List<String> targets(QbafGraph graph, Map<String, List<String>> structure, Submission s,
                                         Map<String, String> pruned) {
         Set<String> targets = new LinkedHashSet<>();
-        List<String> wanted = structure == null ? null : structure.get(id);
+        List<String> wanted = structure == null ? null : structure.get(s.id());
         if (wanted != null) {
             for (String target : wanted) {
                 String resolved = resolve(target, pruned);
@@ -272,7 +304,7 @@ public final class RecordedHearing {
             }
         }
         if (targets.isEmpty()) {
-            targets.add(QbafGraph.CLAIM);
+            targets.add(QbafGraph.decisionOf(s.side()));
         }
         return List.copyOf(targets);
     }

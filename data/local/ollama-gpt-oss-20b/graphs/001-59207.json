@@ -1,10 +1,21 @@
 {
   "caseId" : "001-59207",
   "title" : "Tammer v. Estonia",
-  "claim" : "The interference with the applicant's freedom of expression violated Article 10 of the Convention.",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.9925774330101761
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.85
+  } ],
   "actualOutcome" : "no_violation",
   "predictedOutcome" : "violation",
-  "claimStrength" : 0.6425774330101761,
+  "violationStrength" : 0.9925774330101761,
+  "noViolationStrength" : 0.85,
   "arguments" : [ {
     "id" : "A1",
     "side" : "applicant",
@@ -15,7 +26,7 @@
     "finalStrength" : 0.18,
     "edges" : [ {
       "from" : "A1",
-      "to" : "C",
+      "to" : "V",
       "relation" : "support"
     } ],
     "depth" : 1,
@@ -45,7 +56,7 @@
     "finalStrength" : 0.27999999999999997,
     "edges" : [ {
       "from" : "A2",
-      "to" : "C",
+      "to" : "V",
       "relation" : "support"
     } ],
     "depth" : 1,
@@ -75,7 +86,7 @@
     "finalStrength" : 0.2,
     "edges" : [ {
       "from" : "A3",
-      "to" : "C",
+      "to" : "V",
       "relation" : "support"
     } ],
     "depth" : 1,
@@ -105,7 +116,7 @@
     "finalStrength" : 0.4,
     "edges" : [ {
       "from" : "A4",
-      "to" : "C",
+      "to" : "V",
       "relation" : "support"
     } ],
     "depth" : 1,
@@ -135,7 +146,7 @@
     "finalStrength" : 0.3,
     "edges" : [ {
       "from" : "A5",
-      "to" : "C",
+      "to" : "V",
       "relation" : "support"
     } ],
     "depth" : 1,
@@ -165,7 +176,7 @@
     "finalStrength" : 0.2,
     "edges" : [ {
       "from" : "A6",
-      "to" : "C",
+      "to" : "V",
       "relation" : "support"
     } ],
     "depth" : 1,
@@ -195,7 +206,7 @@
     "finalStrength" : 0.2,
     "edges" : [ {
       "from" : "A7",
-      "to" : "C",
+      "to" : "V",
       "relation" : "support"
     } ],
     "depth" : 1,
@@ -225,7 +236,7 @@
     "finalStrength" : 0.25,
     "edges" : [ {
       "from" : "A8",
-      "to" : "C",
+      "to" : "V",
       "relation" : "support"
     } ],
     "depth" : 1,
@@ -255,7 +266,7 @@
     "finalStrength" : 0.42,
     "edges" : [ {
       "from" : "A9",
-      "to" : "C",
+      "to" : "V",
       "relation" : "support"
     } ],
     "depth" : 1,
@@ -285,7 +296,7 @@
     "finalStrength" : 0.3,
     "edges" : [ {
       "from" : "A10",
-      "to" : "C",
+      "to" : "V",
       "relation" : "support"
     } ],
     "depth" : 1,
@@ -315,7 +326,7 @@
     "finalStrength" : 0.4,
     "edges" : [ {
       "from" : "A11",
-      "to" : "C",
+      "to" : "V",
       "relation" : "support"
     } ],
     "depth" : 1,
@@ -345,7 +356,7 @@
     "finalStrength" : 0.36,
     "edges" : [ {
       "from" : "A12",
-      "to" : "C",
+      "to" : "V",
       "relation" : "support"
     } ],
     "depth" : 1,
@@ -375,8 +386,8 @@
     "finalStrength" : 0.7,
     "edges" : [ {
       "from" : "G13",
-      "to" : "C",
-      "relation" : "attack"
+      "to" : "NV",
+      "relation" : "support"
     } ],
     "depth" : 1,
     "rationale" : "The government’s attack on the central claim that the courts applied the correct test is a strong rebuttal."

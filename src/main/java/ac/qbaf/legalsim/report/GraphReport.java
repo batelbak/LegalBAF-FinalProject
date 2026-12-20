@@ -20,7 +20,8 @@ import java.util.Map;
 public final class GraphReport {
     /**
      * טיעון בגרף. strength: הציון שהשופט נתן; baseScore: τ; finalStrength: σ אחרי DF-QuAD.
-     * edges: הקשתות היוצאות (attack / support) אל C ו/או אל טיעונים אחרים. depth: המרחק הקצר ביותר מ-C.
+     * edges: הקשתות היוצאות (attack / support) אל V / NV ו/או אל טיעונים אחרים. depth: המרחק הקצר ביותר
+     * מקודקוד החלטה.
      */
     public record ArgumentView(String id, String side, String text, String category, double strength,
                                double baseScore, double finalStrength, List<QbafGraph.Edge> edges,
@@ -31,8 +32,16 @@ public final class GraphReport {
     public record PrunedView(String id, String side, String text, String duplicateOf) {
     }
 
-    public record Report(String caseId, String title, String claim, String actualOutcome, String predictedOutcome,
-                         double claimStrength, List<ArgumentView> arguments, List<PrunedView> pruned) {
+    /** קודקוד החלטה: V או NV, עם הטקסט שלו ו-σ. */
+    public record DecisionView(String id, String text, String outcome, double strength) {
+    }
+
+    /**
+     * violationStrength: σ(V). noViolationStrength: σ(NV). ההכרעה היא ההחלטה שהעוצמה שלה גבוהה יותר.
+     */
+    public record Report(String caseId, String title, List<DecisionView> decisions, String actualOutcome,
+                         String predictedOutcome, double violationStrength, double noViolationStrength,
+                         List<ArgumentView> arguments, List<PrunedView> pruned) {
     }
 
     private static final ObjectMapper JSON = new ObjectMapper().enable(SerializationFeature.INDENT_OUTPUT);
@@ -52,8 +61,13 @@ public final class GraphReport {
                 .map(s -> new PrunedView(s.argument().id(), s.argument().side(), s.argument().text(),
                         s.duplicateOf()))
                 .toList();
-        return new Report(legalCase.id(), legalCase.title(), graph.claim().text(), legalCase.outcome(),
-                ruling.leading(), ruling.claimStrength(), views, pruned);
+        List<DecisionView> decisions = graph.decisions().stream()
+                .map(d -> new DecisionView(d.id(), d.text(),
+                        QbafGraph.VIOLATION.equals(d.id()) ? LegalCase.VIOLATION : LegalCase.NO_VIOLATION,
+                        ruling.strengths().getOrDefault(d.id(), QbafGraph.NEUTRAL)))
+                .toList();
+        return new Report(legalCase.id(), legalCase.title(), decisions, legalCase.outcome(), ruling.leading(),
+                ruling.violationStrength(), ruling.noViolationStrength(), views, pruned);
     }
 
     /** כותב את &lt;dir&gt;/&lt;id&gt;.json ו-&lt;dir&gt;/&lt;id&gt;.html ומחזיר את נתיב ה-HTML. */

@@ -1,15 +1,14 @@
 package ac.qbaf.legalsim.agents;
 
 import ac.qbaf.legalsim.data.LegalCase;
-import ac.qbaf.legalsim.qbaf.QbafGraph.Relation;
 
 import java.util.List;
 import java.util.function.Function;
 
 /**
  * סוכן התביעה: טיעונים וטענות-נגד לטובת הרשעה / קבלת התביעה.
- * בתיקי סעיף 10 הנאשם הוא המדינה, ולכן התביעה היא צד המבקש: היא תומכת בטענה המרכזית C (הפרה)
- * ותוקפת את טיעוני הממשלה.
+ * בתיקי סעיף 10 הנאשם הוא המדינה, ולכן התביעה היא צד המבקש: היא תומכת בקודקוד ההחלטה V (הפרה),
+ * יכולה לתקוף את NV (אין הפרה), ותוקפת את טיעוני הממשלה.
  */
 public class ProsecutorAgent extends PartyAgent {
     public static final String SIDE = "applicant";
@@ -25,11 +24,6 @@ public class ProsecutorAgent extends PartyAgent {
     /** llm ו-linker מזויפים לטסטים. */
     public ProsecutorAgent(Function<String, Move> llm, Function<String, Links> linker) {
         super(llm, linker);
-    }
-
-    @Override
-    protected Relation towardsClaim() {
-        return Relation.SUPPORT;
     }
 
     @Override

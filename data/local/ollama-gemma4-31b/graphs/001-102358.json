@@ -1,10 +1,21 @@
 {
   "caseId" : "001-102358",
   "title" : "Novaya Gazeta v Voronezhe v. Russia",
-  "claim" : "The interference with the applicant's freedom of expression violated Article 10 of the Convention.",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.9475600000000002
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.98213632
+  } ],
   "actualOutcome" : "violation",
   "predictedOutcome" : "no_violation",
-  "claimStrength" : 0.4654236800000001,
+  "violationStrength" : 0.9475600000000002,
+  "noViolationStrength" : 0.98213632,
   "arguments" : [ {
     "id" : "A1",
     "side" : "applicant",
@@ -15,7 +26,7 @@
     "finalStrength" : 0.6,
     "edges" : [ {
       "from" : "A1",
-      "to" : "C",
+      "to" : "V",
       "relation" : "support"
     } ],
     "depth" : 1,
@@ -30,8 +41,8 @@
     "finalStrength" : 0.232,
     "edges" : [ {
       "from" : "G2",
-      "to" : "C",
-      "relation" : "attack"
+      "to" : "NV",
+      "relation" : "support"
     } ],
     "depth" : 1,
     "rationale" : "This is a procedural argument regarding the domestic court's discretion in evidence assessment, which is relevant but generally secondary to the Convention's standards on freedom of expression."
@@ -45,7 +56,7 @@
     "finalStrength" : 0.5,
     "edges" : [ {
       "from" : "A3",
-      "to" : "C",
+      "to" : "V",
       "relation" : "support"
     } ],
     "depth" : 1,
@@ -60,8 +71,8 @@
     "finalStrength" : 0.0696,
     "edges" : [ {
       "from" : "G5",
-      "to" : "C",
-      "relation" : "attack"
+      "to" : "NV",
+      "relation" : "support"
     } ],
     "depth" : 1,
     "rationale" : "This simply points to the application of domestic law (Article 152), which is a prerequisite for lawfulness but does not address the 'necessity' in a democratic society."
@@ -94,8 +105,8 @@
     "finalStrength" : 0.9,
     "edges" : [ {
       "from" : "G6",
-      "to" : "C",
-      "relation" : "attack"
+      "to" : "NV",
+      "relation" : "support"
     } ],
     "depth" : 1,
     "rationale" : "Protecting the reputation of others is a standard, widely accepted legitimate aim under Article 10(2)."
@@ -124,8 +135,8 @@
     "finalStrength" : 0.5,
     "edges" : [ {
       "from" : "G7",
-      "to" : "C",
-      "relation" : "attack"
+      "to" : "NV",
+      "relation" : "support"
     } ],
     "depth" : 1,
     "rationale" : "Argues that the seriousness of the allegations (illegal acts) justifies a higher standard of verification, which is a valid point in the Court's balancing exercise."
@@ -139,7 +150,7 @@
     "finalStrength" : 0.4,
     "edges" : [ {
       "from" : "A5",
-      "to" : "C",
+      "to" : "V",
       "relation" : "support"
     } ],
     "depth" : 1,
@@ -169,7 +180,7 @@
     "finalStrength" : 0.126,
     "edges" : [ {
       "from" : "A6",
-      "to" : "C",
+      "to" : "V",
       "relation" : "support"
     } ],
     "depth" : 1,

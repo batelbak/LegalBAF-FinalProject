@@ -18,7 +18,7 @@ import java.util.stream.Collectors;
  * סוכן השופט: לא מגיב במהלך הדיון ולא מכניס טיעונים לגרף. את זה עושים סוכני התביעה וההגנה.
  * השופט קורא את הטיעונים שבגרף, מסווג כל טיעון לקטגוריה וקובע את ציון הבסיס שלו τ ∈ [0,1] —
  * ההערכה של הטיעון כשלעצמו, לפני היחסים שלו עם טיעונים אחרים (IJAR 2019, הערה להגדרה 1).
- * ההכרעה מחושבת מהגרף בסמנטיקה הדרגתית (DF-QuAD): העוצמה הסופית של הטענה המרכזית C קובעת.
+ * ההכרעה מחושבת מהגרף בסמנטיקה הדרגתית (DF-QuAD): מנצחת ההחלטה (V או NV) שהעוצמה הסופית שלה גבוהה יותר.
  */
 public class JudgeAgent extends Agent {
     /** טיעון של צד, כפי שהוא מוצג לשופט. */
@@ -66,8 +66,9 @@ public class JudgeAgent extends Agent {
             You are a judge of the European Court of Human Rights examining an Article 10 \
             (freedom of expression) complaint concerning the press and defamation. You receive the \
             facts and the arguments of the applicant (who claims a violation) and of the Government \
-            (who claims no violation). The arguments form a graph: each one supports or attacks the \
-            central claim C and/or other arguments, as shown. You do not decide the case here: the decision is \
+            (who claims no violation). The arguments form a graph whose roots are two decision nodes, V \
+            (violation) and NV (no violation): each argument supports or attacks a decision and/or other \
+            arguments, as shown. You do not decide the case here: the decision is \
             computed from the graph, so a strong rebuttal weakens the argument it attacks automatically. \
             For every argument:
 
@@ -120,7 +121,7 @@ public class JudgeAgent extends Agent {
         throw new UnsupportedOperationException("The judge does not respond during the hearing");
     }
 
-    /** הטיעונים שהסוכנים הכניסו לגרף, בלי הטענה המרכזית. */
+    /** הטיעונים שהסוכנים הכניסו לגרף, בלי קודקודי ההחלטה. */
     public static List<PartyArgument> argumentsIn(QbafGraph graph) {
         List<PartyArgument> arguments = new ArrayList<>();
         for (QbafGraph.Argument argument : graph.partyArguments()) {
@@ -139,6 +140,12 @@ public class JudgeAgent extends Agent {
      * בשורה של כל טיעון מופיעים הצד והיחס, למשל "D1 (government) attacks P1: ...".
      */
     public List<ScoredArgument> assess(String facts, List<PartyArgument> arguments, QbafGraph graph) {
+        return assess(facts, arguments, graph, "");
+    }
+
+    /** instruction: הוראה נוספת בסוף ההודעה, למשל שפת הנימוקים. ריק אם אין. */
+    public List<ScoredArgument> assess(String facts, List<PartyArgument> arguments, QbafGraph graph,
+                                       String instruction) {
         StringBuilder message = new StringBuilder("<facts>\n").append(facts).append("\n</facts>\n\n");
         if (graph != null) {
             message.append("<graph>\n").append(PartyAgent.describe(graph)).append("</graph>\n\n");
@@ -152,6 +159,9 @@ public class JudgeAgent extends Agent {
             message.append(": ").append(argument.text()).append('\n');
         }
         message.append("</arguments to assess>");
+        if (!instruction.isBlank()) {
+            message.append("\n\n").append(instruction);
+        }
 
         // מודל קטן לפעמים מדלג על טיעונים (gpt-oss:20b מדלג על כל הצד של הממשלה) או ממציא קטגוריה.
         // אותה בקשה בטמפרטורה 0 תחזיר אותה תשובה, ולכן שומרים את הציונים התקינים ומבקשים במפורש את החסרים.
@@ -241,7 +251,7 @@ public class JudgeAgent extends Agent {
         }
     }
 
-    /** ההכרעה על הגרף בסמנטיקה שנבחרה (ברירת מחדל DF-QuAD): σ לכל קודקוד, σ(C), ומי מוביל. */
+    /** ההכרעה על הגרף בסמנטיקה שנבחרה (ברירת מחדל DF-QuAD): σ לכל קודקוד, σ(V), σ(NV), ומי מוביל. */
     public QbafSemantics.Ruling decide(QbafGraph graph) {
         return semantics.rule(graph);
     }

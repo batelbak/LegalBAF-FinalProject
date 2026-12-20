@@ -77,13 +77,13 @@ class OllamaTest {
 
     @Test
     void sendsSchemaContextAndTemperatureAndParsesTheAnswer() throws IOException {
-        String host = start(request -> content("{\"arguments\":[{\"text\":\"one\",\"targets\":[\"C\"],\"reuse\":\"\"},{\"text\":\"two\",\"targets\":[\"P1\",\"C\"],\"reuse\":\"\"}]}"));
+        String host = start(request -> content("{\"arguments\":[{\"text\":\"one\",\"targets\":[\"V\"],\"reuse\":\"\"},{\"text\":\"two\",\"targets\":[\"P1\",\"V\"],\"reuse\":\"\"}]}"));
         Ollama ollama = new Ollama(host, "gemma4:12b", false);
 
         Move move = ollama.structured("system", "x".repeat(40_000), Move.class, 0.7);
 
         assertEquals(List.of("one", "two"), move.arguments().stream().map(Draft::text).toList());
-        assertEquals(List.of("P1", "C"), move.arguments().get(1).targets());
+        assertEquals(List.of("P1", "V"), move.arguments().get(1).targets());
         JsonNode request = requests.get(0);
         assertEquals("gemma4:12b", request.path("model").asText());
         assertFalse(request.path("stream").asBoolean());
@@ -99,7 +99,7 @@ class OllamaTest {
         assertEquals("object", item.path("type").asText());
         assertTrue(item.path("properties").path("text").path("description").asText().contains("self-contained"));
         assertEquals("array", item.path("properties").path("targets").path("type").asText());
-        assertTrue(item.path("properties").path("targets").path("description").asText().contains("central claim"));
+        assertTrue(item.path("properties").path("targets").path("description").asText().contains("no violation"));
         assertEquals(List.of("text", "targets", "reuse"), JSON.convertValue(item.path("required"), List.class));
     }
 
@@ -113,7 +113,7 @@ class OllamaTest {
     @Test
     void retriesInvalidJsonThenSucceeds() throws IOException {
         int[] calls = {0};
-        String host = start(request -> ++calls[0] == 1 ? content("{\"arguments\": [{\"text\": \"cut off") : content("{\"arguments\":[{\"text\":\"ok\",\"targets\":[\"C\"],\"reuse\":\"\"}]}"));
+        String host = start(request -> ++calls[0] == 1 ? content("{\"arguments\": [{\"text\": \"cut off") : content("{\"arguments\":[{\"text\":\"ok\",\"targets\":[\"V\"],\"reuse\":\"\"}]}"));
 
         Move move = new Ollama(host, "m", false).structured("s", "u", Move.class, 0.0);
 
@@ -144,7 +144,7 @@ class OllamaTest {
             String user = request.path("messages").get(1).path("content").asText();
             if (properties.has("arguments")) {
                 boolean applicant = user.contains("You speak for the applicant");
-                return content(applicant ? "{\"arguments\":[{\"text\":\"press freedom\",\"targets\":[\"C\"],\"reuse\":\"\"},{\"text\":\"fine too heavy\",\"targets\":[\"C\"],\"reuse\":\"\"}]}"
+                return content(applicant ? "{\"arguments\":[{\"text\":\"press freedom\",\"targets\":[\"V\"],\"reuse\":\"\"},{\"text\":\"fine too heavy\",\"targets\":[\"V\"],\"reuse\":\"\"}]}"
                         : "{\"arguments\":[{\"text\":\"insulting words\",\"targets\":[\"P1\"],\"reuse\":\"\"}]}");
             }
             StringBuilder scores = new StringBuilder("{\"scores\":[");
@@ -171,8 +171,8 @@ class OllamaTest {
         assertEquals(6, requests.size());
         assertEquals(6, result.transcript().size());
         assertEquals(LegalCase.VIOLATION, result.predicted());
-        // P1 מותקף פעמיים (0.5, 0.5) → 0.125; תומכי C: 0.125, 0.5, 0.5, 0.5 → σ(C) = 0.9453125
-        assertEquals(0.9453125, result.claimStrength(), 1e-9);
+        // P1 מותקף פעמיים (0.5, 0.5) → 0.125; תומכי V: 0.125, 0.5, 0.5, 0.5 → σ(V) = 0.9453125
+        assertEquals(0.9453125, result.violationStrength(), 1e-9);
         assertEquals("P1", result.transcript().get(2).edges().get(0).to());
         JsonNode judgeSchema = requests.get(2).path("format").path("properties").path("scores").path("items");
         assertEquals("number", judgeSchema.path("properties").path("strength").path("type").asText());
