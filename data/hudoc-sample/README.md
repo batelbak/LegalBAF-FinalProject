@@ -27,6 +27,7 @@ The share depends on what is counted. Counted before the replaced judgments were
 
 - **Facts** are copied word for word from the judgment's facts section, without the domestic law part.
 - **Arguments** are copied word for word from the parties' submissions on Article 10, split into groups of whole sentences.
+  Where a judgment has no separate headings for the two sides, each paragraph goes to the party it says is speaking, and a paragraph that names no speaker stays with the previous one. Third parties' comments are left out.
 - **Outcome** comes from the operative part and must agree with HUDOC's own metadata.
 
 A judgment is skipped when it has no English text, when its sections are not clearly marked, or when its facts or submissions mention an earlier Strasbourg ruling in the same dispute.
@@ -43,4 +44,8 @@ The `outcome` field is in the case file because `LegalCase` needs it. The agents
 
 ## Running them
 
-RealGraphRun takes case ids as arguments. To rebuild the sample, run `python tools/build_hudoc_sample.py`; HUDOC grows, so a later run can give a different sample.
+RealGraphRun takes case ids as arguments. To re-extract these same 100 cases after a change to the rules, run `python tools/refresh_hudoc_cases.py`. Running `python tools/build_hudoc_sample.py` draws again and can choose different cases.
+
+## Correction, 22 December 2026
+
+The first version put some arguments on the wrong side. The Government's arguments were partly listed as the applicant's in `001-127115` (4), `001-112467` (4), `001-111536` (2) and the training case `001-115013` (1), and a third party's 8 were listed as the Government's in `001-59588`. The rule and these five cases were fixed. The choice of cases, the facts and the outcomes did not change.

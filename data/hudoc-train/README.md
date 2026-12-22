@@ -22,4 +22,4 @@ A judgment was left out when it seemed to come from the same dispute as one of t
 
 The extra cases make non-violations about 43% of each training set (52 of 120), against 15% in testing. A model fitted on them will therefore expect "no violation" more often than it really happens. Choose weights by balanced accuracy, and set any decision threshold on training folds only.
 
-To rebuild, run `python tools/build_hudoc_train.py`.
+To re-extract these same cases after a change to the rules, run `python tools/refresh_hudoc_cases.py`. Running `python tools/build_hudoc_train.py` draws again and can choose different cases.
