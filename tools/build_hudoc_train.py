@@ -53,8 +53,10 @@ def main():
     kept_ids = {p.stem for p in (ROOT / "data/cases").glob("*.json")} - previous
     for case_id in sorted(kept_ids):
         case = json.loads((ROOT / "data/cases" / f"{case_id}.json").read_text(encoding="utf-8"))
-        judgment = (ROOT / "data/raw" / f"{case_id}.txt").read_text(encoding="utf-8")
-        # The whole judgment, because the facts of the older cases were condensed.
+        # The whole judgment, because the facts of the older cases were condensed. The model-score cases have
+        # no judgment in data/raw, but their facts are the judgment's own words.
+        raw = ROOT / "data/raw" / f"{case_id}.txt"
+        judgment = raw.read_text(encoding="utf-8") if raw.exists() else case["facts"]
         known.append(fingerprint(case["title"], judgment, judgment))
 
     violation, rows = search("violation"), search("nonviolation")

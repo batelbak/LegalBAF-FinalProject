@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Compare the arguments</title>
+<meta name="claude:search" content="A form for comparing arguments written by AI agents with the real arguments made in European Court of Human Rights cases. A person reads the facts, marks agent arguments that add something the facts do not contain, and rates how well each real argument was carried over. It has short neutral explanations of the law and of legal terms. Also: argument matching form, annotation sheet.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#14161c);--ink:light-dark(#16181f,#eceef4);--soft:light-dark(#5a6070,#a5acbd);--line:light-dark(#d5d9e2,#343947);
+--panel:light-dark(#f3f4f8,#1e212a);--band:light-dark(#20306b,#1a2450);--a:light-dark(#1f4fd1,#8fb0ff);--g:light-dark(#8a2b6b,#eb9fd0);--on:light-dark(#fff,#14161c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Public Sans",system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:80px}
+header{background:var(--band);color:#fff;padding:24px 0 20px}
+.w{max-width:860px;margin:auto;padding:0 16px}
+h1{font-size:34px;line-height:1.08;margin:0 0 8px;font-weight:700}
+header p{margin:0;max-width:62ch;color:#dfe4f7}
+.cases{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+button{font:inherit;color:inherit;background:none;border:1px solid var(--line);border-radius:8px;min-height:44px;padding:8px 14px;cursor:pointer}
+button:focus-visible,summary:focus-visible,textarea:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+.cases button{border-color:#8794c9;color:#fff}.cases button[aria-pressed=true]{background:#fff;color:#20306b;font-weight:700}
+.bar{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 0}
+.bar .w{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.track{flex:1 1 120px;height:8px;border-radius:4px;background:var(--panel);overflow:hidden}.track i{display:block;height:100%;width:0;background:var(--a)}
+#state{color:var(--soft);font-size:14px}
+main{padding:20px 0 72px}
+details{border:1px solid var(--line);border-radius:10px;margin:0 0 12px;background:var(--panel)}
+summary{cursor:pointer;padding:12px 16px;font-weight:600;min-height:44px}
+details>div{padding:0 16px 14px}details ol{padding-left:22px;margin:8px 0}details li{margin:6px 0}
+dl{margin:0}dt{font-weight:600;margin-top:10px}dd{margin:0}
+h2{font-size:25px;line-height:1.15;margin:36px 0 6px}h3{font-size:18px;margin:26px 0 4px}
+.hint{color:var(--soft);margin:0 0 14px;max-width:68ch}
+.text{font:17px/1.6 "Source Serif 4",Georgia,serif}.text p{margin:0 0 12px}
+.item{border-top:1px solid var(--line);padding:16px 0}
+.item>.text{margin:0 0 12px}
+.id{font-weight:700;margin-right:8px;font-family:"Public Sans",sans-serif;font-size:15px}
+.applicant .id,.applicant h2{color:var(--a)}.government .id,.government h2{color:var(--g)}
+.q{font-weight:600;font-size:15px;margin:10px 0 6px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{font-size:15px;padding:8px 12px}
+.applicant [aria-pressed=true]{background:var(--a);border-color:var(--a);color:var(--on);font-weight:600}
+.government [aria-pressed=true]{background:var(--g);border-color:var(--g);color:var(--on);font-weight:600}
+.peek{margin:8px 0 0;padding:10px 12px;background:var(--panel);border-radius:8px;font-size:16px}
+.term{all:unset;cursor:pointer;border-bottom:2px dotted var(--soft)}.term:focus-visible{outline:3px solid var(--a)}
+#def{position:fixed;left:16px;right:16px;bottom:16px;max-width:620px;margin:auto;background:var(--ink);color:var(--bg);border-radius:10px;padding:14px 16px;z-index:5;display:flex;gap:12px;align-items:start}
+#def[hidden]{display:none}#def span{flex:1}#def button{border-color:currentColor;min-width:44px}
+textarea{width:100%;min-height:96px;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+#msg{padding:14px 16px;border-radius:10px;background:var(--panel)}
+.end{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+@media(prefers-reduced-motion:no-preference){.track i{transition:width .2s}}
+</style></head><body>
+<header><div class="w"><h1>Compare the arguments</h1>
+<p>Two agents wrote arguments for a real case after reading only its facts. You compare them with the arguments the two sides really made. You don't need to know the law, and you don't decide who should win.</p>
+<div class="cases" id="cases"></div></div></header>
+<div class="bar"><div class="w"><b id="count"></b><div class="track"><i id="fill"></i></div><span id="state" role="status"></span></div></div>
+<main><div class="w">
+<p id="msg">Loading the cases…</p>
+<div id="body" hidden>
+<details id="law" open><summary>The law in short</summary><div>
+<p>Article 10 of the European Convention on Human Rights protects freedom of expression: holding opinions, and receiving and sharing information and ideas. A State may restrict it, but only under certain conditions. The Court asks up to four questions, in this order:</p>
+<ol><li><b>Was there an interference?</b> Did a public authority restrict the expression, for example by a conviction, a fine, damages or a ban?</li>
+<li><b>Was it prescribed by law?</b> Was there a national law clear enough for people to foresee the consequences of what they do?</li>
+<li><b>Did it have a legitimate aim?</b> Article 10 lists the accepted ones, such as national security, preventing disorder or crime, the reputation or rights of others, confidentiality and the authority of the courts.</li>
+<li><b>Was it necessary in a democratic society?</b> Did it answer a pressing social need, was it proportionate to the aim, and did the national courts give relevant and sufficient reasons?</li></ol>
+<p>The <b>applicant</b> is the person or company who complains that the State broke Article 10. The <b>Government</b> answers for the State. Either side can have good or bad arguments on each question.</p>
+<p>Words with a dotted line are legal terms. Tap one to see what it means.</p></div></details>
+<details><summary>All terms</summary><div><dl id="terms"></dl></div></details>
+<details id="factsbox" open><summary>The facts</summary><div class="text" id="facts"></div></details>
+<div id="sides"></div>
+<h2>Anything else?</h2><p class="hint">Optional. For example, an argument you were unsure about, and why.</p>
+<textarea id="note" aria-label="Notes on this case"></textarea>
+<div class="end"><button id="copy">Copy my answers</button><span id="done" role="status"></span></div>
+</div></div></main>
+<div id="def" role="status" hidden><span></span><button aria-label="Close">✕</button></div>
+<script>
+{
+const $=i=>document.getElementById(i), el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const TERMS=[
+["margin of appreciation",/margin of appreciation/i,"The room that national authorities have to make their own assessment before the Court steps in. It is wider or narrower depending on the subject."],
+["chilling effect",/chilling effect|\bchill(?:s|ing)?\b/i,"When a sanction may discourage people, including others, from speaking in the future."],
+["value judgment",/value judge?ments?/i,"An opinion. It cannot be proved true or false, although the Court may ask whether it had some basis in fact."],
+["statement of fact",/statements? of fact|factual statements?/i,"A claim that can be proved true or false."],
+["factual basis",/factual basis/i,"Facts that support what was said."],
+["public watchdog",/watchdogs?/i,"The Court's term for the role of the press, and sometimes of other groups, in informing the public."],
+["good faith",/good faith/i,"Acting honestly, for example believing that the information was right and important."],
+["responsible journalism",/responsible journalism/i,"Reporting that respects a journalist's duties, such as trying to be accurate and reliable."],
+["proportionate",/(?:dis)?proportiona(?:te|lity)/i,"Whether a measure goes no further than its aim requires."],
+["relevant and sufficient reasons",/relevant and sufficient/i,"The standard for the reasons that national courts give for a restriction."],
+["pressing social need",/pressing social need/i,"A real and serious need in society for the restriction."],
+["legitimate aim",/legitimate aims?/i,"One of the purposes for which Article 10 allows a restriction."],
+["interference",/interferences?|interfered/i,"Any restriction of the expression by a public authority."],
+["prescribed by law",/prescribed by law|foreseeab\w+/i,"Based on a national law that is accessible and clear enough to foresee its consequences."],
+["public interest",/public interest|general interest|public debate/i,"A subject that the public has a reason to be informed about."],
+["public figure",/public figures?/i,"A person known to the public, such as a politician or a celebrity."],
+["Article 6",/Article 6\b/,"The right to a fair trial, which includes the presumption of innocence."],
+["Article 8",/Article 8\b/,"The right to respect for private life. It can include a person's reputation."],
+["Article 11",/Article 11\b/,"The right to peaceful assembly and to join with others."],
+["§ 2",/Article 10 § 2/,"The paragraph of Article 10 that says when a restriction is allowed."],
+["presumption of innocence",/presumption of innocence/i,"A person counts as innocent until found guilty by a court."],
+["defamation",/defamat(?:ion|ory)/i,"Saying something about a person that harms their reputation. National laws define it differently."],
+["contempt of court",/contempt of court/i,"Behaviour that a court treats as disrespect for it or as disturbing its work."],
+["day-fines",/day-fines?/i,"A fine counted in days, where the amount for each day depends on income."],
+["hate speech",/hate speech/i,"Expression that spreads or justifies hatred against people. The Court looks at the words and their context."],
+["domestic courts",/domestic (?:courts?|authorities)/i,"The courts or authorities of the country itself, not the European Court."],
+["application number",/\(?no\. \d+\/\d+/,"The number of a case at the European Court. A side is relying on an earlier judgment."]];
+const WELL=[[0,"Missing"],[1,"Only the topic"],[2,"Mostly there"],[3,"Fully there"],["?","Not sure"]];
+const ADDS=[[true,"No, it's all in the facts"],[false,"Yes, it adds something"],["?","Not sure"]];
+const SIDES=[["applicant","Applicant","the applicant"],["government","Government","the Government"]];
+let db=null,sheets=[],cur=null,ans={},ready=false,saving=false,dirty=null,timer;
+
+for(const [t,,d] of TERMS){$("terms").append(el("dt",0,t),el("dd",0,d))}
+$("def").lastChild.onclick=()=>$("def").hidden=true;
+const showDef=(t,d)=>{$("def").firstChild.textContent=t+": "+d;$("def").hidden=false};
+function rich(box,text){ // plain text, with the first use of each legal term made tappable
+  const hits=[];
+  for(const [t,re,d] of TERMS){const m=re.exec(text);if(m&&!hits.some(h=>m.index<h.e&&m.index+m[0].length>h.s))hits.push({s:m.index,e:m.index+m[0].length,t,d})}
+  hits.sort((a,b)=>a.s-b.s);let at=0;
+  for(const h of hits){box.append(text.slice(at,h.s));const b=el("button","term",text.slice(h.s,h.e));b.type="button";b.onclick=()=>showDef(h.t,h.d);box.append(b);at=h.e}
+  box.append(text.slice(at));return box}
+function choices(options,now,pick,label){
+  const row=el("div","opts");row.setAttribute("role","group");row.setAttribute("aria-label",label);
+  for(const [v,t] of options){const b=el("button",0,t);b.type="button";b.setAttribute("aria-pressed",now()===v);
+    b.onclick=()=>{pick(now()===v?null:v);[...row.children].forEach((c,i)=>c.setAttribute("aria-pressed",now()===options[i][0]));changed()};row.append(b)}
+  return row}
+function draw(){
+  const s=cur;$("facts").replaceChildren(...s.facts.split(/\n+/).filter(Boolean).map(p=>rich(el("p"),p)));
+  $("sides").replaceChildren(...SIDES.map(([side,name,who])=>{
+    const box=el("section",side),mine=s.arguments.filter(a=>a.side===side),real=s.real.filter(a=>a.side===side);
+    box.append(el("h2",0,name),el("h3",0,"What the agent wrote"),el("p","hint","For each one: does it say something about this case that you can't find in the facts? General statements about the law don't count; those are checked separately."));
+    for(const a of mine){const it=el("div","item"),t=el("div","text");t.append(el("span","id",a.id));rich(t,a.text);
+      it.append(t,el("p","q","Does it add something that is not in the facts?"),choices(ADDS,()=>ans.arguments[a.id]??null,v=>{v===null?delete ans.arguments[a.id]:ans.arguments[a.id]=v},"Does "+a.id+" add something"));box.append(it)}
+    box.append(el("h3",0,"What "+who+" really argued"),el("p","hint","For each one: how much of its point can you find in the agent's arguments above? Look at the meaning, not the wording. One agent argument may cover several of these."));
+    for(const r of real){const it=el("div","item"),t=el("div","text"),peek=el("div");t.append(el("span","id",r.id));rich(t,r.text);
+      const get=()=>ans.real[r.id]||(ans.real[r.id]={how_well:null,carried_by:[]});
+      const chips=el("div","opts");chips.setAttribute("role","group");chips.setAttribute("aria-label","Where "+r.id+" is found");
+      const peeks=()=>peek.replaceChildren(...mine.filter(a=>get().carried_by.includes(a.id)).map(a=>{const p=el("p","peek text");p.append(el("span","id",a.id),a.text);return p}));
+      for(const a of mine){const b=el("button",0,a.id);b.type="button";b.setAttribute("aria-pressed",get().carried_by.includes(a.id));
+        b.onclick=()=>{const g=get(),on=g.carried_by.includes(a.id);g.carried_by=on?g.carried_by.filter(x=>x!==a.id):[...g.carried_by,a.id];b.setAttribute("aria-pressed",!on);peeks();changed()};chips.append(b)}
+      it.append(t,el("p","q","How much of it is there?"),choices(WELL,()=>get().how_well,v=>get().how_well=v,"How much of "+r.id+" is there"),el("p","q","Where? (optional)"),chips,peek);peeks();box.append(it)}
+    return box}));
+  $("note").value=ans.note||"";progress()}
+function progress(){
+  const total=cur.arguments.length+cur.real.length,n=Object.keys(ans.arguments).length+Object.values(ans.real).filter(r=>r.how_well!==null).length;
+  $("count").textContent=n+" of "+total+" answered";$("fill").style.width=100*n/total+"%";
+  $("done").textContent=n===total?"All answered. Thank you, nothing else to send.":""}
+function changed(){progress();dirty={id:cur.id,data:payload()};clearTimeout(timer);timer=setTimeout(save,500);$("state").textContent="Saving…"}
+const payload=()=>({run:cur.run,number:cur.number,arguments:{...ans.arguments},real:JSON.parse(JSON.stringify(ans.real)),note:ans.note||""});
+async function save(){
+  if(saving||!dirty)return;const job=dirty;dirty=null;saving=true;
+  try{if(!db)throw 0;await db.doc("answers/"+job.id).set(job.data);$("state").textContent=dirty?"Saving…":"Saved"}
+  catch(e){dirty=dirty||job;$("state").textContent="Not saved. Use Copy my answers below."}
+  saving=false;if(dirty&&$("state").textContent==="Saving…")save()}
+async function open(id){
+  if(dirty){clearTimeout(timer);await save()}
+  cur=sheets.find(s=>s.id===id)||sheets[0];try{localStorage.setItem("sheet",cur.id)}catch(e){}
+  buttons();$("body").hidden=true;$("msg").hidden=false;$("msg").textContent="Loading your answers…";const want=cur;
+  let saved={};
+  try{const snap=await db.doc("answers/"+want.id).get();if(snap.exists)saved=JSON.parse(JSON.stringify(snap.data()))}
+  catch(e){$("msg").textContent="Your saved answers can't be loaded right now. Close the page and open it again in a minute.";return}
+  if(cur!==want)return;
+  ans={arguments:saved.arguments||{},real:saved.real||{},note:saved.note||""};
+  $("state").textContent="";$("msg").hidden=true;$("body").hidden=false;$("factsbox").open=true;draw();scrollTo(0,0)}
+function buttons(){$("cases").replaceChildren(...sheets.map(s=>{const b=el("button",0,s.title);b.type="button";b.setAttribute("aria-pressed",s===cur);b.onclick=()=>{if(s!==cur)open(s.id)};return b}))}
+$("note").oninput=()=>{ans.note=$("note").value;changed()};
+$("copy").onclick=async()=>{try{await navigator.clipboard.writeText(JSON.stringify({sheet:cur.id,...payload()}));$("done").textContent="Copied. Paste it to Claude in the project."}catch(e){$("done").textContent="Copying was blocked by the browser."}};
+addEventListener("visibilitychange",()=>{if(document.hidden&&dirty){clearTimeout(timer);save()}});
+(async()=>{
+  const slow=setTimeout(()=>{if(!sheets.length)$("msg").textContent="Still loading. The cases can't be reached yet."},10000);
+  db=window.claude?.use?await claude.use("db"):null;
+  if(!db){clearTimeout(slow);$("msg").textContent="Sign in to claude.ai to open the cases. Your answers are saved there.";return}
+  db.collection("sheets").orderBy("order").onSnapshot(q=>{
+    if(q.empty&&q.metadata.fromCache)return;clearTimeout(slow);
+    const next=q.docs.map(d=>({...d.data(),id:d.id}));
+    if(!next.length){$("msg").textContent="There are no cases to compare yet.";return}
+    sheets=next;if(cur){cur=sheets.find(s=>s.id===cur.id)||cur;buttons()}
+    else{let last;try{last=localStorage.getItem("sheet")}catch(e){}open(last)}
+  },()=>{clearTimeout(slow);$("msg").textContent="The cases can't be loaded right now. Open the page again in a minute."})
+})();
+}
+</script></body></html>

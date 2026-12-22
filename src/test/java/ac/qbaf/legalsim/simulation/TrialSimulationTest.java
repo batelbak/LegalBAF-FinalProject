@@ -63,6 +63,17 @@ class TrialSimulationTest {
             List.of(new Draft("def 1", "P1")),
             List.of(new Draft("def 2", "V")));
 
+    /** תיקי ציון המודל (data/model-score) נשמרים בלי הכרעת בית הדין. הם חייבים לרוץ ולהישמר כרגיל. */
+    @Test
+    void aCaseWithoutARealOutcomeRunsAndIsSaved(@TempDir Path dir) throws Exception {
+        LegalCase blind = new LegalCase("001-2", "X v. Y", "THE FACTS", List.of("A"), List.of("G"), true, null);
+        SimulationStore store = new SimulationStore(dir);
+        store.save(simulation().run(blind, 1));
+        Result saved = store.load("001-2").orElseThrow();
+        assertNull(saved.actual());
+        assertFalse(saved.transcript().isEmpty());
+    }
+
     private TrialSimulation simulation() {
         return simulation(PROSECUTION, DEFENCE, Map.of());
     }

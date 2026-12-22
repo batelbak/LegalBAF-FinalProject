@@ -82,10 +82,13 @@ const decisionColor = d => css.getPropertyValue(d === "violation" ? "--violation
 
 document.getElementById("title").textContent = DATA.title + " (" + DATA.caseId + ")";
 document.getElementById("predicted").textContent = LABELS[DATA.predictedOutcome] || DATA.predictedOutcome;
-document.getElementById("actual").textContent = LABELS[DATA.actualOutcome];
+document.getElementById("actual").textContent = LABELS[DATA.actualOutcome] || "לא נרשמה";
 const match = document.getElementById("match");
-match.textContent = DATA.predictedOutcome === DATA.actualOutcome ? "✓ נכון" : "✗ לא נכון";
-match.className = DATA.predictedOutcome === DATA.actualOutcome ? "ok" : "bad";
+// תיקי ציון המודל (data/model-score) נשמרים בלי הכרעת בית הדין
+if (DATA.actualOutcome) {
+  match.textContent = DATA.predictedOutcome === DATA.actualOutcome ? "✓ נכון" : "✗ לא נכון";
+  match.className = DATA.predictedOutcome === DATA.actualOutcome ? "ok" : "bad";
+}
 
 const DECISIONS = ["V", "NV"];
 const isDecision = id => DECISIONS.includes(id);
