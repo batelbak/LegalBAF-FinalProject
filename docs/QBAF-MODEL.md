@@ -140,3 +140,5 @@ During a hearing the ruling is computed on `QbafGraph.scoredSubgraph()`: the arg
 ## Consequences for stage B
 
 The stage-A plan calibrated θ per category with a **linear program**, which assumed the old "sum of edge weights" decision. None of the three semantics is linear in τ, so `WeightCalibrator` needs a different method. Options include searching over θ, gradient-based fitting, or an LP over a linearised semantics. The θ hook remains: τ = judge's strength × θ(category).
+
+**Update:** the linear program is now `tools/fit_weights.py`. It keeps the argument strengths fixed and fits only the weights between the legal factors and the verdict, where the decision is linear. See `data/legal-test/README.md`.
