@@ -47,6 +47,7 @@ public final class SimulationRun {
         System.out.println("Model: " + Llm.model() + "  results: " + Llm.resultsDir(Path.of("data")).toAbsolutePath());
         TrialSimulation simulation = new TrialSimulation();
 
+        Llm.longRun();
         List<String> failed = new ArrayList<>();
         for (String id : ids) {
             long start = System.nanoTime();

@@ -115,6 +115,73 @@ class OllamaTest {
         assertEquals("rest", messages.get(1).path("content").asText());
     }
 
+    /** בקשה שנתקעת כי החיבור נפל, אחר כך שרת סגור, ואז השרת חוזר: אותה בקשה ממשיכה לבד. */
+    @Test
+    void aLongRunWaitsForTheServerAndContinues() throws Exception {
+        java.net.ServerSocket dead = new java.net.ServerSocket(0);   // מקבל חיבור ואף פעם לא עונה
+        int port = dead.getLocalPort();
+        Ollama ollama = new Ollama("http://localhost:" + port, "m", false);
+        ollama.waitForServer(java.time.Duration.ofMillis(200), java.time.Duration.ofMillis(50));
+        var answer = java.util.concurrent.CompletableFuture.supplyAsync(
+                () -> ollama.structured("s", "u", Move.class, 0.0));
+        Thread.sleep(500);
+        assertFalse(answer.isDone());
+        dead.close();   // עכשיו החיבור נדחה
+        Thread.sleep(500);
+        assertFalse(answer.isDone());
+
+        server = com.sun.net.httpserver.HttpServer.create(new java.net.InetSocketAddress("localhost", port), 0);
+        server.createContext("/api/chat", exchange -> {
+            byte[] body = ((String) content("{\"arguments\":[{\"text\":\"ok\",\"targets\":[\"V\"],\"reuse\":\"\"}]}")[1]).getBytes();
+            exchange.sendResponseHeaders(200, body.length);
+            exchange.getResponseBody().write(body);
+            exchange.close();
+        });
+        server.start();
+
+        assertEquals("ok", answer.get(60, java.util.concurrent.TimeUnit.SECONDS).arguments().get(0).text());
+    }
+
+    /** ה-VPN נופל באמצע בקשה: אין תשובה ואין שגיאה. הבדיקות נכשלות, הבקשה ננטשת ונשלחת שוב. */
+    @Test
+    void aLongRunGivesUpOnASilentRequestWhenTheServerIsUnreachable() throws Exception {
+        java.util.concurrent.atomic.AtomicInteger chats = new java.util.concurrent.atomic.AtomicInteger();
+        java.util.concurrent.CountDownLatch never = new java.util.concurrent.CountDownLatch(1);
+        server = com.sun.net.httpserver.HttpServer.create(new java.net.InetSocketAddress("localhost", 0), 0);
+        var threads = java.util.concurrent.Executors.newCachedThreadPool();
+        server.setExecutor(threads);
+        server.createContext("/api/version", exchange -> {
+            exchange.sendResponseHeaders(503, -1);
+            exchange.close();
+        });
+        server.createContext("/api/chat", exchange -> {
+            if (chats.incrementAndGet() == 1) {
+                try {
+                    never.await();
+                } catch (InterruptedException e) {
+                    return;
+                }
+            }
+            byte[] body = ((String) content("{\"arguments\":[]}")[1]).getBytes();
+            exchange.sendResponseHeaders(200, body.length);
+            exchange.getResponseBody().write(body);
+            exchange.close();
+        });
+        server.start();
+        Ollama ollama = new Ollama("http://localhost:" + server.getAddress().getPort(), "m", false);
+        ollama.waitForServer(java.time.Duration.ofMillis(50), java.time.Duration.ofMillis(100));
+
+        try {
+            assertTrue(java.util.concurrent.CompletableFuture.supplyAsync(
+                            () -> ollama.structured("s", "u", Move.class, 0.0))
+                    .get(20, java.util.concurrent.TimeUnit.SECONDS).arguments().isEmpty());
+            assertEquals(2, chats.get());
+        } finally {
+            never.countDown();
+            threads.shutdownNow();
+        }
+    }
+
     @Test
     void contextGrowsWithThePromptWithinLimits() {
         assertEquals(8192, Ollama.contextFor(100));

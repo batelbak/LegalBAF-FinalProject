@@ -12,11 +12,16 @@ import java.net.http.HttpClient;
 import java.net.http.HttpConnectTimeoutException;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.net.http.HttpTimeoutException;
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.TimeoutException;
 
 /**
  * מודל דרך Ollama, מקומי או בשרת הפקולטה (https://ollama.com), עם structured outputs: התשובה חייבת להתאים ל-JSON Schema
@@ -36,13 +41,20 @@ public final class Ollama {
     /** מקום לתשובה עצמה (ולחשיבה, אם מופעלת). */
     private static final int OUTPUT_TOKENS = 4096;
     private static final int ATTEMPTS = 3;
+    /** ריצה ארוכה: כמה בדיקות רצופות נכשלות לפני שמוותרים על בקשה, וכמה פעמים חוזרים אחרי שגיאת שרת. */
+    private static final int FAILED_PROBES = 4;
+    private static final int SERVER_ERRORS = 30;
     private static final String FACTS_END = "</facts>\n\n";
 
     private final String host;
     private final String model;
     private final boolean think;
     private final int minContext;
-    private final HttpClient http;
+    private final String certSha256;
+    private volatile HttpClient http;
+    /** null: שגיאת רשת נזרקת מיד (האתר). אחרת: כמה זמן לחכות לשרת לפני שמנסים שוב (ריצות ארוכות). */
+    private volatile Duration retryEvery;
+    private volatile Duration probeEvery;
     private long calls;
     private double loadSeconds;
     private double promptSeconds;
@@ -56,15 +68,30 @@ public final class Ollama {
 
     /** certSha256: טביעת התעודה היחידה שמתקבלת מהשרת, או null לבדיקה הרגילה של Java. */
     public Ollama(String host, String model, boolean think, String certSha256) {
-        HttpClient.Builder client = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(10));
-        if (certSha256 != null) {
-            client.sslContext(PinnedCertificate.context(certSha256));
-        }
-        this.http = client.build();
+        this.certSha256 = certSha256;
+        this.http = client();
         this.host = host.endsWith("/") ? host.substring(0, host.length() - 1) : host;
         this.model = model;
         this.think = think;
         this.minContext = this.host.startsWith(Llm.FACULTY_HOST) ? FACULTY_CONTEXT : MIN_CONTEXT;
+    }
+
+    private HttpClient client() {
+        HttpClient.Builder client = HttpClient.newBuilder().version(HttpClient.Version.HTTP_1_1)
+                .connectTimeout(Duration.ofSeconds(10));
+        if (certSha256 != null) {
+            client.sslContext(PinnedCertificate.context(certSha256));
+        }
+        return client.build();
+    }
+
+    /**
+     * לריצות ארוכות: כשה-VPN או השרת נופלים, מחכים וחוזרים על אותה בקשה במקום להיכשל. תשובה חלקית אף פעם לא
+     * חוזרת מכאן, ולכן שום דבר שבור לא נשמר. probe: כל כמה זמן בודקים באמצע בקשה שהשרת עוד נגיש.
+     */
+    public void waitForServer(Duration retry, Duration probe) {
+        this.probeEvery = probe;
+        this.retryEvery = retry;
     }
 
     /** מה עלו הקריאות מאז הקריאה הקודמת ל-usage: לשורת סיכום לכל תיק. */
@@ -168,7 +195,9 @@ public final class Ollama {
                 .build();
         HttpResponse<String> response;
         try {
-            response = http.send(request, HttpResponse.BodyHandlers.ofString(StandardCharsets.UTF_8));
+            response = retryEvery == null
+                    ? http.send(request, HttpResponse.BodyHandlers.ofString(StandardCharsets.UTF_8))
+                    : sendPatiently(request);
         } catch (ConnectException | HttpConnectTimeoutException e) {
             throw new IllegalStateException(host.startsWith(Llm.FACULTY_HOST)
                     ? "Cannot reach the faculty Ollama server at " + host + ". Connect to the university VPN and try again."
@@ -211,5 +240,60 @@ public final class Ollama {
         promptSeconds += json.path("prompt_eval_duration").asLong() / 1e9;
         answerTokens += json.path("eval_count").asLong();
         answerSeconds += json.path("eval_duration").asLong() / 1e9;
+    }
+
+    /** חוזר על הבקשה עד שמגיעה תשובה שלמה. שגיאת שרת (5xx) חוזרת SERVER_ERRORS פעמים לכל היותר. */
+    private HttpResponse<String> sendPatiently(HttpRequest request) throws InterruptedException {
+        int serverErrors = 0;
+        while (true) {
+            String problem;
+            try {
+                HttpResponse<String> response = sendWatched(request);
+                if (response.statusCode() < 500 || ++serverErrors > SERVER_ERRORS) {
+                    return response;
+                }
+                problem = "HTTP " + response.statusCode();
+            } catch (IOException e) {
+                problem = e.toString();
+            }
+            System.out.println(java.time.LocalTime.now().withNano(0) + "  no answer from " + host + " (" + problem
+                    + "). Trying again in " + retryEvery.toSeconds() + "s");
+            Thread.sleep(retryEvery.toMillis());
+            // חיבור חדש: חיבור ישן שה-VPN ניתק יכול להישאר תקוע
+            http = client();
+        }
+    }
+
+    /** שולח ובודק תוך כדי שהשרת נגיש. VPN שנופל באמצע בקשה לא מחזיר שגיאה, ובלי הבדיקה היינו מחכים חצי שעה. */
+    private HttpResponse<String> sendWatched(HttpRequest request) throws IOException, InterruptedException {
+        CompletableFuture<HttpResponse<String>> answer =
+                http.sendAsync(request, HttpResponse.BodyHandlers.ofString(StandardCharsets.UTF_8));
+        int failed = 0;
+        while (true) {
+            try {
+                return answer.get(probeEvery.toMillis(), TimeUnit.MILLISECONDS);
+            } catch (TimeoutException e) {
+                failed = reachable() ? 0 : failed + 1;
+                if (failed >= FAILED_PROBES) {
+                    answer.cancel(true);
+                    throw new HttpTimeoutException("the connection was lost during a request");
+                }
+            } catch (ExecutionException e) {
+                throw e.getCause() instanceof IOException io ? io : new IOException(e.getCause());
+            } catch (InterruptedException e) {
+                answer.cancel(true);
+                throw e;
+            }
+        }
+    }
+
+    private boolean reachable() throws InterruptedException {
+        try {
+            HttpRequest probe = HttpRequest.newBuilder(URI.create(host + "/api/version"))
+                    .timeout(Duration.ofSeconds(10)).GET().build();
+            return client().send(probe, HttpResponse.BodyHandlers.discarding()).statusCode() == 200;
+        } catch (IOException e) {
+            return false;
+        }
     }
 }

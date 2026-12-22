@@ -81,6 +81,13 @@ public final class Llm {
         return dataDir.resolve("local").resolve(run.isEmpty() ? profile() : profile() + "-" + run);
     }
 
+    /** ריצה ארוכה (RealGraphRun, SimulationRun): כשה-VPN נופל מחכה לו וממשיכה לבד. */
+    public static void longRun() {
+        if (!usesClaude()) {
+            ollama().waitForServer(java.time.Duration.ofSeconds(30), java.time.Duration.ofSeconds(30));
+        }
+    }
+
     /** מה עלו הקריאות למודל מאז הפעם הקודמת, לסיכום של תיק. */
     public static String usage() {
         return usesClaude() ? "" : ollama().usage();

@@ -46,6 +46,7 @@ public final class RealGraphRun {
         SimulationStore store = new SimulationStore(results);
         System.out.println("Model: " + Llm.model() + "  results: " + results.toAbsolutePath());
 
+        Llm.longRun();
         List<String> failed = new java.util.ArrayList<>();
         for (String id : ids) {
             long start = System.nanoTime();
