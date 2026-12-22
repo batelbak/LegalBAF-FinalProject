@@ -243,7 +243,9 @@ def submissions(section):
     return tuple([x for p in best[1][k] for x in split_arguments(p) if not QUOTES_ARTICLE.search(x)] for k in "ag")
 
 
-QUOTES_ARTICLE = re.compile(r"\breads?,? (?:as follows|in so far as|as relevant|, )|\bprovides?(?: as follows)?:$")
+QUOTES_ARTICLE = re.compile(r"\breads?,? (?:as follows|in so far as|as relevant|, )|\bprovides?(?: as follows)?:$|as follows:$|"
+                            r"^\W*(?:\d\W+)?(?:Everyone has the right to freedom of expression\. This right|"
+                            r"The exercise of these freedoms, since it carries)")
 ADMISSIBILITY = re.compile(r"exhaust|domestic remed|six[- ]month|four[- ]month|inadmissible|admissib|manifestly ill|"
                            r"significant disadvantage|victim status|abuse of (?:the right|petition)|ratione", re.I)
 

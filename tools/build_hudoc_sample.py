@@ -102,6 +102,24 @@ def draw(ids, wanted, outcome, rows, cache, skipped):
     return chosen, position
 
 
+def save(cases, rows, out):
+    """Write the judgments and cases, and list them in `out`: ids.txt in the given order, cases.csv by id."""
+    for case, text in cases:
+        (ROOT / "data/raw" / f"{case['id']}.txt").write_text(text, encoding="utf-8", newline="\n")
+        (ROOT / "data/cases" / f"{case['id']}.json").write_text(
+            json.dumps(case, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
+    (out / "ids.txt").write_text("".join(c["id"] + "\n" for c, _ in cases), encoding="utf-8", newline="\n")
+    with open(out / "cases.csv", "w", encoding="utf-8", newline="") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(["id", "title", "date", "respondent", "formation", "importance", "outcome", "applicant_arguments",
+                    "government_arguments", "facts_characters", "url"])
+        for c, _ in sorted(cases, key=lambda x: x[0]["id"]):
+            r = rows[c["id"]]
+            w.writerow([c["id"], c["title"], r["kpdate"][:10], r["respondent"], r["doctypebranch"].lower(),
+                        r["importance"], c["outcome"], len(c["applicantSubmissions"]), len(c["governmentSubmissions"]),
+                        len(c["facts"]), f"https://hudoc.echr.coe.int/eng?i={c['id']}"])
+
+
 def main():
     args = argparse.ArgumentParser()
     args.add_argument("--total", type=int, default=100)
@@ -120,8 +138,10 @@ def main():
     share = counts["violation"] / sum(counts.values())
 
     ids_file = out / "ids.txt"
+    training = ROOT / "data/hudoc-train/ids.txt"
     previous = set(ids_file.read_text(encoding="utf-8").split()) if ids_file.exists() else set()
-    taken = {p.stem for p in cases_dir.glob("*.json")} - previous
+    extra = set(training.read_text(encoding="utf-8").split()) if training.exists() else set()
+    taken = {p.stem for p in cases_dir.glob("*.json")} - previous - extra
     wanted = {"violation": round(args.total * share)}
     wanted["no_violation"] = args.total - wanted["violation"]
     skipped = {k: collections.Counter() for k in wanted}
@@ -136,22 +156,7 @@ def main():
     # Spread the rarer outcome evenly, so the first 25 or 50 ids keep the same proportion.
     ranked = [((i + 0.5) / len(group), case, text) for group in chosen.values() for i, (case, text) in enumerate(group)]
     ranked.sort(key=lambda x: x[0])
-    for _, case, text in ranked:
-        (raw_dir / f"{case['id']}.txt").write_text(text, encoding="utf-8", newline="\n")
-        (cases_dir / f"{case['id']}.json").write_text(json.dumps(case, ensure_ascii=False, indent=2) + "\n",
-                                                      encoding="utf-8", newline="\n")
-    ids_file.write_text("".join(c["id"] + "\n" for _, c, _ in ranked), encoding="utf-8", newline="\n")
-
-    with open(out / "cases.csv", "w", encoding="utf-8", newline="") as f:
-        w = csv.writer(f, lineterminator="\n")
-        w.writerow(["id", "title", "date", "respondent", "formation", "importance", "outcome", "applicant_arguments",
-                    "government_arguments", "facts_characters", "url"])
-        for _, c, _ in sorted(ranked, key=lambda x: x[1]["id"]):
-            r = rows[c["id"]]
-            w.writerow([c["id"], c["title"], r["kpdate"][:10], r["respondent"], r["doctypebranch"].lower(),
-                        r["importance"], c["outcome"], len(c["applicantSubmissions"]), len(c["governmentSubmissions"]),
-                        len(c["facts"]),
-                        f"https://hudoc.echr.coe.int/eng?i={c['id']}"])
+    save([(case, text) for _, case, text in ranked], rows, out)
     report = {"date": datetime.date.today().isoformat(), "seed": SEED,
               "judgments_with_a_single_article_10_ruling": counts, "judgments_with_both_rulings": len(both),
               "chamber_judgments_replaced_by_the_grand_chamber": len(replaced - both),
