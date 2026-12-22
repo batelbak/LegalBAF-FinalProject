@@ -74,6 +74,14 @@ class InteractiveHearingTest {
                 judge, language);
     }
 
+    @Test
+    void agentsAndJudgeReceiveTheTextOfArticleTen() {
+        String article = "Everyone has the right to freedom of expression";
+        assertTrue(new ProsecutorAgent(m -> null, m -> null).systemPrompt().contains(article));
+        assertTrue(new DefenseAgent(m -> null, m -> null).systemPrompt().contains(article));
+        assertTrue(new JudgeAgent(m -> null).systemPrompt().contains(article));
+    }
+
     private static List<String> types(List<Object> events) {
         return events.stream().map(e -> e instanceof Presented p ? "present " + p.argumentId()
                 : e instanceof Weighed w ? "weigh " + w.argumentId()
@@ -87,6 +95,8 @@ class InteractiveHearingTest {
         List<Object> events = hearing.argue("my point");
 
         assertEquals(List.of("present A1", "weigh A1", "present G1", "weigh G1"), types(events));
+        // הכלל לבחירת היעדים (מתי לחבר גם להכרעה) מגיע ליריב בכל מהלך
+        assertTrue(opponentMessages.get(0).contains(InteractiveHearing.LINK_RULE));
         Presented mine = (Presented) events.get(0);
         assertEquals(InteractiveHearing.USER, mine.agent());
         assertEquals(List.of(new Edge("A1", "V", Relation.SUPPORT)), mine.edges());

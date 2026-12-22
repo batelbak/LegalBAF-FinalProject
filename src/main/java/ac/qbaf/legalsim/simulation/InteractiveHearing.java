@@ -43,6 +43,23 @@ public final class InteractiveHearing {
     static final int MAX_REPLIES = 2;
     /** מקסימום טיעונים של המשתמש בדיון אחד. */
     public static final int MAX_USER_ARGUMENTS = 25;
+    /**
+     * מתי תשובה של היריב מתחברת גם להכרעה: רק כשיש בה סיבה נפרדת לפי סעיף 10(2). אחרת היא משפיעה על ההכרעה
+     * רק דרך הטיעון שהיא עונה לו, ואותו נימוק לא נספר פעמיים.
+     */
+    static final String LINK_RULE = """
+            How to choose the targets of each argument. An argument answers one of two things:
+            (a) an argument of the other side: target that argument;
+            (b) the decision itself, that is, whether the interference with freedom of expression was \
+            justified under Article 10(2): whether it was prescribed by law, whether it pursued a legitimate \
+            aim, and whether it was necessary in a democratic society. Target the decision (V or NV).
+            Target both an argument and a decision only if the argument makes two separate points: one that \
+            answers the other side's argument, and another that is a new reason under Article 10(2).
+            Test: imagine the other side's argument does not exist. If your argument still gives a reason on \
+            one of those three questions, it also targets the decision. If not, it targets the other side's \
+            argument only.
+            When an argument targets both, its text states the separate reason as its own sentence, opening \
+            with "In addition" (in Hebrew: "בנוסף").""";
     /** הערך של agent באירוע present כשהטיעון הוא של המשתמש. */
     public static final String USER = "user";
 
@@ -120,7 +137,7 @@ public final class InteractiveHearing {
         int round = next.round;
         QbafGraph seen = next.graph.copy();
         CompletableFuture<List<Draft>> reply = CompletableFuture.supplyAsync(
-                () -> opponent.argue(facts, seen, round, MAX_REPLIES, language.forParty()));
+                () -> opponent.argue(facts, seen, round, MAX_REPLIES, language.forParty() + "\n\n" + LINK_RULE));
         weigh(next, List.of(new PartyArgument(id, own.side(), claim)), events);
 
         enter(next, join(reply), events);

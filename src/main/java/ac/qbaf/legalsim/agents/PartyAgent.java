@@ -228,7 +228,7 @@ public abstract class PartyAgent extends Agent {
 
     @Override
     public String systemPrompt() {
-        return brief() + """
+        return brief() + "\n\n" + ArticleTen.TEXT + """
 
                 The hearing is an argumentation graph. At its root are two decision nodes: V, "there has been \
                 a violation of Article 10", and NV, "there has been no violation". Every argument responds to \

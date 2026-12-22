@@ -89,7 +89,8 @@ public class JudgeAgent extends Agent {
             Return exactly one score for every argument id."""
             .formatted(Arrays.stream(ArgumentCategory.values())
                     .map(c -> "- " + c.id() + ": " + c.description())
-                    .collect(Collectors.joining("\n")));
+                    .collect(Collectors.joining("\n")))
+            + "\n\n" + ArticleTen.TEXT;
 
     /** כמה פעמים לבקש הערכה מחדש כשהתשובה לא תקינה (טיעון חסר, קטגוריה לא מוכרת, חוזק מחוץ לטווח). */
     static final int ATTEMPTS = 3;
