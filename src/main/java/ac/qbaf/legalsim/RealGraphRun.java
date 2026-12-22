@@ -3,6 +3,7 @@ package ac.qbaf.legalsim;
 import ac.qbaf.legalsim.agents.DefenseAgent;
 import ac.qbaf.legalsim.agents.JudgeAgent;
 import ac.qbaf.legalsim.agents.JudgeAgent.ScoredArgument;
+import ac.qbaf.legalsim.agents.PartyAgent;
 import ac.qbaf.legalsim.agents.PartyAgent.Submission;
 import ac.qbaf.legalsim.agents.ProsecutorAgent;
 import ac.qbaf.legalsim.data.CaseLoader;
@@ -32,6 +33,8 @@ import java.util.Map;
  * mvn compile exec:java -Dexec.mainClass=ac.qbaf.legalsim.RealGraphRun -Dexec.args=001-164453
  */
 public final class RealGraphRun {
+    /** כמה ערבובים של הטענות מקשרים, לפני שלוקחים את הקישורים שהרוב מסכים עליהם. */
+    private static final int LINK_VOTES = Integer.parseInt(System.getenv().getOrDefault("LEGALSIM_LINK_VOTES", "3"));
 
     public static void main(String[] args) throws IOException {
         List<String> ids = java.util.Arrays.stream(args).filter(a -> !a.isBlank()).toList();
@@ -60,10 +63,15 @@ public final class RealGraphRun {
         if (structure == null) {
             System.out.println(id + "  linking the submissions into a graph...");
             List<Submission> order = RecordedHearing.order(legalCase);
-            structure = new LinkedHashMap<>();
-            structure.putAll(prosecutor.linkSubmissions(legalCase.facts(), order));
-            structure.putAll(defense.linkSubmissions(legalCase.facts(), order));
-            structure = RecordedHearing.acyclic(order, structure);
+            List<Map<String, List<String>>> votes = new java.util.ArrayList<>();
+            for (int shuffle = 0; shuffle < LINK_VOTES; shuffle++) {
+                Map<String, List<String>> vote = new LinkedHashMap<>();
+                vote.putAll(prosecutor.linkSubmissions(legalCase.facts(), order, shuffle));
+                vote.putAll(defense.linkSubmissions(legalCase.facts(), order, shuffle));
+                votes.add(vote);
+            }
+            store.saveLinkVotes(id, votes);
+            structure = RecordedHearing.acyclic(order, PartyAgent.majority(order, votes));
             store.saveStructure(id, structure);
         }
         QbafGraph graph = RecordedHearing.graph(legalCase, structure);

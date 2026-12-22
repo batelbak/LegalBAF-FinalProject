@@ -115,9 +115,6 @@ public abstract class PartyAgent extends Agent {
     public record Submission(String id, String side, String text) {
     }
 
-    /** LEGALSIM_SHUFFLE: ערבוב אחר, כדי לבדוק אם הקישורים תלויים בסדר. */
-    private static final int SHUFFLE = Integer.parseInt(System.getenv().getOrDefault("LEGALSIM_SHUFFLE", "0"));
-
     private final Function<String, Move> llm;
     private final Function<String, Links> linker;
 
@@ -411,9 +408,14 @@ public abstract class PartyAgent extends Agent {
      * מחזיר מזהה → יעדים לטענות של הצד הזה. בלי linker, או בלי אף יעד חוקי, היעד הוא ההחלטה שהצד מבקש.
      */
     public Map<String, List<String>> linkSubmissions(String facts, List<Submission> order) {
+        return linkSubmissions(facts, order, 0);
+    }
+
+    /** shuffle: איזה ערבוב של הטענות המודל רואה. */
+    public Map<String, List<String>> linkSubmissions(String facts, List<Submission> order, int shuffle) {
         // מודלים קטנים מקשרים לפי מספר (G1 אל A1, G2 אל A2) ולא לפי תוכן, ולכן הם רואים את הטענות בסדר מעורבב
         // ועם מזהים שלא תואמים בין הצדדים. ההודעות והתשובות עוברות תרגום; מחוץ למתודה הזאת המזהים רגילים.
-        Map<String, String> labels = labels(order);
+        Map<String, String> labels = labels(order, shuffle);
         List<Submission> shuffled = new ArrayList<>(order);
         shuffled.sort(java.util.Comparator.comparingInt(s -> Integer.parseInt(labels.get(s.id()).substring(1))));
         Function<String, Links> linker = this.linker == null ? null
@@ -485,11 +487,29 @@ public abstract class PartyAgent extends Agent {
         return result;
     }
 
+    /**
+     * הקישורים שרוב הערבובים מסכימים עליהם. קישור בודד תלוי הרבה בסדר שבו המודל רואה את הטענות, ולכן קישור
+     * שמופיע רק במיעוט הערבובים נחשב רעש. טענה שהרוב סימן כתגובה אבל לא הסכים למה — נקודה עיקרית של הצד שלה.
+     */
+    public static Map<String, List<String>> majority(List<Submission> order, List<Map<String, List<String>>> votes) {
+        Map<String, List<String>> result = new LinkedHashMap<>();
+        for (Submission s : order) {
+            Map<String, Integer> count = new LinkedHashMap<>();
+            for (Map<String, List<String>> vote : votes) {
+                vote.getOrDefault(s.id(), List.of()).forEach(t -> count.merge(t, 1, Integer::sum));
+            }
+            List<String> agreed = count.entrySet().stream().filter(e -> e.getValue() * 2 > votes.size())
+                    .map(Map.Entry::getKey).toList();
+            result.put(s.id(), agreed.isEmpty() ? List.of(QbafGraph.decisionOf(s.side())) : agreed);
+        }
+        return result;
+    }
+
     /** מזהה זמני לכל טענה, S1, S2..., בסדר אקראי קבוע: אותו תיק מקבל תמיד אותו ערבוב. */
-    static Map<String, String> labels(List<Submission> order) {
+    static Map<String, String> labels(List<Submission> order, int shuffle) {
         List<String> ids = new ArrayList<>();
         order.forEach(s -> ids.add(s.id()));
-        java.util.Collections.shuffle(ids, new java.util.Random(order.hashCode() + SHUFFLE));
+        java.util.Collections.shuffle(ids, new java.util.Random(order.hashCode() + shuffle));
         Map<String, String> labels = new LinkedHashMap<>();
         for (String id : ids) {
             labels.put(id, "S" + (labels.size() + 1));

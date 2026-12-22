@@ -273,6 +273,20 @@ class JudgeAgentTest {
     }
 
     @Test
+    void onlyLinksThatMostShufflesAgreeOnAreKept() {
+        List<PartyAgent.Submission> order = List.of(
+                new PartyAgent.Submission("A1", "applicant", "a1"), new PartyAgent.Submission("G1", "government", "g1"),
+                new PartyAgent.Submission("A2", "applicant", "a2"), new PartyAgent.Submission("G2", "government", "g2"));
+
+        Map<String, List<String>> links = PartyAgent.majority(order, List.of(
+                Map.of("A1", List.of("V"), "G1", List.of("A1"), "A2", List.of("G1"), "G2", List.of("NV", "V")),
+                Map.of("A1", List.of("V"), "G1", List.of("A1"), "A2", List.of("G2"), "G2", List.of("NV")),
+                Map.of("A1", List.of("NV"), "G1", List.of("NV"), "A2", List.of("V"), "G2", List.of("NV"))));
+
+        assertEquals(Map.of("A1", List.of("V"), "G1", List.of("A1"), "A2", List.of("V"), "G2", List.of("NV")), links);
+    }
+
+    @Test
     void aLinkToEveryEarlierNodeIsAskedAgainThenFallsBackToTheSidesDecision() {
         // המודל מעתיק את כל הרשימה המותרת ל-G2 (V, A1, G1, A2): נשאל שוב, ובפעם השנייה עונה נכון
         List<String> messages = new java.util.ArrayList<>();
