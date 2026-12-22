@@ -158,7 +158,10 @@ def score(model_dir, out):
             if i % 800 == 0:
                 print(i, round(time.time() - start), "s", flush=True)
     with open(out, "w", encoding="utf-8") as f:
-        json.dump({"seconds": round(time.time() - start), "pairs": result}, f, ensure_ascii=False, indent=0)
+        texts = sorted({t for r in result for t in r[:2]})
+        index = {t: i for i, t in enumerate(texts)}
+        json.dump({"seconds": round(time.time() - start), "texts": texts,
+                   "pairs": [[index[a], index[b], *p] for a, b, *p in result]}, f, ensure_ascii=False)
 
 
 # ---------------------------------------------------------------- report
@@ -196,7 +199,7 @@ def strengths(arguments, base):
 def report(path):
     with open(path, encoding="utf-8") as f:
         data = json.load(f)
-    nli = {(a, b): (c, n, e) for a, b, c, n, e in data["pairs"]}
+    nli = {(data["texts"][a], data["texts"][b]): (c, n, e) for a, b, c, n, e in data["pairs"]}
     cache = {}
 
     def check(case, text):
@@ -232,6 +235,17 @@ def report(path):
               f" wrong version scored worse than its original: {sum(f(b) > f(a) for a, b in args)}/{len(args)}")
     print(f"  flagged as conflicting (>= 0.5): original {sum(a['conflict'] >= .5 for a, _ in args)}/{len(args)},"
           f" with the wrong fact {sum(b['conflict'] >= .5 for _, b in args)}/{len(args)}")
+
+    # looking only at the sentence that was changed, as if something had pointed the model to it
+    changed = []
+    for a in test["arguments"]:
+        for old, new in zip(sentences(a["original"]), sentences(a["wrong"]), strict=True):
+            if old != new:
+                changed.append((check(a["case"], old), check(a["case"], new)))
+    for name, f in (("conflict", lambda x: x["conflict"]), ("no support", lambda x: -x["support"])):
+        print(f"  changed sentence only, {name:10} AUC",
+              interval(changed, lambda s: auc([f(b) for _, b in s], [f(a) for a, _ in s])),
+              f" wrong version scored worse: {sum(f(b) > f(a) for a, b in changed)}/{len(changed)}")
 
     print("\n1c. The parties' real submissions (nothing planted)")
     real = {(c, i): check(c, t) for c in CASES for i, t in submissions(c).items()}
