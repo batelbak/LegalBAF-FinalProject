@@ -21,11 +21,12 @@ public final class GraphReport {
     /**
      * טיעון בגרף. strength: הציון שהשופט נתן; baseScore: τ; finalStrength: σ אחרי DF-QuAD.
      * edges: הקשתות היוצאות (attack / support) אל V / NV ו/או אל טיעונים אחרים. depth: המרחק הקצר ביותר
-     * מקודקוד החלטה.
+     * מקודקוד החלטה. factor, secondFactor, concession: ראו ScoredArgument.
      */
     public record ArgumentView(String id, String side, String text, String category, double strength,
                                double baseScore, double finalStrength, List<QbafGraph.Edge> edges,
-                               int depth, String rationale) {
+                               int depth, String rationale, String factor, String secondFactor,
+                               boolean concession) {
     }
 
     /** טיעון שהשופט מיזג אל טיעון קודם כי הוא חוזר עליו בדיוק. */
@@ -54,7 +55,8 @@ public final class GraphReport {
             return new ArgumentView(a.id(), a.side(), a.text(), a.category() == null ? null : a.category().id(),
                     s == null ? 0.0 : s.strength(), a.baseScore() == null ? 0.0 : a.baseScore(),
                     ruling.strengths().getOrDefault(a.id(), 0.0), graph.edgesFrom(a.id()),
-                    graph.depth(a.id()), s == null ? null : s.rationale());
+                    graph.depth(a.id()), s == null ? null : s.rationale(), s == null ? null : s.factor(),
+                    s == null ? null : s.secondFactor(), s != null && s.concession());
         }).toList();
         List<PrunedView> pruned = scored.stream()
                 .filter(s -> !graph.contains(s.argument().id()))

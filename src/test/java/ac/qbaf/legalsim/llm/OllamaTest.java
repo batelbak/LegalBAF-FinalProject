@@ -152,7 +152,7 @@ class OllamaTest {
             boolean first = true;
             while (m.find()) {
                 scores.append(first ? "" : ",").append("{\"argumentId\":\"").append(m.group(1))
-                        .append("\",\"category\":\"public_interest\",\"strength\":0.5,\"duplicateOf\":\"\",\"rationale\":\"r\"}");
+                        .append("\",\"factor\":\"public_interest\",\"strength\":0.5,\"duplicateOf\":\"\",\"rationale\":\"r\"}");
                 first = false;
             }
             return content(scores.append("]}").toString());
@@ -176,7 +176,7 @@ class OllamaTest {
         assertEquals("P1", result.transcript().get(2).edges().get(0).to());
         JsonNode judgeSchema = requests.get(2).path("format").path("properties").path("scores").path("items");
         assertEquals("number", judgeSchema.path("properties").path("strength").path("type").asText());
-        assertEquals(List.of("argumentId", "category", "strength", "duplicateOf", "rationale"),
+        assertEquals(List.of("argumentId", "factor", "secondFactor", "concession", "strength", "duplicateOf", "rationale"),
                 JSON.convertValue(judgeSchema.path("required"), List.class));
     }
 }

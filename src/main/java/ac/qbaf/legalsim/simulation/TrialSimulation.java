@@ -138,8 +138,7 @@ public class TrialSimulation {
                     Optional<List<Edge>> moved = original == null ? Optional.empty() : graph.merge(id, original);
                     if (moved.isPresent()) {
                         pruned.put(id, original);
-                        assessment.add(new ScoredArgument(scored.argument(), scored.category(), scored.strength(),
-                                scored.rationale(), original));
+                        assessment.add(scored.withDuplicate(original));
                         Turn turn = transcript.get(turnOf.get(id));
                         transcript.set(turnOf.get(id), new Turn(turn.round(), id, turn.side(), turn.text(),
                                 turn.edges(), false, original));

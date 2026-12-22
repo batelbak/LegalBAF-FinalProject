@@ -13,7 +13,7 @@ import ac.qbaf.legalsim.agents.PartyAgent.Links;
 import ac.qbaf.legalsim.agents.PartyAgent.Move;
 import ac.qbaf.legalsim.agents.ProsecutorAgent;
 import ac.qbaf.legalsim.data.LegalCase;
-import ac.qbaf.legalsim.qbaf.ArgumentCategory;
+import ac.qbaf.legalsim.qbaf.LegalFactor;
 import ac.qbaf.legalsim.qbaf.QbafGraph;
 import ac.qbaf.legalsim.simulation.InteractiveHearing;
 import ac.qbaf.legalsim.simulation.RecordedHearing;
@@ -44,7 +44,7 @@ public final class DemoEngine {
     private static final Pattern GRAPH_LINE = Pattern.compile("^([A-Z]+\\d+) \\((applicant|government)\\)",
             Pattern.MULTILINE);
     private static final Pattern ALLOWED_LINE = Pattern.compile("^([A-Z]+\\d+): (.+)$", Pattern.MULTILINE);
-    private static final ArgumentCategory[] CATEGORIES = ArgumentCategory.values();
+    private static final List<LegalFactor> FACTORS = LegalFactor.all();
 
     private final Random random;
     private final String caseId;
@@ -204,7 +204,7 @@ public final class DemoEngine {
                 Random r = new Random((caseId + "#" + id).hashCode() * 0x9E3779B97F4A7C15L);
                 r.nextLong();
                 double strength = Math.round((0.25 + r.nextDouble() * 0.65) * 20) / 20.0;
-                ArgumentCategory category = CATEGORIES[r.nextInt(CATEGORIES.length)];
+                LegalFactor factor = FACTORS.get(r.nextInt(FACTORS.size()));
                 String duplicateOf = "";
                 if (r.nextDouble() < 0.1) {
                     List<String> earlierOwn = new ArrayList<>();
@@ -220,7 +220,7 @@ public final class DemoEngine {
                         duplicateOf = earlierOwn.get(r.nextInt(earlierOwn.size()));
                     }
                 }
-                scores.add(new ArgumentScore(id, category.id(), strength, duplicateOf, duplicateOf.isEmpty()
+                scores.add(new ArgumentScore(id, factor.id(), strength, duplicateOf, duplicateOf.isEmpty()
                         ? MARK + " Placeholder score. No model was run."
                         : MARK + " Placeholder: treated as a restatement of " + duplicateOf + ". No model was run."));
             }

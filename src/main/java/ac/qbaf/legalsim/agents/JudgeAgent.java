@@ -2,12 +2,12 @@ package ac.qbaf.legalsim.agents;
 
 import ac.qbaf.legalsim.llm.Llm;
 import ac.qbaf.legalsim.qbaf.ArgumentCategory;
+import ac.qbaf.legalsim.qbaf.LegalFactor;
 import ac.qbaf.legalsim.qbaf.QbafGraph;
 import ac.qbaf.legalsim.qbaf.QbafSemantics;
 import com.fasterxml.jackson.annotation.JsonPropertyDescription;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -28,18 +28,29 @@ public class JudgeAgent extends Agent {
     public record ArgumentScore(
             @JsonPropertyDescription("The argument id exactly as given, e.g. A1 or G3")
             String argumentId,
-            @JsonPropertyDescription("Exactly one category id from the list")
-            String category,
+            @JsonPropertyDescription("The one legal factor the argument mainly turns on: an id from the list")
+            String factor,
+            @JsonPropertyDescription("A second factor id if the argument also makes a separate point on it, "
+                    + "otherwise an empty string")
+            String secondFactor,
+            @JsonPropertyDescription("true only if the argument mainly admits a point that helps the OTHER side, "
+                    + "otherwise false")
+            boolean concession,
             @JsonPropertyDescription("Legal weight of the argument on the facts of this case, from 0.0 to 1.0")
             double strength,
             @JsonPropertyDescription("Normally an empty string. Only if this argument makes exactly the same "
                     + "point as an EARLIER argument of the same side, the id of that earlier argument")
             String duplicateOf,
-            @JsonPropertyDescription("One or two sentences explaining the category and the strength")
+            @JsonPropertyDescription("One or two sentences explaining the factor and the strength")
             String rationale) {
 
-        public ArgumentScore(String argumentId, String category, double strength, String rationale) {
-            this(argumentId, category, strength, "", rationale);
+        public ArgumentScore(String argumentId, String factor, double strength, String duplicateOf,
+                             String rationale) {
+            this(argumentId, factor, "", false, strength, duplicateOf, rationale);
+        }
+
+        public ArgumentScore(String argumentId, String factor, double strength, String rationale) {
+            this(argumentId, factor, strength, "", rationale);
         }
     }
 
@@ -49,16 +60,29 @@ public class JudgeAgent extends Agent {
     /**
      * ההערכה של השופט לטיעון אחד. duplicateOf: מזהה של טיעון קודם של אותו צד שהטיעון הזה חוזר עליו בדיוק,
      * או null. טיעון כפול ממוזג אל המקור (QbafGraph.merge) ולא נספר פעמיים.
+     * factor, secondFactor: מזהי LegalFactor (secondFactor הוא null כשאין). concession: הטיעון מודה בנקודה
+     * שעוזרת לצד השני. בהערכות שנשמרו לפני שהשיקולים נוספו factor הוא null.
      */
     public record ScoredArgument(PartyArgument argument, ArgumentCategory category, double strength,
-                                 String rationale, String duplicateOf) {
+                                 String rationale, String duplicateOf, String factor, String secondFactor,
+                                 boolean concession) {
+
+        public ScoredArgument(PartyArgument argument, ArgumentCategory category, double strength,
+                              String rationale, String duplicateOf) {
+            this(argument, category, strength, rationale, duplicateOf, null, null, false);
+        }
 
         public ScoredArgument(PartyArgument argument, ArgumentCategory category, double strength, String rationale) {
             this(argument, category, strength, rationale, null);
         }
 
         public ScoredArgument withoutDuplicate() {
-            return new ScoredArgument(argument, category, strength, rationale, null);
+            return withDuplicate(null);
+        }
+
+        public ScoredArgument withDuplicate(String original) {
+            return new ScoredArgument(argument, category, strength, rationale, original, factor, secondFactor,
+                    concession);
         }
     }
 
@@ -72,8 +96,13 @@ public class JudgeAgent extends Agent {
             computed from the graph, so a strong rebuttal weakens the argument it attacks automatically. \
             For every argument:
 
-            1. category: classify it into exactly one of these categories:
+            1. factor: the ONE legal factor that the argument mainly turns on, from this list. Choose by \
+            what the argument is about, not by who makes it or whether it is right:
             %s
+               secondFactor: normally an empty string. If the argument also makes a separate point on another \
+            factor, that factor's id.
+               concession: true only if the argument mainly admits a point that helps the other side, such as \
+            the Government accepting that there was an interference. Otherwise false.
             2. strength: rate from 0.0 to 1.0 the intrinsic legal weight of the argument on the facts of \
             this case under the Court's Article 10 case-law, as a reply to its targets. Do not lower it merely \
             because another argument attacks it: that effect is computed separately. 0.5 = relevant but \
@@ -84,11 +113,11 @@ public class JudgeAgent extends Agent {
             3. duplicateOf: normally an empty string. If the argument makes exactly the same point as an \
             EARLIER argument of the same side (a restatement, not merely a related point), give that earlier \
             argument's id. A duplicate is merged into the earlier argument so the same point is not counted twice.
-            4. rationale: one or two sentences explaining the category and the rating.
+            4. rationale: one or two sentences explaining the factor and the rating.
 
             Return exactly one score for every argument id."""
-            .formatted(Arrays.stream(ArgumentCategory.values())
-                    .map(c -> "- " + c.id() + ": " + c.description())
+            .formatted(LegalFactor.all().stream()
+                    .map(f -> "- " + f.id() + ": " + f.about())
                     .collect(Collectors.joining("\n")));
 
     /** כמה פעמים לבקש הערכה מחדש כשהתשובה לא תקינה (טיעון חסר, קטגוריה לא מוכרת, חוזק מחוץ לטווח). */
@@ -211,8 +240,16 @@ public class JudgeAgent extends Agent {
         if (!(score.strength() >= 0.0 && score.strength() <= 1.0)) {
             throw new IllegalStateException("Strength out of range for " + argument.id() + ": " + score.strength());
         }
-        return new ScoredArgument(argument, ArgumentCategory.fromId(score.category()), score.strength(),
-                score.rationale(), duplicateId(score.duplicateOf(), argument.id()));
+        LegalFactor factor = LegalFactor.fromId(score.factor());
+        return new ScoredArgument(argument, factor.category(), score.strength(), score.rationale(),
+                duplicateId(score.duplicateOf(), argument.id()), factor.id(),
+                secondFactor(score.secondFactor(), factor.id()), score.concession());
+    }
+
+    /** השיקול הנוסף, או null כשאין. הוא רשות, ולכן מזהה לא מוכר לא פוסל את ההערכה. */
+    private static String secondFactor(String raw, String first) {
+        String id = raw == null ? "" : raw.strip();
+        return id.equals(first) || LegalFactor.all().stream().noneMatch(f -> f.id().equals(id)) ? null : id;
     }
 
     /** מזהה הכפילות כפי שהמודל החזיר אותו, או null כשאין (ריק, "none", או הטיעון עצמו). */

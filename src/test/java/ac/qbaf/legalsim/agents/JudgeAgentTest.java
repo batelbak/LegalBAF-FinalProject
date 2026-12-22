@@ -119,7 +119,7 @@ class JudgeAgentTest {
         String[] seen = new String[1];
         JudgeAgent judge = new JudgeAgent(message -> {
             seen[0] = message;
-            return new Assessment(List.of(new ArgumentScore("G1", "content_and_form", 0.5, "r")));
+            return new Assessment(List.of(new ArgumentScore("G1", "tone_and_form", 0.5, "r")));
         });
         QbafGraph graph = presentedGraph();
 
@@ -134,9 +134,9 @@ class JudgeAgentTest {
     @Test
     void judgeSetsBaseScoresAndTheSemanticsDecides() {
         JudgeAgent judge = fakeJudge(List.of(
-                new ArgumentScore("A1", "status_of_person", 0.8, "r"),
-                new ArgumentScore("A2", "severity_of_sanction", 0.6, "r"),
-                new ArgumentScore("G1", "content_and_form", 0.5, "r")));
+                new ArgumentScore("A1", "target_status", 0.8, "r"),
+                new ArgumentScore("A2", "sanction", 0.6, "r"),
+                new ArgumentScore("G1", "tone_and_form", 0.5, "r")));
         QbafGraph graph = presentedGraph();
 
         List<ScoredArgument> scored = judge.assess(CASE.facts(), JudgeAgent.argumentsIn(graph), graph);
@@ -168,7 +168,24 @@ class JudgeAgentTest {
     }
 
     @Test
-    void rejectsMissingScoreOrUnknownCategory() {
+    void savesTheLegalFactorAndDerivesTheCategory() {
+        List<ScoredArgument> scored = fakeJudge(List.of(
+                new ArgumentScore("A1", " legal_basis ", "sanction", false, 0.8, "", "r"),
+                new ArgumentScore("A2", "sanction", "sanction", false, 0.6, "", "r"),
+                new ArgumentScore("G1", "interference", "made_up", true, 0.5, "", "r")))
+                .assess(CASE.facts(), JudgeAgent.argumentsIn(presentedGraph()));
+
+        assertEquals("legal_basis", scored.get(0).factor());
+        assertEquals("sanction", scored.get(0).secondFactor());
+        assertEquals(ArgumentCategory.LAWFULNESS_AND_AIM, scored.get(0).category());
+        assertEquals("interference", scored.get(1).factor());
+        assertNull(scored.get(1).secondFactor(), "an unknown second factor is ignored");
+        assertTrue(scored.get(1).concession());
+        assertNull(scored.get(2).secondFactor(), "the second factor must differ from the first");
+    }
+
+    @Test
+    void rejectsMissingScoreOrUnknownFactor() {
         List<PartyArgument> arguments = JudgeAgent.argumentsIn(presentedGraph());
 
         assertThrows(IllegalStateException.class, () -> fakeJudge(List.of(

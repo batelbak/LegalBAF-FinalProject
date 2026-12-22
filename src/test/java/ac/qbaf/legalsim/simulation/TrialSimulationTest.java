@@ -98,7 +98,7 @@ class TrialSimulationTest {
             Matcher m = ARGUMENT_LINE.matcher(toAssess);
             while (m.find()) {
                 boolean applicant = m.group(2).equals("applicant");
-                scores.add(new ArgumentScore(m.group(1), applicant ? "public_interest" : "content_and_form",
+                scores.add(new ArgumentScore(m.group(1), applicant ? "public_interest" : "tone_and_form",
                         applicant ? 0.4 : 0.9, duplicates.getOrDefault(m.group(1), ""), "r"));
             }
             return new Assessment(scores);
