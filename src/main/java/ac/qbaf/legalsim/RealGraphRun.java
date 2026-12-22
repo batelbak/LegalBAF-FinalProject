@@ -46,21 +46,9 @@ public final class RealGraphRun {
         SimulationStore store = new SimulationStore(results);
         System.out.println("Model: " + Llm.model() + "  results: " + results.toAbsolutePath());
 
-        Llm.longRun();
-        List<String> failed = new java.util.ArrayList<>();
-        for (String id : ids) {
-            long start = System.nanoTime();
-            try {
-                run(id, loader, prosecutor, defense, judge, store, results);
-            } catch (RuntimeException e) {
-                failed.add(id);
-                System.out.println(id + "  FAILED: " + e.getMessage());
-            }
-            System.out.printf("%s  took %.0fs  (%s)%n", id, (System.nanoTime() - start) / 1e9, Llm.usage());
-        }
-        if (!failed.isEmpty()) {
-            System.out.println("Run again to retry the " + failed.size() + " failed cases: " + failed);
-            System.exit(1);
+        int exit = LongRun.run("judge", ids, results, id -> run(id, loader, prosecutor, defense, judge, store, results));
+        if (exit != 0) {
+            System.exit(exit);
         }
     }
 

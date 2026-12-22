@@ -47,35 +47,25 @@ public final class SimulationRun {
         System.out.println("Model: " + Llm.model() + "  results: " + Llm.resultsDir(Path.of("data")).toAbsolutePath());
         TrialSimulation simulation = new TrialSimulation();
 
-        Llm.longRun();
-        List<String> failed = new ArrayList<>();
-        for (String id : ids) {
-            long start = System.nanoTime();
-            Optional<Result> saved = fresh ? Optional.empty() : store.load(id);
+        int wanted = rounds;
+        boolean again = fresh;
+        int exit = LongRun.run("simulation", ids, Llm.resultsDir(Path.of("data")), id -> {
+            Optional<Result> saved = again ? Optional.empty() : store.load(id);
             Result result;
-            if (saved.isPresent() && saved.get().rounds() == rounds) {
+            if (saved.isPresent() && saved.get().rounds() == wanted) {
                 result = saved.get();
                 System.out.println(id + "  (saved simulation, use --fresh to run again)");
             } else {
                 LegalCase legalCase = loader.load(id);
-                System.out.println(id + "  simulating " + rounds + " rounds...");
-                try {
-                    result = simulation.run(legalCase, rounds, PartyAgent.DEFAULT_MAX_ARGUMENTS,
-                            store.recordedGraph(legalCase));
-                } catch (RuntimeException e) {
-                    failed.add(id);
-                    System.out.println(id + "  FAILED: " + e.getMessage());
-                    continue;
-                }
-                Path html = store.save(result);
-                System.out.println("  " + html.toAbsolutePath());
-                System.out.printf("  took %.0fs  (%s)%n", (System.nanoTime() - start) / 1e9, Llm.usage());
+                System.out.println(id + "  simulating " + wanted + " rounds...");
+                result = simulation.run(legalCase, wanted, PartyAgent.DEFAULT_MAX_ARGUMENTS,
+                        store.recordedGraph(legalCase));
+                System.out.println("  " + store.save(result).toAbsolutePath());
             }
             print(result);
-        }
-        if (!failed.isEmpty()) {
-            System.out.println("Run again to retry the " + failed.size() + " failed cases: " + failed);
-            System.exit(1);
+        });
+        if (exit != 0) {
+            System.exit(exit);
         }
     }
 

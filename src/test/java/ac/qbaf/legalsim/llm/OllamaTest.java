@@ -182,6 +182,20 @@ class OllamaTest {
         }
     }
 
+    /** מודל שקורס כל פעם: מפסיקים אחרי שלוש, במקום לחזור עליו בלי סוף. */
+    @Test
+    void aLongRunStopsUsingAModelThatKeepsCrashing() throws IOException {
+        String host = start(request -> new Object[]{500, "{\"error\":\"model runner has unexpectedly stopped: CUDA error\"}"});
+        Ollama ollama = new Ollama(host, "m", false);
+        ollama.waitForServer(java.time.Duration.ofMillis(10), java.time.Duration.ofSeconds(5));
+
+        ModelStoppedException e = assertThrows(ModelStoppedException.class,
+                () -> ollama.structured("s", "u", Move.class, 0.0));
+
+        assertTrue(e.getMessage().contains("CUDA error"));
+        assertEquals(3, requests.stream().filter(r -> r.has("messages")).count());
+    }
+
     @Test
     void contextGrowsWithThePromptWithinLimits() {
         assertEquals(8192, Ollama.contextFor(100));

@@ -43,7 +43,7 @@ public final class Ollama {
     private static final int ATTEMPTS = 3;
     /** ריצה ארוכה: כמה בדיקות רצופות נכשלות לפני שמוותרים על בקשה, וכמה פעמים חוזרים אחרי שגיאת שרת. */
     private static final int FAILED_PROBES = 4;
-    private static final int SERVER_ERRORS = 30;
+    private static final int SERVER_ERRORS = 60;
     private static final String FACTS_END = "</facts>\n\n";
 
     private final String host;
@@ -55,6 +55,8 @@ public final class Ollama {
     /** null: שגיאת רשת נזרקת מיד (האתר). אחרת: כמה זמן לחכות לשרת לפני שמנסים שוב (ריצות ארוכות). */
     private volatile Duration retryEvery;
     private volatile Duration probeEvery;
+    /** רק בריצות ארוכות, יחד עם retryEvery. */
+    private volatile ModelGuard guard;
     private long calls;
     private double loadSeconds;
     private double promptSeconds;
@@ -91,7 +93,27 @@ public final class Ollama {
      */
     public void waitForServer(Duration retry, Duration probe) {
         this.probeEvery = probe;
+        this.guard = new ModelGuard(sizeGb());
         this.retryEvery = retry;
+    }
+
+    /** גודל המודל על השרת, או 0 כשאי אפשר לבדוק כרגע. */
+    private double sizeGb() {
+        try {
+            HttpRequest request = HttpRequest.newBuilder(URI.create(host + "/api/tags"))
+                    .timeout(Duration.ofSeconds(10)).GET().build();
+            for (JsonNode m : JSON.readTree(http.send(request,
+                    HttpResponse.BodyHandlers.ofString(StandardCharsets.UTF_8)).body()).path("models")) {
+                if (m.path("name").asText().equals(model)) {
+                    return m.path("size").asDouble() / 1e9;
+                }
+            }
+        } catch (IOException e) {
+            return 0;
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
+        return 0;
     }
 
     /** מה עלו הקריאות מאז הקריאה הקודמת ל-usage: לשורת סיכום לכל תיק. */
@@ -240,21 +262,39 @@ public final class Ollama {
         promptSeconds += json.path("prompt_eval_duration").asLong() / 1e9;
         answerTokens += json.path("eval_count").asLong();
         answerSeconds += json.path("eval_duration").asLong() / 1e9;
+        if (guard != null) {
+            guard.answered((json.path("prompt_eval_duration").asLong() + json.path("eval_duration").asLong()) / 1e9);
+        }
     }
 
-    /** חוזר על הבקשה עד שמגיעה תשובה שלמה. שגיאת שרת (5xx) חוזרת SERVER_ERRORS פעמים לכל היותר. */
+    /** חוזר על הבקשה עד שמגיעה תשובה שלמה. שגיאת שרת (5xx) חוזרת מספר מוגבל של פעמים. */
     private HttpResponse<String> sendPatiently(HttpRequest request) throws InterruptedException {
         int serverErrors = 0;
         while (true) {
+            if (guard.stopped() != null) {
+                throw new ModelStoppedException(model, guard.stopped());
+            }
             String problem;
             try {
                 HttpResponse<String> response = sendWatched(request);
-                if (response.statusCode() < 500 || ++serverErrors > SERVER_ERRORS) {
+                if (response.statusCode() < 500) {
                     return response;
                 }
-                problem = "HTTP " + response.statusCode();
+                problem = "HTTP " + response.statusCode() + " " + response.body().strip();
+                // 500: המודל עצמו קרס (למשל CUDA error). שאר השגיאות הן של השרת שלפניו, ולא אשמת המודל
+                if (response.statusCode() == 500) {
+                    guard.crashed(response.body().strip());
+                } else if (++serverErrors > SERVER_ERRORS) {
+                    return response;
+                }
+            } catch (TooSlowException e) {
+                problem = e.getMessage();
+                guard.tooSlow(e.seconds);
             } catch (IOException e) {
                 problem = e.toString();
+            }
+            if (guard.stopped() != null) {
+                continue;
             }
             System.out.println(java.time.LocalTime.now().withNano(0) + "  no answer from " + host + " (" + problem
                     + "). Trying again in " + retryEvery.toSeconds() + "s");
@@ -269,11 +309,20 @@ public final class Ollama {
         CompletableFuture<HttpResponse<String>> answer =
                 http.sendAsync(request, HttpResponse.BodyHandlers.ofString(StandardCharsets.UTF_8));
         int failed = 0;
+        double limit = guard.limitSeconds();
+        double waited = 0;
         while (true) {
             try {
                 return answer.get(probeEvery.toMillis(), TimeUnit.MILLISECONDS);
             } catch (TimeoutException e) {
-                failed = reachable() ? 0 : failed + 1;
+                boolean reachable = reachable();
+                failed = reachable ? 0 : failed + 1;
+                // זמן שבו ה-VPN מנותק לא נחשב לחובת המודל
+                waited += reachable ? probeEvery.toMillis() / 1000.0 : 0;
+                if (waited > limit) {
+                    answer.cancel(true);
+                    throw new TooSlowException(waited);
+                }
                 if (failed >= FAILED_PROBES) {
                     answer.cancel(true);
                     throw new HttpTimeoutException("the connection was lost during a request");
@@ -284,6 +333,15 @@ public final class Ollama {
                 answer.cancel(true);
                 throw e;
             }
+        }
+    }
+
+    private static final class TooSlowException extends IOException {
+        private final double seconds;
+
+        TooSlowException(double seconds) {
+            super("no answer after %.0f seconds".formatted(seconds));
+            this.seconds = seconds;
         }
     }
 
