@@ -37,13 +37,48 @@ THIRD_HEAD = re.compile(r"\b(third[- ]party|third parties|interven|commission|ch
 COURT_HEAD = re.compile(r"\bcourt's (?:assessment|conclusion|findings?|appreciation)|assessment (?:of|by) the court|"
                         r"general principles|chamber judgment|chamber's", re.I)
 
-SAY = (r"(?:\w+ly )?(?:also |further |furthermore |then |first |finally |additionally |moreover |in particular |again |"
-       r"therefore |thus |lastly )?(?:\w+ly )?")
-APP_PARA = re.compile(r"^(?:[^.]{0,90}?, )?(?:the )?applicants?\b(?! had been| was| were born)", re.I)
-GOV_PARA = re.compile(r"^(?:[^.]{0,90}?, )?(?:the )?(?:respondent )?government\b", re.I)
-APP_VIEW = re.compile(r"^(?:in|according to) the applicants?\b", re.I)
-GOV_VIEW = re.compile(r"^(?:in|according to) the (?:respondent )?government\b", re.I)
-THIRD_PARA = re.compile(r"^(?:the )?(?:third[- ]party|third parties|interven|commission)", re.I)
+_PARTY = (r"(?:(?P<a>applicants?(?: (?:compan(?:y|ies)|associations?|organisations?|party|newspapers?|foundation|union))?)|"
+          r"(?P<g>government))")
+_SAID = (r"(?:submitted|argued|maintained|contended|claimed|stressed|considered|asserted|alleged|complained|pointed|stated|"
+         r"emphasi[sz]ed|noted|disputed|contested|agreed|conceded|accepted|referred|relied|added|reiterated|observed|"
+         r"insisted|acknowledged|admitted|disagreed|replied|rejoined|responded|concluded|underlined|highlighted|averred|"
+         r"denied|objected|explained|recalled|challenged|criticised|held|believed|opined|suggested|affirmed|declared|"
+         r"endorsed|expressed|contrasted|left|took the view|raised|advanced|drew|found|started|shared|rejected|limited|"
+         r"inferred|deduced|cited|invoked|compared|attached|saw|repeated|did not (?:dispute|contest|question|deny|agree|share|"
+         r"consider|see|accept)|(?:was|were) (?:further |also )?(?:of the|convinced|satisfied)|went on)")
+# Who a paragraph reports, from its first sentence: "..., the Government submitted", "In the applicant's view".
+# "The applicant had failed to ..." names the applicant but does not say who is speaking.
+SPEAKS = re.compile(
+    r"(?P<sub>\b(?:in so far as|as|what|that|which|while|whereas|although|though|when|if|since|because|whether|and|where) )?"
+    r"\b(?:the|both|all|two) (?:(?:first|second|third|fourth|fifth|other|two|three|respondent|remaining)(?: and \w+)? )*" + _PARTY +
+    r"(?:,[^.,]{1,90},| [Mm]rs? \S+,?| themselves| himself| herself)?(?: (?:\w+ly|also|then|first|further|next|thus|lastly|again|"
+    r"therefore|moreover|only|in particular|at the outset|in turn))* " + _SAID + r"\b", re.I)
+VIEW_OF = re.compile(
+    r"(?:\b(?:in|according to|on behalf of)|^for) (?:the |both )?(?:(?:first|second|respondent) )*" + _PARTY +
+    r"(?:'s?)? ?(?:(?:view|opinion|submission|contention|eyes)s?\b|,|$|the )", re.I)
+OPENS = re.compile(r"^the (?:respondent )?" + _PARTY + r"(?:'s? (?:submissions|arguments|observations|position)|"
+                   r"(?: \w+ly| also| further)* (?!need|indeed)\w+ed\b)", re.I)
+THIRD_PARA = re.compile(r"^(?:the )?(?:third[- ]party|third parties|interven|commission\b)|"
+                        r"^[^.]{0,80}\b(?:under Article 36|as a third party|third-party (?:comments|submissions))", re.I)
+FIRST_SENTENCE = re.compile(r"^.*?[a-z\d)\]\"”']{2}\.(?=\s+[A-Z\"“]|$)", re.S)
+
+
+def speaker(text):
+    """'a', 'g' or 'x' (a third party) when the paragraph says who is speaking, else None."""
+    if THIRD_PARA.search(text):
+        return "x"
+    first = FIRST_SENTENCE.match(text)
+    first = first.group(0) if first else text
+    opening = OPENS.match(first)
+    if opening:
+        return "a" if opening.group("a") else "g"
+    found = [m for m in SPEAKS.finditer(first) if not m.group("sub")] + list(VIEW_OF.finditer(first))
+    if not found:
+        return None
+    m = min(found, key=lambda m: m.start())
+    return "a" if m.group("a") else "g"
+
+
 # The Strasbourg Court speaking. "The court" in lower case is a domestic court.
 COURT_VOICE = re.compile(
     r"\b(?:The|the) Court (?:\w+ly )?(?:also |further |therefore |thus |first |accordingly )?"
@@ -223,13 +258,11 @@ def submissions(section):
                 text = tidy(NUM.sub("", line).lstrip(". "))
                 if COURT_VOICE.match(text):
                     break
-                if not fixed:
-                    if THIRD_PARA.match(text):
-                        side = "x"
-                    elif GOV_PARA.match(text) or GOV_VIEW.match(text):
-                        side = "g"
-                    elif APP_PARA.match(text) or APP_VIEW.match(text):
-                        side = "a"
+                # A heading settles the side; otherwise the last party said to speak keeps it. A third party
+                # can follow the Government under the same heading.
+                says = speaker(text)
+                if says == "x" or (says and (not fixed or side == "x")):
+                    side = says
                 if side in sides and text and not BOILER.match(text):
                     sides[side].append(text)
             size = min(sum(map(len, sides["a"])), sum(map(len, sides["g"])))
