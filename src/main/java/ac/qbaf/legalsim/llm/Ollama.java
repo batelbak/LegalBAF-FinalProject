@@ -93,7 +93,7 @@ public final class Ollama {
      */
     public void waitForServer(Duration retry, Duration probe) {
         this.probeEvery = probe;
-        this.guard = new ModelGuard(sizeGb());
+        this.guard = new ModelGuard(sizeGb(), retry.toMillis() / 2000.0);
         this.retryEvery = retry;
     }
 

@@ -8,16 +8,33 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class ModelGuardTest {
+    private double now;
+
+    /** כל קריאה לשעון מתקדמת בדקה, כך שכל אירוע נספר בנפרד. */
+    private ModelGuard guard() {
+        return new ModelGuard(20, 15, () -> now += 60);
+    }
+
+    @Test
+    void parallelRequestsThatFailTogetherCountOnce() {
+        ModelGuard guard = new ModelGuard(20, 15, () -> 5);
+        for (int i = 0; i < 10; i++) {
+            guard.crashed("x");
+            guard.tooSlow(500);
+        }
+        assertNull(guard.stopped());
+    }
+
     @Test
     void stopsAfterThreeCrashesInARowButNotAfterScatteredOnes() {
-        ModelGuard bad = new ModelGuard(20);
+        ModelGuard bad = guard();
         bad.crashed("CUDA error");
         bad.crashed("CUDA error");
         assertNull(bad.stopped());
         bad.crashed("CUDA error");
         assertTrue(bad.stopped().contains("CUDA error"));
 
-        ModelGuard fine = new ModelGuard(20);
+        ModelGuard fine = guard();
         for (int i = 0; i < 10; i++) {
             fine.crashed("x");
             for (int j = 0; j < 20; j++) {
@@ -29,7 +46,7 @@ class ModelGuardTest {
 
     @Test
     void stopsWhenCrashesAreFrequentEvenIfNeverInARow() {
-        ModelGuard guard = new ModelGuard(20);
+        ModelGuard guard = guard();
         for (int i = 0; i < ModelGuard.MIN_CRASHES; i++) {
             guard.answered(10);
             guard.crashed("x");
@@ -39,8 +56,8 @@ class ModelGuardTest {
 
     @Test
     void theTimeLimitFollowsTheModelsOwnSpeed() {
-        assertEquals(300 + 1000, new ModelGuard(20).limitSeconds(), 1e-9, "20 GB: 3 tokens a second");
-        ModelGuard measured = new ModelGuard(20);
+        assertEquals(300 + 1000, guard().limitSeconds(), 1e-9, "20 GB: 3 tokens a second");
+        ModelGuard measured = guard();
         for (int i = 0; i < 3; i++) {
             measured.answered(200);   // כמו gemma4:31b, איטי אבל תקין
         }

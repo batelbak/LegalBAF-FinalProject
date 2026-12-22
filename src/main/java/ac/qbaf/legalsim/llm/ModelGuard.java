@@ -18,6 +18,8 @@ final class ModelGuard {
     static final double TOKENS_PER_SECOND_TIMES_GB = 60;
     static final double TYPICAL_ANSWER_TOKENS = 3000;
     static final double MAX_SECONDS = 28 * 60;
+    /** קריסה אחת מפילה את כל הבקשות שרצות במקביל, וכך גם תקיעה אחת: מה שקורה בסמיכות נספר פעם אחת. */
+    private final double sameEventSeconds;
     private static final int MEASURED_AFTER = 3;
 
     private final double sizeGb;
@@ -28,8 +30,18 @@ final class ModelGuard {
     private int slow;
     private int slowInARow;
     private String stopped;
+    private double lastCrash = Double.NEGATIVE_INFINITY;
+    private double lastSlow = Double.NEGATIVE_INFINITY;
+    private final java.util.function.DoubleSupplier clock;
 
-    ModelGuard(double sizeGb) {
+    ModelGuard(double sizeGb, double sameEventSeconds) {
+        this(sizeGb, sameEventSeconds, () -> System.nanoTime() / 1e9);
+    }
+
+    /** clock: שניות, לטסטים. */
+    ModelGuard(double sizeGb, double sameEventSeconds, java.util.function.DoubleSupplier clock) {
+        this.clock = clock;
+        this.sameEventSeconds = sameEventSeconds;
         this.sizeGb = sizeGb > 0 ? sizeGb : 20;
     }
 
@@ -42,6 +54,11 @@ final class ModelGuard {
     }
 
     synchronized void crashed(String error) {
+        double now = clock.getAsDouble();
+        if (now - lastCrash < sameEventSeconds) {
+            return;
+        }
+        lastCrash = now;
         crashes++;
         crashesInARow++;
         if (crashesInARow >= CRASHES_IN_A_ROW || crashes >= MIN_CRASHES && crashes * 10 > answers + crashes) {
@@ -50,6 +67,11 @@ final class ModelGuard {
     }
 
     synchronized void tooSlow(double seconds) {
+        double now = clock.getAsDouble();
+        if (now - lastSlow < sameEventSeconds) {
+            return;
+        }
+        lastSlow = now;
         slow++;
         slowInARow++;
         if (slowInARow >= SLOW_IN_A_ROW || slow >= MIN_SLOW) {
