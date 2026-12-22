@@ -248,7 +248,21 @@ public abstract class PartyAgent extends Agent {
                 this particular case was actually argued or decided.
 
                 Rules for every turn:
-                - Give at most %d items; fewer is better than weak ones.
+                - Give at most %d items. Use them all while an important point is still unmade; do not pad.
+                - Before writing, go through the questions the Court asks, and pick those that matter most on \
+                these facts and that your side has not covered yet: was there an interference; was it \
+                prescribed by a clear and foreseeable law; did it pursue a legitimate aim; public interest of \
+                the expression; role of the speaker; status and earlier conduct of the person concerned; fact \
+                or value judgment and its factual basis; good faith and checking; tone, form and context; \
+                reach and impact; violence or hatred; weight of the competing right or interest; quality of \
+                the domestic courts' reasoning; procedural safeguards; severity of the sanction and its \
+                chilling effect; milder alternatives.
+                - Each new argument makes one point on one of these questions and ties it to a specific fact \
+                of this case. In the first round make main points on different questions, the strongest first. \
+                Later rounds answer the other side's strongest arguments and raise important questions still \
+                missing.
+                - Use only facts stated in the facts. Never invent or assume a fact, date, amount, quotation, \
+                law or judgment. If the facts do not say something, do not claim it.
                 - Each new argument is one self-contained claim of one to three sentences.
                 - Each item is one of three kinds of move, and none is preferred over the others:
                   a main point: a reason for or against a decision (targets V and/or NV);

@@ -12,6 +12,7 @@ import java.nio.file.Path;
  *   <li>OLLAMA_HOST — כתובת שרת Ollama, ברירת מחדל שרת הפקולטה. למודל מקומי: http://localhost:11434</li>
  *   <li>OLLAMA_CERT_SHA256 — טביעת התעודה של שרת הפקולטה, אם הוחלפה</li>
  *   <li>LEGALSIM_THINK — true כדי להפעיל מצב חשיבה במודלים שתומכים בו (איטי יותר)</li>
+ *   <li>LEGALSIM_RUN — שם לניסוי. התוצאות נשמרות בתיקייה נפרדת, data/local/&lt;profile&gt;-&lt;שם&gt;</li>
  *   <li>LEGALSIM_API_KEY — רק עם LEGALSIM_LLM=claude</li>
  * </ul>
  * <p>
@@ -23,6 +24,7 @@ public final class Llm {
     public static final String MODEL_ENV = "LEGALSIM_MODEL";
     public static final String THINK_ENV = "LEGALSIM_THINK";
     public static final String DEFAULT_MODEL = "gemma4:31b";
+    public static final String RUN_ENV = "LEGALSIM_RUN";
     public static final String CERT_ENV = "OLLAMA_CERT_SHA256";
     /** שרת ה-Ollama של הפקולטה. נגיש רק מרשת האוניברסיטה או דרך ה-VPN. */
     public static final String FACULTY_HOST = "https://132.73.84.84";
@@ -75,7 +77,13 @@ public final class Llm {
      * התיקים עצמם (data/cases, data/raw) משותפים לכל המודלים.
      */
     public static Path resultsDir(Path dataDir) {
-        return dataDir.resolve("local").resolve(profile());
+        String run = env(RUN_ENV, "").replaceAll("[^A-Za-z0-9.]+", "-");
+        return dataDir.resolve("local").resolve(run.isEmpty() ? profile() : profile() + "-" + run);
+    }
+
+    /** מה עלו הקריאות למודל מאז הפעם הקודמת, לסיכום של תיק. */
+    public static String usage() {
+        return usesClaude() ? "" : ollama().usage();
     }
 
     private static synchronized Ollama ollama() {

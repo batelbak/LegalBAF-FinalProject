@@ -104,6 +104,18 @@ class OllamaTest {
     }
 
     @Test
+    void putsTheFactsFirstSoThatCallsOnOneCaseShareTheirBeginning() throws IOException {
+        String host = start(request -> content("{\"arguments\":[]}"));
+        Ollama ollama = new Ollama(host, "m", false);
+
+        ollama.structured("role one", "<facts>\nF\n</facts>\n\nrest", Move.class, 0.0);
+
+        JsonNode messages = requests.get(0).path("messages");
+        assertEquals("<facts>\nF\n</facts>\n\nrole one", messages.get(0).path("content").asText());
+        assertEquals("rest", messages.get(1).path("content").asText());
+    }
+
+    @Test
     void contextGrowsWithThePromptWithinLimits() {
         assertEquals(8192, Ollama.contextFor(100));
         assertEquals(16384, Ollama.contextFor(14_000));
@@ -176,7 +188,7 @@ class OllamaTest {
         assertEquals("P1", result.transcript().get(2).edges().get(0).to());
         JsonNode judgeSchema = requests.get(2).path("format").path("properties").path("scores").path("items");
         assertEquals("number", judgeSchema.path("properties").path("strength").path("type").asText());
-        assertEquals(List.of("argumentId", "factor", "secondFactor", "concession", "strength", "duplicateOf", "rationale"),
+        assertEquals(List.of("argumentId", "rationale", "factor", "secondFactor", "concession", "strength", "duplicateOf"),
                 JSON.convertValue(judgeSchema.path("required"), List.class));
     }
 }

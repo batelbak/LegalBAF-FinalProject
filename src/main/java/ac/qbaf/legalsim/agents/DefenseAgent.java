@@ -59,7 +59,7 @@ public class DefenseAgent extends PartyAgent {
     @Override
     protected String brief() {
         return "You are the Agent of the respondent Government before the European Court of Human Rights, in an "
-                + "Article 10 (freedom of expression) complaint concerning the press and defamation. You argue "
+                + "Article 10 (freedom of expression) complaint. You argue "
                 + "that the domestic authorities' interference was prescribed by law, pursued a legitimate aim, "
                 + "was necessary in a democratic society, and therefore did not violate Article 10.";
     }

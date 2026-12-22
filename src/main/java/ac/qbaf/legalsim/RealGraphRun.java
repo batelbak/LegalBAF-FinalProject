@@ -46,44 +46,61 @@ public final class RealGraphRun {
         SimulationStore store = new SimulationStore(results);
         System.out.println("Model: " + Llm.model() + "  results: " + results.toAbsolutePath());
 
+        List<String> failed = new java.util.ArrayList<>();
         for (String id : ids) {
-            LegalCase legalCase = loader.load(id);
-
-            Map<String, List<String>> structure = store.structure(id);
-            if (structure == null) {
-                System.out.println(id + "  linking the submissions into a graph...");
-                List<Submission> order = RecordedHearing.order(legalCase);
-                structure = new LinkedHashMap<>();
-                structure.putAll(prosecutor.linkSubmissions(legalCase.facts(), order));
-                structure.putAll(defense.linkSubmissions(legalCase.facts(), order));
-                structure = RecordedHearing.acyclic(order, structure);
-                store.saveStructure(id, structure);
+            long start = System.nanoTime();
+            try {
+                run(id, loader, prosecutor, defense, judge, store, results);
+            } catch (RuntimeException e) {
+                failed.add(id);
+                System.out.println(id + "  FAILED: " + e.getMessage());
             }
-            QbafGraph graph = RecordedHearing.graph(legalCase, structure);
-
-            List<ScoredArgument> scored = store.recordedAssessment(id);
-            if (scored == null) {
-                System.out.println(id + "  the judge is scoring " + graph.partyArguments().size() + " arguments...");
-                scored = judge.assess(legalCase.facts(), JudgeAgent.argumentsIn(graph), graph);
-                store.saveAssessment(id, scored);
-            }
-            // מחילים את ההערכה: כפילויות ממוזגות, ולכל שאר הטענות נקבע ציון בסיס
-            RecordedHearing.Built built = RecordedHearing.build(legalCase, scored, structure);
-            QbafGraph weighed = built.graph();
-            Ruling ruling = judge.decide(weighed);
-
-            Path html = GraphReport.write(results.resolve("graphs"),
-                    GraphReport.build(legalCase, scored, weighed, ruling));
-            long between = weighed.edges().stream().filter(e -> !QbafGraph.isDecision(e.to())).count();
-            System.out.printf("%s  predicted=%s  actual=%s  sigma(V)=%.3f  sigma(NV)=%.3f  (%d arguments, %d edges between arguments, %d merged as duplicates)%n  %s%n",
-                    id, ruling.leading(), legalCase.outcome(), ruling.violationStrength(),
-                    ruling.noViolationStrength(),
-                    weighed.partyArguments().size(), between, built.pruned().size(), html.toAbsolutePath());
-            Map<String, Map<Integer, Integer>> layers = new java.util.TreeMap<>();
-            weighed.partyArguments().forEach(a -> layers.computeIfAbsent(a.side(), s -> new java.util.TreeMap<>())
-                    .merge(weighed.depth(a.id()), 1, Integer::sum));
-            System.out.println("  arguments per layer (1 = answers a decision directly): " + layers);
+            System.out.printf("%s  took %.0fs  (%s)%n", id, (System.nanoTime() - start) / 1e9, Llm.usage());
         }
+        if (!failed.isEmpty()) {
+            System.out.println("Run again to retry the " + failed.size() + " failed cases: " + failed);
+            System.exit(1);
+        }
+    }
+
+    private static void run(String id, CaseLoader loader, ProsecutorAgent prosecutor, DefenseAgent defense,
+                            JudgeAgent judge, SimulationStore store, Path results) throws IOException {
+        LegalCase legalCase = loader.load(id);
+
+        Map<String, List<String>> structure = store.structure(id);
+        if (structure == null) {
+            System.out.println(id + "  linking the submissions into a graph...");
+            List<Submission> order = RecordedHearing.order(legalCase);
+            structure = new LinkedHashMap<>();
+            structure.putAll(prosecutor.linkSubmissions(legalCase.facts(), order));
+            structure.putAll(defense.linkSubmissions(legalCase.facts(), order));
+            structure = RecordedHearing.acyclic(order, structure);
+            store.saveStructure(id, structure);
+        }
+        QbafGraph graph = RecordedHearing.graph(legalCase, structure);
+
+        List<ScoredArgument> scored = store.recordedAssessment(id);
+        if (scored == null) {
+            System.out.println(id + "  the judge is scoring " + graph.partyArguments().size() + " arguments...");
+            scored = judge.assess(legalCase.facts(), JudgeAgent.argumentsIn(graph), graph);
+            store.saveAssessment(id, scored);
+        }
+        // מחילים את ההערכה: כפילויות ממוזגות, ולכל שאר הטענות נקבע ציון בסיס
+        RecordedHearing.Built built = RecordedHearing.build(legalCase, scored, structure);
+        QbafGraph weighed = built.graph();
+        Ruling ruling = judge.decide(weighed);
+
+        Path html = GraphReport.write(results.resolve("graphs"),
+                GraphReport.build(legalCase, scored, weighed, ruling));
+        long between = weighed.edges().stream().filter(e -> !QbafGraph.isDecision(e.to())).count();
+        System.out.printf("%s  predicted=%s  actual=%s  sigma(V)=%.3f  sigma(NV)=%.3f  (%d arguments, %d edges between arguments, %d merged as duplicates)%n  %s%n",
+                id, ruling.leading(), legalCase.outcome(), ruling.violationStrength(),
+                ruling.noViolationStrength(),
+                weighed.partyArguments().size(), between, built.pruned().size(), html.toAbsolutePath());
+        Map<String, Map<Integer, Integer>> layers = new java.util.TreeMap<>();
+        weighed.partyArguments().forEach(a -> layers.computeIfAbsent(a.side(), s -> new java.util.TreeMap<>())
+                .merge(weighed.depth(a.id()), 1, Integer::sum));
+        System.out.println("  arguments per layer (1 = answers a decision directly): " + layers);
     }
 
     private RealGraphRun() {

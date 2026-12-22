@@ -51,8 +51,15 @@ public final class SimulationStore {
     public Path save(Result result) throws IOException {
         Path path = resultPath(result.caseId());
         Files.createDirectories(path.getParent());
-        JSON.writeValue(path.toFile(), result);
+        write(path, result);
         return GraphReport.write(path.getParent().resolve("graphs"), result.graph());
+    }
+
+    /** דרך קובץ זמני: ריצה שנעצרת באמצע לא משאירה קובץ חתוך, שהריצה הבאה הייתה מנסה להשתמש בו. */
+    private static void write(Path path, Object value) throws IOException {
+        Path temporary = path.resolveSibling(path.getFileName() + ".tmp");
+        JSON.writeValue(temporary.toFile(), value);
+        Files.move(temporary, path, java.nio.file.StandardCopyOption.REPLACE_EXISTING);
     }
 
     /** ההערכה השמורה של השופט על הטענות האמיתיות. null אם התיק עוד לא הוערך. */
@@ -72,7 +79,7 @@ public final class SimulationStore {
     public void saveAssessment(String caseId, List<ScoredArgument> assessment) throws IOException {
         Path path = assessmentPath(caseId);
         Files.createDirectories(path.getParent());
-        JSON.writeValue(path.toFile(), assessment);
+        write(path, assessment);
     }
 
     /**
@@ -91,7 +98,7 @@ public final class SimulationStore {
     public void saveStructure(String caseId, Map<String, List<String>> structure) throws IOException {
         Path path = structurePath(caseId);
         Files.createDirectories(path.getParent());
-        JSON.writeValue(path.toFile(), structure);
+        write(path, structure);
     }
 
     private Path structurePath(String caseId) {

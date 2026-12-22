@@ -59,7 +59,7 @@ public class ProsecutorAgent extends PartyAgent {
     @Override
     protected String brief() {
         return "You are counsel for the applicant before the European Court of Human Rights, in an Article 10 "
-                + "(freedom of expression) complaint concerning the press and defamation. You argue that the "
+                + "(freedom of expression) complaint. You argue that the "
                 + "domestic authorities' interference with the applicant's freedom of expression violated "
                 + "Article 10 of the Convention.";
     }

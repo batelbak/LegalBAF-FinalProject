@@ -28,6 +28,10 @@ public class JudgeAgent extends Agent {
     public record ArgumentScore(
             @JsonPropertyDescription("The argument id exactly as given, e.g. A1 or G3")
             String argumentId,
+            // לפני הציון: המודל מנמק ואז מדרג, ולא מצדיק ציון שכבר נתן
+            @JsonPropertyDescription("Written before rating: the main reason the argument is strong or weak on "
+                    + "these facts, in at most 20 words")
+            String rationale,
             @JsonPropertyDescription("The one legal factor the argument mainly turns on: an id from the list")
             String factor,
             @JsonPropertyDescription("A second factor id if the argument also makes a separate point on it, "
@@ -40,13 +44,11 @@ public class JudgeAgent extends Agent {
             double strength,
             @JsonPropertyDescription("Normally an empty string. Only if this argument makes exactly the same "
                     + "point as an EARLIER argument of the same side, the id of that earlier argument")
-            String duplicateOf,
-            @JsonPropertyDescription("One or two sentences explaining the factor and the strength")
-            String rationale) {
+            String duplicateOf) {
 
         public ArgumentScore(String argumentId, String factor, double strength, String duplicateOf,
                              String rationale) {
-            this(argumentId, factor, "", false, strength, duplicateOf, rationale);
+            this(argumentId, rationale, factor, "", false, strength, duplicateOf);
         }
 
         public ArgumentScore(String argumentId, String factor, double strength, String rationale) {
@@ -88,7 +90,7 @@ public class JudgeAgent extends Agent {
 
     private static final String SYSTEM_PROMPT = """
             You are a judge of the European Court of Human Rights examining an Article 10 \
-            (freedom of expression) complaint concerning the press and defamation. You receive the \
+            (freedom of expression) complaint. You receive the \
             facts and the arguments of the applicant (who claims a violation) and of the Government \
             (who claims no violation). The arguments form a graph whose roots are two decision nodes, V \
             (violation) and NV (no violation): each argument supports or attacks a decision and/or other \
@@ -110,10 +112,16 @@ public class JudgeAgent extends Agent {
             argument is irrelevant or unfounded and has no effect at all; exactly 1.0 means it is decisive and \
             overrides everything else on its targets. Judge each argument on its own merits; do not lower or \
             raise a rating because of which side is likely to win.
+               Rate the arguments against each other, not one by one. First decide which would matter most to \
+            the Court in this case and which least, and let the numbers show that order: use the whole range \
+            and two decimals, and give two arguments the same number only when you truly cannot separate them. \
+            High (0.75-0.95): a specific point, supported by the facts, on a factor that usually decides such \
+            cases. Middle (0.4-0.7): relevant, but contestable or only partly supported. Low (0.05-0.35): \
+            general, unsupported by the facts, beside the point, or contradicted by them.
             3. duplicateOf: normally an empty string. If the argument makes exactly the same point as an \
             EARLIER argument of the same side (a restatement, not merely a related point), give that earlier \
             argument's id. A duplicate is merged into the earlier argument so the same point is not counted twice.
-            4. rationale: one or two sentences explaining the factor and the rating.
+            4. rationale: at most 20 words, naming the fact or principle that decides the rating.
 
             Return exactly one score for every argument id."""
             .formatted(LegalFactor.all().stream()

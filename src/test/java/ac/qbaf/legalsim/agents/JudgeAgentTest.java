@@ -170,9 +170,9 @@ class JudgeAgentTest {
     @Test
     void savesTheLegalFactorAndDerivesTheCategory() {
         List<ScoredArgument> scored = fakeJudge(List.of(
-                new ArgumentScore("A1", " legal_basis ", "sanction", false, 0.8, "", "r"),
-                new ArgumentScore("A2", "sanction", "sanction", false, 0.6, "", "r"),
-                new ArgumentScore("G1", "interference", "made_up", true, 0.5, "", "r")))
+                new ArgumentScore("A1", "r", " legal_basis ", "sanction", false, 0.8, ""),
+                new ArgumentScore("A2", "r", "sanction", "sanction", false, 0.6, ""),
+                new ArgumentScore("G1", "r", "interference", "made_up", true, 0.5, "")))
                 .assess(CASE.facts(), JudgeAgent.argumentsIn(presentedGraph()));
 
         assertEquals("legal_basis", scored.get(0).factor());

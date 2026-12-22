@@ -28,15 +28,27 @@ public final class Ollama {
     private static final ObjectMapper JSON = new ObjectMapper()
             .disable(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES);
     private static final int MIN_CONTEXT = 8192;
+    /** בשרת הפקולטה החלון קבוע: כל שינוי שלו טוען את המודל מחדש (עד דקה וחצי). מספיק לתיק הארוך ביותר. */
+    private static final int FACULTY_CONTEXT = 32768;
+    /** תקרה לתשובה אחת, כדי שמודל שנתקע בלולאה לא ירוץ עד סוף החלון. */
+    private static final int MAX_ANSWER_TOKENS = 8192;
     private static final int MAX_CONTEXT = 131072;
     /** מקום לתשובה עצמה (ולחשיבה, אם מופעלת). */
     private static final int OUTPUT_TOKENS = 4096;
     private static final int ATTEMPTS = 3;
+    private static final String FACTS_END = "</facts>\n\n";
 
     private final String host;
     private final String model;
     private final boolean think;
+    private final int minContext;
     private final HttpClient http;
+    private long calls;
+    private double loadSeconds;
+    private double promptSeconds;
+    private double answerSeconds;
+    private long promptTokens;
+    private long answerTokens;
 
     public Ollama(String host, String model, boolean think) {
         this(host, model, think, null);
@@ -52,6 +64,16 @@ public final class Ollama {
         this.host = host.endsWith("/") ? host.substring(0, host.length() - 1) : host;
         this.model = model;
         this.think = think;
+        this.minContext = this.host.startsWith(Llm.FACULTY_HOST) ? FACULTY_CONTEXT : MIN_CONTEXT;
+    }
+
+    /** מה עלו הקריאות מאז הקריאה הקודמת ל-usage: לשורת סיכום לכל תיק. */
+    public synchronized String usage() {
+        String text = "%d calls: load %.0fs, reading %d tokens %.0fs, writing %d tokens %.0fs".formatted(
+                calls, loadSeconds, promptTokens, promptSeconds, answerTokens, answerSeconds);
+        calls = promptTokens = answerTokens = 0;
+        loadSeconds = promptSeconds = answerSeconds = 0;
+        return text;
     }
 
     public String model() {
@@ -83,10 +105,10 @@ public final class Ollama {
     }
 
     public <T> T structured(String systemPrompt, String userMessage, Class<T> type, double temperature) {
-        String body = requestBody(systemPrompt, userMessage, type, temperature);
         RuntimeException last = null;
         for (int attempt = 1; attempt <= ATTEMPTS; attempt++) {
-            String content = chat(body);
+            // בטמפרטורה 0 אותה בקשה מחזירה אותה תשובה פגומה, ולכן כל ניסיון נוסף קצת יותר חופשי
+            String content = chat(requestBody(systemPrompt, userMessage, type, temperature + 0.2 * (attempt - 1)));
             try {
                 return JSON.readValue(content, type);
             } catch (JsonProcessingException e) {
@@ -100,7 +122,15 @@ public final class Ollama {
     String requestBody(String systemPrompt, String userMessage, Class<?> type, double temperature) {
         Map<String, Object> options = new LinkedHashMap<>();
         options.put("temperature", temperature);
-        options.put("num_ctx", contextFor(systemPrompt.length() + userMessage.length()));
+        options.put("num_ctx", Math.max(minContext, contextFor(systemPrompt.length() + userMessage.length())));
+        options.put("num_predict", MAX_ANSWER_TOKENS);
+        // העובדות בתחילת ההודעה הראשונה, לפני התפקיד: כך כל הקריאות של אותו תיק מתחילות באותו טקסט והשרת
+        // לא קורא אותו שוב
+        int end = userMessage.startsWith("<facts>") ? userMessage.indexOf(FACTS_END) : -1;
+        if (end >= 0) {
+            systemPrompt = userMessage.substring(0, end + FACTS_END.length()) + systemPrompt;
+            userMessage = userMessage.substring(end + FACTS_END.length());
+        }
 
         Map<String, Object> request = new LinkedHashMap<>();
         request.put("model", model);
@@ -170,6 +200,16 @@ public final class Ollama {
             throw new IllegalStateException("Model " + model + " returned an empty answer (done_reason: "
                     + json.path("done_reason").asText("?") + ")");
         }
+        count(json);
         return content;
+    }
+
+    private synchronized void count(JsonNode json) {
+        calls++;
+        loadSeconds += json.path("load_duration").asLong() / 1e9;
+        promptTokens += json.path("prompt_eval_count").asLong();
+        promptSeconds += json.path("prompt_eval_duration").asLong() / 1e9;
+        answerTokens += json.path("eval_count").asLong();
+        answerSeconds += json.path("eval_duration").asLong() / 1e9;
     }
 }

@@ -20,7 +20,7 @@ class JsonSchemasTest {
         Map<String, Object> scores = (Map<String, Object>) ((Map<String, Object>) schema.get("properties")).get("scores");
         Map<String, Object> item = (Map<String, Object>) scores.get("items");
         Map<String, Object> props = (Map<String, Object>) item.get("properties");
-        assertEquals(List.of("argumentId", "factor", "secondFactor", "concession", "strength", "duplicateOf", "rationale"), item.get("required"));
+        assertEquals(List.of("argumentId", "rationale", "factor", "secondFactor", "concession", "strength", "duplicateOf"), item.get("required"));
         assertEquals("number", ((Map<String, Object>) props.get("strength")).get("type"));
         assertEquals("The argument id exactly as given, e.g. A1 or G3",
                 ((Map<String, Object>) props.get("argumentId")).get("description"));

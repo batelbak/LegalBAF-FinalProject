@@ -47,7 +47,9 @@ public final class SimulationRun {
         System.out.println("Model: " + Llm.model() + "  results: " + Llm.resultsDir(Path.of("data")).toAbsolutePath());
         TrialSimulation simulation = new TrialSimulation();
 
+        List<String> failed = new ArrayList<>();
         for (String id : ids) {
+            long start = System.nanoTime();
             Optional<Result> saved = fresh ? Optional.empty() : store.load(id);
             Result result;
             if (saved.isPresent() && saved.get().rounds() == rounds) {
@@ -56,12 +58,23 @@ public final class SimulationRun {
             } else {
                 LegalCase legalCase = loader.load(id);
                 System.out.println(id + "  simulating " + rounds + " rounds...");
-                result = simulation.run(legalCase, rounds, PartyAgent.DEFAULT_MAX_ARGUMENTS,
-                        store.recordedGraph(legalCase));
+                try {
+                    result = simulation.run(legalCase, rounds, PartyAgent.DEFAULT_MAX_ARGUMENTS,
+                            store.recordedGraph(legalCase));
+                } catch (RuntimeException e) {
+                    failed.add(id);
+                    System.out.println(id + "  FAILED: " + e.getMessage());
+                    continue;
+                }
                 Path html = store.save(result);
                 System.out.println("  " + html.toAbsolutePath());
+                System.out.printf("  took %.0fs  (%s)%n", (System.nanoTime() - start) / 1e9, Llm.usage());
             }
             print(result);
+        }
+        if (!failed.isEmpty()) {
+            System.out.println("Run again to retry the " + failed.size() + " failed cases: " + failed);
+            System.exit(1);
         }
     }
 
