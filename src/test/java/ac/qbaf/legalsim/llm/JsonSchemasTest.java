@@ -22,6 +22,8 @@ class JsonSchemasTest {
         Map<String, Object> props = (Map<String, Object>) item.get("properties");
         assertEquals(List.of("argumentId", "rationale", "factor", "secondFactor", "concession", "strength", "duplicateOf"), item.get("required"));
         assertEquals("number", ((Map<String, Object>) props.get("strength")).get("type"));
+        assertEquals(19, ((List<String>) ((Map<String, Object>) props.get("factor")).get("enum")).size());
+        assertEquals("", ((List<String>) ((Map<String, Object>) props.get("secondFactor")).get("enum")).get(0));
         assertEquals("The argument id exactly as given, e.g. A1 or G3",
                 ((Map<String, Object>) props.get("argumentId")).get("description"));
         assertEquals(false, item.get("additionalProperties"));

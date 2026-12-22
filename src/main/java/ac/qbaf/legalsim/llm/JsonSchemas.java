@@ -48,6 +48,14 @@ public final class JsonSchemas {
                 if (description != null) {
                     property.put("description", description.value());
                 }
+                AllowedValues allowed = component.getAccessor().getAnnotation(AllowedValues.class);
+                if (allowed != null) {
+                    try {
+                        property.put("enum", allowed.value().getDeclaredConstructor().newInstance().get());
+                    } catch (ReflectiveOperationException e) {
+                        throw new IllegalStateException(e);
+                    }
+                }
                 properties.put(component.getName(), property);
                 required.add(component.getName());
             }

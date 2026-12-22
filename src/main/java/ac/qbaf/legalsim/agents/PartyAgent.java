@@ -8,6 +8,7 @@ import ac.qbaf.legalsim.qbaf.QbafGraph.Relation;
 import com.fasterxml.jackson.annotation.JsonPropertyDescription;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -92,7 +93,7 @@ public abstract class PartyAgent extends Agent {
      * reason לפני targets כדי שהמודל ינמק לפני שהוא בוחר.
      */
     public record Link(
-            @JsonPropertyDescription("The id of one of your submissions, exactly as given, e.g. A3")
+            @JsonPropertyDescription("The id of one of your submissions, exactly as given")
             String argumentId,
             @JsonPropertyDescription("One short sentence, written before choosing targets: the specific earlier "
                     + "point this submission answers, or 'main point' if it argues a decision on its own")
@@ -113,6 +114,9 @@ public abstract class PartyAgent extends Agent {
     /** טענה בסדר שבו הוצגה בדיון, לצורך קישור. */
     public record Submission(String id, String side, String text) {
     }
+
+    /** LEGALSIM_SHUFFLE: ערבוב אחר, כדי לבדוק אם הקישורים תלויים בסדר. */
+    private static final int SHUFFLE = Integer.parseInt(System.getenv().getOrDefault("LEGALSIM_SHUFFLE", "0"));
 
     private final Function<String, Move> llm;
     private final Function<String, Links> linker;
@@ -407,6 +411,14 @@ public abstract class PartyAgent extends Agent {
      * מחזיר מזהה → יעדים לטענות של הצד הזה. בלי linker, או בלי אף יעד חוקי, היעד הוא ההחלטה שהצד מבקש.
      */
     public Map<String, List<String>> linkSubmissions(String facts, List<Submission> order) {
+        // מודלים קטנים מקשרים לפי מספר (G1 אל A1, G2 אל A2) ולא לפי תוכן, ולכן הם רואים את הטענות בסדר מעורבב
+        // ועם מזהים שלא תואמים בין הצדדים. ההודעות והתשובות עוברות תרגום; מחוץ למתודה הזאת המזהים רגילים.
+        Map<String, String> labels = labels(order);
+        List<Submission> shuffled = new ArrayList<>(order);
+        shuffled.sort(java.util.Comparator.comparingInt(s -> Integer.parseInt(labels.get(s.id()).substring(1))));
+        Function<String, Links> linker = this.linker == null ? null
+                : message -> withoutLabels(this.linker.apply(message), labels);
+
         Map<String, Set<String>> allowed = new LinkedHashMap<>();
         StringBuilder message = new StringBuilder("<facts>\n").append(facts).append("\n</facts>\n\n<submissions>\n")
                 .append(QbafGraph.VIOLATION).append(" (decision): ").append(LegalCase.VIOLATION_TEXT).append('\n')
@@ -415,9 +427,9 @@ public abstract class PartyAgent extends Agent {
         List<String> all = new ArrayList<>(QbafGraph.DECISIONS);
         // כל צד בנפרד, כפי שבפסק הדין: הרשימות נכתבו כל אחת כמכלול
         for (boolean own : List.of(false, true)) {
-            for (Submission s : order) {
+            for (Submission s : shuffled) {
                 if (s.side().equals(side()) == own) {
-                    message.append(s.id()).append(" (").append(s.side()).append("): ").append(s.text()).append('\n');
+                    message.append(labels.get(s.id())).append(" (").append(s.side()).append("): ").append(s.text()).append('\n');
                 }
             }
         }
@@ -430,8 +442,8 @@ public abstract class PartyAgent extends Agent {
             }
         }
         message.append("</submissions>\n\nYour submissions and the ids each may respond to:\n");
-        allowed.forEach((id, targets) -> message.append(id).append(": ")
-                .append(String.join(", ", targets)).append('\n'));
+        shuffled.stream().filter(s -> allowed.containsKey(s.id())).forEach(s -> message.append(labels.get(s.id()))
+                .append(": V, NV, or any other id above\n"));
 
         Map<String, List<String>> result = new LinkedHashMap<>();
         List<String> fallback = List.of(decisionNode());
@@ -441,7 +453,7 @@ public abstract class PartyAgent extends Agent {
         }
         Set<String> rejected = applyLinks(linker.apply(message.toString()), allowed, result);
         if (!rejected.isEmpty()) {
-            message.append("\nYour previous answer gave ").append(String.join(", ", rejected))
+            message.append("\nYour previous answer gave ").append(rejected.stream().map(labels::get).collect(java.util.stream.Collectors.joining(", ")))
                     .append(" more than ").append(MAX_LINK_TARGETS).append(" targets, which is not a real link. ")
                     .append("Answer again: each of them is either a main point with decision targets only (V, NV ")
                     .append("or both), or a ")
@@ -471,6 +483,30 @@ public abstract class PartyAgent extends Agent {
             }
         }
         return result;
+    }
+
+    /** מזהה זמני לכל טענה, S1, S2..., בסדר אקראי קבוע: אותו תיק מקבל תמיד אותו ערבוב. */
+    static Map<String, String> labels(List<Submission> order) {
+        List<String> ids = new ArrayList<>();
+        order.forEach(s -> ids.add(s.id()));
+        java.util.Collections.shuffle(ids, new java.util.Random(order.hashCode() + SHUFFLE));
+        Map<String, String> labels = new LinkedHashMap<>();
+        for (String id : ids) {
+            labels.put(id, "S" + (labels.size() + 1));
+        }
+        return labels;
+    }
+
+    private static Links withoutLabels(Links links, Map<String, String> labels) {
+        if (links == null || links.links() == null) {
+            return links;
+        }
+        Map<String, String> ids = new HashMap<>();
+        labels.forEach((id, label) -> ids.put(label, id));
+        Function<String, String> original = s -> s == null ? null : ids.getOrDefault(s.strip(), s);
+        return new Links(links.links().stream().map(link -> link == null ? null
+                : new Link(original.apply(link.argumentId()), link.reason(),
+                link.targets() == null ? null : link.targets().stream().map(original).toList())).toList());
     }
 
     /**

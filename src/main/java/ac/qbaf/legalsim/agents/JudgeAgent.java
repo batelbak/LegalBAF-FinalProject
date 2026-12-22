@@ -1,5 +1,6 @@
 package ac.qbaf.legalsim.agents;
 
+import ac.qbaf.legalsim.llm.AllowedValues;
 import ac.qbaf.legalsim.llm.Llm;
 import ac.qbaf.legalsim.qbaf.ArgumentCategory;
 import ac.qbaf.legalsim.qbaf.LegalFactor;
@@ -25,6 +26,20 @@ public class JudgeAgent extends Agent {
     public record PartyArgument(String id, String side, String text) {
     }
 
+    public static final class FactorIds implements java.util.function.Supplier<List<String>> {
+        @Override
+        public List<String> get() {
+            return LegalFactor.all().stream().map(LegalFactor::id).toList();
+        }
+    }
+
+    public static final class OptionalFactorIds implements java.util.function.Supplier<List<String>> {
+        @Override
+        public List<String> get() {
+            return java.util.stream.Stream.concat(java.util.stream.Stream.of(""), new FactorIds().get().stream()).toList();
+        }
+    }
+
     public record ArgumentScore(
             @JsonPropertyDescription("The argument id exactly as given, e.g. A1 or G3")
             String argumentId,
@@ -33,9 +48,11 @@ public class JudgeAgent extends Agent {
                     + "these facts, in at most 20 words")
             String rationale,
             @JsonPropertyDescription("The one legal factor the argument mainly turns on: an id from the list")
+            @AllowedValues(FactorIds.class)
             String factor,
             @JsonPropertyDescription("A second factor id if the argument also makes a separate point on it, "
                     + "otherwise an empty string")
+            @AllowedValues(OptionalFactorIds.class)
             String secondFactor,
             @JsonPropertyDescription("true only if the argument mainly admits a point that helps the OTHER side, "
                     + "otherwise false")

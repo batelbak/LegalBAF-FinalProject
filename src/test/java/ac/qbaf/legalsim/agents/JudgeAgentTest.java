@@ -22,6 +22,7 @@ import java.util.List;
 import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -239,7 +240,9 @@ class JudgeAgentTest {
         assertEquals(Map.of("G1", List.of("A2"), "G2", List.of("NV", "V")), defenseLinks);
         // A2 עונה ל-G1 ול-A1, אבל לא לעצמו
         assertEquals(Map.of("A1", List.of("V"), "A2", List.of("G1", "A1")), prosecutionLinks);
-        assertTrue(seen[0].contains("G1: V, NV, A1, A2, G2"));
+        // המודל רואה מזהים מעורבבים, S1 עד S4, ולא A1/G1 שמפתים אותו לקשר לפי מספר
+        assertTrue(java.util.regex.Pattern.compile("S\\d \\(applicant\\): a2").matcher(seen[0]).find());
+        assertFalse(seen[0].contains("G1"));
 
         // A1 ו-G1 עונים זה לזה: לפי הסדר הבסיסי A1 → G1 נשאר, G1 → A1 היה סוגר מעגל ולכן G1 עובר ל-NV
         Map<String, List<String>> structure = Map.of("A1", List.of("G1"), "G1", List.of("A1"),
@@ -248,6 +251,25 @@ class JudgeAgentTest {
         assertEquals(List.of("G1"), acyclic.get("A1"));
         assertEquals(List.of("NV"), acyclic.get("G1"));
         assertEquals(List.of("G1", "A1"), acyclic.get("A2"));
+    }
+
+    /** המודל עונה עם המזהים המעורבבים, והתוצאה חוזרת למזהים הרגילים. */
+    @Test
+    void shuffledIdsAreTranslatedBack() {
+        List<PartyAgent.Submission> order = List.of(
+                new PartyAgent.Submission("A1", "applicant", "a1"), new PartyAgent.Submission("G1", "government", "g1"),
+                new PartyAgent.Submission("A2", "applicant", "a2"), new PartyAgent.Submission("G2", "government", "g2"));
+        DefenseAgent defense = new DefenseAgent(m -> null, message -> new Links(List.of(
+                new Link(label(message, "g1"), List.of(label(message, "a2"))),
+                new Link(label(message, "g2"), List.of("NV")))));
+
+        assertEquals(Map.of("G1", List.of("A2"), "G2", List.of("NV")), defense.linkSubmissions(CASE.facts(), order));
+    }
+
+    private static String label(String message, String text) {
+        var line = java.util.regex.Pattern.compile("(S\\d+) \\(\\w+\\): " + text + "\\n").matcher(message);
+        assertTrue(line.find());
+        return line.group(1);
     }
 
     @Test
@@ -269,7 +291,7 @@ class JudgeAgentTest {
         assertEquals(List.of("V"), links.get("G1"));
         assertEquals(List.of("A2"), links.get("G2"));
         assertEquals(2, messages.size());
-        assertTrue(messages.get(1).contains("Your previous answer gave G2 more than"));
+        assertTrue(messages.get(1).contains("Your previous answer gave " + label(messages.get(1), "g2") + " more than"));
 
         // אם גם התשובה השנייה מעתיקה את הרשימה, הטענה נשארת נקודה עיקרית אל ההחלטה של הממשלה (NV)
         DefenseAgent stubborn = new DefenseAgent(m -> null,
