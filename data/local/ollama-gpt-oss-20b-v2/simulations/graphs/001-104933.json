@@ -1,0 +1,369 @@
+{
+  "caseId" : "001-104933",
+  "title" : "Žugić v. Croatia",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.9983850366749218
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.9999634395496094
+  } ],
+  "actualOutcome" : null,
+  "predictedOutcome" : "no_violation",
+  "violationStrength" : 0.9983850366749218,
+  "noViolationStrength" : 0.9999634395496094,
+  "arguments" : [ {
+    "id" : "P1",
+    "side" : "applicant",
+    "text" : "The domestic authorities imposed a 500 HRK fine for statements made in a court‑appeal, which is a direct restriction on the applicant’s freedom of expression. The fine constitutes an interference with Article 10, because it penalises the expression of criticism of judicial conduct, a protected form of speech under the Convention.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "finalStrength" : 0.85,
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Fine directly restricts expression of criticism",
+    "factor" : "interference",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P2",
+    "side" : "applicant",
+    "text" : "The interference is prescribed by law: the Civil Procedure Act, sections 10 and 110, authorises the court to fine parties for contempt of court. The law is clear, foreseeable and applies to all litigants, satisfying the requirement that any restriction be prescribed by a clear and foreseeable legal norm.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.8,
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Law is clear, foreseeable and applies to all litigants",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P3",
+    "side" : "applicant",
+    "text" : "The fine pursues a legitimate aim of protecting the dignity and authority of the judiciary, which is a recognised objective under Article 10(2). However, the sanction is disproportionate: it penalises mere criticism, not any real threat or obstruction, and no less restrictive means (e.g., a warning or a lighter penalty) were considered, violating the proportionality principle.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.521492348125,
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Aim recognised but proportionality questionable",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D1",
+    "side" : "government",
+    "text" : "The fine of 500 HRK is a lawful sanction under the Civil Procedure Act, sections 10 and 110, which expressly authorises courts to impose fines for contempt of court. The sanction is an interference that is fully prescribed by clear and foreseeable legislation, satisfying Article 10(2)’s requirement that any restriction on expression be based on a law that is accessible to the parties.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.97,
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Law authorises fines for contempt of court",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D2",
+    "side" : "government",
+    "text" : "The legitimate aim pursued by the fine is the protection of the authority and dignity of the judiciary, a recognised objective under Article 10(2). The sanction is necessary in a democratic society because it deters disrespectful conduct that could undermine public confidence in the judicial system, and therefore the restriction is justified.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "finalStrength" : 0.975,
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Aim necessary to protect judicial dignity",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D3",
+    "side" : "government",
+    "text" : "The fine is proportionate to the conduct complained of: the applicant’s statements amounted to a direct insult to the judge, constituting contempt of court. The law allows for a range of sanctions; a fine of 500 HRK is the least restrictive measure that achieves the aim of safeguarding judicial dignity, and no less restrictive alternative was required.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.80501093125,
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "NV",
+      "relation" : "support"
+    }, {
+      "from" : "D3",
+      "to" : "P3",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Fine is least restrictive measure for contempt",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P4",
+    "side" : "applicant",
+    "text" : "The fine of 500 HRK is disproportionate because the statements made in the appeal, while insulting, do not amount to a threat of violence or a serious disruption of court proceedings; a warning or a less severe sanction would have been sufficient to protect judicial dignity, thereby violating the proportionality requirement of Article 10(2).",
+    "category" : "other",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "finalStrength" : 0.55,
+    "edges" : [ {
+      "from" : "P4",
+      "to" : "P3",
+      "relation" : "support"
+    } ],
+    "depth" : 2,
+    "rationale" : "Fine disproportionate for non‑violent insult",
+    "factor" : "necessity_overall",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P5",
+    "side" : "applicant",
+    "text" : "The Court’s decision to interpret the applicant’s remarks as a direct insult to the judge is flawed: the statements were made in the context of a judicial proceeding and were not intended to undermine the judge’s competence; thus the fine was based on an incorrect factual assessment, undermining the legitimacy of the interference.",
+    "category" : "truth_and_verification",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.12214124999999998,
+    "edges" : [ {
+      "from" : "P5",
+      "to" : "D3",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Court’s factual assessment based on record",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P6",
+    "side" : "applicant",
+    "text" : "The fine imposes a criminal‑like punishment for the mere expression of criticism, which the Court of Cassation has repeatedly held is a direct restriction on freedom of expression; the sanction therefore breaches the Convention’s prohibition against unnecessary criminalisation of speech.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.7,
+    "edges" : [ {
+      "from" : "P6",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Criminal‑like punishment for mere criticism",
+    "factor" : "sanction",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D4",
+    "side" : "government",
+    "text" : "The fine was imposed pursuant to a clear, accessible statutory provision (Civil Procedure Act §§ 10 & 110) that authorises courts to punish contempt. The law is precise about the conduct that constitutes contempt and the corresponding sanctions, thereby satisfying the requirement that any restriction on expression be prescribed by a clear and foreseeable legal norm. This legal basis negates the applicant’s claim that the fine is an arbitrary restriction on freedom of expression.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "finalStrength" : 0.85,
+    "edges" : [ {
+      "from" : "D4",
+      "to" : "D1",
+      "relation" : "support"
+    } ],
+    "depth" : 2,
+    "rationale" : "Clear statutory provision authorises contempt fines",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D5",
+    "side" : "government",
+    "text" : "The applicant’s conduct—directly insulting the judge—constitutes contempt of court, a recognised offence that undermines the authority and dignity of the judiciary. The sanction of a 500 HRK fine is the least restrictive measure available under the law, and it serves a legitimate aim of preserving respect for the judicial process. Therefore the fine is both necessary and proportionate within a democratic society.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.9,
+    "baseScore" : 0.9,
+    "finalStrength" : 0.9,
+    "edges" : [ {
+      "from" : "D5",
+      "to" : "D2",
+      "relation" : "support"
+    }, {
+      "from" : "D5",
+      "to" : "D3",
+      "relation" : "support"
+    } ],
+    "depth" : 2,
+    "rationale" : "Protection of judicial dignity is a legitimate aim",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D6",
+    "side" : "government",
+    "text" : "The court’s factual assessment of the applicant’s statements is supported by the written record of the appeal, where the applicant explicitly used insulting language toward the judge. The court’s interpretation is consistent with the statutory definition of contempt; hence the fine is based on an accurate factual determination, and the applicant’s challenge to the factual basis is unfounded.",
+    "category" : "truth_and_verification",
+    "strength" : 0.65,
+    "baseScore" : 0.65,
+    "finalStrength" : 0.547625,
+    "edges" : [ {
+      "from" : "D6",
+      "to" : "P5",
+      "relation" : "attack"
+    } ],
+    "depth" : 3,
+    "rationale" : "Record shows insulting language, factual basis sound",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P7",
+    "side" : "applicant",
+    "text" : "The applicant’s remarks were a legitimate critique of judicial conduct rather than a direct insult; the Court’s conclusion that they constituted contempt is a factual error, undermining the legitimacy of the interference and violating the requirement that any restriction be based on a correct factual basis.",
+    "category" : "truth_and_verification",
+    "strength" : 0.35,
+    "baseScore" : 0.35,
+    "finalStrength" : 0.15749999999999997,
+    "edges" : [ {
+      "from" : "P7",
+      "to" : "D6",
+      "relation" : "attack"
+    } ],
+    "depth" : 4,
+    "rationale" : "Factual assessment is supported by the written record; the court’s interpretation is consistent with the statutory definition of contempt.",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P8",
+    "side" : "applicant",
+    "text" : "Even if the statements were insulting, the sanction must be proportionate to the seriousness of the offence; a 500 HRK fine for a single expression of criticism is a disproportionate, punitive measure that exceeds the minimum necessary to safeguard judicial dignity, thereby breaching Article 10(2)’s proportionality requirement.",
+    "category" : "other",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "finalStrength" : 0.55,
+    "edges" : [ {
+      "from" : "P8",
+      "to" : "D5",
+      "relation" : "attack"
+    }, {
+      "from" : "P8",
+      "to" : "D3",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "The fine is the minimum permissible under the law; proportionality is satisfied by the statutory range of sanctions.",
+    "factor" : "necessity_overall",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P9",
+    "side" : "applicant",
+    "text" : "The applicant’s freedom of expression was infringed because the fine is a criminal‑like penalty imposed without any prior warning or possibility of a less restrictive remedy, constituting an unnecessary criminalisation of speech that the Court of Cassation has held violates Article 10.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "finalStrength" : 0.25,
+    "edges" : [ {
+      "from" : "P9",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "The fine is a civil sanction, not a criminal penalty; Article 10 protects against criminalisation, not civil sanctions.",
+    "factor" : "sanction",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D7",
+    "side" : "government",
+    "text" : "The Court’s finding that the applicant’s remarks amounted to contempt of court is fully supported by the statutory definition of contempt contained in the Civil Procedure Act, sections 10 and 110, which expressly lists insulting remarks toward a judge as contempt. The court’s factual assessment is therefore correct and the fine is based on a sound legal basis, negating the applicant’s claim that the interference lacks a proper factual foundation.",
+    "category" : "truth_and_verification",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "finalStrength" : 0.55,
+    "edges" : [ {
+      "from" : "D7",
+      "to" : "P5",
+      "relation" : "attack"
+    }, {
+      "from" : "D7",
+      "to" : "P7",
+      "relation" : "attack"
+    } ],
+    "depth" : 3,
+    "rationale" : "The statutory definition of contempt includes insulting remarks; the court’s factual assessment aligns with the law.",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D8",
+    "side" : "government",
+    "text" : "Even if the remarks were insulting, the sanction of 500 HRK is the least restrictive measure available under the law; the Civil Procedure Act provides a range of sanctions for contempt, and the court chose the minimum permissible fine. Consequently, the fine is proportionate to the conduct and satisfies the proportionality requirement of Article 10(2).",
+    "category" : "other",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "finalStrength" : 0.55,
+    "edges" : [ {
+      "from" : "D8",
+      "to" : "D3",
+      "relation" : "support"
+    }, {
+      "from" : "D8",
+      "to" : "D5",
+      "relation" : "support"
+    } ],
+    "depth" : 2,
+    "rationale" : "The law provides a range of sanctions; the court chose the minimum fine, satisfying proportionality.",
+    "factor" : "necessity_overall",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D9",
+    "side" : "government",
+    "text" : "The fine imposed is a civil sanction for a procedural offence, not a criminal penalty; Article 10 protects freedom of expression from arbitrary state interference, but a civil sanction for contempt, which is a recognised judicial offence, does not constitute an unlawful criminalisation of speech. Hence the sanction is lawful and does not breach Article 10.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "finalStrength" : 0.5,
+    "edges" : [ {
+      "from" : "D9",
+      "to" : "P9",
+      "relation" : "attack"
+    }, {
+      "from" : "D9",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "The sanction is civil, not criminal; Article 10 does not prohibit civil sanctions for contempt.",
+    "factor" : "sanction",
+    "secondFactor" : null,
+    "concession" : false
+  } ],
+  "pruned" : [ ]
+}

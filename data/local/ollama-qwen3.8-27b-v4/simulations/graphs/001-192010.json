@@ -1,0 +1,245 @@
+{
+  "caseId" : "001-192010",
+  "title" : "Wirtschafts-Trend Zeitschriften-Verlagsgesellschaft m.b.H. (no 3) v. Austria",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.972378497546875
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.95502625
+  } ],
+  "actualOutcome" : null,
+  "predictedOutcome" : "violation",
+  "violationStrength" : 0.972378497546875,
+  "noViolationStrength" : 0.95502625,
+  "arguments" : [ {
+    "id" : "P1",
+    "side" : "applicant",
+    "text" : "The domestic courts failed to account for the article’s explicit and repeated statement that 'no suspicion exists' against Mrs G., erroneously treating the ironic and contextualized reference to 'Bonnie and Clyde' as a direct factual allegation of criminal participation.",
+    "category" : "other",
+    "strength" : 0.45,
+    "baseScore" : 0.45,
+    "finalStrength" : 0.369,
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Domestic courts explicitly rejected the disclaimer argument, finding the allusion's inherent meaning outweighed the text.",
+    "factor" : "domestic_reasoning",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P2",
+    "side" : "applicant",
+    "text" : "The interference was disproportionate because the applicant faced a permanent injunction and a defamation judgment based on a subjective interpretation of a literary allusion, ignoring that the article was a factual report on a matter of significant public interest involving a Member of Parliament.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.65,
+    "baseScore" : 0.65,
+    "finalStrength" : 0.544375,
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Highlights the severity of the sanction (permanent injunction) and the public interest context, key for proportionality.",
+    "factor" : "sanction",
+    "secondFactor" : "public_interest",
+    "concession" : false
+  }, {
+    "id" : "P3",
+    "side" : "applicant",
+    "text" : "The domestic courts disregarded the context of the publication, including the ironic style, the accompanying photos, and the fact that Mrs G. had voluntarily given interviews, which collectively demonstrated that the 'Bonnie and Clyde' reference was a humorous description of a couple on the run rather than a defamatory accusation.",
+    "category" : "content_and_form",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "finalStrength" : 0.45100000000000007,
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Argues for context-based interpretation (irony, voluntary interviews) which domestic courts dismissed as insufficient.",
+    "factor" : "tone_and_form",
+    "secondFactor" : "prior_conduct",
+    "concession" : false
+  }, {
+    "id" : "D1",
+    "side" : "government",
+    "text" : "The interference was prescribed by law and pursued the legitimate aim of protecting the reputation and rights of others, as the domestic courts clearly identified that the use of the 'Bonnie and Clyde' allusion, which evokes violent crime, created an inherent statement of criminal participation that defamed Mrs G.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.10499999999999998,
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Establishes the legal basis and legitimate aim, which are generally accepted in such cases.",
+    "factor" : "legitimate_aim",
+    "secondFactor" : "legal_basis",
+    "concession" : false
+  }, {
+    "id" : "D2",
+    "side" : "government",
+    "text" : "The domestic courts did not err in disregarding the applicant's context arguments, as the allusion to 'Bonnie and Clyde' objectively associates the subject with a history of bank robbery and murder, a defamatory implication that persists regardless of the article's ironic style or the explicit disclaimer that no suspicion existed against Mrs G.",
+    "category" : "truth_and_verification",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.18,
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "P1",
+      "relation" : "attack"
+    }, {
+      "from" : "D2",
+      "to" : "P3",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Directly rebuts the context/irony arguments by asserting the objective defamatory meaning of the allusion.",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : "tone_and_form",
+    "concession" : false
+  }, {
+    "id" : "D3",
+    "side" : "government",
+    "text" : "The interference was necessary in a democratic society because the public interest in reporting on a criminal case does not justify the publication of the private partner's image in connection with a reference to violent criminals, and the domestic courts reasonably concluded that Mrs G.'s right to private life outweighed the applicant's freedom of expression in this specific context.",
+    "category" : "other",
+    "strength" : 0.65,
+    "baseScore" : 0.65,
+    "finalStrength" : 0.16249999999999998,
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "P2",
+      "relation" : "attack"
+    }, {
+      "from" : "D3",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Balances the competing interests, arguing the private individual's right to privacy outweighs press freedom here.",
+    "factor" : "competing_interest",
+    "secondFactor" : "target_status",
+    "concession" : false
+  }, {
+    "id" : "P4",
+    "side" : "applicant",
+    "text" : "The Supreme Court's reasoning is internally contradictory and lacks sufficient justification, as it explicitly found that Mrs G.'s involvement in preparing the escape gave the publication of her picture principal informative value, yet it still held that the specific 'Bonnie and Clyde' reference violated her legitimate interests, thereby failing to provide a coherent or foreseeable basis for the interference.",
+    "category" : "other",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "finalStrength" : 0.85,
+    "edges" : [ {
+      "from" : "P4",
+      "to" : "D1",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Internal contradiction in domestic reasoning undermines the requirement of sufficient justification and foreseeability.",
+    "factor" : "domestic_reasoning",
+    "secondFactor" : "legal_basis",
+    "concession" : false
+  }, {
+    "id" : "P5",
+    "side" : "applicant",
+    "text" : "The domestic courts failed to recognize that Mrs G.'s status as a cohabitee who actively prepared the flight and voluntarily gave media interviews placed her within the sphere of public interest, meaning her participation in the events of the escape was a matter of public concern that justified the journalistic portrayal of the couple's joint actions.",
+    "category" : "public_interest",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "finalStrength" : 0.75,
+    "edges" : [ {
+      "from" : "P5",
+      "to" : "D3",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Voluntary media engagement and active role in public events place the subject within the public interest sphere.",
+    "factor" : "public_interest",
+    "secondFactor" : "prior_conduct",
+    "concession" : false
+  }, {
+    "id" : "P6",
+    "side" : "applicant",
+    "text" : "The interference was not foreseeable because the domestic courts' interpretation of the 'Bonnie and Clyde' allusion as a direct allegation of criminal participation is a subjective and idiosyncratic reading that does not reflect the average reader's understanding of a clearly ironic literary reference in the context of a factual news report, rendering the interference arbitrary.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.7,
+    "edges" : [ {
+      "from" : "P6",
+      "to" : "D2",
+      "relation" : "attack"
+    } ],
+    "depth" : 3,
+    "rationale" : "Subjective interpretation of a literary allusion as a factual allegation renders the restriction arbitrary and unforeseeable.",
+    "factor" : "legal_basis",
+    "secondFactor" : "fact_or_opinion",
+    "concession" : false
+  }, {
+    "id" : "P7",
+    "side" : "applicant",
+    "text" : "The severity of the sanctions, comprising a permanent injunction prohibiting the publication of Mrs G.'s picture in connection with any reference to criminal offences and an order to publish the judgment, imposed a chilling effect on the applicant's editorial freedom that was not justified by the marginal nature of the literary allusion.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.65,
+    "baseScore" : 0.65,
+    "finalStrength" : 0.65,
+    "edges" : [ {
+      "from" : "P7",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "The permanent injunction and publication order are severe measures that restrict editorial freedom beyond the specific defamatory statement.",
+    "factor" : "sanction",
+    "secondFactor" : "alternatives",
+    "concession" : false
+  }, {
+    "id" : "D4",
+    "side" : "government",
+    "text" : "The applicant's claim of an internal contradiction is unfounded, as the Supreme Court correctly distinguished between the general informative value of reporting on the escape and the specific defamatory implication of associating Mrs G. with a violent criminal, thereby providing a coherent and legally sound distinction that justifies the targeted injunction.",
+    "category" : "other",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.7,
+    "edges" : [ {
+      "from" : "D4",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "The Supreme Court's distinction between general reporting value and specific defamatory implication is a coherent legal basis for the restriction.",
+    "factor" : "domestic_reasoning",
+    "secondFactor" : "legal_basis",
+    "concession" : false
+  }, {
+    "id" : "D5",
+    "side" : "government",
+    "text" : "The applicant's assertion of a chilling effect is unjustified because the injunction is narrowly tailored to prohibit the specific defamatory link between Mrs G. and violent crime, preserving the applicant's ability to report on the factual aspects of the case and the public interest in the criminal proceedings without infringing on Mrs G.'s reputation.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "D5",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "The injunction is narrowly tailored to the specific defamatory link, preserving the applicant's ability to report on other factual aspects.",
+    "factor" : "alternatives",
+    "secondFactor" : "sanction",
+    "concession" : false
+  } ],
+  "pruned" : [ ]
+}

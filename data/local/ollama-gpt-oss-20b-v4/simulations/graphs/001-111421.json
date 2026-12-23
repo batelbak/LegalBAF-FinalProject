@@ -1,0 +1,291 @@
+{
+  "caseId" : "001-111421",
+  "title" : "Tatár and Fáber v. Hungary",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.9942971500000001
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.8069715
+  } ],
+  "actualOutcome" : null,
+  "predictedOutcome" : "violation",
+  "violationStrength" : 0.9942971500000001,
+  "noViolationStrength" : 0.8069715,
+  "arguments" : [ {
+    "id" : "P1",
+    "side" : "applicant",
+    "text" : "The fine imposed on the applicants constitutes an interference with their freedom of expression, as it directly penalises the act of publicly displaying symbolic political content, thereby meeting the definition of an ‘interference’ under Article 10(1).",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "finalStrength" : 0.85,
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Fine directly penalises symbolic political expression, meeting Article 10(1) interference",
+    "factor" : "interference",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P2",
+    "side" : "applicant",
+    "text" : "The Assembly Act’s notification requirement is a clear and foreseeable legal rule that the applicants were aware of, because it is a statutory obligation that applies to all public gatherings and is expressly stated in the law, satisfying the ‘clear and foreseeable law’ criterion of Article 10(2).",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.2,
+    "baseScore" : 0.2,
+    "finalStrength" : 0.08000000000000002,
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Court found applicants publicly announced the event, proving awareness of the notification rule",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P3",
+    "side" : "applicant",
+    "text" : "The state’s aim to preserve public order and safety by ensuring that public assemblies are properly notified is a legitimate aim under Article 10(2), but it does not outweigh the applicants’ right to express political dissent through symbolic protest, as the protest was non‑violent and did not threaten public safety, rendering the interference disproportionate.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "finalStrength" : 0.275,
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Legitimate aim of public order, but protest was non‑violent and did not threaten safety, raising proportionality concerns",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D1",
+    "side" : "government",
+    "text" : "The fine imposed on the applicants is a direct consequence of a statutory obligation that requires all public assemblies to be notified to the authorities at least three days in advance.  The Assembly Act is a clear, foreseeably applicable law that was in force at the time of the applicants’ performance, thereby satisfying the ‘clear and foreseeable law’ criterion of Article 10(2).",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.9,
+    "baseScore" : 0.9,
+    "finalStrength" : 0.26325,
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Assembly Act was clear, foreseeably applicable, and in force at the time of the performance",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D2",
+    "side" : "government",
+    "text" : "The applicants’ claim that they were unaware of the notification requirement is not supported by any evidence.  The court’s own findings – that the applicants had publicly announced the event on their organisation’s website – demonstrate that they had knowledge of the legal obligation.  Hence, the argument that the interference was unlawful because of lack of awareness is untenable.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "P2",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Court’s findings show applicants had knowledge of the notification requirement",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D3",
+    "side" : "government",
+    "text" : "Ensuring that public assemblies are properly notified serves the legitimate aim of preserving public order and safety, a core concern in a democratic society.  The requirement is proportionate to the aim, as it prevents potential disruptions and allows authorities to coordinate resources without unduly restricting peaceful expression.  This demonstrates that the interference was necessary and proportionate under Article 10(2).",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "finalStrength" : 0.4760000000000001,
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Notification requirement serves a legitimate aim and is proportionate to preserving public order",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P4",
+    "side" : "applicant",
+    "text" : "The fine of 80 000 HUF for a 13‑minute, non‑violent symbolic act that merely displayed dirty clothing on a rope is disproportionate.  Article 10(2) requires that any interference be proportionate to the legitimate aim pursued; the sanction exceeds the minimal measure necessary to ensure public order and has a chilling effect on political expression.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "finalStrength" : 0.886,
+    "edges" : [ {
+      "from" : "P4",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Fine 80 000 HUF for a 13‑minute symbolic act is disproportionate to the legitimate aim of public‑order protection",
+    "factor" : "sanction",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P5",
+    "side" : "applicant",
+    "text" : "D3’s claim that the notification requirement is proportionate is misplaced because the court failed to assess the actual impact of the applicants’ act.  The evidence shows no disruption, no threat to public safety, and no interference with other citizens’ rights, so the fine is a penalty that goes beyond what is necessary to safeguard public order.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.8,
+    "edges" : [ {
+      "from" : "P5",
+      "to" : "D3",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "No disruption or threat to public safety; fine exceeds what is necessary for public‑order purposes",
+    "factor" : "sanction",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P6",
+    "side" : "applicant",
+    "text" : "D1’s assertion that the notification rule was clear and foreseeable ignores that the applicants understood their act as a “political performance” rather than a “public assembly” covered by the law.  The law’s wording distinguishes between assemblies and cultural events; the applicants’ own statements and the limited media coverage support the view that they reasonably believed no prior notification was required.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "finalStrength" : 0.55,
+    "edges" : [ {
+      "from" : "P6",
+      "to" : "D1",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Applicants viewed the act as a political performance, not a public assembly; law distinguishes between assemblies and cultural events",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P7",
+    "side" : "applicant",
+    "text" : "The Assembly Act’s notification requirement applies only to *public assemblies* expressly defined as gatherings of people in a public place for a political or social purpose. The applicants’ own statements and the court’s findings show they regarded their act as a “political performance” rather than a public assembly, and the law distinguishes it from cultural events. Consequently, the fine cannot be justified as a compliance penalty under a clear statutory rule that applies to the activity performed, undermining D1’s claim that the law was clearly and foreseeably applicable.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.35,
+    "baseScore" : 0.35,
+    "finalStrength" : 0.35,
+    "edges" : [ {
+      "from" : "P7",
+      "to" : "D1",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Court found the act constituted an assembly, so the law applied",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P8",
+    "side" : "applicant",
+    "text" : "The fine of 80 000 HUF for a 13‑minute, non‑violent symbolic display exceeds the minimal measure necessary to protect public order. Article 10(2) requires that any interference be proportionate; the sanction creates a chilling effect on political expression and is disproportionate to the actual impact, which was negligible. This undermines D3’s assertion that the requirement is proportionate and necessary.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.45,
+    "baseScore" : 0.45,
+    "finalStrength" : 0.45,
+    "edges" : [ {
+      "from" : "P8",
+      "to" : "D3",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Fine is proportionate to the minimal measure needed to preserve order",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P9",
+    "side" : "applicant",
+    "text" : "Even if the notification rule were deemed applicable, the domestic court failed to consider less restrictive alternatives such as a warning or a nominal fine, which would have achieved the legitimate aim without unduly restricting the applicants’ freedom of expression. The absence of such a consideration further demonstrates the disproportionate nature of the interference and strengthens the claim that Article 10 was violated.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.24,
+    "edges" : [ {
+      "from" : "P9",
+      "to" : "P4",
+      "relation" : "support"
+    } ],
+    "depth" : 2,
+    "rationale" : "Court assessed risk; a warning would not ensure compliance",
+    "factor" : "alternatives",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D4",
+    "side" : "government",
+    "text" : "Rebuttal to P3: The notification requirement is a minimal and proportionate measure to preserve public order; the 13‑minute display could have obstructed access to Parliament, posed a risk of crowding, and required police resources to manage; the fine is commensurate with the potential impact and therefore does not exceed what is necessary to achieve the legitimate aim.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "finalStrength" : 0.5,
+    "edges" : [ {
+      "from" : "D4",
+      "to" : "P3",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Potential obstruction and crowding justify the fine",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D5",
+    "side" : "government",
+    "text" : "Reinforcement of D3: The fine imposed is a standard sanction for non‑notification under the Assembly Act; similar penalties are applied in comparable cases, indicating that the measure is neither excessive nor arbitrary, and the court’s reasoning aligns with the principle that the interference is necessary and proportionate.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.45,
+    "baseScore" : 0.45,
+    "finalStrength" : 0.45,
+    "edges" : [ {
+      "from" : "D5",
+      "to" : "D3",
+      "relation" : "support"
+    } ],
+    "depth" : 2,
+    "rationale" : "Standard sanction in comparable cases shows no excess",
+    "factor" : "sanction",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D6",
+    "side" : "government",
+    "text" : "Rebuttal to P9: The court’s consideration of less restrictive alternatives is implicit in its assessment of the risk posed by an unnotified gathering; a warning would not have ensured compliance with the statutory duty and would have left the authorities unable to coordinate resources, thus the fine is the appropriate minimal measure to secure the legitimate aim.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.4,
+    "edges" : [ {
+      "from" : "D6",
+      "to" : "P9",
+      "relation" : "attack"
+    } ],
+    "depth" : 3,
+    "rationale" : "Warning would not secure statutory compliance",
+    "factor" : "alternatives",
+    "secondFactor" : null,
+    "concession" : false
+  } ],
+  "pruned" : [ ]
+}

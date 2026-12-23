@@ -1,0 +1,938 @@
+{
+  "caseId" : "001-234265",
+  "title" : "Boronyák v. Hungary",
+  "rounds" : 3,
+  "maxArguments" : 3,
+  "events" : [ {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P1",
+    "text" : "The interference with the applicant's right to freedom of expression was not prescribed by law within the meaning of Article 10 § 2, as the contractual penalty clause did not provide the necessary clarity and foreseeability required for a legitimate restriction on fundamental rights.",
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "V",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P2",
+    "text" : "The sanction imposed on the applicant was disproportionate to the legitimate aim pursued, given the significant chilling effect that a HUF 10,000,000 penalty would have on the willingness of private individuals to disclose information of clear public interest regarding the use of state funds.",
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "V",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P3",
+    "text" : "The applicant was acting in the public interest by disclosing information concerning the production costs and financial arrangements of a television series co-produced with state funds, which constitutes a matter of legitimate public debate.",
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "V",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D1",
+    "text" : "The interference was prescribed by law, as the penalty arose from a valid civil contract freely concluded by the applicant, whose terms were clear and foreseeable at the time of signing.",
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "NV",
+      "relation" : "support"
+    }, {
+      "from" : "D1",
+      "to" : "P1",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D2",
+    "text" : "The restriction pursued the legitimate aim of protecting the rights and reputation of others, specifically the production company's vital business interest in maintaining confidentiality regarding its financial and operational data.",
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "NV",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D3",
+    "text" : "The interference was necessary in a democratic society because the applicant voluntarily assumed a strict contractual obligation of confidentiality, and the domestic courts correctly prioritized the protection of contractual business secrets over the disclosure of information that was not formally designated as public interest by the competent authorities.",
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "NV",
+      "relation" : "support"
+    }, {
+      "from" : "D3",
+      "to" : "P3",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "P1",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.2,
+    "baseScore" : 0.2,
+    "rationale" : "Contractual penalties are generally considered 'prescribed by law' if clear; the clause was specific and foreseeable.",
+    "strengths" : {
+      "V" : 0.6,
+      "NV" : 0.5,
+      "P1" : 0.2
+    },
+    "violationStrength" : 0.6,
+    "noViolationStrength" : 0.5,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "P2",
+    "category" : "severity_of_sanction",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "rationale" : "The penalty (EUR 26,000) is high relative to the fee (EUR 70/episode), creating a significant chilling effect on public interest disclosure.",
+    "strengths" : {
+      "V" : 0.94,
+      "NV" : 0.5,
+      "P1" : 0.2,
+      "P2" : 0.85
+    },
+    "violationStrength" : 0.94,
+    "noViolationStrength" : 0.5,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "P3",
+    "category" : "public_interest",
+    "strength" : 0.9,
+    "baseScore" : 0.9,
+    "rationale" : "Disclosure of state-funded media costs is a classic matter of public interest, strengthening the applicant's position under Article 10.",
+    "strengths" : {
+      "V" : 0.994,
+      "NV" : 0.5,
+      "P1" : 0.2,
+      "P2" : 0.85,
+      "P3" : 0.9
+    },
+    "violationStrength" : 0.994,
+    "noViolationStrength" : 0.5,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "D1",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "rationale" : "The contract was freely concluded with clear terms, satisfying the 'prescribed by law' requirement for contractual restrictions.",
+    "strengths" : {
+      "V" : 0.99295,
+      "NV" : 0.85,
+      "P1" : 0.060000000000000026,
+      "P2" : 0.85,
+      "P3" : 0.9,
+      "D1" : 0.7
+    },
+    "violationStrength" : 0.99295,
+    "noViolationStrength" : 0.85,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "D2",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "rationale" : "Protecting business secrets is a legitimate aim, but its weight is diminished when the information concerns public funds.",
+    "strengths" : {
+      "V" : 0.99295,
+      "NV" : 0.925,
+      "P1" : 0.060000000000000026,
+      "P2" : 0.85,
+      "P3" : 0.9,
+      "D1" : 0.7,
+      "D2" : 0.5
+    },
+    "violationStrength" : 0.99295,
+    "noViolationStrength" : 0.925,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "D3",
+    "category" : "other",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "rationale" : "The argument fails because the domestic courts' reasoning ignored the public interest nature of the state-funded content.",
+    "strengths" : {
+      "V" : 0.9739149999999999,
+      "NV" : 0.9475,
+      "P1" : 0.060000000000000026,
+      "P2" : 0.85,
+      "P3" : 0.63,
+      "D1" : 0.7,
+      "D2" : 0.5,
+      "D3" : 0.3
+    },
+    "violationStrength" : 0.9739149999999999,
+    "noViolationStrength" : 0.9475,
+    "leading" : "violation"
+  }, {
+    "type" : "link",
+    "round" : 2,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P2",
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "D2",
+      "relation" : "attack"
+    } ],
+    "strengths" : {
+      "V" : 0.9739149999999999,
+      "NV" : 0.902875,
+      "P1" : 0.060000000000000026,
+      "P2" : 0.85,
+      "P3" : 0.63,
+      "D1" : 0.7,
+      "D2" : 0.07500000000000001,
+      "D3" : 0.3
+    },
+    "violationStrength" : 0.9739149999999999,
+    "noViolationStrength" : 0.902875,
+    "leading" : "violation"
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D4",
+    "text" : "The applicant’s disclosure was not protected under Article 10 as he was not acting as a journalist or media outlet but merely as a private individual who had voluntarily agreed to keep specific business information confidential, thereby lacking the special status and public-interest mandate that typically justifies such disclosures.",
+    "edges" : [ {
+      "from" : "D4",
+      "to" : "P3",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D5",
+    "text" : "The domestic courts provided relevant and sufficient reasons for their decision, correctly identifying that the applicant, as a private party, was not managing public funds and therefore could not invoke the statutory right to access public-interest information to override his contractual confidentiality obligations.",
+    "edges" : [ {
+      "from" : "D5",
+      "to" : "P1",
+      "relation" : "attack"
+    }, {
+      "from" : "D5",
+      "to" : "NV",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D6",
+    "text" : "The interference did not have a chilling effect on freedom of expression because the applicant, having freely chosen to contract for the role and the specific penalty, assumed the risk of the sanction, and the penalty served to uphold the principle of contractual certainty which is essential for the functioning of the media production industry.",
+    "edges" : [ {
+      "from" : "D6",
+      "to" : "P2",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "D4",
+    "category" : "other",
+    "strength" : 0.2,
+    "baseScore" : 0.2,
+    "rationale" : "The Court protects private individuals disclosing public interest information; lack of journalist status is not decisive.",
+    "strengths" : {
+      "V" : 0.965032,
+      "NV" : 0.902875,
+      "P1" : 0.060000000000000026,
+      "P2" : 0.85,
+      "P3" : 0.504,
+      "D1" : 0.7,
+      "D2" : 0.07500000000000001,
+      "D3" : 0.3,
+      "D4" : 0.2
+    },
+    "violationStrength" : 0.965032,
+    "noViolationStrength" : 0.902875,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "D5",
+    "category" : "other",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "rationale" : "Domestic courts failed to balance the public interest in state fund usage against contractual confidentiality.",
+    "strengths" : {
+      "V" : 0.9643624000000001,
+      "NV" : 0.9320125,
+      "P1" : 0.04199999999999998,
+      "P2" : 0.85,
+      "P3" : 0.504,
+      "D1" : 0.7,
+      "D2" : 0.07500000000000001,
+      "D3" : 0.3,
+      "D4" : 0.2,
+      "D5" : 0.3
+    },
+    "violationStrength" : 0.9643624000000001,
+    "noViolationStrength" : 0.9320125,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "D6",
+    "category" : "severity_of_sanction",
+    "strength" : 0.25,
+    "baseScore" : 0.25,
+    "rationale" : "Contractual certainty does not justify a penalty that chills the disclosure of public interest information.",
+    "strengths" : {
+      "V" : 0.9138758,
+      "NV" : 0.939821875,
+      "P1" : 0.04199999999999998,
+      "P2" : 0.6375,
+      "P3" : 0.504,
+      "D1" : 0.7,
+      "D2" : 0.18125000000000002,
+      "D3" : 0.3,
+      "D4" : 0.2,
+      "D5" : 0.3,
+      "D6" : 0.25
+    },
+    "violationStrength" : 0.9138758,
+    "noViolationStrength" : 0.939821875,
+    "leading" : "no_violation"
+  }, {
+    "type" : "verdict",
+    "violationStrength" : 0.9138758,
+    "noViolationStrength" : 0.939821875,
+    "strengths" : {
+      "V" : 0.9138758,
+      "NV" : 0.939821875,
+      "P1" : 0.04199999999999998,
+      "P2" : 0.6375,
+      "P3" : 0.504,
+      "D1" : 0.7,
+      "D2" : 0.18125000000000002,
+      "D3" : 0.3,
+      "D4" : 0.2,
+      "D5" : 0.3,
+      "D6" : 0.25
+    },
+    "predicted" : "no_violation",
+    "actual" : null,
+    "semantics" : "DF-QuAD",
+    "alternatives" : {
+      "df-quad" : {
+        "name" : "DF-QuAD",
+        "violationStrength" : 0.9138758,
+        "noViolationStrength" : 0.939821875,
+        "leading" : "no_violation"
+      },
+      "quad" : {
+        "name" : "QuAD",
+        "violationStrength" : 0.9138758,
+        "noViolationStrength" : 0.939821875,
+        "leading" : "no_violation"
+      },
+      "euler" : {
+        "name" : "Euler-based",
+        "violationStrength" : 0.8158763395784319,
+        "noViolationStrength" : 0.7969296974178544,
+        "leading" : "violation"
+      }
+    }
+  } ],
+  "transcript" : [ {
+    "round" : 1,
+    "argumentId" : "P1",
+    "side" : "applicant",
+    "text" : "The interference with the applicant's right to freedom of expression was not prescribed by law within the meaning of Article 10 § 2, as the contractual penalty clause did not provide the necessary clarity and foreseeability required for a legitimate restriction on fundamental rights.",
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "P2",
+    "side" : "applicant",
+    "text" : "The sanction imposed on the applicant was disproportionate to the legitimate aim pursued, given the significant chilling effect that a HUF 10,000,000 penalty would have on the willingness of private individuals to disclose information of clear public interest regarding the use of state funds.",
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "P3",
+    "side" : "applicant",
+    "text" : "The applicant was acting in the public interest by disclosing information concerning the production costs and financial arrangements of a television series co-produced with state funds, which constitutes a matter of legitimate public debate.",
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "D1",
+    "side" : "government",
+    "text" : "The interference was prescribed by law, as the penalty arose from a valid civil contract freely concluded by the applicant, whose terms were clear and foreseeable at the time of signing.",
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "NV",
+      "relation" : "support"
+    }, {
+      "from" : "D1",
+      "to" : "P1",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "D2",
+    "side" : "government",
+    "text" : "The restriction pursued the legitimate aim of protecting the rights and reputation of others, specifically the production company's vital business interest in maintaining confidentiality regarding its financial and operational data.",
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "D3",
+    "side" : "government",
+    "text" : "The interference was necessary in a democratic society because the applicant voluntarily assumed a strict contractual obligation of confidentiality, and the domestic courts correctly prioritized the protection of contractual business secrets over the disclosure of information that was not formally designated as public interest by the competent authorities.",
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "NV",
+      "relation" : "support"
+    }, {
+      "from" : "D3",
+      "to" : "P3",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "P2",
+    "side" : "applicant",
+    "text" : "The sanction imposed on the applicant was disproportionate to the legitimate aim pursued, given the significant chilling effect that a HUF 10,000,000 penalty would have on the willingness of private individuals to disclose information of clear public interest regarding the use of state funds.",
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "D2",
+      "relation" : "attack"
+    } ],
+    "reuse" : true,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "D4",
+    "side" : "government",
+    "text" : "The applicant’s disclosure was not protected under Article 10 as he was not acting as a journalist or media outlet but merely as a private individual who had voluntarily agreed to keep specific business information confidential, thereby lacking the special status and public-interest mandate that typically justifies such disclosures.",
+    "edges" : [ {
+      "from" : "D4",
+      "to" : "P3",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "D5",
+    "side" : "government",
+    "text" : "The domestic courts provided relevant and sufficient reasons for their decision, correctly identifying that the applicant, as a private party, was not managing public funds and therefore could not invoke the statutory right to access public-interest information to override his contractual confidentiality obligations.",
+    "edges" : [ {
+      "from" : "D5",
+      "to" : "P1",
+      "relation" : "attack"
+    }, {
+      "from" : "D5",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "D6",
+    "side" : "government",
+    "text" : "The interference did not have a chilling effect on freedom of expression because the applicant, having freely chosen to contract for the role and the specific penalty, assumed the risk of the sanction, and the penalty served to uphold the principle of contractual certainty which is essential for the functioning of the media production industry.",
+    "edges" : [ {
+      "from" : "D6",
+      "to" : "P2",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  } ],
+  "timeline" : [ {
+    "round" : 1,
+    "arguments" : 6,
+    "violationStrength" : 0.9739149999999999,
+    "noViolationStrength" : 0.9475,
+    "leading" : "violation"
+  }, {
+    "round" : 2,
+    "arguments" : 9,
+    "violationStrength" : 0.9138758,
+    "noViolationStrength" : 0.939821875,
+    "leading" : "no_violation"
+  }, {
+    "round" : 3,
+    "arguments" : 9,
+    "violationStrength" : 0.9138758,
+    "noViolationStrength" : 0.939821875,
+    "leading" : "no_violation"
+  } ],
+  "assessment" : [ {
+    "argument" : {
+      "id" : "P1",
+      "side" : "applicant",
+      "text" : "The interference with the applicant's right to freedom of expression was not prescribed by law within the meaning of Article 10 § 2, as the contractual penalty clause did not provide the necessary clarity and foreseeability required for a legitimate restriction on fundamental rights."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.2,
+    "rationale" : "Contractual penalties are generally considered 'prescribed by law' if clear; the clause was specific and foreseeable.",
+    "duplicateOf" : null,
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P2",
+      "side" : "applicant",
+      "text" : "The sanction imposed on the applicant was disproportionate to the legitimate aim pursued, given the significant chilling effect that a HUF 10,000,000 penalty would have on the willingness of private individuals to disclose information of clear public interest regarding the use of state funds."
+    },
+    "category" : "SEVERITY_OF_SANCTION",
+    "strength" : 0.85,
+    "rationale" : "The penalty (EUR 26,000) is high relative to the fee (EUR 70/episode), creating a significant chilling effect on public interest disclosure.",
+    "duplicateOf" : null,
+    "factor" : "sanction",
+    "secondFactor" : "public_interest",
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P3",
+      "side" : "applicant",
+      "text" : "The applicant was acting in the public interest by disclosing information concerning the production costs and financial arrangements of a television series co-produced with state funds, which constitutes a matter of legitimate public debate."
+    },
+    "category" : "PUBLIC_INTEREST",
+    "strength" : 0.9,
+    "rationale" : "Disclosure of state-funded media costs is a classic matter of public interest, strengthening the applicant's position under Article 10.",
+    "duplicateOf" : null,
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D1",
+      "side" : "government",
+      "text" : "The interference was prescribed by law, as the penalty arose from a valid civil contract freely concluded by the applicant, whose terms were clear and foreseeable at the time of signing."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.7,
+    "rationale" : "The contract was freely concluded with clear terms, satisfying the 'prescribed by law' requirement for contractual restrictions.",
+    "duplicateOf" : null,
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D2",
+      "side" : "government",
+      "text" : "The restriction pursued the legitimate aim of protecting the rights and reputation of others, specifically the production company's vital business interest in maintaining confidentiality regarding its financial and operational data."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.5,
+    "rationale" : "Protecting business secrets is a legitimate aim, but its weight is diminished when the information concerns public funds.",
+    "duplicateOf" : null,
+    "factor" : "legitimate_aim",
+    "secondFactor" : "competing_interest",
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D3",
+      "side" : "government",
+      "text" : "The interference was necessary in a democratic society because the applicant voluntarily assumed a strict contractual obligation of confidentiality, and the domestic courts correctly prioritized the protection of contractual business secrets over the disclosure of information that was not formally designated as public interest by the competent authorities."
+    },
+    "category" : "OTHER",
+    "strength" : 0.3,
+    "rationale" : "The argument fails because the domestic courts' reasoning ignored the public interest nature of the state-funded content.",
+    "duplicateOf" : null,
+    "factor" : "domestic_reasoning",
+    "secondFactor" : "necessity_overall",
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D4",
+      "side" : "government",
+      "text" : "The applicant’s disclosure was not protected under Article 10 as he was not acting as a journalist or media outlet but merely as a private individual who had voluntarily agreed to keep specific business information confidential, thereby lacking the special status and public-interest mandate that typically justifies such disclosures."
+    },
+    "category" : "OTHER",
+    "strength" : 0.2,
+    "rationale" : "The Court protects private individuals disclosing public interest information; lack of journalist status is not decisive.",
+    "duplicateOf" : null,
+    "factor" : "speaker_role",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D5",
+      "side" : "government",
+      "text" : "The domestic courts provided relevant and sufficient reasons for their decision, correctly identifying that the applicant, as a private party, was not managing public funds and therefore could not invoke the statutory right to access public-interest information to override his contractual confidentiality obligations."
+    },
+    "category" : "OTHER",
+    "strength" : 0.3,
+    "rationale" : "Domestic courts failed to balance the public interest in state fund usage against contractual confidentiality.",
+    "duplicateOf" : null,
+    "factor" : "domestic_reasoning",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D6",
+      "side" : "government",
+      "text" : "The interference did not have a chilling effect on freedom of expression because the applicant, having freely chosen to contract for the role and the specific penalty, assumed the risk of the sanction, and the penalty served to uphold the principle of contractual certainty which is essential for the functioning of the media production industry."
+    },
+    "category" : "SEVERITY_OF_SANCTION",
+    "strength" : 0.25,
+    "rationale" : "Contractual certainty does not justify a penalty that chills the disclosure of public interest information.",
+    "duplicateOf" : null,
+    "factor" : "sanction",
+    "secondFactor" : null,
+    "concession" : false
+  } ],
+  "pruned" : { },
+  "violationStrength" : 0.9138758,
+  "noViolationStrength" : 0.939821875,
+  "strengths" : {
+    "V" : 0.9138758,
+    "NV" : 0.939821875,
+    "P1" : 0.04199999999999998,
+    "P2" : 0.6375,
+    "P3" : 0.504,
+    "D1" : 0.7,
+    "D2" : 0.18125000000000002,
+    "D3" : 0.3,
+    "D4" : 0.2,
+    "D5" : 0.3,
+    "D6" : 0.25
+  },
+  "predicted" : "no_violation",
+  "actual" : null,
+  "semantics" : "DF-QuAD",
+  "alternatives" : {
+    "df-quad" : {
+      "name" : "DF-QuAD",
+      "violationStrength" : 0.9138758,
+      "noViolationStrength" : 0.939821875,
+      "leading" : "no_violation"
+    },
+    "quad" : {
+      "name" : "QuAD",
+      "violationStrength" : 0.9138758,
+      "noViolationStrength" : 0.939821875,
+      "leading" : "no_violation"
+    },
+    "euler" : {
+      "name" : "Euler-based",
+      "violationStrength" : 0.8158763395784319,
+      "noViolationStrength" : 0.7969296974178544,
+      "leading" : "violation"
+    }
+  },
+  "comparison" : {
+    "actual" : null,
+    "simulated" : {
+      "predicted" : "no_violation",
+      "violationStrength" : 0.9138758,
+      "noViolationStrength" : 0.939821875,
+      "margin" : -0.025946075000000013,
+      "arguments" : {
+        "applicant" : 3,
+        "government" : 6
+      },
+      "attacks" : 6,
+      "supports" : 7,
+      "maxDepth" : 2,
+      "multiTarget" : 4,
+      "baseScoreByCategory" : {
+        "applicant" : {
+          "lawfulness_and_aim" : 0.2,
+          "public_interest" : 0.9,
+          "severity_of_sanction" : 0.85
+        },
+        "government" : {
+          "lawfulness_and_aim" : 1.2,
+          "other" : 0.8,
+          "severity_of_sanction" : 0.25
+        }
+      }
+    },
+    "recorded" : {
+      "predicted" : "violation",
+      "violationStrength" : 0.999325,
+      "noViolationStrength" : 0.462175,
+      "margin" : 0.53715,
+      "arguments" : {
+        "applicant" : 5,
+        "government" : 4
+      },
+      "attacks" : 5,
+      "supports" : 9,
+      "maxDepth" : 1,
+      "multiTarget" : 5,
+      "baseScoreByCategory" : {
+        "applicant" : {
+          "other" : 1.25,
+          "public_interest" : 0.7,
+          "severity_of_sanction" : 0.8,
+          "truth_and_verification" : 0.75
+        },
+        "government" : {
+          "lawfulness_and_aim" : 1.55,
+          "severity_of_sanction" : 0.3
+        }
+      }
+    },
+    "simulatedMatchesActual" : false,
+    "simulatedMatchesRecorded" : false,
+    "leaderChangedInRounds" : [ 2 ],
+    "settledFromRound" : 2
+  },
+  "graph" : {
+    "caseId" : "001-234265",
+    "title" : "Boronyák v. Hungary",
+    "decisions" : [ {
+      "id" : "V",
+      "text" : "There has been a violation of Article 10 of the Convention.",
+      "outcome" : "violation",
+      "strength" : 0.9138758
+    }, {
+      "id" : "NV",
+      "text" : "There has been no violation of Article 10 of the Convention.",
+      "outcome" : "no_violation",
+      "strength" : 0.939821875
+    } ],
+    "actualOutcome" : null,
+    "predictedOutcome" : "no_violation",
+    "violationStrength" : 0.9138758,
+    "noViolationStrength" : 0.939821875,
+    "arguments" : [ {
+      "id" : "P1",
+      "side" : "applicant",
+      "text" : "The interference with the applicant's right to freedom of expression was not prescribed by law within the meaning of Article 10 § 2, as the contractual penalty clause did not provide the necessary clarity and foreseeability required for a legitimate restriction on fundamental rights.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.2,
+      "baseScore" : 0.2,
+      "finalStrength" : 0.04199999999999998,
+      "edges" : [ {
+        "from" : "P1",
+        "to" : "V",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "Contractual penalties are generally considered 'prescribed by law' if clear; the clause was specific and foreseeable.",
+      "factor" : "legal_basis",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "P2",
+      "side" : "applicant",
+      "text" : "The sanction imposed on the applicant was disproportionate to the legitimate aim pursued, given the significant chilling effect that a HUF 10,000,000 penalty would have on the willingness of private individuals to disclose information of clear public interest regarding the use of state funds.",
+      "category" : "severity_of_sanction",
+      "strength" : 0.85,
+      "baseScore" : 0.85,
+      "finalStrength" : 0.6375,
+      "edges" : [ {
+        "from" : "P2",
+        "to" : "V",
+        "relation" : "support"
+      }, {
+        "from" : "P2",
+        "to" : "D2",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "The penalty (EUR 26,000) is high relative to the fee (EUR 70/episode), creating a significant chilling effect on public interest disclosure.",
+      "factor" : "sanction",
+      "secondFactor" : "public_interest",
+      "concession" : false
+    }, {
+      "id" : "P3",
+      "side" : "applicant",
+      "text" : "The applicant was acting in the public interest by disclosing information concerning the production costs and financial arrangements of a television series co-produced with state funds, which constitutes a matter of legitimate public debate.",
+      "category" : "public_interest",
+      "strength" : 0.9,
+      "baseScore" : 0.9,
+      "finalStrength" : 0.504,
+      "edges" : [ {
+        "from" : "P3",
+        "to" : "V",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "Disclosure of state-funded media costs is a classic matter of public interest, strengthening the applicant's position under Article 10.",
+      "factor" : "public_interest",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "D1",
+      "side" : "government",
+      "text" : "The interference was prescribed by law, as the penalty arose from a valid civil contract freely concluded by the applicant, whose terms were clear and foreseeable at the time of signing.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.7,
+      "baseScore" : 0.7,
+      "finalStrength" : 0.7,
+      "edges" : [ {
+        "from" : "D1",
+        "to" : "NV",
+        "relation" : "support"
+      }, {
+        "from" : "D1",
+        "to" : "P1",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "The contract was freely concluded with clear terms, satisfying the 'prescribed by law' requirement for contractual restrictions.",
+      "factor" : "legal_basis",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "D2",
+      "side" : "government",
+      "text" : "The restriction pursued the legitimate aim of protecting the rights and reputation of others, specifically the production company's vital business interest in maintaining confidentiality regarding its financial and operational data.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.5,
+      "baseScore" : 0.5,
+      "finalStrength" : 0.18125000000000002,
+      "edges" : [ {
+        "from" : "D2",
+        "to" : "NV",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "Protecting business secrets is a legitimate aim, but its weight is diminished when the information concerns public funds.",
+      "factor" : "legitimate_aim",
+      "secondFactor" : "competing_interest",
+      "concession" : false
+    }, {
+      "id" : "D3",
+      "side" : "government",
+      "text" : "The interference was necessary in a democratic society because the applicant voluntarily assumed a strict contractual obligation of confidentiality, and the domestic courts correctly prioritized the protection of contractual business secrets over the disclosure of information that was not formally designated as public interest by the competent authorities.",
+      "category" : "other",
+      "strength" : 0.3,
+      "baseScore" : 0.3,
+      "finalStrength" : 0.3,
+      "edges" : [ {
+        "from" : "D3",
+        "to" : "NV",
+        "relation" : "support"
+      }, {
+        "from" : "D3",
+        "to" : "P3",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "The argument fails because the domestic courts' reasoning ignored the public interest nature of the state-funded content.",
+      "factor" : "domestic_reasoning",
+      "secondFactor" : "necessity_overall",
+      "concession" : false
+    }, {
+      "id" : "D4",
+      "side" : "government",
+      "text" : "The applicant’s disclosure was not protected under Article 10 as he was not acting as a journalist or media outlet but merely as a private individual who had voluntarily agreed to keep specific business information confidential, thereby lacking the special status and public-interest mandate that typically justifies such disclosures.",
+      "category" : "other",
+      "strength" : 0.2,
+      "baseScore" : 0.2,
+      "finalStrength" : 0.2,
+      "edges" : [ {
+        "from" : "D4",
+        "to" : "P3",
+        "relation" : "attack"
+      } ],
+      "depth" : 2,
+      "rationale" : "The Court protects private individuals disclosing public interest information; lack of journalist status is not decisive.",
+      "factor" : "speaker_role",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "D5",
+      "side" : "government",
+      "text" : "The domestic courts provided relevant and sufficient reasons for their decision, correctly identifying that the applicant, as a private party, was not managing public funds and therefore could not invoke the statutory right to access public-interest information to override his contractual confidentiality obligations.",
+      "category" : "other",
+      "strength" : 0.3,
+      "baseScore" : 0.3,
+      "finalStrength" : 0.3,
+      "edges" : [ {
+        "from" : "D5",
+        "to" : "P1",
+        "relation" : "attack"
+      }, {
+        "from" : "D5",
+        "to" : "NV",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "Domestic courts failed to balance the public interest in state fund usage against contractual confidentiality.",
+      "factor" : "domestic_reasoning",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "D6",
+      "side" : "government",
+      "text" : "The interference did not have a chilling effect on freedom of expression because the applicant, having freely chosen to contract for the role and the specific penalty, assumed the risk of the sanction, and the penalty served to uphold the principle of contractual certainty which is essential for the functioning of the media production industry.",
+      "category" : "severity_of_sanction",
+      "strength" : 0.25,
+      "baseScore" : 0.25,
+      "finalStrength" : 0.25,
+      "edges" : [ {
+        "from" : "D6",
+        "to" : "P2",
+        "relation" : "attack"
+      } ],
+      "depth" : 2,
+      "rationale" : "Contractual certainty does not justify a penalty that chills the disclosure of public interest information.",
+      "factor" : "sanction",
+      "secondFactor" : null,
+      "concession" : false
+    } ],
+    "pruned" : [ ]
+  }
+}

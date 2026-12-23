@@ -1,0 +1,153 @@
+{
+  "caseId" : "001-191360",
+  "title" : "Sallusti v. Italy",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.9975
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.03980793796875004
+  } ],
+  "actualOutcome" : null,
+  "predictedOutcome" : "violation",
+  "violationStrength" : 0.9975,
+  "noViolationStrength" : 0.03980793796875004,
+  "arguments" : [ {
+    "id" : "P1",
+    "side" : "applicant",
+    "text" : "The applicant, as editor-in-chief of a major national newspaper, published articles under a pseudonym and in his official capacity, reporting a false and damaging allegation that a 13-year-old girl had been forced by her parents and a judge to have an abortion. This constituted a clear expression of opinion on a matter of public interest, and the content was not substantiated by facts, as confirmed by the media and judicial clarifications.",
+    "category" : "truth_and_verification",
+    "strength" : 0.95,
+    "baseScore" : 0.95,
+    "finalStrength" : 0.95,
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "P1",
+      "to" : "NV",
+      "relation" : "attack"
+    }, {
+      "from" : "P1",
+      "to" : "D3",
+      "relation" : "attack"
+    }, {
+      "from" : "P1",
+      "to" : "D1",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "False allegation not substantiated by facts",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P2",
+    "side" : "applicant",
+    "text" : "The domestic courts found the articles to contain false information and concluded that the content severely damaged the reputation of a public figure, but they did not assess whether the publication was objectively true or whether the reporting met the threshold of a legitimate public interest concern, which is a fundamental requirement under Article 10.",
+    "category" : "public_interest",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "finalStrength" : 0.85,
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "NV",
+      "relation" : "attack"
+    }, {
+      "from" : "P2",
+      "to" : "D3",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "No assessment of legitimate public interest threshold",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P3",
+    "side" : "applicant",
+    "text" : "The imposition of a custodial sentence—later commuted to a fine—was exceptionally severe given that the publication involved a journalist reporting under a pseudonym, and the content was based on a false claim that had been widely corrected by independent media and official sources, raising serious concerns about the chilling effect on journalistic freedom.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.9,
+    "baseScore" : 0.9,
+    "finalStrength" : 0.9,
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "P3",
+      "to" : "D1",
+      "relation" : "attack"
+    }, {
+      "from" : "P3",
+      "to" : "D2",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Custodial sentence disproportionate to false reporting",
+    "factor" : "sanction",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D1",
+    "side" : "government",
+    "text" : "The interference was prescribed by Article 595 of the Criminal Code, which clearly defines defamation and provides a specific legal basis for criminal liability in cases of imputing false facts to public figures, including judicial officers, and this provision is accessible and foreseeable to journalists and media professionals.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.0034999999999999476,
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Criminal law clearly defined and foreseeable",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D2",
+    "side" : "government",
+    "text" : "The prosecution and judicial proceedings were directed at protecting the reputation of a member of the judiciary, G.C., whose authority and impartiality are essential to public trust in the justice system, and whose integrity is a legitimate public interest under Article 10.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.65,
+    "baseScore" : 0.65,
+    "finalStrength" : 0.06499999999999995,
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Judicial integrity serves legitimate public interest",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D3",
+    "side" : "government",
+    "text" : "The domestic courts, including the Court of Cassation, assessed the facts and concluded that the articles contained false information and that the publication damaged the reputation of a public figure, thereby fulfilling the requirement that the interference must be necessary and proportionate in a democratic society.",
+    "category" : "other",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "finalStrength" : 0.004125000000000045,
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Courts found false info and reputational harm",
+    "factor" : "necessity_overall",
+    "secondFactor" : null,
+    "concession" : false
+  } ],
+  "pruned" : [ ]
+}

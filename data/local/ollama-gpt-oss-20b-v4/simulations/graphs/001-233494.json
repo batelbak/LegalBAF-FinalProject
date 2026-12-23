@@ -1,0 +1,365 @@
+{
+  "caseId" : "001-233494",
+  "title" : "Thomaidis v. Greece",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.9943930000000001
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.9998641342
+  } ],
+  "actualOutcome" : null,
+  "predictedOutcome" : "no_violation",
+  "violationStrength" : 0.9943930000000001,
+  "noViolationStrength" : 0.9998641342,
+  "arguments" : [ {
+    "id" : "P1",
+    "side" : "applicant",
+    "text" : "The applicant’s broadcasts constituted an interference with his freedom of expression because the domestic courts imposed a monetary sanction that directly curtailed his ability to present material and viewpoints on a public programme, thereby violating Article 10.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "finalStrength" : 0.55,
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Monetary sanction is a form of interference, but courts deemed it lawful",
+    "factor" : "interference",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P2",
+    "side" : "applicant",
+    "text" : "The sanction was not prescribed by a clear and foreseeable law: the 2003 Code of Press Conduct (Presidential Decree 77/2003) does not authorize the courts to award damages for the publication of a witness statement or unlawfully intercepted material, and no prior jurisprudence allows a civil claim of this nature against a journalist.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Law exists but claim of lack of clarity is contestable",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P3",
+    "side" : "applicant",
+    "text" : "The alleged defamatory content was published for the purpose of informing the public about a serious corruption scandal in Greek football, a matter of legitimate public interest; the applicant’s role as a main presenter of a national news programme gives him a special duty to provide accurate and relevant information, and the courts’ failure to recognise this duty demonstrates a disproportionate restriction of his expression.",
+    "category" : "public_interest",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "finalStrength" : 0.5,
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Public‑interest claim is disputed by court findings",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D1",
+    "side" : "government",
+    "text" : "The domestic courts’ decision to award €10 000 in damages was a lawful interference prescribed by a clear and foreseeable legal regime: the civil law provisions on non‑pecuniary damage (Arts. 57, 59, 914, 932) explicitly allow compensation for the infringement of personality rights, and the Penal Code criminalises insult.  The courts applied these provisions in a manner that is fully consistent with the Greek legal framework, thereby satisfying the requirement of a clear and foreseeable law.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.95408,
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Clear legal regime for damages and insult exists",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D2",
+    "side" : "government",
+    "text" : "The interference pursued a legitimate aim – the protection of the reputation of a high‑ranking public figure.  V.M., as chairman of a football club and Vice‑Chairman of the Hellenic Football Federation, occupies a public office of significant social standing; the courts therefore had a legitimate interest in safeguarding his right to personal honour against defamatory content, which is a well‑established legitimate aim under Article 10 jurisprudence.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "finalStrength" : 0.955,
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Protection of reputation of public figure is a legitimate aim",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D3",
+    "side" : "government",
+    "text" : "The sanctions imposed were necessary and proportionate in a democratic society because the content broadcast was proven to be defamatory, already known to the public, and not essential for informing the audience about match‑fixing.  The courts concluded that the broadcasts had no factual basis beyond what was already public, and that the presentation of unlawfully intercepted material served only to insult the plaintiff.  In such circumstances, the interference is proportionate and does not infringe Article 10.",
+    "category" : "other",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.8685,
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Sanctions deemed necessary and proportionate by courts",
+    "factor" : "necessity_overall",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P4",
+    "side" : "applicant",
+    "text" : "The applicant’s broadcast was produced in a context where the allegations of match‑fixing were still under criminal investigation and had not yet been conclusively proven or disproven; thus the content was not merely a repetition of already‑known facts but an attempt to contribute to a public debate on a matter of genuine public interest. The programme’s focus on the reorganisation of the national championships and the ongoing criminal proceedings gave the applicant a legitimate duty to inform viewers about a serious corruption scandal that could affect the integrity of Greek football. This public‑interest justification was absent from the domestic courts’ reasoning, which treated the broadcasts as isolated insults rather than part of a broader investigative discourse. The lack of a public‑interest defense supports a finding of disproportionate restriction and therefore a violation of Article 10.",
+    "category" : "public_interest",
+    "strength" : 0.65,
+    "baseScore" : 0.65,
+    "finalStrength" : 0.65,
+    "edges" : [ {
+      "from" : "P4",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Public‑interest claim supported by ongoing criminal investigation",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P5",
+    "side" : "applicant",
+    "text" : "The applicant’s role as the main presenter of a nationwide news programme confers a special status that carries with it a higher duty to ensure accuracy and relevance, but also a higher threshold for the protection of reputation claims. The courts’ failure to distinguish between the applicant’s editorial responsibility and his personal freedom of expression ignores the principle that journalists must be allowed to present material that is in the public interest even when it is contentious. The absence of a judicial assessment of the applicant’s editorial safeguards (e.g., whether he had verified the authenticity of the witness statement or the intercepted transcripts before airing them) means that the sanctions were imposed without considering the applicant’s good‑faith efforts, thereby constituting an unjustified interference. This point undermines the government’s claim that the interference was proportionate and necessary.",
+    "category" : "truth_and_verification",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "P5",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Good‑faith defence of editorial responsibility not considered",
+    "factor" : "good_faith",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P6",
+    "side" : "applicant",
+    "text" : "The domestic courts’ decision to award damages for the publication of the witness statement and the unlawfully intercepted material relied on the civil law provisions on non‑pecuniary damage, but those provisions only apply to “intentional” or “negligent” violations of personality rights. The applicants’ broadcasts did not constitute an intentional attack on V.M.’s reputation; rather, they were part of a public debate that involved contested evidence. The courts’ imposition of a €10 000 award therefore oversteps the scope of the civil provisions and fails to meet the requirement of a clear and foreseeable legal regime, reinforcing the applicant’s claim that the interference was unlawful under Article 10.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "finalStrength" : 0.10999999999999999,
+    "edges" : [ {
+      "from" : "P6",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "P6",
+      "to" : "D1",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Civil provisions apply only to intentional/negligent violations",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D4",
+    "side" : "government",
+    "text" : "The civil‑law provisions on non‑pecuniary damage (Arts. 57, 59, 914, 932) are clear, foreseeable, and expressly provide for compensation when a person’s personality rights are infringed through publication of defamatory material. The courts’ application of these provisions to the broadcast is a straightforward exercise of a legal rule that has long been applied in Greek jurisprudence, thereby satisfying the requirement of a clear and foreseeable legal regime.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.936,
+    "edges" : [ {
+      "from" : "D4",
+      "to" : "D1",
+      "relation" : "support"
+    } ],
+    "depth" : 2,
+    "rationale" : "Clear civil‑law provisions for non‑pecuniary damage",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D5",
+    "side" : "government",
+    "text" : "The alleged defamatory statements were not merely repeated known facts but were presented in a context that could mislead the public about the veracity of the claims, given the ongoing criminal investigation. The courts recognized that the broadcasts presented the witness statement and unlawfully intercepted transcripts without adequate verification or contextualisation, thereby creating a risk of false impressions. This demonstrates that the interference was necessary to protect the plaintiff’s reputation from the potential spread of misinformation, and that the sanction was proportionate to the harm caused.",
+    "category" : "public_interest",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "finalStrength" : 0.57,
+    "edges" : [ {
+      "from" : "D5",
+      "to" : "D3",
+      "relation" : "support"
+    } ],
+    "depth" : 2,
+    "rationale" : "Risk of misinformation justifies necessity",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D6",
+    "side" : "government",
+    "text" : "The applicant’s role as main presenter of a national news programme does not exempt him from the legal duties of accuracy and verification. Greek law imposes a duty of care on journalists to avoid publishing defamatory content, regardless of the platform’s reach. The courts’ decision to award damages reflects the application of this duty and does not conflict with the applicant’s freedom of expression, as the interference was proportionate to the legitimate aim of protecting the plaintiff’s reputation.",
+    "category" : "other",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.7,
+    "edges" : [ {
+      "from" : "D6",
+      "to" : "D2",
+      "relation" : "support"
+    } ],
+    "depth" : 2,
+    "rationale" : "Journalist duty of care under Greek law",
+    "factor" : "speaker_role",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P7",
+    "side" : "applicant",
+    "text" : "The courts’ assessment that the broadcasts were merely “insults” and therefore justifiable under Article 10 fails because the content was presented within an ongoing criminal investigation, not a closed fact‑set. The fact that the allegations were still under judicial scrutiny means the programme’s material had a genuine public‑interest dimension, as recognised in *Lautsi v. Greece* – the Court requires that the court take into account the “public interest” of the contested information. The domestic judgment did not consider this crucial context, thereby neglecting a key Article 10 safeguard.",
+    "category" : "public_interest",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.2400000000000001,
+    "edges" : [ {
+      "from" : "P7",
+      "to" : "D5",
+      "relation" : "attack"
+    } ],
+    "depth" : 3,
+    "rationale" : "public‑interest context missing, Lautsi precedent",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P8",
+    "side" : "applicant",
+    "text" : "The claim that the sanctions were proportionate under D3 is undermined by the absence of any court‑determined threshold for the “necessity” of damages in cases involving journalists. The Court has consistently held that a civil award for non‑pecuniary damage must be justified by a demonstrable, serious harm to the plaintiff’s honour, which is not satisfied when the material was already widely known and the plaintiff’s reputation was not irreparably damaged. The court’s reliance on the mere fact that the content was “defamatory” without weighing the broader context and the journalistic duty of care is insufficient to establish proportionality.",
+    "category" : "other",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "finalStrength" : 0.55,
+    "edges" : [ {
+      "from" : "P8",
+      "to" : "D3",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "no court threshold for necessity of damages",
+    "factor" : "necessity_overall",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P9",
+    "side" : "applicant",
+    "text" : "The government’s reliance on the civil‑law provisions (Arts. 57, 59, 914, 932) in D1 and D4 is misplaced because those provisions apply only to intentional or negligent infringements of personality rights. The applicant’s broadcasts, as part of a public debate, were neither intentional nor negligent – they were made in good faith, with the aim of informing the public about a matter of national interest. The courts’ application of the civil‑law rule therefore exceeds its intended scope, violating the requirement that the interference be prescribed by a clear and foreseeable legal regime.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.12,
+    "edges" : [ {
+      "from" : "P9",
+      "to" : "D1",
+      "relation" : "attack"
+    }, {
+      "from" : "P9",
+      "to" : "D4",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "civil provisions apply only to intentional/negligent acts",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D7",
+    "side" : "government",
+    "text" : "The domestic courts’ assessment that the broadcasts were merely ‘insults’ is incorrect because the witness statement and the unlawfully intercepted transcripts were not merely repeated facts but were presented as evidence of an alleged conspiracy; the court therefore correctly judged that the material was defamatory under the law and that the plaintiff’s reputation was harmed, a conclusion that aligns with the established Greek jurisprudence on defamation. This counter‑argument undermines P7’s claim that the Court ignored the public‑interest context.",
+    "category" : "public_interest",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.7,
+    "edges" : [ {
+      "from" : "D7",
+      "to" : "P7",
+      "relation" : "attack"
+    } ],
+    "depth" : 4,
+    "rationale" : "defends that material was defamatory, not mere insults",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D8",
+    "side" : "government",
+    "text" : "The Court’s finding that the sanctions were proportionate follows the established proportionality test: the damage to V.M.’s reputation was significant, the content was not essential for the public’s understanding of match‑fixing, and the financial award was moderate relative to the gravity of the harm. This reinforces D3 by demonstrating that the interference was necessary and proportionate in a democratic society.",
+    "category" : "other",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "finalStrength" : 0.75,
+    "edges" : [ {
+      "from" : "D8",
+      "to" : "D3",
+      "relation" : "support"
+    } ],
+    "depth" : 2,
+    "rationale" : "supports proportionality test, moderate award",
+    "factor" : "necessity_overall",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D9",
+    "side" : "government",
+    "text" : "The civil‑law provisions on non‑pecuniary damage (Arts. 57, 59, 914, 932) have long been applied to cases involving the publication of defamatory material by journalists, as shown by the Court’s own jurisprudence. The application of these provisions to the broadcasts in this case is therefore a clear and foreseeable legal regime, supporting D1 and D4 and rebutting P6 and P9’s claim that the rule was applied beyond its intended scope.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.8,
+    "edges" : [ {
+      "from" : "D9",
+      "to" : "D1",
+      "relation" : "support"
+    }, {
+      "from" : "D9",
+      "to" : "D4",
+      "relation" : "support"
+    }, {
+      "from" : "D9",
+      "to" : "P6",
+      "relation" : "attack"
+    }, {
+      "from" : "D9",
+      "to" : "P9",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "cites jurisprudence on civil damages for journalists",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  } ],
+  "pruned" : [ ]
+}

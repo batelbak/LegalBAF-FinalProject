@@ -1,0 +1,187 @@
+{
+  "caseId" : "001-234265",
+  "title" : "Boronyák v. Hungary",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.9917948171860993
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.8425
+  } ],
+  "actualOutcome" : null,
+  "predictedOutcome" : "violation",
+  "violationStrength" : 0.9917948171860993,
+  "noViolationStrength" : 0.8425,
+  "arguments" : [ {
+    "id" : "A1",
+    "side" : "applicant",
+    "text" : "The applicant submitted that the imposition of a fine for having disclosed the terms of his contract to the public had been disproportionate. He argued that the national courts had paid no heed to the circumstances of the disclosure or to the fact that the information had been of public interest as it concerned payments from public funds.",
+    "category" : "other",
+    "strength" : 0.62,
+    "baseScore" : 0.62,
+    "finalStrength" : 0.48360000000000003,
+    "edges" : [ {
+      "from" : "A1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Combines disproportionality with public-interest dimension; central to proportionality analysis but somewhat general in development.",
+    "factor" : "necessity_overall",
+    "secondFactor" : "public_interest",
+    "concession" : false
+  }, {
+    "id" : "G1",
+    "side" : "government",
+    "text" : "The Government submitted that the restriction of the applicant's free speech had been prescribed in the contractual provision which he had voluntarily agreed to, and which had been in compliance with the relevant provisions of the Civil Code on contractual obligations. The restriction had been necessary to protect the interests of third parties and had been proportionate to that aim.",
+    "category" : "other",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "finalStrength" : 0.55,
+    "edges" : [ {
+      "from" : "G1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Voluntary contractual obligation is a recognised legitimate aim under Art. 10 § 2; strong but does not address proportionality fully.",
+    "factor" : "competing_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A2",
+    "side" : "applicant",
+    "text" : "The applicant highlighted the interpretation of the domestic courts that access to information in the public interest could only be restricted if the disclosure of the information would cause disproportionate harm to the conduct of business. He maintained that the production company had not demonstrated that it had suffered any harm on account of his conduct.",
+    "category" : "other",
+    "strength" : 0.72,
+    "baseScore" : 0.72,
+    "finalStrength" : 0.72,
+    "edges" : [ {
+      "from" : "A2",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "No demonstrated harm to production company; directly undermines necessity of the sanction; factually grounded.",
+    "factor" : "necessity_overall",
+    "secondFactor" : "public_interest",
+    "concession" : false
+  }, {
+    "id" : "G3",
+    "side" : "government",
+    "text" : "The applicant had been bound by the obligation of confidentiality even after the termination of his contract, and even if he had considered that the information in question was information in the public interest, he should have obtained consent from the other contracting party prior to divulging that information.",
+    "category" : "other",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "finalStrength" : 0.3,
+    "edges" : [ {
+      "from" : "G3",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Formal contractual point; ignores public-interest dimension and the fact that information was already court-ordered public.",
+    "factor" : "competing_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A3",
+    "side" : "applicant",
+    "text" : "He pointed to the resolution of the Data Protection Authority, according to which information concerning contracts that included provisions on public expenditure constituted information in the public interest and was accessible to the public.",
+    "category" : "public_interest",
+    "strength" : 0.68,
+    "baseScore" : 0.68,
+    "finalStrength" : 0.39440000000000003,
+    "edges" : [ {
+      "from" : "A3",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Authoritative national body confirmed public-interest nature of the information; specific and factually grounded.",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G2",
+    "side" : "government",
+    "text" : "They pointed out that the national law guaranteed access to public information pertaining to the management of public funds, and entities managing public funds could not refuse to disclose that information on the basis of confidentiality. However, that provision did not exclude recourse to confidentiality clauses in private-law contracts between private parties to protect confidential business information.",
+    "category" : "other",
+    "strength" : 0.42,
+    "baseScore" : 0.42,
+    "finalStrength" : 0.42,
+    "edges" : [ {
+      "from" : "G2",
+      "to" : "A3",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Concedes public-funds principle but distinguishes private-law contracts; legally relevant but partially concedes.",
+    "factor" : "competing_interest",
+    "secondFactor" : "public_interest",
+    "concession" : true
+  }, {
+    "id" : "A4",
+    "side" : "applicant",
+    "text" : "The applicant further argued that the authenticity of the information had not been questioned by the parties and his motive in making the disclosure had been solely to provide information on a matter of public interest.",
+    "category" : "truth_and_verification",
+    "strength" : 0.48,
+    "baseScore" : 0.48,
+    "finalStrength" : 0.48,
+    "edges" : [ {
+      "from" : "A4",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Uncontested authenticity and public-interest motive support good faith; relevant but adds little beyond A1/A2.",
+    "factor" : "good_faith",
+    "secondFactor" : "public_interest",
+    "concession" : false
+  }, {
+    "id" : "A5",
+    "side" : "applicant",
+    "text" : "The applicant also contested the proportionality of the fine. In his opinion the domestic courts had imposed an exceptionally heavy fine of HUF 10,000,000, for the sole reason that it was the amount stipulated in the contract between the parties, but had not considered whether such an amount corresponded to the harm caused by his conduct. Such a harsh penalty hindered transparency and public accountability.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.82,
+    "baseScore" : 0.82,
+    "finalStrength" : 0.6396,
+    "edges" : [ {
+      "from" : "A5",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "HUF 10M penalty with no harm assessment is a powerful chilling-effect argument; specific and factually grounded.",
+    "factor" : "sanction",
+    "secondFactor" : "necessity_overall",
+    "concession" : false
+  }, {
+    "id" : "G4",
+    "side" : "government",
+    "text" : "The Government did not consider the penalty imposed on the applicant to be excessive since he had been in breach of an essential contractual obligation.",
+    "category" : "other",
+    "strength" : 0.22,
+    "baseScore" : 0.22,
+    "finalStrength" : 0.22,
+    "edges" : [ {
+      "from" : "G4",
+      "to" : "A1",
+      "relation" : "attack"
+    }, {
+      "from" : "G4",
+      "to" : "A5",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Bare assertion of proportionality without addressing absence of harm or chilling effect; weak rebuttal.",
+    "factor" : "necessity_overall",
+    "secondFactor" : null,
+    "concession" : false
+  } ],
+  "pruned" : [ ]
+}

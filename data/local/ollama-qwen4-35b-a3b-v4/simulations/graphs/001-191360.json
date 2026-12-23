@@ -1,0 +1,265 @@
+{
+  "caseId" : "001-191360",
+  "title" : "Sallusti v. Italy",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.5456493907817084
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.23313991794193456
+  } ],
+  "actualOutcome" : null,
+  "predictedOutcome" : "violation",
+  "violationStrength" : 0.5456493907817084,
+  "noViolationStrength" : 0.23313991794193456,
+  "arguments" : [ {
+    "id" : "P1",
+    "side" : "applicant",
+    "text" : "The sanction imposed on the applicant was disproportionately severe: a custodial sentence of one year and two months imprisonment (albeit ultimately commuted to a fine), combined with a EUR 30,000 damages award and EUR 5,000 fine, constitutes a punitive measure that is liable to have a serious chilling effect on press freedom, particularly given the applicant's role as editor-in-chief of a national daily newspaper.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.88,
+    "baseScore" : 0.88,
+    "finalStrength" : 0.8008,
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "P1",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Custodial sentence for press defamation is a decisive factor under Court's case-law; chilling effect on editor-in-chief is compelling.",
+    "factor" : "sanction",
+    "secondFactor" : "speaker_role",
+    "concession" : false
+  }, {
+    "id" : "P2",
+    "side" : "applicant",
+    "text" : "The articles at issue, however inaccurate in their factual reporting, addressed a matter of unquestionable public interest: the circumstances surrounding a thirteen-year-old girl's abortion, involving the authorisation of a judicial authority and the question of coercion. The domestic courts failed to adequately balance the protection of G.C.'s reputation against the press's function of reporting on controversial matters of general public concern.",
+    "category" : "public_interest",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "finalStrength" : 0.15317518463948798,
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "P2",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Public-interest nature of abortion/judicial-authorisation topic is relevant but weakened by knowing falsity of core facts.",
+    "factor" : "public_interest",
+    "secondFactor" : "competing_interest",
+    "concession" : false
+  }, {
+    "id" : "P3",
+    "side" : "applicant",
+    "text" : "The domestic courts' reasoning was deficient in that they focused almost exclusively on the falsity of the information and the damage to G.C.'s reputation, without adequately considering whether the applicant's conduct, as editor, fell within the acceptable margins of journalistic debate on a highly sensitive ethical and legal issue, nor whether less intrusive measures than a custodial sentence could achieve the legitimate aim of protecting reputation.",
+    "category" : "other",
+    "strength" : 0.45,
+    "baseScore" : 0.45,
+    "finalStrength" : 0.2718,
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "P3",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Domestic courts did engage in balancing; argument that they failed to consider alternatives is contestable given Court of Appeal's reasoning.",
+    "factor" : "domestic_reasoning",
+    "secondFactor" : "necessity_overall",
+    "concession" : false
+  }, {
+    "id" : "D1",
+    "side" : "government",
+    "text" : "The articles at issue published demonstrably false information as fact: the girl had decided alone to terminate her pregnancy, yet both articles reported she had been forced by her parents and G.C. to undergo an abortion. This falsity was not a mere inaccuracy but a knowing misrepresentation of events already clarified by multiple independent sources, including the national press agency ANSA, national television news, and rival newspapers, meaning the applicant cannot claim good faith or diligent checking as a journalist.",
+    "category" : "truth_and_verification",
+    "strength" : 0.82,
+    "baseScore" : 0.82,
+    "finalStrength" : 0.53890672896,
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "P2",
+      "relation" : "attack"
+    }, {
+      "from" : "D1",
+      "to" : "V",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Demonstrably false facts contradicted by multiple sources undermine good-faith defence and weaken public-interest claim.",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : "good_faith",
+    "concession" : false
+  }, {
+    "id" : "D2",
+    "side" : "government",
+    "text" : "The sanction must be assessed in its final form: the applicant served only twenty-one days under house arrest before his sentence was commuted to a EUR 15,532 fine by the President of the Republic. The domestic system thus ultimately imposed a financial penalty rather than imprisonment, and the Italian President's decree demonstrates that the domestic legal order is capable of self-correcting when a custodial sentence for press offences risks disproportionate severity.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "finalStrength" : 0.09000000000000002,
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "P1",
+      "relation" : "attack"
+    }, {
+      "from" : "D2",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Final commutation to fine mitigates severity but does not erase chilling effect of initial custodial sentence imposed.",
+    "factor" : "sanction",
+    "secondFactor" : null,
+    "concession" : true
+  }, {
+    "id" : "D3",
+    "side" : "government",
+    "text" : "The domestic courts did not focus exclusively on falsity: the Court of Appeal expressly acknowledged the articles contained false information and increased the penalty precisely because of the seriousness of the offence and the applicant's recidivism, indicating a deliberate proportionality assessment. The Court of Cassation then carefully reviewed the custodial sentence in light of the Court's own case-law, identifying exceptional concurrent factors justifying it, which demonstrates that the domestic judiciary engaged in a structured balancing exercise rather than a mechanical conviction.",
+    "category" : "other",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "finalStrength" : 0.396,
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "P3",
+      "relation" : "attack"
+    }, {
+      "from" : "D3",
+      "to" : "NV",
+      "relation" : "support"
+    }, {
+      "from" : "D3",
+      "to" : "P2",
+      "relation" : "attack"
+    }, {
+      "from" : "D3",
+      "to" : "P5",
+      "relation" : "attack"
+    }, {
+      "from" : "D3",
+      "to" : "V",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Domestic courts did conduct structured review citing ECtHR case-law and identifying exceptional factors; argument is factually grounded.",
+    "factor" : "domestic_reasoning",
+    "secondFactor" : "sanction",
+    "concession" : false
+  }, {
+    "id" : "P4",
+    "side" : "applicant",
+    "text" : "Even accepting that the final monetary sanction was EUR 15,532, the applicant suffered twenty-one days of house arrest, and the mere imposition of a custodial sentence — which was only ultimately commuted — reveals a punitive approach to press offences that is incompatible with Article 10's requirement that sanctions against journalists should not be custodial; the fact that the President of the Republic felt compelled to intervene citing the Court's case-law demonstrates that the original sentence was manifestly disproportionate, and the applicant should not be required to depend on executive clemency to avoid a violation.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.82,
+    "baseScore" : 0.82,
+    "finalStrength" : 0.82,
+    "edges" : [ {
+      "from" : "P4",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "P4",
+      "to" : "D2",
+      "relation" : "attack"
+    }, {
+      "from" : "P4",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Custodial sentence for press offence is a decisive factor under the Court's case-law; presidential intervention citing ECtHR case-law confirms disproportionality.",
+    "factor" : "sanction",
+    "secondFactor" : "necessity_overall",
+    "concession" : false
+  }, {
+    "id" : "P5",
+    "side" : "applicant",
+    "text" : "The articles at issue, while factually inaccurate regarding who compelled the abortion, engaged in a broader debate about the role of guardianship judges in authorising abortions for minors and whether such judicial involvement could constitute coercion; the first article, published under a pseudonym, explicitly challenged the legal framework itself — stating \"the law is stronger than life\" and calling \"medicine and the judiciary\" accomplices — which constitutes a value judgment on a matter of public concern that the domestic courts should have analysed differently from a mere factual assertion.",
+    "category" : "truth_and_verification",
+    "strength" : 0.38,
+    "baseScore" : 0.38,
+    "finalStrength" : 0.0872176,
+    "edges" : [ {
+      "from" : "P5",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "P5",
+      "to" : "D1",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Recharacterisation as value judgment is strained: article's language ('compulsory abortion', 'accomplices') reads as factual assertion of coercion, not opinion.",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : "public_interest",
+    "concession" : false
+  }, {
+    "id" : "P6",
+    "side" : "applicant",
+    "text" : "The domestic courts' failure to consider whether the applicant's conduct fell within the acceptable boundaries of journalistic freedom is underscored by the fact that the articles were published on 18 February 2007, immediately after a highly contentious news cycle in which multiple media outlets had reported the story; in such fast-moving situations, the press may publish accounts that are subsequently found inaccurate without thereby acting in bad faith, and the applicant should not be penalised as though he had knowingly fabricated facts when the story was actively contested across the media landscape.",
+    "category" : "truth_and_verification",
+    "strength" : 0.28,
+    "baseScore" : 0.28,
+    "finalStrength" : 0.28,
+    "edges" : [ {
+      "from" : "P6",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "P6",
+      "to" : "D1",
+      "relation" : "attack"
+    }, {
+      "from" : "P6",
+      "to" : "D3",
+      "relation" : "attack"
+    }, {
+      "from" : "P6",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Claim of good faith in fast-moving news cycle is undermined by the fact that corrections were already widely disseminated before publication.",
+    "factor" : "good_faith",
+    "secondFactor" : "domestic_reasoning",
+    "concession" : false
+  }, {
+    "id" : "D4",
+    "side" : "government",
+    "text" : "The applicant's attempt to recharacterise the first article's content as a \"value judgment\" is untenable: the article's language — describing a \"compulsory abortion,\" asserting that \"the parents, the gynaecologist and [G.C.]\" deserved the death penalty, and calling \"medicine and the judiciary\" accomplices — was framed as factual reportage of coercion, not as an opinion on the legal framework, and the domestic courts correctly classified it as an imputation of a specific fact under Article 595 §§ 1 and 2 of the Criminal Code.",
+    "category" : "truth_and_verification",
+    "strength" : 0.62,
+    "baseScore" : 0.62,
+    "finalStrength" : 0.62,
+    "edges" : [ {
+      "from" : "D4",
+      "to" : "P5",
+      "relation" : "attack"
+    }, {
+      "from" : "D4",
+      "to" : "V",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Accurately identifies that article's language constitutes factual imputation, not value judgment; directly undermines applicant's recharacterisation attempt.",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : "tone_and_form",
+    "concession" : false
+  } ],
+  "pruned" : [ ]
+}

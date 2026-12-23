@@ -1,0 +1,311 @@
+{
+  "caseId" : "001-89064",
+  "title" : "Godlevskiy v. Russia",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.3363678894717824
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.6238778496552485
+  } ],
+  "actualOutcome" : null,
+  "predictedOutcome" : "no_violation",
+  "violationStrength" : 0.3363678894717824,
+  "noViolationStrength" : 0.6238778496552485,
+  "arguments" : [ {
+    "id" : "P1",
+    "side" : "applicant",
+    "text" : "The article addressed serious matters of public interest—corruption within a state anti-narcotics unit, the proliferation of drug trafficking in the Oryol Region, and the failure of law enforcement to act against dealers. Under Article 10, the press plays a vital role as a \"public watchdog\" in investigating such issues, and the domestic courts failed to recognise that the publication contributed to a debate on a matter of obvious public concern, thereby affording it no appropriate protection.",
+    "category" : "public_interest",
+    "strength" : 0.82,
+    "baseScore" : 0.82,
+    "finalStrength" : 0.05447856959999997,
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "P1",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Corruption in anti-narcotics unit is core public-watchdog subject; courts gave it no weight.",
+    "factor" : "public_interest",
+    "secondFactor" : "speaker_role",
+    "concession" : false
+  }, {
+    "id" : "P2",
+    "side" : "applicant",
+    "text" : "The domestic courts' reasoning was fundamentally deficient: they found the contested statements \"untrue\" solely because no officer had been convicted in accordance with legal procedure, yet a criminal investigation was pending and six officers had been formally charged. By equating the absence of a final conviction with the falsehood of the published information, the courts imposed what amounts to a requirement of near-absolute accuracy on journalistic reporting about ongoing investigations—a standard incompatible with the press's freedom.",
+    "category" : "other",
+    "strength" : 0.88,
+    "baseScore" : 0.88,
+    "finalStrength" : 0.07745337599999991,
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "P2",
+      "to" : "D1",
+      "relation" : "attack"
+    }, {
+      "from" : "P2",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Courts equated absence of conviction with falsity, imposing impossible accuracy standard on ongoing cases.",
+    "factor" : "procedural_fairness",
+    "secondFactor" : "domestic_reasoning",
+    "concession" : false
+  }, {
+    "id" : "P3",
+    "side" : "applicant",
+    "text" : "The article never identified any police officer by name or rank; it criticised a structural unit in general terms and quoted a former drug dealer's account of systemic corruption. The linguistic examination commissioned by the newspaper confirmed that none of the quoted extracts could be considered as damaging the honour or dignity of any specific person as an individual. The courts nonetheless ordered compensation without ever addressing whether the publication targeted the individual plaintiffs—a critical element of any defamation finding that they simply ignored.",
+    "category" : "status_of_person",
+    "strength" : 0.72,
+    "baseScore" : 0.72,
+    "finalStrength" : 0.32399999999999995,
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "No officer named; courts never addressed whether publication targeted plaintiffs individually.",
+    "factor" : "target_status",
+    "secondFactor" : "domestic_reasoning",
+    "concession" : false
+  }, {
+    "id" : "D1",
+    "side" : "government",
+    "text" : "The compensation ordered—5,000 Russian roubles per plaintiff—was modest by any standard, and the Regional Court already struck out the requirement to apologise on the ground that no domestic law provided for such a remedy. The interference was therefore proportionate in amount, and the applicant cannot now claim that the sanction was severe enough to produce a chilling effect on the press when the domestic courts themselves exercised restraint by eliminating the most intrusive remedy sought.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "finalStrength" : 0.16522810035840002,
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "V",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Modest sanction and struck-out apology show proportionality, but small amount does not cure flawed reasoning.",
+    "factor" : "sanction",
+    "secondFactor" : "necessity_overall",
+    "concession" : false
+  }, {
+    "id" : "D2",
+    "side" : "government",
+    "text" : "The article was not an impartial investigation but a one-sided indictment: it relied on a single anonymous source—a former drug dealer with obvious motives to discredit the officers who had arrested her—and the officers whose conduct was impugned were never given any opportunity to respond before publication. A journalist reporting on ongoing criminal proceedings against named individuals should observe basic fairness, and the complete absence of any attempt to seek the officers' side of the story undermines the claim that the article was a responsible contribution to public debate.",
+    "category" : "truth_and_verification",
+    "strength" : 0.48,
+    "baseScore" : 0.48,
+    "finalStrength" : 0.688,
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "P1",
+      "relation" : "attack"
+    }, {
+      "from" : "D2",
+      "to" : "P2",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Single biased source and no right of reply weaken responsible-journalism claim, but public-interest topic limits duty.",
+    "factor" : "good_faith",
+    "secondFactor" : "public_interest",
+    "concession" : false
+  }, {
+    "id" : "D3",
+    "side" : "government",
+    "text" : "Even accepting that the article criticised the anti-narcotics unit as a structural entity, the plaintiffs were identifiable members of that unit—all fourteen officers filed suit—and the article's allegations (that they retained seized drugs for personal use, accepted bribes, and made officers \"become criminals\") were inherently capable of damaging their individual professional reputation. The linguistic examination was commissioned by the defendant's own staff lawyer and examined only whether the text named individuals, not whether reasonable readers connected the criticism to identifiable officers; the domestic courts were entitled to reach a different conclusion on identifiability without relying on that expert report.",
+    "category" : "status_of_person",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "finalStrength" : 0.55,
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "P3",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "All fourteen officers identifiable as a small unit; expert report was narrow and party-commissioned.",
+    "factor" : "target_status",
+    "secondFactor" : "procedural_fairness",
+    "concession" : false
+  }, {
+    "id" : "D4",
+    "side" : "government",
+    "text" : "Even if the article touched on matters of public interest, the domestic courts correctly applied the burden of proof under Russian civil law: the defendant was required to demonstrate the truthfulness of the defamatory statements, and the fact that the courts found this burden unmet was a legitimate basis for the interference. The applicant cannot transform a routine allocation of the burden of proof in civil proceedings into a violation of Article 10; the Convention does not guarantee the press a more favourable evidentiary standard than other civil litigants.",
+    "category" : "other",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "finalStrength" : 0.3,
+    "edges" : [ {
+      "from" : "D4",
+      "to" : "P1",
+      "relation" : "attack"
+    }, {
+      "from" : "D4",
+      "to" : "P2",
+      "relation" : "attack"
+    }, {
+      "from" : "D4",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Overstates Convention standards: ECtHR case-law requires special protection for press reporting on matters of public interest, not routine civil evidentiary standards.",
+    "factor" : "procedural_fairness",
+    "secondFactor" : "public_interest",
+    "concession" : false
+  }, {
+    "id" : "D5",
+    "side" : "government",
+    "text" : "The Regional Court's observation that the only valid proof of truthfulness would be a court conviction was made in the context of the specific allegations at issue: the plaintiffs were alleged to have committed criminal acts—accepting bribes, retaining seized drugs, and facilitating drug trafficking. When a publication asserts that identifiable individuals committed criminal offences, and those individuals have not been convicted, the domestic courts' finding that the statements were untrue was a reasonable assessment grounded in the presumption of innocence, not an excessive standard imposed on journalism.",
+    "category" : "truth_and_verification",
+    "strength" : 0.35,
+    "baseScore" : 0.35,
+    "finalStrength" : 0.35,
+    "edges" : [ {
+      "from" : "D5",
+      "to" : "P2",
+      "relation" : "attack"
+    }, {
+      "from" : "D5",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Presumption-of-innocence argument is contestable but weak: the article reported on a pending investigation and used conditional language; courts conflated absence of conviction with falsity.",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : "domestic_reasoning",
+    "concession" : false
+  }, {
+    "id" : "D6",
+    "side" : "government",
+    "text" : "The applicant cannot simultaneously argue that the article was a responsible piece of investigative journalism contributing to public debate (P1) while having published allegations of serious criminal misconduct against identifiable officers without seeking their response or providing any corroboration beyond a single anonymous source with clear motives. The courts found the statements defamatory and unproven, and the article's failure to meet basic journalistic standards of verification before publishing such grave accusations falls within the State's margin of appreciation in balancing freedom of expression against the protection of reputation.",
+    "category" : "truth_and_verification",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.4,
+    "edges" : [ {
+      "from" : "D6",
+      "to" : "P1",
+      "relation" : "attack"
+    }, {
+      "from" : "D6",
+      "to" : "D2",
+      "relation" : "support"
+    }, {
+      "from" : "D6",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Legitimate concern about journalistic diligence (single anonymous source, no right of reply), but the article concerned a structural unit, not named individuals, and addressed systemic corruption.",
+    "factor" : "good_faith",
+    "secondFactor" : "public_interest",
+    "concession" : false
+  }, {
+    "id" : "P4",
+    "side" : "applicant",
+    "text" : "The sanction imposed—compensation plus a compelled rectification—had a clear chilling effect on the applicant's role as editor-in-chief: even though the monetary award was modest, the obligation to publish a court-ordered rectification of the operative part of the judgment effectively compelled the newspaper to broadcast to its readers that the courts had endorsed the plaintiffs' account, thereby undermining the paper's editorial independence and deterring future investigative reporting on law-enforcement misconduct in the region. The Regional Court's decision to strike out the apology requirement does not cure the problem: the rectification order was a more damaging remedy because it mandated a public correction of the article's factual claims, which could discourage the press from covering similar stories of alleged official corruption.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.62,
+    "baseScore" : 0.62,
+    "finalStrength" : 0.403,
+    "edges" : [ {
+      "from" : "P4",
+      "to" : "D1",
+      "relation" : "attack"
+    }, {
+      "from" : "P4",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Compulsory rectification order is a recognized chilling-effect remedy; specific and factually grounded but monetary award was modest.",
+    "factor" : "sanction",
+    "secondFactor" : "alternatives",
+    "concession" : false
+  }, {
+    "id" : "D7",
+    "side" : "government",
+    "text" : "The applicant's complaint focuses exclusively on the domestic courts' failure to protect the press, but Article 10(2) expressly permits restrictions on the rights enshrined in Article 10 for the protection of the reputation of others; the plaintiffs' right to have their reputation protected by domestic courts is a competing Convention interest that the domestic courts were entitled to weigh, and the applicant cannot claim absolute protection for defamatory statements merely because they concern matters of public interest.",
+    "category" : "other",
+    "strength" : 0.35,
+    "baseScore" : 0.35,
+    "finalStrength" : 0.35,
+    "edges" : [ {
+      "from" : "D7",
+      "to" : "V",
+      "relation" : "attack"
+    }, {
+      "from" : "D7",
+      "to" : "P1",
+      "relation" : "attack"
+    }, {
+      "from" : "D7",
+      "to" : "P4",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Correctly states the legal framework but is a general observation; does not engage with the specific balancing failures in this case.",
+    "factor" : "competing_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D8",
+    "side" : "government",
+    "text" : "The applicant as editor-in-chief chose to publish under a pen name rather than his own, which suggests a degree of awareness that the article's content was potentially problematic; a journalist who conceals his identity while publishing serious criminal allegations against identifiable state officials can hardly claim the full measure of protection that the Court affords to openly accountable media professionals.",
+    "category" : "truth_and_verification",
+    "strength" : 0.22,
+    "baseScore" : 0.22,
+    "finalStrength" : 0.22,
+    "edges" : [ {
+      "from" : "D8",
+      "to" : "V",
+      "relation" : "attack"
+    }, {
+      "from" : "D8",
+      "to" : "P1",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Pen name was likely a protective measure in a hostile environment; inference of bad faith from anonymity is speculative and weak.",
+    "factor" : "good_faith",
+    "secondFactor" : "speaker_role",
+    "concession" : false
+  }, {
+    "id" : "D9",
+    "side" : "government",
+    "text" : "The applicant criticises the domestic courts for not distinguishing between the author's commentary and the statements quoted from Ms V., but this distinction was of no practical consequence: the article presented Ms V.'s account as factual background without any critical distance or counter-perspective, and a reasonable reader would have understood the entire publication—including the interview—as endorsing the allegations it contained; the courts were not obliged to parse the article's structure when the overall effect was a one-sided indictment.",
+    "category" : "truth_and_verification",
+    "strength" : 0.38,
+    "baseScore" : 0.38,
+    "finalStrength" : 0.38,
+    "edges" : [ {
+      "from" : "D9",
+      "to" : "V",
+      "relation" : "attack"
+    }, {
+      "from" : "D9",
+      "to" : "P2",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Factually accurate that the article lacked critical distance from Ms V.'s account, but does not address the courts' broader reasoning failures.",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : "tone_and_form",
+    "concession" : false
+  } ],
+  "pruned" : [ ]
+}

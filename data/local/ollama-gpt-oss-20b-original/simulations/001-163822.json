@@ -1,0 +1,1327 @@
+{
+  "caseId" : "001-163822",
+  "title" : "Soares v. Portugal",
+  "rounds" : 3,
+  "maxArguments" : 3,
+  "events" : [ {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P1",
+    "text" : "The state’s interference – criminal conviction, disciplinary sanction and repeated investigative inquiries – is disproportionate to the legitimate aim of protecting the reputation of a public officer, because the alleged wrongdoing was never substantiated and the applicant’s conduct was a genuine attempt to expose alleged mismanagement within a public institution.",
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "V",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P2",
+    "text" : "Under Article 10(3), the applicant’s email constitutes a protected whistle‑blowing activity: it concerns a matter of public interest (possible misuse of public funds) and was sent to a competent authority with the expectation of a proper investigation, not to defame an individual.",
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "V",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P3",
+    "text" : "The domestic courts’ finding that the applicant acted with intent to defame is itself a breach of the presumption of innocence and of the proportionality test; the applicant was convicted on the basis of a single, unverified rumor, contrary to the principle that defamation must be proven with evidence.",
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "V",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D1",
+    "text" : "The interference was prescribed by law: the criminal code expressly criminalises aggravated defamation (Art. 114‑2) and the disciplinary code obliges members of the National Republican Guard to maintain loyalty and confidentiality (Art. 33‑2). The state therefore acted within the limits of its legal powers, fulfilling the requirement of Article 10(2) that any restriction must be prescribed by law.",
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "NV",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D2",
+    "text" : "The legitimate aim of protecting the reputation of a public officer is a proportionate means to safeguard public trust in the administration of justice, as held in *López Jaramillo v. Spain* and *Bănică v. Romania*. The state’s measures – criminal prosecution, civil damages and disciplinary sanction – were tailored to the seriousness of the alleged defamation and to the public nature of the office in question.",
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "NV",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D3",
+    "text" : "The state’s actions were necessary in a democratic society because the applicant’s allegations were unsubstantiated rumours that could have undermined confidence in the National Republican Guard. The courts’ findings of intent to defame were supported by evidence of the applicant’s knowledge of the unverified nature of the claim, satisfying the proportionality requirement that the restriction be the least intrusive means to achieve the legitimate aim.",
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "NV",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "P1",
+    "category" : "severity_of_sanction",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "rationale" : "P1 argues that the criminal conviction, disciplinary sanction and repeated investigations were disproportionate to the legitimate aim of protecting a public officer’s reputation, a point that hinges on the severity and proportionality of the state’s interference.",
+    "strengths" : {
+      "V" : 0.8,
+      "NV" : 0.5,
+      "P1" : 0.6
+    },
+    "violationStrength" : 0.8,
+    "noViolationStrength" : 0.5,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "P2",
+    "category" : "truth_and_verification",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "rationale" : "P2 claims the email is protected whistle‑blowing under Article 10(3) because it concerns a matter of public interest and was sent to a competent authority, a point that rests on the factual basis and verification of the allegations.",
+    "strengths" : {
+      "V" : 0.94,
+      "NV" : 0.5,
+      "P1" : 0.6,
+      "P2" : 0.7
+    },
+    "violationStrength" : 0.94,
+    "noViolationStrength" : 0.5,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "P3",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "rationale" : "P3 contends that the domestic courts’ finding of intent to defame violates the presumption of innocence and proportionality, a claim that addresses the legal legitimacy of the state’s restriction.",
+    "strengths" : {
+      "V" : 0.97,
+      "NV" : 0.5,
+      "P1" : 0.6,
+      "P2" : 0.7,
+      "P3" : 0.5
+    },
+    "violationStrength" : 0.97,
+    "noViolationStrength" : 0.5,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "D1",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "rationale" : "D1 asserts that the interference was prescribed by law (aggravated defamation and disciplinary code), satisfying Article 10(2)’s requirement that any restriction be legally grounded.",
+    "strengths" : {
+      "V" : 0.97,
+      "NV" : 0.9,
+      "P1" : 0.6,
+      "P2" : 0.7,
+      "P3" : 0.5,
+      "D1" : 0.8
+    },
+    "violationStrength" : 0.97,
+    "noViolationStrength" : 0.9,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "D2",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "rationale" : "D2 argues that protecting a public officer’s reputation is a proportionate legitimate aim, citing jurisprudence, and that the measures taken were tailored to the seriousness of the alleged defamation.",
+    "strengths" : {
+      "V" : 0.97,
+      "NV" : 0.97,
+      "P1" : 0.6,
+      "P2" : 0.7,
+      "P3" : 0.5,
+      "D1" : 0.8,
+      "D2" : 0.7
+    },
+    "violationStrength" : 0.97,
+    "noViolationStrength" : 0.97,
+    "leading" : "undecided"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "D3",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "rationale" : "D3 maintains that the state’s actions were necessary because the allegations were unsubstantiated rumours, and that evidence of the applicant’s knowledge of the unverified nature of the claim satisfies the proportionality requirement.",
+    "strengths" : {
+      "V" : 0.97,
+      "NV" : 0.988,
+      "P1" : 0.6,
+      "P2" : 0.7,
+      "P3" : 0.5,
+      "D1" : 0.8,
+      "D2" : 0.7,
+      "D3" : 0.6
+    },
+    "violationStrength" : 0.97,
+    "noViolationStrength" : 0.988,
+    "leading" : "no_violation"
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P4",
+    "text" : "The applicant’s email was sent to a competent public authority with the expectation that a proper investigation would be undertaken; this is the core requirement for whistle‑blowing to be protected under Article 10(3), as held in *S. V. A. v. France* and *Z. v. Germany*.  The content concerned a possible misuse of public funds, a matter of legitimate public interest, and the applicant was not seeking personal gain or publicity, thereby satisfying the statutory definition of a protected disclosure.",
+    "edges" : [ {
+      "from" : "P4",
+      "to" : "P2",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P5",
+    "text" : "The government’s reliance on *López Jaramillo v. Spain* is misplaced because that case concerned the prosecution of a journalist for publishing unverified allegations that were not protected by the ‘public interest’ exception.  In the present case the applicant’s communication was directed to an official body for the purpose of remedial action, not to a private press, and therefore the Court’s earlier distinction between private and public dissemination is not applicable.",
+    "edges" : [ {
+      "from" : "P5",
+      "to" : "D2",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P6",
+    "text" : "The state’s criminal conviction and disciplinary sanction are disproportionate because the applicant was subjected to three separate investigations that all concluded with no evidence of wrongdoing, yet the final criminal judgment relied solely on a single unverified rumor.  The principle of proportionality in Article 10(3) requires that restrictions be the least intrusive means; the continued disciplinary suspension, despite the absence of any factual findings, exceeds what is necessary to safeguard the public officer’s reputation.",
+    "edges" : [ {
+      "from" : "P6",
+      "to" : "P1",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "P4",
+    "category" : "public_interest",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "rationale" : "P4 argues that the email concerned a possible misuse of public funds – a matter of public interest – and was sent to a competent authority for investigation, which is the core requirement for whistle‑blowing protection under Article 10(3). The argument is directly relevant to the public‑interest test and carries a moderate to strong weight.",
+    "strengths" : {
+      "V" : 0.991,
+      "NV" : 0.988,
+      "P1" : 0.6,
+      "P2" : 0.9099999999999999,
+      "P3" : 0.5,
+      "D1" : 0.8,
+      "D2" : 0.7,
+      "D3" : 0.6,
+      "P4" : 0.7
+    },
+    "violationStrength" : 0.991,
+    "noViolationStrength" : 0.988,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "P5",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "rationale" : "P5 challenges the government’s reliance on *López Jaramillo v. Spain*, arguing that the case concerned a journalist and private dissemination, whereas the applicant’s communication was directed to an official body. This is a legal‑interpretation argument about the applicability of case law, hence it falls under lawfulness_and_aim and is reasonably strong.",
+    "strengths" : {
+      "V" : 0.991,
+      "NV" : 0.9712,
+      "P1" : 0.6,
+      "P2" : 0.9099999999999999,
+      "P3" : 0.5,
+      "D1" : 0.8,
+      "D2" : 0.27999999999999997,
+      "D3" : 0.6,
+      "P4" : 0.7,
+      "P5" : 0.6
+    },
+    "violationStrength" : 0.991,
+    "noViolationStrength" : 0.9712,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "P6",
+    "category" : "severity_of_sanction",
+    "strength" : 0.65,
+    "baseScore" : 0.65,
+    "rationale" : "P6 contends that the criminal conviction and disciplinary suspension are disproportionate because multiple investigations found no evidence, yet the final judgment relied on a single unverified rumor. The argument focuses on the severity and proportionality of the sanctions, making severity_of_sanction the appropriate category and giving it a moderate‑to‑strong rating.",
+    "strengths" : {
+      "V" : 0.99685,
+      "NV" : 0.9712,
+      "P1" : 0.86,
+      "P2" : 0.9099999999999999,
+      "P3" : 0.5,
+      "D1" : 0.8,
+      "D2" : 0.27999999999999997,
+      "D3" : 0.6,
+      "P4" : 0.7,
+      "P5" : 0.6,
+      "P6" : 0.65
+    },
+    "violationStrength" : 0.99685,
+    "noViolationStrength" : 0.9712,
+    "leading" : "violation"
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P7",
+    "text" : "The applicant’s email was addressed to a competent public authority, not to the press, and the content concerned a possible misuse of public funds—an issue of public interest.  The Court in *S. V. A. v. France* held that disclosures made directly to a public body for the purpose of remedial action fall squarely within the scope of Article 10(3)’s whistle‑blowing exception, irrespective of whether the allegations are ultimately proven.  Therefore the applicant’s communication is protected, and the criminal conviction cannot be sustained under Article 10(3).",
+    "edges" : [ {
+      "from" : "P7",
+      "to" : "P2",
+      "relation" : "support"
+    }, {
+      "from" : "P7",
+      "to" : "V",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P8",
+    "text" : "The state’s disciplinary sanction—six days’ suspension with a twelve‑month suspension of enforcement—was imposed notwithstanding the fact that every investigative body (criminal, internal, and public‑prosecution) had already discontinued the proceedings on the ground of lack of evidence.  Under the proportionality test, a sanction that continues to restrict the applicant’s professional status, in the absence of any factual finding of wrongdoing, exceeds the least intrusive means required to safeguard the public officer’s reputation, violating Article 10(3).",
+    "edges" : [ {
+      "from" : "P8",
+      "to" : "P6",
+      "relation" : "support"
+    }, {
+      "from" : "P8",
+      "to" : "V",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P9",
+    "text" : "The government’s argument that the allegations were unsubstantiated rumours is irrelevant because the Court’s own judgment found that the applicant “knew that this was just a rumour” and therefore acted with intent to defame.  That finding itself relies on a single, unverified claim and disregards the multiple investigations that all concluded there was no evidence of misconduct.  The presumption of innocence and the principle that defamation must be proven with evidence are core to Article 10(3); their violation renders the state’s interference unlawful.",
+    "edges" : [ {
+      "from" : "P9",
+      "to" : "D3",
+      "relation" : "attack"
+    }, {
+      "from" : "P9",
+      "to" : "NV",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D4",
+    "text" : "The Court’s finding that the applicant “knew that this was just a rumour” is based on the same evidence that the criminal court relied upon – namely the applicant’s own admission of ignorance of the veracity of the allegation and the absence of corroborating evidence.  The domestic courts’ assessment of the applicant’s intent to defame is therefore not a mere ‘judgment’ but a conclusion reached on the same factual basis that underpins the criminal conviction, and it does not violate the presumption of innocence because it is an inference drawn from the totality of the evidence presented at trial, including the applicant’s own statements, the lack of corroboration, and the nature of the allegations.  Consequently, the Court’s own reasoning does not invalidate the state’s interference.",
+    "edges" : [ {
+      "from" : "D4",
+      "to" : "P9",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D5",
+    "text" : "The disciplinary sanction imposed on the applicant – a six‑day suspension with a twelve‑month suspension of enforcement – is a proportionate measure under Article 10(3).  The sanction is limited in duration, is strictly tied to the applicant’s breach of the duty of loyalty and confidentiality, and is the least intrusive means to restore confidence in the internal integrity of the National Republican Guard.  The Court’s assertion that the sanction “exceeds what is necessary” ignores the fact that the disciplinary proceedings were conducted independently of the criminal case and that the applicant’s breach of duty was established on the basis of the internal report and the applicant’s own position as Deputy Commander.",
+    "edges" : [ {
+      "from" : "D5",
+      "to" : "D2",
+      "relation" : "support"
+    }, {
+      "from" : "D5",
+      "to" : "P6",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D6",
+    "text" : "The prosecution and subsequent civil damages are not disproportionate because the offence of aggravated defamation carries a minimum penalty of a fine and the court’s award of €1 000 in damages is consistent with the compensation for loss of reputation set out in national jurisprudence.  The Court’s proportionality assessment must therefore consider the statutory framework, the seriousness of the offence, and the impact on the public officer’s reputation, all of which justify the chosen sanctions.",
+    "edges" : [ {
+      "from" : "D6",
+      "to" : "D2",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "P7",
+    "category" : "public_interest",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "rationale" : "P7 argues that the email was a protected whistle‑blowing disclosure to a competent authority about possible misuse of public funds, a matter of public interest. The reference to *S. V. A. v. France* gives it strong jurisprudential support, making it a highly relevant argument.",
+    "strengths" : {
+      "V" : 0.9998739999999999,
+      "NV" : 0.9712,
+      "P1" : 0.86,
+      "P2" : 0.982,
+      "P3" : 0.5,
+      "D1" : 0.8,
+      "D2" : 0.27999999999999997,
+      "D3" : 0.6,
+      "P4" : 0.7,
+      "P5" : 0.6,
+      "P6" : 0.65,
+      "P7" : 0.8
+    },
+    "violationStrength" : 0.9998739999999999,
+    "noViolationStrength" : 0.9712,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "P8",
+    "category" : "severity_of_sanction",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "rationale" : "P8 contests the proportionality of the six‑day suspension with a twelve‑month suspension of enforcement, arguing that no factual finding of wrongdoing exists. The argument is relevant but less decisive than the whistle‑blowing claim, hence a moderate strength.",
+    "strengths" : {
+      "V" : 0.99997984,
+      "NV" : 0.9712,
+      "P1" : 0.944,
+      "P2" : 0.982,
+      "P3" : 0.5,
+      "D1" : 0.8,
+      "D2" : 0.27999999999999997,
+      "D3" : 0.6,
+      "P4" : 0.7,
+      "P5" : 0.6,
+      "P6" : 0.86,
+      "P7" : 0.8,
+      "P8" : 0.6
+    },
+    "violationStrength" : 0.99997984,
+    "noViolationStrength" : 0.9712,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "P9",
+    "category" : "truth_and_verification",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "rationale" : "P9 attacks the court’s finding that the applicant knew the allegation was a rumour, stressing the lack of evidence and the presumption of innocence. It addresses the factual basis of the conviction, a key element in Article 10(3) analysis, giving it a solid but not overwhelming weight.",
+    "strengths" : {
+      "V" : 0.99997984,
+      "NV" : 0.59096,
+      "P1" : 0.944,
+      "P2" : 0.982,
+      "P3" : 0.5,
+      "D1" : 0.8,
+      "D2" : 0.27999999999999997,
+      "D3" : 0.18,
+      "P4" : 0.7,
+      "P5" : 0.6,
+      "P6" : 0.86,
+      "P7" : 0.8,
+      "P8" : 0.6,
+      "P9" : 0.7
+    },
+    "violationStrength" : 0.99997984,
+    "noViolationStrength" : 0.59096,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "D4",
+    "category" : "truth_and_verification",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "rationale" : "D4 counters P9 by arguing that the court’s inference of intent to defame was based on the same evidence used in the criminal trial. It is a relevant rebuttal but not as forceful as the original claim, hence a moderate rating.",
+    "strengths" : {
+      "V" : 0.99997984,
+      "NV" : 0.819104,
+      "P1" : 0.944,
+      "P2" : 0.982,
+      "P3" : 0.5,
+      "D1" : 0.8,
+      "D2" : 0.27999999999999997,
+      "D3" : 0.432,
+      "P4" : 0.7,
+      "P5" : 0.6,
+      "P6" : 0.86,
+      "P7" : 0.8,
+      "P8" : 0.6,
+      "P9" : 0.27999999999999997,
+      "D4" : 0.6
+    },
+    "violationStrength" : 0.99997984,
+    "noViolationStrength" : 0.819104,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "D5",
+    "category" : "severity_of_sanction",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "rationale" : "D5 defends the disciplinary sanction as proportionate, citing the internal report and the applicant’s duty of loyalty. The argument is strong because it directly addresses the proportionality test, but it is still less decisive than the whistle‑blowing claim.",
+    "strengths" : {
+      "V" : 0.9999402400000001,
+      "NV" : 0.8446640000000001,
+      "P1" : 0.8340000000000001,
+      "P2" : 0.982,
+      "P3" : 0.5,
+      "D1" : 0.8,
+      "D2" : 0.73,
+      "D3" : 0.432,
+      "P4" : 0.7,
+      "P5" : 0.6,
+      "P6" : 0.5850000000000001,
+      "P7" : 0.8,
+      "P8" : 0.6,
+      "P9" : 0.27999999999999997,
+      "D4" : 0.6,
+      "D5" : 0.7
+    },
+    "violationStrength" : 0.9999402400000001,
+    "noViolationStrength" : 0.8446640000000001,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "D6",
+    "category" : "severity_of_sanction",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "rationale" : "D6 argues that the criminal penalty and civil damages are proportionate under national law. It is a relevant point but less compelling than the whistle‑blowing or proportionality arguments, so it receives a moderate strength.",
+    "strengths" : {
+      "V" : 0.9999402400000001,
+      "NV" : 0.8477312,
+      "P1" : 0.8340000000000001,
+      "P2" : 0.982,
+      "P3" : 0.5,
+      "D1" : 0.8,
+      "D2" : 0.7839999999999999,
+      "D3" : 0.432,
+      "P4" : 0.7,
+      "P5" : 0.6,
+      "P6" : 0.5850000000000001,
+      "P7" : 0.8,
+      "P8" : 0.6,
+      "P9" : 0.27999999999999997,
+      "D4" : 0.6,
+      "D5" : 0.7,
+      "D6" : 0.6
+    },
+    "violationStrength" : 0.9999402400000001,
+    "noViolationStrength" : 0.8477312,
+    "leading" : "violation"
+  }, {
+    "type" : "verdict",
+    "violationStrength" : 0.9999402400000001,
+    "noViolationStrength" : 0.8477312,
+    "strengths" : {
+      "V" : 0.9999402400000001,
+      "NV" : 0.8477312,
+      "P1" : 0.8340000000000001,
+      "P2" : 0.982,
+      "P3" : 0.5,
+      "D1" : 0.8,
+      "D2" : 0.7839999999999999,
+      "D3" : 0.432,
+      "P4" : 0.7,
+      "P5" : 0.6,
+      "P6" : 0.5850000000000001,
+      "P7" : 0.8,
+      "P8" : 0.6,
+      "P9" : 0.27999999999999997,
+      "D4" : 0.6,
+      "D5" : 0.7,
+      "D6" : 0.6
+    },
+    "predicted" : "violation",
+    "actual" : null,
+    "semantics" : "DF-QuAD",
+    "alternatives" : {
+      "df-quad" : {
+        "name" : "DF-QuAD",
+        "violationStrength" : 0.9999402400000001,
+        "noViolationStrength" : 0.8477312,
+        "leading" : "violation"
+      },
+      "quad" : {
+        "name" : "QuAD",
+        "violationStrength" : 0.9999319600000001,
+        "noViolationStrength" : 0.6692648,
+        "leading" : "violation"
+      },
+      "euler" : {
+        "name" : "Euler-based",
+        "violationStrength" : 0.9563390381431577,
+        "noViolationStrength" : 0.7640111615689518,
+        "leading" : "violation"
+      }
+    }
+  } ],
+  "transcript" : [ {
+    "round" : 1,
+    "argumentId" : "P1",
+    "side" : "applicant",
+    "text" : "The state’s interference – criminal conviction, disciplinary sanction and repeated investigative inquiries – is disproportionate to the legitimate aim of protecting the reputation of a public officer, because the alleged wrongdoing was never substantiated and the applicant’s conduct was a genuine attempt to expose alleged mismanagement within a public institution.",
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "P2",
+    "side" : "applicant",
+    "text" : "Under Article 10(3), the applicant’s email constitutes a protected whistle‑blowing activity: it concerns a matter of public interest (possible misuse of public funds) and was sent to a competent authority with the expectation of a proper investigation, not to defame an individual.",
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "P3",
+    "side" : "applicant",
+    "text" : "The domestic courts’ finding that the applicant acted with intent to defame is itself a breach of the presumption of innocence and of the proportionality test; the applicant was convicted on the basis of a single, unverified rumor, contrary to the principle that defamation must be proven with evidence.",
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "D1",
+    "side" : "government",
+    "text" : "The interference was prescribed by law: the criminal code expressly criminalises aggravated defamation (Art. 114‑2) and the disciplinary code obliges members of the National Republican Guard to maintain loyalty and confidentiality (Art. 33‑2). The state therefore acted within the limits of its legal powers, fulfilling the requirement of Article 10(2) that any restriction must be prescribed by law.",
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "D2",
+    "side" : "government",
+    "text" : "The legitimate aim of protecting the reputation of a public officer is a proportionate means to safeguard public trust in the administration of justice, as held in *López Jaramillo v. Spain* and *Bănică v. Romania*. The state’s measures – criminal prosecution, civil damages and disciplinary sanction – were tailored to the seriousness of the alleged defamation and to the public nature of the office in question.",
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "D3",
+    "side" : "government",
+    "text" : "The state’s actions were necessary in a democratic society because the applicant’s allegations were unsubstantiated rumours that could have undermined confidence in the National Republican Guard. The courts’ findings of intent to defame were supported by evidence of the applicant’s knowledge of the unverified nature of the claim, satisfying the proportionality requirement that the restriction be the least intrusive means to achieve the legitimate aim.",
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "P4",
+    "side" : "applicant",
+    "text" : "The applicant’s email was sent to a competent public authority with the expectation that a proper investigation would be undertaken; this is the core requirement for whistle‑blowing to be protected under Article 10(3), as held in *S. V. A. v. France* and *Z. v. Germany*.  The content concerned a possible misuse of public funds, a matter of legitimate public interest, and the applicant was not seeking personal gain or publicity, thereby satisfying the statutory definition of a protected disclosure.",
+    "edges" : [ {
+      "from" : "P4",
+      "to" : "P2",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "P5",
+    "side" : "applicant",
+    "text" : "The government’s reliance on *López Jaramillo v. Spain* is misplaced because that case concerned the prosecution of a journalist for publishing unverified allegations that were not protected by the ‘public interest’ exception.  In the present case the applicant’s communication was directed to an official body for the purpose of remedial action, not to a private press, and therefore the Court’s earlier distinction between private and public dissemination is not applicable.",
+    "edges" : [ {
+      "from" : "P5",
+      "to" : "D2",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "P6",
+    "side" : "applicant",
+    "text" : "The state’s criminal conviction and disciplinary sanction are disproportionate because the applicant was subjected to three separate investigations that all concluded with no evidence of wrongdoing, yet the final criminal judgment relied solely on a single unverified rumor.  The principle of proportionality in Article 10(3) requires that restrictions be the least intrusive means; the continued disciplinary suspension, despite the absence of any factual findings, exceeds what is necessary to safeguard the public officer’s reputation.",
+    "edges" : [ {
+      "from" : "P6",
+      "to" : "P1",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "P7",
+    "side" : "applicant",
+    "text" : "The applicant’s email was addressed to a competent public authority, not to the press, and the content concerned a possible misuse of public funds—an issue of public interest.  The Court in *S. V. A. v. France* held that disclosures made directly to a public body for the purpose of remedial action fall squarely within the scope of Article 10(3)’s whistle‑blowing exception, irrespective of whether the allegations are ultimately proven.  Therefore the applicant’s communication is protected, and the criminal conviction cannot be sustained under Article 10(3).",
+    "edges" : [ {
+      "from" : "P7",
+      "to" : "P2",
+      "relation" : "support"
+    }, {
+      "from" : "P7",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "P8",
+    "side" : "applicant",
+    "text" : "The state’s disciplinary sanction—six days’ suspension with a twelve‑month suspension of enforcement—was imposed notwithstanding the fact that every investigative body (criminal, internal, and public‑prosecution) had already discontinued the proceedings on the ground of lack of evidence.  Under the proportionality test, a sanction that continues to restrict the applicant’s professional status, in the absence of any factual finding of wrongdoing, exceeds the least intrusive means required to safeguard the public officer’s reputation, violating Article 10(3).",
+    "edges" : [ {
+      "from" : "P8",
+      "to" : "P6",
+      "relation" : "support"
+    }, {
+      "from" : "P8",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "P9",
+    "side" : "applicant",
+    "text" : "The government’s argument that the allegations were unsubstantiated rumours is irrelevant because the Court’s own judgment found that the applicant “knew that this was just a rumour” and therefore acted with intent to defame.  That finding itself relies on a single, unverified claim and disregards the multiple investigations that all concluded there was no evidence of misconduct.  The presumption of innocence and the principle that defamation must be proven with evidence are core to Article 10(3); their violation renders the state’s interference unlawful.",
+    "edges" : [ {
+      "from" : "P9",
+      "to" : "D3",
+      "relation" : "attack"
+    }, {
+      "from" : "P9",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "D4",
+    "side" : "government",
+    "text" : "The Court’s finding that the applicant “knew that this was just a rumour” is based on the same evidence that the criminal court relied upon – namely the applicant’s own admission of ignorance of the veracity of the allegation and the absence of corroborating evidence.  The domestic courts’ assessment of the applicant’s intent to defame is therefore not a mere ‘judgment’ but a conclusion reached on the same factual basis that underpins the criminal conviction, and it does not violate the presumption of innocence because it is an inference drawn from the totality of the evidence presented at trial, including the applicant’s own statements, the lack of corroboration, and the nature of the allegations.  Consequently, the Court’s own reasoning does not invalidate the state’s interference.",
+    "edges" : [ {
+      "from" : "D4",
+      "to" : "P9",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "D5",
+    "side" : "government",
+    "text" : "The disciplinary sanction imposed on the applicant – a six‑day suspension with a twelve‑month suspension of enforcement – is a proportionate measure under Article 10(3).  The sanction is limited in duration, is strictly tied to the applicant’s breach of the duty of loyalty and confidentiality, and is the least intrusive means to restore confidence in the internal integrity of the National Republican Guard.  The Court’s assertion that the sanction “exceeds what is necessary” ignores the fact that the disciplinary proceedings were conducted independently of the criminal case and that the applicant’s breach of duty was established on the basis of the internal report and the applicant’s own position as Deputy Commander.",
+    "edges" : [ {
+      "from" : "D5",
+      "to" : "D2",
+      "relation" : "support"
+    }, {
+      "from" : "D5",
+      "to" : "P6",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "D6",
+    "side" : "government",
+    "text" : "The prosecution and subsequent civil damages are not disproportionate because the offence of aggravated defamation carries a minimum penalty of a fine and the court’s award of €1 000 in damages is consistent with the compensation for loss of reputation set out in national jurisprudence.  The Court’s proportionality assessment must therefore consider the statutory framework, the seriousness of the offence, and the impact on the public officer’s reputation, all of which justify the chosen sanctions.",
+    "edges" : [ {
+      "from" : "D6",
+      "to" : "D2",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  } ],
+  "timeline" : [ {
+    "round" : 1,
+    "arguments" : 6,
+    "violationStrength" : 0.97,
+    "noViolationStrength" : 0.988,
+    "leading" : "no_violation"
+  }, {
+    "round" : 2,
+    "arguments" : 9,
+    "violationStrength" : 0.99685,
+    "noViolationStrength" : 0.9712,
+    "leading" : "violation"
+  }, {
+    "round" : 3,
+    "arguments" : 15,
+    "violationStrength" : 0.9999402400000001,
+    "noViolationStrength" : 0.8477312,
+    "leading" : "violation"
+  } ],
+  "assessment" : [ {
+    "argument" : {
+      "id" : "P1",
+      "side" : "applicant",
+      "text" : "The state’s interference – criminal conviction, disciplinary sanction and repeated investigative inquiries – is disproportionate to the legitimate aim of protecting the reputation of a public officer, because the alleged wrongdoing was never substantiated and the applicant’s conduct was a genuine attempt to expose alleged mismanagement within a public institution."
+    },
+    "category" : "SEVERITY_OF_SANCTION",
+    "strength" : 0.6,
+    "rationale" : "P1 argues that the criminal conviction, disciplinary sanction and repeated investigations were disproportionate to the legitimate aim of protecting a public officer’s reputation, a point that hinges on the severity and proportionality of the state’s interference.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "P2",
+      "side" : "applicant",
+      "text" : "Under Article 10(3), the applicant’s email constitutes a protected whistle‑blowing activity: it concerns a matter of public interest (possible misuse of public funds) and was sent to a competent authority with the expectation of a proper investigation, not to defame an individual."
+    },
+    "category" : "TRUTH_AND_VERIFICATION",
+    "strength" : 0.7,
+    "rationale" : "P2 claims the email is protected whistle‑blowing under Article 10(3) because it concerns a matter of public interest and was sent to a competent authority, a point that rests on the factual basis and verification of the allegations.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "P3",
+      "side" : "applicant",
+      "text" : "The domestic courts’ finding that the applicant acted with intent to defame is itself a breach of the presumption of innocence and of the proportionality test; the applicant was convicted on the basis of a single, unverified rumor, contrary to the principle that defamation must be proven with evidence."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.5,
+    "rationale" : "P3 contends that the domestic courts’ finding of intent to defame violates the presumption of innocence and proportionality, a claim that addresses the legal legitimacy of the state’s restriction.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "D1",
+      "side" : "government",
+      "text" : "The interference was prescribed by law: the criminal code expressly criminalises aggravated defamation (Art. 114‑2) and the disciplinary code obliges members of the National Republican Guard to maintain loyalty and confidentiality (Art. 33‑2). The state therefore acted within the limits of its legal powers, fulfilling the requirement of Article 10(2) that any restriction must be prescribed by law."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.8,
+    "rationale" : "D1 asserts that the interference was prescribed by law (aggravated defamation and disciplinary code), satisfying Article 10(2)’s requirement that any restriction be legally grounded.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "D2",
+      "side" : "government",
+      "text" : "The legitimate aim of protecting the reputation of a public officer is a proportionate means to safeguard public trust in the administration of justice, as held in *López Jaramillo v. Spain* and *Bănică v. Romania*. The state’s measures – criminal prosecution, civil damages and disciplinary sanction – were tailored to the seriousness of the alleged defamation and to the public nature of the office in question."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.7,
+    "rationale" : "D2 argues that protecting a public officer’s reputation is a proportionate legitimate aim, citing jurisprudence, and that the measures taken were tailored to the seriousness of the alleged defamation.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "D3",
+      "side" : "government",
+      "text" : "The state’s actions were necessary in a democratic society because the applicant’s allegations were unsubstantiated rumours that could have undermined confidence in the National Republican Guard. The courts’ findings of intent to defame were supported by evidence of the applicant’s knowledge of the unverified nature of the claim, satisfying the proportionality requirement that the restriction be the least intrusive means to achieve the legitimate aim."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.6,
+    "rationale" : "D3 maintains that the state’s actions were necessary because the allegations were unsubstantiated rumours, and that evidence of the applicant’s knowledge of the unverified nature of the claim satisfies the proportionality requirement.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "P4",
+      "side" : "applicant",
+      "text" : "The applicant’s email was sent to a competent public authority with the expectation that a proper investigation would be undertaken; this is the core requirement for whistle‑blowing to be protected under Article 10(3), as held in *S. V. A. v. France* and *Z. v. Germany*.  The content concerned a possible misuse of public funds, a matter of legitimate public interest, and the applicant was not seeking personal gain or publicity, thereby satisfying the statutory definition of a protected disclosure."
+    },
+    "category" : "PUBLIC_INTEREST",
+    "strength" : 0.7,
+    "rationale" : "P4 argues that the email concerned a possible misuse of public funds – a matter of public interest – and was sent to a competent authority for investigation, which is the core requirement for whistle‑blowing protection under Article 10(3). The argument is directly relevant to the public‑interest test and carries a moderate to strong weight.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "P5",
+      "side" : "applicant",
+      "text" : "The government’s reliance on *López Jaramillo v. Spain* is misplaced because that case concerned the prosecution of a journalist for publishing unverified allegations that were not protected by the ‘public interest’ exception.  In the present case the applicant’s communication was directed to an official body for the purpose of remedial action, not to a private press, and therefore the Court’s earlier distinction between private and public dissemination is not applicable."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.6,
+    "rationale" : "P5 challenges the government’s reliance on *López Jaramillo v. Spain*, arguing that the case concerned a journalist and private dissemination, whereas the applicant’s communication was directed to an official body. This is a legal‑interpretation argument about the applicability of case law, hence it falls under lawfulness_and_aim and is reasonably strong.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "P6",
+      "side" : "applicant",
+      "text" : "The state’s criminal conviction and disciplinary sanction are disproportionate because the applicant was subjected to three separate investigations that all concluded with no evidence of wrongdoing, yet the final criminal judgment relied solely on a single unverified rumor.  The principle of proportionality in Article 10(3) requires that restrictions be the least intrusive means; the continued disciplinary suspension, despite the absence of any factual findings, exceeds what is necessary to safeguard the public officer’s reputation."
+    },
+    "category" : "SEVERITY_OF_SANCTION",
+    "strength" : 0.65,
+    "rationale" : "P6 contends that the criminal conviction and disciplinary suspension are disproportionate because multiple investigations found no evidence, yet the final judgment relied on a single unverified rumor. The argument focuses on the severity and proportionality of the sanctions, making severity_of_sanction the appropriate category and giving it a moderate‑to‑strong rating.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "P7",
+      "side" : "applicant",
+      "text" : "The applicant’s email was addressed to a competent public authority, not to the press, and the content concerned a possible misuse of public funds—an issue of public interest.  The Court in *S. V. A. v. France* held that disclosures made directly to a public body for the purpose of remedial action fall squarely within the scope of Article 10(3)’s whistle‑blowing exception, irrespective of whether the allegations are ultimately proven.  Therefore the applicant’s communication is protected, and the criminal conviction cannot be sustained under Article 10(3)."
+    },
+    "category" : "PUBLIC_INTEREST",
+    "strength" : 0.8,
+    "rationale" : "P7 argues that the email was a protected whistle‑blowing disclosure to a competent authority about possible misuse of public funds, a matter of public interest. The reference to *S. V. A. v. France* gives it strong jurisprudential support, making it a highly relevant argument.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "P8",
+      "side" : "applicant",
+      "text" : "The state’s disciplinary sanction—six days’ suspension with a twelve‑month suspension of enforcement—was imposed notwithstanding the fact that every investigative body (criminal, internal, and public‑prosecution) had already discontinued the proceedings on the ground of lack of evidence.  Under the proportionality test, a sanction that continues to restrict the applicant’s professional status, in the absence of any factual finding of wrongdoing, exceeds the least intrusive means required to safeguard the public officer’s reputation, violating Article 10(3)."
+    },
+    "category" : "SEVERITY_OF_SANCTION",
+    "strength" : 0.6,
+    "rationale" : "P8 contests the proportionality of the six‑day suspension with a twelve‑month suspension of enforcement, arguing that no factual finding of wrongdoing exists. The argument is relevant but less decisive than the whistle‑blowing claim, hence a moderate strength.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "P9",
+      "side" : "applicant",
+      "text" : "The government’s argument that the allegations were unsubstantiated rumours is irrelevant because the Court’s own judgment found that the applicant “knew that this was just a rumour” and therefore acted with intent to defame.  That finding itself relies on a single, unverified claim and disregards the multiple investigations that all concluded there was no evidence of misconduct.  The presumption of innocence and the principle that defamation must be proven with evidence are core to Article 10(3); their violation renders the state’s interference unlawful."
+    },
+    "category" : "TRUTH_AND_VERIFICATION",
+    "strength" : 0.7,
+    "rationale" : "P9 attacks the court’s finding that the applicant knew the allegation was a rumour, stressing the lack of evidence and the presumption of innocence. It addresses the factual basis of the conviction, a key element in Article 10(3) analysis, giving it a solid but not overwhelming weight.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "D4",
+      "side" : "government",
+      "text" : "The Court’s finding that the applicant “knew that this was just a rumour” is based on the same evidence that the criminal court relied upon – namely the applicant’s own admission of ignorance of the veracity of the allegation and the absence of corroborating evidence.  The domestic courts’ assessment of the applicant’s intent to defame is therefore not a mere ‘judgment’ but a conclusion reached on the same factual basis that underpins the criminal conviction, and it does not violate the presumption of innocence because it is an inference drawn from the totality of the evidence presented at trial, including the applicant’s own statements, the lack of corroboration, and the nature of the allegations.  Consequently, the Court’s own reasoning does not invalidate the state’s interference."
+    },
+    "category" : "TRUTH_AND_VERIFICATION",
+    "strength" : 0.6,
+    "rationale" : "D4 counters P9 by arguing that the court’s inference of intent to defame was based on the same evidence used in the criminal trial. It is a relevant rebuttal but not as forceful as the original claim, hence a moderate rating.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "D5",
+      "side" : "government",
+      "text" : "The disciplinary sanction imposed on the applicant – a six‑day suspension with a twelve‑month suspension of enforcement – is a proportionate measure under Article 10(3).  The sanction is limited in duration, is strictly tied to the applicant’s breach of the duty of loyalty and confidentiality, and is the least intrusive means to restore confidence in the internal integrity of the National Republican Guard.  The Court’s assertion that the sanction “exceeds what is necessary” ignores the fact that the disciplinary proceedings were conducted independently of the criminal case and that the applicant’s breach of duty was established on the basis of the internal report and the applicant’s own position as Deputy Commander."
+    },
+    "category" : "SEVERITY_OF_SANCTION",
+    "strength" : 0.7,
+    "rationale" : "D5 defends the disciplinary sanction as proportionate, citing the internal report and the applicant’s duty of loyalty. The argument is strong because it directly addresses the proportionality test, but it is still less decisive than the whistle‑blowing claim.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "D6",
+      "side" : "government",
+      "text" : "The prosecution and subsequent civil damages are not disproportionate because the offence of aggravated defamation carries a minimum penalty of a fine and the court’s award of €1 000 in damages is consistent with the compensation for loss of reputation set out in national jurisprudence.  The Court’s proportionality assessment must therefore consider the statutory framework, the seriousness of the offence, and the impact on the public officer’s reputation, all of which justify the chosen sanctions."
+    },
+    "category" : "SEVERITY_OF_SANCTION",
+    "strength" : 0.6,
+    "rationale" : "D6 argues that the criminal penalty and civil damages are proportionate under national law. It is a relevant point but less compelling than the whistle‑blowing or proportionality arguments, so it receives a moderate strength.",
+    "duplicateOf" : null
+  } ],
+  "pruned" : { },
+  "violationStrength" : 0.9999402400000001,
+  "noViolationStrength" : 0.8477312,
+  "strengths" : {
+    "V" : 0.9999402400000001,
+    "NV" : 0.8477312,
+    "P1" : 0.8340000000000001,
+    "P2" : 0.982,
+    "P3" : 0.5,
+    "D1" : 0.8,
+    "D2" : 0.7839999999999999,
+    "D3" : 0.432,
+    "P4" : 0.7,
+    "P5" : 0.6,
+    "P6" : 0.5850000000000001,
+    "P7" : 0.8,
+    "P8" : 0.6,
+    "P9" : 0.27999999999999997,
+    "D4" : 0.6,
+    "D5" : 0.7,
+    "D6" : 0.6
+  },
+  "predicted" : "violation",
+  "actual" : null,
+  "semantics" : "DF-QuAD",
+  "alternatives" : {
+    "df-quad" : {
+      "name" : "DF-QuAD",
+      "violationStrength" : 0.9999402400000001,
+      "noViolationStrength" : 0.8477312,
+      "leading" : "violation"
+    },
+    "quad" : {
+      "name" : "QuAD",
+      "violationStrength" : 0.9999319600000001,
+      "noViolationStrength" : 0.6692648,
+      "leading" : "violation"
+    },
+    "euler" : {
+      "name" : "Euler-based",
+      "violationStrength" : 0.9563390381431577,
+      "noViolationStrength" : 0.7640111615689518,
+      "leading" : "violation"
+    }
+  },
+  "comparison" : {
+    "actual" : null,
+    "simulated" : {
+      "predicted" : "violation",
+      "violationStrength" : 0.9999402400000001,
+      "noViolationStrength" : 0.8477312,
+      "margin" : 0.15220904000000013,
+      "arguments" : {
+        "applicant" : 9,
+        "government" : 6
+      },
+      "attacks" : 5,
+      "supports" : 14,
+      "maxDepth" : 2,
+      "multiTarget" : 4,
+      "baseScoreByCategory" : {
+        "applicant" : {
+          "lawfulness_and_aim" : 1.1,
+          "public_interest" : 1.5,
+          "severity_of_sanction" : 1.85,
+          "truth_and_verification" : 1.4
+        },
+        "government" : {
+          "lawfulness_and_aim" : 2.1,
+          "severity_of_sanction" : 1.2999999999999998,
+          "truth_and_verification" : 0.6
+        }
+      }
+    },
+    "recorded" : {
+      "predicted" : "no_violation",
+      "violationStrength" : 0.9952000000000001,
+      "noViolationStrength" : 0.99676,
+      "margin" : -0.0015599999999998948,
+      "arguments" : {
+        "applicant" : 4,
+        "government" : 5
+      },
+      "attacks" : 0,
+      "supports" : 9,
+      "maxDepth" : 1,
+      "multiTarget" : 0,
+      "baseScoreByCategory" : {
+        "applicant" : {
+          "lawfulness_and_aim" : 1.9,
+          "truth_and_verification" : 0.8
+        },
+        "government" : {
+          "lawfulness_and_aim" : 2.0999999999999996,
+          "other" : 0.4,
+          "public_interest" : 0.6
+        }
+      }
+    },
+    "simulatedMatchesActual" : false,
+    "simulatedMatchesRecorded" : false,
+    "leaderChangedInRounds" : [ 2 ],
+    "settledFromRound" : 2
+  },
+  "graph" : {
+    "caseId" : "001-163822",
+    "title" : "Soares v. Portugal",
+    "decisions" : [ {
+      "id" : "V",
+      "text" : "There has been a violation of Article 10 of the Convention.",
+      "outcome" : "violation",
+      "strength" : 0.9999402400000001
+    }, {
+      "id" : "NV",
+      "text" : "There has been no violation of Article 10 of the Convention.",
+      "outcome" : "no_violation",
+      "strength" : 0.8477312
+    } ],
+    "actualOutcome" : null,
+    "predictedOutcome" : "violation",
+    "violationStrength" : 0.9999402400000001,
+    "noViolationStrength" : 0.8477312,
+    "arguments" : [ {
+      "id" : "P1",
+      "side" : "applicant",
+      "text" : "The state’s interference – criminal conviction, disciplinary sanction and repeated investigative inquiries – is disproportionate to the legitimate aim of protecting the reputation of a public officer, because the alleged wrongdoing was never substantiated and the applicant’s conduct was a genuine attempt to expose alleged mismanagement within a public institution.",
+      "category" : "severity_of_sanction",
+      "strength" : 0.6,
+      "baseScore" : 0.6,
+      "finalStrength" : 0.8340000000000001,
+      "edges" : [ {
+        "from" : "P1",
+        "to" : "V",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "P1 argues that the criminal conviction, disciplinary sanction and repeated investigations were disproportionate to the legitimate aim of protecting a public officer’s reputation, a point that hinges on the severity and proportionality of the state’s interference."
+    }, {
+      "id" : "P2",
+      "side" : "applicant",
+      "text" : "Under Article 10(3), the applicant’s email constitutes a protected whistle‑blowing activity: it concerns a matter of public interest (possible misuse of public funds) and was sent to a competent authority with the expectation of a proper investigation, not to defame an individual.",
+      "category" : "truth_and_verification",
+      "strength" : 0.7,
+      "baseScore" : 0.7,
+      "finalStrength" : 0.982,
+      "edges" : [ {
+        "from" : "P2",
+        "to" : "V",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "P2 claims the email is protected whistle‑blowing under Article 10(3) because it concerns a matter of public interest and was sent to a competent authority, a point that rests on the factual basis and verification of the allegations."
+    }, {
+      "id" : "P3",
+      "side" : "applicant",
+      "text" : "The domestic courts’ finding that the applicant acted with intent to defame is itself a breach of the presumption of innocence and of the proportionality test; the applicant was convicted on the basis of a single, unverified rumor, contrary to the principle that defamation must be proven with evidence.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.5,
+      "baseScore" : 0.5,
+      "finalStrength" : 0.5,
+      "edges" : [ {
+        "from" : "P3",
+        "to" : "V",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "P3 contends that the domestic courts’ finding of intent to defame violates the presumption of innocence and proportionality, a claim that addresses the legal legitimacy of the state’s restriction."
+    }, {
+      "id" : "D1",
+      "side" : "government",
+      "text" : "The interference was prescribed by law: the criminal code expressly criminalises aggravated defamation (Art. 114‑2) and the disciplinary code obliges members of the National Republican Guard to maintain loyalty and confidentiality (Art. 33‑2). The state therefore acted within the limits of its legal powers, fulfilling the requirement of Article 10(2) that any restriction must be prescribed by law.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.8,
+      "baseScore" : 0.8,
+      "finalStrength" : 0.8,
+      "edges" : [ {
+        "from" : "D1",
+        "to" : "NV",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "D1 asserts that the interference was prescribed by law (aggravated defamation and disciplinary code), satisfying Article 10(2)’s requirement that any restriction be legally grounded."
+    }, {
+      "id" : "D2",
+      "side" : "government",
+      "text" : "The legitimate aim of protecting the reputation of a public officer is a proportionate means to safeguard public trust in the administration of justice, as held in *López Jaramillo v. Spain* and *Bănică v. Romania*. The state’s measures – criminal prosecution, civil damages and disciplinary sanction – were tailored to the seriousness of the alleged defamation and to the public nature of the office in question.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.7,
+      "baseScore" : 0.7,
+      "finalStrength" : 0.7839999999999999,
+      "edges" : [ {
+        "from" : "D2",
+        "to" : "NV",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "D2 argues that protecting a public officer’s reputation is a proportionate legitimate aim, citing jurisprudence, and that the measures taken were tailored to the seriousness of the alleged defamation."
+    }, {
+      "id" : "D3",
+      "side" : "government",
+      "text" : "The state’s actions were necessary in a democratic society because the applicant’s allegations were unsubstantiated rumours that could have undermined confidence in the National Republican Guard. The courts’ findings of intent to defame were supported by evidence of the applicant’s knowledge of the unverified nature of the claim, satisfying the proportionality requirement that the restriction be the least intrusive means to achieve the legitimate aim.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.6,
+      "baseScore" : 0.6,
+      "finalStrength" : 0.432,
+      "edges" : [ {
+        "from" : "D3",
+        "to" : "NV",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "D3 maintains that the state’s actions were necessary because the allegations were unsubstantiated rumours, and that evidence of the applicant’s knowledge of the unverified nature of the claim satisfies the proportionality requirement."
+    }, {
+      "id" : "P4",
+      "side" : "applicant",
+      "text" : "The applicant’s email was sent to a competent public authority with the expectation that a proper investigation would be undertaken; this is the core requirement for whistle‑blowing to be protected under Article 10(3), as held in *S. V. A. v. France* and *Z. v. Germany*.  The content concerned a possible misuse of public funds, a matter of legitimate public interest, and the applicant was not seeking personal gain or publicity, thereby satisfying the statutory definition of a protected disclosure.",
+      "category" : "public_interest",
+      "strength" : 0.7,
+      "baseScore" : 0.7,
+      "finalStrength" : 0.7,
+      "edges" : [ {
+        "from" : "P4",
+        "to" : "P2",
+        "relation" : "support"
+      } ],
+      "depth" : 2,
+      "rationale" : "P4 argues that the email concerned a possible misuse of public funds – a matter of public interest – and was sent to a competent authority for investigation, which is the core requirement for whistle‑blowing protection under Article 10(3). The argument is directly relevant to the public‑interest test and carries a moderate to strong weight."
+    }, {
+      "id" : "P5",
+      "side" : "applicant",
+      "text" : "The government’s reliance on *López Jaramillo v. Spain* is misplaced because that case concerned the prosecution of a journalist for publishing unverified allegations that were not protected by the ‘public interest’ exception.  In the present case the applicant’s communication was directed to an official body for the purpose of remedial action, not to a private press, and therefore the Court’s earlier distinction between private and public dissemination is not applicable.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.6,
+      "baseScore" : 0.6,
+      "finalStrength" : 0.6,
+      "edges" : [ {
+        "from" : "P5",
+        "to" : "D2",
+        "relation" : "attack"
+      } ],
+      "depth" : 2,
+      "rationale" : "P5 challenges the government’s reliance on *López Jaramillo v. Spain*, arguing that the case concerned a journalist and private dissemination, whereas the applicant’s communication was directed to an official body. This is a legal‑interpretation argument about the applicability of case law, hence it falls under lawfulness_and_aim and is reasonably strong."
+    }, {
+      "id" : "P6",
+      "side" : "applicant",
+      "text" : "The state’s criminal conviction and disciplinary sanction are disproportionate because the applicant was subjected to three separate investigations that all concluded with no evidence of wrongdoing, yet the final criminal judgment relied solely on a single unverified rumor.  The principle of proportionality in Article 10(3) requires that restrictions be the least intrusive means; the continued disciplinary suspension, despite the absence of any factual findings, exceeds what is necessary to safeguard the public officer’s reputation.",
+      "category" : "severity_of_sanction",
+      "strength" : 0.65,
+      "baseScore" : 0.65,
+      "finalStrength" : 0.5850000000000001,
+      "edges" : [ {
+        "from" : "P6",
+        "to" : "P1",
+        "relation" : "support"
+      } ],
+      "depth" : 2,
+      "rationale" : "P6 contends that the criminal conviction and disciplinary suspension are disproportionate because multiple investigations found no evidence, yet the final judgment relied on a single unverified rumor. The argument focuses on the severity and proportionality of the sanctions, making severity_of_sanction the appropriate category and giving it a moderate‑to‑strong rating."
+    }, {
+      "id" : "P7",
+      "side" : "applicant",
+      "text" : "The applicant’s email was addressed to a competent public authority, not to the press, and the content concerned a possible misuse of public funds—an issue of public interest.  The Court in *S. V. A. v. France* held that disclosures made directly to a public body for the purpose of remedial action fall squarely within the scope of Article 10(3)’s whistle‑blowing exception, irrespective of whether the allegations are ultimately proven.  Therefore the applicant’s communication is protected, and the criminal conviction cannot be sustained under Article 10(3).",
+      "category" : "public_interest",
+      "strength" : 0.8,
+      "baseScore" : 0.8,
+      "finalStrength" : 0.8,
+      "edges" : [ {
+        "from" : "P7",
+        "to" : "P2",
+        "relation" : "support"
+      }, {
+        "from" : "P7",
+        "to" : "V",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "P7 argues that the email was a protected whistle‑blowing disclosure to a competent authority about possible misuse of public funds, a matter of public interest. The reference to *S. V. A. v. France* gives it strong jurisprudential support, making it a highly relevant argument."
+    }, {
+      "id" : "P8",
+      "side" : "applicant",
+      "text" : "The state’s disciplinary sanction—six days’ suspension with a twelve‑month suspension of enforcement—was imposed notwithstanding the fact that every investigative body (criminal, internal, and public‑prosecution) had already discontinued the proceedings on the ground of lack of evidence.  Under the proportionality test, a sanction that continues to restrict the applicant’s professional status, in the absence of any factual finding of wrongdoing, exceeds the least intrusive means required to safeguard the public officer’s reputation, violating Article 10(3).",
+      "category" : "severity_of_sanction",
+      "strength" : 0.6,
+      "baseScore" : 0.6,
+      "finalStrength" : 0.6,
+      "edges" : [ {
+        "from" : "P8",
+        "to" : "P6",
+        "relation" : "support"
+      }, {
+        "from" : "P8",
+        "to" : "V",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "P8 contests the proportionality of the six‑day suspension with a twelve‑month suspension of enforcement, arguing that no factual finding of wrongdoing exists. The argument is relevant but less decisive than the whistle‑blowing claim, hence a moderate strength."
+    }, {
+      "id" : "P9",
+      "side" : "applicant",
+      "text" : "The government’s argument that the allegations were unsubstantiated rumours is irrelevant because the Court’s own judgment found that the applicant “knew that this was just a rumour” and therefore acted with intent to defame.  That finding itself relies on a single, unverified claim and disregards the multiple investigations that all concluded there was no evidence of misconduct.  The presumption of innocence and the principle that defamation must be proven with evidence are core to Article 10(3); their violation renders the state’s interference unlawful.",
+      "category" : "truth_and_verification",
+      "strength" : 0.7,
+      "baseScore" : 0.7,
+      "finalStrength" : 0.27999999999999997,
+      "edges" : [ {
+        "from" : "P9",
+        "to" : "D3",
+        "relation" : "attack"
+      }, {
+        "from" : "P9",
+        "to" : "NV",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "P9 attacks the court’s finding that the applicant knew the allegation was a rumour, stressing the lack of evidence and the presumption of innocence. It addresses the factual basis of the conviction, a key element in Article 10(3) analysis, giving it a solid but not overwhelming weight."
+    }, {
+      "id" : "D4",
+      "side" : "government",
+      "text" : "The Court’s finding that the applicant “knew that this was just a rumour” is based on the same evidence that the criminal court relied upon – namely the applicant’s own admission of ignorance of the veracity of the allegation and the absence of corroborating evidence.  The domestic courts’ assessment of the applicant’s intent to defame is therefore not a mere ‘judgment’ but a conclusion reached on the same factual basis that underpins the criminal conviction, and it does not violate the presumption of innocence because it is an inference drawn from the totality of the evidence presented at trial, including the applicant’s own statements, the lack of corroboration, and the nature of the allegations.  Consequently, the Court’s own reasoning does not invalidate the state’s interference.",
+      "category" : "truth_and_verification",
+      "strength" : 0.6,
+      "baseScore" : 0.6,
+      "finalStrength" : 0.6,
+      "edges" : [ {
+        "from" : "D4",
+        "to" : "P9",
+        "relation" : "attack"
+      } ],
+      "depth" : 2,
+      "rationale" : "D4 counters P9 by arguing that the court’s inference of intent to defame was based on the same evidence used in the criminal trial. It is a relevant rebuttal but not as forceful as the original claim, hence a moderate rating."
+    }, {
+      "id" : "D5",
+      "side" : "government",
+      "text" : "The disciplinary sanction imposed on the applicant – a six‑day suspension with a twelve‑month suspension of enforcement – is a proportionate measure under Article 10(3).  The sanction is limited in duration, is strictly tied to the applicant’s breach of the duty of loyalty and confidentiality, and is the least intrusive means to restore confidence in the internal integrity of the National Republican Guard.  The Court’s assertion that the sanction “exceeds what is necessary” ignores the fact that the disciplinary proceedings were conducted independently of the criminal case and that the applicant’s breach of duty was established on the basis of the internal report and the applicant’s own position as Deputy Commander.",
+      "category" : "severity_of_sanction",
+      "strength" : 0.7,
+      "baseScore" : 0.7,
+      "finalStrength" : 0.7,
+      "edges" : [ {
+        "from" : "D5",
+        "to" : "D2",
+        "relation" : "support"
+      }, {
+        "from" : "D5",
+        "to" : "P6",
+        "relation" : "attack"
+      } ],
+      "depth" : 2,
+      "rationale" : "D5 defends the disciplinary sanction as proportionate, citing the internal report and the applicant’s duty of loyalty. The argument is strong because it directly addresses the proportionality test, but it is still less decisive than the whistle‑blowing claim."
+    }, {
+      "id" : "D6",
+      "side" : "government",
+      "text" : "The prosecution and subsequent civil damages are not disproportionate because the offence of aggravated defamation carries a minimum penalty of a fine and the court’s award of €1 000 in damages is consistent with the compensation for loss of reputation set out in national jurisprudence.  The Court’s proportionality assessment must therefore consider the statutory framework, the seriousness of the offence, and the impact on the public officer’s reputation, all of which justify the chosen sanctions.",
+      "category" : "severity_of_sanction",
+      "strength" : 0.6,
+      "baseScore" : 0.6,
+      "finalStrength" : 0.6,
+      "edges" : [ {
+        "from" : "D6",
+        "to" : "D2",
+        "relation" : "support"
+      } ],
+      "depth" : 2,
+      "rationale" : "D6 argues that the criminal penalty and civil damages are proportionate under national law. It is a relevant point but less compelling than the whistle‑blowing or proportionality arguments, so it receives a moderate strength."
+    } ],
+    "pruned" : [ ]
+  }
+}

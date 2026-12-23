@@ -1,0 +1,257 @@
+{
+  "caseId" : "001-158467",
+  "title" : "J.B. v. Poland",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.5961375
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.7461094000000001
+  } ],
+  "actualOutcome" : null,
+  "predictedOutcome" : "no_violation",
+  "violationStrength" : 0.5961375,
+  "noViolationStrength" : 0.7461094000000001,
+  "arguments" : [ {
+    "id" : "P1",
+    "side" : "applicant",
+    "text" : "The applicant, as a member of the Polish parliament, exercised his right to criticise socially negative phenomena, including allegations of journalist misconduct, in a public forum. This expression falls within the scope of legitimate political speech protected under Article 10 of the European Convention on Human Rights, particularly when addressing matters of public interest and institutional integrity.",
+    "category" : "other",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "finalStrength" : 0.75,
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Political speech in public forum protected under Article 10",
+    "factor" : "speaker_role",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P2",
+    "side" : "applicant",
+    "text" : "The domestic court found that the applicant's statements were 'unverified suspicions and accusations' and that he failed to demonstrate any factual basis for alleging that journalists from Super Express had cooperated in a financial plot. This finding undermines the claim that the statements were grounded in verifiable facts, and thus contradicts the requirement of a legitimate and proportionate restriction under Article 10.",
+    "category" : "truth_and_verification",
+    "strength" : 0.45,
+    "baseScore" : 0.45,
+    "finalStrength" : 0.45,
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Statements lacked factual basis; unverified accusations",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P3",
+    "side" : "applicant",
+    "text" : "The applicant's statements at the press conference, though not naming specific journalists, were made in a context that, for the average person, clearly implicated Super Express and its editorial staff, thereby directly targeting a specific media outlet and its practices. This context, combined with the public nature of the statements and the subsequent legal consequences, demonstrates a significant interference with freedom of expression.",
+    "category" : "content_and_form",
+    "strength" : 0.65,
+    "baseScore" : 0.65,
+    "finalStrength" : 0.9299999999999999,
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Public statements directly targeted specific media outlet",
+    "factor" : "reach_and_impact",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D1",
+    "side" : "government",
+    "text" : "The interference was prescribed by a clear and foreseeable legal framework: domestic law allows for the protection of personal rights, including professional credibility, in cases where public figures make unverified accusations of misconduct against media professionals, especially when such accusations are made in a public forum and lack factual foundation.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.76,
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Clear and foreseeable legal framework for protection of reputation",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D2",
+    "side" : "government",
+    "text" : "The domestic court's finding that the applicant's statements were 'unverified suspicions and accusations' and lacked any demonstrated factual basis was consistent with established principles of Article 10, which requires that restrictions on freedom of expression be grounded in verifiable facts and not in unsubstantiated allegations, particularly when targeting specific media outlets.",
+    "category" : "truth_and_verification",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "finalStrength" : 0.731,
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Court found statements unverified and unsubstantiated",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D3",
+    "side" : "government",
+    "text" : "The legitimate aim pursued by the domestic authorities was to protect the integrity of the media profession and the public's trust in journalism, by ensuring that allegations of financial misconduct by journalists are not made without credible evidence, thereby upholding public confidence in the independence and ethical standards of the press.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.10499999999999998,
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Protects media integrity and public trust in journalism",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P4",
+    "side" : "applicant",
+    "text" : "The applicant, as a member of the Polish parliament, made public statements in a formal political forum concerning alleged misconduct by journalists, which falls within the public interest in holding institutions accountable. Such criticism is essential to democratic discourse and is protected under Article 10 as a form of legitimate political speech, especially when addressing the integrity of the media profession and potential breaches of professional ethics.",
+    "category" : "other",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "finalStrength" : 0.85,
+    "edges" : [ {
+      "from" : "P4",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "P4",
+      "to" : "D3",
+      "relation" : "attack"
+    }, {
+      "from" : "P4",
+      "to" : "D4",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Political speech by a parliament member is protected under Article 10",
+    "factor" : "speaker_role",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P5",
+    "side" : "applicant",
+    "text" : "The domestic court's characterization of the applicant's statements as 'unverified suspicions' was not based on a factual assessment of the evidence presented, but rather on a subjective evaluation of the absence of proof. Under Article 10, a restriction on freedom of expression must be grounded in verifiable facts, not in the mere absence of evidence, particularly when the statements are made in a public forum by a public figure addressing institutional misconduct.",
+    "category" : "truth_and_verification",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.14,
+    "edges" : [ {
+      "from" : "P5",
+      "to" : "D2",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Absence of evidence is not sufficient to label statements as unverified",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P6",
+    "side" : "applicant",
+    "text" : "The press conference was a public, formal event broadcast to a wide audience, and the statements were made in a context that, for an ordinary person, unmistakably implicated Super Express as the source of the allegations. The form and content of the speech—particularly the reference to 'the tabloid's editor' and the accusation of financial cooperation—were clearly directed at a specific media outlet and its practices, demonstrating that the expression was not general but targeted, and thus more protected under Article 10.",
+    "category" : "status_of_person",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.8,
+    "edges" : [ {
+      "from" : "P6",
+      "to" : "P3",
+      "relation" : "support"
+    }, {
+      "from" : "P6",
+      "to" : "D1",
+      "relation" : "attack"
+    }, {
+      "from" : "P6",
+      "to" : "D4",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Specific accusation at a media outlet implicates professional integrity",
+    "factor" : "target_status",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D4",
+    "side" : "government",
+    "text" : "The interference with the applicant's freedom of expression served a legitimate public interest in preserving the integrity of the media profession and public trust in journalism, as allegations of financial misconduct by journalists undermine the independence and ethical foundations of the press, which are essential to a free and informed democratic society.",
+    "category" : "public_interest",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "finalStrength" : 0.025500000000000078,
+    "edges" : [ {
+      "from" : "D4",
+      "to" : "V",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Media integrity is essential to democratic society",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D5",
+    "side" : "government",
+    "text" : "Under Article 10, a restriction on freedom of expression must be based on verifiable facts, not on the absence of evidence. The domestic court correctly concluded that the applicant failed to present any evidence of financial cooperation between journalists and an informer, and that the allegations were not supported by credible facts, thus rejecting the claim that they were grounded in verifiable truth.",
+    "category" : "truth_and_verification",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.8,
+    "edges" : [ {
+      "from" : "D5",
+      "to" : "P5",
+      "relation" : "attack"
+    }, {
+      "from" : "D5",
+      "to" : "V",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "No credible evidence of financial misconduct exists",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D6",
+    "side" : "government",
+    "text" : "The domestic legal framework clearly prescribes that public figures who make unverified accusations of financial misconduct against media professionals may be held liable for defamation, and such liability is established in law through civil claims for personal rights, including professional credibility, which are directly protected under Polish law.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "finalStrength" : 0.75,
+    "edges" : [ {
+      "from" : "D6",
+      "to" : "D1",
+      "relation" : "support"
+    } ],
+    "depth" : 2,
+    "rationale" : "Defamation law is clear and accessible in Polish law",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  } ],
+  "pruned" : [ ]
+}

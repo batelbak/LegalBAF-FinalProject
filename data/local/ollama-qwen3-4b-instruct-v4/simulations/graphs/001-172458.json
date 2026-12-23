@@ -1,0 +1,211 @@
+{
+  "caseId" : "001-172458",
+  "title" : "Milisavljević v. Serbia",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.8044495159999999
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.50500169375
+  } ],
+  "actualOutcome" : null,
+  "predictedOutcome" : "violation",
+  "violationStrength" : 0.8044495159999999,
+  "noViolationStrength" : 0.50500169375,
+  "arguments" : [ {
+    "id" : "P1",
+    "side" : "applicant",
+    "text" : "The applicant's article, titled 'The Hague Investigator', did not express a personal opinion about Ms Kandić, but rather paraphrased and cited statements from other publications, with the relevant phrases clearly attributed to their sources. The fact that she omitted quotation marks around such paraphrased statements does not constitute an expression of her own belief, but rather a failure to follow journalistic standards of attribution, which does not equate to an intentional insult.",
+    "category" : "truth_and_verification",
+    "strength" : 0.95,
+    "baseScore" : 0.95,
+    "finalStrength" : 0.95,
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "P1",
+      "to" : "NV",
+      "relation" : "attack"
+    }, {
+      "from" : "P1",
+      "to" : "D4",
+      "relation" : "attack"
+    }, {
+      "from" : "P1",
+      "to" : "D5",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Paraphrased facts with attribution; no personal value judgment",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P2",
+    "side" : "applicant",
+    "text" : "The domestic court found a violation of Article 10 because the applicant failed to quote a statement about Ms Kandić being called a 'witch and a prostitute', despite the statement being taken from a different article in a different magazine. However, the Court did not examine whether that statement was itself a factual assertion or a value judgment, or whether it was published in a context that could be reasonably understood as a neutral report rather than a personal insult. The absence of such analysis undermines the legitimacy of the finding that the expression constituted an insult.",
+    "category" : "content_and_form",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "finalStrength" : 0.7155,
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "NV",
+      "relation" : "attack"
+    }, {
+      "from" : "P2",
+      "to" : "D1",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Domestic court failed to assess whether statement was a value judgment or neutral report",
+    "factor" : "tone_and_form",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P3",
+    "side" : "applicant",
+    "text" : "The sanction imposed—a judicial warning—was a minor and non-punitive measure, and did not constitute a significant restriction on freedom of expression. Moreover, the applicant was not a public figure, nor was she engaged in any activity that could be said to have been directly linked to the dissemination of a false or harmful message. The interference, therefore, was not justified under any legitimate aim, particularly given that the expression was based on publicly available information and did not contain any value judgment or factual error.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "finalStrength" : 0.81685,
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "P3",
+      "to" : "D3",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Judicial warning is minimal and non-punitive",
+    "factor" : "sanction",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D1",
+    "side" : "government",
+    "text" : "The article, while quoting third-party sources, presented the claim that Ms Kandić was called a 'witch and a prostitute' as a descriptive fact, without attribution or context, and in a tone that implied widespread public contempt. This framing, when read in context, constitutes a value-laden expression that, even if based on external content, was presented as a personal assessment of her character, thereby falling within the scope of an insult under domestic law.",
+    "category" : "content_and_form",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.352142,
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "V",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Framing as descriptive fact implies personal insult",
+    "factor" : "tone_and_form",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D2",
+    "side" : "government",
+    "text" : "The domestic criminal law, specifically Article 41 of the General Criminal Code, clearly and foreseeably criminalizes expressions that are intended to insult a person by conveying a derogatory judgment about their character or conduct, regardless of whether the statement is directly authored or paraphrased. The law provides a clear and predictable basis for regulating such expressions in the public sphere.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.9,
+    "baseScore" : 0.9,
+    "finalStrength" : 0.995,
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Law clearly and foreseeably criminalizes derogatory character judgments",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D3",
+    "side" : "government",
+    "text" : "The legitimate aim of protecting public order and preventing the spread of hate speech and incitement to violence is well-established in domestic jurisprudence, particularly in a context where a prominent human rights figure is subjected to sustained public hostility, threats, and accusations of anti-Serbian bias, and where such expressions are widely perceived as undermining social cohesion and democratic discourse.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "finalStrength" : 0.15567750000000002,
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "NV",
+      "relation" : "support"
+    }, {
+      "from" : "D3",
+      "to" : "D1",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Public order and hate speech prevention are legitimate aims",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D4",
+    "side" : "government",
+    "text" : "The domestic court correctly identified that the statement about Ms Kandić being called a 'witch and a prostitute' was not a neutral factual report but a value-laden expression conveying public contempt, regardless of its origin. In the context of the article, such a characterization was presented as a widespread perception, and thus functioned as a derogatory judgment on her character, which falls within the scope of an insult under domestic law.",
+    "category" : "content_and_form",
+    "strength" : 0.92,
+    "baseScore" : 0.92,
+    "finalStrength" : 0.04600000000000004,
+    "edges" : [ {
+      "from" : "D4",
+      "to" : "P2",
+      "relation" : "attack"
+    }, {
+      "from" : "D4",
+      "to" : "V",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "The phrase 'witch and a prostitute' is inherently value-laden and derogatory, regardless of source.",
+    "factor" : "tone_and_form",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D5",
+    "side" : "government",
+    "text" : "The expression in the article, by framing Ms Kandić's public denigration as a shared societal phenomenon and attributing it to widespread contempt, contributed to a hostile environment that undermines public discourse on human rights and war crimes. The judicial warning was proportionate because it addressed a public expression that, while based on third-party content, was presented in a manner that effectively communicated a personal and derogatory assessment of a prominent human rights figure.",
+    "category" : "public_interest",
+    "strength" : 0.78,
+    "baseScore" : 0.78,
+    "finalStrength" : 0.039000000000000035,
+    "edges" : [ {
+      "from" : "D5",
+      "to" : "P3",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "The article framed public hostility as a shared phenomenon, contributing to a hostile environment on human rights discourse.",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D6",
+    "side" : "government",
+    "text" : "The law in question, Article 41 of the General Criminal Code, is clearly and foreseeably worded to prohibit expressions that convey a derogatory judgment about a person's character, irrespective of whether the statement is directly authored or paraphrased. Its application is not dependent on the veracity of the content but on the form and tone of expression, which is a principle consistently upheld in domestic jurisprudence on public expression and insult.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.95,
+    "baseScore" : 0.95,
+    "finalStrength" : 0.95,
+    "edges" : [ {
+      "from" : "D6",
+      "to" : "D2",
+      "relation" : "support"
+    } ],
+    "depth" : 2,
+    "rationale" : "Article 41 is clear, accessible, and applies regardless of authorship or veracity.",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  } ],
+  "pruned" : [ ]
+}

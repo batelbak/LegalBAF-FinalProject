@@ -1,0 +1,281 @@
+{
+  "caseId" : "001-163822",
+  "title" : "Soares v. Portugal",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.8651874347033347
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.5979138345019531
+  } ],
+  "actualOutcome" : null,
+  "predictedOutcome" : "violation",
+  "violationStrength" : 0.8651874347033347,
+  "noViolationStrength" : 0.5979138345019531,
+  "arguments" : [ {
+    "id" : "P1",
+    "side" : "applicant",
+    "text" : "The applicant exercised his right to freedom of expression by reporting suspected misconduct to the competent supervisory authority, which constitutes a matter of public interest protected under Article 10 of the Convention.",
+    "category" : "public_interest",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "finalStrength" : 0.36124999999999996,
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Whistleblowing on public official misconduct is a core public interest protected by Article 10.",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P2",
+    "side" : "applicant",
+    "text" : "The domestic courts' requirement that a whistleblower must possess objective evidence to substantiate allegations before making them is an excessive restriction that chills the reporting of misconduct and is incompatible with the Convention.",
+    "category" : "other",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.301714959375,
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "NV",
+      "relation" : "attack"
+    }, {
+      "from" : "P2",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Requiring proof before reporting is an excessive prior restraint that chills protected speech.",
+    "factor" : "necessity_overall",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P3",
+    "side" : "applicant",
+    "text" : "The applicant acted in good faith and in accordance with his professional duties by reporting the suspected irregularities to the General Inspectorate of Internal Administration, rather than engaging in malicious defamation.",
+    "category" : "truth_and_verification",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.5529999999999999,
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Reporting to the competent supervisory authority demonstrates good faith and professional duty.",
+    "factor" : "good_faith",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D1",
+    "side" : "government",
+    "text" : "The domestic courts found that the applicant's allegations were based solely on unverified rumors and that he deliberately failed to clarify their authenticity with the restaurant owner, despite having the means to do so, thereby acting with the intent to undermine the honor of the Commander.",
+    "category" : "truth_and_verification",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.21000000000000008,
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "P3",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "The applicant admitted the allegations were based on rumors, undermining the good faith claim.",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D2",
+    "side" : "government",
+    "text" : "The interference pursued the legitimate aim of protecting the reputation and rights of others, as the applicant disseminated injurious statements about a public official's honesty and professional reputation without any factual basis to support them.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "finalStrength" : 0.5,
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "P1",
+      "relation" : "attack"
+    }, {
+      "from" : "D2",
+      "to" : "NV",
+      "relation" : "support"
+    }, {
+      "from" : "D2",
+      "to" : "P6",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Protecting the reputation of a public official is a legitimate aim under Article 10 § 2.",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D3",
+    "side" : "government",
+    "text" : "The domestic courts provided relevant and sufficient reasons for their decision, specifically noting that while whistleblowing is a duty, it cannot be used to cast suspicion unsupported by any factual element, which distinguishes this case from protected speech.",
+    "category" : "other",
+    "strength" : 0.65,
+    "baseScore" : 0.65,
+    "finalStrength" : 0.290875,
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "P2",
+      "relation" : "attack"
+    }, {
+      "from" : "D3",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "The domestic courts provided relevant and sufficient reasons for the restriction.",
+    "factor" : "domestic_reasoning",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D4",
+    "side" : "government",
+    "text" : "The applicant was a chief corporal, a military official with a duty of loyalty and hierarchical obedience, and his report was not made in the exercise of a public function or to a public body in a manner protected as political speech, but rather as a private accusation of a colleague's criminal conduct.",
+    "category" : "other",
+    "strength" : 0.15,
+    "baseScore" : 0.15,
+    "finalStrength" : 0.15,
+    "edges" : [ {
+      "from" : "D4",
+      "to" : "P1",
+      "relation" : "attack"
+    }, {
+      "from" : "D4",
+      "to" : "V",
+      "relation" : "attack"
+    }, {
+      "from" : "D4",
+      "to" : "P5",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Mischaracterizes the recipient as private; the report was to a supervisory authority, a core protected context.",
+    "factor" : "speaker_role",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D5",
+    "side" : "government",
+    "text" : "The domestic courts explicitly distinguished between the duty to report facts effectively observed and the use of whistleblowing as a basis to cast suspicion which cannot be supported by any factual element, providing a clear legal standard that the applicant failed to meet.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.65,
+    "baseScore" : 0.65,
+    "finalStrength" : 0.290875,
+    "edges" : [ {
+      "from" : "D5",
+      "to" : "P2",
+      "relation" : "attack"
+    }, {
+      "from" : "D5",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "The legal standard is clear, but the applicant's reliance on hearsay is a valid basis for restriction.",
+    "factor" : "legal_basis",
+    "secondFactor" : "fact_or_opinion",
+    "concession" : false
+  }, {
+    "id" : "D6",
+    "side" : "government",
+    "text" : "The applicant had the specific means to verify the truth of his allegations by consulting the restaurant owner, yet he deliberately chose not to do so, confirming his intent to disseminate false information rather than to seek the truth.",
+    "category" : "truth_and_verification",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "finalStrength" : 0.11250000000000004,
+    "edges" : [ {
+      "from" : "D6",
+      "to" : "D1",
+      "relation" : "support"
+    }, {
+      "from" : "D6",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Failure to verify easily accessible facts undermines the good faith claim and supports the defamation finding.",
+    "factor" : "good_faith",
+    "secondFactor" : "fact_or_opinion",
+    "concession" : false
+  }, {
+    "id" : "P4",
+    "side" : "applicant",
+    "text" : "The domestic courts relied on an unverified and logically flawed assertion that the applicant 'could easily have clarified its authenticity with the restaurant owner,' ignoring that the email was explicitly based on rumors heard from colleagues who feared reprisals, which renders such verification impossible without exposing the original sources.",
+    "category" : "truth_and_verification",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "finalStrength" : 0.85,
+    "edges" : [ {
+      "from" : "P4",
+      "to" : "D1",
+      "relation" : "attack"
+    }, {
+      "from" : "P4",
+      "to" : "D6",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Strong factual rebuttal to the 'easy verification' claim, highlighting the risk of exposing sources.",
+    "factor" : "good_faith",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P5",
+    "side" : "applicant",
+    "text" : "The applicant’s conduct did not involve a public defamation or a value judgment, but a specific factual allegation to a supervisory authority, and the domestic courts failed to distinguish between protected whistleblowing and malicious speech by applying the same 'strict evidence' standard to both, thereby failing to strike a fair balance between Article 10 and the protection of reputation.",
+    "category" : "other",
+    "strength" : 0.65,
+    "baseScore" : 0.65,
+    "finalStrength" : 0.5525,
+    "edges" : [ {
+      "from" : "P5",
+      "to" : "D3",
+      "relation" : "attack"
+    }, {
+      "from" : "P5",
+      "to" : "D5",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Relevant legal distinction regarding the recipient (supervisory authority) and the nature of the speech.",
+    "factor" : "domestic_reasoning",
+    "secondFactor" : "public_interest",
+    "concession" : false
+  }, {
+    "id" : "P6",
+    "side" : "applicant",
+    "text" : "The severity of the combined sanctions—criminal conviction, financial damages, and a disciplinary suspension—disproportionately chills the reporting of irregularities in the military, particularly given that all three independent investigations into the Commander’s conduct were discontinued for lack of evidence, proving the applicant’s good faith and the absence of any actual harm to the Commander’s reputation.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.4,
+    "edges" : [ {
+      "from" : "P6",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "P6",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Strong argument on proportionality, noting the cumulative impact of criminal, civil, and disciplinary sanctions.",
+    "factor" : "sanction",
+    "secondFactor" : "necessity_overall",
+    "concession" : false
+  } ],
+  "pruned" : [ ]
+}

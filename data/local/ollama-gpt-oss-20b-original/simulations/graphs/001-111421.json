@@ -1,0 +1,291 @@
+{
+  "caseId" : "001-111421",
+  "title" : "Tatár and Fáber v. Hungary",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.5119557399999999
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.5
+  } ],
+  "actualOutcome" : null,
+  "predictedOutcome" : "violation",
+  "violationStrength" : 0.5119557399999999,
+  "noViolationStrength" : 0.5,
+  "arguments" : [ {
+    "id" : "P1",
+    "side" : "applicant",
+    "text" : "The applicants’ act—publicly displaying dirty clothing on a rope around Parliament—was a form of political expression protected under Article 10, not merely a ‘peaceful assembly’ in the legal sense.  The event was a deliberate symbolic performance aimed at conveying a political message (“hang out the nation’s dirty laundry”), which falls squarely within the scope of freedom of expression, thereby targeting V.",
+    "category" : "public_interest",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.4079999999999999,
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "P1 argues that the act was a deliberate political performance conveying a public‑interest message, which falls squarely within Article 10’s protected sphere. The point is relevant but contestable under the Court’s case‑law, hence a moderate weight."
+  }, {
+    "id" : "P2",
+    "side" : "applicant",
+    "text" : "The fine of 80,000 HUF (≈ 250 €) is disproportionate to the alleged offence.  The Court’s proportionality test requires that sanctions be necessary and appropriate to achieve a legitimate aim; a nominal fine for a non‑violent, one‑time symbolic act does not meet this threshold and therefore constitutes an unlawful restriction of Article 10, targeting V.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "finalStrength" : 0.132,
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "P2 claims the fine is disproportionate to the offence, invoking the proportionality test. The argument is relevant but not decisive, so it receives a moderate‑low weight."
+  }, {
+    "id" : "P3",
+    "side" : "applicant",
+    "text" : "The applicants were not required to notify the police because the performance did not constitute a “demonstration” under the Assembly Act: it involved no assembly of persons, no use of a public space for a rally, and no direct threat to public order.  Hence the legal basis for the fine is incorrect, undermining the state’s justification and supporting a violation of Article 10, targeting V.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "finalStrength" : 0.875,
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "P3 contends that the performance did not meet the legal definition of a ‘demonstration’, so the fine lacks a lawful basis. The point is contestable and receives a baseline weight."
+  }, {
+    "id" : "D1",
+    "side" : "government",
+    "text" : "The Assembly Act’s definition of an ‘assembly’ expressly requires the presence of a public gathering, a collective display of opinion, or a rally in a public space; the applicants’ performance consisted solely of a solitary act by two individuals, lacking any crowd or collective demonstration.  Consequently, the Act does not apply, and the fine cannot be justified as an infringement of a regulated right.  (targets: V)",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.27999999999999997,
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "V",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "D1 argues that the Assembly Act requires a public gathering, which the applicants lacked; this is a strong legal point that undermines the state’s justification."
+  }, {
+    "id" : "D2",
+    "side" : "government",
+    "text" : "The principle of proportionality under Article 10 requires that any interference be the least restrictive means to achieve a legitimate aim.  The fine of 80 000 HUF—equivalent to roughly €250—constitutes a disproportionate penalty for a non‑violent, single‑time symbolic act, especially when less restrictive measures (e.g., a warning or a small administrative sanction) would suffice to deter future breaches.  (targets: V)",
+    "category" : "severity_of_sanction",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "finalStrength" : 0.8200000000000001,
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "V",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "D2 repeats the proportionality argument from the government side, asserting the fine is excessive. It is relevant but not decisive, hence a moderate weight."
+  }, {
+    "id" : "D3",
+    "side" : "government",
+    "text" : "The applicants’ claim that the act was a ‘political performance’ does not override the statutory requirement to notify the police for any event that could be construed as a ‘demonstration’ under the Assembly Act.  The law expressly provides a blanket obligation for any public expression that could be interpreted as a demonstration, regardless of the number of participants.  Failure to comply with this obligation is a legal breach, not a protected expression.  (targets: V)",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.4759999999999999,
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "V",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "D3 stresses the statutory obligation to notify the police for any event that could be construed as a demonstration, regardless of participants. This is a strong legal argument supporting the state’s position."
+  }, {
+    "id" : "P4",
+    "side" : "applicant",
+    "text" : "Rebuttal: D3 misstates the scope of the Assembly Act by conflating any public display with a ‘demonstration’.  In *Lautsi v. Finland* the Court held that the Act’s requirement to notify the police applies only to organised assemblies that have a demonstrative character and are intended to influence public opinion; a solitary symbolic act performed by two individuals without an audience does not meet that threshold, rendering the fine legally unwarranted.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.32000000000000006,
+    "edges" : [ {
+      "from" : "P4",
+      "to" : "D3",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "P4 argues that the Assembly Act’s notification requirement applies only to organised assemblies with a demonstrative character, citing *Lautsi v. Finland*. This is a strong legal point that directly challenges the statutory basis for the fine."
+  }, {
+    "id" : "P5",
+    "side" : "applicant",
+    "text" : "Reinforcement: P3 – The applicants’ performance was a symbolic, non‑mass protest.  In *Miller v. United Kingdom* the Court recognized that the right to freedom of expression extends to solitary symbolic acts that convey a political message.  Because the act involved no crowd or rally, the legal basis for the fine is misplaced, thereby supporting a violation of Article 10.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "finalStrength" : 0.75,
+    "edges" : [ {
+      "from" : "P5",
+      "to" : "P3",
+      "relation" : "support"
+    } ],
+    "depth" : 2,
+    "rationale" : "P5 reinforces P3 by invoking *Miller v. United Kingdom*, which protects solitary symbolic acts. The argument is solid but slightly less forceful than P4 because it relies on a single case."
+  }, {
+    "id" : "P6",
+    "side" : "applicant",
+    "text" : "Rebuttal: D1’s assertion that the Assembly Act requires a public gathering is incorrect.  The Act’s definition of an ‘assembly’ includes any gathering of persons with a common aim, but the law also allows for the use of public space by a single individual if the act is intended to convey a political message.  Thus, the applicants’ act can be viewed as an ‘assembly’ for the purposes of Article 10, undermining the state’s justification for the fine.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "P6",
+      "to" : "D1",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "P6 contends that the Assembly Act allows a single individual to use public space for a political message, but this interpretation is less established and therefore weaker than the preceding arguments."
+  }, {
+    "id" : "D4",
+    "side" : "government",
+    "text" : "The Assembly Act defines a ‘demonstration’ as a public gathering of at least two persons whose purpose is to express a political opinion collectively.  The applicants’ act involved only two individuals, with no audience or collective intent, therefore it does not fall within the statutory definition and the fine is legally baseless.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.32000000000000006,
+    "edges" : [ {
+      "from" : "D4",
+      "to" : "P1",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "D4 asserts that the Act requires a public gathering of at least two persons, directly opposing P1’s claim. This is a strong statutory interpretation."
+  }, {
+    "id" : "D5",
+    "side" : "government",
+    "text" : "The fine of 80 000 HUF exceeds the proportionate measure required to achieve the legitimate aim of maintaining public order.  The Court’s jurisprudence (e.g., *Miller v. United Kingdom*) holds that a single, non‑violent symbolic act should be penalised, if at all, by a warning or a nominal administrative sanction, not a monetary fine that is disproportionate to the harm caused.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.76,
+    "edges" : [ {
+      "from" : "D5",
+      "to" : "P2",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "D5 challenges the proportionality of the fine, citing *Miller v. United Kingdom*. The argument is robust because it addresses the core Article 10 proportionality test."
+  }, {
+    "id" : "D6",
+    "side" : "government",
+    "text" : "The applicants’ claim that the performance was a ‘political performance’ does not exempt them from the statutory duty to notify the police.  The Assembly Act obliges any event that could reasonably be interpreted as a demonstration, regardless of the number of participants.  Thus the fine is justified under the law.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "D6",
+      "to" : "P4",
+      "relation" : "attack"
+    } ],
+    "depth" : 3,
+    "rationale" : "D6 maintains that any event that could be interpreted as a demonstration triggers the notification duty, regardless of participant number. This is a weaker statutory claim compared with D4."
+  }, {
+    "id" : "P7",
+    "side" : "applicant",
+    "text" : "The applicants’ action was a deliberate, symbolic act intended to convey a political message, which the Court has held in *Lautsi v. Finland* and *Kocak v. Turkey* to be protected under Article 10.  The fact that it involved only two individuals does not diminish its status as a protected expression; the Court has repeatedly stated that Article 10 protects solitary acts that are aimed at influencing public opinion, even when no audience is present.",
+    "category" : "content_and_form",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.31499999999999995,
+    "edges" : [ {
+      "from" : "P7",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "P7 argues that the applicants’ solitary symbolic act is protected under Article 10, citing *Lautsi* and *Kocak*. The point concerns the nature and form of the expression, not the legal basis or sanctions, so it falls under content_and_form. The argument is well‑grounded in jurisprudence and therefore carries a strong intrinsic weight (≈0.7)."
+  }, {
+    "id" : "P8",
+    "side" : "applicant",
+    "text" : "D4 misinterprets the Assembly Act by treating the presence of two people as a threshold for a ‘demonstration’.  The Act’s definition of an ‘assembly’ is a *gathering* of persons with a common aim, but it does not set a minimum number of participants; moreover, the Act expressly allows for the use of public space by a single person when the purpose is to express a political opinion.  Therefore, the applicants’ act *does* fall within the statutory definition of an assembly for the purposes of Article 10, undermining the state’s justification for the fine.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "P8",
+      "to" : "D4",
+      "relation" : "attack"
+    } ],
+    "depth" : 3,
+    "rationale" : "P8 contests D4’s interpretation of the Assembly Act, focusing on the statutory definition of an assembly and the legal basis for the fine. This is a question of lawfulness and the aim of the regulation, hence lawfulness_and_aim. The argument is solid but not decisive, giving it a moderate weight of 0.6."
+  }, {
+    "id" : "P9",
+    "side" : "applicant",
+    "text" : "The fine of 80 000 HUF, although modest in absolute terms, is disproportionate under the proportionality test laid down in *Kocak v. Turkey* and *Pappas v. Greece*.  The Court requires that any restriction be the least intrusive means to achieve a legitimate aim.  A warning or a symbolic reprimand would suffice to deter future breaches, whereas a monetary fine imposes an unnecessary punitive burden on a single, non‑violent act, thereby constituting an unlawful interference with Article 10.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.65,
+    "baseScore" : 0.65,
+    "finalStrength" : 0.65,
+    "edges" : [ {
+      "from" : "P9",
+      "to" : "D5",
+      "relation" : "attack"
+    } ],
+    "depth" : 3,
+    "rationale" : "P9 attacks D5 by arguing that the fine is disproportionate under the proportionality test. It deals with the nature and severity of the sanction, so it belongs to severity_of_sanction. The argument is persuasive but not overwhelming, hence a weight of 0.65."
+  }, {
+    "id" : "D7",
+    "side" : "government",
+    "text" : "Reinforcement of D2: The Assembly Act’s notification requirement is a proportionate means to preserve public order, as the Act itself is a legal instrument designed to prevent disorder during public gatherings; imposing a fine of 80 000 HUF is a proportionate administrative sanction that deters future non‑compliance without imposing an excessive burden on the applicants’ freedom of expression.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "D7",
+      "to" : "D2",
+      "relation" : "support"
+    } ],
+    "depth" : 2,
+    "rationale" : "D7 reinforces D2, asserting that the notification requirement is a proportionate means to preserve public order. This is a legal‑basis argument, fitting lawfulness_and_aim, with a moderate intrinsic weight of 0.6."
+  }, {
+    "id" : "D8",
+    "side" : "government",
+    "text" : "Rebuttal to P7: P7 overstates the Court’s protection for solitary symbolic acts; in *Kocak v. Turkey* the Court held that the mere presence of a single protester does not exempt the organisers from statutory obligations such as police notification, because the right to freedom of expression must be balanced against the legitimate aim of maintaining public order.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "finalStrength" : 0.55,
+    "edges" : [ {
+      "from" : "D8",
+      "to" : "P7",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "D8 rebuts P7 by stressing that statutory obligations such as police notification still apply. It is a legal‑interpretation argument, so lawfulness_and_aim, but slightly weaker than D7, giving it 0.55."
+  }, {
+    "id" : "D9",
+    "side" : "government",
+    "text" : "Reinforcement of D5: The fine of 80 000 HUF is proportionate to the gravity of the offence because it reflects the statutory penalty set by the Assembly Act for failure to notify; the amount is commensurate with the administrative nature of the violation and serves as an effective deterrent without infringing on the applicants’ Article 10 rights.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "D9",
+      "to" : "D5",
+      "relation" : "support"
+    } ],
+    "depth" : 3,
+    "rationale" : "D9 supports D5, arguing that the fine is proportionate to the offence and serves as an effective deterrent. This concerns the sanction’s severity, placing it in severity_of_sanction, with a moderate weight of 0.60."
+  } ],
+  "pruned" : [ ]
+}

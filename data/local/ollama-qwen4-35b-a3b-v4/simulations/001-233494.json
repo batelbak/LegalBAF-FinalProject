@@ -1,0 +1,1815 @@
+{
+  "caseId" : "001-233494",
+  "title" : "Thomaidis v. Greece",
+  "rounds" : 3,
+  "maxArguments" : 3,
+  "events" : [ {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P1",
+    "text" : "The match-fixing scandal was a matter of overwhelming public interest in Greece at the time, concerning alleged criminal manipulation of professional football, and the domestic courts' conclusion that no discussion of substance took place ignores that the applicant, as a journalist, was covering a story of the utmost importance to the public, thereby engaging the highest level of protection under Article 10.",
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "V",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P2",
+    "text" : "The domestic courts imposed liability primarily because the content of the broadcasts was defamatory and because certain materials (the witness statement and intercepted conversations) were unlawful or already publicly known, yet Article 10 protects not only information that is \"favorable\" or novel but also reporting on ongoing matters of public concern even where the information had already entered the public domain, and the press has a duty to report matters already in the public sphere.",
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "P2",
+      "to" : "NV",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P3",
+    "text" : "The sanction imposed — a civil damages award of EUR 10,000 confirmed on appeal — carries a chilling effect on broadcast journalism in Greece, particularly regarding investigative reporting on organised crime and corruption in sport, as it penalises a journalist for the content of statements made by a guest whom he had expressly disavowed on air, effectively making the presenter an insurer of every utterance by an invited guest without any opportunity to exercise editorial control in real time.",
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "P3",
+      "to" : "NV",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D1",
+    "text" : "The domestic courts conducted a careful, multi-instance analysis under Article 10 of the Convention and Article 14 of the Constitution, finding that the broadcasts were designed to insult V.M. rather than to inform the public: no new information was revealed, the witness statement was read out in a context unrelated to the discussion that followed, and the applicant allowed a guest with a personal vendetta to read unlawfully intercepted transcripts and make gratuitously insulting remarks without any substantive counterweight or analysis from the programme's host.",
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "V",
+      "relation" : "attack"
+    }, {
+      "from" : "D1",
+      "to" : "NV",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D2",
+    "text" : "The applicant's own conduct undermines the claim of journalistic purpose: the domestic courts found that he had planned the two broadcasts in a way that indicated his intent to insult V.M., he did not prevent A.K. from reading the intercepted transcripts despite acknowledging their unlawful nature, and no meaningful debate or investigation into the match-fixing allegations took place during either programme, suggesting the broadcasts served a personal or editorial score rather than the public interest.",
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "V",
+      "relation" : "attack"
+    }, {
+      "from" : "D2",
+      "to" : "P1",
+      "relation" : "attack"
+    }, {
+      "from" : "D2",
+      "to" : "P2",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D3",
+    "text" : "The damages award of EUR 10,000 was modest relative to the EUR 500,000 claimed and proportionate to the damage caused by a national television broadcast reaching a wide audience of sports professionals and football fans; it neither threatens the viability of broadcast journalism nor creates a chilling effect, and the applicant's assertion that he was made an \"insurer\" of every guest's utterance ignores that as the main presenter he exercised editorial control over the programme's structure, content and guests and could have prevented the impugned material from being aired.",
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "V",
+      "relation" : "attack"
+    }, {
+      "from" : "D3",
+      "to" : "P3",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "P1",
+    "category" : "public_interest",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "rationale" : "Match-fixing was genuinely of public interest, but the domestic courts found no substantive discussion occurred, weakening the claim that highest protection applies.",
+    "strengths" : {
+      "V" : 0.775,
+      "NV" : 0.5,
+      "P1" : 0.55
+    },
+    "violationStrength" : 0.775,
+    "noViolationStrength" : 0.5,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "P2",
+    "category" : "public_interest",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "rationale" : "Legally sound that Article 10 covers already-public matters, but the illegality of the intercepted transcripts and witness statement severely limits this argument's force.",
+    "strengths" : {
+      "V" : 0.865,
+      "NV" : 0.3,
+      "P1" : 0.55,
+      "P2" : 0.4
+    },
+    "violationStrength" : 0.865,
+    "noViolationStrength" : 0.3,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "P3",
+    "category" : "severity_of_sanction",
+    "strength" : 0.35,
+    "baseScore" : 0.35,
+    "rationale" : "Chilling-effect concern is contestable; EUR 10,000 is modest, and the presenter's failure to exercise editorial control undermines the 'insurer' characterization.",
+    "strengths" : {
+      "V" : 0.91225,
+      "NV" : 0.195,
+      "P1" : 0.55,
+      "P2" : 0.4,
+      "P3" : 0.35
+    },
+    "violationStrength" : 0.91225,
+    "noViolationStrength" : 0.195,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "D1",
+    "category" : "other",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "rationale" : "Three levels of domestic courts carefully applied Article 10 standards, finding intent to insult, irrelevance to public debate, and failure of editorial control.",
+    "strengths" : {
+      "V" : 0.51225,
+      "NV" : 0.595,
+      "P1" : 0.55,
+      "P2" : 0.4,
+      "P3" : 0.35,
+      "D1" : 0.8
+    },
+    "violationStrength" : 0.51225,
+    "noViolationStrength" : 0.595,
+    "leading" : "no_violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "D2",
+    "category" : "truth_and_verification",
+    "strength" : 0.82,
+    "baseScore" : 0.82,
+    "rationale" : "Applicant's own conduct—planning broadcasts to insult, allowing unlawful transcripts, no substantive debate—directly contradicts the public-interest and journalistic-purpose claims.",
+    "strengths" : {
+      "V" : 0.2462584,
+      "NV" : 0.7016,
+      "P1" : 0.09900000000000003,
+      "P2" : 0.07200000000000001,
+      "P3" : 0.35,
+      "D1" : 0.8,
+      "D2" : 0.82
+    },
+    "violationStrength" : 0.2462584,
+    "noViolationStrength" : 0.7016,
+    "leading" : "no_violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "D3",
+    "category" : "severity_of_sanction",
+    "strength" : 0.72,
+    "baseScore" : 0.72,
+    "rationale" : "EUR 10,000 is modest relative to claim and audience reach; presenter's editorial control and failure to exercise it defeats the chilling-effect and insurer arguments.",
+    "strengths" : {
+      "V" : 0.12794627199999992,
+      "NV" : 0.818528,
+      "P1" : 0.09900000000000003,
+      "P2" : 0.07200000000000001,
+      "P3" : 0.09799999999999998,
+      "D1" : 0.8,
+      "D2" : 0.82,
+      "D3" : 0.72
+    },
+    "violationStrength" : 0.12794627199999992,
+    "noViolationStrength" : 0.818528,
+    "leading" : "no_violation"
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P4",
+    "text" : "The government's reliance on the finding that the broadcasts were \"designed to insult\" conflates the manner of presentation with the substance of the debate: the match-fixing allegations against V.M. were genuinely serious criminal accusations that had not yet been resolved at the time of the broadcasts, and in fact V.M. was only acquitted in 2021, meaning the public discussion the applicant facilitated was about unresolved allegations of crime, and the domestic courts should not have treated the existence of a personal dispute between A.K. and V.M. as negating the public-interest dimension of the broader match-fixing story the applicant was covering.",
+    "edges" : [ {
+      "from" : "P4",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "P4",
+      "to" : "D1",
+      "relation" : "attack"
+    }, {
+      "from" : "P4",
+      "to" : "D2",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P5",
+    "text" : "The government argues that the applicant \"could have prevented\" the impugned material from being aired, yet the facts show that A.M. did intervene by phone during the broadcast to complain about the unlawfully intercepted transcripts, and a guest remarked that they had become listeners rather than participants, indicating that the dynamic of a live or live-to-tape broadcast was already slipping from the applicant's control; the domestic courts' expectation that the applicant could have halted the proceedings entirely imposes a standard of editorial omnipresence that is incompatible with the reality of live television journalism and disproportionately chills the exercise of the press's watchdog function.",
+    "edges" : [ {
+      "from" : "P5",
+      "to" : "NV",
+      "relation" : "attack"
+    }, {
+      "from" : "P5",
+      "to" : "D3",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D4",
+    "text" : "The applicant's invocation of the match-fixing scandal's public interest is undermined by the domestic courts' finding that the information broadcast had already entered the public domain before the two programmes, including the intercepted conversation content shared by A.K. himself; the applicant's decision to re-broadcast already-public material in a format that amplified gratuitous insults rather than advancing understanding does not constitute journalistic reporting protected by Article 10 but rather gratuitous defamation dressed in the language of public interest.",
+    "edges" : [ {
+      "from" : "D4",
+      "to" : "V",
+      "relation" : "attack"
+    }, {
+      "from" : "D4",
+      "to" : "P1",
+      "relation" : "attack"
+    }, {
+      "from" : "D4",
+      "to" : "P2",
+      "relation" : "attack"
+    }, {
+      "from" : "D4",
+      "to" : "P4",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D5",
+    "text" : "The applicant's argument that he was made an 'insurer' of every utterance by a guest ignores that he deliberately invited A.K. on the programme knowing A.K.'s history of conflict with V.M., announced A.K.'s appearance the previous day to build anticipation, and then allowed A.K. to read unlawfully intercepted transcripts and make sustained insulting statements — including calling V.M. 'the trash of Greek football' and someone who should 'go to jail' — without cutting him off or providing any substantive contextual analysis; editorial control was exercised in the sense that the applicant planned and permitted the programme's structure, and the inability or refusal to rein in a guest he had himself invited and promoted cannot be transformed into a justification under Article 10.",
+    "edges" : [ {
+      "from" : "D5",
+      "to" : "V",
+      "relation" : "attack"
+    }, {
+      "from" : "D5",
+      "to" : "P3",
+      "relation" : "attack"
+    }, {
+      "from" : "D5",
+      "to" : "P5",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D6",
+    "text" : "Even accepting that the match-fixing scandal was of public interest, the applicant's conduct fell short of the standards expected of broadcast journalism: he read a witness statement from a criminal investigation file that was expressly prohibited by Presidential Decree no. 77/2003, and he allowed unlawfully intercepted conversations to be aired — both acts of illegality that the domestic courts correctly weighed; Article 10 does not shield a journalist who disseminates unlawfully obtained material regardless of the public importance of the underlying subject matter, and the domestic courts were entitled to find that the applicant's intent was to insult rather than to inform given the gratuitously offensive content and the absence of any meaningful analysis.",
+    "edges" : [ {
+      "from" : "D6",
+      "to" : "V",
+      "relation" : "attack"
+    }, {
+      "from" : "D6",
+      "to" : "P4",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "P4",
+    "category" : "public_interest",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "rationale" : "V.M.'s 2021 acquittal retrospectively validates the public-interest claim, but does not cure the broadcasts' gratuitous insult character.",
+    "strengths" : {
+      "V" : 0.45746848701099996,
+      "NV" : 0.5171676,
+      "P1" : 0.3470500000000001,
+      "P2" : 0.25240000000000007,
+      "P3" : 0.09799999999999998,
+      "D1" : 0.36,
+      "D2" : 0.36899999999999994,
+      "D3" : 0.72,
+      "P4" : 0.55
+    },
+    "violationStrength" : 0.45746848701099996,
+    "noViolationStrength" : 0.5171676,
+    "leading" : "no_violation"
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "P5",
+    "category" : "other",
+    "strength" : 0.35,
+    "baseScore" : 0.35,
+    "rationale" : "Live-broadcast dynamics genuinely limited control, but applicant pre-planned A.K.'s appearance, undermining the loss-of-control claim.",
+    "strengths" : {
+      "V" : 0.5180395728709001,
+      "NV" : 0.377728986,
+      "P1" : 0.3470500000000001,
+      "P2" : 0.25240000000000007,
+      "P3" : 0.1862,
+      "D1" : 0.36,
+      "D2" : 0.36899999999999994,
+      "D3" : 0.46799999999999997,
+      "P4" : 0.55,
+      "P5" : 0.35
+    },
+    "violationStrength" : 0.5180395728709001,
+    "noViolationStrength" : 0.377728986,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "D4",
+    "category" : "public_interest",
+    "strength" : 0.72,
+    "baseScore" : 0.72,
+    "rationale" : "Information was already public; re-broadcasting it to amplify insults rather than advance debate is a strong counterweight to public-interest claim.",
+    "strengths" : {
+      "V" : 0.19062356585909246,
+      "NV" : 0.5938122758304001,
+      "P1" : 0.04716712000000001,
+      "P2" : 0.034303360000000005,
+      "P3" : 0.1862,
+      "D1" : 0.6768000000000001,
+      "D2" : 0.6937199999999999,
+      "D3" : 0.46799999999999997,
+      "P4" : 0.15400000000000003,
+      "P5" : 0.35,
+      "D4" : 0.72
+    },
+    "violationStrength" : 0.19062356585909246,
+    "noViolationStrength" : 0.5938122758304001,
+    "leading" : "no_violation"
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "D5",
+    "category" : "other",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "rationale" : "Applicant deliberately invited and promoted A.K., then failed to exercise editorial control; directly contradicts the 'insurer' defence.",
+    "strengths" : {
+      "V" : 0.12069531204897832,
+      "NV" : 0.7770633337711872,
+      "P1" : 0.04716712000000001,
+      "P2" : 0.034303360000000005,
+      "P3" : 0.023127999999999982,
+      "D1" : 0.6768000000000001,
+      "D2" : 0.6937199999999999,
+      "D3" : 0.6696,
+      "P4" : 0.15400000000000003,
+      "P5" : 0.07,
+      "D4" : 0.72,
+      "D5" : 0.8
+    },
+    "violationStrength" : 0.12069531204897832,
+    "noViolationStrength" : 0.7770633337711872,
+    "leading" : "no_violation"
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "D6",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.82,
+    "baseScore" : 0.82,
+    "rationale" : "Dissemination of legally prohibited material (investigation file, intercepted conversations) is a decisive factor; Article 10 does not shield illegality.",
+    "strengths" : {
+      "V" : 0.05045121028551419,
+      "NV" : 0.8328434707998378,
+      "P1" : 0.031220481599999905,
+      "P2" : 0.02270580479999995,
+      "P3" : 0.023127999999999982,
+      "D1" : 0.7778240000000001,
+      "D2" : 0.7972696,
+      "D3" : 0.6696,
+      "P4" : 0.027719999999999967,
+      "P5" : 0.07,
+      "D4" : 0.72,
+      "D5" : 0.8,
+      "D6" : 0.82
+    },
+    "violationStrength" : 0.05045121028551419,
+    "noViolationStrength" : 0.8328434707998378,
+    "leading" : "no_violation"
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P6",
+    "text" : "The government's position that Article 10 does not shield a journalist who disseminates unlawfully obtained material sets an absolute standard that has no basis in the Court's case-law: the European Court has consistently held that the protection of Article 10 applies not only to inoffensive or accurate information but also to material whose dissemination may shock or disturb, and the press's ability to report on unlawfully obtained evidence is a question that goes to proportionality of the interference, not to whether Article 10 applies at all.",
+    "edges" : [ {
+      "from" : "P6",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "P6",
+      "to" : "D6",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P7",
+    "text" : "The domestic courts' finding that the applicant had an 'intent to insult' V.M. is contradicted by his own conduct during the broadcasts: he expressly stated that he could not condone A.K.'s views, he identified the intercepted transcripts as 'unlawful', and he attempted to distance himself from the content — actions that demonstrate journalistic caution rather than an intent to insult, and that the domestic courts dismissed without adequately explaining why these contemporaneous disavowals were mere performance rather than genuine editorial distancing.",
+    "edges" : [ {
+      "from" : "P7",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "P7",
+      "to" : "D2",
+      "relation" : "attack"
+    }, {
+      "from" : "P7",
+      "to" : "D5",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P8",
+    "text" : "The domestic courts found the broadcasts defamatory partly because no substantive discussion or counterweight was provided against A.K.'s remarks, yet they simultaneously accepted that the applicant bore responsibility as presenter — this reasoning effectively penalises the applicant for a perceived failure of editorial moderation rather than for any harmful statement he himself made, and Article 10 requires that liability not be imposed on a journalist for the tone or excesses of a guest unless the journalist actively endorsed or adopted those views, which the domestic courts did not find.",
+    "edges" : [ {
+      "from" : "P8",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "P8",
+      "to" : "D5",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D7",
+    "text" : "The applicant's argument (P6) that Article 10 applies regardless of the legality of dissemination conflates the applicability of Article 10 with whether the interference was proportionate: while Article 10 does apply to this complaint, the domestic courts' finding that the applicant disseminated material expressly prohibited by Presidential Decree no. 77/2003 and unlawfully intercepted conversations is a critical factor in the proportionality assessment — the legality of the means employed is central to determining whether the interference was 'necessary in a democratic society,' and a journalist who bypasses legal prohibitions on the dissemination of investigative materials cannot claim the full protective umbrella of Article 10.",
+    "edges" : [ {
+      "from" : "D7",
+      "to" : "V",
+      "relation" : "attack"
+    }, {
+      "from" : "D7",
+      "to" : "P6",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D8",
+    "text" : "The applicant's argument (P8) that Article 10 requires liability not be imposed on a journalist for a guest's excesses unless the journalist actively endorsed those views is contradicted by the facts: the applicant announced A.K.'s appearance the day before on the programme's website to build anticipation, invited him to appear, and allowed him to read intercepted transcripts and make sustained defamatory remarks without intervention — this is not a case of an unforeseeable outburst by an uninvited voice but of a deliberately constructed broadcast in which the applicant, as the architect of the programme's content, bore editorial responsibility for what was aired under his watch.",
+    "edges" : [ {
+      "from" : "D8",
+      "to" : "V",
+      "relation" : "attack"
+    }, {
+      "from" : "D8",
+      "to" : "P8",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D9",
+    "text" : "Even on the applicant's own account (P7), his contemporaneous disavowals of A.K.'s views and his labelling of the transcripts as 'unlawful' do not negate the finding of intent to insult: the domestic courts examined these very statements and found them insufficient because the applicant had planned the programmes to provide A.K. with a platform for his accusations, had announced A.K.'s appearance in advance, and had structured both broadcasts around the airing of material that the courts found was unnecessary for public information and was disseminated in breach of legal prohibitions — the disavowals came after the fact and did not alter the programme's design or prevent the harm.",
+    "edges" : [ {
+      "from" : "D9",
+      "to" : "V",
+      "relation" : "attack"
+    }, {
+      "from" : "D9",
+      "to" : "P7",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "P6",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "rationale" : "Correctly states that unlawfulness goes to proportionality, not applicability; consistent with Court's case-law but somewhat abstract.",
+    "strengths" : {
+      "V" : 0.3154596971103552,
+      "NV" : 0.80216439543408,
+      "P1" : 0.03999113271999999,
+      "P2" : 0.029084460159999992,
+      "P3" : 0.023127999999999982,
+      "D1" : 0.7222608,
+      "D2" : 0.74031732,
+      "D3" : 0.6696,
+      "P4" : 0.09717399999999998,
+      "P5" : 0.07,
+      "D4" : 0.72,
+      "D5" : 0.8,
+      "D6" : 0.36899999999999994,
+      "P6" : 0.55
+    },
+    "violationStrength" : 0.3154596971103552,
+    "noViolationStrength" : 0.80216439543408,
+    "leading" : "no_violation"
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "P7",
+    "category" : "truth_and_verification",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "rationale" : "Applicant's on-air disavowals are contradicted by his failure to prevent A.K.; courts found planned design undermined them.",
+    "strengths" : {
+      "V" : 0.38498820259227495,
+      "NV" : 0.7372169315928625,
+      "P1" : 0.07419379290400002,
+      "P2" : 0.053959122112000046,
+      "P3" : 0.06019552000000006,
+      "D1" : 0.7222608,
+      "D2" : 0.518222124,
+      "D3" : 0.60912,
+      "P4" : 0.09717399999999998,
+      "P5" : 0.15399999999999997,
+      "D4" : 0.72,
+      "D5" : 0.56,
+      "D6" : 0.36899999999999994,
+      "P6" : 0.55,
+      "P7" : 0.3
+    },
+    "violationStrength" : 0.38498820259227495,
+    "noViolationStrength" : 0.7372169315928625,
+    "leading" : "no_violation"
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "P8",
+    "category" : "other",
+    "strength" : 0.25,
+    "baseScore" : 0.25,
+    "rationale" : "Misstates Article 10 standard: presenter who invites guest and structures programme bears editorial responsibility for content aired.",
+    "strengths" : {
+      "V" : 0.41759612630731463,
+      "NV" : 0.7055134733357517,
+      "P1" : 0.07419379290400002,
+      "P2" : 0.053959122112000046,
+      "P3" : 0.08651048,
+      "D1" : 0.7222608,
+      "D2" : 0.518222124,
+      "D3" : 0.57384,
+      "P4" : 0.09717399999999998,
+      "P5" : 0.20299999999999999,
+      "D4" : 0.72,
+      "D5" : 0.42,
+      "D6" : 0.36899999999999994,
+      "P6" : 0.55,
+      "P7" : 0.3,
+      "P8" : 0.25
+    },
+    "violationStrength" : 0.41759612630731463,
+    "noViolationStrength" : 0.7055134733357517,
+    "leading" : "no_violation"
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "D7",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.65,
+    "baseScore" : 0.65,
+    "rationale" : "Correctly links dissemination of legally prohibited material to proportionality; strengthens Government's position on necessity.",
+    "strengths" : {
+      "V" : 0.33849405953718037,
+      "NV" : 0.7246280204587804,
+      "P1" : 0.07020314664440008,
+      "P2" : 0.05105683392320004,
+      "P3" : 0.08651048,
+      "D1" : 0.75837688,
+      "D2" : 0.5441354114,
+      "D3" : 0.57384,
+      "P4" : 0.05202889999999999,
+      "P5" : 0.20299999999999999,
+      "D4" : 0.72,
+      "D5" : 0.42,
+      "D6" : 0.66215,
+      "P6" : 0.1925,
+      "P7" : 0.3,
+      "P8" : 0.25,
+      "D7" : 0.65
+    },
+    "violationStrength" : 0.33849405953718037,
+    "noViolationStrength" : 0.7246280204587804,
+    "leading" : "no_violation"
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "D8",
+    "category" : "other",
+    "strength" : 0.72,
+    "baseScore" : 0.72,
+    "rationale" : "Facts decisively undermine P8: applicant pre-announced A.K., invited him, allowed sustained defamation without intervention.",
+    "strengths" : {
+      "V" : 0.295029833122196,
+      "NV" : 0.7475388235557211,
+      "P1" : 0.07020314664440008,
+      "P2" : 0.05105683392320004,
+      "P3" : 0.06721519884800004,
+      "D1" : 0.75837688,
+      "D2" : 0.5441354114,
+      "D3" : 0.5992416,
+      "P4" : 0.05202889999999999,
+      "P5" : 0.16771999999999998,
+      "D4" : 0.72,
+      "D5" : 0.5208,
+      "D6" : 0.66215,
+      "P6" : 0.1925,
+      "P7" : 0.3,
+      "P8" : 0.07,
+      "D7" : 0.65,
+      "D8" : 0.72
+    },
+    "violationStrength" : 0.295029833122196,
+    "noViolationStrength" : 0.7475388235557211,
+    "leading" : "no_violation"
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "D9",
+    "category" : "truth_and_verification",
+    "strength" : 0.68,
+    "baseScore" : 0.68,
+    "rationale" : "Explains why disavowals were insufficient given planned design; directly rebuts applicant's good-faith claim with factual detail.",
+    "strengths" : {
+      "V" : 0.21551910051539241,
+      "NV" : 0.7893701278956335,
+      "P1" : 0.04578234938076797,
+      "P2" : 0.03329625409510395,
+      "P3" : 0.04154316316344325,
+      "D1" : 0.75837688,
+      "D2" : 0.702712017008,
+      "D3" : 0.637489152,
+      "P4" : 0.05202889999999999,
+      "P5" : 0.11459839999999996,
+      "D4" : 0.72,
+      "D5" : 0.6725760000000001,
+      "D6" : 0.66215,
+      "P6" : 0.1925,
+      "P7" : 0.09599999999999997,
+      "P8" : 0.07,
+      "D7" : 0.65,
+      "D8" : 0.72,
+      "D9" : 0.68
+    },
+    "violationStrength" : 0.21551910051539241,
+    "noViolationStrength" : 0.7893701278956335,
+    "leading" : "no_violation"
+  }, {
+    "type" : "verdict",
+    "violationStrength" : 0.21551910051539241,
+    "noViolationStrength" : 0.7893701278956335,
+    "strengths" : {
+      "V" : 0.21551910051539241,
+      "NV" : 0.7893701278956335,
+      "P1" : 0.04578234938076797,
+      "P2" : 0.03329625409510395,
+      "P3" : 0.04154316316344325,
+      "D1" : 0.75837688,
+      "D2" : 0.702712017008,
+      "D3" : 0.637489152,
+      "P4" : 0.05202889999999999,
+      "P5" : 0.11459839999999996,
+      "D4" : 0.72,
+      "D5" : 0.6725760000000001,
+      "D6" : 0.66215,
+      "P6" : 0.1925,
+      "P7" : 0.09599999999999997,
+      "P8" : 0.07,
+      "D7" : 0.65,
+      "D8" : 0.72,
+      "D9" : 0.68
+    },
+    "predicted" : "no_violation",
+    "actual" : null,
+    "semantics" : "DF-QuAD",
+    "alternatives" : {
+      "df-quad" : {
+        "name" : "DF-QuAD",
+        "violationStrength" : 0.21551910051539241,
+        "noViolationStrength" : 0.7893701278956335,
+        "leading" : "no_violation"
+      },
+      "quad" : {
+        "name" : "QuAD",
+        "violationStrength" : 0.35775955025769623,
+        "noViolationStrength" : 0.6446850639478168,
+        "leading" : "no_violation"
+      },
+      "euler" : {
+        "name" : "Euler-based",
+        "violationStrength" : 0.25394655365140417,
+        "noViolationStrength" : 0.5177424009296219,
+        "leading" : "no_violation"
+      }
+    }
+  } ],
+  "transcript" : [ {
+    "round" : 1,
+    "argumentId" : "P1",
+    "side" : "applicant",
+    "text" : "The match-fixing scandal was a matter of overwhelming public interest in Greece at the time, concerning alleged criminal manipulation of professional football, and the domestic courts' conclusion that no discussion of substance took place ignores that the applicant, as a journalist, was covering a story of the utmost importance to the public, thereby engaging the highest level of protection under Article 10.",
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "P2",
+    "side" : "applicant",
+    "text" : "The domestic courts imposed liability primarily because the content of the broadcasts was defamatory and because certain materials (the witness statement and intercepted conversations) were unlawful or already publicly known, yet Article 10 protects not only information that is \"favorable\" or novel but also reporting on ongoing matters of public concern even where the information had already entered the public domain, and the press has a duty to report matters already in the public sphere.",
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "P2",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "P3",
+    "side" : "applicant",
+    "text" : "The sanction imposed — a civil damages award of EUR 10,000 confirmed on appeal — carries a chilling effect on broadcast journalism in Greece, particularly regarding investigative reporting on organised crime and corruption in sport, as it penalises a journalist for the content of statements made by a guest whom he had expressly disavowed on air, effectively making the presenter an insurer of every utterance by an invited guest without any opportunity to exercise editorial control in real time.",
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "P3",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "D1",
+    "side" : "government",
+    "text" : "The domestic courts conducted a careful, multi-instance analysis under Article 10 of the Convention and Article 14 of the Constitution, finding that the broadcasts were designed to insult V.M. rather than to inform the public: no new information was revealed, the witness statement was read out in a context unrelated to the discussion that followed, and the applicant allowed a guest with a personal vendetta to read unlawfully intercepted transcripts and make gratuitously insulting remarks without any substantive counterweight or analysis from the programme's host.",
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "V",
+      "relation" : "attack"
+    }, {
+      "from" : "D1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "D2",
+    "side" : "government",
+    "text" : "The applicant's own conduct undermines the claim of journalistic purpose: the domestic courts found that he had planned the two broadcasts in a way that indicated his intent to insult V.M., he did not prevent A.K. from reading the intercepted transcripts despite acknowledging their unlawful nature, and no meaningful debate or investigation into the match-fixing allegations took place during either programme, suggesting the broadcasts served a personal or editorial score rather than the public interest.",
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "V",
+      "relation" : "attack"
+    }, {
+      "from" : "D2",
+      "to" : "P1",
+      "relation" : "attack"
+    }, {
+      "from" : "D2",
+      "to" : "P2",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "D3",
+    "side" : "government",
+    "text" : "The damages award of EUR 10,000 was modest relative to the EUR 500,000 claimed and proportionate to the damage caused by a national television broadcast reaching a wide audience of sports professionals and football fans; it neither threatens the viability of broadcast journalism nor creates a chilling effect, and the applicant's assertion that he was made an \"insurer\" of every guest's utterance ignores that as the main presenter he exercised editorial control over the programme's structure, content and guests and could have prevented the impugned material from being aired.",
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "V",
+      "relation" : "attack"
+    }, {
+      "from" : "D3",
+      "to" : "P3",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "P4",
+    "side" : "applicant",
+    "text" : "The government's reliance on the finding that the broadcasts were \"designed to insult\" conflates the manner of presentation with the substance of the debate: the match-fixing allegations against V.M. were genuinely serious criminal accusations that had not yet been resolved at the time of the broadcasts, and in fact V.M. was only acquitted in 2021, meaning the public discussion the applicant facilitated was about unresolved allegations of crime, and the domestic courts should not have treated the existence of a personal dispute between A.K. and V.M. as negating the public-interest dimension of the broader match-fixing story the applicant was covering.",
+    "edges" : [ {
+      "from" : "P4",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "P4",
+      "to" : "D1",
+      "relation" : "attack"
+    }, {
+      "from" : "P4",
+      "to" : "D2",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "P5",
+    "side" : "applicant",
+    "text" : "The government argues that the applicant \"could have prevented\" the impugned material from being aired, yet the facts show that A.M. did intervene by phone during the broadcast to complain about the unlawfully intercepted transcripts, and a guest remarked that they had become listeners rather than participants, indicating that the dynamic of a live or live-to-tape broadcast was already slipping from the applicant's control; the domestic courts' expectation that the applicant could have halted the proceedings entirely imposes a standard of editorial omnipresence that is incompatible with the reality of live television journalism and disproportionately chills the exercise of the press's watchdog function.",
+    "edges" : [ {
+      "from" : "P5",
+      "to" : "NV",
+      "relation" : "attack"
+    }, {
+      "from" : "P5",
+      "to" : "D3",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "D4",
+    "side" : "government",
+    "text" : "The applicant's invocation of the match-fixing scandal's public interest is undermined by the domestic courts' finding that the information broadcast had already entered the public domain before the two programmes, including the intercepted conversation content shared by A.K. himself; the applicant's decision to re-broadcast already-public material in a format that amplified gratuitous insults rather than advancing understanding does not constitute journalistic reporting protected by Article 10 but rather gratuitous defamation dressed in the language of public interest.",
+    "edges" : [ {
+      "from" : "D4",
+      "to" : "V",
+      "relation" : "attack"
+    }, {
+      "from" : "D4",
+      "to" : "P1",
+      "relation" : "attack"
+    }, {
+      "from" : "D4",
+      "to" : "P2",
+      "relation" : "attack"
+    }, {
+      "from" : "D4",
+      "to" : "P4",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "D5",
+    "side" : "government",
+    "text" : "The applicant's argument that he was made an 'insurer' of every utterance by a guest ignores that he deliberately invited A.K. on the programme knowing A.K.'s history of conflict with V.M., announced A.K.'s appearance the previous day to build anticipation, and then allowed A.K. to read unlawfully intercepted transcripts and make sustained insulting statements — including calling V.M. 'the trash of Greek football' and someone who should 'go to jail' — without cutting him off or providing any substantive contextual analysis; editorial control was exercised in the sense that the applicant planned and permitted the programme's structure, and the inability or refusal to rein in a guest he had himself invited and promoted cannot be transformed into a justification under Article 10.",
+    "edges" : [ {
+      "from" : "D5",
+      "to" : "V",
+      "relation" : "attack"
+    }, {
+      "from" : "D5",
+      "to" : "P3",
+      "relation" : "attack"
+    }, {
+      "from" : "D5",
+      "to" : "P5",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "D6",
+    "side" : "government",
+    "text" : "Even accepting that the match-fixing scandal was of public interest, the applicant's conduct fell short of the standards expected of broadcast journalism: he read a witness statement from a criminal investigation file that was expressly prohibited by Presidential Decree no. 77/2003, and he allowed unlawfully intercepted conversations to be aired — both acts of illegality that the domestic courts correctly weighed; Article 10 does not shield a journalist who disseminates unlawfully obtained material regardless of the public importance of the underlying subject matter, and the domestic courts were entitled to find that the applicant's intent was to insult rather than to inform given the gratuitously offensive content and the absence of any meaningful analysis.",
+    "edges" : [ {
+      "from" : "D6",
+      "to" : "V",
+      "relation" : "attack"
+    }, {
+      "from" : "D6",
+      "to" : "P4",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "P6",
+    "side" : "applicant",
+    "text" : "The government's position that Article 10 does not shield a journalist who disseminates unlawfully obtained material sets an absolute standard that has no basis in the Court's case-law: the European Court has consistently held that the protection of Article 10 applies not only to inoffensive or accurate information but also to material whose dissemination may shock or disturb, and the press's ability to report on unlawfully obtained evidence is a question that goes to proportionality of the interference, not to whether Article 10 applies at all.",
+    "edges" : [ {
+      "from" : "P6",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "P6",
+      "to" : "D6",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "P7",
+    "side" : "applicant",
+    "text" : "The domestic courts' finding that the applicant had an 'intent to insult' V.M. is contradicted by his own conduct during the broadcasts: he expressly stated that he could not condone A.K.'s views, he identified the intercepted transcripts as 'unlawful', and he attempted to distance himself from the content — actions that demonstrate journalistic caution rather than an intent to insult, and that the domestic courts dismissed without adequately explaining why these contemporaneous disavowals were mere performance rather than genuine editorial distancing.",
+    "edges" : [ {
+      "from" : "P7",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "P7",
+      "to" : "D2",
+      "relation" : "attack"
+    }, {
+      "from" : "P7",
+      "to" : "D5",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "P8",
+    "side" : "applicant",
+    "text" : "The domestic courts found the broadcasts defamatory partly because no substantive discussion or counterweight was provided against A.K.'s remarks, yet they simultaneously accepted that the applicant bore responsibility as presenter — this reasoning effectively penalises the applicant for a perceived failure of editorial moderation rather than for any harmful statement he himself made, and Article 10 requires that liability not be imposed on a journalist for the tone or excesses of a guest unless the journalist actively endorsed or adopted those views, which the domestic courts did not find.",
+    "edges" : [ {
+      "from" : "P8",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "P8",
+      "to" : "D5",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "D7",
+    "side" : "government",
+    "text" : "The applicant's argument (P6) that Article 10 applies regardless of the legality of dissemination conflates the applicability of Article 10 with whether the interference was proportionate: while Article 10 does apply to this complaint, the domestic courts' finding that the applicant disseminated material expressly prohibited by Presidential Decree no. 77/2003 and unlawfully intercepted conversations is a critical factor in the proportionality assessment — the legality of the means employed is central to determining whether the interference was 'necessary in a democratic society,' and a journalist who bypasses legal prohibitions on the dissemination of investigative materials cannot claim the full protective umbrella of Article 10.",
+    "edges" : [ {
+      "from" : "D7",
+      "to" : "V",
+      "relation" : "attack"
+    }, {
+      "from" : "D7",
+      "to" : "P6",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "D8",
+    "side" : "government",
+    "text" : "The applicant's argument (P8) that Article 10 requires liability not be imposed on a journalist for a guest's excesses unless the journalist actively endorsed those views is contradicted by the facts: the applicant announced A.K.'s appearance the day before on the programme's website to build anticipation, invited him to appear, and allowed him to read intercepted transcripts and make sustained defamatory remarks without intervention — this is not a case of an unforeseeable outburst by an uninvited voice but of a deliberately constructed broadcast in which the applicant, as the architect of the programme's content, bore editorial responsibility for what was aired under his watch.",
+    "edges" : [ {
+      "from" : "D8",
+      "to" : "V",
+      "relation" : "attack"
+    }, {
+      "from" : "D8",
+      "to" : "P8",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "D9",
+    "side" : "government",
+    "text" : "Even on the applicant's own account (P7), his contemporaneous disavowals of A.K.'s views and his labelling of the transcripts as 'unlawful' do not negate the finding of intent to insult: the domestic courts examined these very statements and found them insufficient because the applicant had planned the programmes to provide A.K. with a platform for his accusations, had announced A.K.'s appearance in advance, and had structured both broadcasts around the airing of material that the courts found was unnecessary for public information and was disseminated in breach of legal prohibitions — the disavowals came after the fact and did not alter the programme's design or prevent the harm.",
+    "edges" : [ {
+      "from" : "D9",
+      "to" : "V",
+      "relation" : "attack"
+    }, {
+      "from" : "D9",
+      "to" : "P7",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  } ],
+  "timeline" : [ {
+    "round" : 1,
+    "arguments" : 6,
+    "violationStrength" : 0.12794627199999992,
+    "noViolationStrength" : 0.818528,
+    "leading" : "no_violation"
+  }, {
+    "round" : 2,
+    "arguments" : 11,
+    "violationStrength" : 0.05045121028551419,
+    "noViolationStrength" : 0.8328434707998378,
+    "leading" : "no_violation"
+  }, {
+    "round" : 3,
+    "arguments" : 17,
+    "violationStrength" : 0.21551910051539241,
+    "noViolationStrength" : 0.7893701278956335,
+    "leading" : "no_violation"
+  } ],
+  "assessment" : [ {
+    "argument" : {
+      "id" : "P1",
+      "side" : "applicant",
+      "text" : "The match-fixing scandal was a matter of overwhelming public interest in Greece at the time, concerning alleged criminal manipulation of professional football, and the domestic courts' conclusion that no discussion of substance took place ignores that the applicant, as a journalist, was covering a story of the utmost importance to the public, thereby engaging the highest level of protection under Article 10."
+    },
+    "category" : "PUBLIC_INTEREST",
+    "strength" : 0.55,
+    "rationale" : "Match-fixing was genuinely of public interest, but the domestic courts found no substantive discussion occurred, weakening the claim that highest protection applies.",
+    "duplicateOf" : null,
+    "factor" : "public_interest",
+    "secondFactor" : "speaker_role",
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P2",
+      "side" : "applicant",
+      "text" : "The domestic courts imposed liability primarily because the content of the broadcasts was defamatory and because certain materials (the witness statement and intercepted conversations) were unlawful or already publicly known, yet Article 10 protects not only information that is \"favorable\" or novel but also reporting on ongoing matters of public concern even where the information had already entered the public domain, and the press has a duty to report matters already in the public sphere."
+    },
+    "category" : "PUBLIC_INTEREST",
+    "strength" : 0.4,
+    "rationale" : "Legally sound that Article 10 covers already-public matters, but the illegality of the intercepted transcripts and witness statement severely limits this argument's force.",
+    "duplicateOf" : null,
+    "factor" : "public_interest",
+    "secondFactor" : "good_faith",
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P3",
+      "side" : "applicant",
+      "text" : "The sanction imposed — a civil damages award of EUR 10,000 confirmed on appeal — carries a chilling effect on broadcast journalism in Greece, particularly regarding investigative reporting on organised crime and corruption in sport, as it penalises a journalist for the content of statements made by a guest whom he had expressly disavowed on air, effectively making the presenter an insurer of every utterance by an invited guest without any opportunity to exercise editorial control in real time."
+    },
+    "category" : "SEVERITY_OF_SANCTION",
+    "strength" : 0.35,
+    "rationale" : "Chilling-effect concern is contestable; EUR 10,000 is modest, and the presenter's failure to exercise editorial control undermines the 'insurer' characterization.",
+    "duplicateOf" : null,
+    "factor" : "sanction",
+    "secondFactor" : "speaker_role",
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D1",
+      "side" : "government",
+      "text" : "The domestic courts conducted a careful, multi-instance analysis under Article 10 of the Convention and Article 14 of the Constitution, finding that the broadcasts were designed to insult V.M. rather than to inform the public: no new information was revealed, the witness statement was read out in a context unrelated to the discussion that followed, and the applicant allowed a guest with a personal vendetta to read unlawfully intercepted transcripts and make gratuitously insulting remarks without any substantive counterweight or analysis from the programme's host."
+    },
+    "category" : "OTHER",
+    "strength" : 0.8,
+    "rationale" : "Three levels of domestic courts carefully applied Article 10 standards, finding intent to insult, irrelevance to public debate, and failure of editorial control.",
+    "duplicateOf" : null,
+    "factor" : "domestic_reasoning",
+    "secondFactor" : "good_faith",
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D2",
+      "side" : "government",
+      "text" : "The applicant's own conduct undermines the claim of journalistic purpose: the domestic courts found that he had planned the two broadcasts in a way that indicated his intent to insult V.M., he did not prevent A.K. from reading the intercepted transcripts despite acknowledging their unlawful nature, and no meaningful debate or investigation into the match-fixing allegations took place during either programme, suggesting the broadcasts served a personal or editorial score rather than the public interest."
+    },
+    "category" : "TRUTH_AND_VERIFICATION",
+    "strength" : 0.82,
+    "rationale" : "Applicant's own conduct—planning broadcasts to insult, allowing unlawful transcripts, no substantive debate—directly contradicts the public-interest and journalistic-purpose claims.",
+    "duplicateOf" : null,
+    "factor" : "good_faith",
+    "secondFactor" : "tone_and_form",
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D3",
+      "side" : "government",
+      "text" : "The damages award of EUR 10,000 was modest relative to the EUR 500,000 claimed and proportionate to the damage caused by a national television broadcast reaching a wide audience of sports professionals and football fans; it neither threatens the viability of broadcast journalism nor creates a chilling effect, and the applicant's assertion that he was made an \"insurer\" of every guest's utterance ignores that as the main presenter he exercised editorial control over the programme's structure, content and guests and could have prevented the impugned material from being aired."
+    },
+    "category" : "SEVERITY_OF_SANCTION",
+    "strength" : 0.72,
+    "rationale" : "EUR 10,000 is modest relative to claim and audience reach; presenter's editorial control and failure to exercise it defeats the chilling-effect and insurer arguments.",
+    "duplicateOf" : null,
+    "factor" : "sanction",
+    "secondFactor" : "speaker_role",
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P4",
+      "side" : "applicant",
+      "text" : "The government's reliance on the finding that the broadcasts were \"designed to insult\" conflates the manner of presentation with the substance of the debate: the match-fixing allegations against V.M. were genuinely serious criminal accusations that had not yet been resolved at the time of the broadcasts, and in fact V.M. was only acquitted in 2021, meaning the public discussion the applicant facilitated was about unresolved allegations of crime, and the domestic courts should not have treated the existence of a personal dispute between A.K. and V.M. as negating the public-interest dimension of the broader match-fixing story the applicant was covering."
+    },
+    "category" : "PUBLIC_INTEREST",
+    "strength" : 0.55,
+    "rationale" : "V.M.'s 2021 acquittal retrospectively validates the public-interest claim, but does not cure the broadcasts' gratuitous insult character.",
+    "duplicateOf" : null,
+    "factor" : "public_interest",
+    "secondFactor" : "good_faith",
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P5",
+      "side" : "applicant",
+      "text" : "The government argues that the applicant \"could have prevented\" the impugned material from being aired, yet the facts show that A.M. did intervene by phone during the broadcast to complain about the unlawfully intercepted transcripts, and a guest remarked that they had become listeners rather than participants, indicating that the dynamic of a live or live-to-tape broadcast was already slipping from the applicant's control; the domestic courts' expectation that the applicant could have halted the proceedings entirely imposes a standard of editorial omnipresence that is incompatible with the reality of live television journalism and disproportionately chills the exercise of the press's watchdog function."
+    },
+    "category" : "OTHER",
+    "strength" : 0.35,
+    "rationale" : "Live-broadcast dynamics genuinely limited control, but applicant pre-planned A.K.'s appearance, undermining the loss-of-control claim.",
+    "duplicateOf" : null,
+    "factor" : "speaker_role",
+    "secondFactor" : "necessity_overall",
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D4",
+      "side" : "government",
+      "text" : "The applicant's invocation of the match-fixing scandal's public interest is undermined by the domestic courts' finding that the information broadcast had already entered the public domain before the two programmes, including the intercepted conversation content shared by A.K. himself; the applicant's decision to re-broadcast already-public material in a format that amplified gratuitous insults rather than advancing understanding does not constitute journalistic reporting protected by Article 10 but rather gratuitous defamation dressed in the language of public interest."
+    },
+    "category" : "PUBLIC_INTEREST",
+    "strength" : 0.72,
+    "rationale" : "Information was already public; re-broadcasting it to amplify insults rather than advance debate is a strong counterweight to public-interest claim.",
+    "duplicateOf" : null,
+    "factor" : "public_interest",
+    "secondFactor" : "tone_and_form",
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D5",
+      "side" : "government",
+      "text" : "The applicant's argument that he was made an 'insurer' of every utterance by a guest ignores that he deliberately invited A.K. on the programme knowing A.K.'s history of conflict with V.M., announced A.K.'s appearance the previous day to build anticipation, and then allowed A.K. to read unlawfully intercepted transcripts and make sustained insulting statements — including calling V.M. 'the trash of Greek football' and someone who should 'go to jail' — without cutting him off or providing any substantive contextual analysis; editorial control was exercised in the sense that the applicant planned and permitted the programme's structure, and the inability or refusal to rein in a guest he had himself invited and promoted cannot be transformed into a justification under Article 10."
+    },
+    "category" : "OTHER",
+    "strength" : 0.8,
+    "rationale" : "Applicant deliberately invited and promoted A.K., then failed to exercise editorial control; directly contradicts the 'insurer' defence.",
+    "duplicateOf" : null,
+    "factor" : "speaker_role",
+    "secondFactor" : "good_faith",
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D6",
+      "side" : "government",
+      "text" : "Even accepting that the match-fixing scandal was of public interest, the applicant's conduct fell short of the standards expected of broadcast journalism: he read a witness statement from a criminal investigation file that was expressly prohibited by Presidential Decree no. 77/2003, and he allowed unlawfully intercepted conversations to be aired — both acts of illegality that the domestic courts correctly weighed; Article 10 does not shield a journalist who disseminates unlawfully obtained material regardless of the public importance of the underlying subject matter, and the domestic courts were entitled to find that the applicant's intent was to insult rather than to inform given the gratuitously offensive content and the absence of any meaningful analysis."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.82,
+    "rationale" : "Dissemination of legally prohibited material (investigation file, intercepted conversations) is a decisive factor; Article 10 does not shield illegality.",
+    "duplicateOf" : null,
+    "factor" : "legal_basis",
+    "secondFactor" : "good_faith",
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P6",
+      "side" : "applicant",
+      "text" : "The government's position that Article 10 does not shield a journalist who disseminates unlawfully obtained material sets an absolute standard that has no basis in the Court's case-law: the European Court has consistently held that the protection of Article 10 applies not only to inoffensive or accurate information but also to material whose dissemination may shock or disturb, and the press's ability to report on unlawfully obtained evidence is a question that goes to proportionality of the interference, not to whether Article 10 applies at all."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.55,
+    "rationale" : "Correctly states that unlawfulness goes to proportionality, not applicability; consistent with Court's case-law but somewhat abstract.",
+    "duplicateOf" : null,
+    "factor" : "legal_basis",
+    "secondFactor" : "necessity_overall",
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P7",
+      "side" : "applicant",
+      "text" : "The domestic courts' finding that the applicant had an 'intent to insult' V.M. is contradicted by his own conduct during the broadcasts: he expressly stated that he could not condone A.K.'s views, he identified the intercepted transcripts as 'unlawful', and he attempted to distance himself from the content — actions that demonstrate journalistic caution rather than an intent to insult, and that the domestic courts dismissed without adequately explaining why these contemporaneous disavowals were mere performance rather than genuine editorial distancing."
+    },
+    "category" : "TRUTH_AND_VERIFICATION",
+    "strength" : 0.3,
+    "rationale" : "Applicant's on-air disavowals are contradicted by his failure to prevent A.K.; courts found planned design undermined them.",
+    "duplicateOf" : null,
+    "factor" : "good_faith",
+    "secondFactor" : "tone_and_form",
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P8",
+      "side" : "applicant",
+      "text" : "The domestic courts found the broadcasts defamatory partly because no substantive discussion or counterweight was provided against A.K.'s remarks, yet they simultaneously accepted that the applicant bore responsibility as presenter — this reasoning effectively penalises the applicant for a perceived failure of editorial moderation rather than for any harmful statement he himself made, and Article 10 requires that liability not be imposed on a journalist for the tone or excesses of a guest unless the journalist actively endorsed or adopted those views, which the domestic courts did not find."
+    },
+    "category" : "OTHER",
+    "strength" : 0.25,
+    "rationale" : "Misstates Article 10 standard: presenter who invites guest and structures programme bears editorial responsibility for content aired.",
+    "duplicateOf" : null,
+    "factor" : "speaker_role",
+    "secondFactor" : "good_faith",
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D7",
+      "side" : "government",
+      "text" : "The applicant's argument (P6) that Article 10 applies regardless of the legality of dissemination conflates the applicability of Article 10 with whether the interference was proportionate: while Article 10 does apply to this complaint, the domestic courts' finding that the applicant disseminated material expressly prohibited by Presidential Decree no. 77/2003 and unlawfully intercepted conversations is a critical factor in the proportionality assessment — the legality of the means employed is central to determining whether the interference was 'necessary in a democratic society,' and a journalist who bypasses legal prohibitions on the dissemination of investigative materials cannot claim the full protective umbrella of Article 10."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.65,
+    "rationale" : "Correctly links dissemination of legally prohibited material to proportionality; strengthens Government's position on necessity.",
+    "duplicateOf" : null,
+    "factor" : "legal_basis",
+    "secondFactor" : "necessity_overall",
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D8",
+      "side" : "government",
+      "text" : "The applicant's argument (P8) that Article 10 requires liability not be imposed on a journalist for a guest's excesses unless the journalist actively endorsed those views is contradicted by the facts: the applicant announced A.K.'s appearance the day before on the programme's website to build anticipation, invited him to appear, and allowed him to read intercepted transcripts and make sustained defamatory remarks without intervention — this is not a case of an unforeseeable outburst by an uninvited voice but of a deliberately constructed broadcast in which the applicant, as the architect of the programme's content, bore editorial responsibility for what was aired under his watch."
+    },
+    "category" : "OTHER",
+    "strength" : 0.72,
+    "rationale" : "Facts decisively undermine P8: applicant pre-announced A.K., invited him, allowed sustained defamation without intervention.",
+    "duplicateOf" : null,
+    "factor" : "speaker_role",
+    "secondFactor" : "good_faith",
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D9",
+      "side" : "government",
+      "text" : "Even on the applicant's own account (P7), his contemporaneous disavowals of A.K.'s views and his labelling of the transcripts as 'unlawful' do not negate the finding of intent to insult: the domestic courts examined these very statements and found them insufficient because the applicant had planned the programmes to provide A.K. with a platform for his accusations, had announced A.K.'s appearance in advance, and had structured both broadcasts around the airing of material that the courts found was unnecessary for public information and was disseminated in breach of legal prohibitions — the disavowals came after the fact and did not alter the programme's design or prevent the harm."
+    },
+    "category" : "TRUTH_AND_VERIFICATION",
+    "strength" : 0.68,
+    "rationale" : "Explains why disavowals were insufficient given planned design; directly rebuts applicant's good-faith claim with factual detail.",
+    "duplicateOf" : null,
+    "factor" : "good_faith",
+    "secondFactor" : "tone_and_form",
+    "concession" : false
+  } ],
+  "pruned" : { },
+  "violationStrength" : 0.21551910051539241,
+  "noViolationStrength" : 0.7893701278956335,
+  "strengths" : {
+    "V" : 0.21551910051539241,
+    "NV" : 0.7893701278956335,
+    "P1" : 0.04578234938076797,
+    "P2" : 0.03329625409510395,
+    "P3" : 0.04154316316344325,
+    "D1" : 0.75837688,
+    "D2" : 0.702712017008,
+    "D3" : 0.637489152,
+    "P4" : 0.05202889999999999,
+    "P5" : 0.11459839999999996,
+    "D4" : 0.72,
+    "D5" : 0.6725760000000001,
+    "D6" : 0.66215,
+    "P6" : 0.1925,
+    "P7" : 0.09599999999999997,
+    "P8" : 0.07,
+    "D7" : 0.65,
+    "D8" : 0.72,
+    "D9" : 0.68
+  },
+  "predicted" : "no_violation",
+  "actual" : null,
+  "semantics" : "DF-QuAD",
+  "alternatives" : {
+    "df-quad" : {
+      "name" : "DF-QuAD",
+      "violationStrength" : 0.21551910051539241,
+      "noViolationStrength" : 0.7893701278956335,
+      "leading" : "no_violation"
+    },
+    "quad" : {
+      "name" : "QuAD",
+      "violationStrength" : 0.35775955025769623,
+      "noViolationStrength" : 0.6446850639478168,
+      "leading" : "no_violation"
+    },
+    "euler" : {
+      "name" : "Euler-based",
+      "violationStrength" : 0.25394655365140417,
+      "noViolationStrength" : 0.5177424009296219,
+      "leading" : "no_violation"
+    }
+  },
+  "comparison" : {
+    "actual" : null,
+    "simulated" : {
+      "predicted" : "no_violation",
+      "violationStrength" : 0.21551910051539241,
+      "noViolationStrength" : 0.7893701278956335,
+      "margin" : -0.5738510273802411,
+      "arguments" : {
+        "applicant" : 8,
+        "government" : 9
+      },
+      "attacks" : 31,
+      "supports" : 8,
+      "maxDepth" : 1,
+      "multiTarget" : 16,
+      "baseScoreByCategory" : {
+        "applicant" : {
+          "lawfulness_and_aim" : 0.55,
+          "other" : 0.6,
+          "public_interest" : 1.5,
+          "severity_of_sanction" : 0.35,
+          "truth_and_verification" : 0.3
+        },
+        "government" : {
+          "lawfulness_and_aim" : 1.47,
+          "other" : 2.3200000000000003,
+          "public_interest" : 0.72,
+          "severity_of_sanction" : 0.72,
+          "truth_and_verification" : 1.5
+        }
+      }
+    },
+    "recorded" : {
+      "predicted" : "no_violation",
+      "violationStrength" : 0.9055,
+      "noViolationStrength" : 0.99838,
+      "margin" : -0.09288000000000007,
+      "arguments" : {
+        "applicant" : 3,
+        "government" : 6
+      },
+      "attacks" : 0,
+      "supports" : 9,
+      "maxDepth" : 1,
+      "multiTarget" : 0,
+      "baseScoreByCategory" : {
+        "applicant" : {
+          "public_interest" : 0.9500000000000001,
+          "severity_of_sanction" : 0.3
+        },
+        "government" : {
+          "lawfulness_and_aim" : 0.5,
+          "other" : 0.75,
+          "public_interest" : 0.85,
+          "severity_of_sanction" : 0.4,
+          "truth_and_verification" : 0.8
+        }
+      }
+    },
+    "simulatedMatchesActual" : false,
+    "simulatedMatchesRecorded" : true,
+    "leaderChangedInRounds" : [ ],
+    "settledFromRound" : 1
+  },
+  "graph" : {
+    "caseId" : "001-233494",
+    "title" : "Thomaidis v. Greece",
+    "decisions" : [ {
+      "id" : "V",
+      "text" : "There has been a violation of Article 10 of the Convention.",
+      "outcome" : "violation",
+      "strength" : 0.21551910051539241
+    }, {
+      "id" : "NV",
+      "text" : "There has been no violation of Article 10 of the Convention.",
+      "outcome" : "no_violation",
+      "strength" : 0.7893701278956335
+    } ],
+    "actualOutcome" : null,
+    "predictedOutcome" : "no_violation",
+    "violationStrength" : 0.21551910051539241,
+    "noViolationStrength" : 0.7893701278956335,
+    "arguments" : [ {
+      "id" : "P1",
+      "side" : "applicant",
+      "text" : "The match-fixing scandal was a matter of overwhelming public interest in Greece at the time, concerning alleged criminal manipulation of professional football, and the domestic courts' conclusion that no discussion of substance took place ignores that the applicant, as a journalist, was covering a story of the utmost importance to the public, thereby engaging the highest level of protection under Article 10.",
+      "category" : "public_interest",
+      "strength" : 0.55,
+      "baseScore" : 0.55,
+      "finalStrength" : 0.04578234938076797,
+      "edges" : [ {
+        "from" : "P1",
+        "to" : "V",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "Match-fixing was genuinely of public interest, but the domestic courts found no substantive discussion occurred, weakening the claim that highest protection applies.",
+      "factor" : "public_interest",
+      "secondFactor" : "speaker_role",
+      "concession" : false
+    }, {
+      "id" : "P2",
+      "side" : "applicant",
+      "text" : "The domestic courts imposed liability primarily because the content of the broadcasts was defamatory and because certain materials (the witness statement and intercepted conversations) were unlawful or already publicly known, yet Article 10 protects not only information that is \"favorable\" or novel but also reporting on ongoing matters of public concern even where the information had already entered the public domain, and the press has a duty to report matters already in the public sphere.",
+      "category" : "public_interest",
+      "strength" : 0.4,
+      "baseScore" : 0.4,
+      "finalStrength" : 0.03329625409510395,
+      "edges" : [ {
+        "from" : "P2",
+        "to" : "V",
+        "relation" : "support"
+      }, {
+        "from" : "P2",
+        "to" : "NV",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "Legally sound that Article 10 covers already-public matters, but the illegality of the intercepted transcripts and witness statement severely limits this argument's force.",
+      "factor" : "public_interest",
+      "secondFactor" : "good_faith",
+      "concession" : false
+    }, {
+      "id" : "P3",
+      "side" : "applicant",
+      "text" : "The sanction imposed — a civil damages award of EUR 10,000 confirmed on appeal — carries a chilling effect on broadcast journalism in Greece, particularly regarding investigative reporting on organised crime and corruption in sport, as it penalises a journalist for the content of statements made by a guest whom he had expressly disavowed on air, effectively making the presenter an insurer of every utterance by an invited guest without any opportunity to exercise editorial control in real time.",
+      "category" : "severity_of_sanction",
+      "strength" : 0.35,
+      "baseScore" : 0.35,
+      "finalStrength" : 0.04154316316344325,
+      "edges" : [ {
+        "from" : "P3",
+        "to" : "V",
+        "relation" : "support"
+      }, {
+        "from" : "P3",
+        "to" : "NV",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "Chilling-effect concern is contestable; EUR 10,000 is modest, and the presenter's failure to exercise editorial control undermines the 'insurer' characterization.",
+      "factor" : "sanction",
+      "secondFactor" : "speaker_role",
+      "concession" : false
+    }, {
+      "id" : "D1",
+      "side" : "government",
+      "text" : "The domestic courts conducted a careful, multi-instance analysis under Article 10 of the Convention and Article 14 of the Constitution, finding that the broadcasts were designed to insult V.M. rather than to inform the public: no new information was revealed, the witness statement was read out in a context unrelated to the discussion that followed, and the applicant allowed a guest with a personal vendetta to read unlawfully intercepted transcripts and make gratuitously insulting remarks without any substantive counterweight or analysis from the programme's host.",
+      "category" : "other",
+      "strength" : 0.8,
+      "baseScore" : 0.8,
+      "finalStrength" : 0.75837688,
+      "edges" : [ {
+        "from" : "D1",
+        "to" : "V",
+        "relation" : "attack"
+      }, {
+        "from" : "D1",
+        "to" : "NV",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "Three levels of domestic courts carefully applied Article 10 standards, finding intent to insult, irrelevance to public debate, and failure of editorial control.",
+      "factor" : "domestic_reasoning",
+      "secondFactor" : "good_faith",
+      "concession" : false
+    }, {
+      "id" : "D2",
+      "side" : "government",
+      "text" : "The applicant's own conduct undermines the claim of journalistic purpose: the domestic courts found that he had planned the two broadcasts in a way that indicated his intent to insult V.M., he did not prevent A.K. from reading the intercepted transcripts despite acknowledging their unlawful nature, and no meaningful debate or investigation into the match-fixing allegations took place during either programme, suggesting the broadcasts served a personal or editorial score rather than the public interest.",
+      "category" : "truth_and_verification",
+      "strength" : 0.82,
+      "baseScore" : 0.82,
+      "finalStrength" : 0.702712017008,
+      "edges" : [ {
+        "from" : "D2",
+        "to" : "V",
+        "relation" : "attack"
+      }, {
+        "from" : "D2",
+        "to" : "P1",
+        "relation" : "attack"
+      }, {
+        "from" : "D2",
+        "to" : "P2",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "Applicant's own conduct—planning broadcasts to insult, allowing unlawful transcripts, no substantive debate—directly contradicts the public-interest and journalistic-purpose claims.",
+      "factor" : "good_faith",
+      "secondFactor" : "tone_and_form",
+      "concession" : false
+    }, {
+      "id" : "D3",
+      "side" : "government",
+      "text" : "The damages award of EUR 10,000 was modest relative to the EUR 500,000 claimed and proportionate to the damage caused by a national television broadcast reaching a wide audience of sports professionals and football fans; it neither threatens the viability of broadcast journalism nor creates a chilling effect, and the applicant's assertion that he was made an \"insurer\" of every guest's utterance ignores that as the main presenter he exercised editorial control over the programme's structure, content and guests and could have prevented the impugned material from being aired.",
+      "category" : "severity_of_sanction",
+      "strength" : 0.72,
+      "baseScore" : 0.72,
+      "finalStrength" : 0.637489152,
+      "edges" : [ {
+        "from" : "D3",
+        "to" : "V",
+        "relation" : "attack"
+      }, {
+        "from" : "D3",
+        "to" : "P3",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "EUR 10,000 is modest relative to claim and audience reach; presenter's editorial control and failure to exercise it defeats the chilling-effect and insurer arguments.",
+      "factor" : "sanction",
+      "secondFactor" : "speaker_role",
+      "concession" : false
+    }, {
+      "id" : "P4",
+      "side" : "applicant",
+      "text" : "The government's reliance on the finding that the broadcasts were \"designed to insult\" conflates the manner of presentation with the substance of the debate: the match-fixing allegations against V.M. were genuinely serious criminal accusations that had not yet been resolved at the time of the broadcasts, and in fact V.M. was only acquitted in 2021, meaning the public discussion the applicant facilitated was about unresolved allegations of crime, and the domestic courts should not have treated the existence of a personal dispute between A.K. and V.M. as negating the public-interest dimension of the broader match-fixing story the applicant was covering.",
+      "category" : "public_interest",
+      "strength" : 0.55,
+      "baseScore" : 0.55,
+      "finalStrength" : 0.05202889999999999,
+      "edges" : [ {
+        "from" : "P4",
+        "to" : "V",
+        "relation" : "support"
+      }, {
+        "from" : "P4",
+        "to" : "D1",
+        "relation" : "attack"
+      }, {
+        "from" : "P4",
+        "to" : "D2",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "V.M.'s 2021 acquittal retrospectively validates the public-interest claim, but does not cure the broadcasts' gratuitous insult character.",
+      "factor" : "public_interest",
+      "secondFactor" : "good_faith",
+      "concession" : false
+    }, {
+      "id" : "P5",
+      "side" : "applicant",
+      "text" : "The government argues that the applicant \"could have prevented\" the impugned material from being aired, yet the facts show that A.M. did intervene by phone during the broadcast to complain about the unlawfully intercepted transcripts, and a guest remarked that they had become listeners rather than participants, indicating that the dynamic of a live or live-to-tape broadcast was already slipping from the applicant's control; the domestic courts' expectation that the applicant could have halted the proceedings entirely imposes a standard of editorial omnipresence that is incompatible with the reality of live television journalism and disproportionately chills the exercise of the press's watchdog function.",
+      "category" : "other",
+      "strength" : 0.35,
+      "baseScore" : 0.35,
+      "finalStrength" : 0.11459839999999996,
+      "edges" : [ {
+        "from" : "P5",
+        "to" : "NV",
+        "relation" : "attack"
+      }, {
+        "from" : "P5",
+        "to" : "D3",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "Live-broadcast dynamics genuinely limited control, but applicant pre-planned A.K.'s appearance, undermining the loss-of-control claim.",
+      "factor" : "speaker_role",
+      "secondFactor" : "necessity_overall",
+      "concession" : false
+    }, {
+      "id" : "D4",
+      "side" : "government",
+      "text" : "The applicant's invocation of the match-fixing scandal's public interest is undermined by the domestic courts' finding that the information broadcast had already entered the public domain before the two programmes, including the intercepted conversation content shared by A.K. himself; the applicant's decision to re-broadcast already-public material in a format that amplified gratuitous insults rather than advancing understanding does not constitute journalistic reporting protected by Article 10 but rather gratuitous defamation dressed in the language of public interest.",
+      "category" : "public_interest",
+      "strength" : 0.72,
+      "baseScore" : 0.72,
+      "finalStrength" : 0.72,
+      "edges" : [ {
+        "from" : "D4",
+        "to" : "V",
+        "relation" : "attack"
+      }, {
+        "from" : "D4",
+        "to" : "P1",
+        "relation" : "attack"
+      }, {
+        "from" : "D4",
+        "to" : "P2",
+        "relation" : "attack"
+      }, {
+        "from" : "D4",
+        "to" : "P4",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "Information was already public; re-broadcasting it to amplify insults rather than advance debate is a strong counterweight to public-interest claim.",
+      "factor" : "public_interest",
+      "secondFactor" : "tone_and_form",
+      "concession" : false
+    }, {
+      "id" : "D5",
+      "side" : "government",
+      "text" : "The applicant's argument that he was made an 'insurer' of every utterance by a guest ignores that he deliberately invited A.K. on the programme knowing A.K.'s history of conflict with V.M., announced A.K.'s appearance the previous day to build anticipation, and then allowed A.K. to read unlawfully intercepted transcripts and make sustained insulting statements — including calling V.M. 'the trash of Greek football' and someone who should 'go to jail' — without cutting him off or providing any substantive contextual analysis; editorial control was exercised in the sense that the applicant planned and permitted the programme's structure, and the inability or refusal to rein in a guest he had himself invited and promoted cannot be transformed into a justification under Article 10.",
+      "category" : "other",
+      "strength" : 0.8,
+      "baseScore" : 0.8,
+      "finalStrength" : 0.6725760000000001,
+      "edges" : [ {
+        "from" : "D5",
+        "to" : "V",
+        "relation" : "attack"
+      }, {
+        "from" : "D5",
+        "to" : "P3",
+        "relation" : "attack"
+      }, {
+        "from" : "D5",
+        "to" : "P5",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "Applicant deliberately invited and promoted A.K., then failed to exercise editorial control; directly contradicts the 'insurer' defence.",
+      "factor" : "speaker_role",
+      "secondFactor" : "good_faith",
+      "concession" : false
+    }, {
+      "id" : "D6",
+      "side" : "government",
+      "text" : "Even accepting that the match-fixing scandal was of public interest, the applicant's conduct fell short of the standards expected of broadcast journalism: he read a witness statement from a criminal investigation file that was expressly prohibited by Presidential Decree no. 77/2003, and he allowed unlawfully intercepted conversations to be aired — both acts of illegality that the domestic courts correctly weighed; Article 10 does not shield a journalist who disseminates unlawfully obtained material regardless of the public importance of the underlying subject matter, and the domestic courts were entitled to find that the applicant's intent was to insult rather than to inform given the gratuitously offensive content and the absence of any meaningful analysis.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.82,
+      "baseScore" : 0.82,
+      "finalStrength" : 0.66215,
+      "edges" : [ {
+        "from" : "D6",
+        "to" : "V",
+        "relation" : "attack"
+      }, {
+        "from" : "D6",
+        "to" : "P4",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "Dissemination of legally prohibited material (investigation file, intercepted conversations) is a decisive factor; Article 10 does not shield illegality.",
+      "factor" : "legal_basis",
+      "secondFactor" : "good_faith",
+      "concession" : false
+    }, {
+      "id" : "P6",
+      "side" : "applicant",
+      "text" : "The government's position that Article 10 does not shield a journalist who disseminates unlawfully obtained material sets an absolute standard that has no basis in the Court's case-law: the European Court has consistently held that the protection of Article 10 applies not only to inoffensive or accurate information but also to material whose dissemination may shock or disturb, and the press's ability to report on unlawfully obtained evidence is a question that goes to proportionality of the interference, not to whether Article 10 applies at all.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.55,
+      "baseScore" : 0.55,
+      "finalStrength" : 0.1925,
+      "edges" : [ {
+        "from" : "P6",
+        "to" : "V",
+        "relation" : "support"
+      }, {
+        "from" : "P6",
+        "to" : "D6",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "Correctly states that unlawfulness goes to proportionality, not applicability; consistent with Court's case-law but somewhat abstract.",
+      "factor" : "legal_basis",
+      "secondFactor" : "necessity_overall",
+      "concession" : false
+    }, {
+      "id" : "P7",
+      "side" : "applicant",
+      "text" : "The domestic courts' finding that the applicant had an 'intent to insult' V.M. is contradicted by his own conduct during the broadcasts: he expressly stated that he could not condone A.K.'s views, he identified the intercepted transcripts as 'unlawful', and he attempted to distance himself from the content — actions that demonstrate journalistic caution rather than an intent to insult, and that the domestic courts dismissed without adequately explaining why these contemporaneous disavowals were mere performance rather than genuine editorial distancing.",
+      "category" : "truth_and_verification",
+      "strength" : 0.3,
+      "baseScore" : 0.3,
+      "finalStrength" : 0.09599999999999997,
+      "edges" : [ {
+        "from" : "P7",
+        "to" : "V",
+        "relation" : "support"
+      }, {
+        "from" : "P7",
+        "to" : "D2",
+        "relation" : "attack"
+      }, {
+        "from" : "P7",
+        "to" : "D5",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "Applicant's on-air disavowals are contradicted by his failure to prevent A.K.; courts found planned design undermined them.",
+      "factor" : "good_faith",
+      "secondFactor" : "tone_and_form",
+      "concession" : false
+    }, {
+      "id" : "P8",
+      "side" : "applicant",
+      "text" : "The domestic courts found the broadcasts defamatory partly because no substantive discussion or counterweight was provided against A.K.'s remarks, yet they simultaneously accepted that the applicant bore responsibility as presenter — this reasoning effectively penalises the applicant for a perceived failure of editorial moderation rather than for any harmful statement he himself made, and Article 10 requires that liability not be imposed on a journalist for the tone or excesses of a guest unless the journalist actively endorsed or adopted those views, which the domestic courts did not find.",
+      "category" : "other",
+      "strength" : 0.25,
+      "baseScore" : 0.25,
+      "finalStrength" : 0.07,
+      "edges" : [ {
+        "from" : "P8",
+        "to" : "V",
+        "relation" : "support"
+      }, {
+        "from" : "P8",
+        "to" : "D5",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "Misstates Article 10 standard: presenter who invites guest and structures programme bears editorial responsibility for content aired.",
+      "factor" : "speaker_role",
+      "secondFactor" : "good_faith",
+      "concession" : false
+    }, {
+      "id" : "D7",
+      "side" : "government",
+      "text" : "The applicant's argument (P6) that Article 10 applies regardless of the legality of dissemination conflates the applicability of Article 10 with whether the interference was proportionate: while Article 10 does apply to this complaint, the domestic courts' finding that the applicant disseminated material expressly prohibited by Presidential Decree no. 77/2003 and unlawfully intercepted conversations is a critical factor in the proportionality assessment — the legality of the means employed is central to determining whether the interference was 'necessary in a democratic society,' and a journalist who bypasses legal prohibitions on the dissemination of investigative materials cannot claim the full protective umbrella of Article 10.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.65,
+      "baseScore" : 0.65,
+      "finalStrength" : 0.65,
+      "edges" : [ {
+        "from" : "D7",
+        "to" : "V",
+        "relation" : "attack"
+      }, {
+        "from" : "D7",
+        "to" : "P6",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "Correctly links dissemination of legally prohibited material to proportionality; strengthens Government's position on necessity.",
+      "factor" : "legal_basis",
+      "secondFactor" : "necessity_overall",
+      "concession" : false
+    }, {
+      "id" : "D8",
+      "side" : "government",
+      "text" : "The applicant's argument (P8) that Article 10 requires liability not be imposed on a journalist for a guest's excesses unless the journalist actively endorsed those views is contradicted by the facts: the applicant announced A.K.'s appearance the day before on the programme's website to build anticipation, invited him to appear, and allowed him to read intercepted transcripts and make sustained defamatory remarks without intervention — this is not a case of an unforeseeable outburst by an uninvited voice but of a deliberately constructed broadcast in which the applicant, as the architect of the programme's content, bore editorial responsibility for what was aired under his watch.",
+      "category" : "other",
+      "strength" : 0.72,
+      "baseScore" : 0.72,
+      "finalStrength" : 0.72,
+      "edges" : [ {
+        "from" : "D8",
+        "to" : "V",
+        "relation" : "attack"
+      }, {
+        "from" : "D8",
+        "to" : "P8",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "Facts decisively undermine P8: applicant pre-announced A.K., invited him, allowed sustained defamation without intervention.",
+      "factor" : "speaker_role",
+      "secondFactor" : "good_faith",
+      "concession" : false
+    }, {
+      "id" : "D9",
+      "side" : "government",
+      "text" : "Even on the applicant's own account (P7), his contemporaneous disavowals of A.K.'s views and his labelling of the transcripts as 'unlawful' do not negate the finding of intent to insult: the domestic courts examined these very statements and found them insufficient because the applicant had planned the programmes to provide A.K. with a platform for his accusations, had announced A.K.'s appearance in advance, and had structured both broadcasts around the airing of material that the courts found was unnecessary for public information and was disseminated in breach of legal prohibitions — the disavowals came after the fact and did not alter the programme's design or prevent the harm.",
+      "category" : "truth_and_verification",
+      "strength" : 0.68,
+      "baseScore" : 0.68,
+      "finalStrength" : 0.68,
+      "edges" : [ {
+        "from" : "D9",
+        "to" : "V",
+        "relation" : "attack"
+      }, {
+        "from" : "D9",
+        "to" : "P7",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "Explains why disavowals were insufficient given planned design; directly rebuts applicant's good-faith claim with factual detail.",
+      "factor" : "good_faith",
+      "secondFactor" : "tone_and_form",
+      "concession" : false
+    } ],
+    "pruned" : [ ]
+  }
+}

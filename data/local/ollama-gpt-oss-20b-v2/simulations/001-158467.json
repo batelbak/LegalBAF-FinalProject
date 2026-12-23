@@ -1,0 +1,1150 @@
+{
+  "caseId" : "001-158467",
+  "title" : "J.B. v. Poland",
+  "rounds" : 3,
+  "maxArguments" : 3,
+  "events" : [ {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P1",
+    "text" : "The domestic authorities imposed a mandatory apology and publication order on the applicant, thereby interfering with his freedom of expression. The interference is not justified by any legitimate aim, as the applicant’s statements were made in a public forum and the sanctions were imposed without a genuine suspicion of defamation or truth‑checking. The order goes beyond what is necessary to protect the plaintiffs’ reputation, violating the proportionality principle of Article 10(2).",
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "V",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P2",
+    "text" : "The Court must consider whether the applicant’s right to criticize a public institution—here, a newspaper—falls within the protected sphere of political speech. The applicant, as a member of parliament, was exercising his constitutional right to public debate. The domestic courts failed to demonstrate that his remarks were either untruthful or made in bad faith, thereby lacking the requisite factual basis for a valid restriction.",
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "V",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P3",
+    "text" : "The sanctions imposed are severe and carry a chilling effect: mandatory apologies and repeated publication orders are disproportionate to the alleged harm. The domestic courts did not consider less restrictive measures, such as a simple reprimand or a court‑ordered correction, which would have sufficed to protect the plaintiffs’ reputation while preserving the applicant’s expressive rights.",
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "V",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "P1",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "rationale" : "Interference with expression and lack of legitimate aim, but courts found a legitimate aim of protecting reputation",
+    "strengths" : {
+      "V" : 0.85,
+      "NV" : 0.5,
+      "P1" : 0.7
+    },
+    "violationStrength" : 0.85,
+    "noViolationStrength" : 0.5,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "P2",
+    "category" : "other",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "rationale" : "Political‑speech protection for a member of parliament, strong case for speaker‑role",
+    "strengths" : {
+      "V" : 0.9774999999999999,
+      "NV" : 0.5,
+      "P1" : 0.7,
+      "P2" : 0.85
+    },
+    "violationStrength" : 0.9774999999999999,
+    "noViolationStrength" : 0.5,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "P3",
+    "category" : "severity_of_sanction",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "rationale" : "Proportionality and availability of less restrictive measures, but courts considered sanctions justified",
+    "strengths" : {
+      "V" : 0.9909999999999999,
+      "NV" : 0.5,
+      "P1" : 0.7,
+      "P2" : 0.85,
+      "P3" : 0.6
+    },
+    "violationStrength" : 0.9909999999999999,
+    "noViolationStrength" : 0.5,
+    "leading" : "violation"
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P4",
+    "text" : "The order to publish a mandatory apology is a coercive imposition of speech that directly interferes with the applicant’s right to express his own views, and it is not justified by any legitimate aim under Article 10(2). The domestic courts failed to show that the order was necessary to protect a legitimate interest; they relied only on the plaintiffs’ claims of reputational harm without providing evidence that the applicant’s statements were false or made in bad faith.",
+    "edges" : [ {
+      "from" : "P4",
+      "to" : "NV",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P5",
+    "text" : "NV’s assertion that the applicant’s statements were unverified and therefore defamatory is weakened by the fact that the applicant, a member of parliament, was speaking in a public forum on matters of public interest. The Court’s case‑law holds that political speech enjoys a higher level of protection, and the domestic courts did not demonstrate that the statements were objectively false or that the applicant acted with reckless disregard for the truth.",
+    "edges" : [ {
+      "from" : "P5",
+      "to" : "NV",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P6",
+    "text" : "The domestic courts’ failure to consider less restrictive measures—such as a court‑ordered correction or a simple reprimand—shows that the sanction imposed was not the least restrictive means compatible with protecting the plaintiffs’ reputations, thereby breaching the proportionality requirement of Article 10(2).",
+    "edges" : [ {
+      "from" : "P6",
+      "to" : "P3",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D1",
+    "text" : "The domestic courts acted within the framework of Polish law: the Civil Code expressly provides for a private right of rectification against defamatory statements, and the courts’ injunctions and orders to publish apologies were issued pursuant to those provisions. The legal basis is clear and foreseeable, satisfying Article 10(2)(a) that the interference must be prescribed by law.",
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "NV",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D2",
+    "text" : "The applicant’s remarks contained false allegations—namely that the newspaper was involved in a ‘plot’ and that it had received money from him—without any evidence to support them. The courts found these statements to be unverified and demonstrably defamatory, thereby meeting the factual basis requirement for a legitimate restriction under Article 10(2)(b).",
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "P2",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D3",
+    "text" : "The sanction imposed—mandatory apologies and publication orders—constitutes the least restrictive means compatible with protecting the plaintiffs’ reputations. A simple correction or reprimand would not suffice to remedy the serious harm caused by the unverified accusations, and the order is therefore proportionate and within the scope of Article 10(2)(c).",
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "P3",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "P4",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.65,
+    "baseScore" : 0.65,
+    "rationale" : "coercive apology lacks legitimate aim",
+    "strengths" : {
+      "V" : 0.9909999999999999,
+      "NV" : 0.175,
+      "P1" : 0.7,
+      "P2" : 0.85,
+      "P3" : 0.6,
+      "P4" : 0.65
+    },
+    "violationStrength" : 0.9909999999999999,
+    "noViolationStrength" : 0.175,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "P5",
+    "category" : "other",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "rationale" : "political speech enjoys higher protection",
+    "strengths" : {
+      "V" : 0.9909999999999999,
+      "NV" : 0.052499999999999936,
+      "P1" : 0.7,
+      "P2" : 0.85,
+      "P3" : 0.6,
+      "P4" : 0.65,
+      "P5" : 0.7
+    },
+    "violationStrength" : 0.9909999999999999,
+    "noViolationStrength" : 0.052499999999999936,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "P6",
+    "category" : "severity_of_sanction",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "rationale" : "no less‑restrictive means considered",
+    "strengths" : {
+      "V" : 0.9964000000000001,
+      "NV" : 0.052499999999999936,
+      "P1" : 0.7,
+      "P2" : 0.85,
+      "P3" : 0.84,
+      "P4" : 0.65,
+      "P5" : 0.7,
+      "P6" : 0.6
+    },
+    "violationStrength" : 0.9964000000000001,
+    "noViolationStrength" : 0.052499999999999936,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "D1",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "rationale" : "Civil Code provides clear legal basis",
+    "strengths" : {
+      "V" : 0.9964000000000001,
+      "NV" : 0.45249999999999996,
+      "P1" : 0.7,
+      "P2" : 0.85,
+      "P3" : 0.84,
+      "P4" : 0.65,
+      "P5" : 0.7,
+      "P6" : 0.6,
+      "D1" : 0.8
+    },
+    "violationStrength" : 0.9964000000000001,
+    "noViolationStrength" : 0.45249999999999996,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "D2",
+    "category" : "truth_and_verification",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "rationale" : "statements unverified and defamatory",
+    "strengths" : {
+      "V" : 0.9810999999999999,
+      "NV" : 0.45249999999999996,
+      "P1" : 0.7,
+      "P2" : 0.21250000000000002,
+      "P3" : 0.84,
+      "P4" : 0.65,
+      "P5" : 0.7,
+      "P6" : 0.6,
+      "D1" : 0.8,
+      "D2" : 0.75
+    },
+    "violationStrength" : 0.9810999999999999,
+    "noViolationStrength" : 0.45249999999999996,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "D3",
+    "category" : "severity_of_sanction",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "rationale" : "mandatory apology is least restrictive means",
+    "strengths" : {
+      "V" : 0.9456625,
+      "NV" : 0.45249999999999996,
+      "P1" : 0.7,
+      "P2" : 0.21250000000000002,
+      "P3" : 0.54,
+      "P4" : 0.65,
+      "P5" : 0.7,
+      "P6" : 0.6,
+      "D1" : 0.8,
+      "D2" : 0.75,
+      "D3" : 0.7
+    },
+    "violationStrength" : 0.9456625,
+    "noViolationStrength" : 0.45249999999999996,
+    "leading" : "violation"
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P7",
+    "text" : "The domestic courts did not establish a factual basis for the alleged defamation – the statements the applicant made about the newspaper’s alleged ‘plot’ and alleged payment of money remain unproven and were not demonstrably false.  Under Article 10(2)(b) a restriction must be justified by a real and proven lack of truth; without such proof the interference is unlawful.  (targets:[\"V\",\"D2\"])",
+    "edges" : [ {
+      "from" : "P7",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "P7",
+      "to" : "D2",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P8",
+    "text" : "The Civil Code’s provision for a private right of rectification applies only when a statement is demonstrably false.  The courts’ orders were issued without evidence that the applicant’s allegations were false, so the legal basis cited by the government is not clear and foreseeable under Article 10(2)(a).  (targets:[\"V\",\"D1\"])",
+    "edges" : [ {
+      "from" : "P8",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "P8",
+      "to" : "D1",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P9",
+    "text" : "Even if a correction had been permissible, the mandatory apology and the repeated publication orders imposed by the courts are not the least restrictive means compatible with protecting the plaintiffs’ reputation.  The courts overlooked the possibility of a simple court‑ordered correction or a reprimand, which would have sufficed and would have respected the applicant’s freedom of expression.  (targets:[\"V\",\"D3\"])",
+    "edges" : [ {
+      "from" : "P9",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "P9",
+      "to" : "D3",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "P7",
+    "category" : "truth_and_verification",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "rationale" : "Courts found statements unverified and demonstrably defamatory, so factual basis exists",
+    "strengths" : {
+      "V" : 0.98643503125,
+      "NV" : 0.45249999999999996,
+      "P1" : 0.7,
+      "P2" : 0.563125,
+      "P3" : 0.54,
+      "P4" : 0.65,
+      "P5" : 0.7,
+      "P6" : 0.6,
+      "D1" : 0.8,
+      "D2" : 0.33749999999999997,
+      "D3" : 0.7,
+      "P7" : 0.55
+    },
+    "violationStrength" : 0.98643503125,
+    "noViolationStrength" : 0.45249999999999996,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "P8",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "rationale" : "Civil Code requires demonstrable falsity; courts had no proof of falsehood",
+    "strengths" : {
+      "V" : 0.9945740125,
+      "NV" : 0.21249999999999997,
+      "P1" : 0.7,
+      "P2" : 0.563125,
+      "P3" : 0.54,
+      "P4" : 0.65,
+      "P5" : 0.7,
+      "P6" : 0.6,
+      "D1" : 0.32000000000000006,
+      "D2" : 0.33749999999999997,
+      "D3" : 0.7,
+      "P7" : 0.55,
+      "P8" : 0.6
+    },
+    "violationStrength" : 0.9945740125,
+    "noViolationStrength" : 0.21249999999999997,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "P9",
+    "category" : "severity_of_sanction",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "rationale" : "Mandatory apology may be excessive; a correction could suffice",
+    "strengths" : {
+      "V" : 0.9984819030625,
+      "NV" : 0.21249999999999997,
+      "P1" : 0.7,
+      "P2" : 0.563125,
+      "P3" : 0.714,
+      "P4" : 0.65,
+      "P5" : 0.7,
+      "P6" : 0.6,
+      "D1" : 0.32000000000000006,
+      "D2" : 0.33749999999999997,
+      "D3" : 0.31499999999999995,
+      "P7" : 0.55,
+      "P8" : 0.6,
+      "P9" : 0.55
+    },
+    "violationStrength" : 0.9984819030625,
+    "noViolationStrength" : 0.21249999999999997,
+    "leading" : "violation"
+  }, {
+    "type" : "verdict",
+    "violationStrength" : 0.9984819030625,
+    "noViolationStrength" : 0.21249999999999997,
+    "strengths" : {
+      "V" : 0.9984819030625,
+      "NV" : 0.21249999999999997,
+      "P1" : 0.7,
+      "P2" : 0.563125,
+      "P3" : 0.714,
+      "P4" : 0.65,
+      "P5" : 0.7,
+      "P6" : 0.6,
+      "D1" : 0.32000000000000006,
+      "D2" : 0.33749999999999997,
+      "D3" : 0.31499999999999995,
+      "P7" : 0.55,
+      "P8" : 0.6,
+      "P9" : 0.55
+    },
+    "predicted" : "violation",
+    "actual" : null,
+    "semantics" : "DF-QuAD",
+    "alternatives" : {
+      "df-quad" : {
+        "name" : "DF-QuAD",
+        "violationStrength" : 0.9984819030625,
+        "noViolationStrength" : 0.21249999999999997,
+        "leading" : "violation"
+      },
+      "quad" : {
+        "name" : "QuAD",
+        "violationStrength" : 0.998012142296875,
+        "noViolationStrength" : 0.35625,
+        "leading" : "violation"
+      },
+      "euler" : {
+        "name" : "Euler-based",
+        "violationStrength" : 0.9678715210905834,
+        "noViolationStrength" : 0.41146951793602804,
+        "leading" : "violation"
+      }
+    }
+  } ],
+  "transcript" : [ {
+    "round" : 1,
+    "argumentId" : "P1",
+    "side" : "applicant",
+    "text" : "The domestic authorities imposed a mandatory apology and publication order on the applicant, thereby interfering with his freedom of expression. The interference is not justified by any legitimate aim, as the applicant’s statements were made in a public forum and the sanctions were imposed without a genuine suspicion of defamation or truth‑checking. The order goes beyond what is necessary to protect the plaintiffs’ reputation, violating the proportionality principle of Article 10(2).",
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "P2",
+    "side" : "applicant",
+    "text" : "The Court must consider whether the applicant’s right to criticize a public institution—here, a newspaper—falls within the protected sphere of political speech. The applicant, as a member of parliament, was exercising his constitutional right to public debate. The domestic courts failed to demonstrate that his remarks were either untruthful or made in bad faith, thereby lacking the requisite factual basis for a valid restriction.",
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "P3",
+    "side" : "applicant",
+    "text" : "The sanctions imposed are severe and carry a chilling effect: mandatory apologies and repeated publication orders are disproportionate to the alleged harm. The domestic courts did not consider less restrictive measures, such as a simple reprimand or a court‑ordered correction, which would have sufficed to protect the plaintiffs’ reputation while preserving the applicant’s expressive rights.",
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "P4",
+    "side" : "applicant",
+    "text" : "The order to publish a mandatory apology is a coercive imposition of speech that directly interferes with the applicant’s right to express his own views, and it is not justified by any legitimate aim under Article 10(2). The domestic courts failed to show that the order was necessary to protect a legitimate interest; they relied only on the plaintiffs’ claims of reputational harm without providing evidence that the applicant’s statements were false or made in bad faith.",
+    "edges" : [ {
+      "from" : "P4",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "P5",
+    "side" : "applicant",
+    "text" : "NV’s assertion that the applicant’s statements were unverified and therefore defamatory is weakened by the fact that the applicant, a member of parliament, was speaking in a public forum on matters of public interest. The Court’s case‑law holds that political speech enjoys a higher level of protection, and the domestic courts did not demonstrate that the statements were objectively false or that the applicant acted with reckless disregard for the truth.",
+    "edges" : [ {
+      "from" : "P5",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "P6",
+    "side" : "applicant",
+    "text" : "The domestic courts’ failure to consider less restrictive measures—such as a court‑ordered correction or a simple reprimand—shows that the sanction imposed was not the least restrictive means compatible with protecting the plaintiffs’ reputations, thereby breaching the proportionality requirement of Article 10(2).",
+    "edges" : [ {
+      "from" : "P6",
+      "to" : "P3",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "D1",
+    "side" : "government",
+    "text" : "The domestic courts acted within the framework of Polish law: the Civil Code expressly provides for a private right of rectification against defamatory statements, and the courts’ injunctions and orders to publish apologies were issued pursuant to those provisions. The legal basis is clear and foreseeable, satisfying Article 10(2)(a) that the interference must be prescribed by law.",
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "D2",
+    "side" : "government",
+    "text" : "The applicant’s remarks contained false allegations—namely that the newspaper was involved in a ‘plot’ and that it had received money from him—without any evidence to support them. The courts found these statements to be unverified and demonstrably defamatory, thereby meeting the factual basis requirement for a legitimate restriction under Article 10(2)(b).",
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "P2",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "D3",
+    "side" : "government",
+    "text" : "The sanction imposed—mandatory apologies and publication orders—constitutes the least restrictive means compatible with protecting the plaintiffs’ reputations. A simple correction or reprimand would not suffice to remedy the serious harm caused by the unverified accusations, and the order is therefore proportionate and within the scope of Article 10(2)(c).",
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "P3",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "P7",
+    "side" : "applicant",
+    "text" : "The domestic courts did not establish a factual basis for the alleged defamation – the statements the applicant made about the newspaper’s alleged ‘plot’ and alleged payment of money remain unproven and were not demonstrably false.  Under Article 10(2)(b) a restriction must be justified by a real and proven lack of truth; without such proof the interference is unlawful.  (targets:[\"V\",\"D2\"])",
+    "edges" : [ {
+      "from" : "P7",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "P7",
+      "to" : "D2",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "P8",
+    "side" : "applicant",
+    "text" : "The Civil Code’s provision for a private right of rectification applies only when a statement is demonstrably false.  The courts’ orders were issued without evidence that the applicant’s allegations were false, so the legal basis cited by the government is not clear and foreseeable under Article 10(2)(a).  (targets:[\"V\",\"D1\"])",
+    "edges" : [ {
+      "from" : "P8",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "P8",
+      "to" : "D1",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "P9",
+    "side" : "applicant",
+    "text" : "Even if a correction had been permissible, the mandatory apology and the repeated publication orders imposed by the courts are not the least restrictive means compatible with protecting the plaintiffs’ reputation.  The courts overlooked the possibility of a simple court‑ordered correction or a reprimand, which would have sufficed and would have respected the applicant’s freedom of expression.  (targets:[\"V\",\"D3\"])",
+    "edges" : [ {
+      "from" : "P9",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "P9",
+      "to" : "D3",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  } ],
+  "timeline" : [ {
+    "round" : 1,
+    "arguments" : 3,
+    "violationStrength" : 0.9909999999999999,
+    "noViolationStrength" : 0.5,
+    "leading" : "violation"
+  }, {
+    "round" : 2,
+    "arguments" : 9,
+    "violationStrength" : 0.9456625,
+    "noViolationStrength" : 0.45249999999999996,
+    "leading" : "violation"
+  }, {
+    "round" : 3,
+    "arguments" : 12,
+    "violationStrength" : 0.9984819030625,
+    "noViolationStrength" : 0.21249999999999997,
+    "leading" : "violation"
+  } ],
+  "assessment" : [ {
+    "argument" : {
+      "id" : "P1",
+      "side" : "applicant",
+      "text" : "The domestic authorities imposed a mandatory apology and publication order on the applicant, thereby interfering with his freedom of expression. The interference is not justified by any legitimate aim, as the applicant’s statements were made in a public forum and the sanctions were imposed without a genuine suspicion of defamation or truth‑checking. The order goes beyond what is necessary to protect the plaintiffs’ reputation, violating the proportionality principle of Article 10(2)."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.7,
+    "rationale" : "Interference with expression and lack of legitimate aim, but courts found a legitimate aim of protecting reputation",
+    "duplicateOf" : null,
+    "factor" : "interference",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P2",
+      "side" : "applicant",
+      "text" : "The Court must consider whether the applicant’s right to criticize a public institution—here, a newspaper—falls within the protected sphere of political speech. The applicant, as a member of parliament, was exercising his constitutional right to public debate. The domestic courts failed to demonstrate that his remarks were either untruthful or made in bad faith, thereby lacking the requisite factual basis for a valid restriction."
+    },
+    "category" : "OTHER",
+    "strength" : 0.85,
+    "rationale" : "Political‑speech protection for a member of parliament, strong case for speaker‑role",
+    "duplicateOf" : null,
+    "factor" : "speaker_role",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P3",
+      "side" : "applicant",
+      "text" : "The sanctions imposed are severe and carry a chilling effect: mandatory apologies and repeated publication orders are disproportionate to the alleged harm. The domestic courts did not consider less restrictive measures, such as a simple reprimand or a court‑ordered correction, which would have sufficed to protect the plaintiffs’ reputation while preserving the applicant’s expressive rights."
+    },
+    "category" : "SEVERITY_OF_SANCTION",
+    "strength" : 0.6,
+    "rationale" : "Proportionality and availability of less restrictive measures, but courts considered sanctions justified",
+    "duplicateOf" : null,
+    "factor" : "alternatives",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P4",
+      "side" : "applicant",
+      "text" : "The order to publish a mandatory apology is a coercive imposition of speech that directly interferes with the applicant’s right to express his own views, and it is not justified by any legitimate aim under Article 10(2). The domestic courts failed to show that the order was necessary to protect a legitimate interest; they relied only on the plaintiffs’ claims of reputational harm without providing evidence that the applicant’s statements were false or made in bad faith."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.65,
+    "rationale" : "coercive apology lacks legitimate aim",
+    "duplicateOf" : null,
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P5",
+      "side" : "applicant",
+      "text" : "NV’s assertion that the applicant’s statements were unverified and therefore defamatory is weakened by the fact that the applicant, a member of parliament, was speaking in a public forum on matters of public interest. The Court’s case‑law holds that political speech enjoys a higher level of protection, and the domestic courts did not demonstrate that the statements were objectively false or that the applicant acted with reckless disregard for the truth."
+    },
+    "category" : "OTHER",
+    "strength" : 0.7,
+    "rationale" : "political speech enjoys higher protection",
+    "duplicateOf" : null,
+    "factor" : "speaker_role",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P6",
+      "side" : "applicant",
+      "text" : "The domestic courts’ failure to consider less restrictive measures—such as a court‑ordered correction or a simple reprimand—shows that the sanction imposed was not the least restrictive means compatible with protecting the plaintiffs’ reputations, thereby breaching the proportionality requirement of Article 10(2)."
+    },
+    "category" : "SEVERITY_OF_SANCTION",
+    "strength" : 0.6,
+    "rationale" : "no less‑restrictive means considered",
+    "duplicateOf" : null,
+    "factor" : "alternatives",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D1",
+      "side" : "government",
+      "text" : "The domestic courts acted within the framework of Polish law: the Civil Code expressly provides for a private right of rectification against defamatory statements, and the courts’ injunctions and orders to publish apologies were issued pursuant to those provisions. The legal basis is clear and foreseeable, satisfying Article 10(2)(a) that the interference must be prescribed by law."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.8,
+    "rationale" : "Civil Code provides clear legal basis",
+    "duplicateOf" : null,
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D2",
+      "side" : "government",
+      "text" : "The applicant’s remarks contained false allegations—namely that the newspaper was involved in a ‘plot’ and that it had received money from him—without any evidence to support them. The courts found these statements to be unverified and demonstrably defamatory, thereby meeting the factual basis requirement for a legitimate restriction under Article 10(2)(b)."
+    },
+    "category" : "TRUTH_AND_VERIFICATION",
+    "strength" : 0.75,
+    "rationale" : "statements unverified and defamatory",
+    "duplicateOf" : null,
+    "factor" : "fact_or_opinion",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D3",
+      "side" : "government",
+      "text" : "The sanction imposed—mandatory apologies and publication orders—constitutes the least restrictive means compatible with protecting the plaintiffs’ reputations. A simple correction or reprimand would not suffice to remedy the serious harm caused by the unverified accusations, and the order is therefore proportionate and within the scope of Article 10(2)(c)."
+    },
+    "category" : "SEVERITY_OF_SANCTION",
+    "strength" : 0.7,
+    "rationale" : "mandatory apology is least restrictive means",
+    "duplicateOf" : null,
+    "factor" : "alternatives",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P7",
+      "side" : "applicant",
+      "text" : "The domestic courts did not establish a factual basis for the alleged defamation – the statements the applicant made about the newspaper’s alleged ‘plot’ and alleged payment of money remain unproven and were not demonstrably false.  Under Article 10(2)(b) a restriction must be justified by a real and proven lack of truth; without such proof the interference is unlawful.  (targets:[\"V\",\"D2\"])"
+    },
+    "category" : "TRUTH_AND_VERIFICATION",
+    "strength" : 0.55,
+    "rationale" : "Courts found statements unverified and demonstrably defamatory, so factual basis exists",
+    "duplicateOf" : null,
+    "factor" : "fact_or_opinion",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P8",
+      "side" : "applicant",
+      "text" : "The Civil Code’s provision for a private right of rectification applies only when a statement is demonstrably false.  The courts’ orders were issued without evidence that the applicant’s allegations were false, so the legal basis cited by the government is not clear and foreseeable under Article 10(2)(a).  (targets:[\"V\",\"D1\"])"
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.6,
+    "rationale" : "Civil Code requires demonstrable falsity; courts had no proof of falsehood",
+    "duplicateOf" : null,
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P9",
+      "side" : "applicant",
+      "text" : "Even if a correction had been permissible, the mandatory apology and the repeated publication orders imposed by the courts are not the least restrictive means compatible with protecting the plaintiffs’ reputation.  The courts overlooked the possibility of a simple court‑ordered correction or a reprimand, which would have sufficed and would have respected the applicant’s freedom of expression.  (targets:[\"V\",\"D3\"])"
+    },
+    "category" : "SEVERITY_OF_SANCTION",
+    "strength" : 0.55,
+    "rationale" : "Mandatory apology may be excessive; a correction could suffice",
+    "duplicateOf" : null,
+    "factor" : "alternatives",
+    "secondFactor" : null,
+    "concession" : false
+  } ],
+  "pruned" : { },
+  "violationStrength" : 0.9984819030625,
+  "noViolationStrength" : 0.21249999999999997,
+  "strengths" : {
+    "V" : 0.9984819030625,
+    "NV" : 0.21249999999999997,
+    "P1" : 0.7,
+    "P2" : 0.563125,
+    "P3" : 0.714,
+    "P4" : 0.65,
+    "P5" : 0.7,
+    "P6" : 0.6,
+    "D1" : 0.32000000000000006,
+    "D2" : 0.33749999999999997,
+    "D3" : 0.31499999999999995,
+    "P7" : 0.55,
+    "P8" : 0.6,
+    "P9" : 0.55
+  },
+  "predicted" : "violation",
+  "actual" : null,
+  "semantics" : "DF-QuAD",
+  "alternatives" : {
+    "df-quad" : {
+      "name" : "DF-QuAD",
+      "violationStrength" : 0.9984819030625,
+      "noViolationStrength" : 0.21249999999999997,
+      "leading" : "violation"
+    },
+    "quad" : {
+      "name" : "QuAD",
+      "violationStrength" : 0.998012142296875,
+      "noViolationStrength" : 0.35625,
+      "leading" : "violation"
+    },
+    "euler" : {
+      "name" : "Euler-based",
+      "violationStrength" : 0.9678715210905834,
+      "noViolationStrength" : 0.41146951793602804,
+      "leading" : "violation"
+    }
+  },
+  "comparison" : {
+    "actual" : null,
+    "simulated" : {
+      "predicted" : "violation",
+      "violationStrength" : 0.9984819030625,
+      "noViolationStrength" : 0.21249999999999997,
+      "margin" : 0.7859819030624999,
+      "arguments" : {
+        "applicant" : 9,
+        "government" : 3
+      },
+      "attacks" : 7,
+      "supports" : 8,
+      "maxDepth" : 2,
+      "multiTarget" : 3,
+      "baseScoreByCategory" : {
+        "applicant" : {
+          "lawfulness_and_aim" : 1.9500000000000002,
+          "other" : 1.5499999999999998,
+          "severity_of_sanction" : 1.75,
+          "truth_and_verification" : 0.55
+        },
+        "government" : {
+          "lawfulness_and_aim" : 0.8,
+          "severity_of_sanction" : 0.7,
+          "truth_and_verification" : 0.75
+        }
+      }
+    },
+    "recorded" : {
+      "predicted" : "no_violation",
+      "violationStrength" : 0.938575,
+      "noViolationStrength" : 0.9988,
+      "margin" : -0.06022499999999997,
+      "arguments" : {
+        "applicant" : 4,
+        "government" : 5
+      },
+      "attacks" : 0,
+      "supports" : 9,
+      "maxDepth" : 1,
+      "multiTarget" : 0,
+      "baseScoreByCategory" : {
+        "applicant" : {
+          "lawfulness_and_aim" : 0.9,
+          "severity_of_sanction" : 0.3,
+          "status_of_person" : 0.4
+        },
+        "government" : {
+          "lawfulness_and_aim" : 0.7,
+          "other" : 0.2,
+          "severity_of_sanction" : 0.8,
+          "status_of_person" : 0.75,
+          "truth_and_verification" : 0.8
+        }
+      }
+    },
+    "simulatedMatchesActual" : false,
+    "simulatedMatchesRecorded" : false,
+    "leaderChangedInRounds" : [ ],
+    "settledFromRound" : 1
+  },
+  "graph" : {
+    "caseId" : "001-158467",
+    "title" : "J.B. v. Poland",
+    "decisions" : [ {
+      "id" : "V",
+      "text" : "There has been a violation of Article 10 of the Convention.",
+      "outcome" : "violation",
+      "strength" : 0.9984819030625
+    }, {
+      "id" : "NV",
+      "text" : "There has been no violation of Article 10 of the Convention.",
+      "outcome" : "no_violation",
+      "strength" : 0.21249999999999997
+    } ],
+    "actualOutcome" : null,
+    "predictedOutcome" : "violation",
+    "violationStrength" : 0.9984819030625,
+    "noViolationStrength" : 0.21249999999999997,
+    "arguments" : [ {
+      "id" : "P1",
+      "side" : "applicant",
+      "text" : "The domestic authorities imposed a mandatory apology and publication order on the applicant, thereby interfering with his freedom of expression. The interference is not justified by any legitimate aim, as the applicant’s statements were made in a public forum and the sanctions were imposed without a genuine suspicion of defamation or truth‑checking. The order goes beyond what is necessary to protect the plaintiffs’ reputation, violating the proportionality principle of Article 10(2).",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.7,
+      "baseScore" : 0.7,
+      "finalStrength" : 0.7,
+      "edges" : [ {
+        "from" : "P1",
+        "to" : "V",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "Interference with expression and lack of legitimate aim, but courts found a legitimate aim of protecting reputation",
+      "factor" : "interference",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "P2",
+      "side" : "applicant",
+      "text" : "The Court must consider whether the applicant’s right to criticize a public institution—here, a newspaper—falls within the protected sphere of political speech. The applicant, as a member of parliament, was exercising his constitutional right to public debate. The domestic courts failed to demonstrate that his remarks were either untruthful or made in bad faith, thereby lacking the requisite factual basis for a valid restriction.",
+      "category" : "other",
+      "strength" : 0.85,
+      "baseScore" : 0.85,
+      "finalStrength" : 0.563125,
+      "edges" : [ {
+        "from" : "P2",
+        "to" : "V",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "Political‑speech protection for a member of parliament, strong case for speaker‑role",
+      "factor" : "speaker_role",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "P3",
+      "side" : "applicant",
+      "text" : "The sanctions imposed are severe and carry a chilling effect: mandatory apologies and repeated publication orders are disproportionate to the alleged harm. The domestic courts did not consider less restrictive measures, such as a simple reprimand or a court‑ordered correction, which would have sufficed to protect the plaintiffs’ reputation while preserving the applicant’s expressive rights.",
+      "category" : "severity_of_sanction",
+      "strength" : 0.6,
+      "baseScore" : 0.6,
+      "finalStrength" : 0.714,
+      "edges" : [ {
+        "from" : "P3",
+        "to" : "V",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "Proportionality and availability of less restrictive measures, but courts considered sanctions justified",
+      "factor" : "alternatives",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "P4",
+      "side" : "applicant",
+      "text" : "The order to publish a mandatory apology is a coercive imposition of speech that directly interferes with the applicant’s right to express his own views, and it is not justified by any legitimate aim under Article 10(2). The domestic courts failed to show that the order was necessary to protect a legitimate interest; they relied only on the plaintiffs’ claims of reputational harm without providing evidence that the applicant’s statements were false or made in bad faith.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.65,
+      "baseScore" : 0.65,
+      "finalStrength" : 0.65,
+      "edges" : [ {
+        "from" : "P4",
+        "to" : "NV",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "coercive apology lacks legitimate aim",
+      "factor" : "legitimate_aim",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "P5",
+      "side" : "applicant",
+      "text" : "NV’s assertion that the applicant’s statements were unverified and therefore defamatory is weakened by the fact that the applicant, a member of parliament, was speaking in a public forum on matters of public interest. The Court’s case‑law holds that political speech enjoys a higher level of protection, and the domestic courts did not demonstrate that the statements were objectively false or that the applicant acted with reckless disregard for the truth.",
+      "category" : "other",
+      "strength" : 0.7,
+      "baseScore" : 0.7,
+      "finalStrength" : 0.7,
+      "edges" : [ {
+        "from" : "P5",
+        "to" : "NV",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "political speech enjoys higher protection",
+      "factor" : "speaker_role",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "P6",
+      "side" : "applicant",
+      "text" : "The domestic courts’ failure to consider less restrictive measures—such as a court‑ordered correction or a simple reprimand—shows that the sanction imposed was not the least restrictive means compatible with protecting the plaintiffs’ reputations, thereby breaching the proportionality requirement of Article 10(2).",
+      "category" : "severity_of_sanction",
+      "strength" : 0.6,
+      "baseScore" : 0.6,
+      "finalStrength" : 0.6,
+      "edges" : [ {
+        "from" : "P6",
+        "to" : "P3",
+        "relation" : "support"
+      } ],
+      "depth" : 2,
+      "rationale" : "no less‑restrictive means considered",
+      "factor" : "alternatives",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "D1",
+      "side" : "government",
+      "text" : "The domestic courts acted within the framework of Polish law: the Civil Code expressly provides for a private right of rectification against defamatory statements, and the courts’ injunctions and orders to publish apologies were issued pursuant to those provisions. The legal basis is clear and foreseeable, satisfying Article 10(2)(a) that the interference must be prescribed by law.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.8,
+      "baseScore" : 0.8,
+      "finalStrength" : 0.32000000000000006,
+      "edges" : [ {
+        "from" : "D1",
+        "to" : "NV",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "Civil Code provides clear legal basis",
+      "factor" : "legal_basis",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "D2",
+      "side" : "government",
+      "text" : "The applicant’s remarks contained false allegations—namely that the newspaper was involved in a ‘plot’ and that it had received money from him—without any evidence to support them. The courts found these statements to be unverified and demonstrably defamatory, thereby meeting the factual basis requirement for a legitimate restriction under Article 10(2)(b).",
+      "category" : "truth_and_verification",
+      "strength" : 0.75,
+      "baseScore" : 0.75,
+      "finalStrength" : 0.33749999999999997,
+      "edges" : [ {
+        "from" : "D2",
+        "to" : "P2",
+        "relation" : "attack"
+      } ],
+      "depth" : 2,
+      "rationale" : "statements unverified and defamatory",
+      "factor" : "fact_or_opinion",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "D3",
+      "side" : "government",
+      "text" : "The sanction imposed—mandatory apologies and publication orders—constitutes the least restrictive means compatible with protecting the plaintiffs’ reputations. A simple correction or reprimand would not suffice to remedy the serious harm caused by the unverified accusations, and the order is therefore proportionate and within the scope of Article 10(2)(c).",
+      "category" : "severity_of_sanction",
+      "strength" : 0.7,
+      "baseScore" : 0.7,
+      "finalStrength" : 0.31499999999999995,
+      "edges" : [ {
+        "from" : "D3",
+        "to" : "P3",
+        "relation" : "attack"
+      } ],
+      "depth" : 2,
+      "rationale" : "mandatory apology is least restrictive means",
+      "factor" : "alternatives",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "P7",
+      "side" : "applicant",
+      "text" : "The domestic courts did not establish a factual basis for the alleged defamation – the statements the applicant made about the newspaper’s alleged ‘plot’ and alleged payment of money remain unproven and were not demonstrably false.  Under Article 10(2)(b) a restriction must be justified by a real and proven lack of truth; without such proof the interference is unlawful.  (targets:[\"V\",\"D2\"])",
+      "category" : "truth_and_verification",
+      "strength" : 0.55,
+      "baseScore" : 0.55,
+      "finalStrength" : 0.55,
+      "edges" : [ {
+        "from" : "P7",
+        "to" : "V",
+        "relation" : "support"
+      }, {
+        "from" : "P7",
+        "to" : "D2",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "Courts found statements unverified and demonstrably defamatory, so factual basis exists",
+      "factor" : "fact_or_opinion",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "P8",
+      "side" : "applicant",
+      "text" : "The Civil Code’s provision for a private right of rectification applies only when a statement is demonstrably false.  The courts’ orders were issued without evidence that the applicant’s allegations were false, so the legal basis cited by the government is not clear and foreseeable under Article 10(2)(a).  (targets:[\"V\",\"D1\"])",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.6,
+      "baseScore" : 0.6,
+      "finalStrength" : 0.6,
+      "edges" : [ {
+        "from" : "P8",
+        "to" : "V",
+        "relation" : "support"
+      }, {
+        "from" : "P8",
+        "to" : "D1",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "Civil Code requires demonstrable falsity; courts had no proof of falsehood",
+      "factor" : "legal_basis",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "P9",
+      "side" : "applicant",
+      "text" : "Even if a correction had been permissible, the mandatory apology and the repeated publication orders imposed by the courts are not the least restrictive means compatible with protecting the plaintiffs’ reputation.  The courts overlooked the possibility of a simple court‑ordered correction or a reprimand, which would have sufficed and would have respected the applicant’s freedom of expression.  (targets:[\"V\",\"D3\"])",
+      "category" : "severity_of_sanction",
+      "strength" : 0.55,
+      "baseScore" : 0.55,
+      "finalStrength" : 0.55,
+      "edges" : [ {
+        "from" : "P9",
+        "to" : "V",
+        "relation" : "support"
+      }, {
+        "from" : "P9",
+        "to" : "D3",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "Mandatory apology may be excessive; a correction could suffice",
+      "factor" : "alternatives",
+      "secondFactor" : null,
+      "concession" : false
+    } ],
+    "pruned" : [ ]
+  }
+}

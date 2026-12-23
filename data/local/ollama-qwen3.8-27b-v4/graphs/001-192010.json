@@ -1,0 +1,134 @@
+{
+  "caseId" : "001-192010",
+  "title" : "Wirtschafts-Trend Zeitschriften-Verlagsgesellschaft m.b.H. (no 3) v. Austria",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.925
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.971125
+  } ],
+  "actualOutcome" : null,
+  "predictedOutcome" : "no_violation",
+  "violationStrength" : 0.925,
+  "noViolationStrength" : 0.971125,
+  "arguments" : [ {
+    "id" : "A1",
+    "side" : "applicant",
+    "text" : "The applicant company stated that it had nothing to add to the arguments already submitted in its application.",
+    "category" : "other",
+    "strength" : 0.0,
+    "baseScore" : 0.0,
+    "finalStrength" : 0.0,
+    "edges" : [ {
+      "from" : "A1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Procedural statement of no new arguments, lacking substantive legal content.",
+    "factor" : "other",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G1",
+    "side" : "government",
+    "text" : "As regards the applicant company's conviction under the Media Act, the Government contended that the legendary criminal couple “Bonnie and Clyde” was well-known in Austria from various movies, and that the name “Bonnie” was primarily associated with a woman who committed crimes together with her partner and then tried in vain to escape criminal prosecution.",
+    "category" : "truth_and_verification",
+    "strength" : 0.45,
+    "baseScore" : 0.45,
+    "finalStrength" : 0.45,
+    "edges" : [ {
+      "from" : "G1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Asserts the semantic meaning of the term, but ignores the explicit disclaimer in the text.",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A2",
+    "side" : "applicant",
+    "text" : "There, it had argued that the interference with its right to freedom of expression was not necessary, in particular as the article explicitly stated that no suspicion existed against Mrs G. Further, it had argued that Mrs G. had laid herself open to public scrutiny when escaping together with a Member of Parliament and had given interviews to the media.",
+    "category" : "truth_and_verification",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "finalStrength" : 0.85,
+    "edges" : [ {
+      "from" : "A2",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Highlights the explicit disclaimer and the subject's prior media engagement, key to the balance.",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : "prior_conduct",
+    "concession" : false
+  }, {
+    "id" : "G2",
+    "side" : "government",
+    "text" : "The repeated characterisation of Mrs G. as “Bonnie” created, therefore, the impression that Mrs G. had participated in the offences of Mr R. The expression “Lower Austrian mutation of Bonnie and Clyde” further ridiculed Mrs G. The Government contended that the sole fact that Mrs G. had escaped with her life-companion, Mr R., was not sufficient to place her in the arena of public debate requiring her to display a higher degree of tolerance of criticism.",
+    "category" : "status_of_person",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "finalStrength" : 0.75,
+    "edges" : [ {
+      "from" : "G2",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Correctly identifies the target as a private individual, limiting the required tolerance for criticism.",
+    "factor" : "target_status",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G3",
+    "side" : "government",
+    "text" : "Finally, the Government contended that in view of the relatively low amount of compensation the applicant company was ordered to pay, the Austrian courts' decisions could not be regarded as disproportionate either. As to the injunction issued under the Copyright Act, the Government further commented that Mrs G. was pilloried by the publication of her picture as she had not been a 'person in public life' before.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.4,
+    "edges" : [ {
+      "from" : "G3",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Argues the sanction was mild, but the Court often finds even low fines disproportionate if rights are infringed.",
+    "factor" : "sanction",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G4",
+    "side" : "government",
+    "text" : "They argued that the Austrian courts did not prohibit the publication of Mrs G.'s photo in itself but its publication in connection with a comparison with the criminal couple “Bonnie and Clyde”.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "finalStrength" : 0.3,
+    "edges" : [ {
+      "from" : "G4",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Notes the restriction was specific to the context, but does not justify the restriction itself.",
+    "factor" : "alternatives",
+    "secondFactor" : null,
+    "concession" : false
+  } ],
+  "pruned" : [ {
+    "id" : "A3",
+    "side" : "applicant",
+    "text" : "Moreover, there had been great public interest in the events at issue and Mrs G. had willingly given interviews to the media and had her picture taken.",
+    "duplicateOf" : "A2"
+  } ]
+}

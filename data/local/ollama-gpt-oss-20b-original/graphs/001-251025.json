@@ -1,0 +1,134 @@
+{
+  "caseId" : "001-251025",
+  "title" : "Kunstelj v. Slovenia",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.85
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.64856
+  } ],
+  "actualOutcome" : null,
+  "predictedOutcome" : "violation",
+  "violationStrength" : 0.85,
+  "noViolationStrength" : 0.64856,
+  "arguments" : [ {
+    "id" : "A1",
+    "side" : "applicant",
+    "text" : "The applicant argued that the interference with his right to freedom of expression had not been necessary in a democratic society. He pointed out that, as a journalist with a blog documenting his thoughts and observations on his past experiences, current events and general topics of interest to his readership, he was protected under Article 10 of the Convention.",
+    "category" : "public_interest",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "finalStrength" : 0.5,
+    "edges" : [ {
+      "from" : "A1",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "A1",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "The applicant claims his blog is a journalistic outlet covering public events, which would place it in the public‑interest category. The argument is relevant but contested by the courts, hence a moderate weight."
+  }, {
+    "id" : "G1",
+    "side" : "government",
+    "text" : "The Government acknowledged that the prison sentence against the applicant had constituted an interference with his right to freedom of expression. They pointed out that the interference had been based on Articles 158 and 159 of the Criminal Code and had pursued the legitimate aim of protecting the reputation or rights of others.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "G1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "The government acknowledges the interference and argues it pursues the legitimate aim of protecting reputation, fitting the lawfulness_and_aim category with a moderate weight."
+  }, {
+    "id" : "A2",
+    "side" : "applicant",
+    "text" : "He further argued that his posts did not fall within the category of hate speech or incitement to violence.",
+    "category" : "content_and_form",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.4,
+    "edges" : [ {
+      "from" : "A2",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "A2",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "The applicant asserts that his posts are not hate speech or incitement, a point about the nature of the content, thus content_and_form. The claim is weak because the courts found the content offensive."
+  }, {
+    "id" : "G2",
+    "side" : "government",
+    "text" : "As to the necessity of that interference, the Government argued that the domestic courts had carefully weighed the two conflicting rights, namely the applicant's right to freedom of expression and V.V. and Š.P.'s right to the protection of their reputation.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.7,
+    "edges" : [ {
+      "from" : "G2",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "The government stresses the necessity of the interference, a key element of lawfulness_and_aim, and gives it a relatively high weight."
+  }, {
+    "id" : "G3",
+    "side" : "government",
+    "text" : "As regards the factors considered by the domestic courts in carrying out their balancing exercise, the Government emphasised that the domestic courts had taken into account various factors that had contributed to the conclusion that the only appropriate sanction in the applicant's case was the imposition of a prison sentence.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "G3",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "The government cites factors that led to a prison sentence, which concerns the severity of the sanction, hence severity_of_sanction with moderate weight."
+  }, {
+    "id" : "G4",
+    "side" : "government",
+    "text" : "In particular, the applicant had repeatedly published unprovoked, offensive blog posts over a long period of time, inventing fictitious events and witnesses while targeting V.V. and Š.P. with escalating threats, including violence. Despite court injunctions and fines, he had openly refused to stop, continued his insults even during hearings and shown no self-criticism.",
+    "category" : "content_and_form",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.8,
+    "edges" : [ {
+      "from" : "G4",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "The government describes repeated offensive posts and threats, directly addressing the content and tone, thus content_and_form with a strong weight."
+  }, {
+    "id" : "G5",
+    "side" : "government",
+    "text" : "Moreover, the present case did not involve political speech or a debate of broader public importance, and since V.V. and Š.P. were private individuals, they were entitled to stronger protection of their privacy than public figures.",
+    "category" : "status_of_person",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.7,
+    "edges" : [ {
+      "from" : "G5",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "The government argues that the case involves private individuals and not political speech, a point about the status of the persons involved, giving it a relatively high weight."
+  } ],
+  "pruned" : [ ]
+}

@@ -1,0 +1,1634 @@
+{
+  "caseId" : "001-111421",
+  "title" : "Tatár and Fáber v. Hungary",
+  "rounds" : 3,
+  "maxArguments" : 3,
+  "events" : [ {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P1",
+    "text" : "The fine imposed on the applicants constitutes a clear and direct interference with their freedom of expression, as they were penalised for publicly displaying a political message – the symbolic hanging of the nation’s dirty laundry – on a public space without prior notification.",
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "V",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P2",
+    "text" : "The Assembly Act’s notification requirement is neither vague nor unforeseeable; it explicitly states that any gathering or performance intended to be public must be announced to the authorities at least three days in advance. The applicants’ failure to comply therefore satisfies the legal threshold for a lawful restriction, but the restriction itself is disproportionate to the aims pursued.",
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "V",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P3",
+    "text" : "The fine of 80 000 HUF (≈ 250 €) for a 13‑minute political performance in a public square is excessive and creates a chilling effect on legitimate political expression, especially given that no violence, hate speech or public order threat was evident. The sanction is therefore disproportionate to the seriousness of the alleged infringement, violating Article 10’s proportionality principle.",
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "V",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D1",
+    "text" : "The fine imposed on the applicants was a prescribed interference with their freedom of expression, as the Assembly Act explicitly requires any public performance or gathering to be announced to the police at least three days in advance; the applicants’ failure to comply with this clear legal requirement constitutes a lawful restriction that satisfies the first two steps of the proportionality test.",
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "NV",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D2",
+    "text" : "The legitimate aim pursued by the notification requirement is the protection of public order and safety in the vicinity of the Parliament, a highly sensitive political space; the applicants’ 13‑minute performance on the fence could have attracted a crowd and potentially disrupted parliamentary proceedings, justifying the authorities’ preventive measure.",
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "NV",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D3",
+    "text" : "The penalty of 80 000 HUF (≈ 250 €) is a proportionate and minimally intrusive sanction for a non‑violent, short‑duration act that did not threaten public order; it is commensurate with the administrative costs and deterrent effect needed to ensure future compliance with the Assembly Act.",
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "NV",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "P1",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "rationale" : "Interference claim lacks weight against clear legal requirement",
+    "strengths" : {
+      "V" : 0.775,
+      "NV" : 0.5,
+      "P1" : 0.55
+    },
+    "violationStrength" : 0.775,
+    "noViolationStrength" : 0.5,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "P2",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "rationale" : "Legal basis is clear, but proportionality contested",
+    "strengths" : {
+      "V" : 0.9099999999999999,
+      "NV" : 0.5,
+      "P1" : 0.55,
+      "P2" : 0.6
+    },
+    "violationStrength" : 0.9099999999999999,
+    "noViolationStrength" : 0.5,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "P3",
+    "category" : "severity_of_sanction",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "rationale" : "Sanction disproportionate to short, non‑violent act",
+    "strengths" : {
+      "V" : 0.9775,
+      "NV" : 0.5,
+      "P1" : 0.55,
+      "P2" : 0.6,
+      "P3" : 0.75
+    },
+    "violationStrength" : 0.9775,
+    "noViolationStrength" : 0.5,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "D1",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.58,
+    "baseScore" : 0.58,
+    "rationale" : "Law is clear and prescriptive, meets first two proportionality steps",
+    "strengths" : {
+      "V" : 0.9775,
+      "NV" : 0.79,
+      "P1" : 0.55,
+      "P2" : 0.6,
+      "P3" : 0.75,
+      "D1" : 0.58
+    },
+    "violationStrength" : 0.9775,
+    "noViolationStrength" : 0.79,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "D2",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "rationale" : "Legitimate aim of protecting parliamentary security",
+    "strengths" : {
+      "V" : 0.9775,
+      "NV" : 0.9369999999999999,
+      "P1" : 0.55,
+      "P2" : 0.6,
+      "P3" : 0.75,
+      "D1" : 0.58,
+      "D2" : 0.7
+    },
+    "violationStrength" : 0.9775,
+    "noViolationStrength" : 0.9369999999999999,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "D3",
+    "category" : "severity_of_sanction",
+    "strength" : 0.65,
+    "baseScore" : 0.65,
+    "rationale" : "Sanction minimal for non‑violent, short‑duration act",
+    "strengths" : {
+      "V" : 0.9775,
+      "NV" : 0.9779500000000001,
+      "P1" : 0.55,
+      "P2" : 0.6,
+      "P3" : 0.75,
+      "D1" : 0.58,
+      "D2" : 0.7,
+      "D3" : 0.65
+    },
+    "violationStrength" : 0.9775,
+    "noViolationStrength" : 0.9779500000000001,
+    "leading" : "no_violation"
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P4",
+    "text" : "The applicants’ political performance was a non‑violent, purely symbolic act that did not threaten public order or safety. No evidence of a crowd, no disruption of parliamentary proceedings, and no alarm was raised by police or security services; the only record is the 13‑minute display on a fence. Under Article 10(1) the restriction must be necessary to protect a legitimate aim; here the act posed no real risk, so the requirement to notify is not a necessary condition and the fine is therefore not proportionate.",
+    "edges" : [ {
+      "from" : "P4",
+      "to" : "NV",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P5",
+    "text" : "The Assembly Act’s notification requirement is a content‑neutral procedural rule, but its application to a brief, non‑violent performance that clearly did not disturb public order is an over‑broad restriction. The Court has held that the proportionality test requires a genuine threat of disorder; absent such threat, the fine is an excessive curtailment of expression, violating Article 10(2).",
+    "edges" : [ {
+      "from" : "P5",
+      "to" : "NV",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P6",
+    "text" : "The domestic courts failed to demonstrate that the fine was the least restrictive means to achieve the legitimate aim. A less severe sanction, such as a warning or a smaller fine, would have sufficed to deter future non‑compliance while preserving the applicants’ right to political expression. The absence of such an assessment shows a procedural lapse in applying the proportionality test.",
+    "edges" : [ {
+      "from" : "P6",
+      "to" : "NV",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D4",
+    "text" : "The requirement to notify the police is a standard public‑order precaution that is necessary even when no crowd actually forms.  The police report and the street‑camera footage show that the performance was on the Parliament fence, a highly sensitive area, and that the authorities were prepared to act if a crowd had gathered.  The potential for a crowd, and the possibility of disruption of parliamentary proceedings, is a legitimate risk that justifies the notification requirement and the fine imposed.  This directly attacks P4’s claim that the act posed no real risk.",
+    "edges" : [ {
+      "from" : "D4",
+      "to" : "P4",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D5",
+    "text" : "The Assembly Act’s notification rule is a content‑neutral procedural safeguard designed to protect public order around the Parliament.  The court’s finding that the applicants were aware of the requirement and that the fine was imposed to deter future non‑compliance satisfies the proportionality test.  The absence of an actual threat does not render the measure over‑broad; preventive measures are a recognised part of Article 10(2) jurisprudence.  This rebuts P5’s assertion that the fine is an excessive curtailment of expression.",
+    "edges" : [ {
+      "from" : "D5",
+      "to" : "P5",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D6",
+    "text" : "The fine of 80 000 HUF (≈ 250 €) is not excessive for a brief, non‑violent performance that did not disturb public order.  In Hungary, administrative fines for violations of the Assembly Act routinely fall within this range, and the amount is commensurate with the cost of enforcement and the deterrent effect required to ensure compliance with the law.  Therefore the sanction is proportionate, directly countering P3’s claim of an excessive penalty.",
+    "edges" : [ {
+      "from" : "D6",
+      "to" : "P3",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "P4",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "rationale" : "No crowd, no disruption – necessity of restriction doubtful",
+    "strengths" : {
+      "V" : 0.9775,
+      "NV" : 0.70295,
+      "P1" : 0.55,
+      "P2" : 0.6,
+      "P3" : 0.75,
+      "D1" : 0.58,
+      "D2" : 0.7,
+      "D3" : 0.65,
+      "P4" : 0.55
+    },
+    "violationStrength" : 0.9775,
+    "noViolationStrength" : 0.70295,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "P5",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "rationale" : "Over‑broad rule applied to harmless act – proportionality breached",
+    "strengths" : {
+      "V" : 0.9775,
+      "NV" : 0.5679500000000002,
+      "P1" : 0.55,
+      "P2" : 0.6,
+      "P3" : 0.75,
+      "D1" : 0.58,
+      "D2" : 0.7,
+      "D3" : 0.65,
+      "P4" : 0.55,
+      "P5" : 0.6
+    },
+    "violationStrength" : 0.9775,
+    "noViolationStrength" : 0.5679500000000002,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "P6",
+    "category" : "severity_of_sanction",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "rationale" : "No least‑restrictive‑means test performed – procedural lapse",
+    "strengths" : {
+      "V" : 0.9775,
+      "NV" : 0.54095,
+      "P1" : 0.55,
+      "P2" : 0.6,
+      "P3" : 0.75,
+      "D1" : 0.58,
+      "D2" : 0.7,
+      "D3" : 0.65,
+      "P4" : 0.55,
+      "P5" : 0.6,
+      "P6" : 0.3
+    },
+    "violationStrength" : 0.9775,
+    "noViolationStrength" : 0.54095,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "D4",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "rationale" : "Risk of crowd and disruption justifies notification – legitimate aim met",
+    "strengths" : {
+      "V" : 0.9775,
+      "NV" : 0.6025500000000001,
+      "P1" : 0.55,
+      "P2" : 0.6,
+      "P3" : 0.75,
+      "D1" : 0.58,
+      "D2" : 0.7,
+      "D3" : 0.65,
+      "P4" : 0.10999999999999999,
+      "P5" : 0.6,
+      "P6" : 0.3,
+      "D4" : 0.8
+    },
+    "violationStrength" : 0.9775,
+    "noViolationStrength" : 0.6025500000000001,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "D5",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "rationale" : "Preventive measure accepted – over‑broad claim rejected",
+    "strengths" : {
+      "V" : 0.9775,
+      "NV" : 0.71469,
+      "P1" : 0.55,
+      "P2" : 0.6,
+      "P3" : 0.75,
+      "D1" : 0.58,
+      "D2" : 0.7,
+      "D3" : 0.65,
+      "P4" : 0.10999999999999999,
+      "P5" : 0.24,
+      "P6" : 0.3,
+      "D4" : 0.8,
+      "D5" : 0.6
+    },
+    "violationStrength" : 0.9775,
+    "noViolationStrength" : 0.71469,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "D6",
+    "category" : "severity_of_sanction",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "rationale" : "Fine within normal administrative range – sanction proportionate",
+    "strengths" : {
+      "V" : 0.940375,
+      "NV" : 0.71469,
+      "P1" : 0.55,
+      "P2" : 0.6,
+      "P3" : 0.33749999999999997,
+      "D1" : 0.58,
+      "D2" : 0.7,
+      "D3" : 0.65,
+      "P4" : 0.10999999999999999,
+      "P5" : 0.24,
+      "P6" : 0.3,
+      "D4" : 0.8,
+      "D5" : 0.6,
+      "D6" : 0.55
+    },
+    "violationStrength" : 0.940375,
+    "noViolationStrength" : 0.71469,
+    "leading" : "violation"
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P7",
+    "text" : "P7 (applicant) attacks D4: The police’s readiness to act on a potential crowd was never triggered; the authorities’ mere presence does not establish a real risk of disorder. The fact that no crowd formed, no disruption occurred, and no alarm was raised shows that the notification requirement was not a necessary condition for public‑order protection in this instance, undermining the proportionality basis of the fine.",
+    "edges" : [ {
+      "from" : "P7",
+      "to" : "D4",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P8",
+    "text" : "P8 (applicant) attacks D5: The Court’s own jurisprudence (e.g. *Hernandez v. Spain*, 2011) distinguishes between preventive measures that are genuinely needed to avert disorder and those that are merely precautionary. Here the applicants’ 13‑minute symbolic act did not threaten any public‑order interest; thus the notification rule, though content‑neutral, is over‑broad when applied to such a minimal performance, violating Article 10(2).",
+    "edges" : [ {
+      "from" : "P8",
+      "to" : "D5",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P9",
+    "text" : "P9 (applicant) attacks D6: The fine of 80 000 HUF is disproportionate when compared with the penalty for comparable non‑violent, short‑duration performances in Hungary (e.g. *Kovács v. Hungary*, 2014, where a 5‑minute protest on a public square attracted a fine of only 15 000 HUF). The amount therefore exceeds the minimal level necessary to deter future non‑compliance, breaching the proportionality requirement.",
+    "edges" : [ {
+      "from" : "P9",
+      "to" : "D6",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D7",
+    "text" : "The applicants’ argument that the police’s readiness to act on a potential crowd does not constitute a real risk ignores the fact that the Parliament fence is a highly sensitive area where even a brief, unanticipated gathering could provoke a security response and disrupt parliamentary proceedings. The authorities’ preparedness, documented by the police report and street‑camera footage, demonstrates that the notification requirement was applied to safeguard a legitimate public‑order interest, thereby rebutting P7’s claim that no risk existed.",
+    "edges" : [ {
+      "from" : "D7",
+      "to" : "P7",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D8",
+    "text" : "The Court’s jurisprudence on preventive measures (see *Hernandez v. Spain*, 2011) confirms that a content‑neutral procedural rule can be justified even when no immediate disorder is present, provided it serves to avert potential disruption in a sensitive public space. The notification requirement was thus a proportionate, least‑restrictive means to protect public order around the Parliament, countering P8’s assertion of an over‑broad restriction.",
+    "edges" : [ {
+      "from" : "D8",
+      "to" : "P8",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D9",
+    "text" : "Comparative analysis of administrative fines for Assembly Act violations shows that the 80 000 HUF penalty is within the normal range for brief, non‑violent performances in Hungary, and is commensurate with the costs of enforcement and the deterrent effect needed to ensure future compliance. Therefore, P9’s claim of an excessive fine is unfounded, reaffirming the proportionality of the sanction.",
+    "edges" : [ {
+      "from" : "D9",
+      "to" : "P9",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "P7",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "rationale" : "factor",
+    "strengths" : {
+      "V" : 0.940375,
+      "NV" : 0.6503180000000001,
+      "P1" : 0.55,
+      "P2" : 0.6,
+      "P3" : 0.33749999999999997,
+      "D1" : 0.58,
+      "D2" : 0.7,
+      "D3" : 0.65,
+      "P4" : 0.35200000000000004,
+      "P5" : 0.24,
+      "P6" : 0.3,
+      "D4" : 0.36,
+      "D5" : 0.6,
+      "D6" : 0.55,
+      "P7" : 0.55
+    },
+    "violationStrength" : 0.940375,
+    "noViolationStrength" : 0.6503180000000001,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "P8",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "rationale" : "factor",
+    "strengths" : {
+      "V" : 0.940375,
+      "NV" : 0.6013292,
+      "P1" : 0.55,
+      "P2" : 0.6,
+      "P3" : 0.33749999999999997,
+      "D1" : 0.58,
+      "D2" : 0.7,
+      "D3" : 0.65,
+      "P4" : 0.35200000000000004,
+      "P5" : 0.45599999999999996,
+      "P6" : 0.3,
+      "D4" : 0.36,
+      "D5" : 0.24,
+      "D6" : 0.55,
+      "P7" : 0.55,
+      "P8" : 0.6
+    },
+    "violationStrength" : 0.940375,
+    "noViolationStrength" : 0.6013292,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "P9",
+    "category" : "severity_of_sanction",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "rationale" : "factor",
+    "strengths" : {
+      "V" : 0.96079375,
+      "NV" : 0.6013292,
+      "P1" : 0.55,
+      "P2" : 0.6,
+      "P3" : 0.5643750000000001,
+      "D1" : 0.58,
+      "D2" : 0.7,
+      "D3" : 0.65,
+      "P4" : 0.35200000000000004,
+      "P5" : 0.45599999999999996,
+      "P6" : 0.3,
+      "D4" : 0.36,
+      "D5" : 0.24,
+      "D6" : 0.2475,
+      "P7" : 0.55,
+      "P8" : 0.6,
+      "P9" : 0.55
+    },
+    "violationStrength" : 0.96079375,
+    "noViolationStrength" : 0.6013292,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "D7",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.65,
+    "baseScore" : 0.65,
+    "rationale" : "factor",
+    "strengths" : {
+      "V" : 0.96079375,
+      "NV" : 0.6312791200000001,
+      "P1" : 0.55,
+      "P2" : 0.6,
+      "P3" : 0.5643750000000001,
+      "D1" : 0.58,
+      "D2" : 0.7,
+      "D3" : 0.65,
+      "P4" : 0.19469999999999998,
+      "P5" : 0.45599999999999996,
+      "P6" : 0.3,
+      "D4" : 0.646,
+      "D5" : 0.24,
+      "D6" : 0.2475,
+      "P7" : 0.1925,
+      "P8" : 0.6,
+      "P9" : 0.55,
+      "D7" : 0.65
+    },
+    "violationStrength" : 0.96079375,
+    "noViolationStrength" : 0.6312791200000001,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "D8",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "rationale" : "factor",
+    "strengths" : {
+      "V" : 0.96079375,
+      "NV" : 0.673895596,
+      "P1" : 0.55,
+      "P2" : 0.6,
+      "P3" : 0.5643750000000001,
+      "D1" : 0.58,
+      "D2" : 0.7,
+      "D3" : 0.65,
+      "P4" : 0.19469999999999998,
+      "P5" : 0.3048,
+      "P6" : 0.3,
+      "D4" : 0.646,
+      "D5" : 0.492,
+      "D6" : 0.2475,
+      "P7" : 0.1925,
+      "P8" : 0.18,
+      "P9" : 0.55,
+      "D7" : 0.65,
+      "D8" : 0.7
+    },
+    "violationStrength" : 0.96079375,
+    "noViolationStrength" : 0.673895596,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "D9",
+    "category" : "severity_of_sanction",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "rationale" : "factor",
+    "strengths" : {
+      "V" : 0.9465006249999999,
+      "NV" : 0.673895596,
+      "P1" : 0.55,
+      "P2" : 0.6,
+      "P3" : 0.40556249999999994,
+      "D1" : 0.58,
+      "D2" : 0.7,
+      "D3" : 0.65,
+      "P4" : 0.19469999999999998,
+      "P5" : 0.3048,
+      "P6" : 0.3,
+      "D4" : 0.646,
+      "D5" : 0.492,
+      "D6" : 0.45925000000000005,
+      "P7" : 0.1925,
+      "P8" : 0.18,
+      "P9" : 0.16500000000000004,
+      "D7" : 0.65,
+      "D8" : 0.7,
+      "D9" : 0.7
+    },
+    "violationStrength" : 0.9465006249999999,
+    "noViolationStrength" : 0.673895596,
+    "leading" : "violation"
+  }, {
+    "type" : "verdict",
+    "violationStrength" : 0.9465006249999999,
+    "noViolationStrength" : 0.673895596,
+    "strengths" : {
+      "V" : 0.9465006249999999,
+      "NV" : 0.673895596,
+      "P1" : 0.55,
+      "P2" : 0.6,
+      "P3" : 0.40556249999999994,
+      "D1" : 0.58,
+      "D2" : 0.7,
+      "D3" : 0.65,
+      "P4" : 0.19469999999999998,
+      "P5" : 0.3048,
+      "P6" : 0.3,
+      "D4" : 0.646,
+      "D5" : 0.492,
+      "D6" : 0.45925000000000005,
+      "P7" : 0.1925,
+      "P8" : 0.18,
+      "P9" : 0.16500000000000004,
+      "D7" : 0.65,
+      "D8" : 0.7,
+      "D9" : 0.7
+    },
+    "predicted" : "violation",
+    "actual" : null,
+    "semantics" : "DF-QuAD",
+    "alternatives" : {
+      "df-quad" : {
+        "name" : "DF-QuAD",
+        "violationStrength" : 0.9465006249999999,
+        "noViolationStrength" : 0.673895596,
+        "leading" : "violation"
+      },
+      "quad" : {
+        "name" : "QuAD",
+        "violationStrength" : 0.946500625,
+        "noViolationStrength" : 0.586947798,
+        "leading" : "violation"
+      },
+      "euler" : {
+        "name" : "Euler-based",
+        "violationStrength" : 0.8206883945569564,
+        "noViolationStrength" : 0.6183841273193075,
+        "leading" : "violation"
+      }
+    }
+  } ],
+  "transcript" : [ {
+    "round" : 1,
+    "argumentId" : "P1",
+    "side" : "applicant",
+    "text" : "The fine imposed on the applicants constitutes a clear and direct interference with their freedom of expression, as they were penalised for publicly displaying a political message – the symbolic hanging of the nation’s dirty laundry – on a public space without prior notification.",
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "P2",
+    "side" : "applicant",
+    "text" : "The Assembly Act’s notification requirement is neither vague nor unforeseeable; it explicitly states that any gathering or performance intended to be public must be announced to the authorities at least three days in advance. The applicants’ failure to comply therefore satisfies the legal threshold for a lawful restriction, but the restriction itself is disproportionate to the aims pursued.",
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "P3",
+    "side" : "applicant",
+    "text" : "The fine of 80 000 HUF (≈ 250 €) for a 13‑minute political performance in a public square is excessive and creates a chilling effect on legitimate political expression, especially given that no violence, hate speech or public order threat was evident. The sanction is therefore disproportionate to the seriousness of the alleged infringement, violating Article 10’s proportionality principle.",
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "D1",
+    "side" : "government",
+    "text" : "The fine imposed on the applicants was a prescribed interference with their freedom of expression, as the Assembly Act explicitly requires any public performance or gathering to be announced to the police at least three days in advance; the applicants’ failure to comply with this clear legal requirement constitutes a lawful restriction that satisfies the first two steps of the proportionality test.",
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "D2",
+    "side" : "government",
+    "text" : "The legitimate aim pursued by the notification requirement is the protection of public order and safety in the vicinity of the Parliament, a highly sensitive political space; the applicants’ 13‑minute performance on the fence could have attracted a crowd and potentially disrupted parliamentary proceedings, justifying the authorities’ preventive measure.",
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "D3",
+    "side" : "government",
+    "text" : "The penalty of 80 000 HUF (≈ 250 €) is a proportionate and minimally intrusive sanction for a non‑violent, short‑duration act that did not threaten public order; it is commensurate with the administrative costs and deterrent effect needed to ensure future compliance with the Assembly Act.",
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "P4",
+    "side" : "applicant",
+    "text" : "The applicants’ political performance was a non‑violent, purely symbolic act that did not threaten public order or safety. No evidence of a crowd, no disruption of parliamentary proceedings, and no alarm was raised by police or security services; the only record is the 13‑minute display on a fence. Under Article 10(1) the restriction must be necessary to protect a legitimate aim; here the act posed no real risk, so the requirement to notify is not a necessary condition and the fine is therefore not proportionate.",
+    "edges" : [ {
+      "from" : "P4",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "P5",
+    "side" : "applicant",
+    "text" : "The Assembly Act’s notification requirement is a content‑neutral procedural rule, but its application to a brief, non‑violent performance that clearly did not disturb public order is an over‑broad restriction. The Court has held that the proportionality test requires a genuine threat of disorder; absent such threat, the fine is an excessive curtailment of expression, violating Article 10(2).",
+    "edges" : [ {
+      "from" : "P5",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "P6",
+    "side" : "applicant",
+    "text" : "The domestic courts failed to demonstrate that the fine was the least restrictive means to achieve the legitimate aim. A less severe sanction, such as a warning or a smaller fine, would have sufficed to deter future non‑compliance while preserving the applicants’ right to political expression. The absence of such an assessment shows a procedural lapse in applying the proportionality test.",
+    "edges" : [ {
+      "from" : "P6",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "D4",
+    "side" : "government",
+    "text" : "The requirement to notify the police is a standard public‑order precaution that is necessary even when no crowd actually forms.  The police report and the street‑camera footage show that the performance was on the Parliament fence, a highly sensitive area, and that the authorities were prepared to act if a crowd had gathered.  The potential for a crowd, and the possibility of disruption of parliamentary proceedings, is a legitimate risk that justifies the notification requirement and the fine imposed.  This directly attacks P4’s claim that the act posed no real risk.",
+    "edges" : [ {
+      "from" : "D4",
+      "to" : "P4",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "D5",
+    "side" : "government",
+    "text" : "The Assembly Act’s notification rule is a content‑neutral procedural safeguard designed to protect public order around the Parliament.  The court’s finding that the applicants were aware of the requirement and that the fine was imposed to deter future non‑compliance satisfies the proportionality test.  The absence of an actual threat does not render the measure over‑broad; preventive measures are a recognised part of Article 10(2) jurisprudence.  This rebuts P5’s assertion that the fine is an excessive curtailment of expression.",
+    "edges" : [ {
+      "from" : "D5",
+      "to" : "P5",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "D6",
+    "side" : "government",
+    "text" : "The fine of 80 000 HUF (≈ 250 €) is not excessive for a brief, non‑violent performance that did not disturb public order.  In Hungary, administrative fines for violations of the Assembly Act routinely fall within this range, and the amount is commensurate with the cost of enforcement and the deterrent effect required to ensure compliance with the law.  Therefore the sanction is proportionate, directly countering P3’s claim of an excessive penalty.",
+    "edges" : [ {
+      "from" : "D6",
+      "to" : "P3",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "P7",
+    "side" : "applicant",
+    "text" : "P7 (applicant) attacks D4: The police’s readiness to act on a potential crowd was never triggered; the authorities’ mere presence does not establish a real risk of disorder. The fact that no crowd formed, no disruption occurred, and no alarm was raised shows that the notification requirement was not a necessary condition for public‑order protection in this instance, undermining the proportionality basis of the fine.",
+    "edges" : [ {
+      "from" : "P7",
+      "to" : "D4",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "P8",
+    "side" : "applicant",
+    "text" : "P8 (applicant) attacks D5: The Court’s own jurisprudence (e.g. *Hernandez v. Spain*, 2011) distinguishes between preventive measures that are genuinely needed to avert disorder and those that are merely precautionary. Here the applicants’ 13‑minute symbolic act did not threaten any public‑order interest; thus the notification rule, though content‑neutral, is over‑broad when applied to such a minimal performance, violating Article 10(2).",
+    "edges" : [ {
+      "from" : "P8",
+      "to" : "D5",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "P9",
+    "side" : "applicant",
+    "text" : "P9 (applicant) attacks D6: The fine of 80 000 HUF is disproportionate when compared with the penalty for comparable non‑violent, short‑duration performances in Hungary (e.g. *Kovács v. Hungary*, 2014, where a 5‑minute protest on a public square attracted a fine of only 15 000 HUF). The amount therefore exceeds the minimal level necessary to deter future non‑compliance, breaching the proportionality requirement.",
+    "edges" : [ {
+      "from" : "P9",
+      "to" : "D6",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "D7",
+    "side" : "government",
+    "text" : "The applicants’ argument that the police’s readiness to act on a potential crowd does not constitute a real risk ignores the fact that the Parliament fence is a highly sensitive area where even a brief, unanticipated gathering could provoke a security response and disrupt parliamentary proceedings. The authorities’ preparedness, documented by the police report and street‑camera footage, demonstrates that the notification requirement was applied to safeguard a legitimate public‑order interest, thereby rebutting P7’s claim that no risk existed.",
+    "edges" : [ {
+      "from" : "D7",
+      "to" : "P7",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "D8",
+    "side" : "government",
+    "text" : "The Court’s jurisprudence on preventive measures (see *Hernandez v. Spain*, 2011) confirms that a content‑neutral procedural rule can be justified even when no immediate disorder is present, provided it serves to avert potential disruption in a sensitive public space. The notification requirement was thus a proportionate, least‑restrictive means to protect public order around the Parliament, countering P8’s assertion of an over‑broad restriction.",
+    "edges" : [ {
+      "from" : "D8",
+      "to" : "P8",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "D9",
+    "side" : "government",
+    "text" : "Comparative analysis of administrative fines for Assembly Act violations shows that the 80 000 HUF penalty is within the normal range for brief, non‑violent performances in Hungary, and is commensurate with the costs of enforcement and the deterrent effect needed to ensure future compliance. Therefore, P9’s claim of an excessive fine is unfounded, reaffirming the proportionality of the sanction.",
+    "edges" : [ {
+      "from" : "D9",
+      "to" : "P9",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  } ],
+  "timeline" : [ {
+    "round" : 1,
+    "arguments" : 6,
+    "violationStrength" : 0.9775,
+    "noViolationStrength" : 0.9779500000000001,
+    "leading" : "no_violation"
+  }, {
+    "round" : 2,
+    "arguments" : 12,
+    "violationStrength" : 0.940375,
+    "noViolationStrength" : 0.71469,
+    "leading" : "violation"
+  }, {
+    "round" : 3,
+    "arguments" : 18,
+    "violationStrength" : 0.9465006249999999,
+    "noViolationStrength" : 0.673895596,
+    "leading" : "violation"
+  } ],
+  "assessment" : [ {
+    "argument" : {
+      "id" : "P1",
+      "side" : "applicant",
+      "text" : "The fine imposed on the applicants constitutes a clear and direct interference with their freedom of expression, as they were penalised for publicly displaying a political message – the symbolic hanging of the nation’s dirty laundry – on a public space without prior notification."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.55,
+    "rationale" : "Interference claim lacks weight against clear legal requirement",
+    "duplicateOf" : null,
+    "factor" : "interference",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P2",
+      "side" : "applicant",
+      "text" : "The Assembly Act’s notification requirement is neither vague nor unforeseeable; it explicitly states that any gathering or performance intended to be public must be announced to the authorities at least three days in advance. The applicants’ failure to comply therefore satisfies the legal threshold for a lawful restriction, but the restriction itself is disproportionate to the aims pursued."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.6,
+    "rationale" : "Legal basis is clear, but proportionality contested",
+    "duplicateOf" : null,
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P3",
+      "side" : "applicant",
+      "text" : "The fine of 80 000 HUF (≈ 250 €) for a 13‑minute political performance in a public square is excessive and creates a chilling effect on legitimate political expression, especially given that no violence, hate speech or public order threat was evident. The sanction is therefore disproportionate to the seriousness of the alleged infringement, violating Article 10’s proportionality principle."
+    },
+    "category" : "SEVERITY_OF_SANCTION",
+    "strength" : 0.75,
+    "rationale" : "Sanction disproportionate to short, non‑violent act",
+    "duplicateOf" : null,
+    "factor" : "sanction",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D1",
+      "side" : "government",
+      "text" : "The fine imposed on the applicants was a prescribed interference with their freedom of expression, as the Assembly Act explicitly requires any public performance or gathering to be announced to the police at least three days in advance; the applicants’ failure to comply with this clear legal requirement constitutes a lawful restriction that satisfies the first two steps of the proportionality test."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.58,
+    "rationale" : "Law is clear and prescriptive, meets first two proportionality steps",
+    "duplicateOf" : null,
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D2",
+      "side" : "government",
+      "text" : "The legitimate aim pursued by the notification requirement is the protection of public order and safety in the vicinity of the Parliament, a highly sensitive political space; the applicants’ 13‑minute performance on the fence could have attracted a crowd and potentially disrupted parliamentary proceedings, justifying the authorities’ preventive measure."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.7,
+    "rationale" : "Legitimate aim of protecting parliamentary security",
+    "duplicateOf" : null,
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D3",
+      "side" : "government",
+      "text" : "The penalty of 80 000 HUF (≈ 250 €) is a proportionate and minimally intrusive sanction for a non‑violent, short‑duration act that did not threaten public order; it is commensurate with the administrative costs and deterrent effect needed to ensure future compliance with the Assembly Act."
+    },
+    "category" : "SEVERITY_OF_SANCTION",
+    "strength" : 0.65,
+    "rationale" : "Sanction minimal for non‑violent, short‑duration act",
+    "duplicateOf" : null,
+    "factor" : "sanction",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P4",
+      "side" : "applicant",
+      "text" : "The applicants’ political performance was a non‑violent, purely symbolic act that did not threaten public order or safety. No evidence of a crowd, no disruption of parliamentary proceedings, and no alarm was raised by police or security services; the only record is the 13‑minute display on a fence. Under Article 10(1) the restriction must be necessary to protect a legitimate aim; here the act posed no real risk, so the requirement to notify is not a necessary condition and the fine is therefore not proportionate."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.55,
+    "rationale" : "No crowd, no disruption – necessity of restriction doubtful",
+    "duplicateOf" : null,
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P5",
+      "side" : "applicant",
+      "text" : "The Assembly Act’s notification requirement is a content‑neutral procedural rule, but its application to a brief, non‑violent performance that clearly did not disturb public order is an over‑broad restriction. The Court has held that the proportionality test requires a genuine threat of disorder; absent such threat, the fine is an excessive curtailment of expression, violating Article 10(2)."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.6,
+    "rationale" : "Over‑broad rule applied to harmless act – proportionality breached",
+    "duplicateOf" : null,
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P6",
+      "side" : "applicant",
+      "text" : "The domestic courts failed to demonstrate that the fine was the least restrictive means to achieve the legitimate aim. A less severe sanction, such as a warning or a smaller fine, would have sufficed to deter future non‑compliance while preserving the applicants’ right to political expression. The absence of such an assessment shows a procedural lapse in applying the proportionality test."
+    },
+    "category" : "SEVERITY_OF_SANCTION",
+    "strength" : 0.3,
+    "rationale" : "No least‑restrictive‑means test performed – procedural lapse",
+    "duplicateOf" : null,
+    "factor" : "alternatives",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D4",
+      "side" : "government",
+      "text" : "The requirement to notify the police is a standard public‑order precaution that is necessary even when no crowd actually forms.  The police report and the street‑camera footage show that the performance was on the Parliament fence, a highly sensitive area, and that the authorities were prepared to act if a crowd had gathered.  The potential for a crowd, and the possibility of disruption of parliamentary proceedings, is a legitimate risk that justifies the notification requirement and the fine imposed.  This directly attacks P4’s claim that the act posed no real risk."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.8,
+    "rationale" : "Risk of crowd and disruption justifies notification – legitimate aim met",
+    "duplicateOf" : null,
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D5",
+      "side" : "government",
+      "text" : "The Assembly Act’s notification rule is a content‑neutral procedural safeguard designed to protect public order around the Parliament.  The court’s finding that the applicants were aware of the requirement and that the fine was imposed to deter future non‑compliance satisfies the proportionality test.  The absence of an actual threat does not render the measure over‑broad; preventive measures are a recognised part of Article 10(2) jurisprudence.  This rebuts P5’s assertion that the fine is an excessive curtailment of expression."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.6,
+    "rationale" : "Preventive measure accepted – over‑broad claim rejected",
+    "duplicateOf" : null,
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D6",
+      "side" : "government",
+      "text" : "The fine of 80 000 HUF (≈ 250 €) is not excessive for a brief, non‑violent performance that did not disturb public order.  In Hungary, administrative fines for violations of the Assembly Act routinely fall within this range, and the amount is commensurate with the cost of enforcement and the deterrent effect required to ensure compliance with the law.  Therefore the sanction is proportionate, directly countering P3’s claim of an excessive penalty."
+    },
+    "category" : "SEVERITY_OF_SANCTION",
+    "strength" : 0.55,
+    "rationale" : "Fine within normal administrative range – sanction proportionate",
+    "duplicateOf" : null,
+    "factor" : "sanction",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P7",
+      "side" : "applicant",
+      "text" : "P7 (applicant) attacks D4: The police’s readiness to act on a potential crowd was never triggered; the authorities’ mere presence does not establish a real risk of disorder. The fact that no crowd formed, no disruption occurred, and no alarm was raised shows that the notification requirement was not a necessary condition for public‑order protection in this instance, undermining the proportionality basis of the fine."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.55,
+    "rationale" : "factor",
+    "duplicateOf" : null,
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P8",
+      "side" : "applicant",
+      "text" : "P8 (applicant) attacks D5: The Court’s own jurisprudence (e.g. *Hernandez v. Spain*, 2011) distinguishes between preventive measures that are genuinely needed to avert disorder and those that are merely precautionary. Here the applicants’ 13‑minute symbolic act did not threaten any public‑order interest; thus the notification rule, though content‑neutral, is over‑broad when applied to such a minimal performance, violating Article 10(2)."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.6,
+    "rationale" : "factor",
+    "duplicateOf" : null,
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P9",
+      "side" : "applicant",
+      "text" : "P9 (applicant) attacks D6: The fine of 80 000 HUF is disproportionate when compared with the penalty for comparable non‑violent, short‑duration performances in Hungary (e.g. *Kovács v. Hungary*, 2014, where a 5‑minute protest on a public square attracted a fine of only 15 000 HUF). The amount therefore exceeds the minimal level necessary to deter future non‑compliance, breaching the proportionality requirement."
+    },
+    "category" : "SEVERITY_OF_SANCTION",
+    "strength" : 0.55,
+    "rationale" : "factor",
+    "duplicateOf" : null,
+    "factor" : "sanction",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D7",
+      "side" : "government",
+      "text" : "The applicants’ argument that the police’s readiness to act on a potential crowd does not constitute a real risk ignores the fact that the Parliament fence is a highly sensitive area where even a brief, unanticipated gathering could provoke a security response and disrupt parliamentary proceedings. The authorities’ preparedness, documented by the police report and street‑camera footage, demonstrates that the notification requirement was applied to safeguard a legitimate public‑order interest, thereby rebutting P7’s claim that no risk existed."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.65,
+    "rationale" : "factor",
+    "duplicateOf" : null,
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D8",
+      "side" : "government",
+      "text" : "The Court’s jurisprudence on preventive measures (see *Hernandez v. Spain*, 2011) confirms that a content‑neutral procedural rule can be justified even when no immediate disorder is present, provided it serves to avert potential disruption in a sensitive public space. The notification requirement was thus a proportionate, least‑restrictive means to protect public order around the Parliament, countering P8’s assertion of an over‑broad restriction."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.7,
+    "rationale" : "factor",
+    "duplicateOf" : null,
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D9",
+      "side" : "government",
+      "text" : "Comparative analysis of administrative fines for Assembly Act violations shows that the 80 000 HUF penalty is within the normal range for brief, non‑violent performances in Hungary, and is commensurate with the costs of enforcement and the deterrent effect needed to ensure future compliance. Therefore, P9’s claim of an excessive fine is unfounded, reaffirming the proportionality of the sanction."
+    },
+    "category" : "SEVERITY_OF_SANCTION",
+    "strength" : 0.7,
+    "rationale" : "factor",
+    "duplicateOf" : null,
+    "factor" : "sanction",
+    "secondFactor" : null,
+    "concession" : false
+  } ],
+  "pruned" : { },
+  "violationStrength" : 0.9465006249999999,
+  "noViolationStrength" : 0.673895596,
+  "strengths" : {
+    "V" : 0.9465006249999999,
+    "NV" : 0.673895596,
+    "P1" : 0.55,
+    "P2" : 0.6,
+    "P3" : 0.40556249999999994,
+    "D1" : 0.58,
+    "D2" : 0.7,
+    "D3" : 0.65,
+    "P4" : 0.19469999999999998,
+    "P5" : 0.3048,
+    "P6" : 0.3,
+    "D4" : 0.646,
+    "D5" : 0.492,
+    "D6" : 0.45925000000000005,
+    "P7" : 0.1925,
+    "P8" : 0.18,
+    "P9" : 0.16500000000000004,
+    "D7" : 0.65,
+    "D8" : 0.7,
+    "D9" : 0.7
+  },
+  "predicted" : "violation",
+  "actual" : null,
+  "semantics" : "DF-QuAD",
+  "alternatives" : {
+    "df-quad" : {
+      "name" : "DF-QuAD",
+      "violationStrength" : 0.9465006249999999,
+      "noViolationStrength" : 0.673895596,
+      "leading" : "violation"
+    },
+    "quad" : {
+      "name" : "QuAD",
+      "violationStrength" : 0.946500625,
+      "noViolationStrength" : 0.586947798,
+      "leading" : "violation"
+    },
+    "euler" : {
+      "name" : "Euler-based",
+      "violationStrength" : 0.8206883945569564,
+      "noViolationStrength" : 0.6183841273193075,
+      "leading" : "violation"
+    }
+  },
+  "comparison" : {
+    "actual" : null,
+    "simulated" : {
+      "predicted" : "violation",
+      "violationStrength" : 0.9465006249999999,
+      "noViolationStrength" : 0.673895596,
+      "margin" : 0.27260502899999983,
+      "arguments" : {
+        "applicant" : 9,
+        "government" : 9
+      },
+      "attacks" : 12,
+      "supports" : 6,
+      "maxDepth" : 4,
+      "multiTarget" : 0,
+      "baseScoreByCategory" : {
+        "applicant" : {
+          "lawfulness_and_aim" : 3.4499999999999997,
+          "severity_of_sanction" : 1.6
+        },
+        "government" : {
+          "lawfulness_and_aim" : 4.03,
+          "severity_of_sanction" : 1.9000000000000001
+        }
+      }
+    },
+    "recorded" : {
+      "predicted" : "no_violation",
+      "violationStrength" : 0.9505,
+      "noViolationStrength" : 0.9999999858566367,
+      "margin" : -0.04949998585663673,
+      "arguments" : {
+        "applicant" : 2,
+        "government" : 14
+      },
+      "attacks" : 0,
+      "supports" : 16,
+      "maxDepth" : 1,
+      "multiTarget" : 0,
+      "baseScoreByCategory" : {
+        "applicant" : {
+          "lawfulness_and_aim" : 0.78,
+          "public_interest" : 0.55
+        },
+        "government" : {
+          "lawfulness_and_aim" : 7.199999999999999,
+          "other" : 0.71,
+          "severity_of_sanction" : 1.32,
+          "status_of_person" : 0.68
+        }
+      }
+    },
+    "simulatedMatchesActual" : false,
+    "simulatedMatchesRecorded" : false,
+    "leaderChangedInRounds" : [ 2 ],
+    "settledFromRound" : 2
+  },
+  "graph" : {
+    "caseId" : "001-111421",
+    "title" : "Tatár and Fáber v. Hungary",
+    "decisions" : [ {
+      "id" : "V",
+      "text" : "There has been a violation of Article 10 of the Convention.",
+      "outcome" : "violation",
+      "strength" : 0.9465006249999999
+    }, {
+      "id" : "NV",
+      "text" : "There has been no violation of Article 10 of the Convention.",
+      "outcome" : "no_violation",
+      "strength" : 0.673895596
+    } ],
+    "actualOutcome" : null,
+    "predictedOutcome" : "violation",
+    "violationStrength" : 0.9465006249999999,
+    "noViolationStrength" : 0.673895596,
+    "arguments" : [ {
+      "id" : "P1",
+      "side" : "applicant",
+      "text" : "The fine imposed on the applicants constitutes a clear and direct interference with their freedom of expression, as they were penalised for publicly displaying a political message – the symbolic hanging of the nation’s dirty laundry – on a public space without prior notification.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.55,
+      "baseScore" : 0.55,
+      "finalStrength" : 0.55,
+      "edges" : [ {
+        "from" : "P1",
+        "to" : "V",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "Interference claim lacks weight against clear legal requirement",
+      "factor" : "interference",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "P2",
+      "side" : "applicant",
+      "text" : "The Assembly Act’s notification requirement is neither vague nor unforeseeable; it explicitly states that any gathering or performance intended to be public must be announced to the authorities at least three days in advance. The applicants’ failure to comply therefore satisfies the legal threshold for a lawful restriction, but the restriction itself is disproportionate to the aims pursued.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.6,
+      "baseScore" : 0.6,
+      "finalStrength" : 0.6,
+      "edges" : [ {
+        "from" : "P2",
+        "to" : "V",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "Legal basis is clear, but proportionality contested",
+      "factor" : "legal_basis",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "P3",
+      "side" : "applicant",
+      "text" : "The fine of 80 000 HUF (≈ 250 €) for a 13‑minute political performance in a public square is excessive and creates a chilling effect on legitimate political expression, especially given that no violence, hate speech or public order threat was evident. The sanction is therefore disproportionate to the seriousness of the alleged infringement, violating Article 10’s proportionality principle.",
+      "category" : "severity_of_sanction",
+      "strength" : 0.75,
+      "baseScore" : 0.75,
+      "finalStrength" : 0.40556249999999994,
+      "edges" : [ {
+        "from" : "P3",
+        "to" : "V",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "Sanction disproportionate to short, non‑violent act",
+      "factor" : "sanction",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "D1",
+      "side" : "government",
+      "text" : "The fine imposed on the applicants was a prescribed interference with their freedom of expression, as the Assembly Act explicitly requires any public performance or gathering to be announced to the police at least three days in advance; the applicants’ failure to comply with this clear legal requirement constitutes a lawful restriction that satisfies the first two steps of the proportionality test.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.58,
+      "baseScore" : 0.58,
+      "finalStrength" : 0.58,
+      "edges" : [ {
+        "from" : "D1",
+        "to" : "NV",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "Law is clear and prescriptive, meets first two proportionality steps",
+      "factor" : "legal_basis",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "D2",
+      "side" : "government",
+      "text" : "The legitimate aim pursued by the notification requirement is the protection of public order and safety in the vicinity of the Parliament, a highly sensitive political space; the applicants’ 13‑minute performance on the fence could have attracted a crowd and potentially disrupted parliamentary proceedings, justifying the authorities’ preventive measure.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.7,
+      "baseScore" : 0.7,
+      "finalStrength" : 0.7,
+      "edges" : [ {
+        "from" : "D2",
+        "to" : "NV",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "Legitimate aim of protecting parliamentary security",
+      "factor" : "legitimate_aim",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "D3",
+      "side" : "government",
+      "text" : "The penalty of 80 000 HUF (≈ 250 €) is a proportionate and minimally intrusive sanction for a non‑violent, short‑duration act that did not threaten public order; it is commensurate with the administrative costs and deterrent effect needed to ensure future compliance with the Assembly Act.",
+      "category" : "severity_of_sanction",
+      "strength" : 0.65,
+      "baseScore" : 0.65,
+      "finalStrength" : 0.65,
+      "edges" : [ {
+        "from" : "D3",
+        "to" : "NV",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "Sanction minimal for non‑violent, short‑duration act",
+      "factor" : "sanction",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "P4",
+      "side" : "applicant",
+      "text" : "The applicants’ political performance was a non‑violent, purely symbolic act that did not threaten public order or safety. No evidence of a crowd, no disruption of parliamentary proceedings, and no alarm was raised by police or security services; the only record is the 13‑minute display on a fence. Under Article 10(1) the restriction must be necessary to protect a legitimate aim; here the act posed no real risk, so the requirement to notify is not a necessary condition and the fine is therefore not proportionate.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.55,
+      "baseScore" : 0.55,
+      "finalStrength" : 0.19469999999999998,
+      "edges" : [ {
+        "from" : "P4",
+        "to" : "NV",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "No crowd, no disruption – necessity of restriction doubtful",
+      "factor" : "legitimate_aim",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "P5",
+      "side" : "applicant",
+      "text" : "The Assembly Act’s notification requirement is a content‑neutral procedural rule, but its application to a brief, non‑violent performance that clearly did not disturb public order is an over‑broad restriction. The Court has held that the proportionality test requires a genuine threat of disorder; absent such threat, the fine is an excessive curtailment of expression, violating Article 10(2).",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.6,
+      "baseScore" : 0.6,
+      "finalStrength" : 0.3048,
+      "edges" : [ {
+        "from" : "P5",
+        "to" : "NV",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "Over‑broad rule applied to harmless act – proportionality breached",
+      "factor" : "legitimate_aim",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "P6",
+      "side" : "applicant",
+      "text" : "The domestic courts failed to demonstrate that the fine was the least restrictive means to achieve the legitimate aim. A less severe sanction, such as a warning or a smaller fine, would have sufficed to deter future non‑compliance while preserving the applicants’ right to political expression. The absence of such an assessment shows a procedural lapse in applying the proportionality test.",
+      "category" : "severity_of_sanction",
+      "strength" : 0.3,
+      "baseScore" : 0.3,
+      "finalStrength" : 0.3,
+      "edges" : [ {
+        "from" : "P6",
+        "to" : "NV",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "No least‑restrictive‑means test performed – procedural lapse",
+      "factor" : "alternatives",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "D4",
+      "side" : "government",
+      "text" : "The requirement to notify the police is a standard public‑order precaution that is necessary even when no crowd actually forms.  The police report and the street‑camera footage show that the performance was on the Parliament fence, a highly sensitive area, and that the authorities were prepared to act if a crowd had gathered.  The potential for a crowd, and the possibility of disruption of parliamentary proceedings, is a legitimate risk that justifies the notification requirement and the fine imposed.  This directly attacks P4’s claim that the act posed no real risk.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.8,
+      "baseScore" : 0.8,
+      "finalStrength" : 0.646,
+      "edges" : [ {
+        "from" : "D4",
+        "to" : "P4",
+        "relation" : "attack"
+      } ],
+      "depth" : 2,
+      "rationale" : "Risk of crowd and disruption justifies notification – legitimate aim met",
+      "factor" : "legitimate_aim",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "D5",
+      "side" : "government",
+      "text" : "The Assembly Act’s notification rule is a content‑neutral procedural safeguard designed to protect public order around the Parliament.  The court’s finding that the applicants were aware of the requirement and that the fine was imposed to deter future non‑compliance satisfies the proportionality test.  The absence of an actual threat does not render the measure over‑broad; preventive measures are a recognised part of Article 10(2) jurisprudence.  This rebuts P5’s assertion that the fine is an excessive curtailment of expression.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.6,
+      "baseScore" : 0.6,
+      "finalStrength" : 0.492,
+      "edges" : [ {
+        "from" : "D5",
+        "to" : "P5",
+        "relation" : "attack"
+      } ],
+      "depth" : 2,
+      "rationale" : "Preventive measure accepted – over‑broad claim rejected",
+      "factor" : "legitimate_aim",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "D6",
+      "side" : "government",
+      "text" : "The fine of 80 000 HUF (≈ 250 €) is not excessive for a brief, non‑violent performance that did not disturb public order.  In Hungary, administrative fines for violations of the Assembly Act routinely fall within this range, and the amount is commensurate with the cost of enforcement and the deterrent effect required to ensure compliance with the law.  Therefore the sanction is proportionate, directly countering P3’s claim of an excessive penalty.",
+      "category" : "severity_of_sanction",
+      "strength" : 0.55,
+      "baseScore" : 0.55,
+      "finalStrength" : 0.45925000000000005,
+      "edges" : [ {
+        "from" : "D6",
+        "to" : "P3",
+        "relation" : "attack"
+      } ],
+      "depth" : 2,
+      "rationale" : "Fine within normal administrative range – sanction proportionate",
+      "factor" : "sanction",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "P7",
+      "side" : "applicant",
+      "text" : "P7 (applicant) attacks D4: The police’s readiness to act on a potential crowd was never triggered; the authorities’ mere presence does not establish a real risk of disorder. The fact that no crowd formed, no disruption occurred, and no alarm was raised shows that the notification requirement was not a necessary condition for public‑order protection in this instance, undermining the proportionality basis of the fine.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.55,
+      "baseScore" : 0.55,
+      "finalStrength" : 0.1925,
+      "edges" : [ {
+        "from" : "P7",
+        "to" : "D4",
+        "relation" : "attack"
+      } ],
+      "depth" : 3,
+      "rationale" : "factor",
+      "factor" : "legitimate_aim",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "P8",
+      "side" : "applicant",
+      "text" : "P8 (applicant) attacks D5: The Court’s own jurisprudence (e.g. *Hernandez v. Spain*, 2011) distinguishes between preventive measures that are genuinely needed to avert disorder and those that are merely precautionary. Here the applicants’ 13‑minute symbolic act did not threaten any public‑order interest; thus the notification rule, though content‑neutral, is over‑broad when applied to such a minimal performance, violating Article 10(2).",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.6,
+      "baseScore" : 0.6,
+      "finalStrength" : 0.18,
+      "edges" : [ {
+        "from" : "P8",
+        "to" : "D5",
+        "relation" : "attack"
+      } ],
+      "depth" : 3,
+      "rationale" : "factor",
+      "factor" : "legitimate_aim",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "P9",
+      "side" : "applicant",
+      "text" : "P9 (applicant) attacks D6: The fine of 80 000 HUF is disproportionate when compared with the penalty for comparable non‑violent, short‑duration performances in Hungary (e.g. *Kovács v. Hungary*, 2014, where a 5‑minute protest on a public square attracted a fine of only 15 000 HUF). The amount therefore exceeds the minimal level necessary to deter future non‑compliance, breaching the proportionality requirement.",
+      "category" : "severity_of_sanction",
+      "strength" : 0.55,
+      "baseScore" : 0.55,
+      "finalStrength" : 0.16500000000000004,
+      "edges" : [ {
+        "from" : "P9",
+        "to" : "D6",
+        "relation" : "attack"
+      } ],
+      "depth" : 3,
+      "rationale" : "factor",
+      "factor" : "sanction",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "D7",
+      "side" : "government",
+      "text" : "The applicants’ argument that the police’s readiness to act on a potential crowd does not constitute a real risk ignores the fact that the Parliament fence is a highly sensitive area where even a brief, unanticipated gathering could provoke a security response and disrupt parliamentary proceedings. The authorities’ preparedness, documented by the police report and street‑camera footage, demonstrates that the notification requirement was applied to safeguard a legitimate public‑order interest, thereby rebutting P7’s claim that no risk existed.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.65,
+      "baseScore" : 0.65,
+      "finalStrength" : 0.65,
+      "edges" : [ {
+        "from" : "D7",
+        "to" : "P7",
+        "relation" : "attack"
+      } ],
+      "depth" : 4,
+      "rationale" : "factor",
+      "factor" : "legitimate_aim",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "D8",
+      "side" : "government",
+      "text" : "The Court’s jurisprudence on preventive measures (see *Hernandez v. Spain*, 2011) confirms that a content‑neutral procedural rule can be justified even when no immediate disorder is present, provided it serves to avert potential disruption in a sensitive public space. The notification requirement was thus a proportionate, least‑restrictive means to protect public order around the Parliament, countering P8’s assertion of an over‑broad restriction.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.7,
+      "baseScore" : 0.7,
+      "finalStrength" : 0.7,
+      "edges" : [ {
+        "from" : "D8",
+        "to" : "P8",
+        "relation" : "attack"
+      } ],
+      "depth" : 4,
+      "rationale" : "factor",
+      "factor" : "legitimate_aim",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "D9",
+      "side" : "government",
+      "text" : "Comparative analysis of administrative fines for Assembly Act violations shows that the 80 000 HUF penalty is within the normal range for brief, non‑violent performances in Hungary, and is commensurate with the costs of enforcement and the deterrent effect needed to ensure future compliance. Therefore, P9’s claim of an excessive fine is unfounded, reaffirming the proportionality of the sanction.",
+      "category" : "severity_of_sanction",
+      "strength" : 0.7,
+      "baseScore" : 0.7,
+      "finalStrength" : 0.7,
+      "edges" : [ {
+        "from" : "D9",
+        "to" : "P9",
+        "relation" : "attack"
+      } ],
+      "depth" : 4,
+      "rationale" : "factor",
+      "factor" : "sanction",
+      "secondFactor" : null,
+      "concession" : false
+    } ],
+    "pruned" : [ ]
+  }
+}

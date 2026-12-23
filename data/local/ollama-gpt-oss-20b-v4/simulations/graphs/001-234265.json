@@ -1,0 +1,237 @@
+{
+  "caseId" : "001-234265",
+  "title" : "Boronyák v. Hungary",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.45750000000000013
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 2.646000000000037E-4
+  } ],
+  "actualOutcome" : null,
+  "predictedOutcome" : "violation",
+  "violationStrength" : 0.45750000000000013,
+  "noViolationStrength" : 2.646000000000037E-4,
+  "arguments" : [ {
+    "id" : "P1",
+    "side" : "applicant",
+    "text" : "The applicant’s disclosure of the production costs and the alleged non‑payment of severance fees constituted protected speech. The production company’s court order imposing a €26,000 penalty and the requirement to pay it represents a direct interference with the applicant’s freedom of expression. The interference is not a mere administrative sanction but a punitive measure that effectively silences the applicant’s public‑interest disclosures.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Penalty is a punitive sanction, not a direct restriction on speech",
+    "factor" : "interference",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P2",
+    "side" : "applicant",
+    "text" : "The production company’s stated aim of protecting “business information” is a private commercial interest, not a legitimate public‑interest aim under Article 10. The Court’s jurisprudence distinguishes between state‑mandated confidentiality and the protection of private trade secrets; only the latter may be limited under the “public‑interest” exception if the information is of genuine public concern. Here the information concerns a state‑commissioned TV series, yet the production company’s claim that the data are mere business secrets falls short of a legitimate aim, as the information is already subject to public disclosure under the 2011 Freedom of Information Act.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.8,
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Business‑secret claim lacks a legitimate public‑interest aim under Article 10",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P3",
+    "side" : "applicant",
+    "text" : "The penalty of HUF 10 000 000 (≈ €26 000) is manifestly disproportionate to the alleged breach. The Court has consistently held that any restriction on expression must be the least restrictive means necessary. The production company could have pursued a nominal damages claim or a request for a limited injunction, yet it chose a punitive fine that has a chilling effect on future disclosures. Therefore the sanction is not proportionate to the legitimate aim, violating Article 10.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "finalStrength" : 0.75,
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Penalty is manifestly disproportionate to the breach, violating proportionality",
+    "factor" : "sanction",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P4",
+    "side" : "applicant",
+    "text" : "The domestic courts’ finding that the applicant’s disclosure was protected speech rests on an incorrect reading of the 2011 Freedom of Information Act. The Act applies only to public authorities; the production company is a private entity and its contractual obligations are not “public‑interest information” in the sense required by Article 10. Consequently, the applicant’s statements are not protected by the Act, and the court’s reliance on the Act is misplaced.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "finalStrength" : 0.55,
+    "edges" : [ {
+      "from" : "P4",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "FOIA applies only to public authorities, not to a private production company",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P5",
+    "side" : "applicant",
+    "text" : "The production company’s stated aim of preserving “business information” is a private commercial interest that cannot be invoked under the public‑interest exception to freedom of expression. The information disclosed concerns production costs and alleged non‑payment of severance fees—data that are already available to the public through the court‑ordered disclosure to atlatszo.hu. Because the same information is publicly accessible, the company’s claim of a legitimate aim is unsupported, and the interference fails the legitimacy test.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.65,
+    "baseScore" : 0.65,
+    "finalStrength" : 0.65,
+    "edges" : [ {
+      "from" : "P5",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Information already publicly disclosed, so no legitimate aim to protect business secrets",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P6",
+    "side" : "applicant",
+    "text" : "Even if the interference were presumed legitimate, the penalty of HUF 10 000 000 (≈ €26 000) is manifestly disproportionate to the alleged breach. The Court has repeatedly held that a sanction must be the least restrictive means necessary to achieve a legitimate aim. A nominal damages claim or a limited injunction would have sufficed, yet the court imposed a punitive fine that carries a chilling effect on the applicant’s future disclosures, thereby violating the proportionality principle under Article 10.",
+    "category" : "other",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "P6",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Penalty disproportionate; less restrictive means (damages, injunction) available",
+    "factor" : "necessity_overall",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P7",
+    "side" : "applicant",
+    "text" : "The applicant acted in good faith and in compliance with the court’s procedural safeguards, as he had already been allowed to testify before the High Court and had cooperated with the investigative portal; the penalty therefore represents an over‑reach that ignores the procedural safeguards guaranteed by Article 10 and the domestic rule of reasoned decision‑making.",
+    "category" : "other",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "finalStrength" : 0.3,
+    "edges" : [ {
+      "from" : "P7",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Court allowed testimony and procedural safeguards were met",
+    "factor" : "procedural_fairness",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P8",
+    "side" : "applicant",
+    "text" : "The information disclosed by the applicant concerns the financial terms of a state‑commissioned production, which is a matter of public concern; the applicant’s prior conduct shows he was not attempting to hide commercial secrets but to inform the public about the use of public funds, thereby satisfying the “public‑interest” element of the Article 10 exception and undermining the production company’s claim that the data are merely private business secrets.",
+    "category" : "public_interest",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "finalStrength" : 0.85,
+    "edges" : [ {
+      "from" : "P8",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "State‑commissioned production costs are a matter of public concern",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P9",
+    "side" : "applicant",
+    "text" : "The domestic courts’ reasoning that the applicant’s statements were protected under the 2011 Freedom of Information Act is flawed, because the Act applies only to public authorities; the production company is a private entity, so its contractual confidentiality cannot be treated as a public‑interest exception, and the penalty thus fails the legitimacy test set out in the Court’s jurisprudence.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "P9",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "FOIA applies only to public authorities, not to private contracts",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D1",
+    "side" : "government",
+    "text" : "The interference was prescribed by clear, foreseeable law: the contract’s confidentiality clause is a binding private contractual provision expressly enforceable under Hungarian civil law, and the court’s decision to award the stipulated penalty follows the statutory framework governing breach of such clauses.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.8,
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "V",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Confidentiality clause is a binding private contract enforceable under civil law",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D2",
+    "side" : "government",
+    "text" : "The legitimate aim pursued was the protection of genuine commercial interests of the production company. The contract was entered into by a private entity commissioned by a state body, but the confidentiality obligation concerns proprietary production costs and internal arrangements that are not matters of public concern; thus the state’s role does not transform the private commercial interest into a public‑interest aim under Article 10.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.7,
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "V",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Commercial interest of a private company is not a public‑interest aim",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D3",
+    "side" : "government",
+    "text" : "The sanction is proportionate: the penalty amount was the fixed sum expressly agreed in the contract for a breach of confidentiality, a standard and foreseeable consequence that the applicant accepted when signing the contract; it is not a punitive over‑reach but the contractual remedy prescribed by law, therefore it meets the proportionality requirement of Article 10.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "finalStrength" : 0.75,
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "V",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Penalty was the fixed sum agreed in the contract, a foreseeable consequence",
+    "factor" : "sanction",
+    "secondFactor" : null,
+    "concession" : false
+  } ],
+  "pruned" : [ ]
+}

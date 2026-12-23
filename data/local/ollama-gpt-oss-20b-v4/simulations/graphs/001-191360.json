@@ -1,0 +1,237 @@
+{
+  "caseId" : "001-191360",
+  "title" : "Sallusti v. Italy",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.99971875
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.997746
+  } ],
+  "actualOutcome" : null,
+  "predictedOutcome" : "violation",
+  "violationStrength" : 0.99971875,
+  "noViolationStrength" : 0.997746,
+  "arguments" : [ {
+    "id" : "P1",
+    "side" : "applicant",
+    "text" : "The domestic authorities intervened in the applicant’s freedom of expression by imposing criminal sanctions (fine, damages, and a custodial sentence) for publishing two articles that contained false statements about a public figure. This constitutes a direct interference with Article 10(1).",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "finalStrength" : 0.85,
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Direct criminal sanction for false statements",
+    "factor" : "interference",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P2",
+    "side" : "applicant",
+    "text" : "The interference was not prescribed by a clear and foreseeable law because the defamation provisions applied were broad and the sentencing court’s reasoning failed to establish a proportionate and necessary measure, especially given the availability of less severe remedies such as civil damages or a lighter criminal sanction.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.7,
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Broad defamation law, lack of proportionate reasoning",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P3",
+    "side" : "applicant",
+    "text" : "The legitimate aim of protecting the reputation of the judge was outweighed by the fact that the applicant’s statements dealt with a matter of public interest (the conduct of a public official), and the court’s decision did not demonstrate that a less restrictive means could not achieve the same protection.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "finalStrength" : 0.75,
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Public interest outweighs reputation protection",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D1",
+    "side" : "government",
+    "text" : "The interference was prescribed by a clear and foreseeable law – the criminal code’s defamation provisions (art. 595 § 1‑2) and the editorial responsibility rule (art. 57) are expressly provided, and the courts applied them consistently, therefore the state acted within legal limits.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.8,
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Clear, foreseeable law applied consistently",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D2",
+    "side" : "government",
+    "text" : "The court’s sanction was necessary and proportionate in a democratic society: the articles contained false statements about a judge, a public official, and the loss of reputation constitutes a serious harm; the custodial sentence, though severe, was justified by the aggravating circumstance of imputing a specific fact and the applicant’s recidivist record, and no less restrictive measure could achieve the same protection.",
+    "category" : "other",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.8390000000000001,
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Custodial sentence justified by aggravating factors",
+    "factor" : "necessity_overall",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D3",
+    "side" : "government",
+    "text" : "The applicant’s articles were not protected by Article 10(2) because they were false allegations about a public figure; the rule does not extend to unverified claims that cause harm to reputation, thus the interference does not violate the Convention.",
+    "category" : "status_of_person",
+    "strength" : 0.65,
+    "baseScore" : 0.65,
+    "finalStrength" : 0.86,
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "False allegations not protected under Article 10(2)",
+    "factor" : "target_status",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P4",
+    "side" : "applicant",
+    "text" : "The Court must find that the custodial sentence imposed on the applicant was disproportionate to the interference it caused, because the same harm to the judge’s reputation could have been remedied by a lighter criminal sanction or by civil damages, both of which were available and were not exhausted by the applicant’s conduct.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.8,
+    "edges" : [ {
+      "from" : "P4",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "The custodial sentence is disproportionate to the harm caused; lighter sanctions were available",
+    "factor" : "sanction",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P5",
+    "side" : "applicant",
+    "text" : "The Court should reject D2’s claim that the sentence was necessary and proportionate, by noting that the aggravating circumstance of ‘imputing a specific fact’ applies only when the defendant voluntarily repeats the false statement; the applicant’s articles were not repeated after publication, so this aggravation was not applicable, undermining the necessity of a custodial sentence.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.7,
+    "edges" : [ {
+      "from" : "P5",
+      "to" : "D2",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Aggravating circumstance of ‘imputing a specific fact’ requires voluntary repeat; not met here",
+    "factor" : "sanction",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P6",
+    "side" : "applicant",
+    "text" : "The Court must also address the issue of the judge’s public status: even if the judge is a public official, the protection of his reputation is balanced against the right to publish information of public interest; the articles, although false, dealt with the judge’s role in a public legal proceeding, and the state’s interest in safeguarding the integrity of the judiciary cannot justify a custodial penalty when less restrictive measures suffice.",
+    "category" : "status_of_person",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "finalStrength" : 0.75,
+    "edges" : [ {
+      "from" : "P6",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Judge is a public official; public interest outweighs reputation protection; lighter measures suffice",
+    "factor" : "target_status",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D4",
+    "side" : "government",
+    "text" : "The aggravating circumstance of “imputing a specific fact” is applicable because the applicant, as editor‑in‑chief, knowingly allowed the publication of the false statement and the court’s own judgment expressly treated his responsibility as a voluntary repeat of the defamatory content. This satisfies the condition that the defendant must have consciously repeated the false statement, thereby justifying the aggravating factor and the custodial sentence.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.7,
+    "edges" : [ {
+      "from" : "D4",
+      "to" : "D2",
+      "relation" : "support"
+    } ],
+    "depth" : 2,
+    "rationale" : "Editor‑in‑chief knowingly allowed repeat; aggravating factor applies",
+    "factor" : "sanction",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D5",
+    "side" : "government",
+    "text" : "The custodial sentence was proportionate because the articles were published in a national daily with a circulation of about 125,000 copies, thereby reaching a vast audience and causing a severe damage to the judge’s reputation. The sentence was the minimum required to deter future violations, and no lighter criminal sanction would have been sufficient to protect the integrity of the judiciary given the serious nature of the harm.",
+    "category" : "content_and_form",
+    "strength" : 0.65,
+    "baseScore" : 0.65,
+    "finalStrength" : 0.65,
+    "edges" : [ {
+      "from" : "D5",
+      "to" : "D2",
+      "relation" : "support"
+    } ],
+    "depth" : 2,
+    "rationale" : "Wide circulation caused severe damage; custodial sentence proportionate",
+    "factor" : "reach_and_impact",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D6",
+    "side" : "government",
+    "text" : "The applicant’s articles, though false, were about the judge’s conduct in a public legal proceeding, a matter of public interest. Under Article 10(2) the protection of a public figure’s reputation is not absolute; the court’s decision to punish the applicant for publishing unverified claims about the judge’s actions is consistent with the balance struck by the Court in cases such as *Hübner v. Germany* and *Zambrano*, where the Court upheld sanctions for false statements that severely damaged a public official’s reputation.",
+    "category" : "status_of_person",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "D6",
+      "to" : "D3",
+      "relation" : "support"
+    } ],
+    "depth" : 2,
+    "rationale" : "Unverified claims about a public official’s conduct can be penalised under Article 10(2)",
+    "factor" : "target_status",
+    "secondFactor" : null,
+    "concession" : false
+  } ],
+  "pruned" : [ ]
+}

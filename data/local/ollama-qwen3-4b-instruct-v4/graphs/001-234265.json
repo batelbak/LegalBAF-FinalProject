@@ -1,0 +1,187 @@
+{
+  "caseId" : "001-234265",
+  "title" : "Boronyák v. Hungary",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.9998317
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.9566875000000001
+  } ],
+  "actualOutcome" : null,
+  "predictedOutcome" : "violation",
+  "violationStrength" : 0.9998317,
+  "noViolationStrength" : 0.9566875000000001,
+  "arguments" : [ {
+    "id" : "A1",
+    "side" : "applicant",
+    "text" : "The applicant submitted that the imposition of a fine for having disclosed the terms of his contract to the public had been disproportionate. He argued that the national courts had paid no heed to the circumstances of the disclosure or to the fact that the information had been of public interest as it concerned payments from public funds.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "finalStrength" : 0.85,
+    "edges" : [ {
+      "from" : "A1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Penalty disproportionate to public interest disclosure",
+    "factor" : "sanction",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G1",
+    "side" : "government",
+    "text" : "The Government submitted that the restriction of the applicant's free speech had been prescribed in the contractual provision which he had voluntarily agreed to, and which had been in compliance with the relevant provisions of the Civil Code on contractual obligations. The restriction had been necessary to protect the interests of third parties and had been proportionate to that aim.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.65,
+    "baseScore" : 0.65,
+    "finalStrength" : 0.65,
+    "edges" : [ {
+      "from" : "G1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Contractual clause accessible and foreseeable",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A2",
+    "side" : "applicant",
+    "text" : "The applicant highlighted the interpretation of the domestic courts that access to information in the public interest could only be restricted if the disclosure of the information would cause disproportionate harm to the conduct of business. He maintained that the production company had not demonstrated that it had suffered any harm on account of his conduct.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.9,
+    "baseScore" : 0.9,
+    "finalStrength" : 0.9,
+    "edges" : [ {
+      "from" : "A2",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "No harm to business from disclosure",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G3",
+    "side" : "government",
+    "text" : "The applicant had been bound by the obligation of confidentiality even after the termination of his contract, and even if he had considered that the information in question was information in the public interest, he should have obtained consent from the other contracting party prior to divulging that information.",
+    "category" : "public_interest",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "finalStrength" : 0.55,
+    "edges" : [ {
+      "from" : "G3",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Confidentiality obligation persists post-termination",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A3",
+    "side" : "applicant",
+    "text" : "He pointed to the resolution of the Data Protection Authority, according to which information concerning contracts that included provisions on public expenditure constituted information in the public interest and was accessible to the public.",
+    "category" : "public_interest",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.56,
+    "edges" : [ {
+      "from" : "A3",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Public expenditure info is public interest",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G4",
+    "side" : "government",
+    "text" : "The Government did not consider the penalty imposed on the applicant to be excessive since he had been in breach of an essential contractual obligation.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.45,
+    "baseScore" : 0.45,
+    "finalStrength" : 0.45,
+    "edges" : [ {
+      "from" : "G4",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Penalty justified by breach of contract",
+    "factor" : "sanction",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A4",
+    "side" : "applicant",
+    "text" : "The applicant further argued that the authenticity of the information had not been questioned by the parties and his motive in making the disclosure had been solely to provide information on a matter of public interest.",
+    "category" : "truth_and_verification",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.49,
+    "edges" : [ {
+      "from" : "A4",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Authenticity and public interest motive established",
+    "factor" : "good_faith",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G2",
+    "side" : "government",
+    "text" : "They pointed out that the national law guaranteed access to public information pertaining to the management of public funds, and entities managing public funds could not refuse to disclose that information on the basis of confidentiality. However, that provision did not exclude recourse to confidentiality clauses in private-law contracts between private parties to protect confidential business information.",
+    "category" : "public_interest",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "finalStrength" : 0.3,
+    "edges" : [ {
+      "from" : "G2",
+      "to" : "A3",
+      "relation" : "attack"
+    }, {
+      "from" : "G2",
+      "to" : "A4",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Public law info not subject to confidentiality",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A5",
+    "side" : "applicant",
+    "text" : "The applicant also contested the proportionality of the fine. In his opinion the domestic courts had imposed an exceptionally heavy fine of HUF 10,000,000, for the sole reason that it was the amount stipulated in the contract between the parties, but had not considered whether such an amount corresponded to the harm caused by his conduct. Such a harsh penalty hindered transparency and public accountability.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.9,
+    "baseScore" : 0.9,
+    "finalStrength" : 0.9,
+    "edges" : [ {
+      "from" : "A5",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Fine disproportionate to actual harm",
+    "factor" : "sanction",
+    "secondFactor" : null,
+    "concession" : false
+  } ],
+  "pruned" : [ ]
+}

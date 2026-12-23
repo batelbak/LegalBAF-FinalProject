@@ -1,0 +1,257 @@
+{
+  "caseId" : "001-192010",
+  "title" : "Wirtschafts-Trend Zeitschriften-Verlagsgesellschaft m.b.H. (no 3) v. Austria",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.529641970496
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 7.500000000000839E-4
+  } ],
+  "actualOutcome" : null,
+  "predictedOutcome" : "violation",
+  "violationStrength" : 0.529641970496,
+  "noViolationStrength" : 7.500000000000839E-4,
+  "arguments" : [ {
+    "id" : "P1",
+    "side" : "applicant",
+    "text" : "The publication in question was a weekly magazine article reporting on a criminal investigation with significant public interest, and it used a humorous, ironic style to describe the couple's flight as 'Bonnie and Clyde' from Lower Austria, a well-known reference to a couple who committed violent crimes. The article explicitly stated that no suspicion existed against Mrs G., and the context, including the accompanying photos, was framed as a light-hearted, satirical account of an escape, not an accusation of criminal involvement.",
+    "category" : "content_and_form",
+    "strength" : 0.9,
+    "baseScore" : 0.9,
+    "finalStrength" : 0.99,
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "P1",
+      "to" : "NV",
+      "relation" : "attack"
+    }, {
+      "from" : "P1",
+      "to" : "D5",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Humorous, ironic style undermines criminal implication",
+    "factor" : "tone_and_form",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P2",
+    "side" : "applicant",
+    "text" : "The domestic courts' reasoning, particularly the Court of Appeal's finding that the reference to 'Bonnie and Clyde' implied criminal participation by Mrs G. despite the explicit statement that no suspicion existed, was inconsistent with the principle of freedom of expression under Article 10. It failed to consider that the term 'Bonnie and Clyde' in this context was used in a non-literal, ironic manner and that the average reader would understand such a reference as a humorous description of a couple fleeing, not as an assertion of criminal complicity.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "finalStrength" : 0.85,
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Domestic courts failed to recognize irony as protection of expression",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P3",
+    "side" : "applicant",
+    "text" : "The Supreme Court recognized that the publication of Mrs G.'s picture in connection with a comparison to 'Bonnie and Clyde' could give the impression that she had participated in criminal acts, even though she had given interviews and consented to the media coverage. However, the Court did not assess whether the article's overall tone and context, including its ironical style and public interest, justified the expression, and thus failed to balance the right to free expression against the legitimate interests of the individual in privacy and dignity.",
+    "category" : "other",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "finalStrength" : 0.75,
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Supreme Court overlooked balance between privacy and expression",
+    "factor" : "competing_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D1",
+    "side" : "government",
+    "text" : "The interference was prescribed by law under Section 6 and Section 78 of the Media Act, which provide clear and foreseeable legal grounds for claims of defamation and unauthorized publication of a person's image in relation to criminal proceedings, and which were directly invoked by Mrs G. in her proceedings.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "V",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Law is clear and accessible, directly invoked",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D2",
+    "side" : "government",
+    "text" : "The interference pursued a legitimate aim—protecting the dignity and privacy of an individual, particularly in relation to criminal proceedings, where the publication of a person's image in connection with a reference to violent criminals could imply criminal participation, thereby undermining personal autonomy and public trust in the integrity of individual identity.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.10547250000000008,
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "V",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Privacy protection in criminal context is valid",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D3",
+    "side" : "government",
+    "text" : "The interference was necessary in a democratic society because the public interest in reporting on a criminal investigation involving a Member of Parliament and the international arrest of a suspect outweighed the individual’s interest in privacy, especially when the publication was framed as a satirical account and the individual had voluntarily given interviews to the media.",
+    "category" : "public_interest",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.43200000000000016,
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "V",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "High public interest in MP's arrest and escape",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P4",
+    "side" : "applicant",
+    "text" : "The legitimate aim of protecting an individual's dignity in the context of criminal proceedings is undermined when the reference to 'Bonnie and Clyde' is used in a clearly ironic and satirical manner, as the article explicitly frames the escape as a humorous account, not a factual assertion of criminal involvement. The domestic courts failed to recognize that such a reference, when used in a non-literal, comedic context, does not constitute an implied accusation of complicity.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "finalStrength" : 0.85,
+    "edges" : [ {
+      "from" : "P4",
+      "to" : "D2",
+      "relation" : "attack"
+    }, {
+      "from" : "P4",
+      "to" : "D5",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Satirical use avoids implying criminal complicity.",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P5",
+    "side" : "applicant",
+    "text" : "The public interest in reporting on a Member of Parliament's criminal investigation was significant, but it does not justify a restriction on free expression when the article was presented in a satirical and ironic style, and when the individual had willingly given interviews and consented to media coverage. The interference was disproportionate given that the article did not imply any factual criminal participation, and the form of expression was clearly intended as a humorous, not a serious, account.",
+    "category" : "public_interest",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.7,
+    "edges" : [ {
+      "from" : "P5",
+      "to" : "D3",
+      "relation" : "attack"
+    }, {
+      "from" : "P5",
+      "to" : "D6",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Satirical form and consent reduce public interest justification.",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P6",
+    "side" : "applicant",
+    "text" : "The article's use of the term 'Bonnie and Clyde' was embedded in a satirical context, with accompanying photos and a humorous tone, and was directly linked to the form of a light-hearted report on an escape. This established a clear distinction between a fictional cultural reference and an assertion of criminal involvement, and thus the expression was protected under Article 10 as a form of journalistic satire.",
+    "category" : "content_and_form",
+    "strength" : 0.9,
+    "baseScore" : 0.9,
+    "finalStrength" : 0.9,
+    "edges" : [ {
+      "from" : "P6",
+      "to" : "P1",
+      "relation" : "support"
+    } ],
+    "depth" : 2,
+    "rationale" : "Ironic style establishes satire, not factual accusation.",
+    "factor" : "tone_and_form",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D4",
+    "side" : "government",
+    "text" : "The interference was necessary in a democratic society because the publication of Mrs G.'s image in connection with a reference to violent criminals—despite the article's ironic tone—could mislead a reasonable reader into believing she participated in criminal acts, undermining public trust in the integrity of personal identity during a high-profile criminal investigation involving a Member of Parliament.",
+    "category" : "other",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "D4",
+      "to" : "V",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Ironic tone undermines risk of misrepresentation.",
+    "factor" : "necessity_overall",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D5",
+    "side" : "government",
+    "text" : "The legitimate aim of protecting an individual’s dignity is not undermined by the use of a satirical reference to 'Bonnie and Clyde', as the individual’s status as a cohabitee and the context of her active involvement in the escape—both of which were publicly acknowledged—mean that her personal dignity is particularly vulnerable in the face of media portrayals that imply criminal complicity.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.45,
+    "baseScore" : 0.45,
+    "finalStrength" : 6.750000000000922E-4,
+    "edges" : [ {
+      "from" : "D5",
+      "to" : "D2",
+      "relation" : "support"
+    } ],
+    "depth" : 2,
+    "rationale" : "Active involvement in escape undermines dignity claim.",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D6",
+    "side" : "government",
+    "text" : "The public interest in reporting on a Member of Parliament's criminal investigation is substantial and justified, as it involves a public figure under criminal scrutiny and an international arrest warrant, and the publication, though satirical, was framed within a broader public narrative of accountability and transparency that serves democratic oversight.",
+    "category" : "public_interest",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.2400000000000001,
+    "edges" : [ {
+      "from" : "D6",
+      "to" : "D3",
+      "relation" : "support"
+    }, {
+      "from" : "D6",
+      "to" : "V",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "High-profile case justifies public interest.",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  } ],
+  "pruned" : [ ]
+}

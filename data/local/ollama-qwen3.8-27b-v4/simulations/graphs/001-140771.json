@@ -1,0 +1,235 @@
+{
+  "caseId" : "001-140771",
+  "title" : "Tešić v. Serbia",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.9814956324399999
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.8614745625
+  } ],
+  "actualOutcome" : null,
+  "predictedOutcome" : "violation",
+  "violationStrength" : 0.9814956324399999,
+  "noViolationStrength" : 0.8614745625,
+  "arguments" : [ {
+    "id" : "P1",
+    "side" : "applicant",
+    "text" : "The domestic courts failed to distinguish between the applicant's statements of value judgment regarding her former lawyer's professional conduct and assertions of objective fact, thereby imposing an impossible requirement that she prove the truth of her opinions.",
+    "category" : "truth_and_verification",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.2272,
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Domestic courts explicitly found factual basis lacking, making the value judgment distinction argument weak.",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P2",
+    "side" : "applicant",
+    "text" : "The applicant acted in good faith and with a sufficient factual basis, as her allegations were supported by a criminal complaint filed by the police against the lawyer and the subsequent involvement of the public prosecutor, contrary to the domestic courts' assertion that her claims lacked any factual basis.",
+    "category" : "truth_and_verification",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "finalStrength" : 0.11927999999999997,
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Police complaint was rejected by prosecutor; relying on it as sufficient factual basis is legally weak.",
+    "factor" : "good_faith",
+    "secondFactor" : "fact_or_opinion",
+    "concession" : false
+  }, {
+    "id" : "P3",
+    "side" : "applicant",
+    "text" : "The sanction was disproportionate and severe, as the applicant was left with approximately 60 EUR per month to live on after deductions from her pension, which was insufficient even to cover her essential medication, constituting a chilling effect on her freedom of expression.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "finalStrength" : 0.6375,
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "P3",
+      "to" : "D3",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Severe financial impact (60 EUR/month) and health issues strongly support disproportionality under Article 10.",
+    "factor" : "sanction",
+    "secondFactor" : "reach_and_impact",
+    "concession" : false
+  }, {
+    "id" : "D1",
+    "side" : "government",
+    "text" : "The interference was prescribed by law and pursued the legitimate aim of protecting the reputation and rights of others, as the applicant was convicted under clear domestic provisions on criminal defamation and ordered to pay civil damages for harm to the lawyer's honour and dignity.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "finalStrength" : 0.5,
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Prescribed by law and legitimate aim are standard requirements, easily met here, but do not prove necessity.",
+    "factor" : "legal_basis",
+    "secondFactor" : "legitimate_aim",
+    "concession" : true
+  }, {
+    "id" : "D2",
+    "side" : "government",
+    "text" : "The applicant's statements concerned the specific professional conduct of a private individual, a former judge and respected lawyer, in a pending civil case, rather than matters of public interest, and the domestic courts were entitled to find that these assertions lacked any factual basis and were aimed solely at harming his reputation.",
+    "category" : "status_of_person",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.432,
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "NV",
+      "relation" : "support"
+    }, {
+      "from" : "D2",
+      "to" : "P1",
+      "relation" : "attack"
+    }, {
+      "from" : "D2",
+      "to" : "P2",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Target is a private individual (lawyer), not a public figure, reducing the margin for criticism.",
+    "factor" : "target_status",
+    "secondFactor" : "public_interest",
+    "concession" : false
+  }, {
+    "id" : "D3",
+    "side" : "government",
+    "text" : "The domestic courts provided detailed reasoning for their decisions, including a thorough re-examination of the evidence and witnesses upon reopening the proceedings, and the Constitutional Court correctly stated that assessing the proportionality of the compensation was not its function, thereby meeting the requirement of procedural fairness.",
+    "category" : "other",
+    "strength" : 0.45,
+    "baseScore" : 0.45,
+    "finalStrength" : 0.024468750000000095,
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Detailed reasoning and re-examination support procedural fairness, but do not address the substantive proportionality of the sanction.",
+    "factor" : "procedural_fairness",
+    "secondFactor" : "domestic_reasoning",
+    "concession" : false
+  }, {
+    "id" : "P4",
+    "side" : "applicant",
+    "text" : "The applicant’s statements were made in the context of a dispute with her legal representative regarding the proper handling of her civil case, which is a matter of public interest concerning the administration of justice and the integrity of the legal profession, rather than mere private gossip.",
+    "category" : "public_interest",
+    "strength" : 0.35,
+    "baseScore" : 0.35,
+    "finalStrength" : 0.27999999999999997,
+    "edges" : [ {
+      "from" : "P4",
+      "to" : "D2",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Weak public interest claim; dispute over private lawyer conduct is primarily private, not systemic justice.",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P5",
+    "side" : "applicant",
+    "text" : "The domestic courts relied heavily on the applicant’s prior criminal conviction to justify the civil damages, creating a circular reasoning where the same expression was penalized twice without adequate independent assessment of the proportionality of the civil sanction in light of the applicant’s personal circumstances.",
+    "category" : "other",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "finalStrength" : 0.85,
+    "edges" : [ {
+      "from" : "P5",
+      "to" : "D3",
+      "relation" : "attack"
+    }, {
+      "from" : "P5",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Strong procedural argument; double penalty and lack of independent proportionality assessment violate fair trial principles.",
+    "factor" : "procedural_fairness",
+    "secondFactor" : "sanction",
+    "concession" : false
+  }, {
+    "id" : "D4",
+    "side" : "government",
+    "text" : "The applicant's statements were published in a daily newspaper and targeted a specific private individual in a pending civil case, a context that does not attract the high level of protection afforded to political debate or matters of public concern, allowing for stricter scrutiny of the necessity of the interference.",
+    "category" : "public_interest",
+    "strength" : 0.2,
+    "baseScore" : 0.2,
+    "finalStrength" : 0.2,
+    "edges" : [ {
+      "from" : "D4",
+      "to" : "P4",
+      "relation" : "attack"
+    } ],
+    "depth" : 3,
+    "rationale" : "Mischaracterizes the context; disputes over legal representation and professional integrity are matters of public interest under Article 10 case-law.",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D5",
+    "side" : "government",
+    "text" : "The applicant’s claim of good faith is undermined by her subsequent attempts to act as a subsidiary prosecutor in the criminal case against the lawyer, which were ultimately rejected, indicating that her initial assertions were not based on a verifiable legal breach but on her subjective dissatisfaction with the representation.",
+    "category" : "truth_and_verification",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "finalStrength" : 0.3,
+    "edges" : [ {
+      "from" : "D5",
+      "to" : "P2",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "The rejection of a subsidiary prosecution does not negate the initial factual basis (police complaint) or the good faith of the expression.",
+    "factor" : "good_faith",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D6",
+    "side" : "government",
+    "text" : "The domestic courts explicitly considered the applicant's financial situation and the fact that the damages were to be paid over time, and the subsequent enforcement was a lawful execution of a final judicial decision, which does not amount to a disproportionate interference with freedom of expression.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.25,
+    "baseScore" : 0.25,
+    "finalStrength" : 0.25,
+    "edges" : [ {
+      "from" : "D6",
+      "to" : "P3",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Fails to address the specific facts of the applicant's destitution and health, which are central to the proportionality assessment.",
+    "factor" : "sanction",
+    "secondFactor" : null,
+    "concession" : false
+  } ],
+  "pruned" : [ ]
+}

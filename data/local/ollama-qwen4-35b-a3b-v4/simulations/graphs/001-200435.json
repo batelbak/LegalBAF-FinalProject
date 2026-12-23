@@ -1,0 +1,247 @@
+{
+  "caseId" : "001-200435",
+  "title" : "Studio Monitori and Others v. Georgia",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.06545126605847679
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.43473949075135115
+  } ],
+  "actualOutcome" : null,
+  "predictedOutcome" : "no_violation",
+  "violationStrength" : 0.06545126605847679,
+  "noViolationStrength" : 0.43473949075135115,
+  "arguments" : [ {
+    "id" : "P1",
+    "side" : "applicant",
+    "text" : "The domestic courts failed to apply the necessary Article 10 analytical framework. Rather than conducting a proportionality assessment that balanced the applicants' right of access to information against any competing interests, the courts applied domestic law mechanically—simply confirming that the registry's refusals were consistent with statutory provisions—without ever engaging with the Convention standard or the public interest dimension of the information sought.",
+    "category" : "other",
+    "strength" : 0.62,
+    "baseScore" : 0.62,
+    "finalStrength" : 0.12151999999999996,
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "P1",
+      "to" : "NV",
+      "relation" : "attack"
+    }, {
+      "from" : "P1",
+      "to" : "D1",
+      "relation" : "attack"
+    }, {
+      "from" : "P1",
+      "to" : "D6",
+      "relation" : "attack"
+    }, {
+      "from" : "P1",
+      "to" : "D3",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Domestic courts indeed applied law mechanically without Convention proportionality analysis; strong but weakened by applicants' own failure to articulate purpose.",
+    "factor" : "domestic_reasoning",
+    "secondFactor" : "procedural_fairness",
+    "concession" : false
+  }, {
+    "id" : "P2",
+    "side" : "applicant",
+    "text" : "The information at issue in all three applicants' cases concerned criminal proceedings—court orders, case files, and investigative material relating to matters of serious public interest. Under the Court's case-law, the press and individuals have a right to receive information and ideas on matters of public interest, and restrictions on access to court information concerning criminal proceedings demand compelling justification, which was entirely absent here.",
+    "category" : "public_interest",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.0027611076734536666,
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "P2",
+      "to" : "NV",
+      "relation" : "attack"
+    }, {
+      "from" : "P2",
+      "to" : "D5",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Criminal proceedings are inherently of public interest, but applicants' failure to specify concrete purpose severely weakens this claim.",
+    "factor" : "public_interest",
+    "secondFactor" : "speaker_role",
+    "concession" : false
+  }, {
+    "id" : "P3",
+    "side" : "applicant",
+    "text" : "The applicants' conduct demonstrates bona fide engagement with the information-access process: the second applicant promptly challenged the registry's refusal in court within weeks, the third applicant sought information while incarcerated (a vulnerable position), and both pursued their claims through multiple levels of jurisdiction. Their good faith is further confirmed by the second applicant's willingness to clarify her request when invited, even though the courts ultimately denied access without meaningful scrutiny of her stated journalistic purpose.",
+    "category" : "truth_and_verification",
+    "strength" : 0.18,
+    "baseScore" : 0.18,
+    "finalStrength" : 0.00750574446314331,
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "P3",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Applicants' conduct was not bona fide: second applicant conceded she no longer needed the material; third gave no reason at all.",
+    "factor" : "good_faith",
+    "secondFactor" : "prior_conduct",
+    "concession" : false
+  }, {
+    "id" : "D1",
+    "side" : "government",
+    "text" : "The applicants themselves fundamentally undermined the public-interest character of their requests by failing to articulate any concrete purpose. The second applicant never specified which information she sought or why, made only a vague reference to a \"journalistic investigation project\" without providing any details, and by the time of the appellate hearing openly conceded that she no longer needed the material because the investigation had been completed. The third applicant likewise \"did not specify why he was interested\" in the information he sought.",
+    "category" : "public_interest",
+    "strength" : 0.82,
+    "baseScore" : 0.82,
+    "finalStrength" : 0.8521264,
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "V",
+      "relation" : "attack"
+    }, {
+      "from" : "D1",
+      "to" : "P2",
+      "relation" : "attack"
+    }, {
+      "from" : "D1",
+      "to" : "P3",
+      "relation" : "attack"
+    }, {
+      "from" : "D1",
+      "to" : "D6",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Facts directly confirm applicants never articulated concrete purpose; second applicant conceded investigation was completed. Decisive on public interest.",
+    "factor" : "public_interest",
+    "secondFactor" : "good_faith",
+    "concession" : false
+  }, {
+    "id" : "D2",
+    "side" : "government",
+    "text" : "The restrictions were prescribed by clearly drafted and accessible domestic law: section 5(1) and (2) of the Special Investigative Activities Act prohibits disclosure of classified investigative information, and Article 37 § 2 of the General Administrative Code requires explicit consent for disclosure of personal data about parties to proceedings. These provisions are foreseeable in their application and leave no room for arbitrary refusal—the registry correctly identified the legal basis and invited the second applicant to clarify her request so that a proper assessment could be made.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.72,
+    "baseScore" : 0.72,
+    "finalStrength" : 0.72,
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "V",
+      "relation" : "attack"
+    }, {
+      "from" : "D2",
+      "to" : "P1",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Statutory provisions are clear, accessible, and foreseeably applied; registry followed proper procedure by inviting clarification.",
+    "factor" : "legal_basis",
+    "secondFactor" : "procedural_fairness",
+    "concession" : false
+  }, {
+    "id" : "D3",
+    "side" : "government",
+    "text" : "The competing interests protected by the restrictions were weighty: the integrity of ongoing criminal investigations (the six cases concerning the third applicant were still pending) and the privacy rights of identified individuals (T.E. and other parties) whose personal data appeared in criminal case files. Under the Court's own case-law, the protection of investigations and the rights of others to privacy under Articles 6 and 8 constitute legitimate aims that can, in the balancing exercise, outweigh a claimant's right of access—particularly where, as here, the claimants failed to demonstrate a specific public-interest need sufficient to tip that balance.",
+    "category" : "other",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.6149359999999999,
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "V",
+      "relation" : "attack"
+    }, {
+      "from" : "D3",
+      "to" : "P2",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Ongoing investigations and third parties' privacy rights are weighty competing interests; particularly strong where applicants showed no specific need.",
+    "factor" : "competing_interest",
+    "secondFactor" : "necessity_overall",
+    "concession" : false
+  }, {
+    "id" : "D4",
+    "side" : "government",
+    "text" : "Even assuming the applicants' vague requests engaged Article 10, the quality of the domestic courts' scrutiny actually exceeded what the applicants themselves provided: the Borjomi District Court conducted a full hearing on 12 December 2007 where both parties presented arguments, engaged with the relevant statutory provisions, and issued a reasoned judgment explaining why the restrictions were legitimate—far more thorough review than the applicants' own submissions warranted, given their failure to articulate any concrete public-interest purpose.",
+    "category" : "other",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "finalStrength" : 0.3,
+    "edges" : [ {
+      "from" : "D4",
+      "to" : "V",
+      "relation" : "attack"
+    }, {
+      "from" : "D4",
+      "to" : "P1",
+      "relation" : "attack"
+    }, {
+      "from" : "D4",
+      "to" : "D1",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Overstates domestic review quality; courts mechanically applied statutes without engaging Article 10 proportionality standard.",
+    "factor" : "domestic_reasoning",
+    "secondFactor" : "procedural_fairness",
+    "concession" : false
+  }, {
+    "id" : "D5",
+    "side" : "government",
+    "text" : "The applicants' conduct demonstrates a strategic rather than bona fide engagement with information access: the second applicant conceded at the appellate hearing that she no longer needed the material because her investigation was already complete, and the third applicant, a convicted fraudster, sought information about six unrelated criminal cases without explaining any legitimate purpose—suggesting the claims were aimed at establishing legal precedent rather than serving any genuine journalistic or professional need protected by Article 10.",
+    "category" : "truth_and_verification",
+    "strength" : 0.72,
+    "baseScore" : 0.72,
+    "finalStrength" : 0.7180120024751133,
+    "edges" : [ {
+      "from" : "D5",
+      "to" : "V",
+      "relation" : "attack"
+    }, {
+      "from" : "D5",
+      "to" : "P3",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Strongly supported by facts: second applicant conceded no need; third applicant gave no purpose, revealing strategic litigation.",
+    "factor" : "good_faith",
+    "secondFactor" : "speaker_role",
+    "concession" : false
+  }, {
+    "id" : "D6",
+    "side" : "government",
+    "text" : "The Court's case-law recognises that the right to receive information carries duties as well as rights, and that restrictions on access to information concerning ongoing criminal proceedings and personal data of private individuals require balancing against competing Convention rights; here, the domestic authorities correctly identified and applied that balance by invoking provisions designed to protect the rights of others under Articles 6 and 8, which the applicants never meaningfully engaged with or sought to override through their own legal arguments.",
+    "category" : "other",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "finalStrength" : 0.8787728800000001,
+    "edges" : [ {
+      "from" : "D6",
+      "to" : "V",
+      "relation" : "attack"
+    }, {
+      "from" : "D6",
+      "to" : "P2",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Accurately states legal principle that access rights carry duties; domestic law correctly invoked competing interests.",
+    "factor" : "competing_interest",
+    "secondFactor" : "domestic_reasoning",
+    "concession" : false
+  } ],
+  "pruned" : [ ]
+}

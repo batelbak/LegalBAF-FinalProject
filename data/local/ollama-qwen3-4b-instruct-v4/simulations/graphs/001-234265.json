@@ -1,0 +1,279 @@
+{
+  "caseId" : "001-234265",
+  "title" : "Boronyák v. Hungary",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.9679639502067169
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.46746006541191415
+  } ],
+  "actualOutcome" : null,
+  "predictedOutcome" : "violation",
+  "violationStrength" : 0.9679639502067169,
+  "noViolationStrength" : 0.46746006541191415,
+  "arguments" : [ {
+    "id" : "P1",
+    "side" : "applicant",
+    "text" : "The applicant’s disclosure of his contractual fee in a public interview, which was later published by an investigative media outlet, was a statement of public-interest information about the financial terms of a public-service television production, and such information falls squarely within the scope of freedom of expression protected by Article 10 of the Convention.",
+    "category" : "public_interest",
+    "strength" : 0.9,
+    "baseScore" : 0.9,
+    "finalStrength" : 0.81546317803125,
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "P1",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Disclosure of actor's fee in public service media relates to public funding and production.",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P2",
+    "side" : "applicant",
+    "text" : "The domestic court’s conclusion that the confidentiality clause remained enforceable after contract termination, and that the disclosure of financial information by an actor did not constitute public-interest information, contradicts the principle that individuals may not be compelled to remain silent about matters of public concern, especially when the information is directly related to public service media and its funding.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "finalStrength" : 0.75,
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Confidentiality clause undermines public interest in transparency of public service media.",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P3",
+    "side" : "applicant",
+    "text" : "The applicant, as an individual actor, was not processing or managing public funds, nor was he involved in the administration of public information, and thus could not claim that the information he disclosed was 'business information' under the Civil Code. The domestic authorities’ refusal to recognise the public-interest nature of the disclosure, despite the nature of the production and the public service character of the television series, undermines the legitimacy of the enforcement of a confidentiality obligation in this context.",
+    "category" : "other",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "finalStrength" : 0.85,
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "P3",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Actor is not a public official or information processor; disclosure is personal, not administrative.",
+    "factor" : "speaker_role",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D1",
+    "side" : "government",
+    "text" : "The confidentiality clause in the contract between the applicant and the production company was a clearly defined, private agreement governed by the Civil Code, and its enforcement was prescribed by law. The obligation to maintain confidentiality applied to contractual terms, including financial fees, and thus formed a legitimate and foreseeable legal basis for the interference with the applicant’s expression.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.84,
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Private contract clause is clear, accessible, and enforceable under Civil Code.",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D2",
+    "side" : "government",
+    "text" : "The legitimate aim of protecting the business interests of a private production company in a contractual relationship is fully recognised in domestic law and serves a legitimate purpose in maintaining the integrity and viability of private sector operations, even in the context of public-service media.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "finalStrength" : 0.55,
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "NV",
+      "relation" : "support"
+    }, {
+      "from" : "D2",
+      "to" : "P7",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Business interest protection is legitimate in private contracts, even in public service context.",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D3",
+    "side" : "government",
+    "text" : "The applicant’s disclosure of his fee was a private contractual term, not information about public expenditure or administrative activity, and thus does not constitute public-interest information within the meaning of Article 10. The information pertains to an individual actor’s remuneration, not to public finances or service provision, and therefore lacks the public interest necessary to justify free expression.",
+    "category" : "public_interest",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "finalStrength" : 0.0939298021875,
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "P1",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Actor's fee is not public expenditure; lacks public interest dimension.",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P4",
+    "side" : "applicant",
+    "text" : "The television series Marslakók was an asset of public service media commissioned by a state-owned fund (MTVA), and the disclosure of an actor’s fee is part of the public accountability of such productions. Therefore, the information is not merely a private contractual term, but a matter of public interest in the context of media funding and public service provision.",
+    "category" : "public_interest",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "finalStrength" : 0.754400659375,
+    "edges" : [ {
+      "from" : "P4",
+      "to" : "D3",
+      "relation" : "attack"
+    } ],
+    "depth" : 3,
+    "rationale" : "Fee in public service media relates to accountability and funding.",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D4",
+    "side" : "government",
+    "text" : "The applicant’s contractual fee was a private remuneration term between two private parties, not information relating to public expenditure, service provision, or administrative activity. As such, it falls within the category of private business information, not public-interest information, and is not protected by Article 10 of the Convention.",
+    "category" : "public_interest",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "finalStrength" : 0.04822499999999996,
+    "edges" : [ {
+      "from" : "D4",
+      "to" : "P4",
+      "relation" : "attack"
+    }, {
+      "from" : "D4",
+      "to" : "V",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Fee is private contract term, not public expenditure or service.",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D5",
+    "side" : "government",
+    "text" : "The domestic law clearly distinguishes between information about public finances and private contractual terms. The applicant’s disclosure of his fee was a personal remuneration under a private contract, and the obligation to maintain confidentiality applied to such terms, not to matters of public service provision or public accountability.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.45,
+    "baseScore" : 0.45,
+    "finalStrength" : 0.0675,
+    "edges" : [ {
+      "from" : "D5",
+      "to" : "D3",
+      "relation" : "support"
+    }, {
+      "from" : "D5",
+      "to" : "P4",
+      "relation" : "attack"
+    }, {
+      "from" : "D5",
+      "to" : "P5",
+      "relation" : "attack"
+    } ],
+    "depth" : 3,
+    "rationale" : "Domestic law distinguishes private contracts from public information.",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D6",
+    "side" : "government",
+    "text" : "The confidentiality clause in the contract was a clearly defined, private agreement prescribed by the Civil Code, and its enforcement was a direct consequence of a legitimate contractual relationship, not a discretionary or arbitrary interference with freedom of expression.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "D6",
+      "to" : "D1",
+      "relation" : "support"
+    } ],
+    "depth" : 2,
+    "rationale" : "Enforcement of contract is lawful and foreseeable.",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P5",
+    "side" : "applicant",
+    "text" : "The television series Marslakók was explicitly described as an asset of public service media, commissioned by a state-owned fund (MTVA), and its production was financed by public funds. As such, the remuneration of an actor involved in such a production is part of the public accountability of how public resources are used in media, and thus constitutes information of public interest under Article 10.",
+    "category" : "public_interest",
+    "strength" : 0.9,
+    "baseScore" : 0.9,
+    "finalStrength" : 0.83925,
+    "edges" : [ {
+      "from" : "P5",
+      "to" : "D4",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Public service media funded by state resources requires accountability.",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P6",
+    "side" : "applicant",
+    "text" : "Domestic law distinguishes between private contractual terms and public-interest information, but this distinction does not apply when the information relates to public service media funded by the state. The applicant’s fee, as part of a public-service production, is not a mere private remuneration but a component of the public financial framework of media provision, which is inherently subject to public scrutiny.",
+    "category" : "public_interest",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "finalStrength" : 0.85,
+    "edges" : [ {
+      "from" : "P6",
+      "to" : "D5",
+      "relation" : "attack"
+    } ],
+    "depth" : 4,
+    "rationale" : "State-funded public service media obligations are subject to public scrutiny.",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P7",
+    "side" : "applicant",
+    "text" : "The applicant’s disclosure, made in a public interview and subsequently published by a media outlet, was a statement of financial terms of a public-service media production, directly relating to public accountability and transparency in the use of state-funded media. Such disclosure, especially in the context of public service media, falls within the scope of freedom of expression protected by Article 10, regardless of its origin in a private contract.",
+    "category" : "public_interest",
+    "strength" : 0.95,
+    "baseScore" : 0.95,
+    "finalStrength" : 0.4275,
+    "edges" : [ {
+      "from" : "P7",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Disclosure of public service media fees is part of public accountability.",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  } ],
+  "pruned" : [ ]
+}

@@ -1,0 +1,1563 @@
+{
+  "caseId" : "001-89064",
+  "title" : "Godlevskiy v. Russia",
+  "rounds" : 3,
+  "maxArguments" : 3,
+  "events" : [ {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P1",
+    "text" : "The article concerned a matter of significant public interest, specifically the alleged involvement of police officers in the drug trade and the effectiveness of law enforcement in the Oryol Region, which falls within the core of Article 10 protection as political speech and watchdog journalism.",
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "V",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P2",
+    "text" : "The domestic courts failed to distinguish between statements of fact and value judgments, and incorrectly required the applicant to prove the truth of opinions and general criticisms of a police unit, rather than assessing whether those opinions were based on a sufficient factual basis provided by the ongoing criminal investigation.",
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "V",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P3",
+    "text" : "The interference was disproportionate because the applicant was held liable for a collective criticism of a police unit without individual identification, and the courts disregarded the expert linguistic analysis and the context of the pending criminal proceedings, thereby chilling the press's ability to report on police misconduct.",
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "V",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D1",
+    "text" : "The interference was prescribed by law and pursued the legitimate aim of protecting the reputation and rights of others, as the applicants were not convicted of any crime and the domestic law required the correction of information damaging their honour and professional reputation.",
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "NV",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D2",
+    "text" : "The applicant failed to prove the truthfulness of the specific allegations that police officers accepted bribes and retained seized drugs, as required by domestic law, and the mere existence of a pending criminal investigation against some officers did not establish the truth of these factual claims for the purposes of the civil action.",
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "P2",
+      "relation" : "attack"
+    }, {
+      "from" : "D2",
+      "to" : "V",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D3",
+    "text" : "The sanction was modest and proportionate, consisting of a rectification and a small compensation amount of 5,000 roubles (approx. EUR 200) per plaintiff, without any criminal liability or excessive financial burden that would unduly restrict freedom of expression.",
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "P3",
+      "relation" : "attack"
+    }, {
+      "from" : "D3",
+      "to" : "NV",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "P1",
+    "category" : "public_interest",
+    "strength" : 0.9,
+    "baseScore" : 0.9,
+    "rationale" : "Core public interest in police misconduct and drug trade effectiveness.",
+    "strengths" : {
+      "V" : 0.95,
+      "NV" : 0.5,
+      "P1" : 0.9
+    },
+    "violationStrength" : 0.95,
+    "noViolationStrength" : 0.5,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "P2",
+    "category" : "truth_and_verification",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "rationale" : "Failure to distinguish fact from opinion is a key procedural flaw.",
+    "strengths" : {
+      "V" : 0.9924999999999999,
+      "NV" : 0.5,
+      "P1" : 0.9,
+      "P2" : 0.85
+    },
+    "violationStrength" : 0.9924999999999999,
+    "noViolationStrength" : 0.5,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "P3",
+    "category" : "status_of_person",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "rationale" : "Liability for collective criticism without individual identification is disproportionate.",
+    "strengths" : {
+      "V" : 0.9985,
+      "NV" : 0.5,
+      "P1" : 0.9,
+      "P2" : 0.85,
+      "P3" : 0.8
+    },
+    "violationStrength" : 0.9985,
+    "noViolationStrength" : 0.5,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "D1",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "rationale" : "Prescribed by law and legitimate aim are standard but weak alone.",
+    "strengths" : {
+      "V" : 0.9985,
+      "NV" : 0.65,
+      "P1" : 0.9,
+      "P2" : 0.85,
+      "P3" : 0.8,
+      "D1" : 0.3
+    },
+    "violationStrength" : 0.9985,
+    "noViolationStrength" : 0.65,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "D2",
+    "category" : "truth_and_verification",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "rationale" : "Truth of specific factual allegations is a valid defense for the state.",
+    "strengths" : {
+      "V" : 0.6934,
+      "NV" : 0.65,
+      "P1" : 0.9,
+      "P2" : 0.33999999999999997,
+      "P3" : 0.8,
+      "D1" : 0.3,
+      "D2" : 0.6
+    },
+    "violationStrength" : 0.6934,
+    "noViolationStrength" : 0.65,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "D3",
+    "category" : "severity_of_sanction",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "rationale" : "Modest sanction is a relevant factor in proportionality assessment.",
+    "strengths" : {
+      "V" : 0.6802000000000001,
+      "NV" : 0.825,
+      "P1" : 0.9,
+      "P2" : 0.33999999999999997,
+      "P3" : 0.4,
+      "D1" : 0.3,
+      "D2" : 0.6,
+      "D3" : 0.5
+    },
+    "violationStrength" : 0.6802000000000001,
+    "noViolationStrength" : 0.825,
+    "leading" : "no_violation"
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P4",
+    "text" : "The interference was not foreseeable because the domestic courts applied the law to impose civil liability for general criticisms of a police unit, disregarding the expert linguistic analysis which confirmed that the publication did not refer to specific individuals, thereby failing to provide the clarity and predictability required by Article 10 § 2.",
+    "edges" : [ {
+      "from" : "P4",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "P4",
+      "to" : "D1",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P5",
+    "text" : "The domestic courts' reasoning was flawed because they refused to consider that the negative appraisal of the anti-narcotics unit's performance by the regional police department following the publication served as relevant factual context, thereby ignoring the objective basis for the article's general allegations.",
+    "edges" : [ {
+      "from" : "P5",
+      "to" : "P2",
+      "relation" : "support"
+    }, {
+      "from" : "P5",
+      "to" : "D2",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P6",
+    "text" : "The applicant's role as an editor-in-chief reporting on the activities of state authorities, specifically the anti-narcotics unit, must be afforded a high level of protection, and the courts' failure to distinguish between the quoted statements of a third party and the author's own speech further demonstrates a lack of proportionality.",
+    "edges" : [ {
+      "from" : "P6",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "P6",
+      "to" : "D3",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D4",
+    "text" : "The applicant failed to discharge the burden of proving the truth of specific factual allegations, such as officers accepting bribes and retaining seized drugs, despite the availability of evidence and the absence of any criminal conviction.",
+    "edges" : [ {
+      "from" : "D4",
+      "to" : "D2",
+      "relation" : "support"
+    }, {
+      "from" : "D4",
+      "to" : "NV",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D5",
+    "text" : "The civil action was brought by the officers individually to protect their personal rights, and the domestic courts correctly held that liability attaches to the dissemination of defamatory statements about identifiable members of the unit, irrespective of whether they were named individually in the text.",
+    "edges" : [ {
+      "from" : "D5",
+      "to" : "P3",
+      "relation" : "attack"
+    }, {
+      "from" : "D5",
+      "to" : "P4",
+      "relation" : "attack"
+    }, {
+      "from" : "D5",
+      "to" : "NV",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D6",
+    "text" : "The applicant's assertion of press privilege does not excuse the publication of unsubstantiated accusations of criminal conduct, as the right to freedom of expression does not include the right to spread false information that damages the reputation of individuals who have not been adjudicated as guilty.",
+    "edges" : [ {
+      "from" : "D6",
+      "to" : "P1",
+      "relation" : "attack"
+    }, {
+      "from" : "D6",
+      "to" : "P6",
+      "relation" : "attack"
+    }, {
+      "from" : "D6",
+      "to" : "NV",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "P4",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.2,
+    "baseScore" : 0.2,
+    "rationale" : "The argument is weak because the domestic law was clear; the issue was the substantive balancing of interests, not the foreseeability of the legal basis.",
+    "strengths" : {
+      "V" : 0.6841600000000001,
+      "NV" : 0.81,
+      "P1" : 0.9,
+      "P2" : 0.33999999999999997,
+      "P3" : 0.4,
+      "D1" : 0.24,
+      "D2" : 0.6,
+      "D3" : 0.5,
+      "P4" : 0.2
+    },
+    "violationStrength" : 0.6841600000000001,
+    "noViolationStrength" : 0.81,
+    "leading" : "no_violation"
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "P5",
+    "category" : "truth_and_verification",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "rationale" : "Relevant to the factual basis of the opinion, but the Court often requires stronger proof than internal administrative appraisals for specific allegations of criminal conduct.",
+    "strengths" : {
+      "V" : 0.862408,
+      "NV" : 0.81,
+      "P1" : 0.9,
+      "P2" : 0.892,
+      "P3" : 0.4,
+      "D1" : 0.24,
+      "D2" : 0.26999999999999996,
+      "D3" : 0.5,
+      "P4" : 0.2,
+      "P5" : 0.55
+    },
+    "violationStrength" : 0.862408,
+    "noViolationStrength" : 0.81,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "P6",
+    "category" : "other",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "rationale" : "Strong argument highlighting the specific procedural failure to distinguish between the author's speech and third-party quotes, which is a key aspect of proportionality in press cases.",
+    "strengths" : {
+      "V" : 0.864676,
+      "NV" : 0.6675,
+      "P1" : 0.9,
+      "P2" : 0.892,
+      "P3" : 0.7000000000000001,
+      "D1" : 0.24,
+      "D2" : 0.26999999999999996,
+      "D3" : 0.125,
+      "P4" : 0.2,
+      "P5" : 0.55,
+      "P6" : 0.75
+    },
+    "violationStrength" : 0.864676,
+    "noViolationStrength" : 0.6675,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "D4",
+    "category" : "truth_and_verification",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "rationale" : "Strong argument relying on the presumption of innocence and the specific requirement to prove the truth of factual allegations of criminal conduct, which the applicant failed to do.",
+    "strengths" : {
+      "V" : 0.6491675,
+      "NV" : 0.9335,
+      "P1" : 0.9,
+      "P2" : 0.7225,
+      "P3" : 0.7000000000000001,
+      "D1" : 0.24,
+      "D2" : 0.7,
+      "D3" : 0.125,
+      "P4" : 0.2,
+      "P5" : 0.55,
+      "P6" : 0.75,
+      "D4" : 0.8
+    },
+    "violationStrength" : 0.6491675,
+    "noViolationStrength" : 0.9335,
+    "leading" : "no_violation"
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "D5",
+    "category" : "status_of_person",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "rationale" : "Weak argument because the expert analysis and the text itself clearly indicated the criticism was directed at the unit as a whole, not identifiable individuals, making the 'identifiable' claim factually contestable.",
+    "strengths" : {
+      "V" : 0.64847860625,
+      "NV" : 0.9545525,
+      "P1" : 0.9,
+      "P2" : 0.7225,
+      "P3" : 0.49,
+      "D1" : 0.258,
+      "D2" : 0.7,
+      "D3" : 0.125,
+      "P4" : 0.14,
+      "P5" : 0.55,
+      "P6" : 0.75,
+      "D4" : 0.8,
+      "D5" : 0.3
+    },
+    "violationStrength" : 0.64847860625,
+    "noViolationStrength" : 0.9545525,
+    "leading" : "no_violation"
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "D6",
+    "category" : "other",
+    "strength" : 0.45,
+    "baseScore" : 0.45,
+    "rationale" : "General argument that is largely subsumed by D4; the specific failure to prove truth is the stronger legal point, making this a weaker, more abstract rebuttal.",
+    "strengths" : {
+      "V" : 0.6285993483757812,
+      "NV" : 0.97982455625,
+      "P1" : 0.495,
+      "P2" : 0.7225,
+      "P3" : 0.3955,
+      "D1" : 0.258,
+      "D2" : 0.7,
+      "D3" : 0.29375,
+      "P4" : 0.14,
+      "P5" : 0.55,
+      "P6" : 0.4125,
+      "D4" : 0.8,
+      "D5" : 0.3,
+      "D6" : 0.45
+    },
+    "violationStrength" : 0.6285993483757812,
+    "noViolationStrength" : 0.97982455625,
+    "leading" : "no_violation"
+  }, {
+    "type" : "link",
+    "round" : 3,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P3",
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "D2",
+      "relation" : "attack"
+    }, {
+      "from" : "P3",
+      "to" : "D4",
+      "relation" : "attack"
+    } ],
+    "strengths" : {
+      "V" : 0.762862330453498,
+      "NV" : 0.9479070042375,
+      "P1" : 0.495,
+      "P2" : 0.86449375,
+      "P3" : 0.3955,
+      "D1" : 0.258,
+      "D2" : 0.453375,
+      "D3" : 0.29375,
+      "P4" : 0.14,
+      "P5" : 0.55,
+      "P6" : 0.4125,
+      "D4" : 0.48360000000000003,
+      "D5" : 0.3,
+      "D6" : 0.45
+    },
+    "violationStrength" : 0.762862330453498,
+    "noViolationStrength" : 0.9479070042375,
+    "leading" : "no_violation"
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D7",
+    "text" : "The applicant, acting as a professional journalist, had a duty to verify the accuracy of the specific factual allegations that police officers retained seized drugs for personal use and accepted bribes before publication; the domestic courts correctly found that these were not mere value judgments but concrete assertions of fact for which the applicant failed to provide sufficient proof, such as a final court conviction or other reliable documentary evidence.",
+    "edges" : [ {
+      "from" : "D7",
+      "to" : "V",
+      "relation" : "attack"
+    }, {
+      "from" : "D7",
+      "to" : "NV",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D8",
+    "text" : "The applicant could have pursued less restrictive means to convey the same public interest message, such as reporting on the pending criminal investigation against the named officers without making sweeping, unproven assertions about the conduct of the entire unit; the domestic courts did not overreach by requiring proof of the specific factual claims attributed to the officers.",
+    "edges" : [ {
+      "from" : "D8",
+      "to" : "NV",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D9",
+    "text" : "The applicant’s reliance on the linguistic expert’s report is misplaced, as the expert concluded that the publication did not refer to specific individuals, which contradicts the applicant’s own argument that the criticism was directed at a collective unit; the domestic courts were entitled to interpret the statements as capable of being understood as referring to the individual officers who were members of that unit, given the context of the pending criminal proceedings.",
+    "edges" : [ {
+      "from" : "D9",
+      "to" : "V",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "D7",
+    "category" : "truth_and_verification",
+    "strength" : 0.2,
+    "baseScore" : 0.2,
+    "rationale" : "Mischaracterizes the article's general criticism of a unit as specific factual allegations requiring proof of truth.",
+    "strengths" : {
+      "V" : 0.7081998304534981,
+      "NV" : 0.9583256033900001,
+      "P1" : 0.495,
+      "P2" : 0.86449375,
+      "P3" : 0.3955,
+      "D1" : 0.258,
+      "D2" : 0.453375,
+      "D3" : 0.29375,
+      "P4" : 0.14,
+      "P5" : 0.55,
+      "P6" : 0.4125,
+      "D4" : 0.48360000000000003,
+      "D5" : 0.3,
+      "D6" : 0.45,
+      "D7" : 0.2
+    },
+    "violationStrength" : 0.7081998304534981,
+    "noViolationStrength" : 0.9583256033900001,
+    "leading" : "no_violation"
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "D8",
+    "category" : "severity_of_sanction",
+    "strength" : 0.15,
+    "baseScore" : 0.15,
+    "rationale" : "The suggestion of alternative phrasing is weak given the article already avoided naming individuals and reported on public proceedings.",
+    "strengths" : {
+      "V" : 0.7081998304534981,
+      "NV" : 0.9645767628815001,
+      "P1" : 0.495,
+      "P2" : 0.86449375,
+      "P3" : 0.3955,
+      "D1" : 0.258,
+      "D2" : 0.453375,
+      "D3" : 0.29375,
+      "P4" : 0.14,
+      "P5" : 0.55,
+      "P6" : 0.4125,
+      "D4" : 0.48360000000000003,
+      "D5" : 0.3,
+      "D6" : 0.45,
+      "D7" : 0.2,
+      "D8" : 0.15
+    },
+    "violationStrength" : 0.7081998304534981,
+    "noViolationStrength" : 0.9645767628815001,
+    "leading" : "no_violation"
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "D9",
+    "category" : "status_of_person",
+    "strength" : 0.1,
+    "baseScore" : 0.1,
+    "rationale" : "The argument is internally contradictory and ignores the expert's finding that no specific individuals were targeted.",
+    "strengths" : {
+      "V" : 0.6863348304534982,
+      "NV" : 0.9645767628815001,
+      "P1" : 0.495,
+      "P2" : 0.86449375,
+      "P3" : 0.3955,
+      "D1" : 0.258,
+      "D2" : 0.453375,
+      "D3" : 0.29375,
+      "P4" : 0.14,
+      "P5" : 0.55,
+      "P6" : 0.4125,
+      "D4" : 0.48360000000000003,
+      "D5" : 0.3,
+      "D6" : 0.45,
+      "D7" : 0.2,
+      "D8" : 0.15,
+      "D9" : 0.1
+    },
+    "violationStrength" : 0.6863348304534982,
+    "noViolationStrength" : 0.9645767628815001,
+    "leading" : "no_violation"
+  }, {
+    "type" : "verdict",
+    "violationStrength" : 0.6863348304534982,
+    "noViolationStrength" : 0.9645767628815001,
+    "strengths" : {
+      "V" : 0.6863348304534982,
+      "NV" : 0.9645767628815001,
+      "P1" : 0.495,
+      "P2" : 0.86449375,
+      "P3" : 0.3955,
+      "D1" : 0.258,
+      "D2" : 0.453375,
+      "D3" : 0.29375,
+      "P4" : 0.14,
+      "P5" : 0.55,
+      "P6" : 0.4125,
+      "D4" : 0.48360000000000003,
+      "D5" : 0.3,
+      "D6" : 0.45,
+      "D7" : 0.2,
+      "D8" : 0.15,
+      "D9" : 0.1
+    },
+    "predicted" : "no_violation",
+    "actual" : null,
+    "semantics" : "DF-QuAD",
+    "alternatives" : {
+      "df-quad" : {
+        "name" : "DF-QuAD",
+        "violationStrength" : 0.6863348304534982,
+        "noViolationStrength" : 0.9645767628815001,
+        "leading" : "no_violation"
+      },
+      "quad" : {
+        "name" : "QuAD",
+        "violationStrength" : 0.5818689023517266,
+        "noViolationStrength" : 0.9645767628815,
+        "leading" : "no_violation"
+      },
+      "euler" : {
+        "name" : "Euler-based",
+        "violationStrength" : 0.8957921950105477,
+        "noViolationStrength" : 0.8953817077792915,
+        "leading" : "violation"
+      }
+    }
+  } ],
+  "transcript" : [ {
+    "round" : 1,
+    "argumentId" : "P1",
+    "side" : "applicant",
+    "text" : "The article concerned a matter of significant public interest, specifically the alleged involvement of police officers in the drug trade and the effectiveness of law enforcement in the Oryol Region, which falls within the core of Article 10 protection as political speech and watchdog journalism.",
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "P2",
+    "side" : "applicant",
+    "text" : "The domestic courts failed to distinguish between statements of fact and value judgments, and incorrectly required the applicant to prove the truth of opinions and general criticisms of a police unit, rather than assessing whether those opinions were based on a sufficient factual basis provided by the ongoing criminal investigation.",
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "P3",
+    "side" : "applicant",
+    "text" : "The interference was disproportionate because the applicant was held liable for a collective criticism of a police unit without individual identification, and the courts disregarded the expert linguistic analysis and the context of the pending criminal proceedings, thereby chilling the press's ability to report on police misconduct.",
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "D1",
+    "side" : "government",
+    "text" : "The interference was prescribed by law and pursued the legitimate aim of protecting the reputation and rights of others, as the applicants were not convicted of any crime and the domestic law required the correction of information damaging their honour and professional reputation.",
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "D2",
+    "side" : "government",
+    "text" : "The applicant failed to prove the truthfulness of the specific allegations that police officers accepted bribes and retained seized drugs, as required by domestic law, and the mere existence of a pending criminal investigation against some officers did not establish the truth of these factual claims for the purposes of the civil action.",
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "P2",
+      "relation" : "attack"
+    }, {
+      "from" : "D2",
+      "to" : "V",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "D3",
+    "side" : "government",
+    "text" : "The sanction was modest and proportionate, consisting of a rectification and a small compensation amount of 5,000 roubles (approx. EUR 200) per plaintiff, without any criminal liability or excessive financial burden that would unduly restrict freedom of expression.",
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "P3",
+      "relation" : "attack"
+    }, {
+      "from" : "D3",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "P4",
+    "side" : "applicant",
+    "text" : "The interference was not foreseeable because the domestic courts applied the law to impose civil liability for general criticisms of a police unit, disregarding the expert linguistic analysis which confirmed that the publication did not refer to specific individuals, thereby failing to provide the clarity and predictability required by Article 10 § 2.",
+    "edges" : [ {
+      "from" : "P4",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "P4",
+      "to" : "D1",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "P5",
+    "side" : "applicant",
+    "text" : "The domestic courts' reasoning was flawed because they refused to consider that the negative appraisal of the anti-narcotics unit's performance by the regional police department following the publication served as relevant factual context, thereby ignoring the objective basis for the article's general allegations.",
+    "edges" : [ {
+      "from" : "P5",
+      "to" : "P2",
+      "relation" : "support"
+    }, {
+      "from" : "P5",
+      "to" : "D2",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "P6",
+    "side" : "applicant",
+    "text" : "The applicant's role as an editor-in-chief reporting on the activities of state authorities, specifically the anti-narcotics unit, must be afforded a high level of protection, and the courts' failure to distinguish between the quoted statements of a third party and the author's own speech further demonstrates a lack of proportionality.",
+    "edges" : [ {
+      "from" : "P6",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "P6",
+      "to" : "D3",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "D4",
+    "side" : "government",
+    "text" : "The applicant failed to discharge the burden of proving the truth of specific factual allegations, such as officers accepting bribes and retaining seized drugs, despite the availability of evidence and the absence of any criminal conviction.",
+    "edges" : [ {
+      "from" : "D4",
+      "to" : "D2",
+      "relation" : "support"
+    }, {
+      "from" : "D4",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "D5",
+    "side" : "government",
+    "text" : "The civil action was brought by the officers individually to protect their personal rights, and the domestic courts correctly held that liability attaches to the dissemination of defamatory statements about identifiable members of the unit, irrespective of whether they were named individually in the text.",
+    "edges" : [ {
+      "from" : "D5",
+      "to" : "P3",
+      "relation" : "attack"
+    }, {
+      "from" : "D5",
+      "to" : "P4",
+      "relation" : "attack"
+    }, {
+      "from" : "D5",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "D6",
+    "side" : "government",
+    "text" : "The applicant's assertion of press privilege does not excuse the publication of unsubstantiated accusations of criminal conduct, as the right to freedom of expression does not include the right to spread false information that damages the reputation of individuals who have not been adjudicated as guilty.",
+    "edges" : [ {
+      "from" : "D6",
+      "to" : "P1",
+      "relation" : "attack"
+    }, {
+      "from" : "D6",
+      "to" : "P6",
+      "relation" : "attack"
+    }, {
+      "from" : "D6",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "P3",
+    "side" : "applicant",
+    "text" : "The interference was disproportionate because the applicant was held liable for a collective criticism of a police unit without individual identification, and the courts disregarded the expert linguistic analysis and the context of the pending criminal proceedings, thereby chilling the press's ability to report on police misconduct.",
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "D2",
+      "relation" : "attack"
+    }, {
+      "from" : "P3",
+      "to" : "D4",
+      "relation" : "attack"
+    } ],
+    "reuse" : true,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "D7",
+    "side" : "government",
+    "text" : "The applicant, acting as a professional journalist, had a duty to verify the accuracy of the specific factual allegations that police officers retained seized drugs for personal use and accepted bribes before publication; the domestic courts correctly found that these were not mere value judgments but concrete assertions of fact for which the applicant failed to provide sufficient proof, such as a final court conviction or other reliable documentary evidence.",
+    "edges" : [ {
+      "from" : "D7",
+      "to" : "V",
+      "relation" : "attack"
+    }, {
+      "from" : "D7",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "D8",
+    "side" : "government",
+    "text" : "The applicant could have pursued less restrictive means to convey the same public interest message, such as reporting on the pending criminal investigation against the named officers without making sweeping, unproven assertions about the conduct of the entire unit; the domestic courts did not overreach by requiring proof of the specific factual claims attributed to the officers.",
+    "edges" : [ {
+      "from" : "D8",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "D9",
+    "side" : "government",
+    "text" : "The applicant’s reliance on the linguistic expert’s report is misplaced, as the expert concluded that the publication did not refer to specific individuals, which contradicts the applicant’s own argument that the criticism was directed at a collective unit; the domestic courts were entitled to interpret the statements as capable of being understood as referring to the individual officers who were members of that unit, given the context of the pending criminal proceedings.",
+    "edges" : [ {
+      "from" : "D9",
+      "to" : "V",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  } ],
+  "timeline" : [ {
+    "round" : 1,
+    "arguments" : 6,
+    "violationStrength" : 0.6802000000000001,
+    "noViolationStrength" : 0.825,
+    "leading" : "no_violation"
+  }, {
+    "round" : 2,
+    "arguments" : 12,
+    "violationStrength" : 0.6285993483757812,
+    "noViolationStrength" : 0.97982455625,
+    "leading" : "no_violation"
+  }, {
+    "round" : 3,
+    "arguments" : 15,
+    "violationStrength" : 0.6863348304534982,
+    "noViolationStrength" : 0.9645767628815001,
+    "leading" : "no_violation"
+  } ],
+  "assessment" : [ {
+    "argument" : {
+      "id" : "P1",
+      "side" : "applicant",
+      "text" : "The article concerned a matter of significant public interest, specifically the alleged involvement of police officers in the drug trade and the effectiveness of law enforcement in the Oryol Region, which falls within the core of Article 10 protection as political speech and watchdog journalism."
+    },
+    "category" : "PUBLIC_INTEREST",
+    "strength" : 0.9,
+    "rationale" : "Core public interest in police misconduct and drug trade effectiveness.",
+    "duplicateOf" : null,
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P2",
+      "side" : "applicant",
+      "text" : "The domestic courts failed to distinguish between statements of fact and value judgments, and incorrectly required the applicant to prove the truth of opinions and general criticisms of a police unit, rather than assessing whether those opinions were based on a sufficient factual basis provided by the ongoing criminal investigation."
+    },
+    "category" : "TRUTH_AND_VERIFICATION",
+    "strength" : 0.85,
+    "rationale" : "Failure to distinguish fact from opinion is a key procedural flaw.",
+    "duplicateOf" : null,
+    "factor" : "fact_or_opinion",
+    "secondFactor" : "domestic_reasoning",
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P3",
+      "side" : "applicant",
+      "text" : "The interference was disproportionate because the applicant was held liable for a collective criticism of a police unit without individual identification, and the courts disregarded the expert linguistic analysis and the context of the pending criminal proceedings, thereby chilling the press's ability to report on police misconduct."
+    },
+    "category" : "STATUS_OF_PERSON",
+    "strength" : 0.8,
+    "rationale" : "Liability for collective criticism without individual identification is disproportionate.",
+    "duplicateOf" : null,
+    "factor" : "target_status",
+    "secondFactor" : "procedural_fairness",
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D1",
+      "side" : "government",
+      "text" : "The interference was prescribed by law and pursued the legitimate aim of protecting the reputation and rights of others, as the applicants were not convicted of any crime and the domestic law required the correction of information damaging their honour and professional reputation."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.3,
+    "rationale" : "Prescribed by law and legitimate aim are standard but weak alone.",
+    "duplicateOf" : null,
+    "factor" : "legal_basis",
+    "secondFactor" : "legitimate_aim",
+    "concession" : true
+  }, {
+    "argument" : {
+      "id" : "D2",
+      "side" : "government",
+      "text" : "The applicant failed to prove the truthfulness of the specific allegations that police officers accepted bribes and retained seized drugs, as required by domestic law, and the mere existence of a pending criminal investigation against some officers did not establish the truth of these factual claims for the purposes of the civil action."
+    },
+    "category" : "TRUTH_AND_VERIFICATION",
+    "strength" : 0.6,
+    "rationale" : "Truth of specific factual allegations is a valid defense for the state.",
+    "duplicateOf" : null,
+    "factor" : "fact_or_opinion",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D3",
+      "side" : "government",
+      "text" : "The sanction was modest and proportionate, consisting of a rectification and a small compensation amount of 5,000 roubles (approx. EUR 200) per plaintiff, without any criminal liability or excessive financial burden that would unduly restrict freedom of expression."
+    },
+    "category" : "SEVERITY_OF_SANCTION",
+    "strength" : 0.5,
+    "rationale" : "Modest sanction is a relevant factor in proportionality assessment.",
+    "duplicateOf" : null,
+    "factor" : "sanction",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P4",
+      "side" : "applicant",
+      "text" : "The interference was not foreseeable because the domestic courts applied the law to impose civil liability for general criticisms of a police unit, disregarding the expert linguistic analysis which confirmed that the publication did not refer to specific individuals, thereby failing to provide the clarity and predictability required by Article 10 § 2."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.2,
+    "rationale" : "The argument is weak because the domestic law was clear; the issue was the substantive balancing of interests, not the foreseeability of the legal basis.",
+    "duplicateOf" : null,
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P5",
+      "side" : "applicant",
+      "text" : "The domestic courts' reasoning was flawed because they refused to consider that the negative appraisal of the anti-narcotics unit's performance by the regional police department following the publication served as relevant factual context, thereby ignoring the objective basis for the article's general allegations."
+    },
+    "category" : "TRUTH_AND_VERIFICATION",
+    "strength" : 0.55,
+    "rationale" : "Relevant to the factual basis of the opinion, but the Court often requires stronger proof than internal administrative appraisals for specific allegations of criminal conduct.",
+    "duplicateOf" : null,
+    "factor" : "fact_or_opinion",
+    "secondFactor" : "domestic_reasoning",
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P6",
+      "side" : "applicant",
+      "text" : "The applicant's role as an editor-in-chief reporting on the activities of state authorities, specifically the anti-narcotics unit, must be afforded a high level of protection, and the courts' failure to distinguish between the quoted statements of a third party and the author's own speech further demonstrates a lack of proportionality."
+    },
+    "category" : "OTHER",
+    "strength" : 0.75,
+    "rationale" : "Strong argument highlighting the specific procedural failure to distinguish between the author's speech and third-party quotes, which is a key aspect of proportionality in press cases.",
+    "duplicateOf" : null,
+    "factor" : "speaker_role",
+    "secondFactor" : "domestic_reasoning",
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D4",
+      "side" : "government",
+      "text" : "The applicant failed to discharge the burden of proving the truth of specific factual allegations, such as officers accepting bribes and retaining seized drugs, despite the availability of evidence and the absence of any criminal conviction."
+    },
+    "category" : "TRUTH_AND_VERIFICATION",
+    "strength" : 0.8,
+    "rationale" : "Strong argument relying on the presumption of innocence and the specific requirement to prove the truth of factual allegations of criminal conduct, which the applicant failed to do.",
+    "duplicateOf" : null,
+    "factor" : "fact_or_opinion",
+    "secondFactor" : "procedural_fairness",
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D5",
+      "side" : "government",
+      "text" : "The civil action was brought by the officers individually to protect their personal rights, and the domestic courts correctly held that liability attaches to the dissemination of defamatory statements about identifiable members of the unit, irrespective of whether they were named individually in the text."
+    },
+    "category" : "STATUS_OF_PERSON",
+    "strength" : 0.3,
+    "rationale" : "Weak argument because the expert analysis and the text itself clearly indicated the criticism was directed at the unit as a whole, not identifiable individuals, making the 'identifiable' claim factually contestable.",
+    "duplicateOf" : null,
+    "factor" : "target_status",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D6",
+      "side" : "government",
+      "text" : "The applicant's assertion of press privilege does not excuse the publication of unsubstantiated accusations of criminal conduct, as the right to freedom of expression does not include the right to spread false information that damages the reputation of individuals who have not been adjudicated as guilty."
+    },
+    "category" : "OTHER",
+    "strength" : 0.45,
+    "rationale" : "General argument that is largely subsumed by D4; the specific failure to prove truth is the stronger legal point, making this a weaker, more abstract rebuttal.",
+    "duplicateOf" : null,
+    "factor" : "competing_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D7",
+      "side" : "government",
+      "text" : "The applicant, acting as a professional journalist, had a duty to verify the accuracy of the specific factual allegations that police officers retained seized drugs for personal use and accepted bribes before publication; the domestic courts correctly found that these were not mere value judgments but concrete assertions of fact for which the applicant failed to provide sufficient proof, such as a final court conviction or other reliable documentary evidence."
+    },
+    "category" : "TRUTH_AND_VERIFICATION",
+    "strength" : 0.2,
+    "rationale" : "Mischaracterizes the article's general criticism of a unit as specific factual allegations requiring proof of truth.",
+    "duplicateOf" : null,
+    "factor" : "fact_or_opinion",
+    "secondFactor" : "good_faith",
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D8",
+      "side" : "government",
+      "text" : "The applicant could have pursued less restrictive means to convey the same public interest message, such as reporting on the pending criminal investigation against the named officers without making sweeping, unproven assertions about the conduct of the entire unit; the domestic courts did not overreach by requiring proof of the specific factual claims attributed to the officers."
+    },
+    "category" : "SEVERITY_OF_SANCTION",
+    "strength" : 0.15,
+    "rationale" : "The suggestion of alternative phrasing is weak given the article already avoided naming individuals and reported on public proceedings.",
+    "duplicateOf" : null,
+    "factor" : "alternatives",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D9",
+      "side" : "government",
+      "text" : "The applicant’s reliance on the linguistic expert’s report is misplaced, as the expert concluded that the publication did not refer to specific individuals, which contradicts the applicant’s own argument that the criticism was directed at a collective unit; the domestic courts were entitled to interpret the statements as capable of being understood as referring to the individual officers who were members of that unit, given the context of the pending criminal proceedings."
+    },
+    "category" : "STATUS_OF_PERSON",
+    "strength" : 0.1,
+    "rationale" : "The argument is internally contradictory and ignores the expert's finding that no specific individuals were targeted.",
+    "duplicateOf" : null,
+    "factor" : "target_status",
+    "secondFactor" : "domestic_reasoning",
+    "concession" : false
+  } ],
+  "pruned" : { },
+  "violationStrength" : 0.6863348304534982,
+  "noViolationStrength" : 0.9645767628815001,
+  "strengths" : {
+    "V" : 0.6863348304534982,
+    "NV" : 0.9645767628815001,
+    "P1" : 0.495,
+    "P2" : 0.86449375,
+    "P3" : 0.3955,
+    "D1" : 0.258,
+    "D2" : 0.453375,
+    "D3" : 0.29375,
+    "P4" : 0.14,
+    "P5" : 0.55,
+    "P6" : 0.4125,
+    "D4" : 0.48360000000000003,
+    "D5" : 0.3,
+    "D6" : 0.45,
+    "D7" : 0.2,
+    "D8" : 0.15,
+    "D9" : 0.1
+  },
+  "predicted" : "no_violation",
+  "actual" : null,
+  "semantics" : "DF-QuAD",
+  "alternatives" : {
+    "df-quad" : {
+      "name" : "DF-QuAD",
+      "violationStrength" : 0.6863348304534982,
+      "noViolationStrength" : 0.9645767628815001,
+      "leading" : "no_violation"
+    },
+    "quad" : {
+      "name" : "QuAD",
+      "violationStrength" : 0.5818689023517266,
+      "noViolationStrength" : 0.9645767628815,
+      "leading" : "no_violation"
+    },
+    "euler" : {
+      "name" : "Euler-based",
+      "violationStrength" : 0.8957921950105477,
+      "noViolationStrength" : 0.8953817077792915,
+      "leading" : "violation"
+    }
+  },
+  "comparison" : {
+    "actual" : null,
+    "simulated" : {
+      "predicted" : "no_violation",
+      "violationStrength" : 0.6863348304534982,
+      "noViolationStrength" : 0.9645767628815001,
+      "margin" : -0.2782419324280019,
+      "arguments" : {
+        "applicant" : 6,
+        "government" : 9
+      },
+      "attacks" : 14,
+      "supports" : 14,
+      "maxDepth" : 2,
+      "multiTarget" : 10,
+      "baseScoreByCategory" : {
+        "applicant" : {
+          "lawfulness_and_aim" : 0.2,
+          "other" : 0.75,
+          "public_interest" : 0.9,
+          "status_of_person" : 0.8,
+          "truth_and_verification" : 1.4
+        },
+        "government" : {
+          "lawfulness_and_aim" : 0.3,
+          "other" : 0.45,
+          "severity_of_sanction" : 0.65,
+          "status_of_person" : 0.4,
+          "truth_and_verification" : 1.5999999999999999
+        }
+      }
+    },
+    "recorded" : {
+      "predicted" : "violation",
+      "violationStrength" : 0.975625,
+      "noViolationStrength" : 0.10918750000000005,
+      "margin" : 0.8664375,
+      "arguments" : {
+        "applicant" : 4,
+        "government" : 3
+      },
+      "attacks" : 5,
+      "supports" : 4,
+      "maxDepth" : 2,
+      "multiTarget" : 2,
+      "baseScoreByCategory" : {
+        "applicant" : {
+          "other" : 1.6,
+          "status_of_person" : 0.75,
+          "truth_and_verification" : 0.85
+        },
+        "government" : {
+          "lawfulness_and_aim" : 0.35,
+          "other" : 0.25,
+          "truth_and_verification" : 0.3
+        }
+      }
+    },
+    "simulatedMatchesActual" : false,
+    "simulatedMatchesRecorded" : false,
+    "leaderChangedInRounds" : [ ],
+    "settledFromRound" : 1
+  },
+  "graph" : {
+    "caseId" : "001-89064",
+    "title" : "Godlevskiy v. Russia",
+    "decisions" : [ {
+      "id" : "V",
+      "text" : "There has been a violation of Article 10 of the Convention.",
+      "outcome" : "violation",
+      "strength" : 0.6863348304534982
+    }, {
+      "id" : "NV",
+      "text" : "There has been no violation of Article 10 of the Convention.",
+      "outcome" : "no_violation",
+      "strength" : 0.9645767628815001
+    } ],
+    "actualOutcome" : null,
+    "predictedOutcome" : "no_violation",
+    "violationStrength" : 0.6863348304534982,
+    "noViolationStrength" : 0.9645767628815001,
+    "arguments" : [ {
+      "id" : "P1",
+      "side" : "applicant",
+      "text" : "The article concerned a matter of significant public interest, specifically the alleged involvement of police officers in the drug trade and the effectiveness of law enforcement in the Oryol Region, which falls within the core of Article 10 protection as political speech and watchdog journalism.",
+      "category" : "public_interest",
+      "strength" : 0.9,
+      "baseScore" : 0.9,
+      "finalStrength" : 0.495,
+      "edges" : [ {
+        "from" : "P1",
+        "to" : "V",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "Core public interest in police misconduct and drug trade effectiveness.",
+      "factor" : "public_interest",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "P2",
+      "side" : "applicant",
+      "text" : "The domestic courts failed to distinguish between statements of fact and value judgments, and incorrectly required the applicant to prove the truth of opinions and general criticisms of a police unit, rather than assessing whether those opinions were based on a sufficient factual basis provided by the ongoing criminal investigation.",
+      "category" : "truth_and_verification",
+      "strength" : 0.85,
+      "baseScore" : 0.85,
+      "finalStrength" : 0.86449375,
+      "edges" : [ {
+        "from" : "P2",
+        "to" : "V",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "Failure to distinguish fact from opinion is a key procedural flaw.",
+      "factor" : "fact_or_opinion",
+      "secondFactor" : "domestic_reasoning",
+      "concession" : false
+    }, {
+      "id" : "P3",
+      "side" : "applicant",
+      "text" : "The interference was disproportionate because the applicant was held liable for a collective criticism of a police unit without individual identification, and the courts disregarded the expert linguistic analysis and the context of the pending criminal proceedings, thereby chilling the press's ability to report on police misconduct.",
+      "category" : "status_of_person",
+      "strength" : 0.8,
+      "baseScore" : 0.8,
+      "finalStrength" : 0.3955,
+      "edges" : [ {
+        "from" : "P3",
+        "to" : "V",
+        "relation" : "support"
+      }, {
+        "from" : "P3",
+        "to" : "D2",
+        "relation" : "attack"
+      }, {
+        "from" : "P3",
+        "to" : "D4",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "Liability for collective criticism without individual identification is disproportionate.",
+      "factor" : "target_status",
+      "secondFactor" : "procedural_fairness",
+      "concession" : false
+    }, {
+      "id" : "D1",
+      "side" : "government",
+      "text" : "The interference was prescribed by law and pursued the legitimate aim of protecting the reputation and rights of others, as the applicants were not convicted of any crime and the domestic law required the correction of information damaging their honour and professional reputation.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.3,
+      "baseScore" : 0.3,
+      "finalStrength" : 0.258,
+      "edges" : [ {
+        "from" : "D1",
+        "to" : "NV",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "Prescribed by law and legitimate aim are standard but weak alone.",
+      "factor" : "legal_basis",
+      "secondFactor" : "legitimate_aim",
+      "concession" : true
+    }, {
+      "id" : "D2",
+      "side" : "government",
+      "text" : "The applicant failed to prove the truthfulness of the specific allegations that police officers accepted bribes and retained seized drugs, as required by domestic law, and the mere existence of a pending criminal investigation against some officers did not establish the truth of these factual claims for the purposes of the civil action.",
+      "category" : "truth_and_verification",
+      "strength" : 0.6,
+      "baseScore" : 0.6,
+      "finalStrength" : 0.453375,
+      "edges" : [ {
+        "from" : "D2",
+        "to" : "P2",
+        "relation" : "attack"
+      }, {
+        "from" : "D2",
+        "to" : "V",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "Truth of specific factual allegations is a valid defense for the state.",
+      "factor" : "fact_or_opinion",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "D3",
+      "side" : "government",
+      "text" : "The sanction was modest and proportionate, consisting of a rectification and a small compensation amount of 5,000 roubles (approx. EUR 200) per plaintiff, without any criminal liability or excessive financial burden that would unduly restrict freedom of expression.",
+      "category" : "severity_of_sanction",
+      "strength" : 0.5,
+      "baseScore" : 0.5,
+      "finalStrength" : 0.29375,
+      "edges" : [ {
+        "from" : "D3",
+        "to" : "P3",
+        "relation" : "attack"
+      }, {
+        "from" : "D3",
+        "to" : "NV",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "Modest sanction is a relevant factor in proportionality assessment.",
+      "factor" : "sanction",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "P4",
+      "side" : "applicant",
+      "text" : "The interference was not foreseeable because the domestic courts applied the law to impose civil liability for general criticisms of a police unit, disregarding the expert linguistic analysis which confirmed that the publication did not refer to specific individuals, thereby failing to provide the clarity and predictability required by Article 10 § 2.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.2,
+      "baseScore" : 0.2,
+      "finalStrength" : 0.14,
+      "edges" : [ {
+        "from" : "P4",
+        "to" : "V",
+        "relation" : "support"
+      }, {
+        "from" : "P4",
+        "to" : "D1",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "The argument is weak because the domestic law was clear; the issue was the substantive balancing of interests, not the foreseeability of the legal basis.",
+      "factor" : "legal_basis",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "P5",
+      "side" : "applicant",
+      "text" : "The domestic courts' reasoning was flawed because they refused to consider that the negative appraisal of the anti-narcotics unit's performance by the regional police department following the publication served as relevant factual context, thereby ignoring the objective basis for the article's general allegations.",
+      "category" : "truth_and_verification",
+      "strength" : 0.55,
+      "baseScore" : 0.55,
+      "finalStrength" : 0.55,
+      "edges" : [ {
+        "from" : "P5",
+        "to" : "P2",
+        "relation" : "support"
+      }, {
+        "from" : "P5",
+        "to" : "D2",
+        "relation" : "attack"
+      } ],
+      "depth" : 2,
+      "rationale" : "Relevant to the factual basis of the opinion, but the Court often requires stronger proof than internal administrative appraisals for specific allegations of criminal conduct.",
+      "factor" : "fact_or_opinion",
+      "secondFactor" : "domestic_reasoning",
+      "concession" : false
+    }, {
+      "id" : "P6",
+      "side" : "applicant",
+      "text" : "The applicant's role as an editor-in-chief reporting on the activities of state authorities, specifically the anti-narcotics unit, must be afforded a high level of protection, and the courts' failure to distinguish between the quoted statements of a third party and the author's own speech further demonstrates a lack of proportionality.",
+      "category" : "other",
+      "strength" : 0.75,
+      "baseScore" : 0.75,
+      "finalStrength" : 0.4125,
+      "edges" : [ {
+        "from" : "P6",
+        "to" : "V",
+        "relation" : "support"
+      }, {
+        "from" : "P6",
+        "to" : "D3",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "Strong argument highlighting the specific procedural failure to distinguish between the author's speech and third-party quotes, which is a key aspect of proportionality in press cases.",
+      "factor" : "speaker_role",
+      "secondFactor" : "domestic_reasoning",
+      "concession" : false
+    }, {
+      "id" : "D4",
+      "side" : "government",
+      "text" : "The applicant failed to discharge the burden of proving the truth of specific factual allegations, such as officers accepting bribes and retaining seized drugs, despite the availability of evidence and the absence of any criminal conviction.",
+      "category" : "truth_and_verification",
+      "strength" : 0.8,
+      "baseScore" : 0.8,
+      "finalStrength" : 0.48360000000000003,
+      "edges" : [ {
+        "from" : "D4",
+        "to" : "D2",
+        "relation" : "support"
+      }, {
+        "from" : "D4",
+        "to" : "NV",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "Strong argument relying on the presumption of innocence and the specific requirement to prove the truth of factual allegations of criminal conduct, which the applicant failed to do.",
+      "factor" : "fact_or_opinion",
+      "secondFactor" : "procedural_fairness",
+      "concession" : false
+    }, {
+      "id" : "D5",
+      "side" : "government",
+      "text" : "The civil action was brought by the officers individually to protect their personal rights, and the domestic courts correctly held that liability attaches to the dissemination of defamatory statements about identifiable members of the unit, irrespective of whether they were named individually in the text.",
+      "category" : "status_of_person",
+      "strength" : 0.3,
+      "baseScore" : 0.3,
+      "finalStrength" : 0.3,
+      "edges" : [ {
+        "from" : "D5",
+        "to" : "P3",
+        "relation" : "attack"
+      }, {
+        "from" : "D5",
+        "to" : "P4",
+        "relation" : "attack"
+      }, {
+        "from" : "D5",
+        "to" : "NV",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "Weak argument because the expert analysis and the text itself clearly indicated the criticism was directed at the unit as a whole, not identifiable individuals, making the 'identifiable' claim factually contestable.",
+      "factor" : "target_status",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "D6",
+      "side" : "government",
+      "text" : "The applicant's assertion of press privilege does not excuse the publication of unsubstantiated accusations of criminal conduct, as the right to freedom of expression does not include the right to spread false information that damages the reputation of individuals who have not been adjudicated as guilty.",
+      "category" : "other",
+      "strength" : 0.45,
+      "baseScore" : 0.45,
+      "finalStrength" : 0.45,
+      "edges" : [ {
+        "from" : "D6",
+        "to" : "P1",
+        "relation" : "attack"
+      }, {
+        "from" : "D6",
+        "to" : "P6",
+        "relation" : "attack"
+      }, {
+        "from" : "D6",
+        "to" : "NV",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "General argument that is largely subsumed by D4; the specific failure to prove truth is the stronger legal point, making this a weaker, more abstract rebuttal.",
+      "factor" : "competing_interest",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "D7",
+      "side" : "government",
+      "text" : "The applicant, acting as a professional journalist, had a duty to verify the accuracy of the specific factual allegations that police officers retained seized drugs for personal use and accepted bribes before publication; the domestic courts correctly found that these were not mere value judgments but concrete assertions of fact for which the applicant failed to provide sufficient proof, such as a final court conviction or other reliable documentary evidence.",
+      "category" : "truth_and_verification",
+      "strength" : 0.2,
+      "baseScore" : 0.2,
+      "finalStrength" : 0.2,
+      "edges" : [ {
+        "from" : "D7",
+        "to" : "V",
+        "relation" : "attack"
+      }, {
+        "from" : "D7",
+        "to" : "NV",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "Mischaracterizes the article's general criticism of a unit as specific factual allegations requiring proof of truth.",
+      "factor" : "fact_or_opinion",
+      "secondFactor" : "good_faith",
+      "concession" : false
+    }, {
+      "id" : "D8",
+      "side" : "government",
+      "text" : "The applicant could have pursued less restrictive means to convey the same public interest message, such as reporting on the pending criminal investigation against the named officers without making sweeping, unproven assertions about the conduct of the entire unit; the domestic courts did not overreach by requiring proof of the specific factual claims attributed to the officers.",
+      "category" : "severity_of_sanction",
+      "strength" : 0.15,
+      "baseScore" : 0.15,
+      "finalStrength" : 0.15,
+      "edges" : [ {
+        "from" : "D8",
+        "to" : "NV",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "The suggestion of alternative phrasing is weak given the article already avoided naming individuals and reported on public proceedings.",
+      "factor" : "alternatives",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "D9",
+      "side" : "government",
+      "text" : "The applicant’s reliance on the linguistic expert’s report is misplaced, as the expert concluded that the publication did not refer to specific individuals, which contradicts the applicant’s own argument that the criticism was directed at a collective unit; the domestic courts were entitled to interpret the statements as capable of being understood as referring to the individual officers who were members of that unit, given the context of the pending criminal proceedings.",
+      "category" : "status_of_person",
+      "strength" : 0.1,
+      "baseScore" : 0.1,
+      "finalStrength" : 0.1,
+      "edges" : [ {
+        "from" : "D9",
+        "to" : "V",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "The argument is internally contradictory and ignores the expert's finding that no specific individuals were targeted.",
+      "factor" : "target_status",
+      "secondFactor" : "domestic_reasoning",
+      "concession" : false
+    } ],
+    "pruned" : [ ]
+  }
+}

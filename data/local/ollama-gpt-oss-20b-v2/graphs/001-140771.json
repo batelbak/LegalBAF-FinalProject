@@ -1,0 +1,129 @@
+{
+  "caseId" : "001-140771",
+  "title" : "Tešić v. Serbia",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.79375
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.9985
+  } ],
+  "actualOutcome" : null,
+  "predictedOutcome" : "no_violation",
+  "violationStrength" : 0.79375,
+  "noViolationStrength" : 0.9985,
+  "arguments" : [ {
+    "id" : "A1",
+    "side" : "applicant",
+    "text" : "The applicant reaffirmed her complaint. She added that the newspaper article was the journalist's responsibility and that she had provided Ms SN with the relevant information but had never seen the piece before its publication. In any event, the fact remained that Mr NB had failed to adequately represent the applicant throughout the proceedings in question.",
+    "category" : "truth_and_verification",
+    "strength" : 0.25,
+    "baseScore" : 0.25,
+    "finalStrength" : 0.25,
+    "edges" : [ {
+      "from" : "A1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Lacks credible evidence for claim of lawyer’s misconduct",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G1",
+    "side" : "government",
+    "text" : "The Government admitted that the applicant's freedom of expression had been restricted. This restriction, however, had been in accordance with the applicable domestic law and had pursued the legitimate aim of protecting the reputation of others. The competent civil courts had also properly assessed the facts and adequately applied the relevant domestic legislation.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "finalStrength" : 0.85,
+    "edges" : [ {
+      "from" : "G1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Restriction follows domestic law and protects reputation",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A2",
+    "side" : "applicant",
+    "text" : "The civil judgments rendered against the applicant amounted therefore to, at best, a disproportionate interference with her freedom of expression, particularly bearing in mind the pension-related deductions imposed in the course of the enforcement proceedings and considering her dire financial and medical situation.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.45,
+    "baseScore" : 0.45,
+    "finalStrength" : 0.45,
+    "edges" : [ {
+      "from" : "A2",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Financial hardship but law permits enforcement of civil judgment",
+    "factor" : "sanction",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G2",
+    "side" : "government",
+    "text" : "The applicant's allegation to the effect that her lawyer, Mr NB, had deliberately failed to represent her properly in a pending civil case, had been a statement of fact in support of which no credible evidence had ever been offered. This statement had likewise not been given in any constructive social context, but merely as an expression of the applicant's personal dissatisfaction.",
+    "category" : "truth_and_verification",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.8,
+    "edges" : [ {
+      "from" : "G2",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "No credible evidence supports alleged lawyer misconduct",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G3",
+    "side" : "government",
+    "text" : "Further, Mr NB, being a practising lawyer, could not have remained passive in the face of such serious allegations undermining his very livelihood. Finally, the Government argued that neither the sum which had been awarded to Mr NB by the civil courts, consistent with damages awarded in other similar cases, nor the manner of its subsequent enforcement could be deemed disproportionate.",
+    "category" : "other",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.8,
+    "edges" : [ {
+      "from" : "G3",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Damages consistent with similar cases, not disproportionate",
+    "factor" : "competing_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G4",
+    "side" : "government",
+    "text" : "While, admittedly, the applicant's pension had been low this could not have absolved her from paying for the profound damage caused to Mr NB. In any event, approximately one third of the total principal sum due to be paid by the applicant consisted of the costs incurred by Mr NB in the course of the civil and enforcement proceedings.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "finalStrength" : 0.5,
+    "edges" : [ {
+      "from" : "G4",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Costs represent legitimate interest, not excessive",
+    "factor" : "sanction",
+    "secondFactor" : null,
+    "concession" : false
+  } ],
+  "pruned" : [ ]
+}

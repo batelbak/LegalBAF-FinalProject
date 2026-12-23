@@ -1,0 +1,315 @@
+{
+  "caseId" : "001-210039",
+  "title" : "Dareskizb Ltd v. Armenia",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.48899633573038237
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.5586333123812335
+  } ],
+  "actualOutcome" : null,
+  "predictedOutcome" : "no_violation",
+  "violationStrength" : 0.48899633573038237,
+  "noViolationStrength" : 0.5586333123812335,
+  "arguments" : [ {
+    "id" : "P1",
+    "side" : "applicant",
+    "text" : "The domestic courts failed to consider whether the articles concerned a debate of decisive public interest regarding alleged high-level corruption involving senior state officials — specifically MPs, the Speaker of Parliament, and the head of the Revenue Committee — and whether publishing information about such allegations served the public's right to know. The courts treated the matter purely as a private honour dispute without weighing the public-interest dimension that Article 10 demands.",
+    "category" : "public_interest",
+    "strength" : 0.82,
+    "baseScore" : 0.82,
+    "finalStrength" : 0.6986990399999999,
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Domestic courts treated the case purely as private honour dispute, ignoring public-interest dimension central to Article 10 press analysis.",
+    "factor" : "public_interest",
+    "secondFactor" : "domestic_reasoning",
+    "concession" : false
+  }, {
+    "id" : "P2",
+    "side" : "applicant",
+    "text" : "The sanction imposed was severely disproportionate: the applicant company was ordered to pay each of three plaintiffs AMD 2,000,000 — the maximum statutory amount, described by the court as 2,000 times the minimum wage — amounting to over three times the company's monthly income. Such a heavy financial burden on a newspaper exercising its press function carries an obvious chilling effect on the media's willingness to publish investigations into official misconduct.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "finalStrength" : 0.8783633992,
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Maximum statutory damages exceeding three times monthly income of a newspaper creates clear chilling effect on press freedom.",
+    "factor" : "sanction",
+    "secondFactor" : "reach_and_impact",
+    "concession" : false
+  }, {
+    "id" : "P3",
+    "side" : "applicant",
+    "text" : "The domestic courts' reasoning on veracity was fundamentally flawed: they placed the entire burden of proof on the applicant company under domestic law and found defamation solely because the company could not produce documentary evidence that the Russian authorities had actually compiled the list. Yet the editor-in-chief had a good-faith factual basis for publication — he had received the information from a named, identifiable source (Mr S.K., president of a Moscow-based Armenian organisation with an established anti-corruption role), and the three MPs who complained had themselves publicly engaged in political life, thereby opening themselves to closer scrutiny under Convention standards.",
+    "category" : "truth_and_verification",
+    "strength" : 0.62,
+    "baseScore" : 0.62,
+    "finalStrength" : 0.027128255000000046,
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Courts demanded documentary proof of state secret information; publisher had named source and acted in good faith per responsible journalism standards.",
+    "factor" : "good_faith",
+    "secondFactor" : "target_status",
+    "concession" : false
+  }, {
+    "id" : "D1",
+    "side" : "government",
+    "text" : "The domestic courts applied a clear and foreseeable legal framework: under Article 1087.1 of the Civil Code, defamatory statements had to satisfy three established criteria (tarnishing honour, not corresponding to reality, and being made publicly), and the burden of proof lay on the publisher. The courts followed this framework rigorously, and the applicant company cannot claim that a law which placed the burden on the speaker was itself arbitrary or unforeseeable.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "finalStrength" : 0.3,
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "V",
+      "relation" : "attack"
+    }, {
+      "from" : "D1",
+      "to" : "P3",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Foreseeability of law is not the decisive issue; the question is whether the application of the burden-of-proof rule was proportionate under Article 10.",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D2",
+    "side" : "government",
+    "text" : "The applicant company published extremely serious criminal allegations — implicating the President's brother, sitting MPs, the Speaker of Parliament, and the head of the Revenue Committee in drug trafficking, human trafficking and money laundering — yet it conducted no independent verification beyond a single unofficial conversation with Mr S.K. The Russian General Prosecutor's Office formally confirmed that no such list existed. A responsible journalist publishing allegations of this gravity would have sought at minimum a response from the named individuals or confirmation from official Russian sources before going to press.",
+    "category" : "truth_and_verification",
+    "strength" : 0.78,
+    "baseScore" : 0.78,
+    "finalStrength" : 0.7499699999999999,
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "NV",
+      "relation" : "support"
+    }, {
+      "from" : "D2",
+      "to" : "P3",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Gravest counterargument: extremely serious criminal allegations published on single unofficial source with no verification despite official denial.",
+    "factor" : "good_faith",
+    "secondFactor" : "fact_or_opinion",
+    "concession" : false
+  }, {
+    "id" : "D3",
+    "side" : "government",
+    "text" : "While the articles touched on matters of public interest, the three applicant MPs were not senior decision-makers in the way a head of state or government would be; they were individual legislators whose reputational interests in protecting their good name are fully protected by Article 10 read together with Article 8. The domestic courts correctly noted that elected officials are expected to maintain impeccable standing, and the interference merely enforced that established standard rather than suppressing legitimate investigative journalism.",
+    "category" : "status_of_person",
+    "strength" : 0.22,
+    "baseScore" : 0.22,
+    "finalStrength" : 0.147928,
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "NV",
+      "relation" : "support"
+    }, {
+      "from" : "D3",
+      "to" : "P1",
+      "relation" : "attack"
+    }, {
+      "from" : "D3",
+      "to" : "V",
+      "relation" : "attack"
+    }, {
+      "from" : "D3",
+      "to" : "P4",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Misapplies Convention standards: politicians must tolerate wider criticism, not be held to 'impeccable standing'; reverses target_status principle.",
+    "factor" : "target_status",
+    "secondFactor" : "competing_interest",
+    "concession" : false
+  }, {
+    "id" : "P4",
+    "side" : "applicant",
+    "text" : "The domestic courts applied the statutory maximum damages award — AMD 2,000,000 per plaintiff — without providing any reasoned justification for selecting that ceiling rather than a lesser sum. The District Court acknowledged the MPs' status as a factor warranting higher compensation but failed to explain why the maximum was proportionate to the actual harm suffered, or to consider whether a smaller award would have adequately protected their reputations while leaving the applicant company financially viable as a press organ.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.82,
+    "baseScore" : 0.82,
+    "finalStrength" : 0.489089328,
+    "edges" : [ {
+      "from" : "P4",
+      "to" : "NV",
+      "relation" : "attack"
+    }, {
+      "from" : "P4",
+      "to" : "P2",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Maximum statutory award without proportionality reasoning; strong chilling-effect point under sanction factor.",
+    "factor" : "sanction",
+    "secondFactor" : "domestic_reasoning",
+    "concession" : false
+  }, {
+    "id" : "P5",
+    "side" : "applicant",
+    "text" : "The Government's reliance on the Russian General Prosecutor's Office letter as proof that the list did not exist is misplaced: that letter confirmed only that no official record of the plaintiffs' involvement in Russian criminal cases had been found — it did not confirm that the Russian law-enforcement agencies had not informally compiled such a list. The article used the qualifier \"to our knowledge\" and attributed the information to specific Russian law-enforcement sources sharing it unofficially; the absence of a formal record does not establish that the journalist's good-faith belief was unfounded.",
+    "category" : "truth_and_verification",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "finalStrength" : 0.03850000000000009,
+    "edges" : [ {
+      "from" : "P5",
+      "to" : "NV",
+      "relation" : "attack"
+    }, {
+      "from" : "P5",
+      "to" : "D2",
+      "relation" : "attack"
+    }, {
+      "from" : "P5",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Logically correct that absence of formal record ≠ absence of informal list; but article's factual basis remains thin.",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : "good_faith",
+    "concession" : false
+  }, {
+    "id" : "P6",
+    "side" : "applicant",
+    "text" : "The Government's argument (D3) that the three MPs' reputational interests outweigh the press's function actually inverts the Convention's established hierarchy: the Court has repeatedly held that the limits of acceptable criticism are wider for politicians than for private individuals, and that elected representatives must tolerate a higher degree of scrutiny — particularly when the allegations concern supposed involvement in serious criminal activity. The domestic courts' reasoning that MPs are \"expected to have impeccable behaviour\" effectively penalises the press for holding politicians to account on matters of grave public concern.",
+    "category" : "status_of_person",
+    "strength" : 0.78,
+    "baseScore" : 0.78,
+    "finalStrength" : 0.32760000000000006,
+    "edges" : [ {
+      "from" : "P6",
+      "to" : "NV",
+      "relation" : "attack"
+    }, {
+      "from" : "P6",
+      "to" : "D3",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Accurately invokes settled ECtHR hierarchy for politicians; directly rebuts D3's inversion of Convention standards.",
+    "factor" : "target_status",
+    "secondFactor" : "public_interest",
+    "concession" : false
+  }, {
+    "id" : "D4",
+    "side" : "government",
+    "text" : "The applicant company's qualifier \"to our knowledge\" and its attribution to unnamed \"Russian law-enforcement officials\" do not insulate it from the obligation to verify serious criminal allegations before publication. The Convention affords the press a degree of protection for good-faith journalism, but that protection depends on the journalist having exercised due diligence appropriate to the gravity of the claims; publishing that named individuals were involved in drug trafficking, human trafficking and money laundering on the basis of a single unofficial conversation falls short of the standard of responsibility expected of a media outlet investigating allegations of organised crime against senior officials.",
+    "category" : "truth_and_verification",
+    "strength" : 0.72,
+    "baseScore" : 0.72,
+    "finalStrength" : 0.72,
+    "edges" : [ {
+      "from" : "D4",
+      "to" : "V",
+      "relation" : "attack"
+    }, {
+      "from" : "D4",
+      "to" : "P5",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Gravity of criminal allegations demands more verification than a single conversation; well-grounded good-faith critique.",
+    "factor" : "good_faith",
+    "secondFactor" : "fact_or_opinion",
+    "concession" : false
+  }, {
+    "id" : "D5",
+    "side" : "government",
+    "text" : "Even accepting that the articles addressed a matter of public interest, the domestic courts were not required to subordinate the MPs' reputational rights entirely to the public's right to know; Article 10 requires proportionate balancing, not automatic primacy of press freedom. The Court's case-law recognises that politicians must tolerate wider criticism, but it also acknowledges that reputational rights retain independent weight, particularly where statements allege involvement in serious criminal activity rather than merely criticising political positions or policy decisions — allegations of drug and human trafficking are qualitatively different from political disagreement.",
+    "category" : "other",
+    "strength" : 0.58,
+    "baseScore" : 0.58,
+    "finalStrength" : 0.58,
+    "edges" : [ {
+      "from" : "D5",
+      "to" : "V",
+      "relation" : "attack"
+    }, {
+      "from" : "D5",
+      "to" : "P6",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Correctly states that reputational rights retain independent weight; contestable whether criminal allegations deserve less tolerance.",
+    "factor" : "competing_interest",
+    "secondFactor" : "target_status",
+    "concession" : false
+  }, {
+    "id" : "D6",
+    "side" : "government",
+    "text" : "The applicant company's own conduct undermines its claim to have acted as a responsible journalist: when the three MPs first demanded a retraction before litigation, the editor-in-chief refused on the ground that they had \"failed to specify the alleged factual inaccuracies\" — yet the company never sought confirmation from any Russian official source, never contacted the named individuals for their side of the story, and never disclosed the identity of the Russian law-enforcement officers it claimed were its ultimate source. This pattern of conduct suggests that the company was more interested in sensational publication than in good-faith verification of extremely damaging criminal allegations.",
+    "category" : "truth_and_verification",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "finalStrength" : 0.75,
+    "edges" : [ {
+      "from" : "D6",
+      "to" : "V",
+      "relation" : "attack"
+    }, {
+      "from" : "D6",
+      "to" : "P5",
+      "relation" : "attack"
+    }, {
+      "from" : "D6",
+      "to" : "P3",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Concrete factual pattern of non-verification strongly undermines good-faith claim; editor's refusal compounds the problem.",
+    "factor" : "good_faith",
+    "secondFactor" : "tone_and_form",
+    "concession" : false
+  }, {
+    "id" : "D7",
+    "side" : "government",
+    "text" : "Even if the public-interest dimension were given full weight, the total financial impact on the applicant company — over three times its monthly income — was a direct and foreseeable consequence of the statutory maximum applied to three plaintiffs simultaneously. The domestic courts could not have foreseen that applying the ceiling to each of three claimants would impose such a disproportionate burden on a press organ; this structural disproportionality in the outcome undermines the proportionality of the interference regardless of the courts' reasoning.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "finalStrength" : 0.3,
+    "edges" : [ {
+      "from" : "D7",
+      "to" : "V",
+      "relation" : "attack"
+    }, {
+      "from" : "D7",
+      "to" : "P2",
+      "relation" : "attack"
+    }, {
+      "from" : "D7",
+      "to" : "P4",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "The argument actually supports the applicant's violation claim by highlighting the sanction's disproportionate impact on press freedom.",
+    "factor" : "sanction",
+    "secondFactor" : "necessity_overall",
+    "concession" : false
+  } ],
+  "pruned" : [ ]
+}

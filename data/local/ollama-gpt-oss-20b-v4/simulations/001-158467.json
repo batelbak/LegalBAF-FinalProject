@@ -1,0 +1,1650 @@
+{
+  "caseId" : "001-158467",
+  "title" : "J.B. v. Poland",
+  "rounds" : 3,
+  "maxArguments" : 3,
+  "events" : [ {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P1",
+    "text" : "The domestic authorities interfered with the applicant’s freedom of expression by ordering him to publish a specific apology and by imposing a fine for slander, thereby restricting his ability to communicate freely in the public arena.",
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "V",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P2",
+    "text" : "The measures pursued a legitimate aim – protecting the good name and professional credibility of the newspaper and its former editor – but the interference was not necessary, as the applicant was a public‑figure and the statements were made in a public setting, so a less restrictive alternative (e.g., a court‑ordered retraction without forced publication) would have sufficed.",
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "V",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P3",
+    "text" : "The expression concerned matters of public interest – allegations of sexual abuse and alleged collusion with informers – and the applicant, as a member of parliament, had a heightened duty to inform the public; the domestic courts’ restrictive measures unduly limited this duty.",
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "V",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D1",
+    "text" : "The domestic authorities’ interference was prescribed by clear, foreseeable law – the Polish civil and criminal statutes that allow courts to order apologies and impose fines for defamation and slander are expressly enacted and provide procedural safeguards, thereby satisfying the requirement of legal certainty.",
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "NV",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D2",
+    "text" : "The measures pursued a legitimate aim – the protection of the personal rights of the newspaper, its former editor, and the company – which is an objective expressly recognised in Article 10(2) and is of public importance, as reputation is a fundamental right and the newspaper’s credibility is essential for a healthy democratic discourse.",
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "NV",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D3",
+    "text" : "The interference was necessary in a democratic society: the statements in question were false, unverified accusations that damaged the parties’ reputations, and the courts found that a court‑ordered retraction or a less intrusive sanction would not have sufficed to protect those rights, given the public nature of the allegations and the media attention they attracted.",
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "NV",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "P1",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "rationale" : "interference",
+    "strengths" : {
+      "V" : 0.925,
+      "NV" : 0.5,
+      "P1" : 0.85
+    },
+    "violationStrength" : 0.925,
+    "noViolationStrength" : 0.5,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "P2",
+    "category" : "other",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "rationale" : "A less restrictive alternative (court‑ordered retraction) could have sufficed",
+    "strengths" : {
+      "V" : 0.9662499999999999,
+      "NV" : 0.5,
+      "P1" : 0.85,
+      "P2" : 0.55
+    },
+    "violationStrength" : 0.9662499999999999,
+    "noViolationStrength" : 0.5,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "P3",
+    "category" : "public_interest",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "rationale" : "Allegations of sexual abuse and collusion are matters of public interest, MP duty to inform",
+    "strengths" : {
+      "V" : 0.99325,
+      "NV" : 0.5,
+      "P1" : 0.85,
+      "P2" : 0.55,
+      "P3" : 0.8
+    },
+    "violationStrength" : 0.99325,
+    "noViolationStrength" : 0.5,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "D1",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "rationale" : "Clear, foreseeable law with procedural safeguards provides legal certainty",
+    "strengths" : {
+      "V" : 0.99325,
+      "NV" : 0.925,
+      "P1" : 0.85,
+      "P2" : 0.55,
+      "P3" : 0.8,
+      "D1" : 0.85
+    },
+    "violationStrength" : 0.99325,
+    "noViolationStrength" : 0.925,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "D2",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "rationale" : "Protection of personal rights is an Article 10(2) objective of public importance",
+    "strengths" : {
+      "V" : 0.99325,
+      "NV" : 0.9849999999999999,
+      "P1" : 0.85,
+      "P2" : 0.55,
+      "P3" : 0.8,
+      "D1" : 0.85,
+      "D2" : 0.8
+    },
+    "violationStrength" : 0.99325,
+    "noViolationStrength" : 0.9849999999999999,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "D3",
+    "category" : "other",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "rationale" : "False, unverified accusations; courts found no less intrusive remedy",
+    "strengths" : {
+      "V" : 0.99325,
+      "NV" : 0.9962499999999999,
+      "P1" : 0.85,
+      "P2" : 0.55,
+      "P3" : 0.8,
+      "D1" : 0.85,
+      "D2" : 0.8,
+      "D3" : 0.75
+    },
+    "violationStrength" : 0.99325,
+    "noViolationStrength" : 0.9962499999999999,
+    "leading" : "no_violation"
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P4",
+    "text" : "Rebuttal to D1: The domestic statutes on defamation do not provide a presumption of compliance with the ‘clear, foreseeable law’ requirement, because the courts failed to demonstrate that the specific injunctions (mandatory apology, forced publication on TV) were the only or even the least restrictive means to achieve the legitimate aim; the law allows more discretionary remedies such as a simple retraction or a civil damages claim.",
+    "edges" : [ {
+      "from" : "P4",
+      "to" : "NV",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P5",
+    "text" : "Rebuttal to D2: The protection of the newspaper’s reputation, while legitimate, is not a ‘public importance’ objective in the sense of Article 10(2) because the alleged defamatory statements were made by a public figure in a public forum and the newspaper’s credibility is already protected by the broader freedom of expression regime; thus the Court’s intervention exceeded the scope of a legitimate aim.",
+    "edges" : [ {
+      "from" : "P5",
+      "to" : "NV",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P6",
+    "text" : "Reinforcement of P1: The compulsory apology, mandated to be broadcast on a national TV channel, constitutes a coercive interference that goes beyond mere restriction of speech; it imposes a specific message on the public, effectively curbing the applicant’s ability to express his own views and thereby violating the core of Article 10.",
+    "edges" : [ {
+      "from" : "P6",
+      "to" : "V",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D4",
+    "text" : "The Polish civil and criminal legislation explicitly authorises courts to order the publication of a retraction or apology and to impose fines for defamation, and the courts in this case followed the procedural safeguards set out in those statutes; thus the interference was prescribed by clear, foreseeable law and complied with Article 10(2)‑(3).",
+    "edges" : [ {
+      "from" : "D4",
+      "to" : "NV",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D5",
+    "text" : "The legitimate aim pursued—protecting the personal rights of the newspaper and its former editor—is an objective recognised in Article 10(2) and of public importance, because the credibility of a news outlet is essential to a functioning democratic discourse; the courts’ decision to require a public apology on a national TV channel was the least restrictive means available to secure that aim, given the widespread media coverage and the need to correct false statements that had already damaged reputations.",
+    "edges" : [ {
+      "from" : "D5",
+      "to" : "NV",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D6",
+    "text" : "The mandatory apology and its publication on TV were necessary in a democratic society: the statements in question were unverified accusations that caused real harm to the parties’ reputations, and a mere civil damages claim or a less intrusive retraction would not have adequately compensated the damage or deterred future defamatory conduct, especially considering the high public profile of the parties involved.",
+    "edges" : [ {
+      "from" : "D6",
+      "to" : "NV",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "P4",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "rationale" : "The law allows other remedies, so presumption of compliance is not automatic",
+    "strengths" : {
+      "V" : 0.99325,
+      "NV" : 0.72125,
+      "P1" : 0.85,
+      "P2" : 0.55,
+      "P3" : 0.8,
+      "D1" : 0.85,
+      "D2" : 0.8,
+      "D3" : 0.75,
+      "P4" : 0.55
+    },
+    "violationStrength" : 0.99325,
+    "noViolationStrength" : 0.72125,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "P5",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "rationale" : "Reputation of a newspaper is not a public‑importance objective under Article 10(2)",
+    "strengths" : {
+      "V" : 0.99325,
+      "NV" : 0.5862499999999999,
+      "P1" : 0.85,
+      "P2" : 0.55,
+      "P3" : 0.8,
+      "D1" : 0.85,
+      "D2" : 0.8,
+      "D3" : 0.75,
+      "P4" : 0.55,
+      "P5" : 0.6
+    },
+    "violationStrength" : 0.99325,
+    "noViolationStrength" : 0.5862499999999999,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "P6",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "rationale" : "Mandatory apology on TV imposes a specific message, coercing the speaker",
+    "strengths" : {
+      "V" : 0.9979750000000001,
+      "NV" : 0.5862499999999999,
+      "P1" : 0.85,
+      "P2" : 0.55,
+      "P3" : 0.8,
+      "D1" : 0.85,
+      "D2" : 0.8,
+      "D3" : 0.75,
+      "P4" : 0.55,
+      "P5" : 0.6,
+      "P6" : 0.7
+    },
+    "violationStrength" : 0.9979750000000001,
+    "noViolationStrength" : 0.5862499999999999,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "D4",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "rationale" : "Statutes expressly authorize court‑ordered retractions and fines for defamation",
+    "strengths" : {
+      "V" : 0.9979750000000001,
+      "NV" : 0.58925,
+      "P1" : 0.85,
+      "P2" : 0.55,
+      "P3" : 0.8,
+      "D1" : 0.85,
+      "D2" : 0.8,
+      "D3" : 0.75,
+      "P4" : 0.55,
+      "P5" : 0.6,
+      "P6" : 0.7,
+      "D4" : 0.8
+    },
+    "violationStrength" : 0.9979750000000001,
+    "noViolationStrength" : 0.58925,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "D5",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "rationale" : "Credibility of a news outlet is essential for democratic discourse, a public‑importance aim",
+    "strengths" : {
+      "V" : 0.9979750000000001,
+      "NV" : 0.5898125000000001,
+      "P1" : 0.85,
+      "P2" : 0.55,
+      "P3" : 0.8,
+      "D1" : 0.85,
+      "D2" : 0.8,
+      "D3" : 0.75,
+      "P4" : 0.55,
+      "P5" : 0.6,
+      "P6" : 0.7,
+      "D4" : 0.8,
+      "D5" : 0.75
+    },
+    "violationStrength" : 0.9979750000000001,
+    "noViolationStrength" : 0.5898125000000001,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "D6",
+    "category" : "other",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "rationale" : "The apology was necessary to compensate and deter, given the high profile and real harm",
+    "strengths" : {
+      "V" : 0.9979750000000001,
+      "NV" : 0.58994375,
+      "P1" : 0.85,
+      "P2" : 0.55,
+      "P3" : 0.8,
+      "D1" : 0.85,
+      "D2" : 0.8,
+      "D3" : 0.75,
+      "P4" : 0.55,
+      "P5" : 0.6,
+      "P6" : 0.7,
+      "D4" : 0.8,
+      "D5" : 0.75,
+      "D6" : 0.7
+    },
+    "violationStrength" : 0.9979750000000001,
+    "noViolationStrength" : 0.58994375,
+    "leading" : "violation"
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P7",
+    "text" : "The courts’ assessment that a mandatory apology on national TV was ‘necessary’ fails the proportionality test: the statements, while false, were already publicly refuted by the applicant in the Rzeczpospolita interview, and the parties had already suffered reputational harm; a simple court‑ordered retraction or a civil damages claim would have been sufficient to restore their rights, making the TV apology an excess of restriction.",
+    "edges" : [ {
+      "from" : "P7",
+      "to" : "D3",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P8",
+    "text" : "The compulsory apology imposes a specific, negative message on the public that the applicant must broadcast, thereby curtailing his own communicative autonomy; this coercion is not a mere restriction of speech but a direct interference with the content of his expression, which is at the core of Article 10’s protection.",
+    "edges" : [ {
+      "from" : "P8",
+      "to" : "P1",
+      "relation" : "support"
+    }, {
+      "from" : "P8",
+      "to" : "P6",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P9",
+    "text" : "The applicant’s role as a member of parliament gives him a heightened duty to inform the public on matters of public interest; the courts’ order to publish a forced apology on a national channel unduly hampers that duty, producing a chilling effect on parliamentary debate and limiting the applicant’s ability to engage with constituents on the very allegations he raised.",
+    "edges" : [ {
+      "from" : "P9",
+      "to" : "P3",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D7",
+    "text" : "Rebuttal to P7: The court’s assessment that a mandatory apology on national TV was unnecessary fails the proportionality test because the false statements had already reached a nationwide audience through multiple media outlets; a simple retraction would not have ensured that the public received a clear, authoritative correction and the parties could not rely on the limited reach of a civil‑law remedy. Thus the court correctly found the TV apology necessary to protect the newspaper’s and former editor’s reputations.",
+    "edges" : [ {
+      "from" : "D7",
+      "to" : "P7",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D8",
+    "text" : "Reinforcement of D5: The credibility of a newspaper is a fundamental element of a democratic society; protecting the personal rights of the press is therefore an objective of public importance under Article 10(2). Given the extensive media coverage of the allegations, the court’s requirement that the apology be broadcast on a national channel was the least restrictive means available to ensure that the public received an accurate correction of the false statements.",
+    "edges" : [ {
+      "from" : "D8",
+      "to" : "D5",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D9",
+    "text" : "Reinforcement of D6: The statements in question caused real, irreparable harm to the newspaper’s reputation and to the former editor’s personal rights. A civil‑law claim for damages would not have effectively compensated this harm nor deterred future defamatory conduct, especially given the high public profile of the parties involved. Therefore the mandatory apology and its publication on TV were necessary in a democratic society to safeguard the legitimate aim of protecting personal rights.",
+    "edges" : [ {
+      "from" : "D9",
+      "to" : "D6",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "P7",
+    "category" : "other",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "rationale" : "0.60",
+    "strengths" : {
+      "V" : 0.9979750000000001,
+      "NV" : 0.5898425,
+      "P1" : 0.85,
+      "P2" : 0.55,
+      "P3" : 0.8,
+      "D1" : 0.85,
+      "D2" : 0.8,
+      "D3" : 0.30000000000000004,
+      "P4" : 0.55,
+      "P5" : 0.6,
+      "P6" : 0.7,
+      "D4" : 0.8,
+      "D5" : 0.75,
+      "D6" : 0.7,
+      "P7" : 0.6
+    },
+    "violationStrength" : 0.9979750000000001,
+    "noViolationStrength" : 0.5898425,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "P8",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "rationale" : "0.80",
+    "strengths" : {
+      "V" : 0.999919,
+      "NV" : 0.5898425,
+      "P1" : 0.97,
+      "P2" : 0.55,
+      "P3" : 0.8,
+      "D1" : 0.85,
+      "D2" : 0.8,
+      "D3" : 0.30000000000000004,
+      "P4" : 0.55,
+      "P5" : 0.6,
+      "P6" : 0.94,
+      "D4" : 0.8,
+      "D5" : 0.75,
+      "D6" : 0.7,
+      "P7" : 0.6,
+      "P8" : 0.8
+    },
+    "violationStrength" : 0.999919,
+    "noViolationStrength" : 0.5898425,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "P9",
+    "category" : "other",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "rationale" : "0.70",
+    "strengths" : {
+      "V" : 0.9999757,
+      "NV" : 0.5898425,
+      "P1" : 0.97,
+      "P2" : 0.55,
+      "P3" : 0.94,
+      "D1" : 0.85,
+      "D2" : 0.8,
+      "D3" : 0.30000000000000004,
+      "P4" : 0.55,
+      "P5" : 0.6,
+      "P6" : 0.94,
+      "D4" : 0.8,
+      "D5" : 0.75,
+      "D6" : 0.7,
+      "P7" : 0.6,
+      "P8" : 0.8,
+      "P9" : 0.7
+    },
+    "violationStrength" : 0.9999757,
+    "noViolationStrength" : 0.5898425,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "D7",
+    "category" : "other",
+    "strength" : 0.65,
+    "baseScore" : 0.65,
+    "rationale" : "0.65",
+    "strengths" : {
+      "V" : 0.9999757,
+      "NV" : 0.5899083125000001,
+      "P1" : 0.97,
+      "P2" : 0.55,
+      "P3" : 0.94,
+      "D1" : 0.85,
+      "D2" : 0.8,
+      "D3" : 0.5925,
+      "P4" : 0.55,
+      "P5" : 0.6,
+      "P6" : 0.94,
+      "D4" : 0.8,
+      "D5" : 0.75,
+      "D6" : 0.7,
+      "P7" : 0.20999999999999996,
+      "P8" : 0.8,
+      "P9" : 0.7,
+      "D7" : 0.65
+    },
+    "violationStrength" : 0.9999757,
+    "noViolationStrength" : 0.5899083125000001,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "D8",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "rationale" : "0.75",
+    "strengths" : {
+      "V" : 0.9999757,
+      "NV" : 0.5899770781250001,
+      "P1" : 0.97,
+      "P2" : 0.55,
+      "P3" : 0.94,
+      "D1" : 0.85,
+      "D2" : 0.8,
+      "D3" : 0.5925,
+      "P4" : 0.55,
+      "P5" : 0.6,
+      "P6" : 0.94,
+      "D4" : 0.8,
+      "D5" : 0.9375,
+      "D6" : 0.7,
+      "P7" : 0.20999999999999996,
+      "P8" : 0.8,
+      "P9" : 0.7,
+      "D7" : 0.65,
+      "D8" : 0.75
+    },
+    "violationStrength" : 0.9999757,
+    "noViolationStrength" : 0.5899770781250001,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "D9",
+    "category" : "other",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "rationale" : "0.70",
+    "strengths" : {
+      "V" : 0.9999757,
+      "NV" : 0.5899931234375002,
+      "P1" : 0.97,
+      "P2" : 0.55,
+      "P3" : 0.94,
+      "D1" : 0.85,
+      "D2" : 0.8,
+      "D3" : 0.5925,
+      "P4" : 0.55,
+      "P5" : 0.6,
+      "P6" : 0.94,
+      "D4" : 0.8,
+      "D5" : 0.9375,
+      "D6" : 0.9099999999999999,
+      "P7" : 0.20999999999999996,
+      "P8" : 0.8,
+      "P9" : 0.7,
+      "D7" : 0.65,
+      "D8" : 0.75,
+      "D9" : 0.7
+    },
+    "violationStrength" : 0.9999757,
+    "noViolationStrength" : 0.5899931234375002,
+    "leading" : "violation"
+  }, {
+    "type" : "verdict",
+    "violationStrength" : 0.9999757,
+    "noViolationStrength" : 0.5899931234375002,
+    "strengths" : {
+      "V" : 0.9999757,
+      "NV" : 0.5899931234375002,
+      "P1" : 0.97,
+      "P2" : 0.55,
+      "P3" : 0.94,
+      "D1" : 0.85,
+      "D2" : 0.8,
+      "D3" : 0.5925,
+      "P4" : 0.55,
+      "P5" : 0.6,
+      "P6" : 0.94,
+      "D4" : 0.8,
+      "D5" : 0.9375,
+      "D6" : 0.9099999999999999,
+      "P7" : 0.20999999999999996,
+      "P8" : 0.8,
+      "P9" : 0.7,
+      "D7" : 0.65,
+      "D8" : 0.75,
+      "D9" : 0.7
+    },
+    "predicted" : "violation",
+    "actual" : null,
+    "semantics" : "DF-QuAD",
+    "alternatives" : {
+      "df-quad" : {
+        "name" : "DF-QuAD",
+        "violationStrength" : 0.9999757,
+        "noViolationStrength" : 0.5899931234375002,
+        "leading" : "violation"
+      },
+      "quad" : {
+        "name" : "QuAD",
+        "violationStrength" : 0.9999757,
+        "noViolationStrength" : 0.54499656171875,
+        "leading" : "violation"
+      },
+      "euler" : {
+        "name" : "Euler-based",
+        "violationStrength" : 0.9389584827964434,
+        "noViolationStrength" : 0.961773871636856,
+        "leading" : "no_violation"
+      }
+    }
+  } ],
+  "transcript" : [ {
+    "round" : 1,
+    "argumentId" : "P1",
+    "side" : "applicant",
+    "text" : "The domestic authorities interfered with the applicant’s freedom of expression by ordering him to publish a specific apology and by imposing a fine for slander, thereby restricting his ability to communicate freely in the public arena.",
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "P2",
+    "side" : "applicant",
+    "text" : "The measures pursued a legitimate aim – protecting the good name and professional credibility of the newspaper and its former editor – but the interference was not necessary, as the applicant was a public‑figure and the statements were made in a public setting, so a less restrictive alternative (e.g., a court‑ordered retraction without forced publication) would have sufficed.",
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "P3",
+    "side" : "applicant",
+    "text" : "The expression concerned matters of public interest – allegations of sexual abuse and alleged collusion with informers – and the applicant, as a member of parliament, had a heightened duty to inform the public; the domestic courts’ restrictive measures unduly limited this duty.",
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "D1",
+    "side" : "government",
+    "text" : "The domestic authorities’ interference was prescribed by clear, foreseeable law – the Polish civil and criminal statutes that allow courts to order apologies and impose fines for defamation and slander are expressly enacted and provide procedural safeguards, thereby satisfying the requirement of legal certainty.",
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "D2",
+    "side" : "government",
+    "text" : "The measures pursued a legitimate aim – the protection of the personal rights of the newspaper, its former editor, and the company – which is an objective expressly recognised in Article 10(2) and is of public importance, as reputation is a fundamental right and the newspaper’s credibility is essential for a healthy democratic discourse.",
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "D3",
+    "side" : "government",
+    "text" : "The interference was necessary in a democratic society: the statements in question were false, unverified accusations that damaged the parties’ reputations, and the courts found that a court‑ordered retraction or a less intrusive sanction would not have sufficed to protect those rights, given the public nature of the allegations and the media attention they attracted.",
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "P4",
+    "side" : "applicant",
+    "text" : "Rebuttal to D1: The domestic statutes on defamation do not provide a presumption of compliance with the ‘clear, foreseeable law’ requirement, because the courts failed to demonstrate that the specific injunctions (mandatory apology, forced publication on TV) were the only or even the least restrictive means to achieve the legitimate aim; the law allows more discretionary remedies such as a simple retraction or a civil damages claim.",
+    "edges" : [ {
+      "from" : "P4",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "P5",
+    "side" : "applicant",
+    "text" : "Rebuttal to D2: The protection of the newspaper’s reputation, while legitimate, is not a ‘public importance’ objective in the sense of Article 10(2) because the alleged defamatory statements were made by a public figure in a public forum and the newspaper’s credibility is already protected by the broader freedom of expression regime; thus the Court’s intervention exceeded the scope of a legitimate aim.",
+    "edges" : [ {
+      "from" : "P5",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "P6",
+    "side" : "applicant",
+    "text" : "Reinforcement of P1: The compulsory apology, mandated to be broadcast on a national TV channel, constitutes a coercive interference that goes beyond mere restriction of speech; it imposes a specific message on the public, effectively curbing the applicant’s ability to express his own views and thereby violating the core of Article 10.",
+    "edges" : [ {
+      "from" : "P6",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "D4",
+    "side" : "government",
+    "text" : "The Polish civil and criminal legislation explicitly authorises courts to order the publication of a retraction or apology and to impose fines for defamation, and the courts in this case followed the procedural safeguards set out in those statutes; thus the interference was prescribed by clear, foreseeable law and complied with Article 10(2)‑(3).",
+    "edges" : [ {
+      "from" : "D4",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "D5",
+    "side" : "government",
+    "text" : "The legitimate aim pursued—protecting the personal rights of the newspaper and its former editor—is an objective recognised in Article 10(2) and of public importance, because the credibility of a news outlet is essential to a functioning democratic discourse; the courts’ decision to require a public apology on a national TV channel was the least restrictive means available to secure that aim, given the widespread media coverage and the need to correct false statements that had already damaged reputations.",
+    "edges" : [ {
+      "from" : "D5",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "D6",
+    "side" : "government",
+    "text" : "The mandatory apology and its publication on TV were necessary in a democratic society: the statements in question were unverified accusations that caused real harm to the parties’ reputations, and a mere civil damages claim or a less intrusive retraction would not have adequately compensated the damage or deterred future defamatory conduct, especially considering the high public profile of the parties involved.",
+    "edges" : [ {
+      "from" : "D6",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "P7",
+    "side" : "applicant",
+    "text" : "The courts’ assessment that a mandatory apology on national TV was ‘necessary’ fails the proportionality test: the statements, while false, were already publicly refuted by the applicant in the Rzeczpospolita interview, and the parties had already suffered reputational harm; a simple court‑ordered retraction or a civil damages claim would have been sufficient to restore their rights, making the TV apology an excess of restriction.",
+    "edges" : [ {
+      "from" : "P7",
+      "to" : "D3",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "P8",
+    "side" : "applicant",
+    "text" : "The compulsory apology imposes a specific, negative message on the public that the applicant must broadcast, thereby curtailing his own communicative autonomy; this coercion is not a mere restriction of speech but a direct interference with the content of his expression, which is at the core of Article 10’s protection.",
+    "edges" : [ {
+      "from" : "P8",
+      "to" : "P1",
+      "relation" : "support"
+    }, {
+      "from" : "P8",
+      "to" : "P6",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "P9",
+    "side" : "applicant",
+    "text" : "The applicant’s role as a member of parliament gives him a heightened duty to inform the public on matters of public interest; the courts’ order to publish a forced apology on a national channel unduly hampers that duty, producing a chilling effect on parliamentary debate and limiting the applicant’s ability to engage with constituents on the very allegations he raised.",
+    "edges" : [ {
+      "from" : "P9",
+      "to" : "P3",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "D7",
+    "side" : "government",
+    "text" : "Rebuttal to P7: The court’s assessment that a mandatory apology on national TV was unnecessary fails the proportionality test because the false statements had already reached a nationwide audience through multiple media outlets; a simple retraction would not have ensured that the public received a clear, authoritative correction and the parties could not rely on the limited reach of a civil‑law remedy. Thus the court correctly found the TV apology necessary to protect the newspaper’s and former editor’s reputations.",
+    "edges" : [ {
+      "from" : "D7",
+      "to" : "P7",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "D8",
+    "side" : "government",
+    "text" : "Reinforcement of D5: The credibility of a newspaper is a fundamental element of a democratic society; protecting the personal rights of the press is therefore an objective of public importance under Article 10(2). Given the extensive media coverage of the allegations, the court’s requirement that the apology be broadcast on a national channel was the least restrictive means available to ensure that the public received an accurate correction of the false statements.",
+    "edges" : [ {
+      "from" : "D8",
+      "to" : "D5",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "D9",
+    "side" : "government",
+    "text" : "Reinforcement of D6: The statements in question caused real, irreparable harm to the newspaper’s reputation and to the former editor’s personal rights. A civil‑law claim for damages would not have effectively compensated this harm nor deterred future defamatory conduct, especially given the high public profile of the parties involved. Therefore the mandatory apology and its publication on TV were necessary in a democratic society to safeguard the legitimate aim of protecting personal rights.",
+    "edges" : [ {
+      "from" : "D9",
+      "to" : "D6",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  } ],
+  "timeline" : [ {
+    "round" : 1,
+    "arguments" : 6,
+    "violationStrength" : 0.99325,
+    "noViolationStrength" : 0.9962499999999999,
+    "leading" : "no_violation"
+  }, {
+    "round" : 2,
+    "arguments" : 12,
+    "violationStrength" : 0.9979750000000001,
+    "noViolationStrength" : 0.58994375,
+    "leading" : "violation"
+  }, {
+    "round" : 3,
+    "arguments" : 18,
+    "violationStrength" : 0.9999757,
+    "noViolationStrength" : 0.5899931234375002,
+    "leading" : "violation"
+  } ],
+  "assessment" : [ {
+    "argument" : {
+      "id" : "P1",
+      "side" : "applicant",
+      "text" : "The domestic authorities interfered with the applicant’s freedom of expression by ordering him to publish a specific apology and by imposing a fine for slander, thereby restricting his ability to communicate freely in the public arena."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.85,
+    "rationale" : "interference",
+    "duplicateOf" : null,
+    "factor" : "interference",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P2",
+      "side" : "applicant",
+      "text" : "The measures pursued a legitimate aim – protecting the good name and professional credibility of the newspaper and its former editor – but the interference was not necessary, as the applicant was a public‑figure and the statements were made in a public setting, so a less restrictive alternative (e.g., a court‑ordered retraction without forced publication) would have sufficed."
+    },
+    "category" : "OTHER",
+    "strength" : 0.55,
+    "rationale" : "A less restrictive alternative (court‑ordered retraction) could have sufficed",
+    "duplicateOf" : null,
+    "factor" : "necessity_overall",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P3",
+      "side" : "applicant",
+      "text" : "The expression concerned matters of public interest – allegations of sexual abuse and alleged collusion with informers – and the applicant, as a member of parliament, had a heightened duty to inform the public; the domestic courts’ restrictive measures unduly limited this duty."
+    },
+    "category" : "PUBLIC_INTEREST",
+    "strength" : 0.8,
+    "rationale" : "Allegations of sexual abuse and collusion are matters of public interest, MP duty to inform",
+    "duplicateOf" : null,
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D1",
+      "side" : "government",
+      "text" : "The domestic authorities’ interference was prescribed by clear, foreseeable law – the Polish civil and criminal statutes that allow courts to order apologies and impose fines for defamation and slander are expressly enacted and provide procedural safeguards, thereby satisfying the requirement of legal certainty."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.85,
+    "rationale" : "Clear, foreseeable law with procedural safeguards provides legal certainty",
+    "duplicateOf" : null,
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D2",
+      "side" : "government",
+      "text" : "The measures pursued a legitimate aim – the protection of the personal rights of the newspaper, its former editor, and the company – which is an objective expressly recognised in Article 10(2) and is of public importance, as reputation is a fundamental right and the newspaper’s credibility is essential for a healthy democratic discourse."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.8,
+    "rationale" : "Protection of personal rights is an Article 10(2) objective of public importance",
+    "duplicateOf" : null,
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D3",
+      "side" : "government",
+      "text" : "The interference was necessary in a democratic society: the statements in question were false, unverified accusations that damaged the parties’ reputations, and the courts found that a court‑ordered retraction or a less intrusive sanction would not have sufficed to protect those rights, given the public nature of the allegations and the media attention they attracted."
+    },
+    "category" : "OTHER",
+    "strength" : 0.75,
+    "rationale" : "False, unverified accusations; courts found no less intrusive remedy",
+    "duplicateOf" : null,
+    "factor" : "necessity_overall",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P4",
+      "side" : "applicant",
+      "text" : "Rebuttal to D1: The domestic statutes on defamation do not provide a presumption of compliance with the ‘clear, foreseeable law’ requirement, because the courts failed to demonstrate that the specific injunctions (mandatory apology, forced publication on TV) were the only or even the least restrictive means to achieve the legitimate aim; the law allows more discretionary remedies such as a simple retraction or a civil damages claim."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.55,
+    "rationale" : "The law allows other remedies, so presumption of compliance is not automatic",
+    "duplicateOf" : null,
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P5",
+      "side" : "applicant",
+      "text" : "Rebuttal to D2: The protection of the newspaper’s reputation, while legitimate, is not a ‘public importance’ objective in the sense of Article 10(2) because the alleged defamatory statements were made by a public figure in a public forum and the newspaper’s credibility is already protected by the broader freedom of expression regime; thus the Court’s intervention exceeded the scope of a legitimate aim."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.6,
+    "rationale" : "Reputation of a newspaper is not a public‑importance objective under Article 10(2)",
+    "duplicateOf" : null,
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P6",
+      "side" : "applicant",
+      "text" : "Reinforcement of P1: The compulsory apology, mandated to be broadcast on a national TV channel, constitutes a coercive interference that goes beyond mere restriction of speech; it imposes a specific message on the public, effectively curbing the applicant’s ability to express his own views and thereby violating the core of Article 10."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.7,
+    "rationale" : "Mandatory apology on TV imposes a specific message, coercing the speaker",
+    "duplicateOf" : null,
+    "factor" : "interference",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D4",
+      "side" : "government",
+      "text" : "The Polish civil and criminal legislation explicitly authorises courts to order the publication of a retraction or apology and to impose fines for defamation, and the courts in this case followed the procedural safeguards set out in those statutes; thus the interference was prescribed by clear, foreseeable law and complied with Article 10(2)‑(3)."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.8,
+    "rationale" : "Statutes expressly authorize court‑ordered retractions and fines for defamation",
+    "duplicateOf" : null,
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D5",
+      "side" : "government",
+      "text" : "The legitimate aim pursued—protecting the personal rights of the newspaper and its former editor—is an objective recognised in Article 10(2) and of public importance, because the credibility of a news outlet is essential to a functioning democratic discourse; the courts’ decision to require a public apology on a national TV channel was the least restrictive means available to secure that aim, given the widespread media coverage and the need to correct false statements that had already damaged reputations."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.75,
+    "rationale" : "Credibility of a news outlet is essential for democratic discourse, a public‑importance aim",
+    "duplicateOf" : null,
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D6",
+      "side" : "government",
+      "text" : "The mandatory apology and its publication on TV were necessary in a democratic society: the statements in question were unverified accusations that caused real harm to the parties’ reputations, and a mere civil damages claim or a less intrusive retraction would not have adequately compensated the damage or deterred future defamatory conduct, especially considering the high public profile of the parties involved."
+    },
+    "category" : "OTHER",
+    "strength" : 0.7,
+    "rationale" : "The apology was necessary to compensate and deter, given the high profile and real harm",
+    "duplicateOf" : null,
+    "factor" : "necessity_overall",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P7",
+      "side" : "applicant",
+      "text" : "The courts’ assessment that a mandatory apology on national TV was ‘necessary’ fails the proportionality test: the statements, while false, were already publicly refuted by the applicant in the Rzeczpospolita interview, and the parties had already suffered reputational harm; a simple court‑ordered retraction or a civil damages claim would have been sufficient to restore their rights, making the TV apology an excess of restriction."
+    },
+    "category" : "OTHER",
+    "strength" : 0.6,
+    "rationale" : "0.60",
+    "duplicateOf" : null,
+    "factor" : "necessity_overall",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P8",
+      "side" : "applicant",
+      "text" : "The compulsory apology imposes a specific, negative message on the public that the applicant must broadcast, thereby curtailing his own communicative autonomy; this coercion is not a mere restriction of speech but a direct interference with the content of his expression, which is at the core of Article 10’s protection."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.8,
+    "rationale" : "0.80",
+    "duplicateOf" : null,
+    "factor" : "interference",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P9",
+      "side" : "applicant",
+      "text" : "The applicant’s role as a member of parliament gives him a heightened duty to inform the public on matters of public interest; the courts’ order to publish a forced apology on a national channel unduly hampers that duty, producing a chilling effect on parliamentary debate and limiting the applicant’s ability to engage with constituents on the very allegations he raised."
+    },
+    "category" : "OTHER",
+    "strength" : 0.7,
+    "rationale" : "0.70",
+    "duplicateOf" : null,
+    "factor" : "speaker_role",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D7",
+      "side" : "government",
+      "text" : "Rebuttal to P7: The court’s assessment that a mandatory apology on national TV was unnecessary fails the proportionality test because the false statements had already reached a nationwide audience through multiple media outlets; a simple retraction would not have ensured that the public received a clear, authoritative correction and the parties could not rely on the limited reach of a civil‑law remedy. Thus the court correctly found the TV apology necessary to protect the newspaper’s and former editor’s reputations."
+    },
+    "category" : "OTHER",
+    "strength" : 0.65,
+    "rationale" : "0.65",
+    "duplicateOf" : null,
+    "factor" : "necessity_overall",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D8",
+      "side" : "government",
+      "text" : "Reinforcement of D5: The credibility of a newspaper is a fundamental element of a democratic society; protecting the personal rights of the press is therefore an objective of public importance under Article 10(2). Given the extensive media coverage of the allegations, the court’s requirement that the apology be broadcast on a national channel was the least restrictive means available to ensure that the public received an accurate correction of the false statements."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.75,
+    "rationale" : "0.75",
+    "duplicateOf" : null,
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D9",
+      "side" : "government",
+      "text" : "Reinforcement of D6: The statements in question caused real, irreparable harm to the newspaper’s reputation and to the former editor’s personal rights. A civil‑law claim for damages would not have effectively compensated this harm nor deterred future defamatory conduct, especially given the high public profile of the parties involved. Therefore the mandatory apology and its publication on TV were necessary in a democratic society to safeguard the legitimate aim of protecting personal rights."
+    },
+    "category" : "OTHER",
+    "strength" : 0.7,
+    "rationale" : "0.70",
+    "duplicateOf" : null,
+    "factor" : "necessity_overall",
+    "secondFactor" : null,
+    "concession" : false
+  } ],
+  "pruned" : { },
+  "violationStrength" : 0.9999757,
+  "noViolationStrength" : 0.5899931234375002,
+  "strengths" : {
+    "V" : 0.9999757,
+    "NV" : 0.5899931234375002,
+    "P1" : 0.97,
+    "P2" : 0.55,
+    "P3" : 0.94,
+    "D1" : 0.85,
+    "D2" : 0.8,
+    "D3" : 0.5925,
+    "P4" : 0.55,
+    "P5" : 0.6,
+    "P6" : 0.94,
+    "D4" : 0.8,
+    "D5" : 0.9375,
+    "D6" : 0.9099999999999999,
+    "P7" : 0.20999999999999996,
+    "P8" : 0.8,
+    "P9" : 0.7,
+    "D7" : 0.65,
+    "D8" : 0.75,
+    "D9" : 0.7
+  },
+  "predicted" : "violation",
+  "actual" : null,
+  "semantics" : "DF-QuAD",
+  "alternatives" : {
+    "df-quad" : {
+      "name" : "DF-QuAD",
+      "violationStrength" : 0.9999757,
+      "noViolationStrength" : 0.5899931234375002,
+      "leading" : "violation"
+    },
+    "quad" : {
+      "name" : "QuAD",
+      "violationStrength" : 0.9999757,
+      "noViolationStrength" : 0.54499656171875,
+      "leading" : "violation"
+    },
+    "euler" : {
+      "name" : "Euler-based",
+      "violationStrength" : 0.9389584827964434,
+      "noViolationStrength" : 0.961773871636856,
+      "leading" : "no_violation"
+    }
+  },
+  "comparison" : {
+    "actual" : null,
+    "simulated" : {
+      "predicted" : "violation",
+      "violationStrength" : 0.9999757,
+      "noViolationStrength" : 0.5899931234375002,
+      "margin" : 0.4099825765624998,
+      "arguments" : {
+        "applicant" : 9,
+        "government" : 9
+      },
+      "attacks" : 4,
+      "supports" : 15,
+      "maxDepth" : 3,
+      "multiTarget" : 1,
+      "baseScoreByCategory" : {
+        "applicant" : {
+          "lawfulness_and_aim" : 3.5,
+          "other" : 1.8499999999999999,
+          "public_interest" : 0.8
+        },
+        "government" : {
+          "lawfulness_and_aim" : 3.95,
+          "other" : 2.8
+        }
+      }
+    },
+    "recorded" : {
+      "predicted" : "no_violation",
+      "violationStrength" : 0.75,
+      "noViolationStrength" : 0.9863218,
+      "margin" : -0.23632180000000003,
+      "arguments" : {
+        "government" : 5,
+        "applicant" : 4
+      },
+      "attacks" : 3,
+      "supports" : 6,
+      "maxDepth" : 2,
+      "multiTarget" : 0,
+      "baseScoreByCategory" : {
+        "government" : {
+          "lawfulness_and_aim" : 0.8,
+          "other" : 0.7,
+          "public_interest" : 0.75,
+          "status_of_person" : 0.8,
+          "truth_and_verification" : 0.85
+        },
+        "applicant" : {
+          "lawfulness_and_aim" : 0.65,
+          "severity_of_sanction" : 0.5,
+          "status_of_person" : 0.6,
+          "truth_and_verification" : 0.7
+        }
+      }
+    },
+    "simulatedMatchesActual" : false,
+    "simulatedMatchesRecorded" : false,
+    "leaderChangedInRounds" : [ 2 ],
+    "settledFromRound" : 2
+  },
+  "graph" : {
+    "caseId" : "001-158467",
+    "title" : "J.B. v. Poland",
+    "decisions" : [ {
+      "id" : "V",
+      "text" : "There has been a violation of Article 10 of the Convention.",
+      "outcome" : "violation",
+      "strength" : 0.9999757
+    }, {
+      "id" : "NV",
+      "text" : "There has been no violation of Article 10 of the Convention.",
+      "outcome" : "no_violation",
+      "strength" : 0.5899931234375002
+    } ],
+    "actualOutcome" : null,
+    "predictedOutcome" : "violation",
+    "violationStrength" : 0.9999757,
+    "noViolationStrength" : 0.5899931234375002,
+    "arguments" : [ {
+      "id" : "P1",
+      "side" : "applicant",
+      "text" : "The domestic authorities interfered with the applicant’s freedom of expression by ordering him to publish a specific apology and by imposing a fine for slander, thereby restricting his ability to communicate freely in the public arena.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.85,
+      "baseScore" : 0.85,
+      "finalStrength" : 0.97,
+      "edges" : [ {
+        "from" : "P1",
+        "to" : "V",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "interference",
+      "factor" : "interference",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "P2",
+      "side" : "applicant",
+      "text" : "The measures pursued a legitimate aim – protecting the good name and professional credibility of the newspaper and its former editor – but the interference was not necessary, as the applicant was a public‑figure and the statements were made in a public setting, so a less restrictive alternative (e.g., a court‑ordered retraction without forced publication) would have sufficed.",
+      "category" : "other",
+      "strength" : 0.55,
+      "baseScore" : 0.55,
+      "finalStrength" : 0.55,
+      "edges" : [ {
+        "from" : "P2",
+        "to" : "V",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "A less restrictive alternative (court‑ordered retraction) could have sufficed",
+      "factor" : "necessity_overall",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "P3",
+      "side" : "applicant",
+      "text" : "The expression concerned matters of public interest – allegations of sexual abuse and alleged collusion with informers – and the applicant, as a member of parliament, had a heightened duty to inform the public; the domestic courts’ restrictive measures unduly limited this duty.",
+      "category" : "public_interest",
+      "strength" : 0.8,
+      "baseScore" : 0.8,
+      "finalStrength" : 0.94,
+      "edges" : [ {
+        "from" : "P3",
+        "to" : "V",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "Allegations of sexual abuse and collusion are matters of public interest, MP duty to inform",
+      "factor" : "public_interest",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "D1",
+      "side" : "government",
+      "text" : "The domestic authorities’ interference was prescribed by clear, foreseeable law – the Polish civil and criminal statutes that allow courts to order apologies and impose fines for defamation and slander are expressly enacted and provide procedural safeguards, thereby satisfying the requirement of legal certainty.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.85,
+      "baseScore" : 0.85,
+      "finalStrength" : 0.85,
+      "edges" : [ {
+        "from" : "D1",
+        "to" : "NV",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "Clear, foreseeable law with procedural safeguards provides legal certainty",
+      "factor" : "legal_basis",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "D2",
+      "side" : "government",
+      "text" : "The measures pursued a legitimate aim – the protection of the personal rights of the newspaper, its former editor, and the company – which is an objective expressly recognised in Article 10(2) and is of public importance, as reputation is a fundamental right and the newspaper’s credibility is essential for a healthy democratic discourse.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.8,
+      "baseScore" : 0.8,
+      "finalStrength" : 0.8,
+      "edges" : [ {
+        "from" : "D2",
+        "to" : "NV",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "Protection of personal rights is an Article 10(2) objective of public importance",
+      "factor" : "legitimate_aim",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "D3",
+      "side" : "government",
+      "text" : "The interference was necessary in a democratic society: the statements in question were false, unverified accusations that damaged the parties’ reputations, and the courts found that a court‑ordered retraction or a less intrusive sanction would not have sufficed to protect those rights, given the public nature of the allegations and the media attention they attracted.",
+      "category" : "other",
+      "strength" : 0.75,
+      "baseScore" : 0.75,
+      "finalStrength" : 0.5925,
+      "edges" : [ {
+        "from" : "D3",
+        "to" : "NV",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "False, unverified accusations; courts found no less intrusive remedy",
+      "factor" : "necessity_overall",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "P4",
+      "side" : "applicant",
+      "text" : "Rebuttal to D1: The domestic statutes on defamation do not provide a presumption of compliance with the ‘clear, foreseeable law’ requirement, because the courts failed to demonstrate that the specific injunctions (mandatory apology, forced publication on TV) were the only or even the least restrictive means to achieve the legitimate aim; the law allows more discretionary remedies such as a simple retraction or a civil damages claim.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.55,
+      "baseScore" : 0.55,
+      "finalStrength" : 0.55,
+      "edges" : [ {
+        "from" : "P4",
+        "to" : "NV",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "The law allows other remedies, so presumption of compliance is not automatic",
+      "factor" : "legal_basis",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "P5",
+      "side" : "applicant",
+      "text" : "Rebuttal to D2: The protection of the newspaper’s reputation, while legitimate, is not a ‘public importance’ objective in the sense of Article 10(2) because the alleged defamatory statements were made by a public figure in a public forum and the newspaper’s credibility is already protected by the broader freedom of expression regime; thus the Court’s intervention exceeded the scope of a legitimate aim.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.6,
+      "baseScore" : 0.6,
+      "finalStrength" : 0.6,
+      "edges" : [ {
+        "from" : "P5",
+        "to" : "NV",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "Reputation of a newspaper is not a public‑importance objective under Article 10(2)",
+      "factor" : "legitimate_aim",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "P6",
+      "side" : "applicant",
+      "text" : "Reinforcement of P1: The compulsory apology, mandated to be broadcast on a national TV channel, constitutes a coercive interference that goes beyond mere restriction of speech; it imposes a specific message on the public, effectively curbing the applicant’s ability to express his own views and thereby violating the core of Article 10.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.7,
+      "baseScore" : 0.7,
+      "finalStrength" : 0.94,
+      "edges" : [ {
+        "from" : "P6",
+        "to" : "V",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "Mandatory apology on TV imposes a specific message, coercing the speaker",
+      "factor" : "interference",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "D4",
+      "side" : "government",
+      "text" : "The Polish civil and criminal legislation explicitly authorises courts to order the publication of a retraction or apology and to impose fines for defamation, and the courts in this case followed the procedural safeguards set out in those statutes; thus the interference was prescribed by clear, foreseeable law and complied with Article 10(2)‑(3).",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.8,
+      "baseScore" : 0.8,
+      "finalStrength" : 0.8,
+      "edges" : [ {
+        "from" : "D4",
+        "to" : "NV",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "Statutes expressly authorize court‑ordered retractions and fines for defamation",
+      "factor" : "legal_basis",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "D5",
+      "side" : "government",
+      "text" : "The legitimate aim pursued—protecting the personal rights of the newspaper and its former editor—is an objective recognised in Article 10(2) and of public importance, because the credibility of a news outlet is essential to a functioning democratic discourse; the courts’ decision to require a public apology on a national TV channel was the least restrictive means available to secure that aim, given the widespread media coverage and the need to correct false statements that had already damaged reputations.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.75,
+      "baseScore" : 0.75,
+      "finalStrength" : 0.9375,
+      "edges" : [ {
+        "from" : "D5",
+        "to" : "NV",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "Credibility of a news outlet is essential for democratic discourse, a public‑importance aim",
+      "factor" : "legitimate_aim",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "D6",
+      "side" : "government",
+      "text" : "The mandatory apology and its publication on TV were necessary in a democratic society: the statements in question were unverified accusations that caused real harm to the parties’ reputations, and a mere civil damages claim or a less intrusive retraction would not have adequately compensated the damage or deterred future defamatory conduct, especially considering the high public profile of the parties involved.",
+      "category" : "other",
+      "strength" : 0.7,
+      "baseScore" : 0.7,
+      "finalStrength" : 0.9099999999999999,
+      "edges" : [ {
+        "from" : "D6",
+        "to" : "NV",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "The apology was necessary to compensate and deter, given the high profile and real harm",
+      "factor" : "necessity_overall",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "P7",
+      "side" : "applicant",
+      "text" : "The courts’ assessment that a mandatory apology on national TV was ‘necessary’ fails the proportionality test: the statements, while false, were already publicly refuted by the applicant in the Rzeczpospolita interview, and the parties had already suffered reputational harm; a simple court‑ordered retraction or a civil damages claim would have been sufficient to restore their rights, making the TV apology an excess of restriction.",
+      "category" : "other",
+      "strength" : 0.6,
+      "baseScore" : 0.6,
+      "finalStrength" : 0.20999999999999996,
+      "edges" : [ {
+        "from" : "P7",
+        "to" : "D3",
+        "relation" : "attack"
+      } ],
+      "depth" : 2,
+      "rationale" : "0.60",
+      "factor" : "necessity_overall",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "P8",
+      "side" : "applicant",
+      "text" : "The compulsory apology imposes a specific, negative message on the public that the applicant must broadcast, thereby curtailing his own communicative autonomy; this coercion is not a mere restriction of speech but a direct interference with the content of his expression, which is at the core of Article 10’s protection.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.8,
+      "baseScore" : 0.8,
+      "finalStrength" : 0.8,
+      "edges" : [ {
+        "from" : "P8",
+        "to" : "P1",
+        "relation" : "support"
+      }, {
+        "from" : "P8",
+        "to" : "P6",
+        "relation" : "support"
+      } ],
+      "depth" : 2,
+      "rationale" : "0.80",
+      "factor" : "interference",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "P9",
+      "side" : "applicant",
+      "text" : "The applicant’s role as a member of parliament gives him a heightened duty to inform the public on matters of public interest; the courts’ order to publish a forced apology on a national channel unduly hampers that duty, producing a chilling effect on parliamentary debate and limiting the applicant’s ability to engage with constituents on the very allegations he raised.",
+      "category" : "other",
+      "strength" : 0.7,
+      "baseScore" : 0.7,
+      "finalStrength" : 0.7,
+      "edges" : [ {
+        "from" : "P9",
+        "to" : "P3",
+        "relation" : "support"
+      } ],
+      "depth" : 2,
+      "rationale" : "0.70",
+      "factor" : "speaker_role",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "D7",
+      "side" : "government",
+      "text" : "Rebuttal to P7: The court’s assessment that a mandatory apology on national TV was unnecessary fails the proportionality test because the false statements had already reached a nationwide audience through multiple media outlets; a simple retraction would not have ensured that the public received a clear, authoritative correction and the parties could not rely on the limited reach of a civil‑law remedy. Thus the court correctly found the TV apology necessary to protect the newspaper’s and former editor’s reputations.",
+      "category" : "other",
+      "strength" : 0.65,
+      "baseScore" : 0.65,
+      "finalStrength" : 0.65,
+      "edges" : [ {
+        "from" : "D7",
+        "to" : "P7",
+        "relation" : "attack"
+      } ],
+      "depth" : 3,
+      "rationale" : "0.65",
+      "factor" : "necessity_overall",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "D8",
+      "side" : "government",
+      "text" : "Reinforcement of D5: The credibility of a newspaper is a fundamental element of a democratic society; protecting the personal rights of the press is therefore an objective of public importance under Article 10(2). Given the extensive media coverage of the allegations, the court’s requirement that the apology be broadcast on a national channel was the least restrictive means available to ensure that the public received an accurate correction of the false statements.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.75,
+      "baseScore" : 0.75,
+      "finalStrength" : 0.75,
+      "edges" : [ {
+        "from" : "D8",
+        "to" : "D5",
+        "relation" : "support"
+      } ],
+      "depth" : 2,
+      "rationale" : "0.75",
+      "factor" : "legitimate_aim",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "D9",
+      "side" : "government",
+      "text" : "Reinforcement of D6: The statements in question caused real, irreparable harm to the newspaper’s reputation and to the former editor’s personal rights. A civil‑law claim for damages would not have effectively compensated this harm nor deterred future defamatory conduct, especially given the high public profile of the parties involved. Therefore the mandatory apology and its publication on TV were necessary in a democratic society to safeguard the legitimate aim of protecting personal rights.",
+      "category" : "other",
+      "strength" : 0.7,
+      "baseScore" : 0.7,
+      "finalStrength" : 0.7,
+      "edges" : [ {
+        "from" : "D9",
+        "to" : "D6",
+        "relation" : "support"
+      } ],
+      "depth" : 2,
+      "rationale" : "0.70",
+      "factor" : "necessity_overall",
+      "secondFactor" : null,
+      "concession" : false
+    } ],
+    "pruned" : [ ]
+  }
+}

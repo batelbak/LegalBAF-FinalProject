@@ -1,0 +1,111 @@
+{
+  "caseId" : "001-140771",
+  "title" : "Tešić v. Serbia",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.753
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.8
+  } ],
+  "actualOutcome" : null,
+  "predictedOutcome" : "no_violation",
+  "violationStrength" : 0.753,
+  "noViolationStrength" : 0.8,
+  "arguments" : [ {
+    "id" : "A1",
+    "side" : "applicant",
+    "text" : "The applicant reaffirmed her complaint. She added that the newspaper article was the journalist's responsibility and that she had provided Ms SN with the relevant information but had never seen the piece before its publication. In any event, the fact remained that Mr NB had failed to adequately represent the applicant throughout the proceedings in question.",
+    "category" : "truth_and_verification",
+    "strength" : 0.2,
+    "baseScore" : 0.2,
+    "finalStrength" : 0.01200000000000001,
+    "edges" : [ {
+      "from" : "A1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "The applicant claims her lawyer failed to represent her, but offers no evidence; the point is about factual accuracy, hence truth_and_verification. The lack of evidence makes the argument weak (0.2)."
+  }, {
+    "id" : "G1",
+    "side" : "government",
+    "text" : "The Government admitted that the applicant's freedom of expression had been restricted. This restriction, however, had been in accordance with the applicable domestic law and had pursued the legitimate aim of protecting the reputation of others. The competent civil courts had also properly assessed the facts and adequately applied the relevant domestic legislation.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "G1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "The government argues the restriction was lawful and aimed at protecting reputation, a classic lawfulness_and_aim issue. The argument is reasonably strong (0.6)."
+  }, {
+    "id" : "A2",
+    "side" : "applicant",
+    "text" : "The civil judgments rendered against the applicant amounted therefore to, at best, a disproportionate interference with her freedom of expression, particularly bearing in mind the pension-related deductions imposed in the course of the enforcement proceedings and considering her dire financial and medical situation.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "finalStrength" : 0.5,
+    "edges" : [ {
+      "from" : "A2",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "The applicant contends that the civil judgments and pension deductions constitute a disproportionate interference, which is a severity_of_sanction claim. The argument is contestable, hence 0.5."
+  }, {
+    "id" : "G2",
+    "side" : "government",
+    "text" : "The applicant's allegation to the effect that her lawyer, Mr NB, had deliberately failed to represent her properly in a pending civil case, had been a statement of fact in support of which no credible evidence had ever been offered. This statement had likewise not been given in any constructive social context, but merely as an expression of the applicant's personal dissatisfaction.",
+    "category" : "truth_and_verification",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.94,
+    "edges" : [ {
+      "from" : "G2",
+      "to" : "A1",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "The government attacks A1 by asserting the factual claim lacks credible evidence, a truth_and_verification point. The attack is fairly strong (0.7)."
+  }, {
+    "id" : "G3",
+    "side" : "government",
+    "text" : "Further, Mr NB, being a practising lawyer, could not have remained passive in the face of such serious allegations undermining his very livelihood. Finally, the Government argued that neither the sum which had been awarded to Mr NB by the civil courts, consistent with damages awarded in other similar cases, nor the manner of its subsequent enforcement could be deemed disproportionate.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.8,
+    "edges" : [ {
+      "from" : "G3",
+      "to" : "G2",
+      "relation" : "support"
+    } ],
+    "depth" : 3,
+    "rationale" : "The government supports G2 by arguing the damages and enforcement are not disproportionate, a severity_of_sanction argument. It is moderately strong (0.6)."
+  }, {
+    "id" : "G4",
+    "side" : "government",
+    "text" : "While, admittedly, the applicant's pension had been low this could not have absolved her from paying for the profound damage caused to Mr NB. In any event, approximately one third of the total principal sum due to be paid by the applicant consisted of the costs incurred by Mr NB in the course of the civil and enforcement proceedings.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "finalStrength" : 0.5,
+    "edges" : [ {
+      "from" : "G4",
+      "to" : "G3",
+      "relation" : "support"
+    } ],
+    "depth" : 4,
+    "rationale" : "The government further justifies the sanctions by citing the applicant’s low pension, again a severity_of_sanction point. The argument is contestable, so 0.5."
+  } ],
+  "pruned" : [ ]
+}

@@ -1,0 +1,129 @@
+{
+  "caseId" : "001-84828",
+  "title" : "Albayrak v. Turkey",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.7
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.9874
+  } ],
+  "actualOutcome" : null,
+  "predictedOutcome" : "no_violation",
+  "violationStrength" : 0.7,
+  "noViolationStrength" : 0.9874,
+  "arguments" : [ {
+    "id" : "A1",
+    "side" : "applicant",
+    "text" : "The applicant maintained his allegations. He claimed, in particular, that people were automatically accused of being separatists or terrorists if they affirmed their Kurdish identity. He alleged that there existed a general policy of neutralising the influence of Kurdish civil servants by appointing them to certain regions or insignificant posts.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.25,
+    "baseScore" : 0.25,
+    "finalStrength" : 0.25,
+    "edges" : [ {
+      "from" : "A1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "No evidence of a systematic policy, only a claim",
+    "factor" : "interference",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G1",
+    "side" : "government",
+    "text" : "The Government referred to their earlier submissions and maintained that the interference with the applicant's right to freedom of expression was justified under the provisions of the second paragraph of Article 10.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "finalStrength" : 0.55,
+    "edges" : [ {
+      "from" : "G1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Article 10(2) allows restrictions for national security",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A2",
+    "side" : "applicant",
+    "text" : "The applicant submitted that despite the fact that he was a senior judge, he was appointed to lower-ranking jurisdictions. The applicant alleged that investigation were been opened against him for no reason. He maintained that he was unable to follow the publications he wanted to read for fear of misinterpretation.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.2,
+    "baseScore" : 0.2,
+    "finalStrength" : 0.2,
+    "edges" : [ {
+      "from" : "A2",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "No proof that the sanctions were arbitrary",
+    "factor" : "interference",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G2",
+    "side" : "government",
+    "text" : "They submitted that the disciplinary sanction against the applicant had not been based on his habit of reading publications of the PKK or for watching MedTV. In this connection they stated that the investigation conducted against the applicant had established, inter alia, that the applicant had been emphasising the differences between ethnic origins and therefore created the impression that he was no longer impartial.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "G2",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Impartiality is a legitimate aim for judges",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G3",
+    "side" : "government",
+    "text" : "In addition, they noted that he had failed to observe the profession's regulations as regards hours and clothing as well as maintaining good relations with his colleagues.",
+    "category" : "status_of_person",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "finalStrength" : 0.3,
+    "edges" : [ {
+      "from" : "G3",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Minor procedural infractions, not a serious restriction",
+    "factor" : "target_status",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G4",
+    "side" : "government",
+    "text" : "The Government stressed that by reading a publication of the PKK which had been subsequently banned and by behaving in a manner which displayed sympathy for the terrorist organisation, the applicant had undermined the honour and dignity of the judiciary as well as respect for his own position as a judge and that therefore the disciplinary measure imposed on him had been proportionate.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.8,
+    "edges" : [ {
+      "from" : "G4",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Evidence of extremist content justifies the sanction",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  } ],
+  "pruned" : [ ]
+}

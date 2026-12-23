@@ -1,0 +1,211 @@
+{
+  "caseId" : "001-210039",
+  "title" : "Dareskizb Ltd v. Armenia",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.912375
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.051724631266234444
+  } ],
+  "actualOutcome" : null,
+  "predictedOutcome" : "violation",
+  "violationStrength" : 0.912375,
+  "noViolationStrength" : 0.051724631266234444,
+  "arguments" : [ {
+    "id" : "P1",
+    "side" : "applicant",
+    "text" : "The article in question reported on allegations of criminal involvement by Armenian officials, based on information allegedly provided by a Russian national club, without any independent verification, and was published in a daily newspaper with a wide public reach, thus constituting a public expression of information that was not factually substantiated.",
+    "category" : "truth_and_verification",
+    "strength" : 0.95,
+    "baseScore" : 0.95,
+    "finalStrength" : 0.95,
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "P1",
+      "to" : "D3",
+      "relation" : "attack"
+    }, {
+      "from" : "P1",
+      "to" : "D1",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "The article reported unverified allegations, not independently substantiated facts.",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P2",
+    "side" : "applicant",
+    "text" : "The domestic court found that the statements in the article did not correspond to reality, relying solely on a Russian prosecutor's office letter stating no material evidence of the MPs' involvement, which was not independently corroborated, and thus the judgment rested on a factual basis that was both uncertain and not clearly established by domestic law.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.3169645,
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "The court relied on an unverified Russian letter, lacking independent corroboration.",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P3",
+    "side" : "applicant",
+    "text" : "The imposition of a retraction and a damage award of 2,000 times the minimum wage—amounting to over three times the applicant company’s monthly income—creates a chilling effect on freedom of expression, particularly in a context where media reporting on political figures is inherently sensitive, and where no independent evidence was presented to support the allegations.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.9,
+    "baseScore" : 0.9,
+    "finalStrength" : 0.9,
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "A 2,000x minimum wage award creates disproportionate chilling effect on expression.",
+    "factor" : "sanction",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D1",
+    "side" : "government",
+    "text" : "The interference was prescribed by a clear and foreseeable law: Article 1087.1 of the Civil Code establishes that a statement is defamatory if it tarnishes a person's honour, dignity or reputation, does not correspond to reality, and is made publicly. This standard was applied directly by the domestic court, which is accessible and predictable to all media actors.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.9,
+    "baseScore" : 0.9,
+    "finalStrength" : 0.04500000000000004,
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "NV",
+      "relation" : "support"
+    }, {
+      "from" : "D1",
+      "to" : "P4",
+      "relation" : "attack"
+    }, {
+      "from" : "D1",
+      "to" : "P6",
+      "relation" : "attack"
+    }, {
+      "from" : "D1",
+      "to" : "P2",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Article 1087.1 is clear, accessible, and directly applied by domestic court.",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D2",
+    "side" : "government",
+    "text" : "The Russian prosecutor's office letter, though not independently verified, was cited by the domestic court as a factual basis for the claim that the allegations lacked material evidence. While the letter's origin is not independently confirmed, it was presented as part of the official record of a state investigation and was used by the court in a formal legal context, satisfying the requirement of a factual basis under domestic law.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.17025,
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "P2",
+      "relation" : "attack"
+    }, {
+      "from" : "D2",
+      "to" : "V",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "The letter was used in formal legal context, satisfying domestic factual basis requirement.",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D3",
+    "side" : "government",
+    "text" : "The interference served a legitimate aim: protecting the public reputation of elected officials, whose integrity is essential to democratic governance. The allegations involved criminal activity such as drug trafficking and money laundering, which threaten public order and the legitimacy of public office, making the protection of reputational integrity a core democratic interest.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "finalStrength" : 0.04249999999999998,
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "NV",
+      "relation" : "support"
+    }, {
+      "from" : "D3",
+      "to" : "P5",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Protection of elected officials' reputations serves democratic legitimacy interest.",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P4",
+    "side" : "applicant",
+    "text" : "The article did not report on independently verified facts but instead presented allegations as if they were confirmed, using terms such as 'involvement in criminal cases' and 'close ties with Russian criminal gangs'—phrasing that constitute a value judgment on the integrity of public officials rather than a factual statement, and thus fall outside the scope of legitimate public expression under Article 10.",
+    "category" : "truth_and_verification",
+    "strength" : 0.9,
+    "baseScore" : 0.9,
+    "finalStrength" : 0.8594999999999999,
+    "edges" : [ {
+      "from" : "P4",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Phrasing constitutes value judgment, not factual reporting",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P5",
+    "side" : "applicant",
+    "text" : "The damage award of 2,000 times the minimum wage—amounting to over three times the applicant company’s monthly income—creates a disproportionate and chilling effect on freedom of expression, especially in a context where media reporting on political figures is essential to democratic accountability, and where no evidence was presented to support the allegations.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "finalStrength" : 0.813875,
+    "edges" : [ {
+      "from" : "P5",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Award disproportionate to expression and context",
+    "factor" : "sanction",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P6",
+    "side" : "applicant",
+    "text" : "The Russian prosecutor's office letter, while cited by the domestic court, was not independently verified or presented as part of a public investigation, and its use as a factual basis for defamatory claims lacks any independent corroboration or public access, thus failing to meet the requirement of a clear and credible factual foundation under domestic law.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "finalStrength" : 0.7162499999999999,
+    "edges" : [ {
+      "from" : "P6",
+      "to" : "D2",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Letter not independently verified or publicly accessible",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  } ],
+  "pruned" : [ ]
+}

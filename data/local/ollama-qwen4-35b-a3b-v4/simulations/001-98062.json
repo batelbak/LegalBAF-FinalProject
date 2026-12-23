@@ -1,0 +1,1803 @@
+{
+  "caseId" : "001-98062",
+  "title" : "Ruokanen and Others v. Finland",
+  "rounds" : 3,
+  "maxArguments" : 3,
+  "events" : [ {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P1",
+    "text" : "The article addressed a matter of clear public interest: whether police inaction allowed a serious crime — gang rape — to go unprosecuted, and whether athletes enjoyed impunity. The press has a duty to report such matters, and the domestic courts wrongly concluded that the \"core area\" of press freedom was not at stake, ignoring that the police only began investigating after the article was published, which strongly suggests the press's intervention was precisely what triggered accountability.",
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "V",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P2",
+    "text" : "The applicants acted in good faith and exercised due diligence: the article's factual account was based on the victim's contemporaneous written statement given the morning after the rape, corroborated by at least two witnesses, and further supported by several other persons. The domestic courts imposed an impossibly high standard by requiring the journalists to independently verify the truth of a rape allegation beyond what the victim and multiple corroborating witnesses already provided, effectively demanding that journalists substitute themselves for the criminal investigation.",
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "V",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P3",
+    "text" : "The sanctions imposed were severe and carried a significant chilling effect on journalistic freedom: the applicants were criminally convicted of aggravated defamation, sentenced to day-fines, and ordered jointly and severally to pay EUR 89,000 in damages to the entire baseball team. Such heavy financial and criminal consequences for publishing a good-faith report on a matter of public interest will deter the press from reporting on serious crimes and potential police inaction in future, undermining the press's watchdog function in a democratic society.",
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "V",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D1",
+    "text" : "The article's factual basis was fundamentally unreliable: the police investigation concluded that the victim could not identify any offender nor clarify the events sufficiently to attribute the crime to any person, and she chose not to report the rape herself, suggesting her initial account was not reliable — the applicants published a gravely damaging accusation of a serious crime based on a single, unverified statement from a person who subsequently declined to press charges.",
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "V",
+      "relation" : "attack"
+    }, {
+      "from" : "D1",
+      "to" : "P2",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D2",
+    "text" : "The applicants published an article accusing identifiable individuals of the most serious crime — aggravated gang rape, carrying a maximum penalty of ten years — without making any attempt to contact the players, their team, or the victim before publication, and the article itself implied guilt by stating that \"several players participated in the rape\" before any judicial determination, thereby violating the presumption of innocence of all players and constituting a premature public trial.",
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "V",
+      "relation" : "attack"
+    }, {
+      "from" : "D2",
+      "to" : "P1",
+      "relation" : "attack"
+    }, {
+      "from" : "D2",
+      "to" : "P2",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D3",
+    "text" : "The domestic courts conducted a careful and proportionate balancing exercise under Article 10, explicitly engaging with the Convention framework including the Pedersen and Baadsgaard standard that the more serious the allegation, the more solid the factual basis must be, and correctly concluded that the applicants' failure to verify such a grave accusation — despite having ample opportunity to contact the players and the victim — fell short of the professional diligence required when reporting allegations of serious criminal conduct.",
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "V",
+      "relation" : "attack"
+    }, {
+      "from" : "D3",
+      "to" : "P2",
+      "relation" : "attack"
+    }, {
+      "from" : "D3",
+      "to" : "P3",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "P1",
+    "category" : "public_interest",
+    "strength" : 0.72,
+    "baseScore" : 0.72,
+    "rationale" : "Genuine public interest in police inaction and athlete impunity; press triggered investigation, but domestic courts disputed core-area status.",
+    "strengths" : {
+      "V" : 0.86,
+      "NV" : 0.5,
+      "P1" : 0.72
+    },
+    "violationStrength" : 0.86,
+    "noViolationStrength" : 0.5,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "P2",
+    "category" : "truth_and_verification",
+    "strength" : 0.68,
+    "baseScore" : 0.68,
+    "rationale" : "Contemporaneous statement plus multiple corroborating witnesses provides a reasonable factual basis; courts demanded more than responsible journalism requires.",
+    "strengths" : {
+      "V" : 0.9551999999999999,
+      "NV" : 0.5,
+      "P1" : 0.72,
+      "P2" : 0.68
+    },
+    "violationStrength" : 0.9551999999999999,
+    "noViolationStrength" : 0.5,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "P3",
+    "category" : "severity_of_sanction",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "rationale" : "Criminal conviction plus EUR 89,000 joint damages is a severe sanction with clear chilling effect on press watchdog role.",
+    "strengths" : {
+      "V" : 0.98656,
+      "NV" : 0.5,
+      "P1" : 0.72,
+      "P2" : 0.68,
+      "P3" : 0.7
+    },
+    "violationStrength" : 0.98656,
+    "noViolationStrength" : 0.5,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "D1",
+    "category" : "truth_and_verification",
+    "strength" : 0.42,
+    "baseScore" : 0.42,
+    "rationale" : "Overstates unreliability: victim's statement was corroborated by multiple witnesses; police failure to identify offenders does not negate the factual basis journalists had.",
+    "strengths" : {
+      "V" : 0.7645648,
+      "NV" : 0.5,
+      "P1" : 0.72,
+      "P2" : 0.39440000000000003,
+      "P3" : 0.7,
+      "D1" : 0.42
+    },
+    "violationStrength" : 0.7645648,
+    "noViolationStrength" : 0.5,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "D2",
+    "category" : "truth_and_verification",
+    "strength" : 0.73,
+    "baseScore" : 0.73,
+    "rationale" : "Strong point: no pre-publication contact with accused, article implied guilt of identifiable persons for a very serious crime, undermining presumption of innocence.",
+    "strengths" : {
+      "V" : 0.47032800992,
+      "NV" : 0.5,
+      "P1" : 0.19440000000000002,
+      "P2" : 0.10648800000000003,
+      "P3" : 0.7,
+      "D1" : 0.42,
+      "D2" : 0.73
+    },
+    "violationStrength" : 0.47032800992,
+    "noViolationStrength" : 0.5,
+    "leading" : "no_violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "D3",
+    "category" : "other",
+    "strength" : 0.62,
+    "baseScore" : 0.62,
+    "rationale" : "Domestic courts engaged with Convention standards and applied Pedersen proportionality test; their reasoning was relevant and sufficient.",
+    "strengths" : {
+      "V" : 0.2460626177562879,
+      "NV" : 0.5,
+      "P1" : 0.19440000000000002,
+      "P2" : 0.040465439999999964,
+      "P3" : 0.26599999999999996,
+      "D1" : 0.42,
+      "D2" : 0.73,
+      "D3" : 0.62
+    },
+    "violationStrength" : 0.2460626177562879,
+    "noViolationStrength" : 0.5,
+    "leading" : "no_violation"
+  }, {
+    "type" : "link",
+    "round" : 2,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P1",
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "NV",
+      "relation" : "attack"
+    }, {
+      "from" : "P1",
+      "to" : "D1",
+      "relation" : "attack"
+    } ],
+    "strengths" : {
+      "V" : 0.2519353356600215,
+      "NV" : 0.4028,
+      "P1" : 0.19440000000000002,
+      "P2" : 0.04616185766400005,
+      "P3" : 0.26599999999999996,
+      "D1" : 0.338352,
+      "D2" : 0.73,
+      "D3" : 0.62
+    },
+    "violationStrength" : 0.2519353356600215,
+    "noViolationStrength" : 0.4028,
+    "leading" : "no_violation"
+  }, {
+    "type" : "link",
+    "round" : 2,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P2",
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "strengths" : {
+      "V" : 0.2519353356600215,
+      "NV" : 0.3842060037329408,
+      "P1" : 0.19440000000000002,
+      "P2" : 0.04616185766400005,
+      "P3" : 0.26599999999999996,
+      "D1" : 0.338352,
+      "D2" : 0.73,
+      "D3" : 0.62
+    },
+    "violationStrength" : 0.2519353356600215,
+    "noViolationStrength" : 0.3842060037329408,
+    "leading" : "no_violation"
+  }, {
+    "type" : "link",
+    "round" : 2,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P3",
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "strengths" : {
+      "V" : 0.2519353356600215,
+      "NV" : 0.28200720673997853,
+      "P1" : 0.19440000000000002,
+      "P2" : 0.04616185766400005,
+      "P3" : 0.26599999999999996,
+      "D1" : 0.338352,
+      "D2" : 0.73,
+      "D3" : 0.62
+    },
+    "violationStrength" : 0.2519353356600215,
+    "noViolationStrength" : 0.28200720673997853,
+    "leading" : "no_violation"
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D4",
+    "text" : "The applicants' own conduct undermined their claim to good faith: the magazine published the article on 11 May 2001, yet did not contact the players for their comments until after publication, and only printed their denial in a subsequent issue. This demonstrates that the applicants did not act with the professional diligence expected of journalists reporting accusations of the gravest nature — had they sought the players' side before going to press, they would have known that the accusation was immediately and categorically denied, calling into question whether publication was even justified.",
+    "edges" : [ {
+      "from" : "D4",
+      "to" : "V",
+      "relation" : "attack"
+    }, {
+      "from" : "D4",
+      "to" : "P2",
+      "relation" : "attack"
+    }, {
+      "from" : "D4",
+      "to" : "P3",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D5",
+    "text" : "The applicant's argument that the press's intervention triggered police action actually demonstrates why the domestic courts' concern about premature accusation was warranted: the article itself stated that the victim \"does not wish, at least for the time being, to report the incident to the police,\" meaning the applicants published unproven criminal allegations against identifiable individuals while simultaneously acknowledging that no criminal process had been initiated — the subsequent police investigation that was interrupted precisely because the victim could not identify the offenders confirms that the accusation was never substantiated to the level required for such a grave charge.",
+    "edges" : [ {
+      "from" : "D5",
+      "to" : "V",
+      "relation" : "attack"
+    }, {
+      "from" : "D5",
+      "to" : "P1",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D6",
+    "text" : "The domestic courts' reasoning on the balancing exercise was thorough and Convention-compliant: they explicitly cited Article 10 § 2 of the Convention, engaged with the Pedersen and Baadsgaard standard requiring a more solid factual basis for more serious allegations, and applied this framework to conclude that the applicants' failure to verify — despite having multiple avenues open to them including contacting the victim, the players, and the folk high school — fell short of what professional ethics demand when accusing individuals of a crime carrying a maximum sentence of ten years. This is precisely the kind of careful proportionality review that Article 10 contemplates domestic authorities performing.",
+    "edges" : [ {
+      "from" : "D6",
+      "to" : "NV",
+      "relation" : "support"
+    }, {
+      "from" : "D6",
+      "to" : "P3",
+      "relation" : "attack"
+    }, {
+      "from" : "D6",
+      "to" : "D1",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "D4",
+    "category" : "truth_and_verification",
+    "strength" : 0.78,
+    "baseScore" : 0.78,
+    "rationale" : "Failure to seek accused's side before publishing gravest accusation is a strong good-faith deficiency under ECtHR case-law.",
+    "strengths" : {
+      "V" : 0.13209050796121247,
+      "NV" : 0.37537685136678756,
+      "P1" : 0.19440000000000002,
+      "P2" : 0.010155608686080009,
+      "P3" : 0.05852000000000013,
+      "D1" : 0.338352,
+      "D2" : 0.73,
+      "D3" : 0.62,
+      "D4" : 0.78
+    },
+    "violationStrength" : 0.13209050796121247,
+    "noViolationStrength" : 0.37537685136678756,
+    "leading" : "no_violation"
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "D5",
+    "category" : "truth_and_verification",
+    "strength" : 0.72,
+    "baseScore" : 0.72,
+    "rationale" : "Effectively rebuts public-interest claim by showing accusation was never substantiated; strong factual rebuttal.",
+    "strengths" : {
+      "V" : 0.06090720651387427,
+      "NV" : 0.44099788386544103,
+      "P1" : 0.054432000000000036,
+      "P2" : 0.00925329612810255,
+      "P3" : 0.05852000000000013,
+      "D1" : 0.39713856,
+      "D2" : 0.73,
+      "D3" : 0.62,
+      "D4" : 0.78,
+      "D5" : 0.72
+    },
+    "violationStrength" : 0.06090720651387427,
+    "noViolationStrength" : 0.44099788386544103,
+    "leading" : "no_violation"
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "D6",
+    "category" : "other",
+    "strength" : 0.68,
+    "baseScore" : 0.68,
+    "rationale" : "Demonstrates domestic courts performed proper Convention-compliant balancing; overlaps substantially with D3.",
+    "strengths" : {
+      "V" : 0.038302257631285364,
+      "NV" : 0.8023840187119594,
+      "P1" : 0.054432000000000036,
+      "P2" : 0.003333342238617587,
+      "P3" : 0.01872639999999992,
+      "D1" : 0.78282944,
+      "D2" : 0.73,
+      "D3" : 0.62,
+      "D4" : 0.78,
+      "D5" : 0.72,
+      "D6" : 0.68
+    },
+    "violationStrength" : 0.038302257631285364,
+    "noViolationStrength" : 0.8023840187119594,
+    "leading" : "no_violation"
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P4",
+    "text" : "The Appeal Court's own reasoning demonstrates the arbitrariness of the domestic courts' approach: it dismissed the victim's statement as unreliable precisely because she had not reported the rape to the police, yet rape is an offence that, under Finnish law, always requires ex officio public prosecution — meaning the victim had no legal power to decide whether prosecution would occur, and her failure to file a complaint cannot reasonably be read as undermining her credibility.",
+    "edges" : [ {
+      "from" : "P4",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "P4",
+      "to" : "NV",
+      "relation" : "attack"
+    }, {
+      "from" : "P4",
+      "to" : "D1",
+      "relation" : "attack"
+    }, {
+      "from" : "P4",
+      "to" : "D5",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P5",
+    "text" : "The domestic courts applied the Pedersen and Baadsgaard standard selectively and asymmetrically: they demanded that the applicants provide a \"more solid factual basis\" than what the criminal investigation itself ultimately produced, yet the police investigation was interrupted not because the rape did not occur but because the victim could not identify specific offenders — a failure of identification that is entirely different from a finding that no rape took place, and one that the courts conflated with a finding that the accusation was baseless.",
+    "edges" : [ {
+      "from" : "P5",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "P5",
+      "to" : "NV",
+      "relation" : "attack"
+    }, {
+      "from" : "P5",
+      "to" : "D3",
+      "relation" : "attack"
+    }, {
+      "from" : "P5",
+      "to" : "D6",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P6",
+    "text" : "The government's argument that the applicants should have contacted the players before publication fundamentally misapprehends the journalistic dilemma: if the applicants had contacted the players and been told of their categorical denial, they would have faced the choice of either suppressing a credible account from a victim and multiple corroborating witnesses or publishing over the players' denial — either course would have exposed them to criminal liability, placing journalists in an impossible position that cannot be what Article 10 protects.",
+    "edges" : [ {
+      "from" : "P6",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "P6",
+      "to" : "NV",
+      "relation" : "attack"
+    }, {
+      "from" : "P6",
+      "to" : "D2",
+      "relation" : "attack"
+    }, {
+      "from" : "P6",
+      "to" : "D4",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D7",
+    "text" : "The applicants' own article explicitly stated that the victim \"had given a written statement about the incident but does not wish, at least for the time being, to report the incident to the police\" — this was the applicants' own characterization of the factual basis, and by publishing this disclaimer while simultaneously presenting the accusation as established fact, the applicants demonstrated that they were aware the account had not been tested through any criminal process, yet chose to publish it as though it were verified; this undercuts the claim that they acted with the professional caution the gravity of the accusation required.",
+    "edges" : [ {
+      "from" : "D7",
+      "to" : "V",
+      "relation" : "attack"
+    }, {
+      "from" : "D7",
+      "to" : "P2",
+      "relation" : "attack"
+    }, {
+      "from" : "D7",
+      "to" : "P6",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D8",
+    "text" : "Even accepting that the applicant P6 describes a \"journalistic dilemma,\" the dilemma was self-created: the applicants chose to publish an article accusing identifiable individuals of aggravated gang rape without having made any pre-publication contact with the players, the team, or the victim herself — as the Appeal Court found, they \"stated that they did not even try to contact\" any of them — and Article 10 cannot be invoked to relieve journalists of the professional obligation to seek the other side's account before leveling such devastating accusations, particularly when the failure to do so was a conscious editorial choice rather than an impossibility.",
+    "edges" : [ {
+      "from" : "D8",
+      "to" : "V",
+      "relation" : "attack"
+    }, {
+      "from" : "D8",
+      "to" : "P6",
+      "relation" : "attack"
+    }, {
+      "from" : "D8",
+      "to" : "D2",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D9",
+    "text" : "The applicant P5's argument that the police investigation's failure to identify specific offenders is \"entirely different from a finding that no rape took place\" actually reinforces the government's position rather than undermining it: the article's central factual claim was not merely that a rape occurred but that \"several players of the team participated in the rape\" and that some were holding the victim while others watched — these were specific, verifiable accusations of criminal conduct by identifiable persons, and the fact that neither the police investigation nor any subsequent process could substantiate them demonstrates that the applicants published a gravely damaging factual account whose accuracy was, at best, unverifiable at the time of publication.",
+    "edges" : [ {
+      "from" : "D9",
+      "to" : "V",
+      "relation" : "attack"
+    }, {
+      "from" : "D9",
+      "to" : "P5",
+      "relation" : "attack"
+    }, {
+      "from" : "D9",
+      "to" : "D1",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "P4",
+    "category" : "other",
+    "strength" : 0.72,
+    "baseScore" : 0.72,
+    "rationale" : "Strongly exposes logical flaw in domestic courts' credibility assessment; specific factual point about Finnish ex officio prosecution law.",
+    "strengths" : {
+      "V" : 0.3905817366958938,
+      "NV" : 0.4549603436081379,
+      "P1" : 0.15520895999999995,
+      "P2" : 0.009440417351556984,
+      "P3" : 0.01872639999999992,
+      "D1" : 0.38494742630400003,
+      "D2" : 0.73,
+      "D3" : 0.62,
+      "D4" : 0.78,
+      "D5" : 0.2016,
+      "D6" : 0.68,
+      "P4" : 0.72
+    },
+    "violationStrength" : 0.3905817366958938,
+    "noViolationStrength" : 0.4549603436081379,
+    "leading" : "no_violation"
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "P5",
+    "category" : "truth_and_verification",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "rationale" : "Insightful distinction between failure to identify and finding of no crime, but courts could reasonably treat unverified identification as undermining the specific accusation.",
+    "strengths" : {
+      "V" : 0.4651847826503538,
+      "NV" : 0.20101613483986014,
+      "P1" : 0.15520895999999995,
+      "P2" : 0.02248653279896151,
+      "P3" : 0.07705759599999995,
+      "D1" : 0.227867426304,
+      "D2" : 0.73,
+      "D3" : 0.27899999999999997,
+      "D4" : 0.78,
+      "D5" : 0.2016,
+      "D6" : 0.306,
+      "P4" : 0.72,
+      "P5" : 0.55
+    },
+    "violationStrength" : 0.4651847826503538,
+    "noViolationStrength" : 0.20101613483986014,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "P6",
+    "category" : "truth_and_verification",
+    "strength" : 0.42,
+    "baseScore" : 0.42,
+    "rationale" : "Raises genuine structural concern about Article 10 and impossible positions, but the dilemma was avoidable through pre-publication verification.",
+    "strengths" : {
+      "V" : 0.5547344747226488,
+      "NV" : 0.17031984896742958,
+      "P1" : 0.3314573568,
+      "P2" : 0.12273782592498328,
+      "P3" : 0.1918033616799999,
+      "D1" : 0.20714061484032004,
+      "D2" : 0.4234,
+      "D3" : 0.27899999999999997,
+      "D4" : 0.4524,
+      "D5" : 0.2016,
+      "D6" : 0.306,
+      "P4" : 0.72,
+      "P5" : 0.55,
+      "P6" : 0.42
+    },
+    "violationStrength" : 0.5547344747226488,
+    "noViolationStrength" : 0.17031984896742958,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "D7",
+    "category" : "truth_and_verification",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "rationale" : "Sharp observation that the article's own disclaimer reveals awareness of unverified status, but the disclaimer could also be read as transparent sourcing.",
+    "strengths" : {
+      "V" : 0.4867140337289985,
+      "NV" : 0.18458091325496362,
+      "P1" : 0.24333315840000003,
+      "P2" : 0.031163737347430498,
+      "P3" : 0.13443047883999992,
+      "D1" : 0.21750402057216003,
+      "D2" : 0.5767,
+      "D3" : 0.27899999999999997,
+      "D4" : 0.6162000000000001,
+      "D5" : 0.2016,
+      "D6" : 0.306,
+      "P4" : 0.72,
+      "P5" : 0.55,
+      "P6" : 0.21,
+      "D7" : 0.5
+    },
+    "violationStrength" : 0.4867140337289985,
+    "noViolationStrength" : 0.18458091325496362,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "D8",
+    "category" : "truth_and_verification",
+    "strength" : 0.78,
+    "baseScore" : 0.78,
+    "rationale" : "Decisively rebuts the 'impossible position' claim by showing the dilemma was self-created through conscious editorial choice not to verify.",
+    "strengths" : {
+      "V" : 0.4481809946762989,
+      "NV" : 0.2052610677926634,
+      "P1" : 0.041316625151999964,
+      "P2" : 0.003422782825815207,
+      "P3" : 0.08967963022479997,
+      "D1" : 0.2412611648821248,
+      "D2" : 0.928126,
+      "D3" : 0.27899999999999997,
+      "D4" : 0.7439640000000001,
+      "D5" : 0.2016,
+      "D6" : 0.306,
+      "P4" : 0.72,
+      "P5" : 0.55,
+      "P6" : 0.04620000000000002,
+      "D7" : 0.5,
+      "D8" : 0.78
+    },
+    "violationStrength" : 0.4481809946762989,
+    "noViolationStrength" : 0.2052610677926634,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "D9",
+    "category" : "truth_and_verification",
+    "strength" : 0.68,
+    "baseScore" : 0.68,
+    "rationale" : "Effectively turns P5's argument around: the article's specific accusations about identifiable actors were never substantiated by any process.",
+    "strengths" : {
+      "V" : 0.39880245994069324,
+      "NV" : 0.3814215280586194,
+      "P1" : 0.041316625151999964,
+      "P2" : 0.0015482612786874572,
+      "P3" : 0.03854350508101634,
+      "D1" : 0.4940855720753152,
+      "D2" : 0.928126,
+      "D3" : 0.51088,
+      "D4" : 0.7439640000000001,
+      "D5" : 0.2016,
+      "D6" : 0.56032,
+      "P4" : 0.72,
+      "P5" : 0.176,
+      "P6" : 0.04620000000000002,
+      "D7" : 0.5,
+      "D8" : 0.78,
+      "D9" : 0.68
+    },
+    "violationStrength" : 0.39880245994069324,
+    "noViolationStrength" : 0.3814215280586194,
+    "leading" : "violation"
+  }, {
+    "type" : "verdict",
+    "violationStrength" : 0.39880245994069324,
+    "noViolationStrength" : 0.3814215280586194,
+    "strengths" : {
+      "V" : 0.39880245994069324,
+      "NV" : 0.3814215280586194,
+      "P1" : 0.041316625151999964,
+      "P2" : 0.0015482612786874572,
+      "P3" : 0.03854350508101634,
+      "D1" : 0.4940855720753152,
+      "D2" : 0.928126,
+      "D3" : 0.51088,
+      "D4" : 0.7439640000000001,
+      "D5" : 0.2016,
+      "D6" : 0.56032,
+      "P4" : 0.72,
+      "P5" : 0.176,
+      "P6" : 0.04620000000000002,
+      "D7" : 0.5,
+      "D8" : 0.78,
+      "D9" : 0.68
+    },
+    "predicted" : "violation",
+    "actual" : null,
+    "semantics" : "DF-QuAD",
+    "alternatives" : {
+      "df-quad" : {
+        "name" : "DF-QuAD",
+        "violationStrength" : 0.39880245994069324,
+        "noViolationStrength" : 0.3814215280586194,
+        "leading" : "violation"
+      },
+      "quad" : {
+        "name" : "QuAD",
+        "violationStrength" : 0.45288273049176747,
+        "noViolationStrength" : 0.43727525086786084,
+        "leading" : "violation"
+      },
+      "euler" : {
+        "name" : "Euler-based",
+        "violationStrength" : 0.2939357342868245,
+        "noViolationStrength" : 0.2819925714598779,
+        "leading" : "violation"
+      }
+    }
+  } ],
+  "transcript" : [ {
+    "round" : 1,
+    "argumentId" : "P1",
+    "side" : "applicant",
+    "text" : "The article addressed a matter of clear public interest: whether police inaction allowed a serious crime — gang rape — to go unprosecuted, and whether athletes enjoyed impunity. The press has a duty to report such matters, and the domestic courts wrongly concluded that the \"core area\" of press freedom was not at stake, ignoring that the police only began investigating after the article was published, which strongly suggests the press's intervention was precisely what triggered accountability.",
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "P2",
+    "side" : "applicant",
+    "text" : "The applicants acted in good faith and exercised due diligence: the article's factual account was based on the victim's contemporaneous written statement given the morning after the rape, corroborated by at least two witnesses, and further supported by several other persons. The domestic courts imposed an impossibly high standard by requiring the journalists to independently verify the truth of a rape allegation beyond what the victim and multiple corroborating witnesses already provided, effectively demanding that journalists substitute themselves for the criminal investigation.",
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "P3",
+    "side" : "applicant",
+    "text" : "The sanctions imposed were severe and carried a significant chilling effect on journalistic freedom: the applicants were criminally convicted of aggravated defamation, sentenced to day-fines, and ordered jointly and severally to pay EUR 89,000 in damages to the entire baseball team. Such heavy financial and criminal consequences for publishing a good-faith report on a matter of public interest will deter the press from reporting on serious crimes and potential police inaction in future, undermining the press's watchdog function in a democratic society.",
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "D1",
+    "side" : "government",
+    "text" : "The article's factual basis was fundamentally unreliable: the police investigation concluded that the victim could not identify any offender nor clarify the events sufficiently to attribute the crime to any person, and she chose not to report the rape herself, suggesting her initial account was not reliable — the applicants published a gravely damaging accusation of a serious crime based on a single, unverified statement from a person who subsequently declined to press charges.",
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "V",
+      "relation" : "attack"
+    }, {
+      "from" : "D1",
+      "to" : "P2",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "D2",
+    "side" : "government",
+    "text" : "The applicants published an article accusing identifiable individuals of the most serious crime — aggravated gang rape, carrying a maximum penalty of ten years — without making any attempt to contact the players, their team, or the victim before publication, and the article itself implied guilt by stating that \"several players participated in the rape\" before any judicial determination, thereby violating the presumption of innocence of all players and constituting a premature public trial.",
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "V",
+      "relation" : "attack"
+    }, {
+      "from" : "D2",
+      "to" : "P1",
+      "relation" : "attack"
+    }, {
+      "from" : "D2",
+      "to" : "P2",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "D3",
+    "side" : "government",
+    "text" : "The domestic courts conducted a careful and proportionate balancing exercise under Article 10, explicitly engaging with the Convention framework including the Pedersen and Baadsgaard standard that the more serious the allegation, the more solid the factual basis must be, and correctly concluded that the applicants' failure to verify such a grave accusation — despite having ample opportunity to contact the players and the victim — fell short of the professional diligence required when reporting allegations of serious criminal conduct.",
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "V",
+      "relation" : "attack"
+    }, {
+      "from" : "D3",
+      "to" : "P2",
+      "relation" : "attack"
+    }, {
+      "from" : "D3",
+      "to" : "P3",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "P1",
+    "side" : "applicant",
+    "text" : "The article addressed a matter of clear public interest: whether police inaction allowed a serious crime — gang rape — to go unprosecuted, and whether athletes enjoyed impunity. The press has a duty to report such matters, and the domestic courts wrongly concluded that the \"core area\" of press freedom was not at stake, ignoring that the police only began investigating after the article was published, which strongly suggests the press's intervention was precisely what triggered accountability.",
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "NV",
+      "relation" : "attack"
+    }, {
+      "from" : "P1",
+      "to" : "D1",
+      "relation" : "attack"
+    } ],
+    "reuse" : true,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "P2",
+    "side" : "applicant",
+    "text" : "The applicants acted in good faith and exercised due diligence: the article's factual account was based on the victim's contemporaneous written statement given the morning after the rape, corroborated by at least two witnesses, and further supported by several other persons. The domestic courts imposed an impossibly high standard by requiring the journalists to independently verify the truth of a rape allegation beyond what the victim and multiple corroborating witnesses already provided, effectively demanding that journalists substitute themselves for the criminal investigation.",
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "reuse" : true,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "P3",
+    "side" : "applicant",
+    "text" : "The sanctions imposed were severe and carried a significant chilling effect on journalistic freedom: the applicants were criminally convicted of aggravated defamation, sentenced to day-fines, and ordered jointly and severally to pay EUR 89,000 in damages to the entire baseball team. Such heavy financial and criminal consequences for publishing a good-faith report on a matter of public interest will deter the press from reporting on serious crimes and potential police inaction in future, undermining the press's watchdog function in a democratic society.",
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "reuse" : true,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "D4",
+    "side" : "government",
+    "text" : "The applicants' own conduct undermined their claim to good faith: the magazine published the article on 11 May 2001, yet did not contact the players for their comments until after publication, and only printed their denial in a subsequent issue. This demonstrates that the applicants did not act with the professional diligence expected of journalists reporting accusations of the gravest nature — had they sought the players' side before going to press, they would have known that the accusation was immediately and categorically denied, calling into question whether publication was even justified.",
+    "edges" : [ {
+      "from" : "D4",
+      "to" : "V",
+      "relation" : "attack"
+    }, {
+      "from" : "D4",
+      "to" : "P2",
+      "relation" : "attack"
+    }, {
+      "from" : "D4",
+      "to" : "P3",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "D5",
+    "side" : "government",
+    "text" : "The applicant's argument that the press's intervention triggered police action actually demonstrates why the domestic courts' concern about premature accusation was warranted: the article itself stated that the victim \"does not wish, at least for the time being, to report the incident to the police,\" meaning the applicants published unproven criminal allegations against identifiable individuals while simultaneously acknowledging that no criminal process had been initiated — the subsequent police investigation that was interrupted precisely because the victim could not identify the offenders confirms that the accusation was never substantiated to the level required for such a grave charge.",
+    "edges" : [ {
+      "from" : "D5",
+      "to" : "V",
+      "relation" : "attack"
+    }, {
+      "from" : "D5",
+      "to" : "P1",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "D6",
+    "side" : "government",
+    "text" : "The domestic courts' reasoning on the balancing exercise was thorough and Convention-compliant: they explicitly cited Article 10 § 2 of the Convention, engaged with the Pedersen and Baadsgaard standard requiring a more solid factual basis for more serious allegations, and applied this framework to conclude that the applicants' failure to verify — despite having multiple avenues open to them including contacting the victim, the players, and the folk high school — fell short of what professional ethics demand when accusing individuals of a crime carrying a maximum sentence of ten years. This is precisely the kind of careful proportionality review that Article 10 contemplates domestic authorities performing.",
+    "edges" : [ {
+      "from" : "D6",
+      "to" : "NV",
+      "relation" : "support"
+    }, {
+      "from" : "D6",
+      "to" : "P3",
+      "relation" : "attack"
+    }, {
+      "from" : "D6",
+      "to" : "D1",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "P4",
+    "side" : "applicant",
+    "text" : "The Appeal Court's own reasoning demonstrates the arbitrariness of the domestic courts' approach: it dismissed the victim's statement as unreliable precisely because she had not reported the rape to the police, yet rape is an offence that, under Finnish law, always requires ex officio public prosecution — meaning the victim had no legal power to decide whether prosecution would occur, and her failure to file a complaint cannot reasonably be read as undermining her credibility.",
+    "edges" : [ {
+      "from" : "P4",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "P4",
+      "to" : "NV",
+      "relation" : "attack"
+    }, {
+      "from" : "P4",
+      "to" : "D1",
+      "relation" : "attack"
+    }, {
+      "from" : "P4",
+      "to" : "D5",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "P5",
+    "side" : "applicant",
+    "text" : "The domestic courts applied the Pedersen and Baadsgaard standard selectively and asymmetrically: they demanded that the applicants provide a \"more solid factual basis\" than what the criminal investigation itself ultimately produced, yet the police investigation was interrupted not because the rape did not occur but because the victim could not identify specific offenders — a failure of identification that is entirely different from a finding that no rape took place, and one that the courts conflated with a finding that the accusation was baseless.",
+    "edges" : [ {
+      "from" : "P5",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "P5",
+      "to" : "NV",
+      "relation" : "attack"
+    }, {
+      "from" : "P5",
+      "to" : "D3",
+      "relation" : "attack"
+    }, {
+      "from" : "P5",
+      "to" : "D6",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "P6",
+    "side" : "applicant",
+    "text" : "The government's argument that the applicants should have contacted the players before publication fundamentally misapprehends the journalistic dilemma: if the applicants had contacted the players and been told of their categorical denial, they would have faced the choice of either suppressing a credible account from a victim and multiple corroborating witnesses or publishing over the players' denial — either course would have exposed them to criminal liability, placing journalists in an impossible position that cannot be what Article 10 protects.",
+    "edges" : [ {
+      "from" : "P6",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "P6",
+      "to" : "NV",
+      "relation" : "attack"
+    }, {
+      "from" : "P6",
+      "to" : "D2",
+      "relation" : "attack"
+    }, {
+      "from" : "P6",
+      "to" : "D4",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "D7",
+    "side" : "government",
+    "text" : "The applicants' own article explicitly stated that the victim \"had given a written statement about the incident but does not wish, at least for the time being, to report the incident to the police\" — this was the applicants' own characterization of the factual basis, and by publishing this disclaimer while simultaneously presenting the accusation as established fact, the applicants demonstrated that they were aware the account had not been tested through any criminal process, yet chose to publish it as though it were verified; this undercuts the claim that they acted with the professional caution the gravity of the accusation required.",
+    "edges" : [ {
+      "from" : "D7",
+      "to" : "V",
+      "relation" : "attack"
+    }, {
+      "from" : "D7",
+      "to" : "P2",
+      "relation" : "attack"
+    }, {
+      "from" : "D7",
+      "to" : "P6",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "D8",
+    "side" : "government",
+    "text" : "Even accepting that the applicant P6 describes a \"journalistic dilemma,\" the dilemma was self-created: the applicants chose to publish an article accusing identifiable individuals of aggravated gang rape without having made any pre-publication contact with the players, the team, or the victim herself — as the Appeal Court found, they \"stated that they did not even try to contact\" any of them — and Article 10 cannot be invoked to relieve journalists of the professional obligation to seek the other side's account before leveling such devastating accusations, particularly when the failure to do so was a conscious editorial choice rather than an impossibility.",
+    "edges" : [ {
+      "from" : "D8",
+      "to" : "V",
+      "relation" : "attack"
+    }, {
+      "from" : "D8",
+      "to" : "P6",
+      "relation" : "attack"
+    }, {
+      "from" : "D8",
+      "to" : "D2",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "D9",
+    "side" : "government",
+    "text" : "The applicant P5's argument that the police investigation's failure to identify specific offenders is \"entirely different from a finding that no rape took place\" actually reinforces the government's position rather than undermining it: the article's central factual claim was not merely that a rape occurred but that \"several players of the team participated in the rape\" and that some were holding the victim while others watched — these were specific, verifiable accusations of criminal conduct by identifiable persons, and the fact that neither the police investigation nor any subsequent process could substantiate them demonstrates that the applicants published a gravely damaging factual account whose accuracy was, at best, unverifiable at the time of publication.",
+    "edges" : [ {
+      "from" : "D9",
+      "to" : "V",
+      "relation" : "attack"
+    }, {
+      "from" : "D9",
+      "to" : "P5",
+      "relation" : "attack"
+    }, {
+      "from" : "D9",
+      "to" : "D1",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  } ],
+  "timeline" : [ {
+    "round" : 1,
+    "arguments" : 6,
+    "violationStrength" : 0.2460626177562879,
+    "noViolationStrength" : 0.5,
+    "leading" : "no_violation"
+  }, {
+    "round" : 2,
+    "arguments" : 9,
+    "violationStrength" : 0.038302257631285364,
+    "noViolationStrength" : 0.8023840187119594,
+    "leading" : "no_violation"
+  }, {
+    "round" : 3,
+    "arguments" : 15,
+    "violationStrength" : 0.39880245994069324,
+    "noViolationStrength" : 0.3814215280586194,
+    "leading" : "violation"
+  } ],
+  "assessment" : [ {
+    "argument" : {
+      "id" : "P1",
+      "side" : "applicant",
+      "text" : "The article addressed a matter of clear public interest: whether police inaction allowed a serious crime — gang rape — to go unprosecuted, and whether athletes enjoyed impunity. The press has a duty to report such matters, and the domestic courts wrongly concluded that the \"core area\" of press freedom was not at stake, ignoring that the police only began investigating after the article was published, which strongly suggests the press's intervention was precisely what triggered accountability."
+    },
+    "category" : "PUBLIC_INTEREST",
+    "strength" : 0.72,
+    "rationale" : "Genuine public interest in police inaction and athlete impunity; press triggered investigation, but domestic courts disputed core-area status.",
+    "duplicateOf" : null,
+    "factor" : "public_interest",
+    "secondFactor" : "speaker_role",
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P2",
+      "side" : "applicant",
+      "text" : "The applicants acted in good faith and exercised due diligence: the article's factual account was based on the victim's contemporaneous written statement given the morning after the rape, corroborated by at least two witnesses, and further supported by several other persons. The domestic courts imposed an impossibly high standard by requiring the journalists to independently verify the truth of a rape allegation beyond what the victim and multiple corroborating witnesses already provided, effectively demanding that journalists substitute themselves for the criminal investigation."
+    },
+    "category" : "TRUTH_AND_VERIFICATION",
+    "strength" : 0.68,
+    "rationale" : "Contemporaneous statement plus multiple corroborating witnesses provides a reasonable factual basis; courts demanded more than responsible journalism requires.",
+    "duplicateOf" : null,
+    "factor" : "good_faith",
+    "secondFactor" : "fact_or_opinion",
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P3",
+      "side" : "applicant",
+      "text" : "The sanctions imposed were severe and carried a significant chilling effect on journalistic freedom: the applicants were criminally convicted of aggravated defamation, sentenced to day-fines, and ordered jointly and severally to pay EUR 89,000 in damages to the entire baseball team. Such heavy financial and criminal consequences for publishing a good-faith report on a matter of public interest will deter the press from reporting on serious crimes and potential police inaction in future, undermining the press's watchdog function in a democratic society."
+    },
+    "category" : "SEVERITY_OF_SANCTION",
+    "strength" : 0.7,
+    "rationale" : "Criminal conviction plus EUR 89,000 joint damages is a severe sanction with clear chilling effect on press watchdog role.",
+    "duplicateOf" : null,
+    "factor" : "sanction",
+    "secondFactor" : "reach_and_impact",
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D1",
+      "side" : "government",
+      "text" : "The article's factual basis was fundamentally unreliable: the police investigation concluded that the victim could not identify any offender nor clarify the events sufficiently to attribute the crime to any person, and she chose not to report the rape herself, suggesting her initial account was not reliable — the applicants published a gravely damaging accusation of a serious crime based on a single, unverified statement from a person who subsequently declined to press charges."
+    },
+    "category" : "TRUTH_AND_VERIFICATION",
+    "strength" : 0.42,
+    "rationale" : "Overstates unreliability: victim's statement was corroborated by multiple witnesses; police failure to identify offenders does not negate the factual basis journalists had.",
+    "duplicateOf" : null,
+    "factor" : "fact_or_opinion",
+    "secondFactor" : "good_faith",
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D2",
+      "side" : "government",
+      "text" : "The applicants published an article accusing identifiable individuals of the most serious crime — aggravated gang rape, carrying a maximum penalty of ten years — without making any attempt to contact the players, their team, or the victim before publication, and the article itself implied guilt by stating that \"several players participated in the rape\" before any judicial determination, thereby violating the presumption of innocence of all players and constituting a premature public trial."
+    },
+    "category" : "TRUTH_AND_VERIFICATION",
+    "strength" : 0.73,
+    "rationale" : "Strong point: no pre-publication contact with accused, article implied guilt of identifiable persons for a very serious crime, undermining presumption of innocence.",
+    "duplicateOf" : null,
+    "factor" : "good_faith",
+    "secondFactor" : "competing_interest",
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D3",
+      "side" : "government",
+      "text" : "The domestic courts conducted a careful and proportionate balancing exercise under Article 10, explicitly engaging with the Convention framework including the Pedersen and Baadsgaard standard that the more serious the allegation, the more solid the factual basis must be, and correctly concluded that the applicants' failure to verify such a grave accusation — despite having ample opportunity to contact the players and the victim — fell short of the professional diligence required when reporting allegations of serious criminal conduct."
+    },
+    "category" : "OTHER",
+    "strength" : 0.62,
+    "rationale" : "Domestic courts engaged with Convention standards and applied Pedersen proportionality test; their reasoning was relevant and sufficient.",
+    "duplicateOf" : null,
+    "factor" : "domestic_reasoning",
+    "secondFactor" : "good_faith",
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D4",
+      "side" : "government",
+      "text" : "The applicants' own conduct undermined their claim to good faith: the magazine published the article on 11 May 2001, yet did not contact the players for their comments until after publication, and only printed their denial in a subsequent issue. This demonstrates that the applicants did not act with the professional diligence expected of journalists reporting accusations of the gravest nature — had they sought the players' side before going to press, they would have known that the accusation was immediately and categorically denied, calling into question whether publication was even justified."
+    },
+    "category" : "TRUTH_AND_VERIFICATION",
+    "strength" : 0.78,
+    "rationale" : "Failure to seek accused's side before publishing gravest accusation is a strong good-faith deficiency under ECtHR case-law.",
+    "duplicateOf" : null,
+    "factor" : "good_faith",
+    "secondFactor" : "fact_or_opinion",
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D5",
+      "side" : "government",
+      "text" : "The applicant's argument that the press's intervention triggered police action actually demonstrates why the domestic courts' concern about premature accusation was warranted: the article itself stated that the victim \"does not wish, at least for the time being, to report the incident to the police,\" meaning the applicants published unproven criminal allegations against identifiable individuals while simultaneously acknowledging that no criminal process had been initiated — the subsequent police investigation that was interrupted precisely because the victim could not identify the offenders confirms that the accusation was never substantiated to the level required for such a grave charge."
+    },
+    "category" : "TRUTH_AND_VERIFICATION",
+    "strength" : 0.72,
+    "rationale" : "Effectively rebuts public-interest claim by showing accusation was never substantiated; strong factual rebuttal.",
+    "duplicateOf" : null,
+    "factor" : "fact_or_opinion",
+    "secondFactor" : "good_faith",
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D6",
+      "side" : "government",
+      "text" : "The domestic courts' reasoning on the balancing exercise was thorough and Convention-compliant: they explicitly cited Article 10 § 2 of the Convention, engaged with the Pedersen and Baadsgaard standard requiring a more solid factual basis for more serious allegations, and applied this framework to conclude that the applicants' failure to verify — despite having multiple avenues open to them including contacting the victim, the players, and the folk high school — fell short of what professional ethics demand when accusing individuals of a crime carrying a maximum sentence of ten years. This is precisely the kind of careful proportionality review that Article 10 contemplates domestic authorities performing."
+    },
+    "category" : "OTHER",
+    "strength" : 0.68,
+    "rationale" : "Demonstrates domestic courts performed proper Convention-compliant balancing; overlaps substantially with D3.",
+    "duplicateOf" : null,
+    "factor" : "domestic_reasoning",
+    "secondFactor" : "sanction",
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P4",
+      "side" : "applicant",
+      "text" : "The Appeal Court's own reasoning demonstrates the arbitrariness of the domestic courts' approach: it dismissed the victim's statement as unreliable precisely because she had not reported the rape to the police, yet rape is an offence that, under Finnish law, always requires ex officio public prosecution — meaning the victim had no legal power to decide whether prosecution would occur, and her failure to file a complaint cannot reasonably be read as undermining her credibility."
+    },
+    "category" : "OTHER",
+    "strength" : 0.72,
+    "rationale" : "Strongly exposes logical flaw in domestic courts' credibility assessment; specific factual point about Finnish ex officio prosecution law.",
+    "duplicateOf" : null,
+    "factor" : "domestic_reasoning",
+    "secondFactor" : "good_faith",
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P5",
+      "side" : "applicant",
+      "text" : "The domestic courts applied the Pedersen and Baadsgaard standard selectively and asymmetrically: they demanded that the applicants provide a \"more solid factual basis\" than what the criminal investigation itself ultimately produced, yet the police investigation was interrupted not because the rape did not occur but because the victim could not identify specific offenders — a failure of identification that is entirely different from a finding that no rape took place, and one that the courts conflated with a finding that the accusation was baseless."
+    },
+    "category" : "TRUTH_AND_VERIFICATION",
+    "strength" : 0.55,
+    "rationale" : "Insightful distinction between failure to identify and finding of no crime, but courts could reasonably treat unverified identification as undermining the specific accusation.",
+    "duplicateOf" : null,
+    "factor" : "fact_or_opinion",
+    "secondFactor" : "domestic_reasoning",
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P6",
+      "side" : "applicant",
+      "text" : "The government's argument that the applicants should have contacted the players before publication fundamentally misapprehends the journalistic dilemma: if the applicants had contacted the players and been told of their categorical denial, they would have faced the choice of either suppressing a credible account from a victim and multiple corroborating witnesses or publishing over the players' denial — either course would have exposed them to criminal liability, placing journalists in an impossible position that cannot be what Article 10 protects."
+    },
+    "category" : "TRUTH_AND_VERIFICATION",
+    "strength" : 0.42,
+    "rationale" : "Raises genuine structural concern about Article 10 and impossible positions, but the dilemma was avoidable through pre-publication verification.",
+    "duplicateOf" : null,
+    "factor" : "good_faith",
+    "secondFactor" : "speaker_role",
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D7",
+      "side" : "government",
+      "text" : "The applicants' own article explicitly stated that the victim \"had given a written statement about the incident but does not wish, at least for the time being, to report the incident to the police\" — this was the applicants' own characterization of the factual basis, and by publishing this disclaimer while simultaneously presenting the accusation as established fact, the applicants demonstrated that they were aware the account had not been tested through any criminal process, yet chose to publish it as though it were verified; this undercuts the claim that they acted with the professional caution the gravity of the accusation required."
+    },
+    "category" : "TRUTH_AND_VERIFICATION",
+    "strength" : 0.5,
+    "rationale" : "Sharp observation that the article's own disclaimer reveals awareness of unverified status, but the disclaimer could also be read as transparent sourcing.",
+    "duplicateOf" : null,
+    "factor" : "good_faith",
+    "secondFactor" : "fact_or_opinion",
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D8",
+      "side" : "government",
+      "text" : "Even accepting that the applicant P6 describes a \"journalistic dilemma,\" the dilemma was self-created: the applicants chose to publish an article accusing identifiable individuals of aggravated gang rape without having made any pre-publication contact with the players, the team, or the victim herself — as the Appeal Court found, they \"stated that they did not even try to contact\" any of them — and Article 10 cannot be invoked to relieve journalists of the professional obligation to seek the other side's account before leveling such devastating accusations, particularly when the failure to do so was a conscious editorial choice rather than an impossibility."
+    },
+    "category" : "TRUTH_AND_VERIFICATION",
+    "strength" : 0.78,
+    "rationale" : "Decisively rebuts the 'impossible position' claim by showing the dilemma was self-created through conscious editorial choice not to verify.",
+    "duplicateOf" : null,
+    "factor" : "good_faith",
+    "secondFactor" : "speaker_role",
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D9",
+      "side" : "government",
+      "text" : "The applicant P5's argument that the police investigation's failure to identify specific offenders is \"entirely different from a finding that no rape took place\" actually reinforces the government's position rather than undermining it: the article's central factual claim was not merely that a rape occurred but that \"several players of the team participated in the rape\" and that some were holding the victim while others watched — these were specific, verifiable accusations of criminal conduct by identifiable persons, and the fact that neither the police investigation nor any subsequent process could substantiate them demonstrates that the applicants published a gravely damaging factual account whose accuracy was, at best, unverifiable at the time of publication."
+    },
+    "category" : "TRUTH_AND_VERIFICATION",
+    "strength" : 0.68,
+    "rationale" : "Effectively turns P5's argument around: the article's specific accusations about identifiable actors were never substantiated by any process.",
+    "duplicateOf" : null,
+    "factor" : "fact_or_opinion",
+    "secondFactor" : "good_faith",
+    "concession" : false
+  } ],
+  "pruned" : { },
+  "violationStrength" : 0.39880245994069324,
+  "noViolationStrength" : 0.3814215280586194,
+  "strengths" : {
+    "V" : 0.39880245994069324,
+    "NV" : 0.3814215280586194,
+    "P1" : 0.041316625151999964,
+    "P2" : 0.0015482612786874572,
+    "P3" : 0.03854350508101634,
+    "D1" : 0.4940855720753152,
+    "D2" : 0.928126,
+    "D3" : 0.51088,
+    "D4" : 0.7439640000000001,
+    "D5" : 0.2016,
+    "D6" : 0.56032,
+    "P4" : 0.72,
+    "P5" : 0.176,
+    "P6" : 0.04620000000000002,
+    "D7" : 0.5,
+    "D8" : 0.78,
+    "D9" : 0.68
+  },
+  "predicted" : "violation",
+  "actual" : null,
+  "semantics" : "DF-QuAD",
+  "alternatives" : {
+    "df-quad" : {
+      "name" : "DF-QuAD",
+      "violationStrength" : 0.39880245994069324,
+      "noViolationStrength" : 0.3814215280586194,
+      "leading" : "violation"
+    },
+    "quad" : {
+      "name" : "QuAD",
+      "violationStrength" : 0.45288273049176747,
+      "noViolationStrength" : 0.43727525086786084,
+      "leading" : "violation"
+    },
+    "euler" : {
+      "name" : "Euler-based",
+      "violationStrength" : 0.2939357342868245,
+      "noViolationStrength" : 0.2819925714598779,
+      "leading" : "violation"
+    }
+  },
+  "comparison" : {
+    "actual" : null,
+    "simulated" : {
+      "predicted" : "violation",
+      "violationStrength" : 0.39880245994069324,
+      "noViolationStrength" : 0.3814215280586194,
+      "margin" : 0.017380931882073847,
+      "arguments" : {
+        "applicant" : 6,
+        "government" : 9
+      },
+      "attacks" : 34,
+      "supports" : 10,
+      "maxDepth" : 1,
+      "multiTarget" : 15,
+      "baseScoreByCategory" : {
+        "applicant" : {
+          "other" : 0.72,
+          "public_interest" : 0.72,
+          "severity_of_sanction" : 0.7,
+          "truth_and_verification" : 1.65
+        },
+        "government" : {
+          "other" : 1.3,
+          "truth_and_verification" : 4.609999999999999
+        }
+      }
+    },
+    "recorded" : {
+      "predicted" : "no_violation",
+      "violationStrength" : 0.9812736,
+      "noViolationStrength" : 0.99511191654832,
+      "margin" : -0.013838316548320018,
+      "arguments" : {
+        "applicant" : 6,
+        "government" : 10
+      },
+      "attacks" : 3,
+      "supports" : 13,
+      "maxDepth" : 2,
+      "multiTarget" : 0,
+      "baseScoreByCategory" : {
+        "applicant" : {
+          "other" : 0.4,
+          "public_interest" : 1.1600000000000001,
+          "truth_and_verification" : 1.72
+        },
+        "government" : {
+          "content_and_form" : 0.55,
+          "lawfulness_and_aim" : 0.30000000000000004,
+          "other" : 0.87,
+          "severity_of_sanction" : 0.35,
+          "truth_and_verification" : 1.7999999999999998
+        }
+      }
+    },
+    "simulatedMatchesActual" : false,
+    "simulatedMatchesRecorded" : false,
+    "leaderChangedInRounds" : [ 3 ],
+    "settledFromRound" : 3
+  },
+  "graph" : {
+    "caseId" : "001-98062",
+    "title" : "Ruokanen and Others v. Finland",
+    "decisions" : [ {
+      "id" : "V",
+      "text" : "There has been a violation of Article 10 of the Convention.",
+      "outcome" : "violation",
+      "strength" : 0.39880245994069324
+    }, {
+      "id" : "NV",
+      "text" : "There has been no violation of Article 10 of the Convention.",
+      "outcome" : "no_violation",
+      "strength" : 0.3814215280586194
+    } ],
+    "actualOutcome" : null,
+    "predictedOutcome" : "violation",
+    "violationStrength" : 0.39880245994069324,
+    "noViolationStrength" : 0.3814215280586194,
+    "arguments" : [ {
+      "id" : "P1",
+      "side" : "applicant",
+      "text" : "The article addressed a matter of clear public interest: whether police inaction allowed a serious crime — gang rape — to go unprosecuted, and whether athletes enjoyed impunity. The press has a duty to report such matters, and the domestic courts wrongly concluded that the \"core area\" of press freedom was not at stake, ignoring that the police only began investigating after the article was published, which strongly suggests the press's intervention was precisely what triggered accountability.",
+      "category" : "public_interest",
+      "strength" : 0.72,
+      "baseScore" : 0.72,
+      "finalStrength" : 0.041316625151999964,
+      "edges" : [ {
+        "from" : "P1",
+        "to" : "V",
+        "relation" : "support"
+      }, {
+        "from" : "P1",
+        "to" : "NV",
+        "relation" : "attack"
+      }, {
+        "from" : "P1",
+        "to" : "D1",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "Genuine public interest in police inaction and athlete impunity; press triggered investigation, but domestic courts disputed core-area status.",
+      "factor" : "public_interest",
+      "secondFactor" : "speaker_role",
+      "concession" : false
+    }, {
+      "id" : "P2",
+      "side" : "applicant",
+      "text" : "The applicants acted in good faith and exercised due diligence: the article's factual account was based on the victim's contemporaneous written statement given the morning after the rape, corroborated by at least two witnesses, and further supported by several other persons. The domestic courts imposed an impossibly high standard by requiring the journalists to independently verify the truth of a rape allegation beyond what the victim and multiple corroborating witnesses already provided, effectively demanding that journalists substitute themselves for the criminal investigation.",
+      "category" : "truth_and_verification",
+      "strength" : 0.68,
+      "baseScore" : 0.68,
+      "finalStrength" : 0.0015482612786874572,
+      "edges" : [ {
+        "from" : "P2",
+        "to" : "V",
+        "relation" : "support"
+      }, {
+        "from" : "P2",
+        "to" : "NV",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "Contemporaneous statement plus multiple corroborating witnesses provides a reasonable factual basis; courts demanded more than responsible journalism requires.",
+      "factor" : "good_faith",
+      "secondFactor" : "fact_or_opinion",
+      "concession" : false
+    }, {
+      "id" : "P3",
+      "side" : "applicant",
+      "text" : "The sanctions imposed were severe and carried a significant chilling effect on journalistic freedom: the applicants were criminally convicted of aggravated defamation, sentenced to day-fines, and ordered jointly and severally to pay EUR 89,000 in damages to the entire baseball team. Such heavy financial and criminal consequences for publishing a good-faith report on a matter of public interest will deter the press from reporting on serious crimes and potential police inaction in future, undermining the press's watchdog function in a democratic society.",
+      "category" : "severity_of_sanction",
+      "strength" : 0.7,
+      "baseScore" : 0.7,
+      "finalStrength" : 0.03854350508101634,
+      "edges" : [ {
+        "from" : "P3",
+        "to" : "V",
+        "relation" : "support"
+      }, {
+        "from" : "P3",
+        "to" : "NV",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "Criminal conviction plus EUR 89,000 joint damages is a severe sanction with clear chilling effect on press watchdog role.",
+      "factor" : "sanction",
+      "secondFactor" : "reach_and_impact",
+      "concession" : false
+    }, {
+      "id" : "D1",
+      "side" : "government",
+      "text" : "The article's factual basis was fundamentally unreliable: the police investigation concluded that the victim could not identify any offender nor clarify the events sufficiently to attribute the crime to any person, and she chose not to report the rape herself, suggesting her initial account was not reliable — the applicants published a gravely damaging accusation of a serious crime based on a single, unverified statement from a person who subsequently declined to press charges.",
+      "category" : "truth_and_verification",
+      "strength" : 0.42,
+      "baseScore" : 0.42,
+      "finalStrength" : 0.4940855720753152,
+      "edges" : [ {
+        "from" : "D1",
+        "to" : "V",
+        "relation" : "attack"
+      }, {
+        "from" : "D1",
+        "to" : "P2",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "Overstates unreliability: victim's statement was corroborated by multiple witnesses; police failure to identify offenders does not negate the factual basis journalists had.",
+      "factor" : "fact_or_opinion",
+      "secondFactor" : "good_faith",
+      "concession" : false
+    }, {
+      "id" : "D2",
+      "side" : "government",
+      "text" : "The applicants published an article accusing identifiable individuals of the most serious crime — aggravated gang rape, carrying a maximum penalty of ten years — without making any attempt to contact the players, their team, or the victim before publication, and the article itself implied guilt by stating that \"several players participated in the rape\" before any judicial determination, thereby violating the presumption of innocence of all players and constituting a premature public trial.",
+      "category" : "truth_and_verification",
+      "strength" : 0.73,
+      "baseScore" : 0.73,
+      "finalStrength" : 0.928126,
+      "edges" : [ {
+        "from" : "D2",
+        "to" : "V",
+        "relation" : "attack"
+      }, {
+        "from" : "D2",
+        "to" : "P1",
+        "relation" : "attack"
+      }, {
+        "from" : "D2",
+        "to" : "P2",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "Strong point: no pre-publication contact with accused, article implied guilt of identifiable persons for a very serious crime, undermining presumption of innocence.",
+      "factor" : "good_faith",
+      "secondFactor" : "competing_interest",
+      "concession" : false
+    }, {
+      "id" : "D3",
+      "side" : "government",
+      "text" : "The domestic courts conducted a careful and proportionate balancing exercise under Article 10, explicitly engaging with the Convention framework including the Pedersen and Baadsgaard standard that the more serious the allegation, the more solid the factual basis must be, and correctly concluded that the applicants' failure to verify such a grave accusation — despite having ample opportunity to contact the players and the victim — fell short of the professional diligence required when reporting allegations of serious criminal conduct.",
+      "category" : "other",
+      "strength" : 0.62,
+      "baseScore" : 0.62,
+      "finalStrength" : 0.51088,
+      "edges" : [ {
+        "from" : "D3",
+        "to" : "V",
+        "relation" : "attack"
+      }, {
+        "from" : "D3",
+        "to" : "P2",
+        "relation" : "attack"
+      }, {
+        "from" : "D3",
+        "to" : "P3",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "Domestic courts engaged with Convention standards and applied Pedersen proportionality test; their reasoning was relevant and sufficient.",
+      "factor" : "domestic_reasoning",
+      "secondFactor" : "good_faith",
+      "concession" : false
+    }, {
+      "id" : "D4",
+      "side" : "government",
+      "text" : "The applicants' own conduct undermined their claim to good faith: the magazine published the article on 11 May 2001, yet did not contact the players for their comments until after publication, and only printed their denial in a subsequent issue. This demonstrates that the applicants did not act with the professional diligence expected of journalists reporting accusations of the gravest nature — had they sought the players' side before going to press, they would have known that the accusation was immediately and categorically denied, calling into question whether publication was even justified.",
+      "category" : "truth_and_verification",
+      "strength" : 0.78,
+      "baseScore" : 0.78,
+      "finalStrength" : 0.7439640000000001,
+      "edges" : [ {
+        "from" : "D4",
+        "to" : "V",
+        "relation" : "attack"
+      }, {
+        "from" : "D4",
+        "to" : "P2",
+        "relation" : "attack"
+      }, {
+        "from" : "D4",
+        "to" : "P3",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "Failure to seek accused's side before publishing gravest accusation is a strong good-faith deficiency under ECtHR case-law.",
+      "factor" : "good_faith",
+      "secondFactor" : "fact_or_opinion",
+      "concession" : false
+    }, {
+      "id" : "D5",
+      "side" : "government",
+      "text" : "The applicant's argument that the press's intervention triggered police action actually demonstrates why the domestic courts' concern about premature accusation was warranted: the article itself stated that the victim \"does not wish, at least for the time being, to report the incident to the police,\" meaning the applicants published unproven criminal allegations against identifiable individuals while simultaneously acknowledging that no criminal process had been initiated — the subsequent police investigation that was interrupted precisely because the victim could not identify the offenders confirms that the accusation was never substantiated to the level required for such a grave charge.",
+      "category" : "truth_and_verification",
+      "strength" : 0.72,
+      "baseScore" : 0.72,
+      "finalStrength" : 0.2016,
+      "edges" : [ {
+        "from" : "D5",
+        "to" : "V",
+        "relation" : "attack"
+      }, {
+        "from" : "D5",
+        "to" : "P1",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "Effectively rebuts public-interest claim by showing accusation was never substantiated; strong factual rebuttal.",
+      "factor" : "fact_or_opinion",
+      "secondFactor" : "good_faith",
+      "concession" : false
+    }, {
+      "id" : "D6",
+      "side" : "government",
+      "text" : "The domestic courts' reasoning on the balancing exercise was thorough and Convention-compliant: they explicitly cited Article 10 § 2 of the Convention, engaged with the Pedersen and Baadsgaard standard requiring a more solid factual basis for more serious allegations, and applied this framework to conclude that the applicants' failure to verify — despite having multiple avenues open to them including contacting the victim, the players, and the folk high school — fell short of what professional ethics demand when accusing individuals of a crime carrying a maximum sentence of ten years. This is precisely the kind of careful proportionality review that Article 10 contemplates domestic authorities performing.",
+      "category" : "other",
+      "strength" : 0.68,
+      "baseScore" : 0.68,
+      "finalStrength" : 0.56032,
+      "edges" : [ {
+        "from" : "D6",
+        "to" : "NV",
+        "relation" : "support"
+      }, {
+        "from" : "D6",
+        "to" : "P3",
+        "relation" : "attack"
+      }, {
+        "from" : "D6",
+        "to" : "D1",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "Demonstrates domestic courts performed proper Convention-compliant balancing; overlaps substantially with D3.",
+      "factor" : "domestic_reasoning",
+      "secondFactor" : "sanction",
+      "concession" : false
+    }, {
+      "id" : "P4",
+      "side" : "applicant",
+      "text" : "The Appeal Court's own reasoning demonstrates the arbitrariness of the domestic courts' approach: it dismissed the victim's statement as unreliable precisely because she had not reported the rape to the police, yet rape is an offence that, under Finnish law, always requires ex officio public prosecution — meaning the victim had no legal power to decide whether prosecution would occur, and her failure to file a complaint cannot reasonably be read as undermining her credibility.",
+      "category" : "other",
+      "strength" : 0.72,
+      "baseScore" : 0.72,
+      "finalStrength" : 0.72,
+      "edges" : [ {
+        "from" : "P4",
+        "to" : "V",
+        "relation" : "support"
+      }, {
+        "from" : "P4",
+        "to" : "NV",
+        "relation" : "attack"
+      }, {
+        "from" : "P4",
+        "to" : "D1",
+        "relation" : "attack"
+      }, {
+        "from" : "P4",
+        "to" : "D5",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "Strongly exposes logical flaw in domestic courts' credibility assessment; specific factual point about Finnish ex officio prosecution law.",
+      "factor" : "domestic_reasoning",
+      "secondFactor" : "good_faith",
+      "concession" : false
+    }, {
+      "id" : "P5",
+      "side" : "applicant",
+      "text" : "The domestic courts applied the Pedersen and Baadsgaard standard selectively and asymmetrically: they demanded that the applicants provide a \"more solid factual basis\" than what the criminal investigation itself ultimately produced, yet the police investigation was interrupted not because the rape did not occur but because the victim could not identify specific offenders — a failure of identification that is entirely different from a finding that no rape took place, and one that the courts conflated with a finding that the accusation was baseless.",
+      "category" : "truth_and_verification",
+      "strength" : 0.55,
+      "baseScore" : 0.55,
+      "finalStrength" : 0.176,
+      "edges" : [ {
+        "from" : "P5",
+        "to" : "V",
+        "relation" : "support"
+      }, {
+        "from" : "P5",
+        "to" : "NV",
+        "relation" : "attack"
+      }, {
+        "from" : "P5",
+        "to" : "D3",
+        "relation" : "attack"
+      }, {
+        "from" : "P5",
+        "to" : "D6",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "Insightful distinction between failure to identify and finding of no crime, but courts could reasonably treat unverified identification as undermining the specific accusation.",
+      "factor" : "fact_or_opinion",
+      "secondFactor" : "domestic_reasoning",
+      "concession" : false
+    }, {
+      "id" : "P6",
+      "side" : "applicant",
+      "text" : "The government's argument that the applicants should have contacted the players before publication fundamentally misapprehends the journalistic dilemma: if the applicants had contacted the players and been told of their categorical denial, they would have faced the choice of either suppressing a credible account from a victim and multiple corroborating witnesses or publishing over the players' denial — either course would have exposed them to criminal liability, placing journalists in an impossible position that cannot be what Article 10 protects.",
+      "category" : "truth_and_verification",
+      "strength" : 0.42,
+      "baseScore" : 0.42,
+      "finalStrength" : 0.04620000000000002,
+      "edges" : [ {
+        "from" : "P6",
+        "to" : "V",
+        "relation" : "support"
+      }, {
+        "from" : "P6",
+        "to" : "NV",
+        "relation" : "attack"
+      }, {
+        "from" : "P6",
+        "to" : "D2",
+        "relation" : "attack"
+      }, {
+        "from" : "P6",
+        "to" : "D4",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "Raises genuine structural concern about Article 10 and impossible positions, but the dilemma was avoidable through pre-publication verification.",
+      "factor" : "good_faith",
+      "secondFactor" : "speaker_role",
+      "concession" : false
+    }, {
+      "id" : "D7",
+      "side" : "government",
+      "text" : "The applicants' own article explicitly stated that the victim \"had given a written statement about the incident but does not wish, at least for the time being, to report the incident to the police\" — this was the applicants' own characterization of the factual basis, and by publishing this disclaimer while simultaneously presenting the accusation as established fact, the applicants demonstrated that they were aware the account had not been tested through any criminal process, yet chose to publish it as though it were verified; this undercuts the claim that they acted with the professional caution the gravity of the accusation required.",
+      "category" : "truth_and_verification",
+      "strength" : 0.5,
+      "baseScore" : 0.5,
+      "finalStrength" : 0.5,
+      "edges" : [ {
+        "from" : "D7",
+        "to" : "V",
+        "relation" : "attack"
+      }, {
+        "from" : "D7",
+        "to" : "P2",
+        "relation" : "attack"
+      }, {
+        "from" : "D7",
+        "to" : "P6",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "Sharp observation that the article's own disclaimer reveals awareness of unverified status, but the disclaimer could also be read as transparent sourcing.",
+      "factor" : "good_faith",
+      "secondFactor" : "fact_or_opinion",
+      "concession" : false
+    }, {
+      "id" : "D8",
+      "side" : "government",
+      "text" : "Even accepting that the applicant P6 describes a \"journalistic dilemma,\" the dilemma was self-created: the applicants chose to publish an article accusing identifiable individuals of aggravated gang rape without having made any pre-publication contact with the players, the team, or the victim herself — as the Appeal Court found, they \"stated that they did not even try to contact\" any of them — and Article 10 cannot be invoked to relieve journalists of the professional obligation to seek the other side's account before leveling such devastating accusations, particularly when the failure to do so was a conscious editorial choice rather than an impossibility.",
+      "category" : "truth_and_verification",
+      "strength" : 0.78,
+      "baseScore" : 0.78,
+      "finalStrength" : 0.78,
+      "edges" : [ {
+        "from" : "D8",
+        "to" : "V",
+        "relation" : "attack"
+      }, {
+        "from" : "D8",
+        "to" : "P6",
+        "relation" : "attack"
+      }, {
+        "from" : "D8",
+        "to" : "D2",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "Decisively rebuts the 'impossible position' claim by showing the dilemma was self-created through conscious editorial choice not to verify.",
+      "factor" : "good_faith",
+      "secondFactor" : "speaker_role",
+      "concession" : false
+    }, {
+      "id" : "D9",
+      "side" : "government",
+      "text" : "The applicant P5's argument that the police investigation's failure to identify specific offenders is \"entirely different from a finding that no rape took place\" actually reinforces the government's position rather than undermining it: the article's central factual claim was not merely that a rape occurred but that \"several players of the team participated in the rape\" and that some were holding the victim while others watched — these were specific, verifiable accusations of criminal conduct by identifiable persons, and the fact that neither the police investigation nor any subsequent process could substantiate them demonstrates that the applicants published a gravely damaging factual account whose accuracy was, at best, unverifiable at the time of publication.",
+      "category" : "truth_and_verification",
+      "strength" : 0.68,
+      "baseScore" : 0.68,
+      "finalStrength" : 0.68,
+      "edges" : [ {
+        "from" : "D9",
+        "to" : "V",
+        "relation" : "attack"
+      }, {
+        "from" : "D9",
+        "to" : "P5",
+        "relation" : "attack"
+      }, {
+        "from" : "D9",
+        "to" : "D1",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "Effectively turns P5's argument around: the article's specific accusations about identifiable actors were never substantiated by any process.",
+      "factor" : "fact_or_opinion",
+      "secondFactor" : "good_faith",
+      "concession" : false
+    } ],
+    "pruned" : [ ]
+  }
+}

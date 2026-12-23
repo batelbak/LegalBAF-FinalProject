@@ -1,0 +1,237 @@
+{
+  "caseId" : "001-251025",
+  "title" : "Kunstelj v. Slovenia",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.9868750000000001
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.53147975
+  } ],
+  "actualOutcome" : null,
+  "predictedOutcome" : "violation",
+  "violationStrength" : 0.9868750000000001,
+  "noViolationStrength" : 0.53147975,
+  "arguments" : [ {
+    "id" : "P1",
+    "side" : "applicant",
+    "text" : "The domestic courts have interfered with the applicant’s freedom of expression by imposing criminal sanctions for posts that are, at their core, personal, non‑public statements made in a private blog, which fall within the protected sphere of Article 10. The interference is therefore a potential Article 10 violation.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.7,
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Private blog posts are protected by Article 10; criminal sanctions constitute interference.",
+    "factor" : "interference",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P2",
+    "side" : "applicant",
+    "text" : "The sanctions were not prescribed by a clear and foreseeable legal rule: the domestic criminal code provides for offences of insult and slander, but does not distinguish between public‑media speech and private journalistic activity; the courts’ application of a prison sentence to a private blog post lacks a clear legal basis and therefore violates the principle of legal certainty under Article 10.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "finalStrength" : 0.75,
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Criminal code lacks a clear, foreseeable rule distinguishing private blog from public media; legal certainty violated.",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P3",
+    "side" : "applicant",
+    "text" : "The domestic authorities failed to pursue a legitimate aim of protecting the private prosecutors’ reputation in a proportionate manner: a prison sentence is a disproportionate measure when the statements were made in a private, non‑public forum, and the courts did not consider less severe, effective alternatives such as a fine or a restraining order, thereby breaching the proportionality requirement of Article 10.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.65,
+    "baseScore" : 0.65,
+    "finalStrength" : 0.65,
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Prison sentence disproportionate to private, non‑public statements; no proportionate alternatives considered.",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P4",
+    "side" : "applicant",
+    "text" : "The domestic courts failed to establish a legitimate aim for the interference, because the blog posts were not aimed at a public debate or a public interest issue but at the private and intimate lives of two private individuals. The statements were purely personal and did not address any public concern, thereby undermining the court’s claim that the protection of reputation justifies the sanctions.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "finalStrength" : 0.55,
+    "edges" : [ {
+      "from" : "P4",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "The posts were private, not aimed at public debate, undermining a legitimate aim of protecting reputation.",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P5",
+    "side" : "applicant",
+    "text" : "Even if the court accepted that the aim of protecting the private prosecutors’ reputation was legitimate, it did not pursue it in a proportionate manner. A prison sentence is a severe measure that is disproportionate to the harm caused by the blog posts, especially given that the applicant had no previous criminal record for defamation and that the content was limited to a private online journal with a narrow audience.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "P5",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "A prison sentence is disproportionate to the harm caused by private, narrow‑audience posts.",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P6",
+    "side" : "applicant",
+    "text" : "The courts’ reliance on the figure of 35 000 followers to justify the severity of the sanction ignores that the blog was a private platform lacking the characteristics of mass media (no editorial control, no formal publication procedures, no public editorial policy). Under Article 10 jurisprudence, such a forum falls within the protected sphere of private speech, and the court’s failure to distinguish this from public media speech violates the principle of legal certainty.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.65,
+    "baseScore" : 0.65,
+    "finalStrength" : 0.65,
+    "edges" : [ {
+      "from" : "P6",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "The blog is a private platform, not mass media; treating it as such violates legal certainty.",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D1",
+    "side" : "government",
+    "text" : "The domestic criminal code explicitly criminalises the acts committed by the applicant – repeated insults and slander – and provides a clear legal basis for the sanctions imposed, thereby satisfying the requirement of legal certainty and the prescriptive nature of the interference.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.964,
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "The criminal code expressly criminalises repeated insults and slander, providing clear legal basis.",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D2",
+    "side" : "government",
+    "text" : "The legitimate aim pursued was the protection of the private prosecutors’ reputation, a core interest under Article 10 jurisprudence that allows restrictions when a person’s honour is at stake, and the courts demonstrated this aim by citing the severe personal harm suffered by V.V. and Š.P. as evidence of the necessity of intervention.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "finalStrength" : 0.75,
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Protection of reputation is a core legitimate aim under Article 10, justified by the harm suffered.",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D3",
+    "side" : "government",
+    "text" : "The prison sentence was proportionate to the gravity of the repeated, public‑reach defamation, the failure to comply with prior civil fines, and the applicant’s lack of remorse; Article 10 allows the most severe penalty when lesser measures are ineffective, as the courts’ reasoning shows.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.9955,
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "The prison sentence is proportionate to repeated defamation, non‑compliance with civil fines and lack of remorse.",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D4",
+    "side" : "government",
+    "text" : "The courts’ determination that the prison sentence was proportionate follows the established European Court practice that, where a defendant has repeatedly committed the same offence and has shown no willingness to comply with civil remedies, a custodial sentence may be justified to protect the victim’s rights and to deter further conduct.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "finalStrength" : 0.85,
+    "edges" : [ {
+      "from" : "D4",
+      "to" : "D3",
+      "relation" : "support"
+    } ],
+    "depth" : 2,
+    "rationale" : "The ECtHR allows custodial sentences when repeat offences and civil remedies fail to deter further conduct.",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D5",
+    "side" : "government",
+    "text" : "The applicant’s statements were not confined to a private, isolated blog; the posts were disseminated through widely used platforms (WordPress, Blogger) and attracted a readership of 35 000 followers, thereby giving them the character of mass media communication in the meaning of Article 10 jurisprudence, which removes them from the protected sphere of private speech.",
+    "category" : "content_and_form",
+    "strength" : 0.9,
+    "baseScore" : 0.9,
+    "finalStrength" : 0.9,
+    "edges" : [ {
+      "from" : "D5",
+      "to" : "D3",
+      "relation" : "support"
+    } ],
+    "depth" : 2,
+    "rationale" : "35 000 followers and use of WordPress/Blogger give the posts mass‑media character, removing them from private speech.",
+    "factor" : "reach_and_impact",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D6",
+    "side" : "government",
+    "text" : "The criminal code’s offences of insult and slander are expressly aimed at protecting personal honour; the code prescribes a range of sanctions, including imprisonment, and the courts applied the most severe measure only after all lesser sanctions (civil fines, interim injunctions) had failed to prevent further violations, thereby meeting the proportionality test and satisfying the requirement of legal certainty.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.88,
+    "baseScore" : 0.88,
+    "finalStrength" : 0.88,
+    "edges" : [ {
+      "from" : "D6",
+      "to" : "D1",
+      "relation" : "support"
+    } ],
+    "depth" : 2,
+    "rationale" : "The criminal code’s insult and slander offences are clear, prescriptive, and include imprisonment as a sanction.",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  } ],
+  "pruned" : [ ]
+}

@@ -1,0 +1,215 @@
+{
+  "caseId" : "001-84828",
+  "title" : "Albayrak v. Turkey",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.872600703125
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.627355
+  } ],
+  "actualOutcome" : null,
+  "predictedOutcome" : "violation",
+  "violationStrength" : 0.872600703125,
+  "noViolationStrength" : 0.627355,
+  "arguments" : [ {
+    "id" : "P1",
+    "side" : "applicant",
+    "text" : "The applicant's statements, including identifying himself as of Kurdish origin and discussing the situation in south-east Turkey, constitute protected political speech and value judgments that fall within the core of the freedom of expression guaranteed by Article 10.",
+    "category" : "public_interest",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "finalStrength" : 0.85,
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Core political speech regarding Kurdish identity and regional issues is strongly protected under Article 10.",
+    "factor" : "public_interest",
+    "secondFactor" : "fact_or_opinion",
+    "concession" : false
+  }, {
+    "id" : "P2",
+    "side" : "applicant",
+    "text" : "The domestic authorities failed to provide a clear and foreseeable legal basis for the interference, as the Supreme Council's decision did not restate the contents or sources of the evidence relied upon, rendering the sanction arbitrary and violating the quality of the domestic courts' reasoning.",
+    "category" : "other",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "finalStrength" : 0.9125,
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Lack of specific reasoning and evidence citation in the decision undermines the quality of the legal basis.",
+    "factor" : "domestic_reasoning",
+    "secondFactor" : "legal_basis",
+    "concession" : false
+  }, {
+    "id" : "P3",
+    "side" : "applicant",
+    "text" : "The disciplinary sanction imposed was disproportionate, as the applicant was subjected to a transfer to a remote jurisdiction and a two-year promotion ban based on minor conduct allegations and protected speech, without sufficient justification or consideration of milder alternatives.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.9099999999999999,
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Transfer and promotion ban are severe sanctions for speech, raising proportionality concerns.",
+    "factor" : "sanction",
+    "secondFactor" : "alternatives",
+    "concession" : false
+  }, {
+    "id" : "D1",
+    "side" : "government",
+    "text" : "The applicant's conduct, including statements indicating sympathy for the PKK and claims to join the organisation if removed from the judiciary, constitutes speech that undermines the honour and dignity of the judiciary and fails to meet the standard of good faith required for public officials, thereby justifying the interference under the legitimate aim of protecting the reputation of public authorities.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.08999999999999997,
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "NV",
+      "relation" : "support"
+    }, {
+      "from" : "D1",
+      "to" : "V",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Alleged sympathy for a terrorist organization is a strong legitimate aim, but the specific statements are contested.",
+    "factor" : "legitimate_aim",
+    "secondFactor" : "speaker_role",
+    "concession" : false
+  }, {
+    "id" : "D2",
+    "side" : "government",
+    "text" : "The interference was prescribed by law pursuant to Section 82 and Section 87 of Law no. 2802, and the Supreme Council's decision was based on a thorough assessment of evidence gathered by a judicial inspector, including testimony from the Governor, public prosecutor, and colleagues, which provides a clear and foreseeable basis for the sanction.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.09999999999999998,
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "NV",
+      "relation" : "support"
+    }, {
+      "from" : "D2",
+      "to" : "V",
+      "relation" : "attack"
+    }, {
+      "from" : "D2",
+      "to" : "P2",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "The existence of a legal basis and evidence gathering is a standard requirement, but does not cure lack of reasoning.",
+    "factor" : "legal_basis",
+    "secondFactor" : "procedural_fairness",
+    "concession" : false
+  }, {
+    "id" : "D3",
+    "side" : "government",
+    "text" : "The sanction of transfer to another jurisdiction is a standard disciplinary measure for judges under the domestic legal framework, and the two-year promotion ban is a proportionate and necessary consequence that serves to maintain the integrity of the judicial service without infringing upon the applicant's fundamental rights.",
+    "category" : "other",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "finalStrength" : 0.09,
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "NV",
+      "relation" : "support"
+    }, {
+      "from" : "D3",
+      "to" : "V",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Claiming proportionality without addressing the specific impact on the applicant's career is weak.",
+    "factor" : "necessity_overall",
+    "secondFactor" : "sanction",
+    "concession" : false
+  }, {
+    "id" : "P4",
+    "side" : "applicant",
+    "text" : "The Government's assertion that the applicant expressed sympathy for the PKK is contradicted by the applicant's explicit admission that he distinguished between the Kurdish population and the PKK, condemned terrorist acts, and stated that he believed in the fundamental principles of the Turkish Republic.",
+    "category" : "content_and_form",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "finalStrength" : 0.85,
+    "edges" : [ {
+      "from" : "P4",
+      "to" : "D1",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Directly rebuts the incitement claim by showing the applicant condemned terrorism and distinguished it from ethnic identity.",
+    "factor" : "incitement",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P5",
+    "side" : "applicant",
+    "text" : "The interference was not foreseeable because the applicant was sanctioned for reading a lawful legal publication and holding personal political opinions, activities that do not constitute conduct incompatible with the status of a judge under the clear terms of the applicable disciplinary rules.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "finalStrength" : 0.75,
+    "edges" : [ {
+      "from" : "P5",
+      "to" : "D2",
+      "relation" : "attack"
+    }, {
+      "from" : "P5",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "P5",
+      "to" : "P2",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Reading lawful publications and holding opinions are core protected activities, not disciplinary offenses under clear law.",
+    "factor" : "legal_basis",
+    "secondFactor" : "legitimate_aim",
+    "concession" : false
+  }, {
+    "id" : "P6",
+    "side" : "applicant",
+    "text" : "The two-year promotion ban was a severe and disproportionate consequence for the alleged minor breaches of dress code and punctuality, demonstrating a lack of proportionality that chills the freedom of expression of public officials.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.7,
+    "edges" : [ {
+      "from" : "P6",
+      "to" : "D3",
+      "relation" : "attack"
+    }, {
+      "from" : "P6",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "P6",
+      "to" : "P3",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "A two-year promotion ban is a severe, chilling sanction for minor conduct, failing the proportionality test.",
+    "factor" : "sanction",
+    "secondFactor" : "alternatives",
+    "concession" : false
+  } ],
+  "pruned" : [ ]
+}

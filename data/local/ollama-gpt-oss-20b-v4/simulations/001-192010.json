@@ -1,0 +1,1673 @@
+{
+  "caseId" : "001-192010",
+  "title" : "Wirtschafts-Trend Zeitschriften-Verlagsgesellschaft m.b.H. (no 3) v. Austria",
+  "rounds" : 3,
+  "maxArguments" : 3,
+  "events" : [ {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P1",
+    "text" : "The domestic authorities imposed a permanent injunction and monetary penalties on the applicant, thereby constituting a direct interference with its freedom of expression under Article 10, as the company was prevented from publishing factual reporting on a matter of public interest.",
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "V",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P2",
+    "text" : "The interference was carried out pursuant to the Austrian Media Act and Criminal Code, both of which are clear, foreseeable, and well‑established statutes that provide for defamation and copyright protection; the law is not vague and the procedures followed were those prescribed by the authorities.",
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "V",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P3",
+    "text" : "The core purpose of the measures was to protect Mrs G.’s legitimate privacy interests, a legitimate aim under Article 10(2), which the domestic courts judged outweighed the publisher’s interest in disseminating information about a widely followed criminal investigation.",
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "V",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D1",
+    "text" : "The interference was not a blanket ban on the publisher’s activity but a narrowly‑tailored injunction that restricted only the publication of a single photograph and a particular comparison; the company was still free to publish the factual report and other content on the same case, so the interference does not amount to a general restriction of freedom of expression.",
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "NV",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D2",
+    "text" : "The Austrian courts applied the procedural safeguards required by Article 10(2)(b) – the injunction was granted after a hearing, the plaintiff was given the opportunity to present evidence, and the decision was reviewed by higher courts – thereby satisfying the requirement of a fair and proportionate procedure.",
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "NV",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D3",
+    "text" : "The legitimate aim pursued – protection of Mrs G’s privacy and the public interest in preventing the spread of potentially defamatory comparisons – was of a higher order than the publisher’s interest; the courts’ findings that the comparison could mislead readers and that Mrs G’s personal data were of a highly sensitive nature justify the interference as necessary in a democratic society.",
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "NV",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "P1",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "rationale" : "interference",
+    "strengths" : {
+      "V" : 0.8,
+      "NV" : 0.5,
+      "P1" : 0.6
+    },
+    "violationStrength" : 0.8,
+    "noViolationStrength" : 0.5,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "P2",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "rationale" : "legal basis clarity",
+    "strengths" : {
+      "V" : 0.9099999999999999,
+      "NV" : 0.5,
+      "P1" : 0.6,
+      "P2" : 0.55
+    },
+    "violationStrength" : 0.9099999999999999,
+    "noViolationStrength" : 0.5,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "P3",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "rationale" : "legitimate aim outweighs publisher",
+    "strengths" : {
+      "V" : 0.973,
+      "NV" : 0.5,
+      "P1" : 0.6,
+      "P2" : 0.55,
+      "P3" : 0.7
+    },
+    "violationStrength" : 0.973,
+    "noViolationStrength" : 0.5,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "D1",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "rationale" : "narrowly tailored interference",
+    "strengths" : {
+      "V" : 0.973,
+      "NV" : 0.775,
+      "P1" : 0.6,
+      "P2" : 0.55,
+      "P3" : 0.7,
+      "D1" : 0.55
+    },
+    "violationStrength" : 0.973,
+    "noViolationStrength" : 0.775,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "D2",
+    "category" : "other",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "rationale" : "procedural safeguards met",
+    "strengths" : {
+      "V" : 0.973,
+      "NV" : 0.9099999999999999,
+      "P1" : 0.6,
+      "P2" : 0.55,
+      "P3" : 0.7,
+      "D1" : 0.55,
+      "D2" : 0.6
+    },
+    "violationStrength" : 0.973,
+    "noViolationStrength" : 0.9099999999999999,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "D3",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "rationale" : "privacy and public interest justify restriction",
+    "strengths" : {
+      "V" : 0.973,
+      "NV" : 0.9775,
+      "P1" : 0.6,
+      "P2" : 0.55,
+      "P3" : 0.7,
+      "D1" : 0.55,
+      "D2" : 0.6,
+      "D3" : 0.75
+    },
+    "violationStrength" : 0.973,
+    "noViolationStrength" : 0.9775,
+    "leading" : "no_violation"
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P4",
+    "text" : "The courts’ finding that the comparison with “Bonnie and Clyde” could mislead readers is irrelevant because the publisher’s reporting was factual and the image was used in the context of a legitimate news story.  The privacy interest of Mrs G., a public figure, is outweighed by the public’s right to know about a widely followed criminal investigation, so the interference does not pursue a legitimate aim higher than the publisher’s interest.",
+    "edges" : [ {
+      "from" : "P4",
+      "to" : "D3",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P5",
+    "text" : "The procedural safeguards claimed by the authorities were insufficient: the injunction was granted on a provisional basis without a full assessment of the evidence, the appeal was dismissed without a thorough review of the proportionality of the sanction, and the courts failed to provide a meaningful opportunity for the publisher to contest the alleged defamation.  Thus the procedure did not meet Article 10(2)(b).",
+    "edges" : [ {
+      "from" : "P5",
+      "to" : "D2",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P6",
+    "text" : "The permanent injunction and monetary penalties constitute a direct interference with the publisher’s freedom of expression, effectively chilling future reporting on the case and beyond, and therefore support the conclusion that Article 10 has been violated.",
+    "edges" : [ {
+      "from" : "P6",
+      "to" : "V",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D4",
+    "text" : "The permanent injunction and the fine are proportionate to the legitimate aim of protecting Mrs G’s privacy and preventing the spread of potentially defamatory content, because the court found that the comparison with ‘Bonnie and Clyde’ could mislead readers and that Mrs G’s personal data are highly sensitive; a narrower restriction would have failed to achieve this aim.",
+    "edges" : [ {
+      "from" : "D4",
+      "to" : "NV",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D5",
+    "text" : "The domestic procedure satisfied Article 10(2)(b) – the injunction was granted after a hearing, the publisher was given the opportunity to present evidence, and the decision was reviewed by higher courts; the courts also applied the proportionality test and found the measures necessary in a democratic society.",
+    "edges" : [ {
+      "from" : "D5",
+      "to" : "NV",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D6",
+    "text" : "P5’s claim that the procedural safeguards were insufficient is misplaced: the injunction was not provisional but permanent, the publisher was allowed to appeal, and the appellate court’s dismissal of the appeal was based on a thorough assessment of the evidence, thereby meeting the procedural requirements of Article 10(2)(b).",
+    "edges" : [ {
+      "from" : "D6",
+      "to" : "P5",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "P4",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "rationale" : "Public‑figure privacy outweighed by public interest in a widely followed criminal case",
+    "strengths" : {
+      "V" : 0.973,
+      "NV" : 0.9235,
+      "P1" : 0.6,
+      "P2" : 0.55,
+      "P3" : 0.7,
+      "D1" : 0.55,
+      "D2" : 0.6,
+      "D3" : 0.1499999999999999,
+      "P4" : 0.8
+    },
+    "violationStrength" : 0.973,
+    "noViolationStrength" : 0.9235,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "P5",
+    "category" : "other",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "rationale" : "Procedural safeguards were insufficient and did not meet Article 10(2)(b)",
+    "strengths" : {
+      "V" : 0.973,
+      "NV" : 0.85465,
+      "P1" : 0.6,
+      "P2" : 0.55,
+      "P3" : 0.7,
+      "D1" : 0.55,
+      "D2" : 0.24,
+      "D3" : 0.1499999999999999,
+      "P4" : 0.8,
+      "P5" : 0.6
+    },
+    "violationStrength" : 0.973,
+    "noViolationStrength" : 0.85465,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "P6",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "rationale" : "Permanent injunction and fine constitute a direct, chilling interference with expression",
+    "strengths" : {
+      "V" : 0.9919,
+      "NV" : 0.85465,
+      "P1" : 0.6,
+      "P2" : 0.55,
+      "P3" : 0.7,
+      "D1" : 0.55,
+      "D2" : 0.24,
+      "D3" : 0.1499999999999999,
+      "P4" : 0.8,
+      "P5" : 0.6,
+      "P6" : 0.7
+    },
+    "violationStrength" : 0.9919,
+    "noViolationStrength" : 0.85465,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "D4",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "rationale" : "Restriction is proportionate to privacy protection and preventing defamatory content",
+    "strengths" : {
+      "V" : 0.9919,
+      "NV" : 0.956395,
+      "P1" : 0.6,
+      "P2" : 0.55,
+      "P3" : 0.7,
+      "D1" : 0.55,
+      "D2" : 0.24,
+      "D3" : 0.1499999999999999,
+      "P4" : 0.8,
+      "P5" : 0.6,
+      "P6" : 0.7,
+      "D4" : 0.7
+    },
+    "violationStrength" : 0.9919,
+    "noViolationStrength" : 0.956395,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "D5",
+    "category" : "other",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "rationale" : "Procedure satisfied Article 10(2)(b) with hearing, evidence, and appellate review",
+    "strengths" : {
+      "V" : 0.9919,
+      "NV" : 0.991279,
+      "P1" : 0.6,
+      "P2" : 0.55,
+      "P3" : 0.7,
+      "D1" : 0.55,
+      "D2" : 0.24,
+      "D3" : 0.1499999999999999,
+      "P4" : 0.8,
+      "P5" : 0.6,
+      "P6" : 0.7,
+      "D4" : 0.7,
+      "D5" : 0.8
+    },
+    "violationStrength" : 0.9919,
+    "noViolationStrength" : 0.991279,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "D6",
+    "category" : "other",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "rationale" : "Procedural safeguards were adequate; appeal and evidence assessment met Article 10(2)(b)",
+    "strengths" : {
+      "V" : 0.9919,
+      "NV" : 0.9941707,
+      "P1" : 0.6,
+      "P2" : 0.55,
+      "P3" : 0.7,
+      "D1" : 0.55,
+      "D2" : 0.492,
+      "D3" : 0.1499999999999999,
+      "P4" : 0.8,
+      "P5" : 0.18,
+      "P6" : 0.7,
+      "D4" : 0.7,
+      "D5" : 0.8,
+      "D6" : 0.7
+    },
+    "violationStrength" : 0.9919,
+    "noViolationStrength" : 0.9941707,
+    "leading" : "no_violation"
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P7",
+    "text" : "P7: The permanent injunction and fine are not proportionate because they ban all future mention of Mrs G in connection with the case, not just the specific defamatory comparison; this constitutes a blanket restriction that goes beyond the narrow scope of the alleged offence, violating the proportionality requirement of Article 10(2)(b).",
+    "edges" : [ {
+      "from" : "P7",
+      "to" : "D4",
+      "relation" : "attack"
+    }, {
+      "from" : "P7",
+      "to" : "NV",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P8",
+    "text" : "P8: The court’s claim that Mrs G’s privacy interest outweighs the publisher’s is misplaced because she is a public figure; under the Court’s case‑law a public figure’s privacy rights are outweighed by the public interest in reporting on a widely followed criminal investigation, so the interference fails to pursue a legitimate aim higher than the publisher’s interest.",
+    "edges" : [ {
+      "from" : "P8",
+      "to" : "D3",
+      "relation" : "attack"
+    }, {
+      "from" : "P8",
+      "to" : "NV",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P9",
+    "text" : "P9: The chilling effect of the permanent injunction and monetary penalty extends beyond this single case, discouraging the publisher from reporting on future criminal investigations involving public figures, thereby constituting a direct and substantial interference with the freedom of expression under Article 10.",
+    "edges" : [ {
+      "from" : "P9",
+      "to" : "P6",
+      "relation" : "support"
+    }, {
+      "from" : "P9",
+      "to" : "V",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D7",
+    "text" : "P7 incorrectly characterises the injunction as a blanket restriction. The court’s order expressly prohibits only the publication of Mrs G’s photograph in conjunction with the ‘Bonnie and Clyde’ comparison; the publisher is still free to publish the factual report, other photographs, or any other commentary on the case. The interference therefore targets a specific expression, not all future mention of Mrs G, and satisfies the proportionality requirement of Article 10(2)(b).",
+    "edges" : [ {
+      "from" : "D7",
+      "to" : "P7",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D8",
+    "text" : "D4 is fully supported by the court’s finding that the injunction and the fine were necessary to prevent the spread of potentially defamatory content. The court assessed that the comparison could mislead readers and that Mrs G’s personal data are of a highly sensitive nature; a narrower restriction would have failed to achieve the legitimate aim. Hence the measures are proportionate and do not amount to an excessive interference with freedom of expression.",
+    "edges" : [ {
+      "from" : "D8",
+      "to" : "D4",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D9",
+    "text" : "P8’s reliance on the public‑figure status of Mrs G is misplaced. The Court’s case‑law recognises that a public figure’s privacy rights can still outweigh the public interest when the personal data in question are highly sensitive and the potential for defamation is significant. The court’s own analysis found that the comparison could mislead readers and that Mrs G’s personal data were sensitive, thereby justifying the protection of her privacy over the publisher’s interest.",
+    "edges" : [ {
+      "from" : "D9",
+      "to" : "P8",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "P7",
+    "category" : "other",
+    "strength" : 0.25,
+    "baseScore" : 0.25,
+    "rationale" : "Mischaracterises the injunction as blanket, but court limited it to a specific comparison",
+    "strengths" : {
+      "V" : 0.9919,
+      "NV" : 0.865770275,
+      "P1" : 0.6,
+      "P2" : 0.55,
+      "P3" : 0.7,
+      "D1" : 0.55,
+      "D2" : 0.492,
+      "D3" : 0.1499999999999999,
+      "P4" : 0.8,
+      "P5" : 0.18,
+      "P6" : 0.7,
+      "D4" : 0.5249999999999999,
+      "D5" : 0.8,
+      "D6" : 0.7,
+      "P7" : 0.25
+    },
+    "violationStrength" : 0.9919,
+    "noViolationStrength" : 0.865770275,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "P8",
+    "category" : "status_of_person",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "rationale" : "Relies on public‑figure status to override privacy, but privacy can still prevail when data are sensitive",
+    "strengths" : {
+      "V" : 0.9919,
+      "NV" : 0.7151187649999999,
+      "P1" : 0.6,
+      "P2" : 0.55,
+      "P3" : 0.7,
+      "D1" : 0.55,
+      "D2" : 0.492,
+      "D3" : 0.08999999999999986,
+      "P4" : 0.8,
+      "P5" : 0.18,
+      "P6" : 0.7,
+      "D4" : 0.5249999999999999,
+      "D5" : 0.8,
+      "D6" : 0.7,
+      "P7" : 0.25,
+      "P8" : 0.4
+    },
+    "violationStrength" : 0.9919,
+    "noViolationStrength" : 0.7151187649999999,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "P9",
+    "category" : "content_and_form",
+    "strength" : 0.45,
+    "baseScore" : 0.45,
+    "rationale" : "Chilling effect extends beyond the case, affecting future reporting",
+    "strengths" : {
+      "V" : 0.99754975,
+      "NV" : 0.7151187649999999,
+      "P1" : 0.6,
+      "P2" : 0.55,
+      "P3" : 0.7,
+      "D1" : 0.55,
+      "D2" : 0.492,
+      "D3" : 0.08999999999999986,
+      "P4" : 0.8,
+      "P5" : 0.18,
+      "P6" : 0.835,
+      "D4" : 0.5249999999999999,
+      "D5" : 0.8,
+      "D6" : 0.7,
+      "P7" : 0.25,
+      "P8" : 0.4,
+      "P9" : 0.45
+    },
+    "violationStrength" : 0.99754975,
+    "noViolationStrength" : 0.7151187649999999,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "D7",
+    "category" : "other",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "rationale" : "Correctly notes injunction targets only the specific comparison, not all future mention",
+    "strengths" : {
+      "V" : 0.99754975,
+      "NV" : 0.7780311289999999,
+      "P1" : 0.6,
+      "P2" : 0.55,
+      "P3" : 0.7,
+      "D1" : 0.55,
+      "D2" : 0.492,
+      "D3" : 0.08999999999999986,
+      "P4" : 0.8,
+      "P5" : 0.18,
+      "P6" : 0.835,
+      "D4" : 0.6649999999999999,
+      "D5" : 0.8,
+      "D6" : 0.7,
+      "P7" : 0.04999999999999999,
+      "P8" : 0.4,
+      "P9" : 0.45,
+      "D7" : 0.8
+    },
+    "violationStrength" : 0.99754975,
+    "noViolationStrength" : 0.7780311289999999,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "D8",
+    "category" : "other",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "rationale" : "Court found injunction and fine necessary to prevent defamatory content",
+    "strengths" : {
+      "V" : 0.99754975,
+      "NV" : 0.783751844,
+      "P1" : 0.6,
+      "P2" : 0.55,
+      "P3" : 0.7,
+      "D1" : 0.55,
+      "D2" : 0.492,
+      "D3" : 0.08999999999999986,
+      "P4" : 0.8,
+      "P5" : 0.18,
+      "P6" : 0.835,
+      "D4" : 0.94,
+      "D5" : 0.8,
+      "D6" : 0.7,
+      "P7" : 0.04999999999999999,
+      "P8" : 0.4,
+      "P9" : 0.45,
+      "D7" : 0.8,
+      "D8" : 0.85
+    },
+    "violationStrength" : 0.99754975,
+    "noViolationStrength" : 0.783751844,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "D9",
+    "category" : "status_of_person",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "rationale" : "Privacy can outweigh public interest when data are highly sensitive and defamation risk is high",
+    "strengths" : {
+      "V" : 0.99754975,
+      "NV" : 0.9358176807999999,
+      "P1" : 0.6,
+      "P2" : 0.55,
+      "P3" : 0.7,
+      "D1" : 0.55,
+      "D2" : 0.492,
+      "D3" : 0.1379999999999999,
+      "P4" : 0.8,
+      "P5" : 0.18,
+      "P6" : 0.835,
+      "D4" : 0.94,
+      "D5" : 0.8,
+      "D6" : 0.7,
+      "P7" : 0.04999999999999999,
+      "P8" : 0.07999999999999996,
+      "P9" : 0.45,
+      "D7" : 0.8,
+      "D8" : 0.85,
+      "D9" : 0.8
+    },
+    "violationStrength" : 0.99754975,
+    "noViolationStrength" : 0.9358176807999999,
+    "leading" : "violation"
+  }, {
+    "type" : "verdict",
+    "violationStrength" : 0.99754975,
+    "noViolationStrength" : 0.9358176807999999,
+    "strengths" : {
+      "V" : 0.99754975,
+      "NV" : 0.9358176807999999,
+      "P1" : 0.6,
+      "P2" : 0.55,
+      "P3" : 0.7,
+      "D1" : 0.55,
+      "D2" : 0.492,
+      "D3" : 0.1379999999999999,
+      "P4" : 0.8,
+      "P5" : 0.18,
+      "P6" : 0.835,
+      "D4" : 0.94,
+      "D5" : 0.8,
+      "D6" : 0.7,
+      "P7" : 0.04999999999999999,
+      "P8" : 0.07999999999999996,
+      "P9" : 0.45,
+      "D7" : 0.8,
+      "D8" : 0.85,
+      "D9" : 0.8
+    },
+    "predicted" : "violation",
+    "actual" : null,
+    "semantics" : "DF-QuAD",
+    "alternatives" : {
+      "df-quad" : {
+        "name" : "DF-QuAD",
+        "violationStrength" : 0.99754975,
+        "noViolationStrength" : 0.9358176807999999,
+        "leading" : "violation"
+      },
+      "quad" : {
+        "name" : "QuAD",
+        "violationStrength" : 0.99754975,
+        "noViolationStrength" : 0.7166279946,
+        "leading" : "violation"
+      },
+      "euler" : {
+        "name" : "Euler-based",
+        "violationStrength" : 0.9355153178892908,
+        "noViolationStrength" : 0.9238162474275365,
+        "leading" : "violation"
+      }
+    }
+  } ],
+  "transcript" : [ {
+    "round" : 1,
+    "argumentId" : "P1",
+    "side" : "applicant",
+    "text" : "The domestic authorities imposed a permanent injunction and monetary penalties on the applicant, thereby constituting a direct interference with its freedom of expression under Article 10, as the company was prevented from publishing factual reporting on a matter of public interest.",
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "P2",
+    "side" : "applicant",
+    "text" : "The interference was carried out pursuant to the Austrian Media Act and Criminal Code, both of which are clear, foreseeable, and well‑established statutes that provide for defamation and copyright protection; the law is not vague and the procedures followed were those prescribed by the authorities.",
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "P3",
+    "side" : "applicant",
+    "text" : "The core purpose of the measures was to protect Mrs G.’s legitimate privacy interests, a legitimate aim under Article 10(2), which the domestic courts judged outweighed the publisher’s interest in disseminating information about a widely followed criminal investigation.",
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "D1",
+    "side" : "government",
+    "text" : "The interference was not a blanket ban on the publisher’s activity but a narrowly‑tailored injunction that restricted only the publication of a single photograph and a particular comparison; the company was still free to publish the factual report and other content on the same case, so the interference does not amount to a general restriction of freedom of expression.",
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "D2",
+    "side" : "government",
+    "text" : "The Austrian courts applied the procedural safeguards required by Article 10(2)(b) – the injunction was granted after a hearing, the plaintiff was given the opportunity to present evidence, and the decision was reviewed by higher courts – thereby satisfying the requirement of a fair and proportionate procedure.",
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "D3",
+    "side" : "government",
+    "text" : "The legitimate aim pursued – protection of Mrs G’s privacy and the public interest in preventing the spread of potentially defamatory comparisons – was of a higher order than the publisher’s interest; the courts’ findings that the comparison could mislead readers and that Mrs G’s personal data were of a highly sensitive nature justify the interference as necessary in a democratic society.",
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "P4",
+    "side" : "applicant",
+    "text" : "The courts’ finding that the comparison with “Bonnie and Clyde” could mislead readers is irrelevant because the publisher’s reporting was factual and the image was used in the context of a legitimate news story.  The privacy interest of Mrs G., a public figure, is outweighed by the public’s right to know about a widely followed criminal investigation, so the interference does not pursue a legitimate aim higher than the publisher’s interest.",
+    "edges" : [ {
+      "from" : "P4",
+      "to" : "D3",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "P5",
+    "side" : "applicant",
+    "text" : "The procedural safeguards claimed by the authorities were insufficient: the injunction was granted on a provisional basis without a full assessment of the evidence, the appeal was dismissed without a thorough review of the proportionality of the sanction, and the courts failed to provide a meaningful opportunity for the publisher to contest the alleged defamation.  Thus the procedure did not meet Article 10(2)(b).",
+    "edges" : [ {
+      "from" : "P5",
+      "to" : "D2",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "P6",
+    "side" : "applicant",
+    "text" : "The permanent injunction and monetary penalties constitute a direct interference with the publisher’s freedom of expression, effectively chilling future reporting on the case and beyond, and therefore support the conclusion that Article 10 has been violated.",
+    "edges" : [ {
+      "from" : "P6",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "D4",
+    "side" : "government",
+    "text" : "The permanent injunction and the fine are proportionate to the legitimate aim of protecting Mrs G’s privacy and preventing the spread of potentially defamatory content, because the court found that the comparison with ‘Bonnie and Clyde’ could mislead readers and that Mrs G’s personal data are highly sensitive; a narrower restriction would have failed to achieve this aim.",
+    "edges" : [ {
+      "from" : "D4",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "D5",
+    "side" : "government",
+    "text" : "The domestic procedure satisfied Article 10(2)(b) – the injunction was granted after a hearing, the publisher was given the opportunity to present evidence, and the decision was reviewed by higher courts; the courts also applied the proportionality test and found the measures necessary in a democratic society.",
+    "edges" : [ {
+      "from" : "D5",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "D6",
+    "side" : "government",
+    "text" : "P5’s claim that the procedural safeguards were insufficient is misplaced: the injunction was not provisional but permanent, the publisher was allowed to appeal, and the appellate court’s dismissal of the appeal was based on a thorough assessment of the evidence, thereby meeting the procedural requirements of Article 10(2)(b).",
+    "edges" : [ {
+      "from" : "D6",
+      "to" : "P5",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "P7",
+    "side" : "applicant",
+    "text" : "P7: The permanent injunction and fine are not proportionate because they ban all future mention of Mrs G in connection with the case, not just the specific defamatory comparison; this constitutes a blanket restriction that goes beyond the narrow scope of the alleged offence, violating the proportionality requirement of Article 10(2)(b).",
+    "edges" : [ {
+      "from" : "P7",
+      "to" : "D4",
+      "relation" : "attack"
+    }, {
+      "from" : "P7",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "P8",
+    "side" : "applicant",
+    "text" : "P8: The court’s claim that Mrs G’s privacy interest outweighs the publisher’s is misplaced because she is a public figure; under the Court’s case‑law a public figure’s privacy rights are outweighed by the public interest in reporting on a widely followed criminal investigation, so the interference fails to pursue a legitimate aim higher than the publisher’s interest.",
+    "edges" : [ {
+      "from" : "P8",
+      "to" : "D3",
+      "relation" : "attack"
+    }, {
+      "from" : "P8",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "P9",
+    "side" : "applicant",
+    "text" : "P9: The chilling effect of the permanent injunction and monetary penalty extends beyond this single case, discouraging the publisher from reporting on future criminal investigations involving public figures, thereby constituting a direct and substantial interference with the freedom of expression under Article 10.",
+    "edges" : [ {
+      "from" : "P9",
+      "to" : "P6",
+      "relation" : "support"
+    }, {
+      "from" : "P9",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "D7",
+    "side" : "government",
+    "text" : "P7 incorrectly characterises the injunction as a blanket restriction. The court’s order expressly prohibits only the publication of Mrs G’s photograph in conjunction with the ‘Bonnie and Clyde’ comparison; the publisher is still free to publish the factual report, other photographs, or any other commentary on the case. The interference therefore targets a specific expression, not all future mention of Mrs G, and satisfies the proportionality requirement of Article 10(2)(b).",
+    "edges" : [ {
+      "from" : "D7",
+      "to" : "P7",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "D8",
+    "side" : "government",
+    "text" : "D4 is fully supported by the court’s finding that the injunction and the fine were necessary to prevent the spread of potentially defamatory content. The court assessed that the comparison could mislead readers and that Mrs G’s personal data are of a highly sensitive nature; a narrower restriction would have failed to achieve the legitimate aim. Hence the measures are proportionate and do not amount to an excessive interference with freedom of expression.",
+    "edges" : [ {
+      "from" : "D8",
+      "to" : "D4",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "D9",
+    "side" : "government",
+    "text" : "P8’s reliance on the public‑figure status of Mrs G is misplaced. The Court’s case‑law recognises that a public figure’s privacy rights can still outweigh the public interest when the personal data in question are highly sensitive and the potential for defamation is significant. The court’s own analysis found that the comparison could mislead readers and that Mrs G’s personal data were sensitive, thereby justifying the protection of her privacy over the publisher’s interest.",
+    "edges" : [ {
+      "from" : "D9",
+      "to" : "P8",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  } ],
+  "timeline" : [ {
+    "round" : 1,
+    "arguments" : 6,
+    "violationStrength" : 0.973,
+    "noViolationStrength" : 0.9775,
+    "leading" : "no_violation"
+  }, {
+    "round" : 2,
+    "arguments" : 12,
+    "violationStrength" : 0.9919,
+    "noViolationStrength" : 0.9941707,
+    "leading" : "no_violation"
+  }, {
+    "round" : 3,
+    "arguments" : 18,
+    "violationStrength" : 0.99754975,
+    "noViolationStrength" : 0.9358176807999999,
+    "leading" : "violation"
+  } ],
+  "assessment" : [ {
+    "argument" : {
+      "id" : "P1",
+      "side" : "applicant",
+      "text" : "The domestic authorities imposed a permanent injunction and monetary penalties on the applicant, thereby constituting a direct interference with its freedom of expression under Article 10, as the company was prevented from publishing factual reporting on a matter of public interest."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.6,
+    "rationale" : "interference",
+    "duplicateOf" : null,
+    "factor" : "interference",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P2",
+      "side" : "applicant",
+      "text" : "The interference was carried out pursuant to the Austrian Media Act and Criminal Code, both of which are clear, foreseeable, and well‑established statutes that provide for defamation and copyright protection; the law is not vague and the procedures followed were those prescribed by the authorities."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.55,
+    "rationale" : "legal basis clarity",
+    "duplicateOf" : null,
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P3",
+      "side" : "applicant",
+      "text" : "The core purpose of the measures was to protect Mrs G.’s legitimate privacy interests, a legitimate aim under Article 10(2), which the domestic courts judged outweighed the publisher’s interest in disseminating information about a widely followed criminal investigation."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.7,
+    "rationale" : "legitimate aim outweighs publisher",
+    "duplicateOf" : null,
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D1",
+      "side" : "government",
+      "text" : "The interference was not a blanket ban on the publisher’s activity but a narrowly‑tailored injunction that restricted only the publication of a single photograph and a particular comparison; the company was still free to publish the factual report and other content on the same case, so the interference does not amount to a general restriction of freedom of expression."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.55,
+    "rationale" : "narrowly tailored interference",
+    "duplicateOf" : null,
+    "factor" : "interference",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D2",
+      "side" : "government",
+      "text" : "The Austrian courts applied the procedural safeguards required by Article 10(2)(b) – the injunction was granted after a hearing, the plaintiff was given the opportunity to present evidence, and the decision was reviewed by higher courts – thereby satisfying the requirement of a fair and proportionate procedure."
+    },
+    "category" : "OTHER",
+    "strength" : 0.6,
+    "rationale" : "procedural safeguards met",
+    "duplicateOf" : null,
+    "factor" : "procedural_fairness",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D3",
+      "side" : "government",
+      "text" : "The legitimate aim pursued – protection of Mrs G’s privacy and the public interest in preventing the spread of potentially defamatory comparisons – was of a higher order than the publisher’s interest; the courts’ findings that the comparison could mislead readers and that Mrs G’s personal data were of a highly sensitive nature justify the interference as necessary in a democratic society."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.75,
+    "rationale" : "privacy and public interest justify restriction",
+    "duplicateOf" : null,
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P4",
+      "side" : "applicant",
+      "text" : "The courts’ finding that the comparison with “Bonnie and Clyde” could mislead readers is irrelevant because the publisher’s reporting was factual and the image was used in the context of a legitimate news story.  The privacy interest of Mrs G., a public figure, is outweighed by the public’s right to know about a widely followed criminal investigation, so the interference does not pursue a legitimate aim higher than the publisher’s interest."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.8,
+    "rationale" : "Public‑figure privacy outweighed by public interest in a widely followed criminal case",
+    "duplicateOf" : null,
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P5",
+      "side" : "applicant",
+      "text" : "The procedural safeguards claimed by the authorities were insufficient: the injunction was granted on a provisional basis without a full assessment of the evidence, the appeal was dismissed without a thorough review of the proportionality of the sanction, and the courts failed to provide a meaningful opportunity for the publisher to contest the alleged defamation.  Thus the procedure did not meet Article 10(2)(b)."
+    },
+    "category" : "OTHER",
+    "strength" : 0.6,
+    "rationale" : "Procedural safeguards were insufficient and did not meet Article 10(2)(b)",
+    "duplicateOf" : null,
+    "factor" : "procedural_fairness",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P6",
+      "side" : "applicant",
+      "text" : "The permanent injunction and monetary penalties constitute a direct interference with the publisher’s freedom of expression, effectively chilling future reporting on the case and beyond, and therefore support the conclusion that Article 10 has been violated."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.7,
+    "rationale" : "Permanent injunction and fine constitute a direct, chilling interference with expression",
+    "duplicateOf" : null,
+    "factor" : "interference",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D4",
+      "side" : "government",
+      "text" : "The permanent injunction and the fine are proportionate to the legitimate aim of protecting Mrs G’s privacy and preventing the spread of potentially defamatory content, because the court found that the comparison with ‘Bonnie and Clyde’ could mislead readers and that Mrs G’s personal data are highly sensitive; a narrower restriction would have failed to achieve this aim."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.7,
+    "rationale" : "Restriction is proportionate to privacy protection and preventing defamatory content",
+    "duplicateOf" : null,
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D5",
+      "side" : "government",
+      "text" : "The domestic procedure satisfied Article 10(2)(b) – the injunction was granted after a hearing, the publisher was given the opportunity to present evidence, and the decision was reviewed by higher courts; the courts also applied the proportionality test and found the measures necessary in a democratic society."
+    },
+    "category" : "OTHER",
+    "strength" : 0.8,
+    "rationale" : "Procedure satisfied Article 10(2)(b) with hearing, evidence, and appellate review",
+    "duplicateOf" : null,
+    "factor" : "procedural_fairness",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D6",
+      "side" : "government",
+      "text" : "P5’s claim that the procedural safeguards were insufficient is misplaced: the injunction was not provisional but permanent, the publisher was allowed to appeal, and the appellate court’s dismissal of the appeal was based on a thorough assessment of the evidence, thereby meeting the procedural requirements of Article 10(2)(b)."
+    },
+    "category" : "OTHER",
+    "strength" : 0.7,
+    "rationale" : "Procedural safeguards were adequate; appeal and evidence assessment met Article 10(2)(b)",
+    "duplicateOf" : null,
+    "factor" : "procedural_fairness",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P7",
+      "side" : "applicant",
+      "text" : "P7: The permanent injunction and fine are not proportionate because they ban all future mention of Mrs G in connection with the case, not just the specific defamatory comparison; this constitutes a blanket restriction that goes beyond the narrow scope of the alleged offence, violating the proportionality requirement of Article 10(2)(b)."
+    },
+    "category" : "OTHER",
+    "strength" : 0.25,
+    "rationale" : "Mischaracterises the injunction as blanket, but court limited it to a specific comparison",
+    "duplicateOf" : null,
+    "factor" : "necessity_overall",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P8",
+      "side" : "applicant",
+      "text" : "P8: The court’s claim that Mrs G’s privacy interest outweighs the publisher’s is misplaced because she is a public figure; under the Court’s case‑law a public figure’s privacy rights are outweighed by the public interest in reporting on a widely followed criminal investigation, so the interference fails to pursue a legitimate aim higher than the publisher’s interest."
+    },
+    "category" : "STATUS_OF_PERSON",
+    "strength" : 0.4,
+    "rationale" : "Relies on public‑figure status to override privacy, but privacy can still prevail when data are sensitive",
+    "duplicateOf" : null,
+    "factor" : "target_status",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P9",
+      "side" : "applicant",
+      "text" : "P9: The chilling effect of the permanent injunction and monetary penalty extends beyond this single case, discouraging the publisher from reporting on future criminal investigations involving public figures, thereby constituting a direct and substantial interference with the freedom of expression under Article 10."
+    },
+    "category" : "CONTENT_AND_FORM",
+    "strength" : 0.45,
+    "rationale" : "Chilling effect extends beyond the case, affecting future reporting",
+    "duplicateOf" : null,
+    "factor" : "reach_and_impact",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D7",
+      "side" : "government",
+      "text" : "P7 incorrectly characterises the injunction as a blanket restriction. The court’s order expressly prohibits only the publication of Mrs G’s photograph in conjunction with the ‘Bonnie and Clyde’ comparison; the publisher is still free to publish the factual report, other photographs, or any other commentary on the case. The interference therefore targets a specific expression, not all future mention of Mrs G, and satisfies the proportionality requirement of Article 10(2)(b)."
+    },
+    "category" : "OTHER",
+    "strength" : 0.8,
+    "rationale" : "Correctly notes injunction targets only the specific comparison, not all future mention",
+    "duplicateOf" : null,
+    "factor" : "necessity_overall",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D8",
+      "side" : "government",
+      "text" : "D4 is fully supported by the court’s finding that the injunction and the fine were necessary to prevent the spread of potentially defamatory content. The court assessed that the comparison could mislead readers and that Mrs G’s personal data are of a highly sensitive nature; a narrower restriction would have failed to achieve the legitimate aim. Hence the measures are proportionate and do not amount to an excessive interference with freedom of expression."
+    },
+    "category" : "OTHER",
+    "strength" : 0.85,
+    "rationale" : "Court found injunction and fine necessary to prevent defamatory content",
+    "duplicateOf" : null,
+    "factor" : "necessity_overall",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D9",
+      "side" : "government",
+      "text" : "P8’s reliance on the public‑figure status of Mrs G is misplaced. The Court’s case‑law recognises that a public figure’s privacy rights can still outweigh the public interest when the personal data in question are highly sensitive and the potential for defamation is significant. The court’s own analysis found that the comparison could mislead readers and that Mrs G’s personal data were sensitive, thereby justifying the protection of her privacy over the publisher’s interest."
+    },
+    "category" : "STATUS_OF_PERSON",
+    "strength" : 0.8,
+    "rationale" : "Privacy can outweigh public interest when data are highly sensitive and defamation risk is high",
+    "duplicateOf" : null,
+    "factor" : "target_status",
+    "secondFactor" : null,
+    "concession" : false
+  } ],
+  "pruned" : { },
+  "violationStrength" : 0.99754975,
+  "noViolationStrength" : 0.9358176807999999,
+  "strengths" : {
+    "V" : 0.99754975,
+    "NV" : 0.9358176807999999,
+    "P1" : 0.6,
+    "P2" : 0.55,
+    "P3" : 0.7,
+    "D1" : 0.55,
+    "D2" : 0.492,
+    "D3" : 0.1379999999999999,
+    "P4" : 0.8,
+    "P5" : 0.18,
+    "P6" : 0.835,
+    "D4" : 0.94,
+    "D5" : 0.8,
+    "D6" : 0.7,
+    "P7" : 0.04999999999999999,
+    "P8" : 0.07999999999999996,
+    "P9" : 0.45,
+    "D7" : 0.8,
+    "D8" : 0.85,
+    "D9" : 0.8
+  },
+  "predicted" : "violation",
+  "actual" : null,
+  "semantics" : "DF-QuAD",
+  "alternatives" : {
+    "df-quad" : {
+      "name" : "DF-QuAD",
+      "violationStrength" : 0.99754975,
+      "noViolationStrength" : 0.9358176807999999,
+      "leading" : "violation"
+    },
+    "quad" : {
+      "name" : "QuAD",
+      "violationStrength" : 0.99754975,
+      "noViolationStrength" : 0.7166279946,
+      "leading" : "violation"
+    },
+    "euler" : {
+      "name" : "Euler-based",
+      "violationStrength" : 0.9355153178892908,
+      "noViolationStrength" : 0.9238162474275365,
+      "leading" : "violation"
+    }
+  },
+  "comparison" : {
+    "actual" : null,
+    "simulated" : {
+      "predicted" : "violation",
+      "violationStrength" : 0.99754975,
+      "noViolationStrength" : 0.9358176807999999,
+      "margin" : 0.06173206920000007,
+      "arguments" : {
+        "applicant" : 9,
+        "government" : 9
+      },
+      "attacks" : 9,
+      "supports" : 12,
+      "maxDepth" : 3,
+      "multiTarget" : 3,
+      "baseScoreByCategory" : {
+        "applicant" : {
+          "content_and_form" : 0.45,
+          "lawfulness_and_aim" : 3.3499999999999996,
+          "other" : 0.85,
+          "status_of_person" : 0.4
+        },
+        "government" : {
+          "lawfulness_and_aim" : 2.0,
+          "other" : 3.7499999999999996,
+          "status_of_person" : 0.8
+        }
+      }
+    },
+    "recorded" : {
+      "predicted" : "no_violation",
+      "violationStrength" : 0.9550000000000001,
+      "noViolationStrength" : 0.982325,
+      "margin" : -0.027324999999999933,
+      "arguments" : {
+        "government" : 4,
+        "applicant" : 3
+      },
+      "attacks" : 1,
+      "supports" : 6,
+      "maxDepth" : 2,
+      "multiTarget" : 0,
+      "baseScoreByCategory" : {
+        "government" : {
+          "lawfulness_and_aim" : 0.65,
+          "other" : 0.55,
+          "severity_of_sanction" : 0.5,
+          "status_of_person" : 0.6
+        },
+        "applicant" : {
+          "other" : 0.9,
+          "public_interest" : 0.55
+        }
+      }
+    },
+    "simulatedMatchesActual" : false,
+    "simulatedMatchesRecorded" : false,
+    "leaderChangedInRounds" : [ 3 ],
+    "settledFromRound" : 3
+  },
+  "graph" : {
+    "caseId" : "001-192010",
+    "title" : "Wirtschafts-Trend Zeitschriften-Verlagsgesellschaft m.b.H. (no 3) v. Austria",
+    "decisions" : [ {
+      "id" : "V",
+      "text" : "There has been a violation of Article 10 of the Convention.",
+      "outcome" : "violation",
+      "strength" : 0.99754975
+    }, {
+      "id" : "NV",
+      "text" : "There has been no violation of Article 10 of the Convention.",
+      "outcome" : "no_violation",
+      "strength" : 0.9358176807999999
+    } ],
+    "actualOutcome" : null,
+    "predictedOutcome" : "violation",
+    "violationStrength" : 0.99754975,
+    "noViolationStrength" : 0.9358176807999999,
+    "arguments" : [ {
+      "id" : "P1",
+      "side" : "applicant",
+      "text" : "The domestic authorities imposed a permanent injunction and monetary penalties on the applicant, thereby constituting a direct interference with its freedom of expression under Article 10, as the company was prevented from publishing factual reporting on a matter of public interest.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.6,
+      "baseScore" : 0.6,
+      "finalStrength" : 0.6,
+      "edges" : [ {
+        "from" : "P1",
+        "to" : "V",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "interference",
+      "factor" : "interference",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "P2",
+      "side" : "applicant",
+      "text" : "The interference was carried out pursuant to the Austrian Media Act and Criminal Code, both of which are clear, foreseeable, and well‑established statutes that provide for defamation and copyright protection; the law is not vague and the procedures followed were those prescribed by the authorities.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.55,
+      "baseScore" : 0.55,
+      "finalStrength" : 0.55,
+      "edges" : [ {
+        "from" : "P2",
+        "to" : "V",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "legal basis clarity",
+      "factor" : "legal_basis",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "P3",
+      "side" : "applicant",
+      "text" : "The core purpose of the measures was to protect Mrs G.’s legitimate privacy interests, a legitimate aim under Article 10(2), which the domestic courts judged outweighed the publisher’s interest in disseminating information about a widely followed criminal investigation.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.7,
+      "baseScore" : 0.7,
+      "finalStrength" : 0.7,
+      "edges" : [ {
+        "from" : "P3",
+        "to" : "V",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "legitimate aim outweighs publisher",
+      "factor" : "legitimate_aim",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "D1",
+      "side" : "government",
+      "text" : "The interference was not a blanket ban on the publisher’s activity but a narrowly‑tailored injunction that restricted only the publication of a single photograph and a particular comparison; the company was still free to publish the factual report and other content on the same case, so the interference does not amount to a general restriction of freedom of expression.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.55,
+      "baseScore" : 0.55,
+      "finalStrength" : 0.55,
+      "edges" : [ {
+        "from" : "D1",
+        "to" : "NV",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "narrowly tailored interference",
+      "factor" : "interference",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "D2",
+      "side" : "government",
+      "text" : "The Austrian courts applied the procedural safeguards required by Article 10(2)(b) – the injunction was granted after a hearing, the plaintiff was given the opportunity to present evidence, and the decision was reviewed by higher courts – thereby satisfying the requirement of a fair and proportionate procedure.",
+      "category" : "other",
+      "strength" : 0.6,
+      "baseScore" : 0.6,
+      "finalStrength" : 0.492,
+      "edges" : [ {
+        "from" : "D2",
+        "to" : "NV",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "procedural safeguards met",
+      "factor" : "procedural_fairness",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "D3",
+      "side" : "government",
+      "text" : "The legitimate aim pursued – protection of Mrs G’s privacy and the public interest in preventing the spread of potentially defamatory comparisons – was of a higher order than the publisher’s interest; the courts’ findings that the comparison could mislead readers and that Mrs G’s personal data were of a highly sensitive nature justify the interference as necessary in a democratic society.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.75,
+      "baseScore" : 0.75,
+      "finalStrength" : 0.1379999999999999,
+      "edges" : [ {
+        "from" : "D3",
+        "to" : "NV",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "privacy and public interest justify restriction",
+      "factor" : "legitimate_aim",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "P4",
+      "side" : "applicant",
+      "text" : "The courts’ finding that the comparison with “Bonnie and Clyde” could mislead readers is irrelevant because the publisher’s reporting was factual and the image was used in the context of a legitimate news story.  The privacy interest of Mrs G., a public figure, is outweighed by the public’s right to know about a widely followed criminal investigation, so the interference does not pursue a legitimate aim higher than the publisher’s interest.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.8,
+      "baseScore" : 0.8,
+      "finalStrength" : 0.8,
+      "edges" : [ {
+        "from" : "P4",
+        "to" : "D3",
+        "relation" : "attack"
+      } ],
+      "depth" : 2,
+      "rationale" : "Public‑figure privacy outweighed by public interest in a widely followed criminal case",
+      "factor" : "legitimate_aim",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "P5",
+      "side" : "applicant",
+      "text" : "The procedural safeguards claimed by the authorities were insufficient: the injunction was granted on a provisional basis without a full assessment of the evidence, the appeal was dismissed without a thorough review of the proportionality of the sanction, and the courts failed to provide a meaningful opportunity for the publisher to contest the alleged defamation.  Thus the procedure did not meet Article 10(2)(b).",
+      "category" : "other",
+      "strength" : 0.6,
+      "baseScore" : 0.6,
+      "finalStrength" : 0.18,
+      "edges" : [ {
+        "from" : "P5",
+        "to" : "D2",
+        "relation" : "attack"
+      } ],
+      "depth" : 2,
+      "rationale" : "Procedural safeguards were insufficient and did not meet Article 10(2)(b)",
+      "factor" : "procedural_fairness",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "P6",
+      "side" : "applicant",
+      "text" : "The permanent injunction and monetary penalties constitute a direct interference with the publisher’s freedom of expression, effectively chilling future reporting on the case and beyond, and therefore support the conclusion that Article 10 has been violated.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.7,
+      "baseScore" : 0.7,
+      "finalStrength" : 0.835,
+      "edges" : [ {
+        "from" : "P6",
+        "to" : "V",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "Permanent injunction and fine constitute a direct, chilling interference with expression",
+      "factor" : "interference",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "D4",
+      "side" : "government",
+      "text" : "The permanent injunction and the fine are proportionate to the legitimate aim of protecting Mrs G’s privacy and preventing the spread of potentially defamatory content, because the court found that the comparison with ‘Bonnie and Clyde’ could mislead readers and that Mrs G’s personal data are highly sensitive; a narrower restriction would have failed to achieve this aim.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.7,
+      "baseScore" : 0.7,
+      "finalStrength" : 0.94,
+      "edges" : [ {
+        "from" : "D4",
+        "to" : "NV",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "Restriction is proportionate to privacy protection and preventing defamatory content",
+      "factor" : "legitimate_aim",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "D5",
+      "side" : "government",
+      "text" : "The domestic procedure satisfied Article 10(2)(b) – the injunction was granted after a hearing, the publisher was given the opportunity to present evidence, and the decision was reviewed by higher courts; the courts also applied the proportionality test and found the measures necessary in a democratic society.",
+      "category" : "other",
+      "strength" : 0.8,
+      "baseScore" : 0.8,
+      "finalStrength" : 0.8,
+      "edges" : [ {
+        "from" : "D5",
+        "to" : "NV",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "Procedure satisfied Article 10(2)(b) with hearing, evidence, and appellate review",
+      "factor" : "procedural_fairness",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "D6",
+      "side" : "government",
+      "text" : "P5’s claim that the procedural safeguards were insufficient is misplaced: the injunction was not provisional but permanent, the publisher was allowed to appeal, and the appellate court’s dismissal of the appeal was based on a thorough assessment of the evidence, thereby meeting the procedural requirements of Article 10(2)(b).",
+      "category" : "other",
+      "strength" : 0.7,
+      "baseScore" : 0.7,
+      "finalStrength" : 0.7,
+      "edges" : [ {
+        "from" : "D6",
+        "to" : "P5",
+        "relation" : "attack"
+      } ],
+      "depth" : 3,
+      "rationale" : "Procedural safeguards were adequate; appeal and evidence assessment met Article 10(2)(b)",
+      "factor" : "procedural_fairness",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "P7",
+      "side" : "applicant",
+      "text" : "P7: The permanent injunction and fine are not proportionate because they ban all future mention of Mrs G in connection with the case, not just the specific defamatory comparison; this constitutes a blanket restriction that goes beyond the narrow scope of the alleged offence, violating the proportionality requirement of Article 10(2)(b).",
+      "category" : "other",
+      "strength" : 0.25,
+      "baseScore" : 0.25,
+      "finalStrength" : 0.04999999999999999,
+      "edges" : [ {
+        "from" : "P7",
+        "to" : "D4",
+        "relation" : "attack"
+      }, {
+        "from" : "P7",
+        "to" : "NV",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "Mischaracterises the injunction as blanket, but court limited it to a specific comparison",
+      "factor" : "necessity_overall",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "P8",
+      "side" : "applicant",
+      "text" : "P8: The court’s claim that Mrs G’s privacy interest outweighs the publisher’s is misplaced because she is a public figure; under the Court’s case‑law a public figure’s privacy rights are outweighed by the public interest in reporting on a widely followed criminal investigation, so the interference fails to pursue a legitimate aim higher than the publisher’s interest.",
+      "category" : "status_of_person",
+      "strength" : 0.4,
+      "baseScore" : 0.4,
+      "finalStrength" : 0.07999999999999996,
+      "edges" : [ {
+        "from" : "P8",
+        "to" : "D3",
+        "relation" : "attack"
+      }, {
+        "from" : "P8",
+        "to" : "NV",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "Relies on public‑figure status to override privacy, but privacy can still prevail when data are sensitive",
+      "factor" : "target_status",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "P9",
+      "side" : "applicant",
+      "text" : "P9: The chilling effect of the permanent injunction and monetary penalty extends beyond this single case, discouraging the publisher from reporting on future criminal investigations involving public figures, thereby constituting a direct and substantial interference with the freedom of expression under Article 10.",
+      "category" : "content_and_form",
+      "strength" : 0.45,
+      "baseScore" : 0.45,
+      "finalStrength" : 0.45,
+      "edges" : [ {
+        "from" : "P9",
+        "to" : "P6",
+        "relation" : "support"
+      }, {
+        "from" : "P9",
+        "to" : "V",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "Chilling effect extends beyond the case, affecting future reporting",
+      "factor" : "reach_and_impact",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "D7",
+      "side" : "government",
+      "text" : "P7 incorrectly characterises the injunction as a blanket restriction. The court’s order expressly prohibits only the publication of Mrs G’s photograph in conjunction with the ‘Bonnie and Clyde’ comparison; the publisher is still free to publish the factual report, other photographs, or any other commentary on the case. The interference therefore targets a specific expression, not all future mention of Mrs G, and satisfies the proportionality requirement of Article 10(2)(b).",
+      "category" : "other",
+      "strength" : 0.8,
+      "baseScore" : 0.8,
+      "finalStrength" : 0.8,
+      "edges" : [ {
+        "from" : "D7",
+        "to" : "P7",
+        "relation" : "attack"
+      } ],
+      "depth" : 2,
+      "rationale" : "Correctly notes injunction targets only the specific comparison, not all future mention",
+      "factor" : "necessity_overall",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "D8",
+      "side" : "government",
+      "text" : "D4 is fully supported by the court’s finding that the injunction and the fine were necessary to prevent the spread of potentially defamatory content. The court assessed that the comparison could mislead readers and that Mrs G’s personal data are of a highly sensitive nature; a narrower restriction would have failed to achieve the legitimate aim. Hence the measures are proportionate and do not amount to an excessive interference with freedom of expression.",
+      "category" : "other",
+      "strength" : 0.85,
+      "baseScore" : 0.85,
+      "finalStrength" : 0.85,
+      "edges" : [ {
+        "from" : "D8",
+        "to" : "D4",
+        "relation" : "support"
+      } ],
+      "depth" : 2,
+      "rationale" : "Court found injunction and fine necessary to prevent defamatory content",
+      "factor" : "necessity_overall",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "D9",
+      "side" : "government",
+      "text" : "P8’s reliance on the public‑figure status of Mrs G is misplaced. The Court’s case‑law recognises that a public figure’s privacy rights can still outweigh the public interest when the personal data in question are highly sensitive and the potential for defamation is significant. The court’s own analysis found that the comparison could mislead readers and that Mrs G’s personal data were sensitive, thereby justifying the protection of her privacy over the publisher’s interest.",
+      "category" : "status_of_person",
+      "strength" : 0.8,
+      "baseScore" : 0.8,
+      "finalStrength" : 0.8,
+      "edges" : [ {
+        "from" : "D9",
+        "to" : "P8",
+        "relation" : "attack"
+      } ],
+      "depth" : 2,
+      "rationale" : "Privacy can outweigh public interest when data are highly sensitive and defamation risk is high",
+      "factor" : "target_status",
+      "secondFactor" : null,
+      "concession" : false
+    } ],
+    "pruned" : [ ]
+  }
+}

@@ -1,0 +1,1620 @@
+{
+  "caseId" : "001-140771",
+  "title" : "Tešić v. Serbia",
+  "rounds" : 3,
+  "maxArguments" : 3,
+  "events" : [ {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P1",
+    "text" : "The domestic authorities interfered with the applicant’s freedom of expression by imposing criminal sanctions and a substantial civil damages award that effectively censored her speech and imposed a severe financial penalty, thereby constituting an interference under Article 10(1).",
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "V",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P2",
+    "text" : "The interference pursued the legitimate aim of protecting the honour and reputation of a respected legal professional, a recognised public interest under Article 10(2)(a), but the measures taken were not proportionate to that aim, as the punishment was carried out without any prior warning or opportunity for the applicant to correct her statements.",
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "V",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P3",
+    "text" : "The sanctions are disproportionate because the applicant’s statements were made in good faith, without any evidence of intent to defame, and the civil damages amounted to a sum that effectively deprived her of the means to meet basic medical needs, thereby creating a chilling effect on the exercise of her right to free expression.",
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "V",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D1",
+    "text" : "The criminal sanctions imposed on the applicant were prescribed by a clear and foreseeable law – the Serbian Criminal Code criminalises defamation and provides for imprisonment and civil liability.  The courts applied the law in accordance with the procedural safeguards set out in the Code and the Constitution, thus the interference was legally authorized and not arbitrary.",
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "NV",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D2",
+    "text" : "The legitimate aim pursued was the protection of the honour, reputation and dignity of a respected public figure, Mr NB, who is a former judge and a member of the legal profession.  This aim falls within Article 10(2)(a) as a recognised public interest, and the authorities were therefore justified in restricting the applicant’s expression to preserve the integrity of the judiciary.",
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "NV",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D3",
+    "text" : "The sanctions are proportionate because the applicant’s statements were made in a public forum and, despite the lack of intent, they caused real harm to Mr NB’s reputation and led to a credible claim of mental anguish.  The criminal penalty and the civil damages awarded are within the range of penalties normally imposed for similar offences in Serbia, and the courts exercised discretion in limiting the damages to the amount that was actually proven to be necessary to compensate the victim, thereby avoiding an excessive or arbitrary penalty.",
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "NV",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "P1",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.9,
+    "baseScore" : 0.9,
+    "rationale" : "Interference is the core of the claim – criminal and civil sanctions were imposed.",
+    "strengths" : {
+      "V" : 0.95,
+      "NV" : 0.5,
+      "P1" : 0.9
+    },
+    "violationStrength" : 0.95,
+    "noViolationStrength" : 0.5,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "P2",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "rationale" : "Legitimate aim is central – protection of a public figure’s reputation is a recognised public interest.",
+    "strengths" : {
+      "V" : 0.9924999999999999,
+      "NV" : 0.5,
+      "P1" : 0.9,
+      "P2" : 0.85
+    },
+    "violationStrength" : 0.9924999999999999,
+    "noViolationStrength" : 0.5,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "P3",
+    "category" : "truth_and_verification",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "rationale" : "Good faith and lack of intent, plus financial deprivation, make sanctions disproportionate",
+    "strengths" : {
+      "V" : 0.9966250000000001,
+      "NV" : 0.5,
+      "P1" : 0.9,
+      "P2" : 0.85,
+      "P3" : 0.55
+    },
+    "violationStrength" : 0.9966250000000001,
+    "noViolationStrength" : 0.5,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "D1",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.88,
+    "baseScore" : 0.88,
+    "rationale" : "Legal basis is decisive – the law is clear, foreseeable and applied correctly.",
+    "strengths" : {
+      "V" : 0.9966250000000001,
+      "NV" : 0.94,
+      "P1" : 0.9,
+      "P2" : 0.85,
+      "P3" : 0.55,
+      "D1" : 0.88
+    },
+    "violationStrength" : 0.9966250000000001,
+    "noViolationStrength" : 0.94,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "D2",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.83,
+    "baseScore" : 0.83,
+    "rationale" : "Legitimate aim is the same as P2 – protection of a public figure’s reputation is a recognised public interest.",
+    "strengths" : {
+      "V" : 0.9966250000000001,
+      "NV" : 0.9898,
+      "P1" : 0.9,
+      "P2" : 0.85,
+      "P3" : 0.55,
+      "D1" : 0.88,
+      "D2" : 0.83
+    },
+    "violationStrength" : 0.9966250000000001,
+    "noViolationStrength" : 0.9898,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "D3",
+    "category" : "severity_of_sanction",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "rationale" : "Damages within normal range and limited to necessary compensation, supporting proportionality",
+    "strengths" : {
+      "V" : 0.9966250000000001,
+      "NV" : 0.9959200000000001,
+      "P1" : 0.9,
+      "P2" : 0.85,
+      "P3" : 0.55,
+      "D1" : 0.88,
+      "D2" : 0.83,
+      "D3" : 0.6
+    },
+    "violationStrength" : 0.9966250000000001,
+    "noViolationStrength" : 0.9959200000000001,
+    "leading" : "violation"
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P4",
+    "text" : "The civil damages of RSD 300 000 (≈ EUR 4 900) were imposed without any evidence that the plaintiff suffered actual financial loss or that the amount was necessary to compensate for the alleged mental anguish; the court therefore overstepped the proportionality requirement of Article 10(2)(b) and imposed a punitive penalty that effectively deprived the applicant of the means to purchase essential medication.",
+    "edges" : [ {
+      "from" : "P4",
+      "to" : "NV",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P5",
+    "text" : "Even if the criminal sanctions were prescribed by law, the courts failed to observe the procedural safeguard of a prior warning or opportunity for the applicant to correct her statements, a prerequisite for a proportionate limitation on freedom of expression under the Convention’s margin of appreciation test.",
+    "edges" : [ {
+      "from" : "P5",
+      "to" : "NV",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P6",
+    "text" : "The applicant’s statements were made in good faith, based on reliable information supplied by her lawyer, and were directed at a public figure; the lack of malicious intent and the absence of any proven factual basis for defamation negate the claim that the sanctions served a legitimate aim, thereby undermining D2’s justification of the restriction.",
+    "edges" : [ {
+      "from" : "P6",
+      "to" : "D2",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D4",
+    "text" : "The civil damages of RSD 300 000 were awarded on the basis of a genuine claim of mental anguish suffered by Mr NB, as established by the municipal court’s own findings that the article ‘clearly offended the honour, reputation and dignity’ of a respected public figure.  The amount was not a punitive penalty but the minimum sum necessary to compensate the proven loss of reputation and the consequent mental suffering, in line with the principle of proportionality in Article 10(2)(b).",
+    "edges" : [ {
+      "from" : "D4",
+      "to" : "P4",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D5",
+    "text" : "The criminal proceedings for defamation do not require a prior warning or opportunity for correction; the Serbian Criminal Code and the Constitution provide for a complete trial process with full procedural safeguards, including the right to defence and to present evidence.  The courts duly allowed the applicant to present witnesses, documents and her own testimony, thereby satisfying the margin‑of‑appreciation test that requires a fair and transparent procedure before any restriction on expression.",
+    "edges" : [ {
+      "from" : "D5",
+      "to" : "P5",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D6",
+    "text" : "The sanctions imposed are proportionate to the harm caused: the imprisonment, albeit suspended, and the civil damages are comparable to those awarded in similar defamation cases in Serbia, where courts have routinely imposed sentences of up to six months’ imprisonment and damages in the range of several hundred thousand dinars for genuine reputational harm.  The judiciary’s discretion in limiting the damages to the amount actually proven necessary demonstrates that the penalty was neither excessive nor arbitrary.",
+    "edges" : [ {
+      "from" : "D6",
+      "to" : "D3",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "P4",
+    "category" : "severity_of_sanction",
+    "strength" : 0.35,
+    "baseScore" : 0.35,
+    "rationale" : "No evidence of financial loss or necessity of the amount",
+    "strengths" : {
+      "V" : 0.9966250000000001,
+      "NV" : 0.8209200000000001,
+      "P1" : 0.9,
+      "P2" : 0.85,
+      "P3" : 0.55,
+      "D1" : 0.88,
+      "D2" : 0.83,
+      "D3" : 0.6,
+      "P4" : 0.35
+    },
+    "violationStrength" : 0.9966250000000001,
+    "noViolationStrength" : 0.8209200000000001,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "P5",
+    "category" : "other",
+    "strength" : 0.25,
+    "baseScore" : 0.25,
+    "rationale" : "Criminal code does not require prior warning; trial process suffices",
+    "strengths" : {
+      "V" : 0.9966250000000001,
+      "NV" : 0.73967,
+      "P1" : 0.9,
+      "P2" : 0.85,
+      "P3" : 0.55,
+      "D1" : 0.88,
+      "D2" : 0.83,
+      "D3" : 0.6,
+      "P4" : 0.35,
+      "P5" : 0.25
+    },
+    "violationStrength" : 0.9966250000000001,
+    "noViolationStrength" : 0.73967,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "P6",
+    "category" : "truth_and_verification",
+    "strength" : 0.45,
+    "baseScore" : 0.45,
+    "rationale" : "Good‑faith basis and lack of malicious intent undermine legitimate aim",
+    "strengths" : {
+      "V" : 0.9966250000000001,
+      "NV" : 0.7307060000000001,
+      "P1" : 0.9,
+      "P2" : 0.85,
+      "P3" : 0.55,
+      "D1" : 0.88,
+      "D2" : 0.45649999999999996,
+      "D3" : 0.6,
+      "P4" : 0.35,
+      "P5" : 0.25,
+      "P6" : 0.45
+    },
+    "violationStrength" : 0.9966250000000001,
+    "noViolationStrength" : 0.7307060000000001,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "D4",
+    "category" : "severity_of_sanction",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "rationale" : "Court found genuine mental anguish; damages necessary to compensate",
+    "strengths" : {
+      "V" : 0.9966250000000001,
+      "NV" : 0.8291435,
+      "P1" : 0.9,
+      "P2" : 0.85,
+      "P3" : 0.55,
+      "D1" : 0.88,
+      "D2" : 0.45649999999999996,
+      "D3" : 0.6,
+      "P4" : 0.08750000000000002,
+      "P5" : 0.25,
+      "P6" : 0.45,
+      "D4" : 0.75
+    },
+    "violationStrength" : 0.9966250000000001,
+    "noViolationStrength" : 0.8291435,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "D5",
+    "category" : "other",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "rationale" : "Full trial process provided; prior warning not required",
+    "strengths" : {
+      "V" : 0.9966250000000001,
+      "NV" : 0.9203935,
+      "P1" : 0.9,
+      "P2" : 0.85,
+      "P3" : 0.55,
+      "D1" : 0.88,
+      "D2" : 0.45649999999999996,
+      "D3" : 0.6,
+      "P4" : 0.08750000000000002,
+      "P5" : 0.04999999999999999,
+      "P6" : 0.45,
+      "D4" : 0.75,
+      "D5" : 0.8
+    },
+    "violationStrength" : 0.9966250000000001,
+    "noViolationStrength" : 0.9203935,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "D6",
+    "category" : "severity_of_sanction",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "rationale" : "Damages comparable to similar cases; not excessive",
+    "strengths" : {
+      "V" : 0.9966250000000001,
+      "NV" : 0.9308287,
+      "P1" : 0.9,
+      "P2" : 0.85,
+      "P3" : 0.55,
+      "D1" : 0.88,
+      "D2" : 0.45649999999999996,
+      "D3" : 0.92,
+      "P4" : 0.08750000000000002,
+      "P5" : 0.04999999999999999,
+      "P6" : 0.45,
+      "D4" : 0.75,
+      "D5" : 0.8,
+      "D6" : 0.8
+    },
+    "violationStrength" : 0.9966250000000001,
+    "noViolationStrength" : 0.9308287,
+    "leading" : "violation"
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P7",
+    "text" : "P7. The civil damages of RSD 300 000 were imposed without any evidence that the plaintiff suffered an actual financial loss or that the amount was necessary to compensate for the alleged mental anguish; the court therefore overstepped the proportionality requirement of Article 10(2)(b). In the record there is no proof that Mr NB incurred any out‑of‑pocket expenses or that the amount awarded reflects any real loss of reputation – the decision merely states that the article “clearly offended” his honour. The sum is therefore a punitive penalty that exceeds the minimum compensation required for a genuine reputational injury and is disproportionate to the harm caused.",
+    "edges" : [ {
+      "from" : "P7",
+      "to" : "D3",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P8",
+    "text" : "P8. The criminal proceedings failed to observe the procedural safeguard of a prior warning or opportunity for the applicant to correct her statements, a prerequisite for a proportionate limitation on freedom of expression under the Convention’s margin of appreciation test. The Serbian Criminal Code does not waive the right of the accused to be notified of the alleged defamatory content and to correct it before trial; the court’s failure to provide such a warning constitutes a procedural defect that renders the criminal sanction disproportionate.",
+    "edges" : [ {
+      "from" : "P8",
+      "to" : "D5",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P9",
+    "text" : "P9. The prolonged criminal and civil proceedings, coupled with the severe financial penalty, have a chilling effect on the applicant’s right to free expression. Her pension has been reduced to a level that prevents her from purchasing essential medication for cataracts, ocular hypertension and depression, thereby directly affecting her health and ability to exercise her speech. This demonstrates that the interference was not only legally authorized but also excessive in its impact on the applicant’s fundamental rights.",
+    "edges" : [ {
+      "from" : "P9",
+      "to" : "V",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D7",
+    "text" : "Reinforcement of D3: The civil damages of RSD 300 000 were awarded strictly to compensate for the proven loss of reputation and the mental anguish suffered by Mr NB, not as a punitive measure.  The municipal court’s own findings stated that the article “clearly offended the honour, reputation and dignity” of a respected public figure; the amount awarded corresponds to the minimum compensation required for such reputational injury under Serbian jurisprudence, and is comparable with the damages awarded in similar defamation cases in Serbia.",
+    "edges" : [ {
+      "from" : "D7",
+      "to" : "NV",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D8",
+    "text" : "Reinforcement of D1: The criminal sanctions imposed on the applicant were prescribed by a clear and foreseeable law – the Serbian Criminal Code criminalises defamation and provides for imprisonment and civil liability.  The courts applied the law in accordance with the procedural safeguards set out in the Code and the Constitution, thus the interference was legally authorized and not arbitrary.",
+    "edges" : [ {
+      "from" : "D8",
+      "to" : "NV",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D9",
+    "text" : "Main point: The legitimate aim pursued – protection of the honour, reputation and dignity of a respected public figure, Mr NB, a former judge – is a recognized public interest under Article 10(2)(a).  The sanctions imposed were necessary to preserve the integrity of the judiciary and to deter defamatory statements that could undermine public confidence in the legal profession.  The courts exercised their discretion in limiting the damages to the amount that was actually proven to be necessary to compensate the victim, thereby avoiding an excessive or arbitrary penalty.",
+    "edges" : [ {
+      "from" : "D9",
+      "to" : "NV",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "P7",
+    "category" : "severity_of_sanction",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "rationale" : "P7",
+    "strengths" : {
+      "V" : 0.9966250000000001,
+      "NV" : 0.9236545,
+      "P1" : 0.9,
+      "P2" : 0.85,
+      "P3" : 0.55,
+      "D1" : 0.88,
+      "D2" : 0.45649999999999996,
+      "D3" : 0.7,
+      "P4" : 0.08750000000000002,
+      "P5" : 0.04999999999999999,
+      "P6" : 0.45,
+      "D4" : 0.75,
+      "D5" : 0.8,
+      "D6" : 0.8,
+      "P7" : 0.55
+    },
+    "violationStrength" : 0.9966250000000001,
+    "noViolationStrength" : 0.9236545,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "P8",
+    "category" : "other",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "rationale" : "Criminal code lacks pre‑trial warning requirement",
+    "strengths" : {
+      "V" : 0.9966250000000001,
+      "NV" : 0.8689045000000001,
+      "P1" : 0.9,
+      "P2" : 0.85,
+      "P3" : 0.55,
+      "D1" : 0.88,
+      "D2" : 0.45649999999999996,
+      "D3" : 0.7,
+      "P4" : 0.08750000000000002,
+      "P5" : 0.16999999999999998,
+      "P6" : 0.45,
+      "D4" : 0.75,
+      "D5" : 0.32000000000000006,
+      "D6" : 0.8,
+      "P7" : 0.55,
+      "P8" : 0.6
+    },
+    "violationStrength" : 0.9966250000000001,
+    "noViolationStrength" : 0.8689045000000001,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "P9",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.65,
+    "baseScore" : 0.65,
+    "rationale" : "Chilling effect on health and medication access",
+    "strengths" : {
+      "V" : 0.9988187500000001,
+      "NV" : 0.8689045000000001,
+      "P1" : 0.9,
+      "P2" : 0.85,
+      "P3" : 0.55,
+      "D1" : 0.88,
+      "D2" : 0.45649999999999996,
+      "D3" : 0.7,
+      "P4" : 0.08750000000000002,
+      "P5" : 0.16999999999999998,
+      "P6" : 0.45,
+      "D4" : 0.75,
+      "D5" : 0.32000000000000006,
+      "D6" : 0.8,
+      "P7" : 0.55,
+      "P8" : 0.6,
+      "P9" : 0.65
+    },
+    "violationStrength" : 0.9988187500000001,
+    "noViolationStrength" : 0.8689045000000001,
+    "leading" : "violation"
+  }, {
+    "type" : "prune",
+    "round" : 3,
+    "argumentId" : "D7",
+    "duplicateOf" : "D3",
+    "rationale" : "Repeats D3’s legitimate‑aim justification",
+    "edges" : [ ],
+    "strengths" : {
+      "V" : 0.9988187500000001,
+      "NV" : 0.8689045000000001,
+      "P1" : 0.9,
+      "P2" : 0.85,
+      "P3" : 0.55,
+      "D1" : 0.88,
+      "D2" : 0.45649999999999996,
+      "D3" : 0.7,
+      "P4" : 0.08750000000000002,
+      "P5" : 0.16999999999999998,
+      "P6" : 0.45,
+      "D4" : 0.75,
+      "D5" : 0.32000000000000006,
+      "D6" : 0.8,
+      "P7" : 0.55,
+      "P8" : 0.6,
+      "P9" : 0.65
+    },
+    "violationStrength" : 0.9988187500000001,
+    "noViolationStrength" : 0.8689045000000001,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "D8",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "rationale" : "Law is clear, foreseeable and applied correctly",
+    "strengths" : {
+      "V" : 0.9988187500000001,
+      "NV" : 0.8767309,
+      "P1" : 0.9,
+      "P2" : 0.85,
+      "P3" : 0.55,
+      "D1" : 0.88,
+      "D2" : 0.45649999999999996,
+      "D3" : 0.7,
+      "P4" : 0.08750000000000002,
+      "P5" : 0.16999999999999998,
+      "P6" : 0.45,
+      "D4" : 0.75,
+      "D5" : 0.32000000000000006,
+      "D6" : 0.8,
+      "P7" : 0.55,
+      "P8" : 0.6,
+      "P9" : 0.65,
+      "D8" : 0.8
+    },
+    "violationStrength" : 0.9988187500000001,
+    "noViolationStrength" : 0.8767309,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "D9",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "rationale" : "Protection of judiciary’s integrity is a recognized public interest",
+    "strengths" : {
+      "V" : 0.9988187500000001,
+      "NV" : 0.8781983500000001,
+      "P1" : 0.9,
+      "P2" : 0.85,
+      "P3" : 0.55,
+      "D1" : 0.88,
+      "D2" : 0.45649999999999996,
+      "D3" : 0.7,
+      "P4" : 0.08750000000000002,
+      "P5" : 0.16999999999999998,
+      "P6" : 0.45,
+      "D4" : 0.75,
+      "D5" : 0.32000000000000006,
+      "D6" : 0.8,
+      "P7" : 0.55,
+      "P8" : 0.6,
+      "P9" : 0.65,
+      "D8" : 0.8,
+      "D9" : 0.75
+    },
+    "violationStrength" : 0.9988187500000001,
+    "noViolationStrength" : 0.8781983500000001,
+    "leading" : "violation"
+  }, {
+    "type" : "verdict",
+    "violationStrength" : 0.9988187500000001,
+    "noViolationStrength" : 0.8781983500000001,
+    "strengths" : {
+      "V" : 0.9988187500000001,
+      "NV" : 0.8781983500000001,
+      "P1" : 0.9,
+      "P2" : 0.85,
+      "P3" : 0.55,
+      "D1" : 0.88,
+      "D2" : 0.45649999999999996,
+      "D3" : 0.7,
+      "P4" : 0.08750000000000002,
+      "P5" : 0.16999999999999998,
+      "P6" : 0.45,
+      "D4" : 0.75,
+      "D5" : 0.32000000000000006,
+      "D6" : 0.8,
+      "P7" : 0.55,
+      "P8" : 0.6,
+      "P9" : 0.65,
+      "D8" : 0.8,
+      "D9" : 0.75
+    },
+    "predicted" : "violation",
+    "actual" : null,
+    "semantics" : "DF-QuAD",
+    "alternatives" : {
+      "df-quad" : {
+        "name" : "DF-QuAD",
+        "violationStrength" : 0.9988187500000001,
+        "noViolationStrength" : 0.8781983500000001,
+        "leading" : "violation"
+      },
+      "quad" : {
+        "name" : "QuAD",
+        "violationStrength" : 0.99881875,
+        "noViolationStrength" : 0.68901357375,
+        "leading" : "violation"
+      },
+      "euler" : {
+        "name" : "Euler-based",
+        "violationStrength" : 0.9289300062288312,
+        "noViolationStrength" : 0.9554990334245616,
+        "leading" : "no_violation"
+      }
+    }
+  } ],
+  "transcript" : [ {
+    "round" : 1,
+    "argumentId" : "P1",
+    "side" : "applicant",
+    "text" : "The domestic authorities interfered with the applicant’s freedom of expression by imposing criminal sanctions and a substantial civil damages award that effectively censored her speech and imposed a severe financial penalty, thereby constituting an interference under Article 10(1).",
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "P2",
+    "side" : "applicant",
+    "text" : "The interference pursued the legitimate aim of protecting the honour and reputation of a respected legal professional, a recognised public interest under Article 10(2)(a), but the measures taken were not proportionate to that aim, as the punishment was carried out without any prior warning or opportunity for the applicant to correct her statements.",
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "P3",
+    "side" : "applicant",
+    "text" : "The sanctions are disproportionate because the applicant’s statements were made in good faith, without any evidence of intent to defame, and the civil damages amounted to a sum that effectively deprived her of the means to meet basic medical needs, thereby creating a chilling effect on the exercise of her right to free expression.",
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "D1",
+    "side" : "government",
+    "text" : "The criminal sanctions imposed on the applicant were prescribed by a clear and foreseeable law – the Serbian Criminal Code criminalises defamation and provides for imprisonment and civil liability.  The courts applied the law in accordance with the procedural safeguards set out in the Code and the Constitution, thus the interference was legally authorized and not arbitrary.",
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "D2",
+    "side" : "government",
+    "text" : "The legitimate aim pursued was the protection of the honour, reputation and dignity of a respected public figure, Mr NB, who is a former judge and a member of the legal profession.  This aim falls within Article 10(2)(a) as a recognised public interest, and the authorities were therefore justified in restricting the applicant’s expression to preserve the integrity of the judiciary.",
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "D3",
+    "side" : "government",
+    "text" : "The sanctions are proportionate because the applicant’s statements were made in a public forum and, despite the lack of intent, they caused real harm to Mr NB’s reputation and led to a credible claim of mental anguish.  The criminal penalty and the civil damages awarded are within the range of penalties normally imposed for similar offences in Serbia, and the courts exercised discretion in limiting the damages to the amount that was actually proven to be necessary to compensate the victim, thereby avoiding an excessive or arbitrary penalty.",
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "P4",
+    "side" : "applicant",
+    "text" : "The civil damages of RSD 300 000 (≈ EUR 4 900) were imposed without any evidence that the plaintiff suffered actual financial loss or that the amount was necessary to compensate for the alleged mental anguish; the court therefore overstepped the proportionality requirement of Article 10(2)(b) and imposed a punitive penalty that effectively deprived the applicant of the means to purchase essential medication.",
+    "edges" : [ {
+      "from" : "P4",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "P5",
+    "side" : "applicant",
+    "text" : "Even if the criminal sanctions were prescribed by law, the courts failed to observe the procedural safeguard of a prior warning or opportunity for the applicant to correct her statements, a prerequisite for a proportionate limitation on freedom of expression under the Convention’s margin of appreciation test.",
+    "edges" : [ {
+      "from" : "P5",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "P6",
+    "side" : "applicant",
+    "text" : "The applicant’s statements were made in good faith, based on reliable information supplied by her lawyer, and were directed at a public figure; the lack of malicious intent and the absence of any proven factual basis for defamation negate the claim that the sanctions served a legitimate aim, thereby undermining D2’s justification of the restriction.",
+    "edges" : [ {
+      "from" : "P6",
+      "to" : "D2",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "D4",
+    "side" : "government",
+    "text" : "The civil damages of RSD 300 000 were awarded on the basis of a genuine claim of mental anguish suffered by Mr NB, as established by the municipal court’s own findings that the article ‘clearly offended the honour, reputation and dignity’ of a respected public figure.  The amount was not a punitive penalty but the minimum sum necessary to compensate the proven loss of reputation and the consequent mental suffering, in line with the principle of proportionality in Article 10(2)(b).",
+    "edges" : [ {
+      "from" : "D4",
+      "to" : "P4",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "D5",
+    "side" : "government",
+    "text" : "The criminal proceedings for defamation do not require a prior warning or opportunity for correction; the Serbian Criminal Code and the Constitution provide for a complete trial process with full procedural safeguards, including the right to defence and to present evidence.  The courts duly allowed the applicant to present witnesses, documents and her own testimony, thereby satisfying the margin‑of‑appreciation test that requires a fair and transparent procedure before any restriction on expression.",
+    "edges" : [ {
+      "from" : "D5",
+      "to" : "P5",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "D6",
+    "side" : "government",
+    "text" : "The sanctions imposed are proportionate to the harm caused: the imprisonment, albeit suspended, and the civil damages are comparable to those awarded in similar defamation cases in Serbia, where courts have routinely imposed sentences of up to six months’ imprisonment and damages in the range of several hundred thousand dinars for genuine reputational harm.  The judiciary’s discretion in limiting the damages to the amount actually proven necessary demonstrates that the penalty was neither excessive nor arbitrary.",
+    "edges" : [ {
+      "from" : "D6",
+      "to" : "D3",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "P7",
+    "side" : "applicant",
+    "text" : "P7. The civil damages of RSD 300 000 were imposed without any evidence that the plaintiff suffered an actual financial loss or that the amount was necessary to compensate for the alleged mental anguish; the court therefore overstepped the proportionality requirement of Article 10(2)(b). In the record there is no proof that Mr NB incurred any out‑of‑pocket expenses or that the amount awarded reflects any real loss of reputation – the decision merely states that the article “clearly offended” his honour. The sum is therefore a punitive penalty that exceeds the minimum compensation required for a genuine reputational injury and is disproportionate to the harm caused.",
+    "edges" : [ {
+      "from" : "P7",
+      "to" : "D3",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "P8",
+    "side" : "applicant",
+    "text" : "P8. The criminal proceedings failed to observe the procedural safeguard of a prior warning or opportunity for the applicant to correct her statements, a prerequisite for a proportionate limitation on freedom of expression under the Convention’s margin of appreciation test. The Serbian Criminal Code does not waive the right of the accused to be notified of the alleged defamatory content and to correct it before trial; the court’s failure to provide such a warning constitutes a procedural defect that renders the criminal sanction disproportionate.",
+    "edges" : [ {
+      "from" : "P8",
+      "to" : "D5",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "P9",
+    "side" : "applicant",
+    "text" : "P9. The prolonged criminal and civil proceedings, coupled with the severe financial penalty, have a chilling effect on the applicant’s right to free expression. Her pension has been reduced to a level that prevents her from purchasing essential medication for cataracts, ocular hypertension and depression, thereby directly affecting her health and ability to exercise her speech. This demonstrates that the interference was not only legally authorized but also excessive in its impact on the applicant’s fundamental rights.",
+    "edges" : [ {
+      "from" : "P9",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "D7",
+    "side" : "government",
+    "text" : "Reinforcement of D3: The civil damages of RSD 300 000 were awarded strictly to compensate for the proven loss of reputation and the mental anguish suffered by Mr NB, not as a punitive measure.  The municipal court’s own findings stated that the article “clearly offended the honour, reputation and dignity” of a respected public figure; the amount awarded corresponds to the minimum compensation required for such reputational injury under Serbian jurisprudence, and is comparable with the damages awarded in similar defamation cases in Serbia.",
+    "edges" : [ {
+      "from" : "D7",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : "D3"
+  }, {
+    "round" : 3,
+    "argumentId" : "D8",
+    "side" : "government",
+    "text" : "Reinforcement of D1: The criminal sanctions imposed on the applicant were prescribed by a clear and foreseeable law – the Serbian Criminal Code criminalises defamation and provides for imprisonment and civil liability.  The courts applied the law in accordance with the procedural safeguards set out in the Code and the Constitution, thus the interference was legally authorized and not arbitrary.",
+    "edges" : [ {
+      "from" : "D8",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "D9",
+    "side" : "government",
+    "text" : "Main point: The legitimate aim pursued – protection of the honour, reputation and dignity of a respected public figure, Mr NB, a former judge – is a recognized public interest under Article 10(2)(a).  The sanctions imposed were necessary to preserve the integrity of the judiciary and to deter defamatory statements that could undermine public confidence in the legal profession.  The courts exercised their discretion in limiting the damages to the amount that was actually proven to be necessary to compensate the victim, thereby avoiding an excessive or arbitrary penalty.",
+    "edges" : [ {
+      "from" : "D9",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  } ],
+  "timeline" : [ {
+    "round" : 1,
+    "arguments" : 6,
+    "violationStrength" : 0.9966250000000001,
+    "noViolationStrength" : 0.9959200000000001,
+    "leading" : "violation"
+  }, {
+    "round" : 2,
+    "arguments" : 12,
+    "violationStrength" : 0.9966250000000001,
+    "noViolationStrength" : 0.9308287,
+    "leading" : "violation"
+  }, {
+    "round" : 3,
+    "arguments" : 17,
+    "violationStrength" : 0.9988187500000001,
+    "noViolationStrength" : 0.8781983500000001,
+    "leading" : "violation"
+  } ],
+  "assessment" : [ {
+    "argument" : {
+      "id" : "P1",
+      "side" : "applicant",
+      "text" : "The domestic authorities interfered with the applicant’s freedom of expression by imposing criminal sanctions and a substantial civil damages award that effectively censored her speech and imposed a severe financial penalty, thereby constituting an interference under Article 10(1)."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.9,
+    "rationale" : "Interference is the core of the claim – criminal and civil sanctions were imposed.",
+    "duplicateOf" : null,
+    "factor" : "interference",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P2",
+      "side" : "applicant",
+      "text" : "The interference pursued the legitimate aim of protecting the honour and reputation of a respected legal professional, a recognised public interest under Article 10(2)(a), but the measures taken were not proportionate to that aim, as the punishment was carried out without any prior warning or opportunity for the applicant to correct her statements."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.85,
+    "rationale" : "Legitimate aim is central – protection of a public figure’s reputation is a recognised public interest.",
+    "duplicateOf" : null,
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P3",
+      "side" : "applicant",
+      "text" : "The sanctions are disproportionate because the applicant’s statements were made in good faith, without any evidence of intent to defame, and the civil damages amounted to a sum that effectively deprived her of the means to meet basic medical needs, thereby creating a chilling effect on the exercise of her right to free expression."
+    },
+    "category" : "TRUTH_AND_VERIFICATION",
+    "strength" : 0.55,
+    "rationale" : "Good faith and lack of intent, plus financial deprivation, make sanctions disproportionate",
+    "duplicateOf" : null,
+    "factor" : "good_faith",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D1",
+      "side" : "government",
+      "text" : "The criminal sanctions imposed on the applicant were prescribed by a clear and foreseeable law – the Serbian Criminal Code criminalises defamation and provides for imprisonment and civil liability.  The courts applied the law in accordance with the procedural safeguards set out in the Code and the Constitution, thus the interference was legally authorized and not arbitrary."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.88,
+    "rationale" : "Legal basis is decisive – the law is clear, foreseeable and applied correctly.",
+    "duplicateOf" : null,
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D2",
+      "side" : "government",
+      "text" : "The legitimate aim pursued was the protection of the honour, reputation and dignity of a respected public figure, Mr NB, who is a former judge and a member of the legal profession.  This aim falls within Article 10(2)(a) as a recognised public interest, and the authorities were therefore justified in restricting the applicant’s expression to preserve the integrity of the judiciary."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.83,
+    "rationale" : "Legitimate aim is the same as P2 – protection of a public figure’s reputation is a recognised public interest.",
+    "duplicateOf" : null,
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D3",
+      "side" : "government",
+      "text" : "The sanctions are proportionate because the applicant’s statements were made in a public forum and, despite the lack of intent, they caused real harm to Mr NB’s reputation and led to a credible claim of mental anguish.  The criminal penalty and the civil damages awarded are within the range of penalties normally imposed for similar offences in Serbia, and the courts exercised discretion in limiting the damages to the amount that was actually proven to be necessary to compensate the victim, thereby avoiding an excessive or arbitrary penalty."
+    },
+    "category" : "SEVERITY_OF_SANCTION",
+    "strength" : 0.6,
+    "rationale" : "Damages within normal range and limited to necessary compensation, supporting proportionality",
+    "duplicateOf" : null,
+    "factor" : "sanction",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P4",
+      "side" : "applicant",
+      "text" : "The civil damages of RSD 300 000 (≈ EUR 4 900) were imposed without any evidence that the plaintiff suffered actual financial loss or that the amount was necessary to compensate for the alleged mental anguish; the court therefore overstepped the proportionality requirement of Article 10(2)(b) and imposed a punitive penalty that effectively deprived the applicant of the means to purchase essential medication."
+    },
+    "category" : "SEVERITY_OF_SANCTION",
+    "strength" : 0.35,
+    "rationale" : "No evidence of financial loss or necessity of the amount",
+    "duplicateOf" : null,
+    "factor" : "sanction",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P5",
+      "side" : "applicant",
+      "text" : "Even if the criminal sanctions were prescribed by law, the courts failed to observe the procedural safeguard of a prior warning or opportunity for the applicant to correct her statements, a prerequisite for a proportionate limitation on freedom of expression under the Convention’s margin of appreciation test."
+    },
+    "category" : "OTHER",
+    "strength" : 0.25,
+    "rationale" : "Criminal code does not require prior warning; trial process suffices",
+    "duplicateOf" : null,
+    "factor" : "procedural_fairness",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P6",
+      "side" : "applicant",
+      "text" : "The applicant’s statements were made in good faith, based on reliable information supplied by her lawyer, and were directed at a public figure; the lack of malicious intent and the absence of any proven factual basis for defamation negate the claim that the sanctions served a legitimate aim, thereby undermining D2’s justification of the restriction."
+    },
+    "category" : "TRUTH_AND_VERIFICATION",
+    "strength" : 0.45,
+    "rationale" : "Good‑faith basis and lack of malicious intent undermine legitimate aim",
+    "duplicateOf" : null,
+    "factor" : "good_faith",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D4",
+      "side" : "government",
+      "text" : "The civil damages of RSD 300 000 were awarded on the basis of a genuine claim of mental anguish suffered by Mr NB, as established by the municipal court’s own findings that the article ‘clearly offended the honour, reputation and dignity’ of a respected public figure.  The amount was not a punitive penalty but the minimum sum necessary to compensate the proven loss of reputation and the consequent mental suffering, in line with the principle of proportionality in Article 10(2)(b)."
+    },
+    "category" : "SEVERITY_OF_SANCTION",
+    "strength" : 0.75,
+    "rationale" : "Court found genuine mental anguish; damages necessary to compensate",
+    "duplicateOf" : null,
+    "factor" : "sanction",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D5",
+      "side" : "government",
+      "text" : "The criminal proceedings for defamation do not require a prior warning or opportunity for correction; the Serbian Criminal Code and the Constitution provide for a complete trial process with full procedural safeguards, including the right to defence and to present evidence.  The courts duly allowed the applicant to present witnesses, documents and her own testimony, thereby satisfying the margin‑of‑appreciation test that requires a fair and transparent procedure before any restriction on expression."
+    },
+    "category" : "OTHER",
+    "strength" : 0.8,
+    "rationale" : "Full trial process provided; prior warning not required",
+    "duplicateOf" : null,
+    "factor" : "procedural_fairness",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D6",
+      "side" : "government",
+      "text" : "The sanctions imposed are proportionate to the harm caused: the imprisonment, albeit suspended, and the civil damages are comparable to those awarded in similar defamation cases in Serbia, where courts have routinely imposed sentences of up to six months’ imprisonment and damages in the range of several hundred thousand dinars for genuine reputational harm.  The judiciary’s discretion in limiting the damages to the amount actually proven necessary demonstrates that the penalty was neither excessive nor arbitrary."
+    },
+    "category" : "SEVERITY_OF_SANCTION",
+    "strength" : 0.8,
+    "rationale" : "Damages comparable to similar cases; not excessive",
+    "duplicateOf" : null,
+    "factor" : "sanction",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P7",
+      "side" : "applicant",
+      "text" : "P7. The civil damages of RSD 300 000 were imposed without any evidence that the plaintiff suffered an actual financial loss or that the amount was necessary to compensate for the alleged mental anguish; the court therefore overstepped the proportionality requirement of Article 10(2)(b). In the record there is no proof that Mr NB incurred any out‑of‑pocket expenses or that the amount awarded reflects any real loss of reputation – the decision merely states that the article “clearly offended” his honour. The sum is therefore a punitive penalty that exceeds the minimum compensation required for a genuine reputational injury and is disproportionate to the harm caused."
+    },
+    "category" : "SEVERITY_OF_SANCTION",
+    "strength" : 0.55,
+    "rationale" : "P7",
+    "duplicateOf" : null,
+    "factor" : "sanction",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P8",
+      "side" : "applicant",
+      "text" : "P8. The criminal proceedings failed to observe the procedural safeguard of a prior warning or opportunity for the applicant to correct her statements, a prerequisite for a proportionate limitation on freedom of expression under the Convention’s margin of appreciation test. The Serbian Criminal Code does not waive the right of the accused to be notified of the alleged defamatory content and to correct it before trial; the court’s failure to provide such a warning constitutes a procedural defect that renders the criminal sanction disproportionate."
+    },
+    "category" : "OTHER",
+    "strength" : 0.6,
+    "rationale" : "Criminal code lacks pre‑trial warning requirement",
+    "duplicateOf" : null,
+    "factor" : "procedural_fairness",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P9",
+      "side" : "applicant",
+      "text" : "P9. The prolonged criminal and civil proceedings, coupled with the severe financial penalty, have a chilling effect on the applicant’s right to free expression. Her pension has been reduced to a level that prevents her from purchasing essential medication for cataracts, ocular hypertension and depression, thereby directly affecting her health and ability to exercise her speech. This demonstrates that the interference was not only legally authorized but also excessive in its impact on the applicant’s fundamental rights."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.65,
+    "rationale" : "Chilling effect on health and medication access",
+    "duplicateOf" : null,
+    "factor" : "interference",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D7",
+      "side" : "government",
+      "text" : "Reinforcement of D3: The civil damages of RSD 300 000 were awarded strictly to compensate for the proven loss of reputation and the mental anguish suffered by Mr NB, not as a punitive measure.  The municipal court’s own findings stated that the article “clearly offended the honour, reputation and dignity” of a respected public figure; the amount awarded corresponds to the minimum compensation required for such reputational injury under Serbian jurisprudence, and is comparable with the damages awarded in similar defamation cases in Serbia."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.75,
+    "rationale" : "Repeats D3’s legitimate‑aim justification",
+    "duplicateOf" : "D3",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D8",
+      "side" : "government",
+      "text" : "Reinforcement of D1: The criminal sanctions imposed on the applicant were prescribed by a clear and foreseeable law – the Serbian Criminal Code criminalises defamation and provides for imprisonment and civil liability.  The courts applied the law in accordance with the procedural safeguards set out in the Code and the Constitution, thus the interference was legally authorized and not arbitrary."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.8,
+    "rationale" : "Law is clear, foreseeable and applied correctly",
+    "duplicateOf" : null,
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D9",
+      "side" : "government",
+      "text" : "Main point: The legitimate aim pursued – protection of the honour, reputation and dignity of a respected public figure, Mr NB, a former judge – is a recognized public interest under Article 10(2)(a).  The sanctions imposed were necessary to preserve the integrity of the judiciary and to deter defamatory statements that could undermine public confidence in the legal profession.  The courts exercised their discretion in limiting the damages to the amount that was actually proven to be necessary to compensate the victim, thereby avoiding an excessive or arbitrary penalty."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.75,
+    "rationale" : "Protection of judiciary’s integrity is a recognized public interest",
+    "duplicateOf" : null,
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  } ],
+  "pruned" : {
+    "D7" : "D3"
+  },
+  "violationStrength" : 0.9988187500000001,
+  "noViolationStrength" : 0.8781983500000001,
+  "strengths" : {
+    "V" : 0.9988187500000001,
+    "NV" : 0.8781983500000001,
+    "P1" : 0.9,
+    "P2" : 0.85,
+    "P3" : 0.55,
+    "D1" : 0.88,
+    "D2" : 0.45649999999999996,
+    "D3" : 0.7,
+    "P4" : 0.08750000000000002,
+    "P5" : 0.16999999999999998,
+    "P6" : 0.45,
+    "D4" : 0.75,
+    "D5" : 0.32000000000000006,
+    "D6" : 0.8,
+    "P7" : 0.55,
+    "P8" : 0.6,
+    "P9" : 0.65,
+    "D8" : 0.8,
+    "D9" : 0.75
+  },
+  "predicted" : "violation",
+  "actual" : null,
+  "semantics" : "DF-QuAD",
+  "alternatives" : {
+    "df-quad" : {
+      "name" : "DF-QuAD",
+      "violationStrength" : 0.9988187500000001,
+      "noViolationStrength" : 0.8781983500000001,
+      "leading" : "violation"
+    },
+    "quad" : {
+      "name" : "QuAD",
+      "violationStrength" : 0.99881875,
+      "noViolationStrength" : 0.68901357375,
+      "leading" : "violation"
+    },
+    "euler" : {
+      "name" : "Euler-based",
+      "violationStrength" : 0.9289300062288312,
+      "noViolationStrength" : 0.9554990334245616,
+      "leading" : "no_violation"
+    }
+  },
+  "comparison" : {
+    "actual" : null,
+    "simulated" : {
+      "predicted" : "violation",
+      "violationStrength" : 0.9988187500000001,
+      "noViolationStrength" : 0.8781983500000001,
+      "margin" : 0.12062039999999996,
+      "arguments" : {
+        "applicant" : 9,
+        "government" : 8
+      },
+      "attacks" : 7,
+      "supports" : 10,
+      "maxDepth" : 3,
+      "multiTarget" : 0,
+      "baseScoreByCategory" : {
+        "applicant" : {
+          "lawfulness_and_aim" : 2.4,
+          "other" : 0.85,
+          "severity_of_sanction" : 0.9,
+          "truth_and_verification" : 1.0
+        },
+        "government" : {
+          "lawfulness_and_aim" : 3.26,
+          "other" : 0.8,
+          "severity_of_sanction" : 2.1500000000000004
+        }
+      }
+    },
+    "recorded" : {
+      "predicted" : "no_violation",
+      "violationStrength" : 0.79375,
+      "noViolationStrength" : 0.9985,
+      "margin" : -0.2047500000000001,
+      "arguments" : {
+        "applicant" : 2,
+        "government" : 4
+      },
+      "attacks" : 0,
+      "supports" : 6,
+      "maxDepth" : 1,
+      "multiTarget" : 0,
+      "baseScoreByCategory" : {
+        "applicant" : {
+          "severity_of_sanction" : 0.45,
+          "truth_and_verification" : 0.25
+        },
+        "government" : {
+          "lawfulness_and_aim" : 0.85,
+          "other" : 0.8,
+          "severity_of_sanction" : 0.5,
+          "truth_and_verification" : 0.8
+        }
+      }
+    },
+    "simulatedMatchesActual" : false,
+    "simulatedMatchesRecorded" : false,
+    "leaderChangedInRounds" : [ ],
+    "settledFromRound" : 1
+  },
+  "graph" : {
+    "caseId" : "001-140771",
+    "title" : "Tešić v. Serbia",
+    "decisions" : [ {
+      "id" : "V",
+      "text" : "There has been a violation of Article 10 of the Convention.",
+      "outcome" : "violation",
+      "strength" : 0.9988187500000001
+    }, {
+      "id" : "NV",
+      "text" : "There has been no violation of Article 10 of the Convention.",
+      "outcome" : "no_violation",
+      "strength" : 0.8781983500000001
+    } ],
+    "actualOutcome" : null,
+    "predictedOutcome" : "violation",
+    "violationStrength" : 0.9988187500000001,
+    "noViolationStrength" : 0.8781983500000001,
+    "arguments" : [ {
+      "id" : "P1",
+      "side" : "applicant",
+      "text" : "The domestic authorities interfered with the applicant’s freedom of expression by imposing criminal sanctions and a substantial civil damages award that effectively censored her speech and imposed a severe financial penalty, thereby constituting an interference under Article 10(1).",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.9,
+      "baseScore" : 0.9,
+      "finalStrength" : 0.9,
+      "edges" : [ {
+        "from" : "P1",
+        "to" : "V",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "Interference is the core of the claim – criminal and civil sanctions were imposed.",
+      "factor" : "interference",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "P2",
+      "side" : "applicant",
+      "text" : "The interference pursued the legitimate aim of protecting the honour and reputation of a respected legal professional, a recognised public interest under Article 10(2)(a), but the measures taken were not proportionate to that aim, as the punishment was carried out without any prior warning or opportunity for the applicant to correct her statements.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.85,
+      "baseScore" : 0.85,
+      "finalStrength" : 0.85,
+      "edges" : [ {
+        "from" : "P2",
+        "to" : "V",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "Legitimate aim is central – protection of a public figure’s reputation is a recognised public interest.",
+      "factor" : "legitimate_aim",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "P3",
+      "side" : "applicant",
+      "text" : "The sanctions are disproportionate because the applicant’s statements were made in good faith, without any evidence of intent to defame, and the civil damages amounted to a sum that effectively deprived her of the means to meet basic medical needs, thereby creating a chilling effect on the exercise of her right to free expression.",
+      "category" : "truth_and_verification",
+      "strength" : 0.55,
+      "baseScore" : 0.55,
+      "finalStrength" : 0.55,
+      "edges" : [ {
+        "from" : "P3",
+        "to" : "V",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "Good faith and lack of intent, plus financial deprivation, make sanctions disproportionate",
+      "factor" : "good_faith",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "D1",
+      "side" : "government",
+      "text" : "The criminal sanctions imposed on the applicant were prescribed by a clear and foreseeable law – the Serbian Criminal Code criminalises defamation and provides for imprisonment and civil liability.  The courts applied the law in accordance with the procedural safeguards set out in the Code and the Constitution, thus the interference was legally authorized and not arbitrary.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.88,
+      "baseScore" : 0.88,
+      "finalStrength" : 0.88,
+      "edges" : [ {
+        "from" : "D1",
+        "to" : "NV",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "Legal basis is decisive – the law is clear, foreseeable and applied correctly.",
+      "factor" : "legal_basis",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "D2",
+      "side" : "government",
+      "text" : "The legitimate aim pursued was the protection of the honour, reputation and dignity of a respected public figure, Mr NB, who is a former judge and a member of the legal profession.  This aim falls within Article 10(2)(a) as a recognised public interest, and the authorities were therefore justified in restricting the applicant’s expression to preserve the integrity of the judiciary.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.83,
+      "baseScore" : 0.83,
+      "finalStrength" : 0.45649999999999996,
+      "edges" : [ {
+        "from" : "D2",
+        "to" : "NV",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "Legitimate aim is the same as P2 – protection of a public figure’s reputation is a recognised public interest.",
+      "factor" : "legitimate_aim",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "D3",
+      "side" : "government",
+      "text" : "The sanctions are proportionate because the applicant’s statements were made in a public forum and, despite the lack of intent, they caused real harm to Mr NB’s reputation and led to a credible claim of mental anguish.  The criminal penalty and the civil damages awarded are within the range of penalties normally imposed for similar offences in Serbia, and the courts exercised discretion in limiting the damages to the amount that was actually proven to be necessary to compensate the victim, thereby avoiding an excessive or arbitrary penalty.",
+      "category" : "severity_of_sanction",
+      "strength" : 0.6,
+      "baseScore" : 0.6,
+      "finalStrength" : 0.7,
+      "edges" : [ {
+        "from" : "D3",
+        "to" : "NV",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "Damages within normal range and limited to necessary compensation, supporting proportionality",
+      "factor" : "sanction",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "P4",
+      "side" : "applicant",
+      "text" : "The civil damages of RSD 300 000 (≈ EUR 4 900) were imposed without any evidence that the plaintiff suffered actual financial loss or that the amount was necessary to compensate for the alleged mental anguish; the court therefore overstepped the proportionality requirement of Article 10(2)(b) and imposed a punitive penalty that effectively deprived the applicant of the means to purchase essential medication.",
+      "category" : "severity_of_sanction",
+      "strength" : 0.35,
+      "baseScore" : 0.35,
+      "finalStrength" : 0.08750000000000002,
+      "edges" : [ {
+        "from" : "P4",
+        "to" : "NV",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "No evidence of financial loss or necessity of the amount",
+      "factor" : "sanction",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "P5",
+      "side" : "applicant",
+      "text" : "Even if the criminal sanctions were prescribed by law, the courts failed to observe the procedural safeguard of a prior warning or opportunity for the applicant to correct her statements, a prerequisite for a proportionate limitation on freedom of expression under the Convention’s margin of appreciation test.",
+      "category" : "other",
+      "strength" : 0.25,
+      "baseScore" : 0.25,
+      "finalStrength" : 0.16999999999999998,
+      "edges" : [ {
+        "from" : "P5",
+        "to" : "NV",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "Criminal code does not require prior warning; trial process suffices",
+      "factor" : "procedural_fairness",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "P6",
+      "side" : "applicant",
+      "text" : "The applicant’s statements were made in good faith, based on reliable information supplied by her lawyer, and were directed at a public figure; the lack of malicious intent and the absence of any proven factual basis for defamation negate the claim that the sanctions served a legitimate aim, thereby undermining D2’s justification of the restriction.",
+      "category" : "truth_and_verification",
+      "strength" : 0.45,
+      "baseScore" : 0.45,
+      "finalStrength" : 0.45,
+      "edges" : [ {
+        "from" : "P6",
+        "to" : "D2",
+        "relation" : "attack"
+      } ],
+      "depth" : 2,
+      "rationale" : "Good‑faith basis and lack of malicious intent undermine legitimate aim",
+      "factor" : "good_faith",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "D4",
+      "side" : "government",
+      "text" : "The civil damages of RSD 300 000 were awarded on the basis of a genuine claim of mental anguish suffered by Mr NB, as established by the municipal court’s own findings that the article ‘clearly offended the honour, reputation and dignity’ of a respected public figure.  The amount was not a punitive penalty but the minimum sum necessary to compensate the proven loss of reputation and the consequent mental suffering, in line with the principle of proportionality in Article 10(2)(b).",
+      "category" : "severity_of_sanction",
+      "strength" : 0.75,
+      "baseScore" : 0.75,
+      "finalStrength" : 0.75,
+      "edges" : [ {
+        "from" : "D4",
+        "to" : "P4",
+        "relation" : "attack"
+      } ],
+      "depth" : 2,
+      "rationale" : "Court found genuine mental anguish; damages necessary to compensate",
+      "factor" : "sanction",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "D5",
+      "side" : "government",
+      "text" : "The criminal proceedings for defamation do not require a prior warning or opportunity for correction; the Serbian Criminal Code and the Constitution provide for a complete trial process with full procedural safeguards, including the right to defence and to present evidence.  The courts duly allowed the applicant to present witnesses, documents and her own testimony, thereby satisfying the margin‑of‑appreciation test that requires a fair and transparent procedure before any restriction on expression.",
+      "category" : "other",
+      "strength" : 0.8,
+      "baseScore" : 0.8,
+      "finalStrength" : 0.32000000000000006,
+      "edges" : [ {
+        "from" : "D5",
+        "to" : "P5",
+        "relation" : "attack"
+      } ],
+      "depth" : 2,
+      "rationale" : "Full trial process provided; prior warning not required",
+      "factor" : "procedural_fairness",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "D6",
+      "side" : "government",
+      "text" : "The sanctions imposed are proportionate to the harm caused: the imprisonment, albeit suspended, and the civil damages are comparable to those awarded in similar defamation cases in Serbia, where courts have routinely imposed sentences of up to six months’ imprisonment and damages in the range of several hundred thousand dinars for genuine reputational harm.  The judiciary’s discretion in limiting the damages to the amount actually proven necessary demonstrates that the penalty was neither excessive nor arbitrary.",
+      "category" : "severity_of_sanction",
+      "strength" : 0.8,
+      "baseScore" : 0.8,
+      "finalStrength" : 0.8,
+      "edges" : [ {
+        "from" : "D6",
+        "to" : "D3",
+        "relation" : "support"
+      } ],
+      "depth" : 2,
+      "rationale" : "Damages comparable to similar cases; not excessive",
+      "factor" : "sanction",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "P7",
+      "side" : "applicant",
+      "text" : "P7. The civil damages of RSD 300 000 were imposed without any evidence that the plaintiff suffered an actual financial loss or that the amount was necessary to compensate for the alleged mental anguish; the court therefore overstepped the proportionality requirement of Article 10(2)(b). In the record there is no proof that Mr NB incurred any out‑of‑pocket expenses or that the amount awarded reflects any real loss of reputation – the decision merely states that the article “clearly offended” his honour. The sum is therefore a punitive penalty that exceeds the minimum compensation required for a genuine reputational injury and is disproportionate to the harm caused.",
+      "category" : "severity_of_sanction",
+      "strength" : 0.55,
+      "baseScore" : 0.55,
+      "finalStrength" : 0.55,
+      "edges" : [ {
+        "from" : "P7",
+        "to" : "D3",
+        "relation" : "attack"
+      } ],
+      "depth" : 2,
+      "rationale" : "P7",
+      "factor" : "sanction",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "P8",
+      "side" : "applicant",
+      "text" : "P8. The criminal proceedings failed to observe the procedural safeguard of a prior warning or opportunity for the applicant to correct her statements, a prerequisite for a proportionate limitation on freedom of expression under the Convention’s margin of appreciation test. The Serbian Criminal Code does not waive the right of the accused to be notified of the alleged defamatory content and to correct it before trial; the court’s failure to provide such a warning constitutes a procedural defect that renders the criminal sanction disproportionate.",
+      "category" : "other",
+      "strength" : 0.6,
+      "baseScore" : 0.6,
+      "finalStrength" : 0.6,
+      "edges" : [ {
+        "from" : "P8",
+        "to" : "D5",
+        "relation" : "attack"
+      } ],
+      "depth" : 3,
+      "rationale" : "Criminal code lacks pre‑trial warning requirement",
+      "factor" : "procedural_fairness",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "P9",
+      "side" : "applicant",
+      "text" : "P9. The prolonged criminal and civil proceedings, coupled with the severe financial penalty, have a chilling effect on the applicant’s right to free expression. Her pension has been reduced to a level that prevents her from purchasing essential medication for cataracts, ocular hypertension and depression, thereby directly affecting her health and ability to exercise her speech. This demonstrates that the interference was not only legally authorized but also excessive in its impact on the applicant’s fundamental rights.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.65,
+      "baseScore" : 0.65,
+      "finalStrength" : 0.65,
+      "edges" : [ {
+        "from" : "P9",
+        "to" : "V",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "Chilling effect on health and medication access",
+      "factor" : "interference",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "D8",
+      "side" : "government",
+      "text" : "Reinforcement of D1: The criminal sanctions imposed on the applicant were prescribed by a clear and foreseeable law – the Serbian Criminal Code criminalises defamation and provides for imprisonment and civil liability.  The courts applied the law in accordance with the procedural safeguards set out in the Code and the Constitution, thus the interference was legally authorized and not arbitrary.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.8,
+      "baseScore" : 0.8,
+      "finalStrength" : 0.8,
+      "edges" : [ {
+        "from" : "D8",
+        "to" : "NV",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "Law is clear, foreseeable and applied correctly",
+      "factor" : "legal_basis",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "D9",
+      "side" : "government",
+      "text" : "Main point: The legitimate aim pursued – protection of the honour, reputation and dignity of a respected public figure, Mr NB, a former judge – is a recognized public interest under Article 10(2)(a).  The sanctions imposed were necessary to preserve the integrity of the judiciary and to deter defamatory statements that could undermine public confidence in the legal profession.  The courts exercised their discretion in limiting the damages to the amount that was actually proven to be necessary to compensate the victim, thereby avoiding an excessive or arbitrary penalty.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.75,
+      "baseScore" : 0.75,
+      "finalStrength" : 0.75,
+      "edges" : [ {
+        "from" : "D9",
+        "to" : "NV",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "Protection of judiciary’s integrity is a recognized public interest",
+      "factor" : "legitimate_aim",
+      "secondFactor" : null,
+      "concession" : false
+    } ],
+    "pruned" : [ {
+      "id" : "D7",
+      "side" : "government",
+      "text" : "Reinforcement of D3: The civil damages of RSD 300 000 were awarded strictly to compensate for the proven loss of reputation and the mental anguish suffered by Mr NB, not as a punitive measure.  The municipal court’s own findings stated that the article “clearly offended the honour, reputation and dignity” of a respected public figure; the amount awarded corresponds to the minimum compensation required for such reputational injury under Serbian jurisprudence, and is comparable with the damages awarded in similar defamation cases in Serbia.",
+      "duplicateOf" : "D3"
+    } ]
+  }
+}

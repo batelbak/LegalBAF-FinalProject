@@ -1,0 +1,1098 @@
+{
+  "caseId" : "001-84828",
+  "title" : "Albayrak v. Turkey",
+  "rounds" : 3,
+  "maxArguments" : 3,
+  "events" : [ {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P1",
+    "text" : "The applicant was accused of expressing sympathy for the PKK by stating he was of Kurdish origin and criticizing state actions, which the domestic authorities treated as undermining judicial dignity—yet such statements, made in private and in the context of public criticism of state policy, are protected under Article 10 as expression of identity and dissent.",
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "V",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P2",
+    "text" : "The domestic authorities did not establish that the applicant's statements were made with the intent to incite violence or hatred, nor did they show any connection between his expressions and terrorist acts; the evidence relied on was limited to personal opinions and statements by colleagues, which do not meet the threshold for a finding of incitement under Article 10.",
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "NV",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P3",
+    "text" : "The disciplinary sanction—transfer to a different jurisdiction—was severe and had a chilling effect on the applicant's future professional conduct, especially given that he was a judge, and thus a public figure whose speech was subject to scrutiny, thereby restricting his ability to express views without fear of professional consequences.",
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "V",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D1",
+    "text" : "The interference was prescribed by Law no. 2802, specifically Section 82 and 87, which allow disciplinary action for conduct incompatible with a judge's status, including expressions that undermine judicial dignity. The law provides a clear, foreseeable, and transparent framework for such proceedings, ensuring that any interference with expression is lawful and within the scope of judicial accountability.",
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "NV",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D2",
+    "text" : "The domestic authorities found that the applicant's statements—such as identifying as Kurdish and criticizing state actions—were not protected expressions of opinion but were treated as undermining judicial dignity, because they were made in public settings and were interpreted as showing sympathy for the PKK, which the authorities regarded as a threat to judicial impartiality and public order.",
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "V",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D3",
+    "text" : "The disciplinary action was not aimed at restricting free expression per se, but at preserving the integrity of the judiciary, which is a legitimate public interest, especially in a system where judicial impartiality is essential to public trust. The Government has a duty to ensure that public officials do not use their positions to express views that compromise their impartiality or incite hostility.",
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "V",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "P1",
+    "category" : "public_interest",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "rationale" : "Statements on Kurdish identity and state policy are part of public debate",
+    "strengths" : {
+      "V" : 0.925,
+      "NV" : 0.5,
+      "P1" : 0.85
+    },
+    "violationStrength" : 0.925,
+    "noViolationStrength" : 0.5,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "P2",
+    "category" : "content_and_form",
+    "strength" : 0.9,
+    "baseScore" : 0.9,
+    "rationale" : "No evidence of intent to incite violence or hatred",
+    "strengths" : {
+      "V" : 0.925,
+      "NV" : 0.04999999999999999,
+      "P1" : 0.85,
+      "P2" : 0.9
+    },
+    "violationStrength" : 0.925,
+    "noViolationStrength" : 0.04999999999999999,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "P3",
+    "category" : "severity_of_sanction",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "rationale" : "Transfer severely restricts professional expression and mobility",
+    "strengths" : {
+      "V" : 0.9849999999999999,
+      "NV" : 0.04999999999999999,
+      "P1" : 0.85,
+      "P2" : 0.9,
+      "P3" : 0.8
+    },
+    "violationStrength" : 0.9849999999999999,
+    "noViolationStrength" : 0.04999999999999999,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "D1",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "rationale" : "Law is clear, accessible, and applied consistently",
+    "strengths" : {
+      "V" : 0.9849999999999999,
+      "NV" : 0.39999999999999997,
+      "P1" : 0.85,
+      "P2" : 0.9,
+      "P3" : 0.8,
+      "D1" : 0.7
+    },
+    "violationStrength" : 0.9849999999999999,
+    "noViolationStrength" : 0.39999999999999997,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "D2",
+    "category" : "other",
+    "strength" : 0.45,
+    "baseScore" : 0.45,
+    "rationale" : "Judge's role requires impartiality, not protected dissent",
+    "strengths" : {
+      "V" : 0.7599999999999999,
+      "NV" : 0.39999999999999997,
+      "P1" : 0.85,
+      "P2" : 0.9,
+      "P3" : 0.8,
+      "D1" : 0.7,
+      "D2" : 0.45
+    },
+    "violationStrength" : 0.7599999999999999,
+    "noViolationStrength" : 0.39999999999999997,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "D3",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "rationale" : "Preserving judicial integrity is a legitimate public interest",
+    "strengths" : {
+      "V" : 0.54,
+      "NV" : 0.39999999999999997,
+      "P1" : 0.85,
+      "P2" : 0.9,
+      "P3" : 0.8,
+      "D1" : 0.7,
+      "D2" : 0.45,
+      "D3" : 0.8
+    },
+    "violationStrength" : 0.54,
+    "noViolationStrength" : 0.39999999999999997,
+    "leading" : "violation"
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P4",
+    "text" : "The applicant’s statements about being of Kurdish origin and criticizing state actions were made in private conversations and in the context of public criticism of state policy, not in any public or official setting, and thus fall within the scope of protected expression under Article 10 as a personal identification and dissent from state policies, not as an endorsement of the PKK.",
+    "edges" : [ {
+      "from" : "P4",
+      "to" : "D2",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P5",
+    "text" : "The government’s assertion that judicial integrity requires judges to avoid expressions of political opinion overlooks that judges are public figures whose speech may be critical of state actions, and that such criticism, especially on matters of justice and human rights, is a legitimate form of expression protected by Article 10, not a threat to impartiality.",
+    "edges" : [ {
+      "from" : "P5",
+      "to" : "D3",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P6",
+    "text" : "The domestic authorities failed to produce any evidence that the applicant’s statements were made with the intent to incite violence or hatred, nor did they establish any link between his expressions and any actual terrorist acts; the only evidence was the subjective interpretation of colleagues, which is insufficient to justify treating private expressions as undermining judicial dignity under Article 10.",
+    "edges" : [ {
+      "from" : "P6",
+      "to" : "D2",
+      "relation" : "attack"
+    }, {
+      "from" : "P6",
+      "to" : "D3",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "link",
+    "round" : 2,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D1",
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "P4",
+      "relation" : "attack"
+    }, {
+      "from" : "D1",
+      "to" : "P5",
+      "relation" : "attack"
+    } ],
+    "strengths" : {
+      "V" : 0.54,
+      "NV" : 0.39999999999999997,
+      "P1" : 0.85,
+      "P2" : 0.9,
+      "P3" : 0.8,
+      "D1" : 0.7,
+      "D2" : 0.45,
+      "D3" : 0.8
+    },
+    "violationStrength" : 0.54,
+    "noViolationStrength" : 0.39999999999999997,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "P4",
+    "category" : "other",
+    "strength" : 0.9,
+    "baseScore" : 0.9,
+    "rationale" : "Judges are public figures with protected speech rights under Article 10",
+    "strengths" : {
+      "V" : 0.5521499999999999,
+      "NV" : 0.39999999999999997,
+      "P1" : 0.85,
+      "P2" : 0.9,
+      "P3" : 0.8,
+      "D1" : 0.7,
+      "D2" : 0.3285,
+      "D3" : 0.8,
+      "P4" : 0.27
+    },
+    "violationStrength" : 0.5521499999999999,
+    "noViolationStrength" : 0.39999999999999997,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "P5",
+    "category" : "public_interest",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "rationale" : "Judicial criticism of state policy is part of public debate on justice",
+    "strengths" : {
+      "V" : 0.6206429999999998,
+      "NV" : 0.39999999999999997,
+      "P1" : 0.85,
+      "P2" : 0.9,
+      "P3" : 0.8,
+      "D1" : 0.7,
+      "D2" : 0.3285,
+      "D3" : 0.5960000000000001,
+      "P4" : 0.27,
+      "P5" : 0.255
+    },
+    "violationStrength" : 0.6206429999999998,
+    "noViolationStrength" : 0.39999999999999997,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "P6",
+    "category" : "truth_and_verification",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "rationale" : "No factual link between statements and terrorist acts established",
+    "strengths" : {
+      "V" : 0.89646572,
+      "NV" : 0.39999999999999997,
+      "P1" : 0.85,
+      "P2" : 0.9,
+      "P3" : 0.8,
+      "D1" : 0.7,
+      "D2" : 0.06569999999999998,
+      "D3" : 0.11919999999999986,
+      "P4" : 0.27,
+      "P5" : 0.255,
+      "P6" : 0.8
+    },
+    "violationStrength" : 0.89646572,
+    "noViolationStrength" : 0.39999999999999997,
+    "leading" : "violation"
+  }, {
+    "type" : "link",
+    "round" : 3,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P4",
+    "edges" : [ {
+      "from" : "P4",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "strengths" : {
+      "V" : 0.89646572,
+      "NV" : 0.3865,
+      "P1" : 0.85,
+      "P2" : 0.9,
+      "P3" : 0.8,
+      "D1" : 0.7,
+      "D2" : 0.06569999999999998,
+      "D3" : 0.11919999999999986,
+      "P4" : 0.27,
+      "P5" : 0.255,
+      "P6" : 0.8
+    },
+    "violationStrength" : 0.89646572,
+    "noViolationStrength" : 0.3865,
+    "leading" : "violation"
+  }, {
+    "type" : "link",
+    "round" : 3,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P3",
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "D3",
+      "relation" : "attack"
+    } ],
+    "strengths" : {
+      "V" : 0.941013144,
+      "NV" : 0.3865,
+      "P1" : 0.85,
+      "P2" : 0.9,
+      "P3" : 0.8,
+      "D1" : 0.7,
+      "D2" : 0.06569999999999998,
+      "D3" : 0.023839999999999972,
+      "P4" : 0.27,
+      "P5" : 0.255,
+      "P6" : 0.8
+    },
+    "violationStrength" : 0.941013144,
+    "noViolationStrength" : 0.3865,
+    "leading" : "violation"
+  }, {
+    "type" : "link",
+    "round" : 3,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D3",
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "P4",
+      "relation" : "attack"
+    } ],
+    "strengths" : {
+      "V" : 0.9407303933990399,
+      "NV" : 0.38682184,
+      "P1" : 0.85,
+      "P2" : 0.9,
+      "P3" : 0.8,
+      "D1" : 0.7,
+      "D2" : 0.06627931200000003,
+      "D3" : 0.023839999999999972,
+      "P4" : 0.2635632,
+      "P5" : 0.255,
+      "P6" : 0.8
+    },
+    "violationStrength" : 0.9407303933990399,
+    "noViolationStrength" : 0.38682184,
+    "leading" : "violation"
+  }, {
+    "type" : "link",
+    "round" : 3,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D1",
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "P6",
+      "relation" : "attack"
+    } ],
+    "strengths" : {
+      "V" : 0.8223788797761228,
+      "NV" : 0.38772299200000004,
+      "P1" : 0.85,
+      "P2" : 0.9,
+      "P3" : 0.8,
+      "D1" : 0.7,
+      "D2" : 0.25802526527999997,
+      "D3" : 0.090592,
+      "P4" : 0.24554016,
+      "P5" : 0.255,
+      "P6" : 0.2400000000000001
+    },
+    "violationStrength" : 0.8223788797761228,
+    "noViolationStrength" : 0.38772299200000004,
+    "leading" : "violation"
+  }, {
+    "type" : "verdict",
+    "violationStrength" : 0.8223788797761228,
+    "noViolationStrength" : 0.38772299200000004,
+    "strengths" : {
+      "V" : 0.8223788797761228,
+      "NV" : 0.38772299200000004,
+      "P1" : 0.85,
+      "P2" : 0.9,
+      "P3" : 0.8,
+      "D1" : 0.7,
+      "D2" : 0.25802526527999997,
+      "D3" : 0.090592,
+      "P4" : 0.24554016,
+      "P5" : 0.255,
+      "P6" : 0.2400000000000001
+    },
+    "predicted" : "violation",
+    "actual" : null,
+    "semantics" : "DF-QuAD",
+    "alternatives" : {
+      "df-quad" : {
+        "name" : "DF-QuAD",
+        "violationStrength" : 0.8223788797761228,
+        "noViolationStrength" : 0.38772299200000004,
+        "leading" : "violation"
+      },
+      "quad" : {
+        "name" : "QuAD",
+        "violationStrength" : 0.6611894398880614,
+        "noViolationStrength" : 0.44386149599999997,
+        "leading" : "violation"
+      },
+      "euler" : {
+        "name" : "Euler-based",
+        "violationStrength" : 0.6290503467343169,
+        "noViolationStrength" : 0.36211441978340986,
+        "leading" : "violation"
+      }
+    }
+  } ],
+  "transcript" : [ {
+    "round" : 1,
+    "argumentId" : "P1",
+    "side" : "applicant",
+    "text" : "The applicant was accused of expressing sympathy for the PKK by stating he was of Kurdish origin and criticizing state actions, which the domestic authorities treated as undermining judicial dignity—yet such statements, made in private and in the context of public criticism of state policy, are protected under Article 10 as expression of identity and dissent.",
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "P2",
+    "side" : "applicant",
+    "text" : "The domestic authorities did not establish that the applicant's statements were made with the intent to incite violence or hatred, nor did they show any connection between his expressions and terrorist acts; the evidence relied on was limited to personal opinions and statements by colleagues, which do not meet the threshold for a finding of incitement under Article 10.",
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "P3",
+    "side" : "applicant",
+    "text" : "The disciplinary sanction—transfer to a different jurisdiction—was severe and had a chilling effect on the applicant's future professional conduct, especially given that he was a judge, and thus a public figure whose speech was subject to scrutiny, thereby restricting his ability to express views without fear of professional consequences.",
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "D1",
+    "side" : "government",
+    "text" : "The interference was prescribed by Law no. 2802, specifically Section 82 and 87, which allow disciplinary action for conduct incompatible with a judge's status, including expressions that undermine judicial dignity. The law provides a clear, foreseeable, and transparent framework for such proceedings, ensuring that any interference with expression is lawful and within the scope of judicial accountability.",
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "D2",
+    "side" : "government",
+    "text" : "The domestic authorities found that the applicant's statements—such as identifying as Kurdish and criticizing state actions—were not protected expressions of opinion but were treated as undermining judicial dignity, because they were made in public settings and were interpreted as showing sympathy for the PKK, which the authorities regarded as a threat to judicial impartiality and public order.",
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "V",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "D3",
+    "side" : "government",
+    "text" : "The disciplinary action was not aimed at restricting free expression per se, but at preserving the integrity of the judiciary, which is a legitimate public interest, especially in a system where judicial impartiality is essential to public trust. The Government has a duty to ensure that public officials do not use their positions to express views that compromise their impartiality or incite hostility.",
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "V",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "P4",
+    "side" : "applicant",
+    "text" : "The applicant’s statements about being of Kurdish origin and criticizing state actions were made in private conversations and in the context of public criticism of state policy, not in any public or official setting, and thus fall within the scope of protected expression under Article 10 as a personal identification and dissent from state policies, not as an endorsement of the PKK.",
+    "edges" : [ {
+      "from" : "P4",
+      "to" : "D2",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "P5",
+    "side" : "applicant",
+    "text" : "The government’s assertion that judicial integrity requires judges to avoid expressions of political opinion overlooks that judges are public figures whose speech may be critical of state actions, and that such criticism, especially on matters of justice and human rights, is a legitimate form of expression protected by Article 10, not a threat to impartiality.",
+    "edges" : [ {
+      "from" : "P5",
+      "to" : "D3",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "P6",
+    "side" : "applicant",
+    "text" : "The domestic authorities failed to produce any evidence that the applicant’s statements were made with the intent to incite violence or hatred, nor did they establish any link between his expressions and any actual terrorist acts; the only evidence was the subjective interpretation of colleagues, which is insufficient to justify treating private expressions as undermining judicial dignity under Article 10.",
+    "edges" : [ {
+      "from" : "P6",
+      "to" : "D2",
+      "relation" : "attack"
+    }, {
+      "from" : "P6",
+      "to" : "D3",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "D1",
+    "side" : "government",
+    "text" : "The interference was prescribed by Law no. 2802, specifically Section 82 and 87, which allow disciplinary action for conduct incompatible with a judge's status, including expressions that undermine judicial dignity. The law provides a clear, foreseeable, and transparent framework for such proceedings, ensuring that any interference with expression is lawful and within the scope of judicial accountability.",
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "P4",
+      "relation" : "attack"
+    }, {
+      "from" : "D1",
+      "to" : "P5",
+      "relation" : "attack"
+    } ],
+    "reuse" : true,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "P4",
+    "side" : "applicant",
+    "text" : "The applicant’s statements about being of Kurdish origin and criticizing state actions were made in private conversations and in the context of public criticism of state policy, not in any public or official setting, and thus fall within the scope of protected expression under Article 10 as a personal identification and dissent from state policies, not as an endorsement of the PKK.",
+    "edges" : [ {
+      "from" : "P4",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "reuse" : true,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "P3",
+    "side" : "applicant",
+    "text" : "The disciplinary sanction—transfer to a different jurisdiction—was severe and had a chilling effect on the applicant's future professional conduct, especially given that he was a judge, and thus a public figure whose speech was subject to scrutiny, thereby restricting his ability to express views without fear of professional consequences.",
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "D3",
+      "relation" : "attack"
+    } ],
+    "reuse" : true,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "D3",
+    "side" : "government",
+    "text" : "The disciplinary action was not aimed at restricting free expression per se, but at preserving the integrity of the judiciary, which is a legitimate public interest, especially in a system where judicial impartiality is essential to public trust. The Government has a duty to ensure that public officials do not use their positions to express views that compromise their impartiality or incite hostility.",
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "P4",
+      "relation" : "attack"
+    } ],
+    "reuse" : true,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "D1",
+    "side" : "government",
+    "text" : "The interference was prescribed by Law no. 2802, specifically Section 82 and 87, which allow disciplinary action for conduct incompatible with a judge's status, including expressions that undermine judicial dignity. The law provides a clear, foreseeable, and transparent framework for such proceedings, ensuring that any interference with expression is lawful and within the scope of judicial accountability.",
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "P6",
+      "relation" : "attack"
+    } ],
+    "reuse" : true,
+    "duplicateOf" : null
+  } ],
+  "timeline" : [ {
+    "round" : 1,
+    "arguments" : 6,
+    "violationStrength" : 0.54,
+    "noViolationStrength" : 0.39999999999999997,
+    "leading" : "violation"
+  }, {
+    "round" : 2,
+    "arguments" : 9,
+    "violationStrength" : 0.89646572,
+    "noViolationStrength" : 0.39999999999999997,
+    "leading" : "violation"
+  }, {
+    "round" : 3,
+    "arguments" : 9,
+    "violationStrength" : 0.8223788797761228,
+    "noViolationStrength" : 0.38772299200000004,
+    "leading" : "violation"
+  } ],
+  "assessment" : [ {
+    "argument" : {
+      "id" : "P1",
+      "side" : "applicant",
+      "text" : "The applicant was accused of expressing sympathy for the PKK by stating he was of Kurdish origin and criticizing state actions, which the domestic authorities treated as undermining judicial dignity—yet such statements, made in private and in the context of public criticism of state policy, are protected under Article 10 as expression of identity and dissent."
+    },
+    "category" : "PUBLIC_INTEREST",
+    "strength" : 0.85,
+    "rationale" : "Statements on Kurdish identity and state policy are part of public debate",
+    "duplicateOf" : null,
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P2",
+      "side" : "applicant",
+      "text" : "The domestic authorities did not establish that the applicant's statements were made with the intent to incite violence or hatred, nor did they show any connection between his expressions and terrorist acts; the evidence relied on was limited to personal opinions and statements by colleagues, which do not meet the threshold for a finding of incitement under Article 10."
+    },
+    "category" : "CONTENT_AND_FORM",
+    "strength" : 0.9,
+    "rationale" : "No evidence of intent to incite violence or hatred",
+    "duplicateOf" : null,
+    "factor" : "incitement",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P3",
+      "side" : "applicant",
+      "text" : "The disciplinary sanction—transfer to a different jurisdiction—was severe and had a chilling effect on the applicant's future professional conduct, especially given that he was a judge, and thus a public figure whose speech was subject to scrutiny, thereby restricting his ability to express views without fear of professional consequences."
+    },
+    "category" : "SEVERITY_OF_SANCTION",
+    "strength" : 0.8,
+    "rationale" : "Transfer severely restricts professional expression and mobility",
+    "duplicateOf" : null,
+    "factor" : "sanction",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D1",
+      "side" : "government",
+      "text" : "The interference was prescribed by Law no. 2802, specifically Section 82 and 87, which allow disciplinary action for conduct incompatible with a judge's status, including expressions that undermine judicial dignity. The law provides a clear, foreseeable, and transparent framework for such proceedings, ensuring that any interference with expression is lawful and within the scope of judicial accountability."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.7,
+    "rationale" : "Law is clear, accessible, and applied consistently",
+    "duplicateOf" : null,
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D2",
+      "side" : "government",
+      "text" : "The domestic authorities found that the applicant's statements—such as identifying as Kurdish and criticizing state actions—were not protected expressions of opinion but were treated as undermining judicial dignity, because they were made in public settings and were interpreted as showing sympathy for the PKK, which the authorities regarded as a threat to judicial impartiality and public order."
+    },
+    "category" : "OTHER",
+    "strength" : 0.45,
+    "rationale" : "Judge's role requires impartiality, not protected dissent",
+    "duplicateOf" : null,
+    "factor" : "speaker_role",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D3",
+      "side" : "government",
+      "text" : "The disciplinary action was not aimed at restricting free expression per se, but at preserving the integrity of the judiciary, which is a legitimate public interest, especially in a system where judicial impartiality is essential to public trust. The Government has a duty to ensure that public officials do not use their positions to express views that compromise their impartiality or incite hostility."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.8,
+    "rationale" : "Preserving judicial integrity is a legitimate public interest",
+    "duplicateOf" : null,
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P4",
+      "side" : "applicant",
+      "text" : "The applicant’s statements about being of Kurdish origin and criticizing state actions were made in private conversations and in the context of public criticism of state policy, not in any public or official setting, and thus fall within the scope of protected expression under Article 10 as a personal identification and dissent from state policies, not as an endorsement of the PKK."
+    },
+    "category" : "OTHER",
+    "strength" : 0.9,
+    "rationale" : "Judges are public figures with protected speech rights under Article 10",
+    "duplicateOf" : null,
+    "factor" : "speaker_role",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P5",
+      "side" : "applicant",
+      "text" : "The government’s assertion that judicial integrity requires judges to avoid expressions of political opinion overlooks that judges are public figures whose speech may be critical of state actions, and that such criticism, especially on matters of justice and human rights, is a legitimate form of expression protected by Article 10, not a threat to impartiality."
+    },
+    "category" : "PUBLIC_INTEREST",
+    "strength" : 0.85,
+    "rationale" : "Judicial criticism of state policy is part of public debate on justice",
+    "duplicateOf" : null,
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P6",
+      "side" : "applicant",
+      "text" : "The domestic authorities failed to produce any evidence that the applicant’s statements were made with the intent to incite violence or hatred, nor did they establish any link between his expressions and any actual terrorist acts; the only evidence was the subjective interpretation of colleagues, which is insufficient to justify treating private expressions as undermining judicial dignity under Article 10."
+    },
+    "category" : "TRUTH_AND_VERIFICATION",
+    "strength" : 0.8,
+    "rationale" : "No factual link between statements and terrorist acts established",
+    "duplicateOf" : null,
+    "factor" : "fact_or_opinion",
+    "secondFactor" : null,
+    "concession" : false
+  } ],
+  "pruned" : { },
+  "violationStrength" : 0.8223788797761228,
+  "noViolationStrength" : 0.38772299200000004,
+  "strengths" : {
+    "V" : 0.8223788797761228,
+    "NV" : 0.38772299200000004,
+    "P1" : 0.85,
+    "P2" : 0.9,
+    "P3" : 0.8,
+    "D1" : 0.7,
+    "D2" : 0.25802526527999997,
+    "D3" : 0.090592,
+    "P4" : 0.24554016,
+    "P5" : 0.255,
+    "P6" : 0.2400000000000001
+  },
+  "predicted" : "violation",
+  "actual" : null,
+  "semantics" : "DF-QuAD",
+  "alternatives" : {
+    "df-quad" : {
+      "name" : "DF-QuAD",
+      "violationStrength" : 0.8223788797761228,
+      "noViolationStrength" : 0.38772299200000004,
+      "leading" : "violation"
+    },
+    "quad" : {
+      "name" : "QuAD",
+      "violationStrength" : 0.6611894398880614,
+      "noViolationStrength" : 0.44386149599999997,
+      "leading" : "violation"
+    },
+    "euler" : {
+      "name" : "Euler-based",
+      "violationStrength" : 0.6290503467343169,
+      "noViolationStrength" : 0.36211441978340986,
+      "leading" : "violation"
+    }
+  },
+  "comparison" : {
+    "actual" : null,
+    "simulated" : {
+      "predicted" : "violation",
+      "violationStrength" : 0.8223788797761228,
+      "noViolationStrength" : 0.38772299200000004,
+      "margin" : 0.43465588777612274,
+      "arguments" : {
+        "applicant" : 6,
+        "government" : 3
+      },
+      "attacks" : 13,
+      "supports" : 3,
+      "maxDepth" : 2,
+      "multiTarget" : 5,
+      "baseScoreByCategory" : {
+        "applicant" : {
+          "content_and_form" : 0.9,
+          "other" : 0.9,
+          "public_interest" : 1.7,
+          "severity_of_sanction" : 0.8,
+          "truth_and_verification" : 0.8
+        },
+        "government" : {
+          "lawfulness_and_aim" : 1.5,
+          "other" : 0.45
+        }
+      }
+    },
+    "recorded" : {
+      "predicted" : "no_violation",
+      "violationStrength" : 0.48779999999999996,
+      "noViolationStrength" : 0.5549999999999999,
+      "margin" : -0.06719999999999998,
+      "arguments" : {
+        "applicant" : 2,
+        "government" : 4
+      },
+      "attacks" : 5,
+      "supports" : 2,
+      "maxDepth" : 2,
+      "multiTarget" : 1,
+      "baseScoreByCategory" : {
+        "applicant" : {
+          "public_interest" : 0.75,
+          "severity_of_sanction" : 0.8
+        },
+        "government" : {
+          "content_and_form" : 0.3,
+          "lawfulness_and_aim" : 0.9500000000000001,
+          "other" : 0.6
+        }
+      }
+    },
+    "simulatedMatchesActual" : false,
+    "simulatedMatchesRecorded" : false,
+    "leaderChangedInRounds" : [ ],
+    "settledFromRound" : 1
+  },
+  "graph" : {
+    "caseId" : "001-84828",
+    "title" : "Albayrak v. Turkey",
+    "decisions" : [ {
+      "id" : "V",
+      "text" : "There has been a violation of Article 10 of the Convention.",
+      "outcome" : "violation",
+      "strength" : 0.8223788797761228
+    }, {
+      "id" : "NV",
+      "text" : "There has been no violation of Article 10 of the Convention.",
+      "outcome" : "no_violation",
+      "strength" : 0.38772299200000004
+    } ],
+    "actualOutcome" : null,
+    "predictedOutcome" : "violation",
+    "violationStrength" : 0.8223788797761228,
+    "noViolationStrength" : 0.38772299200000004,
+    "arguments" : [ {
+      "id" : "P1",
+      "side" : "applicant",
+      "text" : "The applicant was accused of expressing sympathy for the PKK by stating he was of Kurdish origin and criticizing state actions, which the domestic authorities treated as undermining judicial dignity—yet such statements, made in private and in the context of public criticism of state policy, are protected under Article 10 as expression of identity and dissent.",
+      "category" : "public_interest",
+      "strength" : 0.85,
+      "baseScore" : 0.85,
+      "finalStrength" : 0.85,
+      "edges" : [ {
+        "from" : "P1",
+        "to" : "V",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "Statements on Kurdish identity and state policy are part of public debate",
+      "factor" : "public_interest",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "P2",
+      "side" : "applicant",
+      "text" : "The domestic authorities did not establish that the applicant's statements were made with the intent to incite violence or hatred, nor did they show any connection between his expressions and terrorist acts; the evidence relied on was limited to personal opinions and statements by colleagues, which do not meet the threshold for a finding of incitement under Article 10.",
+      "category" : "content_and_form",
+      "strength" : 0.9,
+      "baseScore" : 0.9,
+      "finalStrength" : 0.9,
+      "edges" : [ {
+        "from" : "P2",
+        "to" : "NV",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "No evidence of intent to incite violence or hatred",
+      "factor" : "incitement",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "P3",
+      "side" : "applicant",
+      "text" : "The disciplinary sanction—transfer to a different jurisdiction—was severe and had a chilling effect on the applicant's future professional conduct, especially given that he was a judge, and thus a public figure whose speech was subject to scrutiny, thereby restricting his ability to express views without fear of professional consequences.",
+      "category" : "severity_of_sanction",
+      "strength" : 0.8,
+      "baseScore" : 0.8,
+      "finalStrength" : 0.8,
+      "edges" : [ {
+        "from" : "P3",
+        "to" : "V",
+        "relation" : "support"
+      }, {
+        "from" : "P3",
+        "to" : "D3",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "Transfer severely restricts professional expression and mobility",
+      "factor" : "sanction",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "D1",
+      "side" : "government",
+      "text" : "The interference was prescribed by Law no. 2802, specifically Section 82 and 87, which allow disciplinary action for conduct incompatible with a judge's status, including expressions that undermine judicial dignity. The law provides a clear, foreseeable, and transparent framework for such proceedings, ensuring that any interference with expression is lawful and within the scope of judicial accountability.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.7,
+      "baseScore" : 0.7,
+      "finalStrength" : 0.7,
+      "edges" : [ {
+        "from" : "D1",
+        "to" : "NV",
+        "relation" : "support"
+      }, {
+        "from" : "D1",
+        "to" : "P4",
+        "relation" : "attack"
+      }, {
+        "from" : "D1",
+        "to" : "P5",
+        "relation" : "attack"
+      }, {
+        "from" : "D1",
+        "to" : "P6",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "Law is clear, accessible, and applied consistently",
+      "factor" : "legal_basis",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "D2",
+      "side" : "government",
+      "text" : "The domestic authorities found that the applicant's statements—such as identifying as Kurdish and criticizing state actions—were not protected expressions of opinion but were treated as undermining judicial dignity, because they were made in public settings and were interpreted as showing sympathy for the PKK, which the authorities regarded as a threat to judicial impartiality and public order.",
+      "category" : "other",
+      "strength" : 0.45,
+      "baseScore" : 0.45,
+      "finalStrength" : 0.25802526527999997,
+      "edges" : [ {
+        "from" : "D2",
+        "to" : "V",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "Judge's role requires impartiality, not protected dissent",
+      "factor" : "speaker_role",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "D3",
+      "side" : "government",
+      "text" : "The disciplinary action was not aimed at restricting free expression per se, but at preserving the integrity of the judiciary, which is a legitimate public interest, especially in a system where judicial impartiality is essential to public trust. The Government has a duty to ensure that public officials do not use their positions to express views that compromise their impartiality or incite hostility.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.8,
+      "baseScore" : 0.8,
+      "finalStrength" : 0.090592,
+      "edges" : [ {
+        "from" : "D3",
+        "to" : "V",
+        "relation" : "attack"
+      }, {
+        "from" : "D3",
+        "to" : "P4",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "Preserving judicial integrity is a legitimate public interest",
+      "factor" : "legitimate_aim",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "P4",
+      "side" : "applicant",
+      "text" : "The applicant’s statements about being of Kurdish origin and criticizing state actions were made in private conversations and in the context of public criticism of state policy, not in any public or official setting, and thus fall within the scope of protected expression under Article 10 as a personal identification and dissent from state policies, not as an endorsement of the PKK.",
+      "category" : "other",
+      "strength" : 0.9,
+      "baseScore" : 0.9,
+      "finalStrength" : 0.24554016,
+      "edges" : [ {
+        "from" : "P4",
+        "to" : "D2",
+        "relation" : "attack"
+      }, {
+        "from" : "P4",
+        "to" : "NV",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "Judges are public figures with protected speech rights under Article 10",
+      "factor" : "speaker_role",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "P5",
+      "side" : "applicant",
+      "text" : "The government’s assertion that judicial integrity requires judges to avoid expressions of political opinion overlooks that judges are public figures whose speech may be critical of state actions, and that such criticism, especially on matters of justice and human rights, is a legitimate form of expression protected by Article 10, not a threat to impartiality.",
+      "category" : "public_interest",
+      "strength" : 0.85,
+      "baseScore" : 0.85,
+      "finalStrength" : 0.255,
+      "edges" : [ {
+        "from" : "P5",
+        "to" : "D3",
+        "relation" : "attack"
+      } ],
+      "depth" : 2,
+      "rationale" : "Judicial criticism of state policy is part of public debate on justice",
+      "factor" : "public_interest",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "P6",
+      "side" : "applicant",
+      "text" : "The domestic authorities failed to produce any evidence that the applicant’s statements were made with the intent to incite violence or hatred, nor did they establish any link between his expressions and any actual terrorist acts; the only evidence was the subjective interpretation of colleagues, which is insufficient to justify treating private expressions as undermining judicial dignity under Article 10.",
+      "category" : "truth_and_verification",
+      "strength" : 0.8,
+      "baseScore" : 0.8,
+      "finalStrength" : 0.2400000000000001,
+      "edges" : [ {
+        "from" : "P6",
+        "to" : "D2",
+        "relation" : "attack"
+      }, {
+        "from" : "P6",
+        "to" : "D3",
+        "relation" : "attack"
+      } ],
+      "depth" : 2,
+      "rationale" : "No factual link between statements and terrorist acts established",
+      "factor" : "fact_or_opinion",
+      "secondFactor" : null,
+      "concession" : false
+    } ],
+    "pruned" : [ ]
+  }
+}

@@ -1,0 +1,1780 @@
+{
+  "caseId" : "001-172458",
+  "title" : "Milisavljević v. Serbia",
+  "rounds" : 3,
+  "maxArguments" : 3,
+  "events" : [ {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P1",
+    "text" : "The article's core message concerned a matter of profound public interest: the role of a human rights activist investigating war crimes allegedly committed by Serbian forces, the contentious issue of Serbia's cooperation with the ICTY at a time when a majority of the Serbian population viewed that court as a security threat, and the hostile public atmosphere directed at Ms Kandić. Article 10 protects not only inoffensive ideas but expressions that provoke or shock, particularly on questions of public concern, and the domestic courts failed to recognise the overriding public-interest dimension of the article.",
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "P1",
+      "to" : "NV",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P2",
+    "text" : "The applicant wrote as a journalist for a major daily newspaper and expressly relied on published sources: she put citations within quotation marks and paraphrased material from other magazines, including the phrase that Ms Kandić had been called \"a witch and a prostitute.\" She acted in good faith, providing details of her sources, and the domestic courts convicted her solely for the failure to use quotation marks around a phrase that was indeed previously published — imposing criminal liability for a typographic choice rather than assessing whether the article as a whole had a sufficient factual basis.",
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "P2",
+      "to" : "NV",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P3",
+    "text" : "The sanction imposed, while formally lenient (a judicial warning), carried severe practical consequences: it resulted in a criminal conviction that the applicant asserts led to her discharge from Politika, and it created a powerful deterrent effect on investigative journalism. Any journalist reporting on controversial human-rights figures or ICTY-related matters would face criminal exposure for paraphrasing well-known public criticisms, producing a pronounced chilling effect on press freedom in Serbia.",
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "P3",
+      "to" : "NV",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D1",
+    "text" : "The applicant was convicted for a single specific phrase — \"although she has been called a witch and a prostitute\" — which constituted an insult to Ms Kandić's personal honour regardless of the article's broader public-interest context. The fact that the sentiment existed in public discourse does not exempt the applicant from criminal liability for repeating it in her own name without quotation marks; the domestic court found she thereby endorsed the statement, and Article 10 does not confer a right to publish defamatory characterisations merely because they circulate publicly.",
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "V",
+      "relation" : "attack"
+    }, {
+      "from" : "D1",
+      "to" : "P2",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D2",
+    "text" : "Even where an article addresses a matter of public interest, the manner and form of the expression matter: the specific phrase at issue was not a factual report about Ms Kandić's activities or a balanced description of public opinion — it was a gratuitous characterisation that served no informational purpose beyond demeaning her personally. The domestic courts were entitled to find that this particular phrase went beyond acceptable journalistic commentary on a matter of public concern and constituted an unnecessary personal attack, which falls outside the core protection afforded by Article 10.",
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "V",
+      "relation" : "attack"
+    }, {
+      "from" : "D2",
+      "to" : "P1",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D3",
+    "text" : "The sanction imposed was extremely light by any standard: a judicial warning is the most lenient form of criminal sanction available under Serbian law, carrying no prison sentence, no fine, and no lasting professional disability by operation of law. The applicant's assertion that she was discharged from Politika as a consequence of the conviction is her own unverified claim; in any event, the proportionality assessment under Article 10 must focus on the interference as imposed by the State, and a judicial warning imposed by a court after a full adversarial procedure represents a minimal intrusion that a democratic society may legitimately accept as a safeguard against gratuitous personal defamation.",
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "V",
+      "relation" : "attack"
+    }, {
+      "from" : "D3",
+      "to" : "P3",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "P1",
+    "category" : "public_interest",
+    "strength" : 0.82,
+    "baseScore" : 0.82,
+    "rationale" : "Article addresses ICTY cooperation, war-crime investigations, and hostile climate — core public-interest debate under Article 10.",
+    "strengths" : {
+      "V" : 0.9099999999999999,
+      "NV" : 0.09000000000000002,
+      "P1" : 0.82
+    },
+    "violationStrength" : 0.9099999999999999,
+    "noViolationStrength" : 0.09000000000000002,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "P2",
+    "category" : "truth_and_verification",
+    "strength" : 0.72,
+    "baseScore" : 0.72,
+    "rationale" : "Applicant acted as responsible journalist citing published sources; conviction for typographic omission is disproportionate.",
+    "strengths" : {
+      "V" : 0.9748000000000001,
+      "NV" : 0.025199999999999945,
+      "P1" : 0.82,
+      "P2" : 0.72
+    },
+    "violationStrength" : 0.9748000000000001,
+    "noViolationStrength" : 0.025199999999999945,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "P3",
+    "category" : "severity_of_sanction",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "rationale" : "Chilling effect on press freedom is significant, but discharge claim is unverified and sanction was formally minimal.",
+    "strengths" : {
+      "V" : 0.98866,
+      "NV" : 0.011340000000000017,
+      "P1" : 0.82,
+      "P2" : 0.72,
+      "P3" : 0.55
+    },
+    "violationStrength" : 0.98866,
+    "noViolationStrength" : 0.011340000000000017,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "D1",
+    "category" : "truth_and_verification",
+    "strength" : 0.58,
+    "baseScore" : 0.58,
+    "rationale" : "Domestic court found applicant endorsed the phrase by omitting quotation marks; public circulation does not immunise endorsement.",
+    "strengths" : {
+      "V" : 0.6817472,
+      "NV" : 0.028252800000000022,
+      "P1" : 0.82,
+      "P2" : 0.3024,
+      "P3" : 0.55,
+      "D1" : 0.58
+    },
+    "violationStrength" : 0.6817472,
+    "noViolationStrength" : 0.028252800000000022,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "D2",
+    "category" : "content_and_form",
+    "strength" : 0.52,
+    "baseScore" : 0.52,
+    "rationale" : "The specific phrase was gratuitous personal demeaning, not informational; form matters even in public-interest context.",
+    "strengths" : {
+      "V" : 0.5056194559999998,
+      "NV" : 0.09518054400000009,
+      "P1" : 0.39359999999999995,
+      "P2" : 0.3024,
+      "P3" : 0.55,
+      "D1" : 0.58,
+      "D2" : 0.52
+    },
+    "violationStrength" : 0.5056194559999998,
+    "noViolationStrength" : 0.09518054400000009,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "D3",
+    "category" : "severity_of_sanction",
+    "strength" : 0.48,
+    "baseScore" : 0.48,
+    "rationale" : "Judicial warning is the most lenient criminal sanction; discharge claim unverified; proportionality focuses on State-imposed interference.",
+    "strengths" : {
+      "V" : 0.40139620352,
+      "NV" : 0.15101979648000002,
+      "P1" : 0.39359999999999995,
+      "P2" : 0.3024,
+      "P3" : 0.28600000000000003,
+      "D1" : 0.58,
+      "D2" : 0.52,
+      "D3" : 0.48
+    },
+    "violationStrength" : 0.40139620352,
+    "noViolationStrength" : 0.15101979648000002,
+    "leading" : "violation"
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P4",
+    "text" : "The domestic courts' reasoning on P2 was fundamentally flawed: they inferred the applicant's personal endorsement of the phrase \"a witch and a prostitute\" solely from the typographic absence of quotation marks, without examining whether the article as a whole — which contextualised these allegations within the hostile public discourse surrounding Ms Kandić — conveyed to a reasonable reader that the applicant was merely reporting on public perceptions rather than adopting them. The article explicitly situated such characterisations within what others said about Ms Kandić (\"Most of all they blame her…\", \"she has been called…\"), and a reasonable reader would understand the entire passage as descriptive of public attitudes, not as the journalist's own assertion.",
+    "edges" : [ {
+      "from" : "P4",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "P4",
+      "to" : "D1",
+      "relation" : "attack"
+    }, {
+      "from" : "P4",
+      "to" : "D2",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P5",
+    "text" : "Ms Kandić, as a prominent public figure who actively courted public attention through her human-rights advocacy, international awards, and media appearances, set a higher threshold for criticism than a private individual could claim; public figures must tolerate a greater degree of commentary on their actions and the controversies they generate, and characterisations circulating in public discourse about her are part of that tolerated scrutiny rather than grounds for criminal sanction.",
+    "edges" : [ {
+      "from" : "P5",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "P5",
+      "to" : "D2",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D4",
+    "text" : "The applicant's reliance on the \"public figure\" threshold actually cuts against her position: she herself depicted Ms Kandić as a target of intense public hostility, stating she had been \"called a witch and a prostitute\" and was \"permanently under threat\" including a bomb threat. By framing Ms Kandić as a vulnerable figure deserving protection rather than merely a public figure who must endure scrutiny, the applicant cannot now invoke Ms Kandić's public status as a licence to repeat the very characterisations that contributed to her intimidation.",
+    "edges" : [ {
+      "from" : "D4",
+      "to" : "P5",
+      "relation" : "attack"
+    }, {
+      "from" : "D4",
+      "to" : "V",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D5",
+    "text" : "The applicant argues that a reasonable reader would understand the phrase \"she has been called a witch and a prostitute\" as descriptive of public attitudes rather than her own assertion, yet the word \"although\" at the beginning of that sentence grammatically subordinates it to the applicant's own narrative voice — it reads as the applicant's concessive commentary, not as a neutral report of what others said. A reasonable reader encountering \"Although she has been called a witch and a prostitute…\" interprets the clause as the journalist acknowledging a characterization she considers relevant to her argument, not as detached reporting; the domestic court's finding of endorsement was therefore not unreasonable.",
+    "edges" : [ {
+      "from" : "D5",
+      "to" : "P4",
+      "relation" : "attack"
+    }, {
+      "from" : "D5",
+      "to" : "V",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D6",
+    "text" : "The applicant emphasises the severity of the consequences (loss of employment, chilling effect), but Article 10 does not guarantee journalists immunity from all consequences of criminal findings: the conviction itself, however light the formal sanction, necessarily creates a deterrent effect, yet that effect is precisely what the protective function of Article 10 paragraph 2 is meant to permit when necessary to protect the reputation of others. The domestic courts balanced these competing interests and imposed the most minimal sanction available — a judicial warning — which demonstrates that they were conscious of the need for restraint and calibrated the interference to the least intrusive means.",
+    "edges" : [ {
+      "from" : "D6",
+      "to" : "P3",
+      "relation" : "attack"
+    }, {
+      "from" : "D6",
+      "to" : "NV",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "P4",
+    "category" : "other",
+    "strength" : 0.72,
+    "baseScore" : 0.72,
+    "rationale" : "Strong textual analysis: passive construction 'has been called' and surrounding context support descriptive reading; domestic court's formalist reasoning was flawed.",
+    "strengths" : {
+      "V" : 0.674188861105111,
+      "NV" : 0.042424833196031964,
+      "P1" : 0.7006079999999999,
+      "P2" : 0.6030719999999999,
+      "P3" : 0.28600000000000003,
+      "D1" : 0.1624,
+      "D2" : 0.1456,
+      "D3" : 0.48,
+      "P4" : 0.72
+    },
+    "violationStrength" : 0.674188861105111,
+    "noViolationStrength" : 0.042424833196031964,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "P5",
+    "category" : "status_of_person",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "rationale" : "Kandić was a prominent public figure who courted attention; established case-law requires greater tolerance, but the specific words remain extreme.",
+    "strengths" : {
+      "V" : 0.699334221523481,
+      "NV" : 0.03311980124221442,
+      "P1" : 0.7662735999999999,
+      "P2" : 0.6030719999999999,
+      "P3" : 0.28600000000000003,
+      "D1" : 0.1624,
+      "D2" : 0.06552000000000002,
+      "D3" : 0.48,
+      "P4" : 0.72,
+      "P5" : 0.55
+    },
+    "violationStrength" : 0.699334221523481,
+    "noViolationStrength" : 0.03311980124221442,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "D4",
+    "category" : "status_of_person",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "rationale" : "Clever rhetorical reversal but legally weak: public-figure status is an objective standard; applicant's sympathetic framing does not negate it.",
+    "strengths" : {
+      "V" : 0.6326088983745565,
+      "NV" : 0.035911310828359744,
+      "P1" : 0.7465739199999999,
+      "P2" : 0.6030719999999999,
+      "P3" : 0.28600000000000003,
+      "D1" : 0.1624,
+      "D2" : 0.08954400000000001,
+      "D3" : 0.48,
+      "P4" : 0.72,
+      "P5" : 0.385,
+      "D4" : 0.3
+    },
+    "violationStrength" : 0.6326088983745565,
+    "noViolationStrength" : 0.035911310828359744,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "D5",
+    "category" : "other",
+    "strength" : 0.42,
+    "baseScore" : 0.42,
+    "rationale" : "Grammatical point about 'although' is plausible but overstated; passive voice and surrounding context still support descriptive reading.",
+    "strengths" : {
+      "V" : 0.5346230514751671,
+      "NV" : 0.06214862318626779,
+      "P1" : 0.6672737536,
+      "P2" : 0.47678976,
+      "P3" : 0.28600000000000003,
+      "D1" : 0.337792,
+      "D2" : 0.18625152000000006,
+      "D3" : 0.48,
+      "P4" : 0.41759999999999997,
+      "P5" : 0.385,
+      "D4" : 0.3,
+      "D5" : 0.42
+    },
+    "violationStrength" : 0.5346230514751671,
+    "noViolationStrength" : 0.06214862318626779,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "D6",
+    "category" : "severity_of_sanction",
+    "strength" : 0.48,
+    "baseScore" : 0.48,
+    "rationale" : "Deterrent effect of any criminal conviction is well-established in Article 10 case-law; judicial warning still constitutes interference with chilling effect.",
+    "strengths" : {
+      "V" : 0.5303431176641471,
+      "NV" : 0.3140978710728376,
+      "P1" : 0.6672737536,
+      "P2" : 0.47678976,
+      "P3" : 0.14872000000000002,
+      "D1" : 0.337792,
+      "D2" : 0.18625152000000006,
+      "D3" : 0.48,
+      "P4" : 0.41759999999999997,
+      "P5" : 0.385,
+      "D4" : 0.3,
+      "D5" : 0.42,
+      "D6" : 0.48
+    },
+    "violationStrength" : 0.5303431176641471,
+    "noViolationStrength" : 0.3140978710728376,
+    "leading" : "violation"
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P6",
+    "text" : "The Government's reliance on the \"protective function\" of Article 10 § 2 to justify any deterrent effect on journalists (D6) fundamentally misapprehends the Court's case-law: where the expression concerns a matter of profound public interest, the margin of appreciation is narrow and the protective function of Article 10 § 2 cannot be invoked to justify criminal liability for merely reporting on publicly circulating opinions, however unpleasant those opinions may be to their subject. To hold otherwise would allow any public figure to obtain criminal sanctions for characterisations that are already part of public discourse, effectively granting a right to be shielded from the very debate she has chosen to lead.",
+    "edges" : [ {
+      "from" : "P6",
+      "to" : "D6",
+      "relation" : "attack"
+    }, {
+      "from" : "P6",
+      "to" : "NV",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P7",
+    "text" : "The domestic courts' reasoning was not merely debatable but demonstrably arbitrary: they convicted the applicant of insult for a phrase she had accurately sourced to other published articles, yet they simultaneously acknowledged that no aggravating circumstances existed and imposed only a judicial warning. This internally contradictory approach — finding a criminal intent to insult while simultaneously finding that the offence warranted the most lenient sanction possible — reveals that the courts were not genuinely convinced of the gravity of the offence, and the conviction nonetheless carried the stigmatising label of a criminal record that the Government now dismisses as \"minimal\" without engaging with its practical consequences for a journalist's professional credibility.",
+    "edges" : [ {
+      "from" : "P7",
+      "to" : "D3",
+      "relation" : "attack"
+    }, {
+      "from" : "P7",
+      "to" : "D5",
+      "relation" : "attack"
+    }, {
+      "from" : "P7",
+      "to" : "V",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P8",
+    "text" : "The Government's argument (D4) that the applicant cannot invoke Ms Kandić's public-figure status because she depicted her as vulnerable is a non sequitur: the applicant's journalistic obligation was to report accurately on the hostile environment surrounding Ms Kandić, which was itself a matter of intense public concern given that between 40% and 64% of the Serbian population viewed the ICTY as a security threat and Ms Kandić's advocacy for cooperation was central to that debate. That the applicant faithfully conveyed the severity of public hostility towards Ms Kandić — including that she had been \"called a witch and a prostitute\" — does not transform a factual report on public sentiment into an endorsement of that sentiment; the domestic courts conflated the act of reporting on public hostility with participation in it.",
+    "edges" : [ {
+      "from" : "P8",
+      "to" : "D4",
+      "relation" : "attack"
+    }, {
+      "from" : "P8",
+      "to" : "V",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D7",
+    "text" : "The applicant's argument (P6) that the margin of appreciation is narrow in cases of public interest presupposes that the expression at issue was genuinely a contribution to public debate; however, the domestic courts found that the specific phrase — \"although she has been called a witch and a prostitute\" — was not a factual report on public attitudes but a gratuitous personal insult, and the narrow margin of appreciation does not eliminate the State's obligation to protect the reputation of others under Article 10 § 2, particularly where the expression in question served no discernible informational function beyond demeaning the individual concerned.",
+    "edges" : [ {
+      "from" : "D7",
+      "to" : "P6",
+      "relation" : "attack"
+    }, {
+      "from" : "D7",
+      "to" : "NV",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D8",
+    "text" : "The applicant (P7) characterises the domestic courts' approach as \"internally contradictory\" for finding criminal intent while imposing only a judicial warning, but this reasoning misrepresents the courts' method: the courts applied the General Criminal Code's provisions on criminal liability and sentencing as separate inquiries, and the imposition of the most lenient available sanction (a judicial warning) in the circumstances — including the applicant's clean record — demonstrates precisely the restraint and proportionality that Article 10 requires, rather than undermining the legitimacy of the finding.",
+    "edges" : [ {
+      "from" : "D8",
+      "to" : "P7",
+      "relation" : "attack"
+    }, {
+      "from" : "D8",
+      "to" : "NV",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D9",
+    "text" : "The applicant (P8) insists that reporting on public hostility cannot be conflated with endorsing it, yet the domestic court's finding was not that the applicant merely reported a fact; it was that by placing the phrase \"although she has been called a witch and a prostitute\" without quotation marks within her own narrative voice, she adopted it as her own concessive commentary — and the distinction between reporting that a characterization exists and endorsing it is one that the domestic court was entitled to draw based on the specific grammatical structure of the sentence, which the applicant chose to construct.",
+    "edges" : [ {
+      "from" : "D9",
+      "to" : "P8",
+      "relation" : "attack"
+    }, {
+      "from" : "D9",
+      "to" : "NV",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "P6",
+    "category" : "public_interest",
+    "strength" : 0.72,
+    "baseScore" : 0.72,
+    "rationale" : "Correctly invokes narrow margin for public-interest debate; strong but contestable on whether the specific phrase served that debate.",
+    "strengths" : {
+      "V" : 0.5334246700080815,
+      "NV" : 0.08553843552646212,
+      "P1" : 0.6672737536,
+      "P2" : 0.47678976,
+      "P3" : 0.2475616,
+      "D1" : 0.337792,
+      "D2" : 0.18625152000000006,
+      "D3" : 0.48,
+      "P4" : 0.41759999999999997,
+      "P5" : 0.385,
+      "D4" : 0.3,
+      "D5" : 0.42,
+      "D6" : 0.13440000000000002,
+      "P6" : 0.72
+    },
+    "violationStrength" : 0.5334246700080815,
+    "noViolationStrength" : 0.08553843552646212,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "P7",
+    "category" : "other",
+    "strength" : 0.42,
+    "baseScore" : 0.42,
+    "rationale" : "The lenient sanction does not prove arbitrariness; courts routinely distinguish guilt from sentencing. Criminal-record point is real but secondary.",
+    "strengths" : {
+      "V" : 0.6125994611717951,
+      "NV" : 0.08013821295350942,
+      "P1" : 0.700579823488,
+      "P2" : 0.5298283008,
+      "P3" : 0.34353932800000003,
+      "D1" : 0.26412736,
+      "D2" : 0.14563436159999998,
+      "D3" : 0.2784,
+      "P4" : 0.544608,
+      "P5" : 0.385,
+      "D4" : 0.3,
+      "D5" : 0.2436,
+      "D6" : 0.13440000000000002,
+      "P6" : 0.72,
+      "P7" : 0.42
+    },
+    "violationStrength" : 0.6125994611717951,
+    "noViolationStrength" : 0.08013821295350942,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "P8",
+    "category" : "truth_and_verification",
+    "strength" : 0.68,
+    "baseScore" : 0.68,
+    "rationale" : "Persuasive non-sequitur rebuttal; reporting on hostility is not endorsing it. Contextual data on ICTY attitudes supports public-interest framing.",
+    "strengths" : {
+      "V" : 0.6581103203514103,
+      "NV" : 0.07919678154601517,
+      "P1" : 0.72236672398336,
+      "P2" : 0.5298283008,
+      "P3" : 0.34353932800000003,
+      "D1" : 0.26412736,
+      "D2" : 0.11906497075199995,
+      "D3" : 0.2784,
+      "P4" : 0.544608,
+      "P5" : 0.49720000000000003,
+      "D4" : 0.09599999999999997,
+      "D5" : 0.2436,
+      "D6" : 0.13440000000000002,
+      "P6" : 0.72,
+      "P7" : 0.42,
+      "P8" : 0.68
+    },
+    "violationStrength" : 0.6581103203514103,
+    "noViolationStrength" : 0.07919678154601517,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "D7",
+    "category" : "content_and_form",
+    "strength" : 0.62,
+    "baseScore" : 0.62,
+    "rationale" : "Effectively reframes the debate: if the phrase was gratuitous, public-interest arguments lose force. Strong rebuttal to P6.",
+    "strengths" : {
+      "V" : 0.6578744456944539,
+      "NV" : 0.4114025543282431,
+      "P1" : 0.72236672398336,
+      "P2" : 0.5298283008,
+      "P3" : 0.25849905664000006,
+      "D1" : 0.26412736,
+      "D2" : 0.11906497075199995,
+      "D3" : 0.2784,
+      "P4" : 0.544608,
+      "P5" : 0.49720000000000003,
+      "D4" : 0.09599999999999997,
+      "D5" : 0.2436,
+      "D6" : 0.348672,
+      "P6" : 0.2736,
+      "P7" : 0.42,
+      "P8" : 0.68,
+      "D7" : 0.62
+    },
+    "violationStrength" : 0.6578744456944539,
+    "noViolationStrength" : 0.4114025543282431,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "D8",
+    "category" : "severity_of_sanction",
+    "strength" : 0.48,
+    "baseScore" : 0.48,
+    "rationale" : "Accurately explains standard criminal-law methodology separating liability from sentencing; logically sound but does not address the chilling-effect concern.",
+    "strengths" : {
+      "V" : 0.6113235379779025,
+      "NV" : 0.47626586963629153,
+      "P1" : 0.7092964473475071,
+      "P2" : 0.5043698012160001,
+      "P3" : 0.2238338172928,
+      "D1" : 0.2994863872,
+      "D2" : 0.13500433250304006,
+      "D3" : 0.375168,
+      "P4" : 0.48364416,
+      "P5" : 0.49720000000000003,
+      "D4" : 0.09599999999999997,
+      "D5" : 0.328272,
+      "D6" : 0.348672,
+      "P6" : 0.2736,
+      "P7" : 0.2184,
+      "P8" : 0.68,
+      "D7" : 0.62,
+      "D8" : 0.48
+    },
+    "violationStrength" : 0.6113235379779025,
+    "noViolationStrength" : 0.47626586963629153,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "D9",
+    "category" : "content_and_form",
+    "strength" : 0.65,
+    "baseScore" : 0.65,
+    "rationale" : "Grammatical analysis of 'although' is precise and specific; domestic court's endorsement finding is not unreasonable. Strong textual rebuttal.",
+    "strengths" : {
+      "V" : 0.5854251233162647,
+      "NV" : 0.5203376783119451,
+      "P1" : 0.6932391480337714,
+      "P2" : 0.5043698012160001,
+      "P3" : 0.2238338172928,
+      "D1" : 0.2994863872,
+      "D2" : 0.15458640483686403,
+      "D3" : 0.375168,
+      "P4" : 0.48364416,
+      "P5" : 0.42427000000000004,
+      "D4" : 0.2286,
+      "D5" : 0.328272,
+      "D6" : 0.348672,
+      "P6" : 0.2736,
+      "P7" : 0.2184,
+      "P8" : 0.238,
+      "D7" : 0.62,
+      "D8" : 0.48,
+      "D9" : 0.65
+    },
+    "violationStrength" : 0.5854251233162647,
+    "noViolationStrength" : 0.5203376783119451,
+    "leading" : "violation"
+  }, {
+    "type" : "verdict",
+    "violationStrength" : 0.5854251233162647,
+    "noViolationStrength" : 0.5203376783119451,
+    "strengths" : {
+      "V" : 0.5854251233162647,
+      "NV" : 0.5203376783119451,
+      "P1" : 0.6932391480337714,
+      "P2" : 0.5043698012160001,
+      "P3" : 0.2238338172928,
+      "D1" : 0.2994863872,
+      "D2" : 0.15458640483686403,
+      "D3" : 0.375168,
+      "P4" : 0.48364416,
+      "P5" : 0.42427000000000004,
+      "D4" : 0.2286,
+      "D5" : 0.328272,
+      "D6" : 0.348672,
+      "P6" : 0.2736,
+      "P7" : 0.2184,
+      "P8" : 0.238,
+      "D7" : 0.62,
+      "D8" : 0.48,
+      "D9" : 0.65
+    },
+    "predicted" : "violation",
+    "actual" : null,
+    "semantics" : "DF-QuAD",
+    "alternatives" : {
+      "df-quad" : {
+        "name" : "DF-QuAD",
+        "violationStrength" : 0.5854251233162647,
+        "noViolationStrength" : 0.5203376783119451,
+        "leading" : "violation"
+      },
+      "quad" : {
+        "name" : "QuAD",
+        "violationStrength" : 0.5427125616581323,
+        "noViolationStrength" : 0.5101688391559727,
+        "leading" : "violation"
+      },
+      "euler" : {
+        "name" : "Euler-based",
+        "violationStrength" : 0.8612271326020086,
+        "noViolationStrength" : 0.436131037456568,
+        "leading" : "violation"
+      }
+    }
+  } ],
+  "transcript" : [ {
+    "round" : 1,
+    "argumentId" : "P1",
+    "side" : "applicant",
+    "text" : "The article's core message concerned a matter of profound public interest: the role of a human rights activist investigating war crimes allegedly committed by Serbian forces, the contentious issue of Serbia's cooperation with the ICTY at a time when a majority of the Serbian population viewed that court as a security threat, and the hostile public atmosphere directed at Ms Kandić. Article 10 protects not only inoffensive ideas but expressions that provoke or shock, particularly on questions of public concern, and the domestic courts failed to recognise the overriding public-interest dimension of the article.",
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "P1",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "P2",
+    "side" : "applicant",
+    "text" : "The applicant wrote as a journalist for a major daily newspaper and expressly relied on published sources: she put citations within quotation marks and paraphrased material from other magazines, including the phrase that Ms Kandić had been called \"a witch and a prostitute.\" She acted in good faith, providing details of her sources, and the domestic courts convicted her solely for the failure to use quotation marks around a phrase that was indeed previously published — imposing criminal liability for a typographic choice rather than assessing whether the article as a whole had a sufficient factual basis.",
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "P2",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "P3",
+    "side" : "applicant",
+    "text" : "The sanction imposed, while formally lenient (a judicial warning), carried severe practical consequences: it resulted in a criminal conviction that the applicant asserts led to her discharge from Politika, and it created a powerful deterrent effect on investigative journalism. Any journalist reporting on controversial human-rights figures or ICTY-related matters would face criminal exposure for paraphrasing well-known public criticisms, producing a pronounced chilling effect on press freedom in Serbia.",
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "P3",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "D1",
+    "side" : "government",
+    "text" : "The applicant was convicted for a single specific phrase — \"although she has been called a witch and a prostitute\" — which constituted an insult to Ms Kandić's personal honour regardless of the article's broader public-interest context. The fact that the sentiment existed in public discourse does not exempt the applicant from criminal liability for repeating it in her own name without quotation marks; the domestic court found she thereby endorsed the statement, and Article 10 does not confer a right to publish defamatory characterisations merely because they circulate publicly.",
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "V",
+      "relation" : "attack"
+    }, {
+      "from" : "D1",
+      "to" : "P2",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "D2",
+    "side" : "government",
+    "text" : "Even where an article addresses a matter of public interest, the manner and form of the expression matter: the specific phrase at issue was not a factual report about Ms Kandić's activities or a balanced description of public opinion — it was a gratuitous characterisation that served no informational purpose beyond demeaning her personally. The domestic courts were entitled to find that this particular phrase went beyond acceptable journalistic commentary on a matter of public concern and constituted an unnecessary personal attack, which falls outside the core protection afforded by Article 10.",
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "V",
+      "relation" : "attack"
+    }, {
+      "from" : "D2",
+      "to" : "P1",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "D3",
+    "side" : "government",
+    "text" : "The sanction imposed was extremely light by any standard: a judicial warning is the most lenient form of criminal sanction available under Serbian law, carrying no prison sentence, no fine, and no lasting professional disability by operation of law. The applicant's assertion that she was discharged from Politika as a consequence of the conviction is her own unverified claim; in any event, the proportionality assessment under Article 10 must focus on the interference as imposed by the State, and a judicial warning imposed by a court after a full adversarial procedure represents a minimal intrusion that a democratic society may legitimately accept as a safeguard against gratuitous personal defamation.",
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "V",
+      "relation" : "attack"
+    }, {
+      "from" : "D3",
+      "to" : "P3",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "P4",
+    "side" : "applicant",
+    "text" : "The domestic courts' reasoning on P2 was fundamentally flawed: they inferred the applicant's personal endorsement of the phrase \"a witch and a prostitute\" solely from the typographic absence of quotation marks, without examining whether the article as a whole — which contextualised these allegations within the hostile public discourse surrounding Ms Kandić — conveyed to a reasonable reader that the applicant was merely reporting on public perceptions rather than adopting them. The article explicitly situated such characterisations within what others said about Ms Kandić (\"Most of all they blame her…\", \"she has been called…\"), and a reasonable reader would understand the entire passage as descriptive of public attitudes, not as the journalist's own assertion.",
+    "edges" : [ {
+      "from" : "P4",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "P4",
+      "to" : "D1",
+      "relation" : "attack"
+    }, {
+      "from" : "P4",
+      "to" : "D2",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "P5",
+    "side" : "applicant",
+    "text" : "Ms Kandić, as a prominent public figure who actively courted public attention through her human-rights advocacy, international awards, and media appearances, set a higher threshold for criticism than a private individual could claim; public figures must tolerate a greater degree of commentary on their actions and the controversies they generate, and characterisations circulating in public discourse about her are part of that tolerated scrutiny rather than grounds for criminal sanction.",
+    "edges" : [ {
+      "from" : "P5",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "P5",
+      "to" : "D2",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "D4",
+    "side" : "government",
+    "text" : "The applicant's reliance on the \"public figure\" threshold actually cuts against her position: she herself depicted Ms Kandić as a target of intense public hostility, stating she had been \"called a witch and a prostitute\" and was \"permanently under threat\" including a bomb threat. By framing Ms Kandić as a vulnerable figure deserving protection rather than merely a public figure who must endure scrutiny, the applicant cannot now invoke Ms Kandić's public status as a licence to repeat the very characterisations that contributed to her intimidation.",
+    "edges" : [ {
+      "from" : "D4",
+      "to" : "P5",
+      "relation" : "attack"
+    }, {
+      "from" : "D4",
+      "to" : "V",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "D5",
+    "side" : "government",
+    "text" : "The applicant argues that a reasonable reader would understand the phrase \"she has been called a witch and a prostitute\" as descriptive of public attitudes rather than her own assertion, yet the word \"although\" at the beginning of that sentence grammatically subordinates it to the applicant's own narrative voice — it reads as the applicant's concessive commentary, not as a neutral report of what others said. A reasonable reader encountering \"Although she has been called a witch and a prostitute…\" interprets the clause as the journalist acknowledging a characterization she considers relevant to her argument, not as detached reporting; the domestic court's finding of endorsement was therefore not unreasonable.",
+    "edges" : [ {
+      "from" : "D5",
+      "to" : "P4",
+      "relation" : "attack"
+    }, {
+      "from" : "D5",
+      "to" : "V",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "D6",
+    "side" : "government",
+    "text" : "The applicant emphasises the severity of the consequences (loss of employment, chilling effect), but Article 10 does not guarantee journalists immunity from all consequences of criminal findings: the conviction itself, however light the formal sanction, necessarily creates a deterrent effect, yet that effect is precisely what the protective function of Article 10 paragraph 2 is meant to permit when necessary to protect the reputation of others. The domestic courts balanced these competing interests and imposed the most minimal sanction available — a judicial warning — which demonstrates that they were conscious of the need for restraint and calibrated the interference to the least intrusive means.",
+    "edges" : [ {
+      "from" : "D6",
+      "to" : "P3",
+      "relation" : "attack"
+    }, {
+      "from" : "D6",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "P6",
+    "side" : "applicant",
+    "text" : "The Government's reliance on the \"protective function\" of Article 10 § 2 to justify any deterrent effect on journalists (D6) fundamentally misapprehends the Court's case-law: where the expression concerns a matter of profound public interest, the margin of appreciation is narrow and the protective function of Article 10 § 2 cannot be invoked to justify criminal liability for merely reporting on publicly circulating opinions, however unpleasant those opinions may be to their subject. To hold otherwise would allow any public figure to obtain criminal sanctions for characterisations that are already part of public discourse, effectively granting a right to be shielded from the very debate she has chosen to lead.",
+    "edges" : [ {
+      "from" : "P6",
+      "to" : "D6",
+      "relation" : "attack"
+    }, {
+      "from" : "P6",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "P7",
+    "side" : "applicant",
+    "text" : "The domestic courts' reasoning was not merely debatable but demonstrably arbitrary: they convicted the applicant of insult for a phrase she had accurately sourced to other published articles, yet they simultaneously acknowledged that no aggravating circumstances existed and imposed only a judicial warning. This internally contradictory approach — finding a criminal intent to insult while simultaneously finding that the offence warranted the most lenient sanction possible — reveals that the courts were not genuinely convinced of the gravity of the offence, and the conviction nonetheless carried the stigmatising label of a criminal record that the Government now dismisses as \"minimal\" without engaging with its practical consequences for a journalist's professional credibility.",
+    "edges" : [ {
+      "from" : "P7",
+      "to" : "D3",
+      "relation" : "attack"
+    }, {
+      "from" : "P7",
+      "to" : "D5",
+      "relation" : "attack"
+    }, {
+      "from" : "P7",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "P8",
+    "side" : "applicant",
+    "text" : "The Government's argument (D4) that the applicant cannot invoke Ms Kandić's public-figure status because she depicted her as vulnerable is a non sequitur: the applicant's journalistic obligation was to report accurately on the hostile environment surrounding Ms Kandić, which was itself a matter of intense public concern given that between 40% and 64% of the Serbian population viewed the ICTY as a security threat and Ms Kandić's advocacy for cooperation was central to that debate. That the applicant faithfully conveyed the severity of public hostility towards Ms Kandić — including that she had been \"called a witch and a prostitute\" — does not transform a factual report on public sentiment into an endorsement of that sentiment; the domestic courts conflated the act of reporting on public hostility with participation in it.",
+    "edges" : [ {
+      "from" : "P8",
+      "to" : "D4",
+      "relation" : "attack"
+    }, {
+      "from" : "P8",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "D7",
+    "side" : "government",
+    "text" : "The applicant's argument (P6) that the margin of appreciation is narrow in cases of public interest presupposes that the expression at issue was genuinely a contribution to public debate; however, the domestic courts found that the specific phrase — \"although she has been called a witch and a prostitute\" — was not a factual report on public attitudes but a gratuitous personal insult, and the narrow margin of appreciation does not eliminate the State's obligation to protect the reputation of others under Article 10 § 2, particularly where the expression in question served no discernible informational function beyond demeaning the individual concerned.",
+    "edges" : [ {
+      "from" : "D7",
+      "to" : "P6",
+      "relation" : "attack"
+    }, {
+      "from" : "D7",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "D8",
+    "side" : "government",
+    "text" : "The applicant (P7) characterises the domestic courts' approach as \"internally contradictory\" for finding criminal intent while imposing only a judicial warning, but this reasoning misrepresents the courts' method: the courts applied the General Criminal Code's provisions on criminal liability and sentencing as separate inquiries, and the imposition of the most lenient available sanction (a judicial warning) in the circumstances — including the applicant's clean record — demonstrates precisely the restraint and proportionality that Article 10 requires, rather than undermining the legitimacy of the finding.",
+    "edges" : [ {
+      "from" : "D8",
+      "to" : "P7",
+      "relation" : "attack"
+    }, {
+      "from" : "D8",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "D9",
+    "side" : "government",
+    "text" : "The applicant (P8) insists that reporting on public hostility cannot be conflated with endorsing it, yet the domestic court's finding was not that the applicant merely reported a fact; it was that by placing the phrase \"although she has been called a witch and a prostitute\" without quotation marks within her own narrative voice, she adopted it as her own concessive commentary — and the distinction between reporting that a characterization exists and endorsing it is one that the domestic court was entitled to draw based on the specific grammatical structure of the sentence, which the applicant chose to construct.",
+    "edges" : [ {
+      "from" : "D9",
+      "to" : "P8",
+      "relation" : "attack"
+    }, {
+      "from" : "D9",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  } ],
+  "timeline" : [ {
+    "round" : 1,
+    "arguments" : 6,
+    "violationStrength" : 0.40139620352,
+    "noViolationStrength" : 0.15101979648000002,
+    "leading" : "violation"
+  }, {
+    "round" : 2,
+    "arguments" : 11,
+    "violationStrength" : 0.5303431176641471,
+    "noViolationStrength" : 0.3140978710728376,
+    "leading" : "violation"
+  }, {
+    "round" : 3,
+    "arguments" : 17,
+    "violationStrength" : 0.5854251233162647,
+    "noViolationStrength" : 0.5203376783119451,
+    "leading" : "violation"
+  } ],
+  "assessment" : [ {
+    "argument" : {
+      "id" : "P1",
+      "side" : "applicant",
+      "text" : "The article's core message concerned a matter of profound public interest: the role of a human rights activist investigating war crimes allegedly committed by Serbian forces, the contentious issue of Serbia's cooperation with the ICTY at a time when a majority of the Serbian population viewed that court as a security threat, and the hostile public atmosphere directed at Ms Kandić. Article 10 protects not only inoffensive ideas but expressions that provoke or shock, particularly on questions of public concern, and the domestic courts failed to recognise the overriding public-interest dimension of the article."
+    },
+    "category" : "PUBLIC_INTEREST",
+    "strength" : 0.82,
+    "rationale" : "Article addresses ICTY cooperation, war-crime investigations, and hostile climate — core public-interest debate under Article 10.",
+    "duplicateOf" : null,
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P2",
+      "side" : "applicant",
+      "text" : "The applicant wrote as a journalist for a major daily newspaper and expressly relied on published sources: she put citations within quotation marks and paraphrased material from other magazines, including the phrase that Ms Kandić had been called \"a witch and a prostitute.\" She acted in good faith, providing details of her sources, and the domestic courts convicted her solely for the failure to use quotation marks around a phrase that was indeed previously published — imposing criminal liability for a typographic choice rather than assessing whether the article as a whole had a sufficient factual basis."
+    },
+    "category" : "TRUTH_AND_VERIFICATION",
+    "strength" : 0.72,
+    "rationale" : "Applicant acted as responsible journalist citing published sources; conviction for typographic omission is disproportionate.",
+    "duplicateOf" : null,
+    "factor" : "good_faith",
+    "secondFactor" : "fact_or_opinion",
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P3",
+      "side" : "applicant",
+      "text" : "The sanction imposed, while formally lenient (a judicial warning), carried severe practical consequences: it resulted in a criminal conviction that the applicant asserts led to her discharge from Politika, and it created a powerful deterrent effect on investigative journalism. Any journalist reporting on controversial human-rights figures or ICTY-related matters would face criminal exposure for paraphrasing well-known public criticisms, producing a pronounced chilling effect on press freedom in Serbia."
+    },
+    "category" : "SEVERITY_OF_SANCTION",
+    "strength" : 0.55,
+    "rationale" : "Chilling effect on press freedom is significant, but discharge claim is unverified and sanction was formally minimal.",
+    "duplicateOf" : null,
+    "factor" : "sanction",
+    "secondFactor" : "reach_and_impact",
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D1",
+      "side" : "government",
+      "text" : "The applicant was convicted for a single specific phrase — \"although she has been called a witch and a prostitute\" — which constituted an insult to Ms Kandić's personal honour regardless of the article's broader public-interest context. The fact that the sentiment existed in public discourse does not exempt the applicant from criminal liability for repeating it in her own name without quotation marks; the domestic court found she thereby endorsed the statement, and Article 10 does not confer a right to publish defamatory characterisations merely because they circulate publicly."
+    },
+    "category" : "TRUTH_AND_VERIFICATION",
+    "strength" : 0.58,
+    "rationale" : "Domestic court found applicant endorsed the phrase by omitting quotation marks; public circulation does not immunise endorsement.",
+    "duplicateOf" : null,
+    "factor" : "fact_or_opinion",
+    "secondFactor" : "tone_and_form",
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D2",
+      "side" : "government",
+      "text" : "Even where an article addresses a matter of public interest, the manner and form of the expression matter: the specific phrase at issue was not a factual report about Ms Kandić's activities or a balanced description of public opinion — it was a gratuitous characterisation that served no informational purpose beyond demeaning her personally. The domestic courts were entitled to find that this particular phrase went beyond acceptable journalistic commentary on a matter of public concern and constituted an unnecessary personal attack, which falls outside the core protection afforded by Article 10."
+    },
+    "category" : "CONTENT_AND_FORM",
+    "strength" : 0.52,
+    "rationale" : "The specific phrase was gratuitous personal demeaning, not informational; form matters even in public-interest context.",
+    "duplicateOf" : null,
+    "factor" : "tone_and_form",
+    "secondFactor" : "public_interest",
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D3",
+      "side" : "government",
+      "text" : "The sanction imposed was extremely light by any standard: a judicial warning is the most lenient form of criminal sanction available under Serbian law, carrying no prison sentence, no fine, and no lasting professional disability by operation of law. The applicant's assertion that she was discharged from Politika as a consequence of the conviction is her own unverified claim; in any event, the proportionality assessment under Article 10 must focus on the interference as imposed by the State, and a judicial warning imposed by a court after a full adversarial procedure represents a minimal intrusion that a democratic society may legitimately accept as a safeguard against gratuitous personal defamation."
+    },
+    "category" : "SEVERITY_OF_SANCTION",
+    "strength" : 0.48,
+    "rationale" : "Judicial warning is the most lenient criminal sanction; discharge claim unverified; proportionality focuses on State-imposed interference.",
+    "duplicateOf" : null,
+    "factor" : "sanction",
+    "secondFactor" : "necessity_overall",
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P4",
+      "side" : "applicant",
+      "text" : "The domestic courts' reasoning on P2 was fundamentally flawed: they inferred the applicant's personal endorsement of the phrase \"a witch and a prostitute\" solely from the typographic absence of quotation marks, without examining whether the article as a whole — which contextualised these allegations within the hostile public discourse surrounding Ms Kandić — conveyed to a reasonable reader that the applicant was merely reporting on public perceptions rather than adopting them. The article explicitly situated such characterisations within what others said about Ms Kandić (\"Most of all they blame her…\", \"she has been called…\"), and a reasonable reader would understand the entire passage as descriptive of public attitudes, not as the journalist's own assertion."
+    },
+    "category" : "OTHER",
+    "strength" : 0.72,
+    "rationale" : "Strong textual analysis: passive construction 'has been called' and surrounding context support descriptive reading; domestic court's formalist reasoning was flawed.",
+    "duplicateOf" : null,
+    "factor" : "domestic_reasoning",
+    "secondFactor" : "fact_or_opinion",
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P5",
+      "side" : "applicant",
+      "text" : "Ms Kandić, as a prominent public figure who actively courted public attention through her human-rights advocacy, international awards, and media appearances, set a higher threshold for criticism than a private individual could claim; public figures must tolerate a greater degree of commentary on their actions and the controversies they generate, and characterisations circulating in public discourse about her are part of that tolerated scrutiny rather than grounds for criminal sanction."
+    },
+    "category" : "STATUS_OF_PERSON",
+    "strength" : 0.55,
+    "rationale" : "Kandić was a prominent public figure who courted attention; established case-law requires greater tolerance, but the specific words remain extreme.",
+    "duplicateOf" : null,
+    "factor" : "target_status",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D4",
+      "side" : "government",
+      "text" : "The applicant's reliance on the \"public figure\" threshold actually cuts against her position: she herself depicted Ms Kandić as a target of intense public hostility, stating she had been \"called a witch and a prostitute\" and was \"permanently under threat\" including a bomb threat. By framing Ms Kandić as a vulnerable figure deserving protection rather than merely a public figure who must endure scrutiny, the applicant cannot now invoke Ms Kandić's public status as a licence to repeat the very characterisations that contributed to her intimidation."
+    },
+    "category" : "STATUS_OF_PERSON",
+    "strength" : 0.3,
+    "rationale" : "Clever rhetorical reversal but legally weak: public-figure status is an objective standard; applicant's sympathetic framing does not negate it.",
+    "duplicateOf" : null,
+    "factor" : "target_status",
+    "secondFactor" : "tone_and_form",
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D5",
+      "side" : "government",
+      "text" : "The applicant argues that a reasonable reader would understand the phrase \"she has been called a witch and a prostitute\" as descriptive of public attitudes rather than her own assertion, yet the word \"although\" at the beginning of that sentence grammatically subordinates it to the applicant's own narrative voice — it reads as the applicant's concessive commentary, not as a neutral report of what others said. A reasonable reader encountering \"Although she has been called a witch and a prostitute…\" interprets the clause as the journalist acknowledging a characterization she considers relevant to her argument, not as detached reporting; the domestic court's finding of endorsement was therefore not unreasonable."
+    },
+    "category" : "OTHER",
+    "strength" : 0.42,
+    "rationale" : "Grammatical point about 'although' is plausible but overstated; passive voice and surrounding context still support descriptive reading.",
+    "duplicateOf" : null,
+    "factor" : "domestic_reasoning",
+    "secondFactor" : "fact_or_opinion",
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D6",
+      "side" : "government",
+      "text" : "The applicant emphasises the severity of the consequences (loss of employment, chilling effect), but Article 10 does not guarantee journalists immunity from all consequences of criminal findings: the conviction itself, however light the formal sanction, necessarily creates a deterrent effect, yet that effect is precisely what the protective function of Article 10 paragraph 2 is meant to permit when necessary to protect the reputation of others. The domestic courts balanced these competing interests and imposed the most minimal sanction available — a judicial warning — which demonstrates that they were conscious of the need for restraint and calibrated the interference to the least intrusive means."
+    },
+    "category" : "SEVERITY_OF_SANCTION",
+    "strength" : 0.48,
+    "rationale" : "Deterrent effect of any criminal conviction is well-established in Article 10 case-law; judicial warning still constitutes interference with chilling effect.",
+    "duplicateOf" : null,
+    "factor" : "sanction",
+    "secondFactor" : "necessity_overall",
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P6",
+      "side" : "applicant",
+      "text" : "The Government's reliance on the \"protective function\" of Article 10 § 2 to justify any deterrent effect on journalists (D6) fundamentally misapprehends the Court's case-law: where the expression concerns a matter of profound public interest, the margin of appreciation is narrow and the protective function of Article 10 § 2 cannot be invoked to justify criminal liability for merely reporting on publicly circulating opinions, however unpleasant those opinions may be to their subject. To hold otherwise would allow any public figure to obtain criminal sanctions for characterisations that are already part of public discourse, effectively granting a right to be shielded from the very debate she has chosen to lead."
+    },
+    "category" : "PUBLIC_INTEREST",
+    "strength" : 0.72,
+    "rationale" : "Correctly invokes narrow margin for public-interest debate; strong but contestable on whether the specific phrase served that debate.",
+    "duplicateOf" : null,
+    "factor" : "public_interest",
+    "secondFactor" : "necessity_overall",
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P7",
+      "side" : "applicant",
+      "text" : "The domestic courts' reasoning was not merely debatable but demonstrably arbitrary: they convicted the applicant of insult for a phrase she had accurately sourced to other published articles, yet they simultaneously acknowledged that no aggravating circumstances existed and imposed only a judicial warning. This internally contradictory approach — finding a criminal intent to insult while simultaneously finding that the offence warranted the most lenient sanction possible — reveals that the courts were not genuinely convinced of the gravity of the offence, and the conviction nonetheless carried the stigmatising label of a criminal record that the Government now dismisses as \"minimal\" without engaging with its practical consequences for a journalist's professional credibility."
+    },
+    "category" : "OTHER",
+    "strength" : 0.42,
+    "rationale" : "The lenient sanction does not prove arbitrariness; courts routinely distinguish guilt from sentencing. Criminal-record point is real but secondary.",
+    "duplicateOf" : null,
+    "factor" : "domestic_reasoning",
+    "secondFactor" : "sanction",
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P8",
+      "side" : "applicant",
+      "text" : "The Government's argument (D4) that the applicant cannot invoke Ms Kandić's public-figure status because she depicted her as vulnerable is a non sequitur: the applicant's journalistic obligation was to report accurately on the hostile environment surrounding Ms Kandić, which was itself a matter of intense public concern given that between 40% and 64% of the Serbian population viewed the ICTY as a security threat and Ms Kandić's advocacy for cooperation was central to that debate. That the applicant faithfully conveyed the severity of public hostility towards Ms Kandić — including that she had been \"called a witch and a prostitute\" — does not transform a factual report on public sentiment into an endorsement of that sentiment; the domestic courts conflated the act of reporting on public hostility with participation in it."
+    },
+    "category" : "TRUTH_AND_VERIFICATION",
+    "strength" : 0.68,
+    "rationale" : "Persuasive non-sequitur rebuttal; reporting on hostility is not endorsing it. Contextual data on ICTY attitudes supports public-interest framing.",
+    "duplicateOf" : null,
+    "factor" : "fact_or_opinion",
+    "secondFactor" : "target_status",
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D7",
+      "side" : "government",
+      "text" : "The applicant's argument (P6) that the margin of appreciation is narrow in cases of public interest presupposes that the expression at issue was genuinely a contribution to public debate; however, the domestic courts found that the specific phrase — \"although she has been called a witch and a prostitute\" — was not a factual report on public attitudes but a gratuitous personal insult, and the narrow margin of appreciation does not eliminate the State's obligation to protect the reputation of others under Article 10 § 2, particularly where the expression in question served no discernible informational function beyond demeaning the individual concerned."
+    },
+    "category" : "CONTENT_AND_FORM",
+    "strength" : 0.62,
+    "rationale" : "Effectively reframes the debate: if the phrase was gratuitous, public-interest arguments lose force. Strong rebuttal to P6.",
+    "duplicateOf" : null,
+    "factor" : "tone_and_form",
+    "secondFactor" : "public_interest",
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D8",
+      "side" : "government",
+      "text" : "The applicant (P7) characterises the domestic courts' approach as \"internally contradictory\" for finding criminal intent while imposing only a judicial warning, but this reasoning misrepresents the courts' method: the courts applied the General Criminal Code's provisions on criminal liability and sentencing as separate inquiries, and the imposition of the most lenient available sanction (a judicial warning) in the circumstances — including the applicant's clean record — demonstrates precisely the restraint and proportionality that Article 10 requires, rather than undermining the legitimacy of the finding."
+    },
+    "category" : "SEVERITY_OF_SANCTION",
+    "strength" : 0.48,
+    "rationale" : "Accurately explains standard criminal-law methodology separating liability from sentencing; logically sound but does not address the chilling-effect concern.",
+    "duplicateOf" : null,
+    "factor" : "sanction",
+    "secondFactor" : "domestic_reasoning",
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D9",
+      "side" : "government",
+      "text" : "The applicant (P8) insists that reporting on public hostility cannot be conflated with endorsing it, yet the domestic court's finding was not that the applicant merely reported a fact; it was that by placing the phrase \"although she has been called a witch and a prostitute\" without quotation marks within her own narrative voice, she adopted it as her own concessive commentary — and the distinction between reporting that a characterization exists and endorsing it is one that the domestic court was entitled to draw based on the specific grammatical structure of the sentence, which the applicant chose to construct."
+    },
+    "category" : "CONTENT_AND_FORM",
+    "strength" : 0.65,
+    "rationale" : "Grammatical analysis of 'although' is precise and specific; domestic court's endorsement finding is not unreasonable. Strong textual rebuttal.",
+    "duplicateOf" : null,
+    "factor" : "tone_and_form",
+    "secondFactor" : "fact_or_opinion",
+    "concession" : false
+  } ],
+  "pruned" : { },
+  "violationStrength" : 0.5854251233162647,
+  "noViolationStrength" : 0.5203376783119451,
+  "strengths" : {
+    "V" : 0.5854251233162647,
+    "NV" : 0.5203376783119451,
+    "P1" : 0.6932391480337714,
+    "P2" : 0.5043698012160001,
+    "P3" : 0.2238338172928,
+    "D1" : 0.2994863872,
+    "D2" : 0.15458640483686403,
+    "D3" : 0.375168,
+    "P4" : 0.48364416,
+    "P5" : 0.42427000000000004,
+    "D4" : 0.2286,
+    "D5" : 0.328272,
+    "D6" : 0.348672,
+    "P6" : 0.2736,
+    "P7" : 0.2184,
+    "P8" : 0.238,
+    "D7" : 0.62,
+    "D8" : 0.48,
+    "D9" : 0.65
+  },
+  "predicted" : "violation",
+  "actual" : null,
+  "semantics" : "DF-QuAD",
+  "alternatives" : {
+    "df-quad" : {
+      "name" : "DF-QuAD",
+      "violationStrength" : 0.5854251233162647,
+      "noViolationStrength" : 0.5203376783119451,
+      "leading" : "violation"
+    },
+    "quad" : {
+      "name" : "QuAD",
+      "violationStrength" : 0.5427125616581323,
+      "noViolationStrength" : 0.5101688391559727,
+      "leading" : "violation"
+    },
+    "euler" : {
+      "name" : "Euler-based",
+      "violationStrength" : 0.8612271326020086,
+      "noViolationStrength" : 0.436131037456568,
+      "leading" : "violation"
+    }
+  },
+  "comparison" : {
+    "actual" : null,
+    "simulated" : {
+      "predicted" : "violation",
+      "violationStrength" : 0.5854251233162647,
+      "noViolationStrength" : 0.5203376783119451,
+      "margin" : 0.06508744500431962,
+      "arguments" : {
+        "applicant" : 8,
+        "government" : 9
+      },
+      "attacks" : 25,
+      "supports" : 11,
+      "maxDepth" : 1,
+      "multiTarget" : 17,
+      "baseScoreByCategory" : {
+        "applicant" : {
+          "other" : 1.14,
+          "public_interest" : 1.54,
+          "severity_of_sanction" : 0.55,
+          "status_of_person" : 0.55,
+          "truth_and_verification" : 1.4
+        },
+        "government" : {
+          "content_and_form" : 1.79,
+          "other" : 0.42,
+          "severity_of_sanction" : 1.44,
+          "status_of_person" : 0.3,
+          "truth_and_verification" : 0.58
+        }
+      }
+    },
+    "recorded" : {
+      "predicted" : "violation",
+      "violationStrength" : 0.905929051,
+      "noViolationStrength" : 0.74725,
+      "margin" : 0.15867905100000002,
+      "arguments" : {
+        "applicant" : 5,
+        "government" : 5
+      },
+      "attacks" : 6,
+      "supports" : 5,
+      "maxDepth" : 3,
+      "multiTarget" : 1,
+      "baseScoreByCategory" : {
+        "applicant" : {
+          "lawfulness_and_aim" : 0.1,
+          "other" : 0.2,
+          "public_interest" : 0.7,
+          "severity_of_sanction" : 0.72,
+          "truth_and_verification" : 0.55
+        },
+        "government" : {
+          "content_and_form" : 1.6,
+          "lawfulness_and_aim" : 0.05,
+          "severity_of_sanction" : 0.4
+        }
+      }
+    },
+    "simulatedMatchesActual" : false,
+    "simulatedMatchesRecorded" : true,
+    "leaderChangedInRounds" : [ ],
+    "settledFromRound" : 1
+  },
+  "graph" : {
+    "caseId" : "001-172458",
+    "title" : "Milisavljević v. Serbia",
+    "decisions" : [ {
+      "id" : "V",
+      "text" : "There has been a violation of Article 10 of the Convention.",
+      "outcome" : "violation",
+      "strength" : 0.5854251233162647
+    }, {
+      "id" : "NV",
+      "text" : "There has been no violation of Article 10 of the Convention.",
+      "outcome" : "no_violation",
+      "strength" : 0.5203376783119451
+    } ],
+    "actualOutcome" : null,
+    "predictedOutcome" : "violation",
+    "violationStrength" : 0.5854251233162647,
+    "noViolationStrength" : 0.5203376783119451,
+    "arguments" : [ {
+      "id" : "P1",
+      "side" : "applicant",
+      "text" : "The article's core message concerned a matter of profound public interest: the role of a human rights activist investigating war crimes allegedly committed by Serbian forces, the contentious issue of Serbia's cooperation with the ICTY at a time when a majority of the Serbian population viewed that court as a security threat, and the hostile public atmosphere directed at Ms Kandić. Article 10 protects not only inoffensive ideas but expressions that provoke or shock, particularly on questions of public concern, and the domestic courts failed to recognise the overriding public-interest dimension of the article.",
+      "category" : "public_interest",
+      "strength" : 0.82,
+      "baseScore" : 0.82,
+      "finalStrength" : 0.6932391480337714,
+      "edges" : [ {
+        "from" : "P1",
+        "to" : "V",
+        "relation" : "support"
+      }, {
+        "from" : "P1",
+        "to" : "NV",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "Article addresses ICTY cooperation, war-crime investigations, and hostile climate — core public-interest debate under Article 10.",
+      "factor" : "public_interest",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "P2",
+      "side" : "applicant",
+      "text" : "The applicant wrote as a journalist for a major daily newspaper and expressly relied on published sources: she put citations within quotation marks and paraphrased material from other magazines, including the phrase that Ms Kandić had been called \"a witch and a prostitute.\" She acted in good faith, providing details of her sources, and the domestic courts convicted her solely for the failure to use quotation marks around a phrase that was indeed previously published — imposing criminal liability for a typographic choice rather than assessing whether the article as a whole had a sufficient factual basis.",
+      "category" : "truth_and_verification",
+      "strength" : 0.72,
+      "baseScore" : 0.72,
+      "finalStrength" : 0.5043698012160001,
+      "edges" : [ {
+        "from" : "P2",
+        "to" : "V",
+        "relation" : "support"
+      }, {
+        "from" : "P2",
+        "to" : "NV",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "Applicant acted as responsible journalist citing published sources; conviction for typographic omission is disproportionate.",
+      "factor" : "good_faith",
+      "secondFactor" : "fact_or_opinion",
+      "concession" : false
+    }, {
+      "id" : "P3",
+      "side" : "applicant",
+      "text" : "The sanction imposed, while formally lenient (a judicial warning), carried severe practical consequences: it resulted in a criminal conviction that the applicant asserts led to her discharge from Politika, and it created a powerful deterrent effect on investigative journalism. Any journalist reporting on controversial human-rights figures or ICTY-related matters would face criminal exposure for paraphrasing well-known public criticisms, producing a pronounced chilling effect on press freedom in Serbia.",
+      "category" : "severity_of_sanction",
+      "strength" : 0.55,
+      "baseScore" : 0.55,
+      "finalStrength" : 0.2238338172928,
+      "edges" : [ {
+        "from" : "P3",
+        "to" : "V",
+        "relation" : "support"
+      }, {
+        "from" : "P3",
+        "to" : "NV",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "Chilling effect on press freedom is significant, but discharge claim is unverified and sanction was formally minimal.",
+      "factor" : "sanction",
+      "secondFactor" : "reach_and_impact",
+      "concession" : false
+    }, {
+      "id" : "D1",
+      "side" : "government",
+      "text" : "The applicant was convicted for a single specific phrase — \"although she has been called a witch and a prostitute\" — which constituted an insult to Ms Kandić's personal honour regardless of the article's broader public-interest context. The fact that the sentiment existed in public discourse does not exempt the applicant from criminal liability for repeating it in her own name without quotation marks; the domestic court found she thereby endorsed the statement, and Article 10 does not confer a right to publish defamatory characterisations merely because they circulate publicly.",
+      "category" : "truth_and_verification",
+      "strength" : 0.58,
+      "baseScore" : 0.58,
+      "finalStrength" : 0.2994863872,
+      "edges" : [ {
+        "from" : "D1",
+        "to" : "V",
+        "relation" : "attack"
+      }, {
+        "from" : "D1",
+        "to" : "P2",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "Domestic court found applicant endorsed the phrase by omitting quotation marks; public circulation does not immunise endorsement.",
+      "factor" : "fact_or_opinion",
+      "secondFactor" : "tone_and_form",
+      "concession" : false
+    }, {
+      "id" : "D2",
+      "side" : "government",
+      "text" : "Even where an article addresses a matter of public interest, the manner and form of the expression matter: the specific phrase at issue was not a factual report about Ms Kandić's activities or a balanced description of public opinion — it was a gratuitous characterisation that served no informational purpose beyond demeaning her personally. The domestic courts were entitled to find that this particular phrase went beyond acceptable journalistic commentary on a matter of public concern and constituted an unnecessary personal attack, which falls outside the core protection afforded by Article 10.",
+      "category" : "content_and_form",
+      "strength" : 0.52,
+      "baseScore" : 0.52,
+      "finalStrength" : 0.15458640483686403,
+      "edges" : [ {
+        "from" : "D2",
+        "to" : "V",
+        "relation" : "attack"
+      }, {
+        "from" : "D2",
+        "to" : "P1",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "The specific phrase was gratuitous personal demeaning, not informational; form matters even in public-interest context.",
+      "factor" : "tone_and_form",
+      "secondFactor" : "public_interest",
+      "concession" : false
+    }, {
+      "id" : "D3",
+      "side" : "government",
+      "text" : "The sanction imposed was extremely light by any standard: a judicial warning is the most lenient form of criminal sanction available under Serbian law, carrying no prison sentence, no fine, and no lasting professional disability by operation of law. The applicant's assertion that she was discharged from Politika as a consequence of the conviction is her own unverified claim; in any event, the proportionality assessment under Article 10 must focus on the interference as imposed by the State, and a judicial warning imposed by a court after a full adversarial procedure represents a minimal intrusion that a democratic society may legitimately accept as a safeguard against gratuitous personal defamation.",
+      "category" : "severity_of_sanction",
+      "strength" : 0.48,
+      "baseScore" : 0.48,
+      "finalStrength" : 0.375168,
+      "edges" : [ {
+        "from" : "D3",
+        "to" : "V",
+        "relation" : "attack"
+      }, {
+        "from" : "D3",
+        "to" : "P3",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "Judicial warning is the most lenient criminal sanction; discharge claim unverified; proportionality focuses on State-imposed interference.",
+      "factor" : "sanction",
+      "secondFactor" : "necessity_overall",
+      "concession" : false
+    }, {
+      "id" : "P4",
+      "side" : "applicant",
+      "text" : "The domestic courts' reasoning on P2 was fundamentally flawed: they inferred the applicant's personal endorsement of the phrase \"a witch and a prostitute\" solely from the typographic absence of quotation marks, without examining whether the article as a whole — which contextualised these allegations within the hostile public discourse surrounding Ms Kandić — conveyed to a reasonable reader that the applicant was merely reporting on public perceptions rather than adopting them. The article explicitly situated such characterisations within what others said about Ms Kandić (\"Most of all they blame her…\", \"she has been called…\"), and a reasonable reader would understand the entire passage as descriptive of public attitudes, not as the journalist's own assertion.",
+      "category" : "other",
+      "strength" : 0.72,
+      "baseScore" : 0.72,
+      "finalStrength" : 0.48364416,
+      "edges" : [ {
+        "from" : "P4",
+        "to" : "V",
+        "relation" : "support"
+      }, {
+        "from" : "P4",
+        "to" : "D1",
+        "relation" : "attack"
+      }, {
+        "from" : "P4",
+        "to" : "D2",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "Strong textual analysis: passive construction 'has been called' and surrounding context support descriptive reading; domestic court's formalist reasoning was flawed.",
+      "factor" : "domestic_reasoning",
+      "secondFactor" : "fact_or_opinion",
+      "concession" : false
+    }, {
+      "id" : "P5",
+      "side" : "applicant",
+      "text" : "Ms Kandić, as a prominent public figure who actively courted public attention through her human-rights advocacy, international awards, and media appearances, set a higher threshold for criticism than a private individual could claim; public figures must tolerate a greater degree of commentary on their actions and the controversies they generate, and characterisations circulating in public discourse about her are part of that tolerated scrutiny rather than grounds for criminal sanction.",
+      "category" : "status_of_person",
+      "strength" : 0.55,
+      "baseScore" : 0.55,
+      "finalStrength" : 0.42427000000000004,
+      "edges" : [ {
+        "from" : "P5",
+        "to" : "V",
+        "relation" : "support"
+      }, {
+        "from" : "P5",
+        "to" : "D2",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "Kandić was a prominent public figure who courted attention; established case-law requires greater tolerance, but the specific words remain extreme.",
+      "factor" : "target_status",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "D4",
+      "side" : "government",
+      "text" : "The applicant's reliance on the \"public figure\" threshold actually cuts against her position: she herself depicted Ms Kandić as a target of intense public hostility, stating she had been \"called a witch and a prostitute\" and was \"permanently under threat\" including a bomb threat. By framing Ms Kandić as a vulnerable figure deserving protection rather than merely a public figure who must endure scrutiny, the applicant cannot now invoke Ms Kandić's public status as a licence to repeat the very characterisations that contributed to her intimidation.",
+      "category" : "status_of_person",
+      "strength" : 0.3,
+      "baseScore" : 0.3,
+      "finalStrength" : 0.2286,
+      "edges" : [ {
+        "from" : "D4",
+        "to" : "P5",
+        "relation" : "attack"
+      }, {
+        "from" : "D4",
+        "to" : "V",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "Clever rhetorical reversal but legally weak: public-figure status is an objective standard; applicant's sympathetic framing does not negate it.",
+      "factor" : "target_status",
+      "secondFactor" : "tone_and_form",
+      "concession" : false
+    }, {
+      "id" : "D5",
+      "side" : "government",
+      "text" : "The applicant argues that a reasonable reader would understand the phrase \"she has been called a witch and a prostitute\" as descriptive of public attitudes rather than her own assertion, yet the word \"although\" at the beginning of that sentence grammatically subordinates it to the applicant's own narrative voice — it reads as the applicant's concessive commentary, not as a neutral report of what others said. A reasonable reader encountering \"Although she has been called a witch and a prostitute…\" interprets the clause as the journalist acknowledging a characterization she considers relevant to her argument, not as detached reporting; the domestic court's finding of endorsement was therefore not unreasonable.",
+      "category" : "other",
+      "strength" : 0.42,
+      "baseScore" : 0.42,
+      "finalStrength" : 0.328272,
+      "edges" : [ {
+        "from" : "D5",
+        "to" : "P4",
+        "relation" : "attack"
+      }, {
+        "from" : "D5",
+        "to" : "V",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "Grammatical point about 'although' is plausible but overstated; passive voice and surrounding context still support descriptive reading.",
+      "factor" : "domestic_reasoning",
+      "secondFactor" : "fact_or_opinion",
+      "concession" : false
+    }, {
+      "id" : "D6",
+      "side" : "government",
+      "text" : "The applicant emphasises the severity of the consequences (loss of employment, chilling effect), but Article 10 does not guarantee journalists immunity from all consequences of criminal findings: the conviction itself, however light the formal sanction, necessarily creates a deterrent effect, yet that effect is precisely what the protective function of Article 10 paragraph 2 is meant to permit when necessary to protect the reputation of others. The domestic courts balanced these competing interests and imposed the most minimal sanction available — a judicial warning — which demonstrates that they were conscious of the need for restraint and calibrated the interference to the least intrusive means.",
+      "category" : "severity_of_sanction",
+      "strength" : 0.48,
+      "baseScore" : 0.48,
+      "finalStrength" : 0.348672,
+      "edges" : [ {
+        "from" : "D6",
+        "to" : "P3",
+        "relation" : "attack"
+      }, {
+        "from" : "D6",
+        "to" : "NV",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "Deterrent effect of any criminal conviction is well-established in Article 10 case-law; judicial warning still constitutes interference with chilling effect.",
+      "factor" : "sanction",
+      "secondFactor" : "necessity_overall",
+      "concession" : false
+    }, {
+      "id" : "P6",
+      "side" : "applicant",
+      "text" : "The Government's reliance on the \"protective function\" of Article 10 § 2 to justify any deterrent effect on journalists (D6) fundamentally misapprehends the Court's case-law: where the expression concerns a matter of profound public interest, the margin of appreciation is narrow and the protective function of Article 10 § 2 cannot be invoked to justify criminal liability for merely reporting on publicly circulating opinions, however unpleasant those opinions may be to their subject. To hold otherwise would allow any public figure to obtain criminal sanctions for characterisations that are already part of public discourse, effectively granting a right to be shielded from the very debate she has chosen to lead.",
+      "category" : "public_interest",
+      "strength" : 0.72,
+      "baseScore" : 0.72,
+      "finalStrength" : 0.2736,
+      "edges" : [ {
+        "from" : "P6",
+        "to" : "D6",
+        "relation" : "attack"
+      }, {
+        "from" : "P6",
+        "to" : "NV",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "Correctly invokes narrow margin for public-interest debate; strong but contestable on whether the specific phrase served that debate.",
+      "factor" : "public_interest",
+      "secondFactor" : "necessity_overall",
+      "concession" : false
+    }, {
+      "id" : "P7",
+      "side" : "applicant",
+      "text" : "The domestic courts' reasoning was not merely debatable but demonstrably arbitrary: they convicted the applicant of insult for a phrase she had accurately sourced to other published articles, yet they simultaneously acknowledged that no aggravating circumstances existed and imposed only a judicial warning. This internally contradictory approach — finding a criminal intent to insult while simultaneously finding that the offence warranted the most lenient sanction possible — reveals that the courts were not genuinely convinced of the gravity of the offence, and the conviction nonetheless carried the stigmatising label of a criminal record that the Government now dismisses as \"minimal\" without engaging with its practical consequences for a journalist's professional credibility.",
+      "category" : "other",
+      "strength" : 0.42,
+      "baseScore" : 0.42,
+      "finalStrength" : 0.2184,
+      "edges" : [ {
+        "from" : "P7",
+        "to" : "D3",
+        "relation" : "attack"
+      }, {
+        "from" : "P7",
+        "to" : "D5",
+        "relation" : "attack"
+      }, {
+        "from" : "P7",
+        "to" : "V",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "The lenient sanction does not prove arbitrariness; courts routinely distinguish guilt from sentencing. Criminal-record point is real but secondary.",
+      "factor" : "domestic_reasoning",
+      "secondFactor" : "sanction",
+      "concession" : false
+    }, {
+      "id" : "P8",
+      "side" : "applicant",
+      "text" : "The Government's argument (D4) that the applicant cannot invoke Ms Kandić's public-figure status because she depicted her as vulnerable is a non sequitur: the applicant's journalistic obligation was to report accurately on the hostile environment surrounding Ms Kandić, which was itself a matter of intense public concern given that between 40% and 64% of the Serbian population viewed the ICTY as a security threat and Ms Kandić's advocacy for cooperation was central to that debate. That the applicant faithfully conveyed the severity of public hostility towards Ms Kandić — including that she had been \"called a witch and a prostitute\" — does not transform a factual report on public sentiment into an endorsement of that sentiment; the domestic courts conflated the act of reporting on public hostility with participation in it.",
+      "category" : "truth_and_verification",
+      "strength" : 0.68,
+      "baseScore" : 0.68,
+      "finalStrength" : 0.238,
+      "edges" : [ {
+        "from" : "P8",
+        "to" : "D4",
+        "relation" : "attack"
+      }, {
+        "from" : "P8",
+        "to" : "V",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "Persuasive non-sequitur rebuttal; reporting on hostility is not endorsing it. Contextual data on ICTY attitudes supports public-interest framing.",
+      "factor" : "fact_or_opinion",
+      "secondFactor" : "target_status",
+      "concession" : false
+    }, {
+      "id" : "D7",
+      "side" : "government",
+      "text" : "The applicant's argument (P6) that the margin of appreciation is narrow in cases of public interest presupposes that the expression at issue was genuinely a contribution to public debate; however, the domestic courts found that the specific phrase — \"although she has been called a witch and a prostitute\" — was not a factual report on public attitudes but a gratuitous personal insult, and the narrow margin of appreciation does not eliminate the State's obligation to protect the reputation of others under Article 10 § 2, particularly where the expression in question served no discernible informational function beyond demeaning the individual concerned.",
+      "category" : "content_and_form",
+      "strength" : 0.62,
+      "baseScore" : 0.62,
+      "finalStrength" : 0.62,
+      "edges" : [ {
+        "from" : "D7",
+        "to" : "P6",
+        "relation" : "attack"
+      }, {
+        "from" : "D7",
+        "to" : "NV",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "Effectively reframes the debate: if the phrase was gratuitous, public-interest arguments lose force. Strong rebuttal to P6.",
+      "factor" : "tone_and_form",
+      "secondFactor" : "public_interest",
+      "concession" : false
+    }, {
+      "id" : "D8",
+      "side" : "government",
+      "text" : "The applicant (P7) characterises the domestic courts' approach as \"internally contradictory\" for finding criminal intent while imposing only a judicial warning, but this reasoning misrepresents the courts' method: the courts applied the General Criminal Code's provisions on criminal liability and sentencing as separate inquiries, and the imposition of the most lenient available sanction (a judicial warning) in the circumstances — including the applicant's clean record — demonstrates precisely the restraint and proportionality that Article 10 requires, rather than undermining the legitimacy of the finding.",
+      "category" : "severity_of_sanction",
+      "strength" : 0.48,
+      "baseScore" : 0.48,
+      "finalStrength" : 0.48,
+      "edges" : [ {
+        "from" : "D8",
+        "to" : "P7",
+        "relation" : "attack"
+      }, {
+        "from" : "D8",
+        "to" : "NV",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "Accurately explains standard criminal-law methodology separating liability from sentencing; logically sound but does not address the chilling-effect concern.",
+      "factor" : "sanction",
+      "secondFactor" : "domestic_reasoning",
+      "concession" : false
+    }, {
+      "id" : "D9",
+      "side" : "government",
+      "text" : "The applicant (P8) insists that reporting on public hostility cannot be conflated with endorsing it, yet the domestic court's finding was not that the applicant merely reported a fact; it was that by placing the phrase \"although she has been called a witch and a prostitute\" without quotation marks within her own narrative voice, she adopted it as her own concessive commentary — and the distinction between reporting that a characterization exists and endorsing it is one that the domestic court was entitled to draw based on the specific grammatical structure of the sentence, which the applicant chose to construct.",
+      "category" : "content_and_form",
+      "strength" : 0.65,
+      "baseScore" : 0.65,
+      "finalStrength" : 0.65,
+      "edges" : [ {
+        "from" : "D9",
+        "to" : "P8",
+        "relation" : "attack"
+      }, {
+        "from" : "D9",
+        "to" : "NV",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "Grammatical analysis of 'although' is precise and specific; domestic court's endorsement finding is not unreasonable. Strong textual rebuttal.",
+      "factor" : "tone_and_form",
+      "secondFactor" : "fact_or_opinion",
+      "concession" : false
+    } ],
+    "pruned" : [ ]
+  }
+}

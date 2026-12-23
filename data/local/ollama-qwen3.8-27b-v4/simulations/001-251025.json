@@ -1,0 +1,1368 @@
+{
+  "caseId" : "001-251025",
+  "title" : "Kunstelj v. Slovenia",
+  "rounds" : 3,
+  "maxArguments" : 3,
+  "events" : [ {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P1",
+    "text" : "The imposition of an unconditional prison sentence for speech that does not incite violence or hatred, but merely expresses offensive value judgments, is a disproportionate interference with freedom of expression that creates a chilling effect on public debate, contrary to the principle that prison is an ultima ratio sanction in such cases.",
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "V",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P2",
+    "text" : "The domestic courts erred in characterizing the applicant's blog as a medium of public reporting and the victims as non-public figures, thereby failing to apply the higher level of protection afforded to speech contributing to a debate of general interest, which is central to assessing the necessity of the interference.",
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "NV",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P3",
+    "text" : "The applicant's statements, while offensive, were largely value judgments regarding the professional conduct and personal lives of the victims, and the domestic courts failed to adequately distinguish between fact and value judgment or require a sufficient factual basis for the more serious criminal sanctions imposed.",
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "V",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D1",
+    "text" : "The interference was prescribed by law, as the applicant was convicted under clearly defined provisions of the Criminal Code for insult and slander, which are foreseeable and accessible to the individual, satisfying the requirement of legal certainty.",
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "NV",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D2",
+    "text" : "The interference pursued the legitimate aim of protecting the reputation and rights of others, as the applicant’s statements were not merely offensive value judgments but included specific, untruthful factual allegations, such as claiming the victims engaged in sexual harassment, animal abuse, and forced sexual encounters, which lack any basis in fact.",
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "NV",
+      "relation" : "support"
+    }, {
+      "from" : "D2",
+      "to" : "P3",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D3",
+    "text" : "The sanction was necessary in a democratic society because the applicant engaged in a prolonged, persistent, and unprovoked campaign of severe abuse over two years, continued his offensive conduct even after court orders and the initiation of criminal proceedings, and threatened the victims with physical violence, demonstrating that milder sanctions were ineffective and that the prison sentence was a proportionate measure of last resort.",
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "NV",
+      "relation" : "support"
+    }, {
+      "from" : "D3",
+      "to" : "P1",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "P1",
+    "category" : "severity_of_sanction",
+    "strength" : 0.65,
+    "baseScore" : 0.65,
+    "rationale" : "Prison for insult is generally disproportionate under ECtHR case law, but the extreme severity and persistence here make it contestable.",
+    "strengths" : {
+      "V" : 0.825,
+      "NV" : 0.5,
+      "P1" : 0.65
+    },
+    "violationStrength" : 0.825,
+    "noViolationStrength" : 0.5,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "P2",
+    "category" : "other",
+    "strength" : 0.15,
+    "baseScore" : 0.15,
+    "rationale" : "The applicant was a private individual, not a journalist, and the content was personal abuse, not public debate.",
+    "strengths" : {
+      "V" : 0.825,
+      "NV" : 0.425,
+      "P1" : 0.65,
+      "P2" : 0.15
+    },
+    "violationStrength" : 0.825,
+    "noViolationStrength" : 0.425,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "P3",
+    "category" : "truth_and_verification",
+    "strength" : 0.2,
+    "baseScore" : 0.2,
+    "rationale" : "The statements included specific, untruthful factual allegations (sexual assault, abuse) which are not protected value judgments.",
+    "strengths" : {
+      "V" : 0.8600000000000001,
+      "NV" : 0.425,
+      "P1" : 0.65,
+      "P2" : 0.15,
+      "P3" : 0.2
+    },
+    "violationStrength" : 0.8600000000000001,
+    "noViolationStrength" : 0.425,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "D1",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "rationale" : "The legal basis is clear and undisputed; this is a threshold requirement, not the core of the proportionality debate.",
+    "strengths" : {
+      "V" : 0.8600000000000001,
+      "NV" : 0.575,
+      "P1" : 0.65,
+      "P2" : 0.15,
+      "P3" : 0.2,
+      "D1" : 0.3
+    },
+    "violationStrength" : 0.8600000000000001,
+    "noViolationStrength" : 0.575,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "D2",
+    "category" : "truth_and_verification",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "rationale" : "The presence of specific, untruthful factual allegations (sexual harassment, abuse) significantly weakens the applicant's claim of protected speech.",
+    "strengths" : {
+      "V" : 0.83025,
+      "NV" : 0.8724999999999999,
+      "P1" : 0.65,
+      "P2" : 0.15,
+      "P3" : 0.03,
+      "D1" : 0.3,
+      "D2" : 0.85
+    },
+    "violationStrength" : 0.83025,
+    "noViolationStrength" : 0.8724999999999999,
+    "leading" : "no_violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "D3",
+    "category" : "prior_conduct",
+    "strength" : 0.9,
+    "baseScore" : 0.9,
+    "rationale" : "The persistence, refusal to comply with injunctions, and threat of violence justify a severe sanction as a last resort.",
+    "strengths" : {
+      "V" : 0.5465249999999999,
+      "NV" : 0.9197500000000001,
+      "P1" : 0.06499999999999995,
+      "P2" : 0.15,
+      "P3" : 0.03,
+      "D1" : 0.3,
+      "D2" : 0.85,
+      "D3" : 0.9
+    },
+    "violationStrength" : 0.5465249999999999,
+    "noViolationStrength" : 0.9197500000000001,
+    "leading" : "no_violation"
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P4",
+    "text" : "The domestic courts' reasoning that a prison sentence was necessary because the applicant refused to pay previous civil fines is legally erroneous, as the inability or refusal to pay a monetary penalty does not justify imposing the most severe criminal sanction available, thereby conflating civil enforcement mechanisms with criminal proportionality.",
+    "edges" : [ {
+      "from" : "P4",
+      "to" : "D3",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P5",
+    "text" : "The applicant's speech, although directed at individuals, concerned the professional conduct of journalists in a public sphere, as evidenced by the victims' own testimony that the posts appeared credible to the public and were disseminated by other media, which engages the core of Article 10 protection for debate on matters of public interest.",
+    "edges" : [ {
+      "from" : "P5",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "P5",
+      "to" : "D2",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P6",
+    "text" : "The severity of the unconditional six-month prison sentence is disproportionate to the gravity of the offense, as the applicant expressed remorse and offered to remove the content, and the domestic courts failed to demonstrate that no less intrusive measure could achieve the legitimate aim, violating the principle of proportionality in the application of criminal sanctions for expression.",
+    "edges" : [ {
+      "from" : "P6",
+      "to" : "V",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "link",
+    "round" : 2,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D2",
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "P2",
+      "relation" : "attack"
+    } ],
+    "strengths" : {
+      "V" : 0.5465249999999999,
+      "NV" : 0.9835,
+      "P1" : 0.06499999999999995,
+      "P2" : 0.022499999999999992,
+      "P3" : 0.03,
+      "D1" : 0.3,
+      "D2" : 0.85,
+      "D3" : 0.9
+    },
+    "violationStrength" : 0.5465249999999999,
+    "noViolationStrength" : 0.9835,
+    "leading" : "no_violation"
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "P4",
+    "category" : "other",
+    "strength" : 0.2,
+    "baseScore" : 0.2,
+    "rationale" : "The Supreme Court explicitly rejected this reasoning, stating the refusal to pay was not the sole basis for the prison sentence.",
+    "strengths" : {
+      "V" : 0.60327,
+      "NV" : 0.97405,
+      "P1" : 0.18200000000000005,
+      "P2" : 0.022499999999999992,
+      "P3" : 0.03,
+      "D1" : 0.3,
+      "D2" : 0.85,
+      "D3" : 0.72,
+      "P4" : 0.2
+    },
+    "violationStrength" : 0.60327,
+    "noViolationStrength" : 0.97405,
+    "leading" : "no_violation"
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "P5",
+    "category" : "public_interest",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "rationale" : "The domestic courts correctly found the speech targeted private individuals' intimate lives, not public debate, despite the victims being journalists.",
+    "strengths" : {
+      "V" : 0.7368903,
+      "NV" : 0.9299350000000001,
+      "P1" : 0.18200000000000005,
+      "P2" : 0.06075,
+      "P3" : 0.08100000000000002,
+      "D1" : 0.3,
+      "D2" : 0.595,
+      "D3" : 0.72,
+      "P4" : 0.2,
+      "P5" : 0.3
+    },
+    "violationStrength" : 0.7368903,
+    "noViolationStrength" : 0.9299350000000001,
+    "leading" : "no_violation"
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "P6",
+    "category" : "severity_of_sanction",
+    "strength" : 0.25,
+    "baseScore" : 0.25,
+    "rationale" : "The applicant's continued harassment and threats during proceedings contradict the claim of remorse and negate the argument for a lighter sanction.",
+    "strengths" : {
+      "V" : 0.802667725,
+      "NV" : 0.9299350000000001,
+      "P1" : 0.18200000000000005,
+      "P2" : 0.06075,
+      "P3" : 0.08100000000000002,
+      "D1" : 0.3,
+      "D2" : 0.595,
+      "D3" : 0.72,
+      "P4" : 0.2,
+      "P5" : 0.3,
+      "P6" : 0.25
+    },
+    "violationStrength" : 0.802667725,
+    "noViolationStrength" : 0.9299350000000001,
+    "leading" : "no_violation"
+  }, {
+    "type" : "link",
+    "round" : 3,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P1",
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "D1",
+      "relation" : "attack"
+    } ],
+    "strengths" : {
+      "V" : 0.802667725,
+      "NV" : 0.92683918,
+      "P1" : 0.18200000000000005,
+      "P2" : 0.06075,
+      "P3" : 0.08100000000000002,
+      "D1" : 0.24539999999999998,
+      "D2" : 0.595,
+      "D3" : 0.72,
+      "P4" : 0.2,
+      "P5" : 0.3,
+      "P6" : 0.25
+    },
+    "violationStrength" : 0.802667725,
+    "noViolationStrength" : 0.92683918,
+    "leading" : "no_violation"
+  }, {
+    "type" : "link",
+    "round" : 3,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P6",
+    "edges" : [ {
+      "from" : "P6",
+      "to" : "D3",
+      "relation" : "attack"
+    } ],
+    "strengths" : {
+      "V" : 0.8308925125,
+      "NV" : 0.8960644449999999,
+      "P1" : 0.299,
+      "P2" : 0.06075,
+      "P3" : 0.08100000000000002,
+      "D1" : 0.2103,
+      "D2" : 0.595,
+      "D3" : 0.54,
+      "P4" : 0.2,
+      "P5" : 0.3,
+      "P6" : 0.25
+    },
+    "violationStrength" : 0.8308925125,
+    "noViolationStrength" : 0.8960644449999999,
+    "leading" : "no_violation"
+  }, {
+    "type" : "link",
+    "round" : 3,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P2",
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "strengths" : {
+      "V" : 0.8411657923656249,
+      "NV" : 0.8960644449999999,
+      "P1" : 0.299,
+      "P2" : 0.06075,
+      "P3" : 0.08100000000000002,
+      "D1" : 0.2103,
+      "D2" : 0.595,
+      "D3" : 0.54,
+      "P4" : 0.2,
+      "P5" : 0.3,
+      "P6" : 0.25
+    },
+    "violationStrength" : 0.8411657923656249,
+    "noViolationStrength" : 0.8960644449999999,
+    "leading" : "no_violation"
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D4",
+    "text" : "The applicant's assertion of remorse is contradicted by the facts, as the domestic courts established that he failed to comply with his undertaking to remove the offensive content and continued to publish similar posts about the victims even after the criminal proceedings had been initiated, demonstrating a persistent refusal to cease the interference.",
+    "edges" : [ {
+      "from" : "D4",
+      "to" : "P6",
+      "relation" : "attack"
+    }, {
+      "from" : "D4",
+      "to" : "NV",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D5",
+    "text" : "The domestic courts correctly determined that the applicant's blog did not qualify as a media outlet and that his speech was not protected as political speech or as contributing to a public debate, as it consisted of untruthful allegations and inadmissible value judgments concerning the private and intimate lives of the victims, rather than a critique of their professional conduct.",
+    "edges" : [ {
+      "from" : "D5",
+      "to" : "P2",
+      "relation" : "attack"
+    }, {
+      "from" : "D5",
+      "to" : "P5",
+      "relation" : "attack"
+    }, {
+      "from" : "D5",
+      "to" : "NV",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D6",
+    "text" : "The Supreme Court correctly held that a fine was insufficient to prevent repeated and persistent defamation, especially given that the applicant had previously refused to pay civil fines and had already served a prison sentence for other offences without deterrence, making the prison sentence the only penalty capable of effectively protecting the victims' rights.",
+    "edges" : [ {
+      "from" : "D6",
+      "to" : "P4",
+      "relation" : "attack"
+    }, {
+      "from" : "D6",
+      "to" : "NV",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "D4",
+    "category" : "prior_conduct",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "rationale" : "Factual evidence of persistent conduct and failure to comply with undertakings strongly supports necessity of sanction.",
+    "strengths" : {
+      "V" : 0.7672446315841172,
+      "NV" : 0.9625391638918751,
+      "P1" : 0.19954999999999995,
+      "P2" : 0.06075,
+      "P3" : 0.08100000000000002,
+      "D1" : 0.24013500000000002,
+      "D2" : 0.595,
+      "D3" : 0.6930000000000001,
+      "P4" : 0.2,
+      "P5" : 0.3,
+      "P6" : 0.037500000000000006,
+      "D4" : 0.85
+    },
+    "violationStrength" : 0.7672446315841172,
+    "noViolationStrength" : 0.9625391638918751,
+    "leading" : "no_violation"
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "D5",
+    "category" : "public_interest",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "rationale" : "Correctly characterizes speech as private abuse rather than public debate, limiting Article 10 protection.",
+    "strengths" : {
+      "V" : 0.6545487031556261,
+      "NV" : 0.996281665156675,
+      "P1" : 0.19954999999999995,
+      "P2" : 0.006030000000000008,
+      "P3" : 0.040200000000000014,
+      "D1" : 0.24013500000000002,
+      "D2" : 0.7989999999999999,
+      "D3" : 0.6930000000000001,
+      "P4" : 0.2,
+      "P5" : 0.06,
+      "P6" : 0.037500000000000006,
+      "D4" : 0.85,
+      "D5" : 0.8
+    },
+    "violationStrength" : 0.6545487031556261,
+    "noViolationStrength" : 0.996281665156675,
+    "leading" : "no_violation"
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "D6",
+    "category" : "severity_of_sanction",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "rationale" : "Demonstrates ineffectiveness of milder sanctions due to applicant's history, supporting prison as ultima ratio.",
+    "strengths" : {
+      "V" : 0.618098455639335,
+      "NV" : 0.996886969370322,
+      "P1" : 0.115090625,
+      "P2" : 0.006030000000000008,
+      "P3" : 0.040200000000000014,
+      "D1" : 0.2654728125,
+      "D2" : 0.7989999999999999,
+      "D3" : 0.8229375,
+      "P4" : 0.04999999999999999,
+      "P5" : 0.06,
+      "P6" : 0.037500000000000006,
+      "D4" : 0.85,
+      "D5" : 0.8,
+      "D6" : 0.75
+    },
+    "violationStrength" : 0.618098455639335,
+    "noViolationStrength" : 0.996886969370322,
+    "leading" : "no_violation"
+  }, {
+    "type" : "verdict",
+    "violationStrength" : 0.618098455639335,
+    "noViolationStrength" : 0.996886969370322,
+    "strengths" : {
+      "V" : 0.618098455639335,
+      "NV" : 0.996886969370322,
+      "P1" : 0.115090625,
+      "P2" : 0.006030000000000008,
+      "P3" : 0.040200000000000014,
+      "D1" : 0.2654728125,
+      "D2" : 0.7989999999999999,
+      "D3" : 0.8229375,
+      "P4" : 0.04999999999999999,
+      "P5" : 0.06,
+      "P6" : 0.037500000000000006,
+      "D4" : 0.85,
+      "D5" : 0.8,
+      "D6" : 0.75
+    },
+    "predicted" : "no_violation",
+    "actual" : null,
+    "semantics" : "DF-QuAD",
+    "alternatives" : {
+      "df-quad" : {
+        "name" : "DF-QuAD",
+        "violationStrength" : 0.618098455639335,
+        "noViolationStrength" : 0.996886969370322,
+        "leading" : "no_violation"
+      },
+      "quad" : {
+        "name" : "QuAD",
+        "violationStrength" : 0.6180984556393349,
+        "noViolationStrength" : 0.748443484685161,
+        "leading" : "no_violation"
+      },
+      "euler" : {
+        "name" : "Euler-based",
+        "violationStrength" : 0.6934460533291955,
+        "noViolationStrength" : 0.9801516673913596,
+        "leading" : "no_violation"
+      }
+    }
+  } ],
+  "transcript" : [ {
+    "round" : 1,
+    "argumentId" : "P1",
+    "side" : "applicant",
+    "text" : "The imposition of an unconditional prison sentence for speech that does not incite violence or hatred, but merely expresses offensive value judgments, is a disproportionate interference with freedom of expression that creates a chilling effect on public debate, contrary to the principle that prison is an ultima ratio sanction in such cases.",
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "P2",
+    "side" : "applicant",
+    "text" : "The domestic courts erred in characterizing the applicant's blog as a medium of public reporting and the victims as non-public figures, thereby failing to apply the higher level of protection afforded to speech contributing to a debate of general interest, which is central to assessing the necessity of the interference.",
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "P3",
+    "side" : "applicant",
+    "text" : "The applicant's statements, while offensive, were largely value judgments regarding the professional conduct and personal lives of the victims, and the domestic courts failed to adequately distinguish between fact and value judgment or require a sufficient factual basis for the more serious criminal sanctions imposed.",
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "D1",
+    "side" : "government",
+    "text" : "The interference was prescribed by law, as the applicant was convicted under clearly defined provisions of the Criminal Code for insult and slander, which are foreseeable and accessible to the individual, satisfying the requirement of legal certainty.",
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "D2",
+    "side" : "government",
+    "text" : "The interference pursued the legitimate aim of protecting the reputation and rights of others, as the applicant’s statements were not merely offensive value judgments but included specific, untruthful factual allegations, such as claiming the victims engaged in sexual harassment, animal abuse, and forced sexual encounters, which lack any basis in fact.",
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "NV",
+      "relation" : "support"
+    }, {
+      "from" : "D2",
+      "to" : "P3",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "D3",
+    "side" : "government",
+    "text" : "The sanction was necessary in a democratic society because the applicant engaged in a prolonged, persistent, and unprovoked campaign of severe abuse over two years, continued his offensive conduct even after court orders and the initiation of criminal proceedings, and threatened the victims with physical violence, demonstrating that milder sanctions were ineffective and that the prison sentence was a proportionate measure of last resort.",
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "NV",
+      "relation" : "support"
+    }, {
+      "from" : "D3",
+      "to" : "P1",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "P4",
+    "side" : "applicant",
+    "text" : "The domestic courts' reasoning that a prison sentence was necessary because the applicant refused to pay previous civil fines is legally erroneous, as the inability or refusal to pay a monetary penalty does not justify imposing the most severe criminal sanction available, thereby conflating civil enforcement mechanisms with criminal proportionality.",
+    "edges" : [ {
+      "from" : "P4",
+      "to" : "D3",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "P5",
+    "side" : "applicant",
+    "text" : "The applicant's speech, although directed at individuals, concerned the professional conduct of journalists in a public sphere, as evidenced by the victims' own testimony that the posts appeared credible to the public and were disseminated by other media, which engages the core of Article 10 protection for debate on matters of public interest.",
+    "edges" : [ {
+      "from" : "P5",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "P5",
+      "to" : "D2",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "P6",
+    "side" : "applicant",
+    "text" : "The severity of the unconditional six-month prison sentence is disproportionate to the gravity of the offense, as the applicant expressed remorse and offered to remove the content, and the domestic courts failed to demonstrate that no less intrusive measure could achieve the legitimate aim, violating the principle of proportionality in the application of criminal sanctions for expression.",
+    "edges" : [ {
+      "from" : "P6",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "D2",
+    "side" : "government",
+    "text" : "The interference pursued the legitimate aim of protecting the reputation and rights of others, as the applicant’s statements were not merely offensive value judgments but included specific, untruthful factual allegations, such as claiming the victims engaged in sexual harassment, animal abuse, and forced sexual encounters, which lack any basis in fact.",
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "P2",
+      "relation" : "attack"
+    } ],
+    "reuse" : true,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "P1",
+    "side" : "applicant",
+    "text" : "The imposition of an unconditional prison sentence for speech that does not incite violence or hatred, but merely expresses offensive value judgments, is a disproportionate interference with freedom of expression that creates a chilling effect on public debate, contrary to the principle that prison is an ultima ratio sanction in such cases.",
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "D1",
+      "relation" : "attack"
+    } ],
+    "reuse" : true,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "P6",
+    "side" : "applicant",
+    "text" : "The severity of the unconditional six-month prison sentence is disproportionate to the gravity of the offense, as the applicant expressed remorse and offered to remove the content, and the domestic courts failed to demonstrate that no less intrusive measure could achieve the legitimate aim, violating the principle of proportionality in the application of criminal sanctions for expression.",
+    "edges" : [ {
+      "from" : "P6",
+      "to" : "D3",
+      "relation" : "attack"
+    } ],
+    "reuse" : true,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "P2",
+    "side" : "applicant",
+    "text" : "The domestic courts erred in characterizing the applicant's blog as a medium of public reporting and the victims as non-public figures, thereby failing to apply the higher level of protection afforded to speech contributing to a debate of general interest, which is central to assessing the necessity of the interference.",
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "reuse" : true,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "D4",
+    "side" : "government",
+    "text" : "The applicant's assertion of remorse is contradicted by the facts, as the domestic courts established that he failed to comply with his undertaking to remove the offensive content and continued to publish similar posts about the victims even after the criminal proceedings had been initiated, demonstrating a persistent refusal to cease the interference.",
+    "edges" : [ {
+      "from" : "D4",
+      "to" : "P6",
+      "relation" : "attack"
+    }, {
+      "from" : "D4",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "D5",
+    "side" : "government",
+    "text" : "The domestic courts correctly determined that the applicant's blog did not qualify as a media outlet and that his speech was not protected as political speech or as contributing to a public debate, as it consisted of untruthful allegations and inadmissible value judgments concerning the private and intimate lives of the victims, rather than a critique of their professional conduct.",
+    "edges" : [ {
+      "from" : "D5",
+      "to" : "P2",
+      "relation" : "attack"
+    }, {
+      "from" : "D5",
+      "to" : "P5",
+      "relation" : "attack"
+    }, {
+      "from" : "D5",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "D6",
+    "side" : "government",
+    "text" : "The Supreme Court correctly held that a fine was insufficient to prevent repeated and persistent defamation, especially given that the applicant had previously refused to pay civil fines and had already served a prison sentence for other offences without deterrence, making the prison sentence the only penalty capable of effectively protecting the victims' rights.",
+    "edges" : [ {
+      "from" : "D6",
+      "to" : "P4",
+      "relation" : "attack"
+    }, {
+      "from" : "D6",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  } ],
+  "timeline" : [ {
+    "round" : 1,
+    "arguments" : 6,
+    "violationStrength" : 0.5465249999999999,
+    "noViolationStrength" : 0.9197500000000001,
+    "leading" : "no_violation"
+  }, {
+    "round" : 2,
+    "arguments" : 9,
+    "violationStrength" : 0.802667725,
+    "noViolationStrength" : 0.9299350000000001,
+    "leading" : "no_violation"
+  }, {
+    "round" : 3,
+    "arguments" : 12,
+    "violationStrength" : 0.618098455639335,
+    "noViolationStrength" : 0.996886969370322,
+    "leading" : "no_violation"
+  } ],
+  "assessment" : [ {
+    "argument" : {
+      "id" : "P1",
+      "side" : "applicant",
+      "text" : "The imposition of an unconditional prison sentence for speech that does not incite violence or hatred, but merely expresses offensive value judgments, is a disproportionate interference with freedom of expression that creates a chilling effect on public debate, contrary to the principle that prison is an ultima ratio sanction in such cases."
+    },
+    "category" : "SEVERITY_OF_SANCTION",
+    "strength" : 0.65,
+    "rationale" : "Prison for insult is generally disproportionate under ECtHR case law, but the extreme severity and persistence here make it contestable.",
+    "duplicateOf" : null,
+    "factor" : "sanction",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P2",
+      "side" : "applicant",
+      "text" : "The domestic courts erred in characterizing the applicant's blog as a medium of public reporting and the victims as non-public figures, thereby failing to apply the higher level of protection afforded to speech contributing to a debate of general interest, which is central to assessing the necessity of the interference."
+    },
+    "category" : "OTHER",
+    "strength" : 0.15,
+    "rationale" : "The applicant was a private individual, not a journalist, and the content was personal abuse, not public debate.",
+    "duplicateOf" : null,
+    "factor" : "speaker_role",
+    "secondFactor" : "public_interest",
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P3",
+      "side" : "applicant",
+      "text" : "The applicant's statements, while offensive, were largely value judgments regarding the professional conduct and personal lives of the victims, and the domestic courts failed to adequately distinguish between fact and value judgment or require a sufficient factual basis for the more serious criminal sanctions imposed."
+    },
+    "category" : "TRUTH_AND_VERIFICATION",
+    "strength" : 0.2,
+    "rationale" : "The statements included specific, untruthful factual allegations (sexual assault, abuse) which are not protected value judgments.",
+    "duplicateOf" : null,
+    "factor" : "fact_or_opinion",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D1",
+      "side" : "government",
+      "text" : "The interference was prescribed by law, as the applicant was convicted under clearly defined provisions of the Criminal Code for insult and slander, which are foreseeable and accessible to the individual, satisfying the requirement of legal certainty."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.3,
+    "rationale" : "The legal basis is clear and undisputed; this is a threshold requirement, not the core of the proportionality debate.",
+    "duplicateOf" : null,
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D2",
+      "side" : "government",
+      "text" : "The interference pursued the legitimate aim of protecting the reputation and rights of others, as the applicant’s statements were not merely offensive value judgments but included specific, untruthful factual allegations, such as claiming the victims engaged in sexual harassment, animal abuse, and forced sexual encounters, which lack any basis in fact."
+    },
+    "category" : "TRUTH_AND_VERIFICATION",
+    "strength" : 0.85,
+    "rationale" : "The presence of specific, untruthful factual allegations (sexual harassment, abuse) significantly weakens the applicant's claim of protected speech.",
+    "duplicateOf" : null,
+    "factor" : "fact_or_opinion",
+    "secondFactor" : "legitimate_aim",
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D3",
+      "side" : "government",
+      "text" : "The sanction was necessary in a democratic society because the applicant engaged in a prolonged, persistent, and unprovoked campaign of severe abuse over two years, continued his offensive conduct even after court orders and the initiation of criminal proceedings, and threatened the victims with physical violence, demonstrating that milder sanctions were ineffective and that the prison sentence was a proportionate measure of last resort."
+    },
+    "category" : "PRIOR_CONDUCT",
+    "strength" : 0.9,
+    "rationale" : "The persistence, refusal to comply with injunctions, and threat of violence justify a severe sanction as a last resort.",
+    "duplicateOf" : null,
+    "factor" : "prior_conduct",
+    "secondFactor" : "sanction",
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P4",
+      "side" : "applicant",
+      "text" : "The domestic courts' reasoning that a prison sentence was necessary because the applicant refused to pay previous civil fines is legally erroneous, as the inability or refusal to pay a monetary penalty does not justify imposing the most severe criminal sanction available, thereby conflating civil enforcement mechanisms with criminal proportionality."
+    },
+    "category" : "OTHER",
+    "strength" : 0.2,
+    "rationale" : "The Supreme Court explicitly rejected this reasoning, stating the refusal to pay was not the sole basis for the prison sentence.",
+    "duplicateOf" : null,
+    "factor" : "domestic_reasoning",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P5",
+      "side" : "applicant",
+      "text" : "The applicant's speech, although directed at individuals, concerned the professional conduct of journalists in a public sphere, as evidenced by the victims' own testimony that the posts appeared credible to the public and were disseminated by other media, which engages the core of Article 10 protection for debate on matters of public interest."
+    },
+    "category" : "PUBLIC_INTEREST",
+    "strength" : 0.3,
+    "rationale" : "The domestic courts correctly found the speech targeted private individuals' intimate lives, not public debate, despite the victims being journalists.",
+    "duplicateOf" : null,
+    "factor" : "public_interest",
+    "secondFactor" : "target_status",
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P6",
+      "side" : "applicant",
+      "text" : "The severity of the unconditional six-month prison sentence is disproportionate to the gravity of the offense, as the applicant expressed remorse and offered to remove the content, and the domestic courts failed to demonstrate that no less intrusive measure could achieve the legitimate aim, violating the principle of proportionality in the application of criminal sanctions for expression."
+    },
+    "category" : "SEVERITY_OF_SANCTION",
+    "strength" : 0.25,
+    "rationale" : "The applicant's continued harassment and threats during proceedings contradict the claim of remorse and negate the argument for a lighter sanction.",
+    "duplicateOf" : null,
+    "factor" : "sanction",
+    "secondFactor" : "prior_conduct",
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D4",
+      "side" : "government",
+      "text" : "The applicant's assertion of remorse is contradicted by the facts, as the domestic courts established that he failed to comply with his undertaking to remove the offensive content and continued to publish similar posts about the victims even after the criminal proceedings had been initiated, demonstrating a persistent refusal to cease the interference."
+    },
+    "category" : "PRIOR_CONDUCT",
+    "strength" : 0.85,
+    "rationale" : "Factual evidence of persistent conduct and failure to comply with undertakings strongly supports necessity of sanction.",
+    "duplicateOf" : null,
+    "factor" : "prior_conduct",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D5",
+      "side" : "government",
+      "text" : "The domestic courts correctly determined that the applicant's blog did not qualify as a media outlet and that his speech was not protected as political speech or as contributing to a public debate, as it consisted of untruthful allegations and inadmissible value judgments concerning the private and intimate lives of the victims, rather than a critique of their professional conduct."
+    },
+    "category" : "PUBLIC_INTEREST",
+    "strength" : 0.8,
+    "rationale" : "Correctly characterizes speech as private abuse rather than public debate, limiting Article 10 protection.",
+    "duplicateOf" : null,
+    "factor" : "public_interest",
+    "secondFactor" : "target_status",
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D6",
+      "side" : "government",
+      "text" : "The Supreme Court correctly held that a fine was insufficient to prevent repeated and persistent defamation, especially given that the applicant had previously refused to pay civil fines and had already served a prison sentence for other offences without deterrence, making the prison sentence the only penalty capable of effectively protecting the victims' rights."
+    },
+    "category" : "SEVERITY_OF_SANCTION",
+    "strength" : 0.75,
+    "rationale" : "Demonstrates ineffectiveness of milder sanctions due to applicant's history, supporting prison as ultima ratio.",
+    "duplicateOf" : null,
+    "factor" : "alternatives",
+    "secondFactor" : "sanction",
+    "concession" : false
+  } ],
+  "pruned" : { },
+  "violationStrength" : 0.618098455639335,
+  "noViolationStrength" : 0.996886969370322,
+  "strengths" : {
+    "V" : 0.618098455639335,
+    "NV" : 0.996886969370322,
+    "P1" : 0.115090625,
+    "P2" : 0.006030000000000008,
+    "P3" : 0.040200000000000014,
+    "D1" : 0.2654728125,
+    "D2" : 0.7989999999999999,
+    "D3" : 0.8229375,
+    "P4" : 0.04999999999999999,
+    "P5" : 0.06,
+    "P6" : 0.037500000000000006,
+    "D4" : 0.85,
+    "D5" : 0.8,
+    "D6" : 0.75
+  },
+  "predicted" : "no_violation",
+  "actual" : null,
+  "semantics" : "DF-QuAD",
+  "alternatives" : {
+    "df-quad" : {
+      "name" : "DF-QuAD",
+      "violationStrength" : 0.618098455639335,
+      "noViolationStrength" : 0.996886969370322,
+      "leading" : "no_violation"
+    },
+    "quad" : {
+      "name" : "QuAD",
+      "violationStrength" : 0.6180984556393349,
+      "noViolationStrength" : 0.748443484685161,
+      "leading" : "no_violation"
+    },
+    "euler" : {
+      "name" : "Euler-based",
+      "violationStrength" : 0.6934460533291955,
+      "noViolationStrength" : 0.9801516673913596,
+      "leading" : "no_violation"
+    }
+  },
+  "comparison" : {
+    "actual" : null,
+    "simulated" : {
+      "predicted" : "no_violation",
+      "violationStrength" : 0.618098455639335,
+      "noViolationStrength" : 0.996886969370322,
+      "margin" : -0.378788513730987,
+      "arguments" : {
+        "applicant" : 6,
+        "government" : 6
+      },
+      "attacks" : 12,
+      "supports" : 11,
+      "maxDepth" : 2,
+      "multiTarget" : 9,
+      "baseScoreByCategory" : {
+        "applicant" : {
+          "other" : 0.35,
+          "public_interest" : 0.3,
+          "severity_of_sanction" : 0.9,
+          "truth_and_verification" : 0.2
+        },
+        "government" : {
+          "lawfulness_and_aim" : 0.3,
+          "prior_conduct" : 1.75,
+          "public_interest" : 0.8,
+          "severity_of_sanction" : 0.75,
+          "truth_and_verification" : 0.85
+        }
+      }
+    },
+    "recorded" : {
+      "predicted" : "no_violation",
+      "violationStrength" : 0.55,
+      "noViolationStrength" : 0.98292736,
+      "margin" : -0.43292736,
+      "arguments" : {
+        "government" : 5,
+        "applicant" : 2
+      },
+      "attacks" : 3,
+      "supports" : 5,
+      "maxDepth" : 3,
+      "multiTarget" : 1,
+      "baseScoreByCategory" : {
+        "government" : {
+          "lawfulness_and_aim" : 0.6,
+          "other" : 0.4,
+          "prior_conduct" : 0.9,
+          "severity_of_sanction" : 0.35,
+          "status_of_person" : 0.8
+        },
+        "applicant" : {
+          "content_and_form" : 0.1,
+          "other" : 0.2
+        }
+      }
+    },
+    "simulatedMatchesActual" : false,
+    "simulatedMatchesRecorded" : true,
+    "leaderChangedInRounds" : [ ],
+    "settledFromRound" : 1
+  },
+  "graph" : {
+    "caseId" : "001-251025",
+    "title" : "Kunstelj v. Slovenia",
+    "decisions" : [ {
+      "id" : "V",
+      "text" : "There has been a violation of Article 10 of the Convention.",
+      "outcome" : "violation",
+      "strength" : 0.618098455639335
+    }, {
+      "id" : "NV",
+      "text" : "There has been no violation of Article 10 of the Convention.",
+      "outcome" : "no_violation",
+      "strength" : 0.996886969370322
+    } ],
+    "actualOutcome" : null,
+    "predictedOutcome" : "no_violation",
+    "violationStrength" : 0.618098455639335,
+    "noViolationStrength" : 0.996886969370322,
+    "arguments" : [ {
+      "id" : "P1",
+      "side" : "applicant",
+      "text" : "The imposition of an unconditional prison sentence for speech that does not incite violence or hatred, but merely expresses offensive value judgments, is a disproportionate interference with freedom of expression that creates a chilling effect on public debate, contrary to the principle that prison is an ultima ratio sanction in such cases.",
+      "category" : "severity_of_sanction",
+      "strength" : 0.65,
+      "baseScore" : 0.65,
+      "finalStrength" : 0.115090625,
+      "edges" : [ {
+        "from" : "P1",
+        "to" : "V",
+        "relation" : "support"
+      }, {
+        "from" : "P1",
+        "to" : "D1",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "Prison for insult is generally disproportionate under ECtHR case law, but the extreme severity and persistence here make it contestable.",
+      "factor" : "sanction",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "P2",
+      "side" : "applicant",
+      "text" : "The domestic courts erred in characterizing the applicant's blog as a medium of public reporting and the victims as non-public figures, thereby failing to apply the higher level of protection afforded to speech contributing to a debate of general interest, which is central to assessing the necessity of the interference.",
+      "category" : "other",
+      "strength" : 0.15,
+      "baseScore" : 0.15,
+      "finalStrength" : 0.006030000000000008,
+      "edges" : [ {
+        "from" : "P2",
+        "to" : "NV",
+        "relation" : "attack"
+      }, {
+        "from" : "P2",
+        "to" : "V",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "The applicant was a private individual, not a journalist, and the content was personal abuse, not public debate.",
+      "factor" : "speaker_role",
+      "secondFactor" : "public_interest",
+      "concession" : false
+    }, {
+      "id" : "P3",
+      "side" : "applicant",
+      "text" : "The applicant's statements, while offensive, were largely value judgments regarding the professional conduct and personal lives of the victims, and the domestic courts failed to adequately distinguish between fact and value judgment or require a sufficient factual basis for the more serious criminal sanctions imposed.",
+      "category" : "truth_and_verification",
+      "strength" : 0.2,
+      "baseScore" : 0.2,
+      "finalStrength" : 0.040200000000000014,
+      "edges" : [ {
+        "from" : "P3",
+        "to" : "V",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "The statements included specific, untruthful factual allegations (sexual assault, abuse) which are not protected value judgments.",
+      "factor" : "fact_or_opinion",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "D1",
+      "side" : "government",
+      "text" : "The interference was prescribed by law, as the applicant was convicted under clearly defined provisions of the Criminal Code for insult and slander, which are foreseeable and accessible to the individual, satisfying the requirement of legal certainty.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.3,
+      "baseScore" : 0.3,
+      "finalStrength" : 0.2654728125,
+      "edges" : [ {
+        "from" : "D1",
+        "to" : "NV",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "The legal basis is clear and undisputed; this is a threshold requirement, not the core of the proportionality debate.",
+      "factor" : "legal_basis",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "D2",
+      "side" : "government",
+      "text" : "The interference pursued the legitimate aim of protecting the reputation and rights of others, as the applicant’s statements were not merely offensive value judgments but included specific, untruthful factual allegations, such as claiming the victims engaged in sexual harassment, animal abuse, and forced sexual encounters, which lack any basis in fact.",
+      "category" : "truth_and_verification",
+      "strength" : 0.85,
+      "baseScore" : 0.85,
+      "finalStrength" : 0.7989999999999999,
+      "edges" : [ {
+        "from" : "D2",
+        "to" : "NV",
+        "relation" : "support"
+      }, {
+        "from" : "D2",
+        "to" : "P3",
+        "relation" : "attack"
+      }, {
+        "from" : "D2",
+        "to" : "P2",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "The presence of specific, untruthful factual allegations (sexual harassment, abuse) significantly weakens the applicant's claim of protected speech.",
+      "factor" : "fact_or_opinion",
+      "secondFactor" : "legitimate_aim",
+      "concession" : false
+    }, {
+      "id" : "D3",
+      "side" : "government",
+      "text" : "The sanction was necessary in a democratic society because the applicant engaged in a prolonged, persistent, and unprovoked campaign of severe abuse over two years, continued his offensive conduct even after court orders and the initiation of criminal proceedings, and threatened the victims with physical violence, demonstrating that milder sanctions were ineffective and that the prison sentence was a proportionate measure of last resort.",
+      "category" : "prior_conduct",
+      "strength" : 0.9,
+      "baseScore" : 0.9,
+      "finalStrength" : 0.8229375,
+      "edges" : [ {
+        "from" : "D3",
+        "to" : "NV",
+        "relation" : "support"
+      }, {
+        "from" : "D3",
+        "to" : "P1",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "The persistence, refusal to comply with injunctions, and threat of violence justify a severe sanction as a last resort.",
+      "factor" : "prior_conduct",
+      "secondFactor" : "sanction",
+      "concession" : false
+    }, {
+      "id" : "P4",
+      "side" : "applicant",
+      "text" : "The domestic courts' reasoning that a prison sentence was necessary because the applicant refused to pay previous civil fines is legally erroneous, as the inability or refusal to pay a monetary penalty does not justify imposing the most severe criminal sanction available, thereby conflating civil enforcement mechanisms with criminal proportionality.",
+      "category" : "other",
+      "strength" : 0.2,
+      "baseScore" : 0.2,
+      "finalStrength" : 0.04999999999999999,
+      "edges" : [ {
+        "from" : "P4",
+        "to" : "D3",
+        "relation" : "attack"
+      } ],
+      "depth" : 2,
+      "rationale" : "The Supreme Court explicitly rejected this reasoning, stating the refusal to pay was not the sole basis for the prison sentence.",
+      "factor" : "domestic_reasoning",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "P5",
+      "side" : "applicant",
+      "text" : "The applicant's speech, although directed at individuals, concerned the professional conduct of journalists in a public sphere, as evidenced by the victims' own testimony that the posts appeared credible to the public and were disseminated by other media, which engages the core of Article 10 protection for debate on matters of public interest.",
+      "category" : "public_interest",
+      "strength" : 0.3,
+      "baseScore" : 0.3,
+      "finalStrength" : 0.06,
+      "edges" : [ {
+        "from" : "P5",
+        "to" : "V",
+        "relation" : "support"
+      }, {
+        "from" : "P5",
+        "to" : "D2",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "The domestic courts correctly found the speech targeted private individuals' intimate lives, not public debate, despite the victims being journalists.",
+      "factor" : "public_interest",
+      "secondFactor" : "target_status",
+      "concession" : false
+    }, {
+      "id" : "P6",
+      "side" : "applicant",
+      "text" : "The severity of the unconditional six-month prison sentence is disproportionate to the gravity of the offense, as the applicant expressed remorse and offered to remove the content, and the domestic courts failed to demonstrate that no less intrusive measure could achieve the legitimate aim, violating the principle of proportionality in the application of criminal sanctions for expression.",
+      "category" : "severity_of_sanction",
+      "strength" : 0.25,
+      "baseScore" : 0.25,
+      "finalStrength" : 0.037500000000000006,
+      "edges" : [ {
+        "from" : "P6",
+        "to" : "V",
+        "relation" : "support"
+      }, {
+        "from" : "P6",
+        "to" : "D3",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "The applicant's continued harassment and threats during proceedings contradict the claim of remorse and negate the argument for a lighter sanction.",
+      "factor" : "sanction",
+      "secondFactor" : "prior_conduct",
+      "concession" : false
+    }, {
+      "id" : "D4",
+      "side" : "government",
+      "text" : "The applicant's assertion of remorse is contradicted by the facts, as the domestic courts established that he failed to comply with his undertaking to remove the offensive content and continued to publish similar posts about the victims even after the criminal proceedings had been initiated, demonstrating a persistent refusal to cease the interference.",
+      "category" : "prior_conduct",
+      "strength" : 0.85,
+      "baseScore" : 0.85,
+      "finalStrength" : 0.85,
+      "edges" : [ {
+        "from" : "D4",
+        "to" : "P6",
+        "relation" : "attack"
+      }, {
+        "from" : "D4",
+        "to" : "NV",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "Factual evidence of persistent conduct and failure to comply with undertakings strongly supports necessity of sanction.",
+      "factor" : "prior_conduct",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "D5",
+      "side" : "government",
+      "text" : "The domestic courts correctly determined that the applicant's blog did not qualify as a media outlet and that his speech was not protected as political speech or as contributing to a public debate, as it consisted of untruthful allegations and inadmissible value judgments concerning the private and intimate lives of the victims, rather than a critique of their professional conduct.",
+      "category" : "public_interest",
+      "strength" : 0.8,
+      "baseScore" : 0.8,
+      "finalStrength" : 0.8,
+      "edges" : [ {
+        "from" : "D5",
+        "to" : "P2",
+        "relation" : "attack"
+      }, {
+        "from" : "D5",
+        "to" : "P5",
+        "relation" : "attack"
+      }, {
+        "from" : "D5",
+        "to" : "NV",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "Correctly characterizes speech as private abuse rather than public debate, limiting Article 10 protection.",
+      "factor" : "public_interest",
+      "secondFactor" : "target_status",
+      "concession" : false
+    }, {
+      "id" : "D6",
+      "side" : "government",
+      "text" : "The Supreme Court correctly held that a fine was insufficient to prevent repeated and persistent defamation, especially given that the applicant had previously refused to pay civil fines and had already served a prison sentence for other offences without deterrence, making the prison sentence the only penalty capable of effectively protecting the victims' rights.",
+      "category" : "severity_of_sanction",
+      "strength" : 0.75,
+      "baseScore" : 0.75,
+      "finalStrength" : 0.75,
+      "edges" : [ {
+        "from" : "D6",
+        "to" : "P4",
+        "relation" : "attack"
+      }, {
+        "from" : "D6",
+        "to" : "NV",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "Demonstrates ineffectiveness of milder sanctions due to applicant's history, supporting prison as ultima ratio.",
+      "factor" : "alternatives",
+      "secondFactor" : "sanction",
+      "concession" : false
+    } ],
+    "pruned" : [ ]
+  }
+}

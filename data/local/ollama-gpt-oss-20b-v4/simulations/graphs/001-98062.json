@@ -1,0 +1,295 @@
+{
+  "caseId" : "001-98062",
+  "title" : "Ruokanen and Others v. Finland",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.57684
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.9993854687499999
+  } ],
+  "actualOutcome" : null,
+  "predictedOutcome" : "no_violation",
+  "violationStrength" : 0.57684,
+  "noViolationStrength" : 0.9993854687499999,
+  "arguments" : [ {
+    "id" : "P1",
+    "side" : "applicant",
+    "text" : "The Espoo District Court’s fines and the order to pay €89 000 constitute a direct interference with the applicants’ freedom of expression, as the Court imposed criminal sanctions and civil damages for publishing the article.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.2,
+    "baseScore" : 0.2,
+    "finalStrength" : 0.2,
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "The sanctions are an interference but not decisive",
+    "factor" : "interference",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P2",
+    "side" : "applicant",
+    "text" : "The domestic defamation law applied to the applicants was not sufficiently clear or foreseeable: the court relied on a presumption of guilt without any prior judicial or police verification, thereby failing to meet the requirement of a clear and foreseeable legal basis for restricting expression.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "finalStrength" : 0.85,
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Presumption of guilt and lack of prior verification make the legal basis unclear",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P3",
+    "side" : "applicant",
+    "text" : "The legitimate aim of protecting the baseball players’ honour was pursued through a disproportionate and unduly restrictive measure, as the Court imposed a criminal conviction and a large civil award without a prior finding of truth, thereby violating the proportionality principle inherent in Article 10.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.8,
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "The measure is disproportionate to the legitimate aim of protecting honour",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D1",
+    "side" : "government",
+    "text" : "The domestic authorities acted within a clear and foreseeable legal framework: Article 10 allows for criminal sanctions and civil compensation under the Finnish defamation law, which was applied consistently to the applicants and the baseball team, thereby satisfying the requirement of a prescribed legal basis.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.94,
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Finnish defamation law is clear and foreseeable",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D2",
+    "side" : "government",
+    "text" : "The interference served the legitimate aim of protecting the players’ honour and the presumption of innocence, a core principle of the criminal justice system; the court’s decision was necessary to prevent trial‑by‑media and to safeguard the integrity of the judicial process.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "finalStrength" : 0.7124999999999999,
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Protecting honour and presumption of innocence is a legitimate aim",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D3",
+    "side" : "government",
+    "text" : "The sanctions imposed were proportionate to the seriousness of the alleged defamation: the fines and the civil award reflected the gravity of falsely accusing a group of individuals of rape, a crime that carries severe reputational damage, and thus the restriction of expression was proportionate to the legitimate aim.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.715,
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Sanctions are proportionate to the seriousness of the alleged defamation",
+    "factor" : "sanction",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P4",
+    "side" : "applicant",
+    "text" : "P4 (applicant) rebuttal: The Court’s justification that protecting the players’ presumption of innocence is a legitimate aim conflates a procedural legal principle with a substantive right protected by Article 10.  The presumption of innocence is a core feature of criminal law, not an element of the right to freedom of expression, and therefore cannot serve as a legitimate aim under Article 10.  Consequently, the court’s reasoning fails to satisfy the “legitimate aim” requirement.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.8,
+    "edges" : [ {
+      "from" : "P4",
+      "to" : "D2",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "presumption of innocence is a procedural principle, not a legitimate aim under Article 10",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P5",
+    "side" : "applicant",
+    "text" : "P5 (applicant) rebuttal: The court’s claim that the sanctions were proportionate because the alleged defamation involved rape neglects the fact that the defendants had no proven guilt.  Under the European Court’s case‑law, a false accusation of a serious crime must be supported by a solid factual basis; without such a basis the penalty must be proportionate to the actual harm caused, which in this case was limited to reputational damage, not to a proven criminal act.",
+    "category" : "truth_and_verification",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.7,
+    "edges" : [ {
+      "from" : "P5",
+      "to" : "D3",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "no proven guilt, only reputational harm, so proportionality fails",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P6",
+    "side" : "applicant",
+    "text" : "P6 (applicant) main point: The domestic courts’ failure to require a prior finding of truth before imposing criminal and civil sanctions violates the proportionality principle in Article 10.  The applicants’ statements were based solely on an unverified victim’s account; the court treated the allegations as factual, thereby imposing a severe restriction on expression without the minimum safeguard of a reliable factual basis, as required by the Court’s jurisprudence.",
+    "category" : "truth_and_verification",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.32000000000000006,
+    "edges" : [ {
+      "from" : "P6",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "no prior finding of truth violates proportionality requirement",
+    "factor" : "good_faith",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D4",
+    "side" : "government",
+    "text" : "The Court’s assessment of the factual basis for the alleged defamation is sound: the victim’s statement was corroborated by two witnesses and several other individuals, and the police had already begun an investigation once the article was published.  The presence of this corroborating evidence satisfies the European Court’s requirement that the alleged defamatory statements be based on a reliable factual foundation before sanctions can be imposed.",
+    "category" : "truth_and_verification",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "D4",
+      "to" : "P6",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "victim’s statement corroborated by witnesses, police investigation started",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D5",
+    "side" : "government",
+    "text" : "Finnish defamation law provides a clear and foreseeable legal framework for restricting expression that harms the reputation of others.  The law criminalises the publication of false statements that damage a person’s honour, and the courts have consistently applied it in similar cases.  The applicants’ sanctions were therefore imposed within a legally prescribed basis.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.7,
+    "edges" : [ {
+      "from" : "D5",
+      "to" : "D1",
+      "relation" : "support"
+    } ],
+    "depth" : 2,
+    "rationale" : "Finnish defamation law is clear, foreseeable and consistently applied",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D6",
+    "side" : "government",
+    "text" : "The protection of the baseball players’ honour and the preservation of the presumption of innocence constitute a legitimate aim under Article 10.  The sanctions imposed were proportionate to the gravity of falsely accusing a group of individuals of rape – a serious crime that carries severe reputational damage – and were commensurate with the harm caused.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "finalStrength" : 0.75,
+    "edges" : [ {
+      "from" : "D6",
+      "to" : "D2",
+      "relation" : "support"
+    }, {
+      "from" : "D6",
+      "to" : "D3",
+      "relation" : "support"
+    } ],
+    "depth" : 2,
+    "rationale" : "protecting honour and presumption of innocence are legitimate aims, sanctions proportionate",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D7",
+    "side" : "government",
+    "text" : "The fines imposed by the Espoo District Court and the civil award of €89 000 are not a direct interference with the applicants’ freedom of expression; they are the legal consequences of a criminal conviction for aggravated defamation. Under Finnish law, a conviction for defamation automatically entitles the victim to damages, and the court’s order is a lawful exercise of the state’s power to enforce the rule of law, not a punitive restriction on the applicants’ right to speak. This reasoning directly undermines the applicants’ claim that the sanctions amount to a violation of Article 10.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.15,
+    "baseScore" : 0.15,
+    "finalStrength" : 0.15,
+    "edges" : [ {
+      "from" : "D7",
+      "to" : "V",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Fines are a consequence of criminal conviction, not a direct restriction of speech",
+    "factor" : "interference",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D8",
+    "side" : "government",
+    "text" : "The Finnish defamation law provides a clear and foreseeable legal basis for restricting expression. The elements of the offence—publication of a false statement that harms a person’s honour—are plainly laid out in the statute, and the courts have consistently applied these provisions. The applicants’ reliance on a presumption of guilt is misplaced; the court assessed the facts in the standard manner required by the law, thereby satisfying the requirement of a prescribed legal basis. This rebuttal counters the applicants’ argument that the law was not sufficiently clear or foreseeable.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.8,
+    "edges" : [ {
+      "from" : "D8",
+      "to" : "V",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Finnish defamation law clearly defines offence and is consistently applied",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D9",
+    "side" : "government",
+    "text" : "The sanctions imposed were proportionate to the legitimate aim of protecting the baseball players’ honour and preserving the presumption of innocence. A false accusation of rape inflicts severe reputational damage; the €89 000 civil award and the criminal fines fall within the range of penalties imposed in comparable cases where a group of individuals was defamed. No less restrictive alternative—such as a reprimand or a smaller fine—would have achieved the same protective effect, given the seriousness of the allegation. This reinforcement strengthens the government’s position that the interference was necessary and proportionate under Article 10.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "finalStrength" : 0.75,
+    "edges" : [ {
+      "from" : "D9",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Sanctions match the seriousness of false rape accusation and are within comparable limits",
+    "factor" : "sanction",
+    "secondFactor" : null,
+    "concession" : false
+  } ],
+  "pruned" : [ ]
+}

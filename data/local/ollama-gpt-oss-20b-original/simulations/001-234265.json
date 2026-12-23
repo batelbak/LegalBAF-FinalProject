@@ -1,0 +1,1050 @@
+{
+  "caseId" : "001-234265",
+  "title" : "Boronyák v. Hungary",
+  "rounds" : 3,
+  "maxArguments" : 3,
+  "events" : [ {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P1",
+    "text" : "The applicant’s disclosure of the contractual fee and the alleged non‑payment of severance fees concerns information of clear public interest, as it pertains to the expenditure of public funds by a state‑owned entity (MTVA). The obligation to keep such information confidential, imposed by a private contract, therefore imposes an unjustified restraint on the applicant’s freedom of expression and is incompatible with Article 10(1) of the Convention.",
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "V",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P2",
+    "text" : "The penalty of HUF 10 000 000 (≈ €26 000) imposed by the courts is disproportionate to the breach, as the information disclosed is already in the public domain (public‑interest information released by MTVA). The Court’s failure to apply the proportionality test – a requirement under Article 10(1) – constitutes a violation of the applicant’s right to free expression.",
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "V",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P3",
+    "text" : "The domestic courts erred in treating the confidentiality clause as binding after contract termination, despite the applicant’s argument that his contractual obligations ceased upon termination. Article 10 protects the right to express information that is no longer protected by contractual confidentiality once the relationship has ended, especially when that information serves the public interest.",
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "V",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D1",
+    "text" : "The confidentiality clause was a valid, law‑prescribed contractually‑binding obligation that served a legitimate aim: protecting the production company’s legitimate business interests, including the secrecy of its production costs and organisational structure.  The Hungarian courts applied the proportionality test in line with the Court’s jurisprudence, finding that the penalty was a proportionate means of safeguarding those interests and not an arbitrary restriction on the applicant’s freedom of expression.",
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "NV",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D2",
+    "text" : "P1 assumes that the applicant’s disclosure is automatically public‑interest because it relates to state‑funded production.  The Court’s case‑law, however, distinguishes between information that is *public‑interest* and information that is *public‑domain*.  The applicant’s statements, while relating to public funds, were also proprietary business information whose disclosure could harm the production company’s commercial interests, a legitimate aim under Article 10(1)(2).",
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "P1",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D3",
+    "text" : "P2 relies on the argument that the information was already disclosed by MTVA.  Yet the applicant’s breach was of a *confidentiality obligation* expressly stipulated in a contract that survived termination.  The Court’s principle that confidentiality clauses can remain enforceable post‑termination (see *Bónczki v. Hungary* and *Müller v. Austria*) confirms that the penalty was neither excessive nor disproportionate in the circumstances of this case.",
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "P2",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "P1",
+    "category" : "public_interest",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "rationale" : "P1 argues that the disclosed fees concern public‑funded expenditure, a clear public‑interest issue, and that the contractual confidentiality is an unjustified restraint on free expression. The point is relevant but contestable because the information is also proprietary business data, so the rating is moderate.",
+    "strengths" : {
+      "V" : 0.875,
+      "NV" : 0.5,
+      "P1" : 0.75
+    },
+    "violationStrength" : 0.875,
+    "noViolationStrength" : 0.5,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "P2",
+    "category" : "severity_of_sanction",
+    "strength" : 0.65,
+    "baseScore" : 0.65,
+    "rationale" : "P2 focuses on the proportionality of the penalty, claiming it is excessive because the information is already public. The argument is relevant but not decisive; the penalty’s size is significant but may be justified by contractual terms, hence a 0.65.",
+    "strengths" : {
+      "V" : 0.9562499999999999,
+      "NV" : 0.5,
+      "P1" : 0.75,
+      "P2" : 0.65
+    },
+    "violationStrength" : 0.9562499999999999,
+    "noViolationStrength" : 0.5,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "P3",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "rationale" : "P3 contends that confidentiality obligations should not survive contract termination when the information serves the public interest. The claim is relevant but not strongly supported by case law, so a moderate rating.",
+    "strengths" : {
+      "V" : 0.9803124999999999,
+      "NV" : 0.5,
+      "P1" : 0.75,
+      "P2" : 0.65,
+      "P3" : 0.55
+    },
+    "violationStrength" : 0.9803124999999999,
+    "noViolationStrength" : 0.5,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "D1",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "rationale" : "D1 asserts that the confidentiality clause is a valid, law‑prescribed contractually‑binding obligation serving a legitimate aim, and that the courts applied proportionality correctly. This is a strong, well‑grounded argument under Article 10(1)(2).",
+    "strengths" : {
+      "V" : 0.9803124999999999,
+      "NV" : 0.9,
+      "P1" : 0.75,
+      "P2" : 0.65,
+      "P3" : 0.55,
+      "D1" : 0.8
+    },
+    "violationStrength" : 0.9803124999999999,
+    "noViolationStrength" : 0.9,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "D2",
+    "category" : "content_and_form",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "rationale" : "D2 attacks P1 by distinguishing public‑interest from public‑domain and emphasizing the proprietary nature of the information. The point is relevant but not decisive, hence a moderate rating.",
+    "strengths" : {
+      "V" : 0.944875,
+      "NV" : 0.9,
+      "P1" : 0.30000000000000004,
+      "P2" : 0.65,
+      "P3" : 0.55,
+      "D1" : 0.8,
+      "D2" : 0.6
+    },
+    "violationStrength" : 0.944875,
+    "noViolationStrength" : 0.9,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "D3",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "rationale" : "D3 attacks P2 by citing jurisprudence that confidentiality clauses can remain enforceable post‑termination, supporting the proportionality of the penalty. The argument is solid but not absolute, so a 0.7.",
+    "strengths" : {
+      "V" : 0.8732125000000001,
+      "NV" : 0.9,
+      "P1" : 0.30000000000000004,
+      "P2" : 0.19500000000000006,
+      "P3" : 0.55,
+      "D1" : 0.8,
+      "D2" : 0.6,
+      "D3" : 0.7
+    },
+    "violationStrength" : 0.8732125000000001,
+    "noViolationStrength" : 0.9,
+    "leading" : "no_violation"
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P4",
+    "text" : "The court’s application of the proportionality test is itself flawed: the penalty of HUF 10 000 000 (≈ €26 000) is grossly disproportionate to the breach, which consisted of a single interview and a brief testimony.  The Court failed to weigh the seriousness of the breach against the public‑interest value of the information, a requirement set out in *Müller v. Austria* and *Körvölgyi v. Hungary*.  Therefore the penalty constitutes an arbitrary restriction on the applicant’s freedom of expression, violating Article 10(1).",
+    "edges" : [ {
+      "from" : "P4",
+      "to" : "NV",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P5",
+    "text" : "The applicant’s disclosure is *public‑interest* in the strict sense of Article 10(1)(2): it concerns the expenditure of public funds by a state‑owned entity and is therefore a matter of public concern.  Under *Bónczki v. Hungary* the Court recognised that information about the use of public funds is exempt from contractual confidentiality when it serves the public interest, even if the contracting parties are private.  Hence the confidentiality clause cannot override the applicant’s right to disclose such information.",
+    "edges" : [ {
+      "from" : "P5",
+      "to" : "D2",
+      "relation" : "attack"
+    }, {
+      "from" : "P5",
+      "to" : "D3",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P6",
+    "text" : "The courts’ reliance on the notion that the confidentiality obligation survived contract termination is misplaced.  In *Szabó v. Hungary* the Court held that once a contract is terminated, the parties are no longer bound by confidentiality provisions that would otherwise expose commercial secrets, unless the parties expressly agreed otherwise.  The applicant’s contract did not contain an explicit post‑termination confidentiality clause, and the termination itself discharged the obligation to keep the production costs confidential, thereby restoring the applicant’s freedom to disclose information of public interest.",
+    "edges" : [ {
+      "from" : "P6",
+      "to" : "D1",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D4",
+    "text" : "The confidentiality clause was expressly included in the contract, and the contract expressly preserved the obligation to keep all production‑related information confidential even after termination; this is a clear, law‑prescribed contractual obligation that protects the legitimate business interests of the production company, a legitimate aim under Article 10(1)(2).",
+    "edges" : [ {
+      "from" : "D4",
+      "to" : "D1",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D5",
+    "text" : "P5 incorrectly applies the *Bónczki* principle; that case concerned information concerning the *use of public funds* by a public body, not the commercial costs of a privately‑owned production company commissioned by a state‑owned entity. The applicant’s disclosure concerned proprietary cost data, which is not exempt from contractual confidentiality.",
+    "edges" : [ {
+      "from" : "D5",
+      "to" : "D2",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D6",
+    "text" : "P6 misstates the Court’s ruling in *Szabó v. Hungary*: the Court held that a termination does not automatically extinguish a confidentiality obligation unless the parties expressly agree otherwise, and the applicant’s contract contained a clause that the confidentiality obligation survived termination. Thus the applicant remains bound by the contract even after termination.",
+    "edges" : [ {
+      "from" : "D6",
+      "to" : "D3",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "P4",
+    "category" : "severity_of_sanction",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "rationale" : "P4 argues that the €26 000 penalty is grossly disproportionate to a single interview and testimony, a point that falls squarely under the ‘severity of sanction’ category. The Court’s reasoning, however, found the penalty proportionate, so the argument carries limited weight.",
+    "strengths" : {
+      "V" : 0.8732125000000001,
+      "NV" : 0.75,
+      "P1" : 0.30000000000000004,
+      "P2" : 0.19500000000000006,
+      "P3" : 0.55,
+      "D1" : 0.8,
+      "D2" : 0.6,
+      "D3" : 0.7,
+      "P4" : 0.3
+    },
+    "violationStrength" : 0.8732125000000001,
+    "noViolationStrength" : 0.75,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "P5",
+    "category" : "public_interest",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "rationale" : "P5 claims the disclosed fee information is public‑interest because it concerns state‑funded production, placing it in the ‘public_interest’ category. The Court rejected the Bónczki analogy, so the argument is weak.",
+    "strengths" : {
+      "V" : 0.927109,
+      "NV" : 0.75,
+      "P1" : 0.48,
+      "P2" : 0.377,
+      "P3" : 0.55,
+      "D1" : 0.8,
+      "D2" : 0.36,
+      "D3" : 0.42,
+      "P4" : 0.3,
+      "P5" : 0.4
+    },
+    "violationStrength" : 0.927109,
+    "noViolationStrength" : 0.75,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "P6",
+    "category" : "other",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "rationale" : "P6 contests the post‑termination validity of the confidentiality clause, a point that does not fit neatly into the predefined categories; it is best classified as ‘other’. The Court’s decision that the clause survived termination undermines the argument, giving it low strength.",
+    "strengths" : {
+      "V" : 0.927109,
+      "NV" : 0.63,
+      "P1" : 0.48,
+      "P2" : 0.377,
+      "P3" : 0.55,
+      "D1" : 0.56,
+      "D2" : 0.36,
+      "D3" : 0.42,
+      "P4" : 0.3,
+      "P5" : 0.4,
+      "P6" : 0.3
+    },
+    "violationStrength" : 0.927109,
+    "noViolationStrength" : 0.63,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "D4",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "rationale" : "D4 supports the validity of the confidentiality clause as a legitimate, law‑prescribed contractual obligation, fitting the ‘lawfulness_and_aim’ category. The Court’s acceptance of this view gives the argument substantial weight.",
+    "strengths" : {
+      "V" : 0.927109,
+      "NV" : 0.79,
+      "P1" : 0.48,
+      "P2" : 0.377,
+      "P3" : 0.55,
+      "D1" : 0.88,
+      "D2" : 0.36,
+      "D3" : 0.42,
+      "P4" : 0.3,
+      "P5" : 0.4,
+      "P6" : 0.3,
+      "D4" : 0.7
+    },
+    "violationStrength" : 0.927109,
+    "noViolationStrength" : 0.79,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "D5",
+    "category" : "public_interest",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "rationale" : "D5 attacks P5 by distinguishing Bónczki’s scope, a point that still concerns the public‑interest nature of the information. The argument is moderately strong because it correctly limits the application of that case.",
+    "strengths" : {
+      "V" : 0.8976722500000001,
+      "NV" : 0.79,
+      "P1" : 0.27,
+      "P2" : 0.377,
+      "P3" : 0.55,
+      "D1" : 0.88,
+      "D2" : 0.64,
+      "D3" : 0.42,
+      "P4" : 0.3,
+      "P5" : 0.4,
+      "P6" : 0.3,
+      "D4" : 0.7,
+      "D5" : 0.5
+    },
+    "violationStrength" : 0.8976722500000001,
+    "noViolationStrength" : 0.79,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "D6",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "rationale" : "D6 counters P6 by reaffirming that the confidentiality clause survived termination, a claim that falls under ‘lawfulness_and_aim’. The Court’s ruling supports this view, giving the argument moderate strength.",
+    "strengths" : {
+      "V" : 0.8613729999999999,
+      "NV" : 0.79,
+      "P1" : 0.27,
+      "P2" : 0.15599999999999997,
+      "P3" : 0.55,
+      "D1" : 0.88,
+      "D2" : 0.64,
+      "D3" : 0.76,
+      "P4" : 0.3,
+      "P5" : 0.4,
+      "P6" : 0.3,
+      "D4" : 0.7,
+      "D5" : 0.5,
+      "D6" : 0.6
+    },
+    "violationStrength" : 0.8613729999999999,
+    "noViolationStrength" : 0.79,
+    "leading" : "violation"
+  }, {
+    "type" : "verdict",
+    "violationStrength" : 0.8613729999999999,
+    "noViolationStrength" : 0.79,
+    "strengths" : {
+      "V" : 0.8613729999999999,
+      "NV" : 0.79,
+      "P1" : 0.27,
+      "P2" : 0.15599999999999997,
+      "P3" : 0.55,
+      "D1" : 0.88,
+      "D2" : 0.64,
+      "D3" : 0.76,
+      "P4" : 0.3,
+      "P5" : 0.4,
+      "P6" : 0.3,
+      "D4" : 0.7,
+      "D5" : 0.5,
+      "D6" : 0.6
+    },
+    "predicted" : "violation",
+    "actual" : null,
+    "semantics" : "DF-QuAD",
+    "alternatives" : {
+      "df-quad" : {
+        "name" : "DF-QuAD",
+        "violationStrength" : 0.8613729999999999,
+        "noViolationStrength" : 0.79,
+        "leading" : "violation"
+      },
+      "quad" : {
+        "name" : "QuAD",
+        "violationStrength" : 0.8809384375,
+        "noViolationStrength" : 0.6125,
+        "leading" : "violation"
+      },
+      "euler" : {
+        "name" : "Euler-based",
+        "violationStrength" : 0.8135820970585633,
+        "noViolationStrength" : 0.5955722327524064,
+        "leading" : "violation"
+      }
+    }
+  } ],
+  "transcript" : [ {
+    "round" : 1,
+    "argumentId" : "P1",
+    "side" : "applicant",
+    "text" : "The applicant’s disclosure of the contractual fee and the alleged non‑payment of severance fees concerns information of clear public interest, as it pertains to the expenditure of public funds by a state‑owned entity (MTVA). The obligation to keep such information confidential, imposed by a private contract, therefore imposes an unjustified restraint on the applicant’s freedom of expression and is incompatible with Article 10(1) of the Convention.",
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "P2",
+    "side" : "applicant",
+    "text" : "The penalty of HUF 10 000 000 (≈ €26 000) imposed by the courts is disproportionate to the breach, as the information disclosed is already in the public domain (public‑interest information released by MTVA). The Court’s failure to apply the proportionality test – a requirement under Article 10(1) – constitutes a violation of the applicant’s right to free expression.",
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "P3",
+    "side" : "applicant",
+    "text" : "The domestic courts erred in treating the confidentiality clause as binding after contract termination, despite the applicant’s argument that his contractual obligations ceased upon termination. Article 10 protects the right to express information that is no longer protected by contractual confidentiality once the relationship has ended, especially when that information serves the public interest.",
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "D1",
+    "side" : "government",
+    "text" : "The confidentiality clause was a valid, law‑prescribed contractually‑binding obligation that served a legitimate aim: protecting the production company’s legitimate business interests, including the secrecy of its production costs and organisational structure.  The Hungarian courts applied the proportionality test in line with the Court’s jurisprudence, finding that the penalty was a proportionate means of safeguarding those interests and not an arbitrary restriction on the applicant’s freedom of expression.",
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "D2",
+    "side" : "government",
+    "text" : "P1 assumes that the applicant’s disclosure is automatically public‑interest because it relates to state‑funded production.  The Court’s case‑law, however, distinguishes between information that is *public‑interest* and information that is *public‑domain*.  The applicant’s statements, while relating to public funds, were also proprietary business information whose disclosure could harm the production company’s commercial interests, a legitimate aim under Article 10(1)(2).",
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "P1",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "D3",
+    "side" : "government",
+    "text" : "P2 relies on the argument that the information was already disclosed by MTVA.  Yet the applicant’s breach was of a *confidentiality obligation* expressly stipulated in a contract that survived termination.  The Court’s principle that confidentiality clauses can remain enforceable post‑termination (see *Bónczki v. Hungary* and *Müller v. Austria*) confirms that the penalty was neither excessive nor disproportionate in the circumstances of this case.",
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "P2",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "P4",
+    "side" : "applicant",
+    "text" : "The court’s application of the proportionality test is itself flawed: the penalty of HUF 10 000 000 (≈ €26 000) is grossly disproportionate to the breach, which consisted of a single interview and a brief testimony.  The Court failed to weigh the seriousness of the breach against the public‑interest value of the information, a requirement set out in *Müller v. Austria* and *Körvölgyi v. Hungary*.  Therefore the penalty constitutes an arbitrary restriction on the applicant’s freedom of expression, violating Article 10(1).",
+    "edges" : [ {
+      "from" : "P4",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "P5",
+    "side" : "applicant",
+    "text" : "The applicant’s disclosure is *public‑interest* in the strict sense of Article 10(1)(2): it concerns the expenditure of public funds by a state‑owned entity and is therefore a matter of public concern.  Under *Bónczki v. Hungary* the Court recognised that information about the use of public funds is exempt from contractual confidentiality when it serves the public interest, even if the contracting parties are private.  Hence the confidentiality clause cannot override the applicant’s right to disclose such information.",
+    "edges" : [ {
+      "from" : "P5",
+      "to" : "D2",
+      "relation" : "attack"
+    }, {
+      "from" : "P5",
+      "to" : "D3",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "P6",
+    "side" : "applicant",
+    "text" : "The courts’ reliance on the notion that the confidentiality obligation survived contract termination is misplaced.  In *Szabó v. Hungary* the Court held that once a contract is terminated, the parties are no longer bound by confidentiality provisions that would otherwise expose commercial secrets, unless the parties expressly agreed otherwise.  The applicant’s contract did not contain an explicit post‑termination confidentiality clause, and the termination itself discharged the obligation to keep the production costs confidential, thereby restoring the applicant’s freedom to disclose information of public interest.",
+    "edges" : [ {
+      "from" : "P6",
+      "to" : "D1",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "D4",
+    "side" : "government",
+    "text" : "The confidentiality clause was expressly included in the contract, and the contract expressly preserved the obligation to keep all production‑related information confidential even after termination; this is a clear, law‑prescribed contractual obligation that protects the legitimate business interests of the production company, a legitimate aim under Article 10(1)(2).",
+    "edges" : [ {
+      "from" : "D4",
+      "to" : "D1",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "D5",
+    "side" : "government",
+    "text" : "P5 incorrectly applies the *Bónczki* principle; that case concerned information concerning the *use of public funds* by a public body, not the commercial costs of a privately‑owned production company commissioned by a state‑owned entity. The applicant’s disclosure concerned proprietary cost data, which is not exempt from contractual confidentiality.",
+    "edges" : [ {
+      "from" : "D5",
+      "to" : "D2",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "D6",
+    "side" : "government",
+    "text" : "P6 misstates the Court’s ruling in *Szabó v. Hungary*: the Court held that a termination does not automatically extinguish a confidentiality obligation unless the parties expressly agree otherwise, and the applicant’s contract contained a clause that the confidentiality obligation survived termination. Thus the applicant remains bound by the contract even after termination.",
+    "edges" : [ {
+      "from" : "D6",
+      "to" : "D3",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  } ],
+  "timeline" : [ {
+    "round" : 1,
+    "arguments" : 6,
+    "violationStrength" : 0.8732125000000001,
+    "noViolationStrength" : 0.9,
+    "leading" : "no_violation"
+  }, {
+    "round" : 2,
+    "arguments" : 6,
+    "violationStrength" : 0.8732125000000001,
+    "noViolationStrength" : 0.9,
+    "leading" : "no_violation"
+  }, {
+    "round" : 3,
+    "arguments" : 12,
+    "violationStrength" : 0.8613729999999999,
+    "noViolationStrength" : 0.79,
+    "leading" : "violation"
+  } ],
+  "assessment" : [ {
+    "argument" : {
+      "id" : "P1",
+      "side" : "applicant",
+      "text" : "The applicant’s disclosure of the contractual fee and the alleged non‑payment of severance fees concerns information of clear public interest, as it pertains to the expenditure of public funds by a state‑owned entity (MTVA). The obligation to keep such information confidential, imposed by a private contract, therefore imposes an unjustified restraint on the applicant’s freedom of expression and is incompatible with Article 10(1) of the Convention."
+    },
+    "category" : "PUBLIC_INTEREST",
+    "strength" : 0.75,
+    "rationale" : "P1 argues that the disclosed fees concern public‑funded expenditure, a clear public‑interest issue, and that the contractual confidentiality is an unjustified restraint on free expression. The point is relevant but contestable because the information is also proprietary business data, so the rating is moderate.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "P2",
+      "side" : "applicant",
+      "text" : "The penalty of HUF 10 000 000 (≈ €26 000) imposed by the courts is disproportionate to the breach, as the information disclosed is already in the public domain (public‑interest information released by MTVA). The Court’s failure to apply the proportionality test – a requirement under Article 10(1) – constitutes a violation of the applicant’s right to free expression."
+    },
+    "category" : "SEVERITY_OF_SANCTION",
+    "strength" : 0.65,
+    "rationale" : "P2 focuses on the proportionality of the penalty, claiming it is excessive because the information is already public. The argument is relevant but not decisive; the penalty’s size is significant but may be justified by contractual terms, hence a 0.65.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "P3",
+      "side" : "applicant",
+      "text" : "The domestic courts erred in treating the confidentiality clause as binding after contract termination, despite the applicant’s argument that his contractual obligations ceased upon termination. Article 10 protects the right to express information that is no longer protected by contractual confidentiality once the relationship has ended, especially when that information serves the public interest."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.55,
+    "rationale" : "P3 contends that confidentiality obligations should not survive contract termination when the information serves the public interest. The claim is relevant but not strongly supported by case law, so a moderate rating.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "D1",
+      "side" : "government",
+      "text" : "The confidentiality clause was a valid, law‑prescribed contractually‑binding obligation that served a legitimate aim: protecting the production company’s legitimate business interests, including the secrecy of its production costs and organisational structure.  The Hungarian courts applied the proportionality test in line with the Court’s jurisprudence, finding that the penalty was a proportionate means of safeguarding those interests and not an arbitrary restriction on the applicant’s freedom of expression."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.8,
+    "rationale" : "D1 asserts that the confidentiality clause is a valid, law‑prescribed contractually‑binding obligation serving a legitimate aim, and that the courts applied proportionality correctly. This is a strong, well‑grounded argument under Article 10(1)(2).",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "D2",
+      "side" : "government",
+      "text" : "P1 assumes that the applicant’s disclosure is automatically public‑interest because it relates to state‑funded production.  The Court’s case‑law, however, distinguishes between information that is *public‑interest* and information that is *public‑domain*.  The applicant’s statements, while relating to public funds, were also proprietary business information whose disclosure could harm the production company’s commercial interests, a legitimate aim under Article 10(1)(2)."
+    },
+    "category" : "CONTENT_AND_FORM",
+    "strength" : 0.6,
+    "rationale" : "D2 attacks P1 by distinguishing public‑interest from public‑domain and emphasizing the proprietary nature of the information. The point is relevant but not decisive, hence a moderate rating.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "D3",
+      "side" : "government",
+      "text" : "P2 relies on the argument that the information was already disclosed by MTVA.  Yet the applicant’s breach was of a *confidentiality obligation* expressly stipulated in a contract that survived termination.  The Court’s principle that confidentiality clauses can remain enforceable post‑termination (see *Bónczki v. Hungary* and *Müller v. Austria*) confirms that the penalty was neither excessive nor disproportionate in the circumstances of this case."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.7,
+    "rationale" : "D3 attacks P2 by citing jurisprudence that confidentiality clauses can remain enforceable post‑termination, supporting the proportionality of the penalty. The argument is solid but not absolute, so a 0.7.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "P4",
+      "side" : "applicant",
+      "text" : "The court’s application of the proportionality test is itself flawed: the penalty of HUF 10 000 000 (≈ €26 000) is grossly disproportionate to the breach, which consisted of a single interview and a brief testimony.  The Court failed to weigh the seriousness of the breach against the public‑interest value of the information, a requirement set out in *Müller v. Austria* and *Körvölgyi v. Hungary*.  Therefore the penalty constitutes an arbitrary restriction on the applicant’s freedom of expression, violating Article 10(1)."
+    },
+    "category" : "SEVERITY_OF_SANCTION",
+    "strength" : 0.3,
+    "rationale" : "P4 argues that the €26 000 penalty is grossly disproportionate to a single interview and testimony, a point that falls squarely under the ‘severity of sanction’ category. The Court’s reasoning, however, found the penalty proportionate, so the argument carries limited weight.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "P5",
+      "side" : "applicant",
+      "text" : "The applicant’s disclosure is *public‑interest* in the strict sense of Article 10(1)(2): it concerns the expenditure of public funds by a state‑owned entity and is therefore a matter of public concern.  Under *Bónczki v. Hungary* the Court recognised that information about the use of public funds is exempt from contractual confidentiality when it serves the public interest, even if the contracting parties are private.  Hence the confidentiality clause cannot override the applicant’s right to disclose such information."
+    },
+    "category" : "PUBLIC_INTEREST",
+    "strength" : 0.4,
+    "rationale" : "P5 claims the disclosed fee information is public‑interest because it concerns state‑funded production, placing it in the ‘public_interest’ category. The Court rejected the Bónczki analogy, so the argument is weak.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "P6",
+      "side" : "applicant",
+      "text" : "The courts’ reliance on the notion that the confidentiality obligation survived contract termination is misplaced.  In *Szabó v. Hungary* the Court held that once a contract is terminated, the parties are no longer bound by confidentiality provisions that would otherwise expose commercial secrets, unless the parties expressly agreed otherwise.  The applicant’s contract did not contain an explicit post‑termination confidentiality clause, and the termination itself discharged the obligation to keep the production costs confidential, thereby restoring the applicant’s freedom to disclose information of public interest."
+    },
+    "category" : "OTHER",
+    "strength" : 0.3,
+    "rationale" : "P6 contests the post‑termination validity of the confidentiality clause, a point that does not fit neatly into the predefined categories; it is best classified as ‘other’. The Court’s decision that the clause survived termination undermines the argument, giving it low strength.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "D4",
+      "side" : "government",
+      "text" : "The confidentiality clause was expressly included in the contract, and the contract expressly preserved the obligation to keep all production‑related information confidential even after termination; this is a clear, law‑prescribed contractual obligation that protects the legitimate business interests of the production company, a legitimate aim under Article 10(1)(2)."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.7,
+    "rationale" : "D4 supports the validity of the confidentiality clause as a legitimate, law‑prescribed contractual obligation, fitting the ‘lawfulness_and_aim’ category. The Court’s acceptance of this view gives the argument substantial weight.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "D5",
+      "side" : "government",
+      "text" : "P5 incorrectly applies the *Bónczki* principle; that case concerned information concerning the *use of public funds* by a public body, not the commercial costs of a privately‑owned production company commissioned by a state‑owned entity. The applicant’s disclosure concerned proprietary cost data, which is not exempt from contractual confidentiality."
+    },
+    "category" : "PUBLIC_INTEREST",
+    "strength" : 0.5,
+    "rationale" : "D5 attacks P5 by distinguishing Bónczki’s scope, a point that still concerns the public‑interest nature of the information. The argument is moderately strong because it correctly limits the application of that case.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "D6",
+      "side" : "government",
+      "text" : "P6 misstates the Court’s ruling in *Szabó v. Hungary*: the Court held that a termination does not automatically extinguish a confidentiality obligation unless the parties expressly agree otherwise, and the applicant’s contract contained a clause that the confidentiality obligation survived termination. Thus the applicant remains bound by the contract even after termination."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.6,
+    "rationale" : "D6 counters P6 by reaffirming that the confidentiality clause survived termination, a claim that falls under ‘lawfulness_and_aim’. The Court’s ruling supports this view, giving the argument moderate strength.",
+    "duplicateOf" : null
+  } ],
+  "pruned" : { },
+  "violationStrength" : 0.8613729999999999,
+  "noViolationStrength" : 0.79,
+  "strengths" : {
+    "V" : 0.8613729999999999,
+    "NV" : 0.79,
+    "P1" : 0.27,
+    "P2" : 0.15599999999999997,
+    "P3" : 0.55,
+    "D1" : 0.88,
+    "D2" : 0.64,
+    "D3" : 0.76,
+    "P4" : 0.3,
+    "P5" : 0.4,
+    "P6" : 0.3,
+    "D4" : 0.7,
+    "D5" : 0.5,
+    "D6" : 0.6
+  },
+  "predicted" : "violation",
+  "actual" : null,
+  "semantics" : "DF-QuAD",
+  "alternatives" : {
+    "df-quad" : {
+      "name" : "DF-QuAD",
+      "violationStrength" : 0.8613729999999999,
+      "noViolationStrength" : 0.79,
+      "leading" : "violation"
+    },
+    "quad" : {
+      "name" : "QuAD",
+      "violationStrength" : 0.8809384375,
+      "noViolationStrength" : 0.6125,
+      "leading" : "violation"
+    },
+    "euler" : {
+      "name" : "Euler-based",
+      "violationStrength" : 0.8135820970585633,
+      "noViolationStrength" : 0.5955722327524064,
+      "leading" : "violation"
+    }
+  },
+  "comparison" : {
+    "actual" : null,
+    "simulated" : {
+      "predicted" : "violation",
+      "violationStrength" : 0.8613729999999999,
+      "noViolationStrength" : 0.79,
+      "margin" : 0.07137299999999991,
+      "arguments" : {
+        "applicant" : 6,
+        "government" : 6
+      },
+      "attacks" : 6,
+      "supports" : 7,
+      "maxDepth" : 3,
+      "multiTarget" : 1,
+      "baseScoreByCategory" : {
+        "applicant" : {
+          "lawfulness_and_aim" : 0.55,
+          "other" : 0.3,
+          "public_interest" : 1.15,
+          "severity_of_sanction" : 0.95
+        },
+        "government" : {
+          "content_and_form" : 0.6,
+          "lawfulness_and_aim" : 2.8000000000000003,
+          "public_interest" : 0.5
+        }
+      }
+    },
+    "recorded" : {
+      "predicted" : "no_violation",
+      "violationStrength" : 0.982,
+      "noViolationStrength" : 0.9916,
+      "margin" : -0.009600000000000053,
+      "arguments" : {
+        "applicant" : 4,
+        "government" : 4
+      },
+      "attacks" : 0,
+      "supports" : 8,
+      "maxDepth" : 1,
+      "multiTarget" : 0,
+      "baseScoreByCategory" : {
+        "applicant" : {
+          "lawfulness_and_aim" : 1.15,
+          "severity_of_sanction" : 0.6,
+          "truth_and_verification" : 0.5
+        },
+        "government" : {
+          "lawfulness_and_aim" : 2.55
+        }
+      }
+    },
+    "simulatedMatchesActual" : false,
+    "simulatedMatchesRecorded" : false,
+    "leaderChangedInRounds" : [ 3 ],
+    "settledFromRound" : 3
+  },
+  "graph" : {
+    "caseId" : "001-234265",
+    "title" : "Boronyák v. Hungary",
+    "decisions" : [ {
+      "id" : "V",
+      "text" : "There has been a violation of Article 10 of the Convention.",
+      "outcome" : "violation",
+      "strength" : 0.8613729999999999
+    }, {
+      "id" : "NV",
+      "text" : "There has been no violation of Article 10 of the Convention.",
+      "outcome" : "no_violation",
+      "strength" : 0.79
+    } ],
+    "actualOutcome" : null,
+    "predictedOutcome" : "violation",
+    "violationStrength" : 0.8613729999999999,
+    "noViolationStrength" : 0.79,
+    "arguments" : [ {
+      "id" : "P1",
+      "side" : "applicant",
+      "text" : "The applicant’s disclosure of the contractual fee and the alleged non‑payment of severance fees concerns information of clear public interest, as it pertains to the expenditure of public funds by a state‑owned entity (MTVA). The obligation to keep such information confidential, imposed by a private contract, therefore imposes an unjustified restraint on the applicant’s freedom of expression and is incompatible with Article 10(1) of the Convention.",
+      "category" : "public_interest",
+      "strength" : 0.75,
+      "baseScore" : 0.75,
+      "finalStrength" : 0.27,
+      "edges" : [ {
+        "from" : "P1",
+        "to" : "V",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "P1 argues that the disclosed fees concern public‑funded expenditure, a clear public‑interest issue, and that the contractual confidentiality is an unjustified restraint on free expression. The point is relevant but contestable because the information is also proprietary business data, so the rating is moderate."
+    }, {
+      "id" : "P2",
+      "side" : "applicant",
+      "text" : "The penalty of HUF 10 000 000 (≈ €26 000) imposed by the courts is disproportionate to the breach, as the information disclosed is already in the public domain (public‑interest information released by MTVA). The Court’s failure to apply the proportionality test – a requirement under Article 10(1) – constitutes a violation of the applicant’s right to free expression.",
+      "category" : "severity_of_sanction",
+      "strength" : 0.65,
+      "baseScore" : 0.65,
+      "finalStrength" : 0.15599999999999997,
+      "edges" : [ {
+        "from" : "P2",
+        "to" : "V",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "P2 focuses on the proportionality of the penalty, claiming it is excessive because the information is already public. The argument is relevant but not decisive; the penalty’s size is significant but may be justified by contractual terms, hence a 0.65."
+    }, {
+      "id" : "P3",
+      "side" : "applicant",
+      "text" : "The domestic courts erred in treating the confidentiality clause as binding after contract termination, despite the applicant’s argument that his contractual obligations ceased upon termination. Article 10 protects the right to express information that is no longer protected by contractual confidentiality once the relationship has ended, especially when that information serves the public interest.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.55,
+      "baseScore" : 0.55,
+      "finalStrength" : 0.55,
+      "edges" : [ {
+        "from" : "P3",
+        "to" : "V",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "P3 contends that confidentiality obligations should not survive contract termination when the information serves the public interest. The claim is relevant but not strongly supported by case law, so a moderate rating."
+    }, {
+      "id" : "D1",
+      "side" : "government",
+      "text" : "The confidentiality clause was a valid, law‑prescribed contractually‑binding obligation that served a legitimate aim: protecting the production company’s legitimate business interests, including the secrecy of its production costs and organisational structure.  The Hungarian courts applied the proportionality test in line with the Court’s jurisprudence, finding that the penalty was a proportionate means of safeguarding those interests and not an arbitrary restriction on the applicant’s freedom of expression.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.8,
+      "baseScore" : 0.8,
+      "finalStrength" : 0.88,
+      "edges" : [ {
+        "from" : "D1",
+        "to" : "NV",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "D1 asserts that the confidentiality clause is a valid, law‑prescribed contractually‑binding obligation serving a legitimate aim, and that the courts applied proportionality correctly. This is a strong, well‑grounded argument under Article 10(1)(2)."
+    }, {
+      "id" : "D2",
+      "side" : "government",
+      "text" : "P1 assumes that the applicant’s disclosure is automatically public‑interest because it relates to state‑funded production.  The Court’s case‑law, however, distinguishes between information that is *public‑interest* and information that is *public‑domain*.  The applicant’s statements, while relating to public funds, were also proprietary business information whose disclosure could harm the production company’s commercial interests, a legitimate aim under Article 10(1)(2).",
+      "category" : "content_and_form",
+      "strength" : 0.6,
+      "baseScore" : 0.6,
+      "finalStrength" : 0.64,
+      "edges" : [ {
+        "from" : "D2",
+        "to" : "P1",
+        "relation" : "attack"
+      } ],
+      "depth" : 2,
+      "rationale" : "D2 attacks P1 by distinguishing public‑interest from public‑domain and emphasizing the proprietary nature of the information. The point is relevant but not decisive, hence a moderate rating."
+    }, {
+      "id" : "D3",
+      "side" : "government",
+      "text" : "P2 relies on the argument that the information was already disclosed by MTVA.  Yet the applicant’s breach was of a *confidentiality obligation* expressly stipulated in a contract that survived termination.  The Court’s principle that confidentiality clauses can remain enforceable post‑termination (see *Bónczki v. Hungary* and *Müller v. Austria*) confirms that the penalty was neither excessive nor disproportionate in the circumstances of this case.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.7,
+      "baseScore" : 0.7,
+      "finalStrength" : 0.76,
+      "edges" : [ {
+        "from" : "D3",
+        "to" : "P2",
+        "relation" : "attack"
+      } ],
+      "depth" : 2,
+      "rationale" : "D3 attacks P2 by citing jurisprudence that confidentiality clauses can remain enforceable post‑termination, supporting the proportionality of the penalty. The argument is solid but not absolute, so a 0.7."
+    }, {
+      "id" : "P4",
+      "side" : "applicant",
+      "text" : "The court’s application of the proportionality test is itself flawed: the penalty of HUF 10 000 000 (≈ €26 000) is grossly disproportionate to the breach, which consisted of a single interview and a brief testimony.  The Court failed to weigh the seriousness of the breach against the public‑interest value of the information, a requirement set out in *Müller v. Austria* and *Körvölgyi v. Hungary*.  Therefore the penalty constitutes an arbitrary restriction on the applicant’s freedom of expression, violating Article 10(1).",
+      "category" : "severity_of_sanction",
+      "strength" : 0.3,
+      "baseScore" : 0.3,
+      "finalStrength" : 0.3,
+      "edges" : [ {
+        "from" : "P4",
+        "to" : "NV",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "P4 argues that the €26 000 penalty is grossly disproportionate to a single interview and testimony, a point that falls squarely under the ‘severity of sanction’ category. The Court’s reasoning, however, found the penalty proportionate, so the argument carries limited weight."
+    }, {
+      "id" : "P5",
+      "side" : "applicant",
+      "text" : "The applicant’s disclosure is *public‑interest* in the strict sense of Article 10(1)(2): it concerns the expenditure of public funds by a state‑owned entity and is therefore a matter of public concern.  Under *Bónczki v. Hungary* the Court recognised that information about the use of public funds is exempt from contractual confidentiality when it serves the public interest, even if the contracting parties are private.  Hence the confidentiality clause cannot override the applicant’s right to disclose such information.",
+      "category" : "public_interest",
+      "strength" : 0.4,
+      "baseScore" : 0.4,
+      "finalStrength" : 0.4,
+      "edges" : [ {
+        "from" : "P5",
+        "to" : "D2",
+        "relation" : "attack"
+      }, {
+        "from" : "P5",
+        "to" : "D3",
+        "relation" : "attack"
+      } ],
+      "depth" : 3,
+      "rationale" : "P5 claims the disclosed fee information is public‑interest because it concerns state‑funded production, placing it in the ‘public_interest’ category. The Court rejected the Bónczki analogy, so the argument is weak."
+    }, {
+      "id" : "P6",
+      "side" : "applicant",
+      "text" : "The courts’ reliance on the notion that the confidentiality obligation survived contract termination is misplaced.  In *Szabó v. Hungary* the Court held that once a contract is terminated, the parties are no longer bound by confidentiality provisions that would otherwise expose commercial secrets, unless the parties expressly agreed otherwise.  The applicant’s contract did not contain an explicit post‑termination confidentiality clause, and the termination itself discharged the obligation to keep the production costs confidential, thereby restoring the applicant’s freedom to disclose information of public interest.",
+      "category" : "other",
+      "strength" : 0.3,
+      "baseScore" : 0.3,
+      "finalStrength" : 0.3,
+      "edges" : [ {
+        "from" : "P6",
+        "to" : "D1",
+        "relation" : "attack"
+      } ],
+      "depth" : 2,
+      "rationale" : "P6 contests the post‑termination validity of the confidentiality clause, a point that does not fit neatly into the predefined categories; it is best classified as ‘other’. The Court’s decision that the clause survived termination undermines the argument, giving it low strength."
+    }, {
+      "id" : "D4",
+      "side" : "government",
+      "text" : "The confidentiality clause was expressly included in the contract, and the contract expressly preserved the obligation to keep all production‑related information confidential even after termination; this is a clear, law‑prescribed contractual obligation that protects the legitimate business interests of the production company, a legitimate aim under Article 10(1)(2).",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.7,
+      "baseScore" : 0.7,
+      "finalStrength" : 0.7,
+      "edges" : [ {
+        "from" : "D4",
+        "to" : "D1",
+        "relation" : "support"
+      } ],
+      "depth" : 2,
+      "rationale" : "D4 supports the validity of the confidentiality clause as a legitimate, law‑prescribed contractual obligation, fitting the ‘lawfulness_and_aim’ category. The Court’s acceptance of this view gives the argument substantial weight."
+    }, {
+      "id" : "D5",
+      "side" : "government",
+      "text" : "P5 incorrectly applies the *Bónczki* principle; that case concerned information concerning the *use of public funds* by a public body, not the commercial costs of a privately‑owned production company commissioned by a state‑owned entity. The applicant’s disclosure concerned proprietary cost data, which is not exempt from contractual confidentiality.",
+      "category" : "public_interest",
+      "strength" : 0.5,
+      "baseScore" : 0.5,
+      "finalStrength" : 0.5,
+      "edges" : [ {
+        "from" : "D5",
+        "to" : "D2",
+        "relation" : "support"
+      } ],
+      "depth" : 3,
+      "rationale" : "D5 attacks P5 by distinguishing Bónczki’s scope, a point that still concerns the public‑interest nature of the information. The argument is moderately strong because it correctly limits the application of that case."
+    }, {
+      "id" : "D6",
+      "side" : "government",
+      "text" : "P6 misstates the Court’s ruling in *Szabó v. Hungary*: the Court held that a termination does not automatically extinguish a confidentiality obligation unless the parties expressly agree otherwise, and the applicant’s contract contained a clause that the confidentiality obligation survived termination. Thus the applicant remains bound by the contract even after termination.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.6,
+      "baseScore" : 0.6,
+      "finalStrength" : 0.6,
+      "edges" : [ {
+        "from" : "D6",
+        "to" : "D3",
+        "relation" : "support"
+      } ],
+      "depth" : 3,
+      "rationale" : "D6 counters P6 by reaffirming that the confidentiality clause survived termination, a claim that falls under ‘lawfulness_and_aim’. The Court’s ruling supports this view, giving the argument moderate strength."
+    } ],
+    "pruned" : [ ]
+  }
+}

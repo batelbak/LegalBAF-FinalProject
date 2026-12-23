@@ -1,0 +1,201 @@
+{
+  "caseId" : "001-251025",
+  "title" : "Kunstelj v. Slovenia",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.605
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.5299909999999999
+  } ],
+  "actualOutcome" : null,
+  "predictedOutcome" : "violation",
+  "violationStrength" : 0.605,
+  "noViolationStrength" : 0.5299909999999999,
+  "arguments" : [ {
+    "id" : "P1",
+    "side" : "applicant",
+    "text" : "The applicant’s blog was a personal, non‑commercial outlet used solely for private expression; the posts were not aimed at influencing public opinion or policy. Under Article 10(1)(a) and the Court’s jurisprudence on the protection of private life, the applicant’s right to free expression should have been respected, and any interference must be justified as necessary and proportionate, which it was not.",
+    "category" : "public_interest",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.20999999999999996,
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "P1 argues that the blog was a private, non‑commercial outlet and therefore did not contribute to a public debate, which is a question of whether the publication falls within the public‑interest exception to Article 10. The argument is relevant but contestable, hence a 0.6."
+  }, {
+    "id" : "P2",
+    "side" : "applicant",
+    "text" : "The Supreme Court’s conclusion that the applicant’s speech was merely “use of language” and not an exercise of Article 10 is a misinterpretation of the Court’s case‑law, which consistently holds that the right to free expression applies to all forms of publication, including personal blogs, regardless of the author’s status as a journalist.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.7,
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "P2 challenges the Supreme Court’s interpretation of Article 10, asserting that the right applies to all forms of publication, including personal blogs. This is a legal‑interpretation argument about the scope of the protection, i.e. the lawfulness and aim of the interference. It is fairly strong but not decisive, so 0.7."
+  }, {
+    "id" : "P3",
+    "side" : "applicant",
+    "text" : "The prison sentence imposed under Article 158 and 159 of the Criminal Code represents an excessive, disproportionate restriction on the applicant’s liberty, violating Article 10(2) and the principle of proportionality. The Court’s own precedent (e.g., *E. v. Slovakia*, 2002) has repeatedly ruled that imprisonment for defamation is only justified when all less restrictive measures have proven ineffective, which was not demonstrated here.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.8,
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "P3 contends that the prison sentence is excessive and disproportionate, directly addressing the nature and severity of the sanction. The argument is highly relevant to Article 10(2) and the proportionality principle, warranting a strength of 0.8."
+  }, {
+    "id" : "D1",
+    "side" : "government",
+    "text" : "The interference was prescribed by law and pursued a legitimate aim – the protection of the private prosecutors’ right to personal integrity and the maintenance of public order – which the Court has repeatedly affirmed as a legitimate aim under Article 10(2).",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.8,
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "D1 asserts that the interference was prescribed by law and pursued a legitimate aim (protection of private life and public order). This is a core legal‑lawfulness argument, strong and central to the case, hence 0.8."
+  }, {
+    "id" : "D2",
+    "side" : "government",
+    "text" : "The criminal sanctions imposed were necessary and proportionate: imprisonment was imposed only after all less restrictive measures (civil fines, injunctions, and the applicant’s own agreement to comply) failed to prevent ongoing violations, in line with the Court’s jurisprudence on the necessity of a proportional response to persistent defamation.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.7,
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "D2 argues that the sanctions were necessary and proportionate because all less restrictive measures failed. It deals with the proportionality of the penalty, a key Article 10(2) issue, giving it a 0.7."
+  }, {
+    "id" : "D3",
+    "side" : "government",
+    "text" : "The applicant’s blog, though not a professional media outlet, was used as a medium for repeated, hostile attacks that caused real harm to the private prosecutors; the Court has held that such conduct falls outside the scope of protected political speech and is not justified by the principle of freedom of expression in a democratic society.",
+    "category" : "content_and_form",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "D3 focuses on the hostile, non‑professional nature of the blog content and its exclusion from protected political speech. This is a content‑and‑form argument, relevant but not decisive, so 0.6."
+  }, {
+    "id" : "D4",
+    "side" : "government",
+    "text" : "The Criminal Code, Art. 158 §1 and 159 §1, expressly criminalises the publication of false statements that damage a person’s reputation, and the courts have applied these provisions consistently to protect personal integrity. The statutory sanction of imprisonment is a legitimate, prescribed means to deter persistent defamation when less restrictive measures fail, in line with the Court’s jurisprudence on the necessity of proportional response.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.8,
+    "edges" : [ {
+      "from" : "D4",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "The argument cites the statutory criminalisation of false statements and the consistent application of the law to protect personal integrity, which directly addresses the legality of the interference and its legitimate aim under Article 10(2)."
+  }, {
+    "id" : "D5",
+    "side" : "government",
+    "text" : "The applicant’s repeated re‑publication of the offending material, despite court‑ordered injunctions and civil fines, demonstrates that the earlier, milder sanctions were ineffective. Under the principle of ultima ratio, the courts were obliged to resort to a more severe measure, and the prison sentence was the only proportionate option available to prevent further harm to V.V. and Š.P.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.7,
+    "edges" : [ {
+      "from" : "D5",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "It argues that earlier, milder sanctions failed and that the prison sentence was the only proportionate option, focusing on the proportionality and necessity of the sanction – a key element of the severity_of_sanction category."
+  }, {
+    "id" : "D6",
+    "side" : "government",
+    "text" : "The argument that the applicant’s blog is merely “use of language” ignores the Court’s established position that the medium is irrelevant; what matters is the content and its impact. The posts were widely read (35 000 followers, links by other media) and caused real distress, qualifying as a threat to the protected private life of the plaintiffs, thereby justifying the state’s interference under Art. 10(2).",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "finalStrength" : 0.75,
+    "edges" : [ {
+      "from" : "D6",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "It stresses that the medium is irrelevant and that the content’s impact justifies state interference, thereby addressing the lawful basis and legitimate aim of the interference under Article 10(2)."
+  }, {
+    "id" : "D7",
+    "side" : "government",
+    "text" : "The interference was not arbitrary but a lawful, proportionate response to a sustained threat to the private prosecutors’ personal integrity, which is a legitimate aim under Article 10(2) and has been repeatedly upheld by the Court in cases of persistent defamation.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "finalStrength" : 0.75,
+    "edges" : [ {
+      "from" : "D7",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "The argument focuses on whether the interference was lawful, pursued a legitimate aim (protecting private integrity) and was proportionate – all elements of the lawfulness_and_aim category. Its weight is high because it addresses the core of Article 10(2) but is not decisive, as the Court must still weigh proportionality and necessity."
+  }, {
+    "id" : "D8",
+    "side" : "government",
+    "text" : "P1’s claim that the applicant’s blog is a private, non‑commercial outlet used solely for private expression ignores the Court’s doctrine that the content’s effect, not the author’s status, determines protection under Article 10. The posts were widely disseminated (35 000 followers, links by other media) and caused real distress, thus falling squarely within the scope of protected speech.",
+    "category" : "content_and_form",
+    "strength" : 0.65,
+    "baseScore" : 0.65,
+    "finalStrength" : 0.65,
+    "edges" : [ {
+      "from" : "D8",
+      "to" : "P1",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "This argument attacks the applicant’s claim by stressing the content’s effect and the widespread dissemination, which are key aspects of content_and_form. It is moderately strong because it counters the private‑expression defence but does not directly address proportionality or legality."
+  }, {
+    "id" : "D9",
+    "side" : "government",
+    "text" : "The criminal sanctions imposed were the last resort after all less restrictive measures failed – civil fines, injunctions and the applicant’s own agreement to comply – a sequence that satisfies the Court’s requirement of necessity and proportionality in the face of persistent defamation.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.8,
+    "edges" : [ {
+      "from" : "D9",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "The argument again deals with the lawful, necessary, and proportionate nature of the sanctions, emphasizing the sequence of measures. It is slightly stronger than D7 because it explicitly cites the requirement of necessity and proportionality, making it a central point in the Article 10(2) analysis."
+  } ],
+  "pruned" : [ ]
+}

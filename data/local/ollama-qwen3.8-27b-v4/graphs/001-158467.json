@@ -1,0 +1,191 @@
+{
+  "caseId" : "001-158467",
+  "title" : "J.B. v. Poland",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.97375
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.5188985000000002
+  } ],
+  "actualOutcome" : null,
+  "predictedOutcome" : "violation",
+  "violationStrength" : 0.97375,
+  "noViolationStrength" : 0.5188985000000002,
+  "arguments" : [ {
+    "id" : "A1",
+    "side" : "applicant",
+    "text" : "The applicant submitted that the interference with his freedom of expression had been in breach of Article 10 § 2 of the Convention. He argued that the domestic courts had failed to take into account that the impugned statements had been made as a form of defence against defamatory allegations contained in the press articles published before the conference.",
+    "category" : "prior_conduct",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "finalStrength" : 0.85,
+    "edges" : [ {
+      "from" : "A1",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "A1",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Context of responding to prior defamatory press reports is a key factor in balancing Article 10 rights.",
+    "factor" : "prior_conduct",
+    "secondFactor" : "public_interest",
+    "concession" : false
+  }, {
+    "id" : "G1",
+    "side" : "government",
+    "text" : "The Government submitted that the allegations made by the applicant during the press conference amounted to statements of fact rather than to value judgments and that the applicant should therefore have proved the authenticity of the facts he referred to. They stressed the domestic courts' finding that the applicant had failed to prove the veracity of his allegations.",
+    "category" : "truth_and_verification",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "finalStrength" : 0.75,
+    "edges" : [ {
+      "from" : "G1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "The requirement to prove the truth of factual allegations is a standard legal test in defamation cases.",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : "procedural_fairness",
+    "concession" : false
+  }, {
+    "id" : "A4",
+    "side" : "applicant",
+    "text" : "As regards the nature and severity of the sanction imposed, the applicant submitted that the order to publish apologies in the press and on the TV channel entailed costs amounting to approximately 100,000 Polish zlotys (PLN) (approx. 25,000 euros (EUR)).",
+    "category" : "severity_of_sanction",
+    "strength" : 0.65,
+    "baseScore" : 0.65,
+    "finalStrength" : 0.65,
+    "edges" : [ {
+      "from" : "A4",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "A4",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "The financial cost of the apology order is a relevant factor in assessing the proportionality of the sanction.",
+    "factor" : "sanction",
+    "secondFactor" : "reach_and_impact",
+    "concession" : false
+  }, {
+    "id" : "G2",
+    "side" : "government",
+    "text" : "They also argued that from what was said during the press conference in question – as examined by the domestic courts – it appeared that the applicant had been referring to the newspaper Super Express and its journalists, even though no particular person had been identified by name.",
+    "category" : "content_and_form",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.42,
+    "edges" : [ {
+      "from" : "G2",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "The context of the press conference made it clear to the audience that the statements referred to Super Express.",
+    "factor" : "reach_and_impact",
+    "secondFactor" : "tone_and_form",
+    "concession" : false
+  }, {
+    "id" : "A2",
+    "side" : "applicant",
+    "text" : "He further submitted that at the press conference on 30 October 2006 he had not mentioned any journalist by name or given the title of any newspaper. Therefore, he should not have been ordered to apologise for the statements he had made there. The applicant considered the domestic court's finding in this respect arbitrary.",
+    "category" : "content_and_form",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "finalStrength" : 0.3,
+    "edges" : [ {
+      "from" : "A2",
+      "to" : "G2",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "The argument that the applicant did not name the newspaper is weak given the context of the press conference.",
+    "factor" : "reach_and_impact",
+    "secondFactor" : "tone_and_form",
+    "concession" : false
+  }, {
+    "id" : "G3",
+    "side" : "government",
+    "text" : "They further submitted that at the relevant time the applicant had been a public figure and the matter was therefore of general public concern. However, they considered that this could not justify making public untrue information infringing the personal rights of others.",
+    "category" : "status_of_person",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.7,
+    "edges" : [ {
+      "from" : "G3",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "The applicant's status as a public figure and the public interest in the matter are relevant to the balancing of rights.",
+    "factor" : "target_status",
+    "secondFactor" : "public_interest",
+    "concession" : false
+  }, {
+    "id" : "G4",
+    "side" : "government",
+    "text" : "The Government concluded that the domestic courts had managed to strike a fair balance between the applicant's freedom of expression and the need to protect the professional credibility of the press; the domestic courts' reaction was thus proportionate to the legitimate aim pursued.",
+    "category" : "other",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.48,
+    "edges" : [ {
+      "from" : "G4",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "The domestic courts' balancing of the applicant's rights and the protection of the press's credibility is a key factor in the case.",
+    "factor" : "domestic_reasoning",
+    "secondFactor" : "competing_interest",
+    "concession" : false
+  }, {
+    "id" : "A3",
+    "side" : "applicant",
+    "text" : "He continued that, by sanctioning him for making his statements, the domestic courts had failed to strike a fair balance in weighing up his right to freedom of expression as guaranteed by Article 10 of the Convention. In this respect he considered that in the present case there had been no element of a “pressing social need”.",
+    "category" : "other",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.4,
+    "edges" : [ {
+      "from" : "A3",
+      "to" : "G4",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "The argument that the domestic courts failed to strike a fair balance is a general claim without specific legal reasoning.",
+    "factor" : "necessity_overall",
+    "secondFactor" : "domestic_reasoning",
+    "concession" : false
+  }, {
+    "id" : "G5",
+    "side" : "government",
+    "text" : "Consequently, the Government invited the Court to find no violation of Article 10 of the Convention in the present case.",
+    "category" : "other",
+    "strength" : 0.35,
+    "baseScore" : 0.35,
+    "finalStrength" : 0.35,
+    "edges" : [ {
+      "from" : "G5",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "The Government's conclusion that there was no violation is a general claim without specific legal reasoning.",
+    "factor" : "necessity_overall",
+    "secondFactor" : "domestic_reasoning",
+    "concession" : false
+  } ],
+  "pruned" : [ ]
+}

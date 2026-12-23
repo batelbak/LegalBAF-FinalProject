@@ -1,0 +1,1649 @@
+{
+  "caseId" : "001-192010",
+  "title" : "Wirtschafts-Trend Zeitschriften-Verlagsgesellschaft m.b.H. (no 3) v. Austria",
+  "rounds" : 3,
+  "maxArguments" : 3,
+  "events" : [ {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P1",
+    "text" : "The regional court’s imposition of a €1,453.46 monetary sanction, the order to reimburse legal costs, and the mandatory publication of an extract of the judgment in the applicant’s magazine constitute a direct interference with the applicant’s freedom of expression, as the applicant was prevented from publishing the article and was compelled to publish a state‑mandated statement in its own medium.",
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "V",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P2",
+    "text" : "The interference was not justified by a legitimate aim. The courts’ reasoning relied on a presumed damage to Mrs G’s legitimate interest in privacy, yet the article concerned a matter of great public interest – the criminal proceedings against a sitting Member of Parliament – and the publisher exercised the right to report on it. The courts failed to demonstrate that the protection of Mrs G’s privacy outweighed the public interest in the information disseminated.",
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "V",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P3",
+    "text" : "The sanctions imposed are disproportionate to the alleged harm. The criminal defamation and copyright penalties are severe, particularly the order to publish the judgment’s extract, which effectively coerces the publisher to broadcast state‑approved content. Such a measure exceeds what is necessary to safeguard Mrs G’s interests and therefore violates the proportionality principle underlying Article 10.",
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "V",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D1",
+    "text" : "The domestic courts’ orders were fully prescribed by law: the Criminal Code’s §111 §1 and the Copyright Act §78 explicitly provide for defamation and photo‑copyright sanctions, and the courts applied those provisions in a manner consistent with the statutory text, thereby satisfying the ‘prescribed by law’ requirement of Article 10.",
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "NV",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D2",
+    "text" : "The sanctions pursued a legitimate aim—protecting Mrs G’s legitimate interest in privacy and the integrity of her personal image—while also preserving the rule of law. The courts demonstrated that the publication of the photo in connection with a criminal accusation could cause unwarranted harm to her reputation, and the law expressly permits such protection when a person’s privacy is at stake.",
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "NV",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D3",
+    "text" : "The interference was necessary in a democratic society because the courts offered a proportionate remedy: the monetary fine, reimbursement of costs, and a modest requirement to publish the judgment extract. These measures are adequate to safeguard Mrs G’s interests without unnecessarily impeding the publisher’s right to report on a matter of substantial public interest, thus meeting the necessity and proportionality thresholds of Article 10.",
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "NV",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "P1",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.35,
+    "baseScore" : 0.35,
+    "rationale" : "Limited interference – the article was still published",
+    "strengths" : {
+      "V" : 0.675,
+      "NV" : 0.5,
+      "P1" : 0.35
+    },
+    "violationStrength" : 0.675,
+    "noViolationStrength" : 0.5,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "P2",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "rationale" : "Privacy claim must be weighed against high public‑interest value",
+    "strengths" : {
+      "V" : 0.85375,
+      "NV" : 0.5,
+      "P1" : 0.35,
+      "P2" : 0.55
+    },
+    "violationStrength" : 0.85375,
+    "noViolationStrength" : 0.5,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "P3",
+    "category" : "other",
+    "strength" : 0.45,
+    "baseScore" : 0.45,
+    "rationale" : "Sanctions fall within the range of legally prescribed remedies",
+    "strengths" : {
+      "V" : 0.9195625,
+      "NV" : 0.5,
+      "P1" : 0.35,
+      "P2" : 0.55,
+      "P3" : 0.45
+    },
+    "violationStrength" : 0.9195625,
+    "noViolationStrength" : 0.5,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "D1",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "rationale" : "Statutory provisions are clear and directly applied",
+    "strengths" : {
+      "V" : 0.9195625,
+      "NV" : 0.925,
+      "P1" : 0.35,
+      "P2" : 0.55,
+      "P3" : 0.45,
+      "D1" : 0.85
+    },
+    "violationStrength" : 0.9195625,
+    "noViolationStrength" : 0.925,
+    "leading" : "no_violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "D2",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "rationale" : "Privacy protection is a recognised legitimate aim",
+    "strengths" : {
+      "V" : 0.9195625,
+      "NV" : 0.9849999999999999,
+      "P1" : 0.35,
+      "P2" : 0.55,
+      "P3" : 0.45,
+      "D1" : 0.85,
+      "D2" : 0.8
+    },
+    "violationStrength" : 0.9195625,
+    "noViolationStrength" : 0.9849999999999999,
+    "leading" : "no_violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "D3",
+    "category" : "other",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "rationale" : "Remedy is proportionate to the harm claimed",
+    "strengths" : {
+      "V" : 0.9195625,
+      "NV" : 0.9962499999999999,
+      "P1" : 0.35,
+      "P2" : 0.55,
+      "P3" : 0.45,
+      "D1" : 0.85,
+      "D2" : 0.8,
+      "D3" : 0.75
+    },
+    "violationStrength" : 0.9195625,
+    "noViolationStrength" : 0.9962499999999999,
+    "leading" : "no_violation"
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P4",
+    "text" : "The courts’ justification rests on the presumption that a spouse of a suspect enjoys a higher privacy interest than the public’s right to know about a criminal investigation involving a Member of Parliament. However, the facts show that Mrs G actively participated in the escape and gave interviews, thereby making her a public figure in the context of the proceedings. Under Article 10 jurisprudence, a public figure’s privacy interest is substantially outweighed by the public interest in the information, so the courts’ balancing exercise was defective.",
+    "edges" : [ {
+      "from" : "P4",
+      "to" : "D2",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P5",
+    "text" : "The mandatory publication of the judgment’s extract in the publisher’s own magazine amounts to a state‑mandated editorial decision, effectively compelling the applicant to endorse the state’s version of events. This coercive element is not contemplated by the statutory provisions and exceeds the proportional limits set by Article 10, undermining the claim that the injunction was a proportionate remedy.",
+    "edges" : [ {
+      "from" : "P5",
+      "to" : "D3",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P6",
+    "text" : "The sanctions were imposed despite the article’s ironical style and the court’s own acknowledgment that the comparison with ‘Bonnie and Clyde’ was understood as a colloquial reference to a couple on the run. The courts failed to consider the contextual interpretation of the text, thereby treating a harmless, satirical statement as defamatory. This shows a lack of good‑faith assessment of the factual basis, a requirement in Article 10 case‑law.",
+    "edges" : [ {
+      "from" : "P6",
+      "to" : "P2",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D4",
+    "text" : "Rebuttal: The courts correctly identified Mrs G as a private individual rather than a public figure; her participation in the escape and subsequent interviews does not confer the status of a public figure under the Convention’s jurisprudence, which requires a person to be a prominent figure whose private life is already the subject of public scrutiny. Consequently, the privacy interest in her personal image outweighs the public interest in the matter, justifying the sanction.",
+    "edges" : [ {
+      "from" : "D4",
+      "to" : "P4",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D5",
+    "text" : "Rebuttal: The order to publish an extract of the judgment in the publisher’s own magazine does not constitute a state‑mandated editorial decision; it is a lawful remedy under §78 UrhG and §111 StGB, aimed at correcting the record and ensuring public access to the judicial decision, not at coercing the publisher to endorse the state’s narrative. The measure is proportionate, being limited to a brief extract and not imposing a broader editorial mandate.",
+    "edges" : [ {
+      "from" : "D5",
+      "to" : "P5",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D6",
+    "text" : "Reinforcement: D2’s claim that the sanctions pursued a legitimate aim is strengthened by the statutory mandate of §78 UrhG, which explicitly protects a person’s legitimate interests in privacy against the publication of their image without consent, and by §111 StGB, which criminalises the dissemination of false allegations that harm a person’s reputation. The domestic courts applied these provisions consistently, satisfying the ‘prescribed by law’ and ‘legitimate aim’ requirements of Article 10.",
+    "edges" : [ {
+      "from" : "D6",
+      "to" : "D2",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "P4",
+    "category" : "status_of_person",
+    "strength" : 0.65,
+    "baseScore" : 0.65,
+    "rationale" : "Mrs G’s active role makes her a public figure, so privacy is outweighed by public interest",
+    "strengths" : {
+      "V" : 0.9195625,
+      "NV" : 0.9864999999999999,
+      "P1" : 0.35,
+      "P2" : 0.55,
+      "P3" : 0.45,
+      "D1" : 0.85,
+      "D2" : 0.28,
+      "D3" : 0.75,
+      "P4" : 0.65
+    },
+    "violationStrength" : 0.9195625,
+    "noViolationStrength" : 0.9864999999999999,
+    "leading" : "no_violation"
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "P5",
+    "category" : "severity_of_sanction",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "rationale" : "Mandating a state‑endorsed editorial choice exceeds proportional limits",
+    "strengths" : {
+      "V" : 0.9195625,
+      "NV" : 0.95815,
+      "P1" : 0.35,
+      "P2" : 0.55,
+      "P3" : 0.45,
+      "D1" : 0.85,
+      "D2" : 0.28,
+      "D3" : 0.2250000000000001,
+      "P4" : 0.65,
+      "P5" : 0.7
+    },
+    "violationStrength" : 0.9195625,
+    "noViolationStrength" : 0.95815,
+    "leading" : "no_violation"
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "P6",
+    "category" : "truth_and_verification",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "rationale" : "Court ignored contextual irony, violating good‑faith assessment",
+    "strengths" : {
+      "V" : 0.963803125,
+      "NV" : 0.95815,
+      "P1" : 0.35,
+      "P2" : 0.7975000000000001,
+      "P3" : 0.45,
+      "D1" : 0.85,
+      "D2" : 0.28,
+      "D3" : 0.2250000000000001,
+      "P4" : 0.65,
+      "P5" : 0.7,
+      "P6" : 0.55
+    },
+    "violationStrength" : 0.963803125,
+    "noViolationStrength" : 0.95815,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "D4",
+    "category" : "status_of_person",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "rationale" : "Mrs G remains a private individual; privacy outweighs public interest",
+    "strengths" : {
+      "V" : 0.963803125,
+      "NV" : 0.9762850000000001,
+      "P1" : 0.35,
+      "P2" : 0.7975000000000001,
+      "P3" : 0.45,
+      "D1" : 0.85,
+      "D2" : 0.5920000000000001,
+      "D3" : 0.2250000000000001,
+      "P4" : 0.26,
+      "P5" : 0.7,
+      "P6" : 0.55,
+      "D4" : 0.6
+    },
+    "violationStrength" : 0.963803125,
+    "noViolationStrength" : 0.9762850000000001,
+    "leading" : "no_violation"
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "D5",
+    "category" : "severity_of_sanction",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "rationale" : "Extract publication corrects record, not coerces editorial stance",
+    "strengths" : {
+      "V" : 0.963803125,
+      "NV" : 0.985924,
+      "P1" : 0.35,
+      "P2" : 0.7975000000000001,
+      "P3" : 0.45,
+      "D1" : 0.85,
+      "D2" : 0.5920000000000001,
+      "D3" : 0.54,
+      "P4" : 0.26,
+      "P5" : 0.27999999999999997,
+      "P6" : 0.55,
+      "D4" : 0.6,
+      "D5" : 0.6
+    },
+    "violationStrength" : 0.963803125,
+    "noViolationStrength" : 0.985924,
+    "leading" : "no_violation"
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "D6",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "rationale" : "Statutory mandate confirms legitimate aim of privacy protection",
+    "strengths" : {
+      "V" : 0.963803125,
+      "NV" : 0.994756,
+      "P1" : 0.35,
+      "P2" : 0.7975000000000001,
+      "P3" : 0.45,
+      "D1" : 0.85,
+      "D2" : 0.8480000000000001,
+      "D3" : 0.54,
+      "P4" : 0.26,
+      "P5" : 0.27999999999999997,
+      "P6" : 0.55,
+      "D4" : 0.6,
+      "D5" : 0.6,
+      "D6" : 0.5
+    },
+    "violationStrength" : 0.963803125,
+    "noViolationStrength" : 0.994756,
+    "leading" : "no_violation"
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P7",
+    "text" : "The order to publish an extract of the judgment in the applicant’s own magazine is not a neutral, corrective measure but a state‑mandated editorial decision that compels the publisher to repeat the court’s narrative. This coercion goes beyond the purpose of §78 UrhG, which is to prevent the unjustified publication of a person’s image, and violates the principle that the press must retain editorial independence when reporting on public matters. Consequently, the injunction exceeds the limits of proportionality and is not a legitimate remedy under Article 10.",
+    "edges" : [ {
+      "from" : "P7",
+      "to" : "D5",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P8",
+    "text" : "The courts’ finding of defamation disregards the article’s clear satirical intent and the fact that the comparison with ‘Bonnie and Clyde’ was understood by the average reader as a colloquial reference to a couple on the run. Without a factual basis that the statement was a false allegation of criminal conduct, the alleged harm to Mrs G’s reputation is unsubstantiated, and the interference with the publisher’s expression is therefore unlawful under Article 10.",
+    "edges" : [ {
+      "from" : "P8",
+      "to" : "V",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P9",
+    "text" : "The domestic courts failed to conduct a good‑faith assessment of the factual basis of the alleged defamation, as required by Article 10 jurisprudence. They accepted the court’s own conclusion that the comparison was defamatory without verifying whether a reasonable reader would have linked Mrs G to criminal conduct, thereby violating the procedural safeguards that protect freedom of expression.",
+    "edges" : [ {
+      "from" : "P9",
+      "to" : "P6",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D7",
+    "text" : "The courts’ determination that the comparison with \"Bonnie and Clyde\" was defamatory was grounded in a factual assessment of the ordinary reader’s interpretation, as reflected in the statutory definition of defamation under §111 §1 StGB, which requires a false allegation that damages a person’s reputation. The judgments explicitly stated that the reader would associate \"Bonnie\" with a criminal who participated in violent offences, thereby establishing the necessary factual basis for the defamation claim.",
+    "edges" : [ {
+      "from" : "D7",
+      "to" : "P8",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D8",
+    "text" : "The Supreme Court’s decision to order the publication of an extract of the judgment in the magazine was a procedural remedy, not a coercive editorial mandate. Under §78 UrhG the court may require the publication of a judicial decision to ensure public access to the law and to correct a published statement, thereby fulfilling a legitimate aim of safeguarding the integrity of the judicial process without infringing the publisher’s editorial independence.",
+    "edges" : [ {
+      "from" : "D8",
+      "to" : "P5",
+      "relation" : "attack"
+    }, {
+      "from" : "D8",
+      "to" : "P7",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D9",
+    "text" : "The sanctions imposed—namely the monetary fine, reimbursement of costs, and the limited publication of the judgment extract—constitute a proportionate and necessary remedy in a democratic society, as they effectively prevent the continued dissemination of a statement that the law recognises as false and damaging to a private individual, while allowing the publisher to continue reporting on the matter of public interest, thereby satisfying the necessity requirement of Article 10.",
+    "edges" : [ {
+      "from" : "D9",
+      "to" : "D3",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "P7",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.65,
+    "baseScore" : 0.65,
+    "rationale" : "Coercive editorial mandate exceeds proportionality",
+    "strengths" : {
+      "V" : 0.963803125,
+      "NV" : 0.9924218499999999,
+      "P1" : 0.35,
+      "P2" : 0.7975000000000001,
+      "P3" : 0.45,
+      "D1" : 0.85,
+      "D2" : 0.8480000000000001,
+      "D3" : 0.33525000000000005,
+      "P4" : 0.26,
+      "P5" : 0.5529999999999999,
+      "P6" : 0.55,
+      "D4" : 0.6,
+      "D5" : 0.20999999999999996,
+      "D6" : 0.5,
+      "P7" : 0.65
+    },
+    "violationStrength" : 0.963803125,
+    "noViolationStrength" : 0.9924218499999999,
+    "leading" : "no_violation"
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "P8",
+    "category" : "truth_and_verification",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "rationale" : "Defamation claim lacks factual basis; satirical intent protects expression",
+    "strengths" : {
+      "V" : 0.9945704687499999,
+      "NV" : 0.9924218499999999,
+      "P1" : 0.35,
+      "P2" : 0.7975000000000001,
+      "P3" : 0.45,
+      "D1" : 0.85,
+      "D2" : 0.8480000000000001,
+      "D3" : 0.33525000000000005,
+      "P4" : 0.26,
+      "P5" : 0.5529999999999999,
+      "P6" : 0.55,
+      "D4" : 0.6,
+      "D5" : 0.20999999999999996,
+      "D6" : 0.5,
+      "P7" : 0.65,
+      "P8" : 0.85
+    },
+    "violationStrength" : 0.9945704687499999,
+    "noViolationStrength" : 0.9924218499999999,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "P9",
+    "category" : "truth_and_verification",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "rationale" : "Court failed good‑faith assessment of factual basis",
+    "strengths" : {
+      "V" : 0.9986426171875,
+      "NV" : 0.9924218499999999,
+      "P1" : 0.35,
+      "P2" : 0.949375,
+      "P3" : 0.45,
+      "D1" : 0.85,
+      "D2" : 0.8480000000000001,
+      "D3" : 0.33525000000000005,
+      "P4" : 0.26,
+      "P5" : 0.5529999999999999,
+      "P6" : 0.8875,
+      "D4" : 0.6,
+      "D5" : 0.20999999999999996,
+      "D6" : 0.5,
+      "P7" : 0.65,
+      "P8" : 0.85,
+      "P9" : 0.75
+    },
+    "violationStrength" : 0.9986426171875,
+    "noViolationStrength" : 0.9924218499999999,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "D7",
+    "category" : "truth_and_verification",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "rationale" : "Judicial assessment confirms ordinary reader links to criminal conduct",
+    "strengths" : {
+      "V" : 0.9924891484375,
+      "NV" : 0.9924218499999999,
+      "P1" : 0.35,
+      "P2" : 0.949375,
+      "P3" : 0.45,
+      "D1" : 0.85,
+      "D2" : 0.8480000000000001,
+      "D3" : 0.33525000000000005,
+      "P4" : 0.26,
+      "P5" : 0.5529999999999999,
+      "P6" : 0.8875,
+      "D4" : 0.6,
+      "D5" : 0.20999999999999996,
+      "D6" : 0.5,
+      "P7" : 0.65,
+      "P8" : 0.16999999999999993,
+      "P9" : 0.75,
+      "D7" : 0.8
+    },
+    "violationStrength" : 0.9924891484375,
+    "noViolationStrength" : 0.9924218499999999,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "D8",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.78,
+    "baseScore" : 0.78,
+    "rationale" : "Publication of judgment extract is procedural remedy, not coercive",
+    "strengths" : {
+      "V" : 0.9924891484375,
+      "NV" : 0.99651034714,
+      "P1" : 0.35,
+      "P2" : 0.949375,
+      "P3" : 0.45,
+      "D1" : 0.85,
+      "D2" : 0.8480000000000001,
+      "D3" : 0.6938901,
+      "P4" : 0.26,
+      "P5" : 0.07481320000000002,
+      "P6" : 0.8875,
+      "D4" : 0.6,
+      "D5" : 0.5142,
+      "D6" : 0.5,
+      "P7" : 0.14300000000000002,
+      "P8" : 0.16999999999999993,
+      "P9" : 0.75,
+      "D7" : 0.8,
+      "D8" : 0.78
+    },
+    "violationStrength" : 0.9924891484375,
+    "noViolationStrength" : 0.99651034714,
+    "leading" : "no_violation"
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "D9",
+    "category" : "other",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "rationale" : "Sanctions proportionate and necessary to protect private individual",
+    "strengths" : {
+      "V" : 0.9924891484375,
+      "NV" : 0.9989317823799999,
+      "P1" : 0.35,
+      "P2" : 0.949375,
+      "P3" : 0.45,
+      "D1" : 0.85,
+      "D2" : 0.8480000000000001,
+      "D3" : 0.9062967,
+      "P4" : 0.26,
+      "P5" : 0.07481320000000002,
+      "P6" : 0.8875,
+      "D4" : 0.6,
+      "D5" : 0.5142,
+      "D6" : 0.5,
+      "P7" : 0.14300000000000002,
+      "P8" : 0.16999999999999993,
+      "P9" : 0.75,
+      "D7" : 0.8,
+      "D8" : 0.78,
+      "D9" : 0.7
+    },
+    "violationStrength" : 0.9924891484375,
+    "noViolationStrength" : 0.9989317823799999,
+    "leading" : "no_violation"
+  }, {
+    "type" : "verdict",
+    "violationStrength" : 0.9924891484375,
+    "noViolationStrength" : 0.9989317823799999,
+    "strengths" : {
+      "V" : 0.9924891484375,
+      "NV" : 0.9989317823799999,
+      "P1" : 0.35,
+      "P2" : 0.949375,
+      "P3" : 0.45,
+      "D1" : 0.85,
+      "D2" : 0.8480000000000001,
+      "D3" : 0.9062967,
+      "P4" : 0.26,
+      "P5" : 0.07481320000000002,
+      "P6" : 0.8875,
+      "D4" : 0.6,
+      "D5" : 0.5142,
+      "D6" : 0.5,
+      "P7" : 0.14300000000000002,
+      "P8" : 0.16999999999999993,
+      "P9" : 0.75,
+      "D7" : 0.8,
+      "D8" : 0.78,
+      "D9" : 0.7
+    },
+    "predicted" : "no_violation",
+    "actual" : null,
+    "semantics" : "DF-QuAD",
+    "alternatives" : {
+      "df-quad" : {
+        "name" : "DF-QuAD",
+        "violationStrength" : 0.9924891484375,
+        "noViolationStrength" : 0.9989317823799999,
+        "leading" : "no_violation"
+      },
+      "quad" : {
+        "name" : "QuAD",
+        "violationStrength" : 0.9924891484375,
+        "noViolationStrength" : 0.9963699282025,
+        "leading" : "no_violation"
+      },
+      "euler" : {
+        "name" : "Euler-based",
+        "violationStrength" : 0.8709682002771874,
+        "noViolationStrength" : 0.8855311017375096,
+        "leading" : "no_violation"
+      }
+    }
+  } ],
+  "transcript" : [ {
+    "round" : 1,
+    "argumentId" : "P1",
+    "side" : "applicant",
+    "text" : "The regional court’s imposition of a €1,453.46 monetary sanction, the order to reimburse legal costs, and the mandatory publication of an extract of the judgment in the applicant’s magazine constitute a direct interference with the applicant’s freedom of expression, as the applicant was prevented from publishing the article and was compelled to publish a state‑mandated statement in its own medium.",
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "P2",
+    "side" : "applicant",
+    "text" : "The interference was not justified by a legitimate aim. The courts’ reasoning relied on a presumed damage to Mrs G’s legitimate interest in privacy, yet the article concerned a matter of great public interest – the criminal proceedings against a sitting Member of Parliament – and the publisher exercised the right to report on it. The courts failed to demonstrate that the protection of Mrs G’s privacy outweighed the public interest in the information disseminated.",
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "P3",
+    "side" : "applicant",
+    "text" : "The sanctions imposed are disproportionate to the alleged harm. The criminal defamation and copyright penalties are severe, particularly the order to publish the judgment’s extract, which effectively coerces the publisher to broadcast state‑approved content. Such a measure exceeds what is necessary to safeguard Mrs G’s interests and therefore violates the proportionality principle underlying Article 10.",
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "D1",
+    "side" : "government",
+    "text" : "The domestic courts’ orders were fully prescribed by law: the Criminal Code’s §111 §1 and the Copyright Act §78 explicitly provide for defamation and photo‑copyright sanctions, and the courts applied those provisions in a manner consistent with the statutory text, thereby satisfying the ‘prescribed by law’ requirement of Article 10.",
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "D2",
+    "side" : "government",
+    "text" : "The sanctions pursued a legitimate aim—protecting Mrs G’s legitimate interest in privacy and the integrity of her personal image—while also preserving the rule of law. The courts demonstrated that the publication of the photo in connection with a criminal accusation could cause unwarranted harm to her reputation, and the law expressly permits such protection when a person’s privacy is at stake.",
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "D3",
+    "side" : "government",
+    "text" : "The interference was necessary in a democratic society because the courts offered a proportionate remedy: the monetary fine, reimbursement of costs, and a modest requirement to publish the judgment extract. These measures are adequate to safeguard Mrs G’s interests without unnecessarily impeding the publisher’s right to report on a matter of substantial public interest, thus meeting the necessity and proportionality thresholds of Article 10.",
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "P4",
+    "side" : "applicant",
+    "text" : "The courts’ justification rests on the presumption that a spouse of a suspect enjoys a higher privacy interest than the public’s right to know about a criminal investigation involving a Member of Parliament. However, the facts show that Mrs G actively participated in the escape and gave interviews, thereby making her a public figure in the context of the proceedings. Under Article 10 jurisprudence, a public figure’s privacy interest is substantially outweighed by the public interest in the information, so the courts’ balancing exercise was defective.",
+    "edges" : [ {
+      "from" : "P4",
+      "to" : "D2",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "P5",
+    "side" : "applicant",
+    "text" : "The mandatory publication of the judgment’s extract in the publisher’s own magazine amounts to a state‑mandated editorial decision, effectively compelling the applicant to endorse the state’s version of events. This coercive element is not contemplated by the statutory provisions and exceeds the proportional limits set by Article 10, undermining the claim that the injunction was a proportionate remedy.",
+    "edges" : [ {
+      "from" : "P5",
+      "to" : "D3",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "P6",
+    "side" : "applicant",
+    "text" : "The sanctions were imposed despite the article’s ironical style and the court’s own acknowledgment that the comparison with ‘Bonnie and Clyde’ was understood as a colloquial reference to a couple on the run. The courts failed to consider the contextual interpretation of the text, thereby treating a harmless, satirical statement as defamatory. This shows a lack of good‑faith assessment of the factual basis, a requirement in Article 10 case‑law.",
+    "edges" : [ {
+      "from" : "P6",
+      "to" : "P2",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "D4",
+    "side" : "government",
+    "text" : "Rebuttal: The courts correctly identified Mrs G as a private individual rather than a public figure; her participation in the escape and subsequent interviews does not confer the status of a public figure under the Convention’s jurisprudence, which requires a person to be a prominent figure whose private life is already the subject of public scrutiny. Consequently, the privacy interest in her personal image outweighs the public interest in the matter, justifying the sanction.",
+    "edges" : [ {
+      "from" : "D4",
+      "to" : "P4",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "D5",
+    "side" : "government",
+    "text" : "Rebuttal: The order to publish an extract of the judgment in the publisher’s own magazine does not constitute a state‑mandated editorial decision; it is a lawful remedy under §78 UrhG and §111 StGB, aimed at correcting the record and ensuring public access to the judicial decision, not at coercing the publisher to endorse the state’s narrative. The measure is proportionate, being limited to a brief extract and not imposing a broader editorial mandate.",
+    "edges" : [ {
+      "from" : "D5",
+      "to" : "P5",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "D6",
+    "side" : "government",
+    "text" : "Reinforcement: D2’s claim that the sanctions pursued a legitimate aim is strengthened by the statutory mandate of §78 UrhG, which explicitly protects a person’s legitimate interests in privacy against the publication of their image without consent, and by §111 StGB, which criminalises the dissemination of false allegations that harm a person’s reputation. The domestic courts applied these provisions consistently, satisfying the ‘prescribed by law’ and ‘legitimate aim’ requirements of Article 10.",
+    "edges" : [ {
+      "from" : "D6",
+      "to" : "D2",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "P7",
+    "side" : "applicant",
+    "text" : "The order to publish an extract of the judgment in the applicant’s own magazine is not a neutral, corrective measure but a state‑mandated editorial decision that compels the publisher to repeat the court’s narrative. This coercion goes beyond the purpose of §78 UrhG, which is to prevent the unjustified publication of a person’s image, and violates the principle that the press must retain editorial independence when reporting on public matters. Consequently, the injunction exceeds the limits of proportionality and is not a legitimate remedy under Article 10.",
+    "edges" : [ {
+      "from" : "P7",
+      "to" : "D5",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "P8",
+    "side" : "applicant",
+    "text" : "The courts’ finding of defamation disregards the article’s clear satirical intent and the fact that the comparison with ‘Bonnie and Clyde’ was understood by the average reader as a colloquial reference to a couple on the run. Without a factual basis that the statement was a false allegation of criminal conduct, the alleged harm to Mrs G’s reputation is unsubstantiated, and the interference with the publisher’s expression is therefore unlawful under Article 10.",
+    "edges" : [ {
+      "from" : "P8",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "P9",
+    "side" : "applicant",
+    "text" : "The domestic courts failed to conduct a good‑faith assessment of the factual basis of the alleged defamation, as required by Article 10 jurisprudence. They accepted the court’s own conclusion that the comparison was defamatory without verifying whether a reasonable reader would have linked Mrs G to criminal conduct, thereby violating the procedural safeguards that protect freedom of expression.",
+    "edges" : [ {
+      "from" : "P9",
+      "to" : "P6",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "D7",
+    "side" : "government",
+    "text" : "The courts’ determination that the comparison with \"Bonnie and Clyde\" was defamatory was grounded in a factual assessment of the ordinary reader’s interpretation, as reflected in the statutory definition of defamation under §111 §1 StGB, which requires a false allegation that damages a person’s reputation. The judgments explicitly stated that the reader would associate \"Bonnie\" with a criminal who participated in violent offences, thereby establishing the necessary factual basis for the defamation claim.",
+    "edges" : [ {
+      "from" : "D7",
+      "to" : "P8",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "D8",
+    "side" : "government",
+    "text" : "The Supreme Court’s decision to order the publication of an extract of the judgment in the magazine was a procedural remedy, not a coercive editorial mandate. Under §78 UrhG the court may require the publication of a judicial decision to ensure public access to the law and to correct a published statement, thereby fulfilling a legitimate aim of safeguarding the integrity of the judicial process without infringing the publisher’s editorial independence.",
+    "edges" : [ {
+      "from" : "D8",
+      "to" : "P5",
+      "relation" : "attack"
+    }, {
+      "from" : "D8",
+      "to" : "P7",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "D9",
+    "side" : "government",
+    "text" : "The sanctions imposed—namely the monetary fine, reimbursement of costs, and the limited publication of the judgment extract—constitute a proportionate and necessary remedy in a democratic society, as they effectively prevent the continued dissemination of a statement that the law recognises as false and damaging to a private individual, while allowing the publisher to continue reporting on the matter of public interest, thereby satisfying the necessity requirement of Article 10.",
+    "edges" : [ {
+      "from" : "D9",
+      "to" : "D3",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  } ],
+  "timeline" : [ {
+    "round" : 1,
+    "arguments" : 6,
+    "violationStrength" : 0.9195625,
+    "noViolationStrength" : 0.9962499999999999,
+    "leading" : "no_violation"
+  }, {
+    "round" : 2,
+    "arguments" : 12,
+    "violationStrength" : 0.963803125,
+    "noViolationStrength" : 0.994756,
+    "leading" : "no_violation"
+  }, {
+    "round" : 3,
+    "arguments" : 18,
+    "violationStrength" : 0.9924891484375,
+    "noViolationStrength" : 0.9989317823799999,
+    "leading" : "no_violation"
+  } ],
+  "assessment" : [ {
+    "argument" : {
+      "id" : "P1",
+      "side" : "applicant",
+      "text" : "The regional court’s imposition of a €1,453.46 monetary sanction, the order to reimburse legal costs, and the mandatory publication of an extract of the judgment in the applicant’s magazine constitute a direct interference with the applicant’s freedom of expression, as the applicant was prevented from publishing the article and was compelled to publish a state‑mandated statement in its own medium."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.35,
+    "rationale" : "Limited interference – the article was still published",
+    "duplicateOf" : null,
+    "factor" : "interference",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P2",
+      "side" : "applicant",
+      "text" : "The interference was not justified by a legitimate aim. The courts’ reasoning relied on a presumed damage to Mrs G’s legitimate interest in privacy, yet the article concerned a matter of great public interest – the criminal proceedings against a sitting Member of Parliament – and the publisher exercised the right to report on it. The courts failed to demonstrate that the protection of Mrs G’s privacy outweighed the public interest in the information disseminated."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.55,
+    "rationale" : "Privacy claim must be weighed against high public‑interest value",
+    "duplicateOf" : null,
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P3",
+      "side" : "applicant",
+      "text" : "The sanctions imposed are disproportionate to the alleged harm. The criminal defamation and copyright penalties are severe, particularly the order to publish the judgment’s extract, which effectively coerces the publisher to broadcast state‑approved content. Such a measure exceeds what is necessary to safeguard Mrs G’s interests and therefore violates the proportionality principle underlying Article 10."
+    },
+    "category" : "OTHER",
+    "strength" : 0.45,
+    "rationale" : "Sanctions fall within the range of legally prescribed remedies",
+    "duplicateOf" : null,
+    "factor" : "necessity_overall",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D1",
+      "side" : "government",
+      "text" : "The domestic courts’ orders were fully prescribed by law: the Criminal Code’s §111 §1 and the Copyright Act §78 explicitly provide for defamation and photo‑copyright sanctions, and the courts applied those provisions in a manner consistent with the statutory text, thereby satisfying the ‘prescribed by law’ requirement of Article 10."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.85,
+    "rationale" : "Statutory provisions are clear and directly applied",
+    "duplicateOf" : null,
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D2",
+      "side" : "government",
+      "text" : "The sanctions pursued a legitimate aim—protecting Mrs G’s legitimate interest in privacy and the integrity of her personal image—while also preserving the rule of law. The courts demonstrated that the publication of the photo in connection with a criminal accusation could cause unwarranted harm to her reputation, and the law expressly permits such protection when a person’s privacy is at stake."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.8,
+    "rationale" : "Privacy protection is a recognised legitimate aim",
+    "duplicateOf" : null,
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D3",
+      "side" : "government",
+      "text" : "The interference was necessary in a democratic society because the courts offered a proportionate remedy: the monetary fine, reimbursement of costs, and a modest requirement to publish the judgment extract. These measures are adequate to safeguard Mrs G’s interests without unnecessarily impeding the publisher’s right to report on a matter of substantial public interest, thus meeting the necessity and proportionality thresholds of Article 10."
+    },
+    "category" : "OTHER",
+    "strength" : 0.75,
+    "rationale" : "Remedy is proportionate to the harm claimed",
+    "duplicateOf" : null,
+    "factor" : "necessity_overall",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P4",
+      "side" : "applicant",
+      "text" : "The courts’ justification rests on the presumption that a spouse of a suspect enjoys a higher privacy interest than the public’s right to know about a criminal investigation involving a Member of Parliament. However, the facts show that Mrs G actively participated in the escape and gave interviews, thereby making her a public figure in the context of the proceedings. Under Article 10 jurisprudence, a public figure’s privacy interest is substantially outweighed by the public interest in the information, so the courts’ balancing exercise was defective."
+    },
+    "category" : "STATUS_OF_PERSON",
+    "strength" : 0.65,
+    "rationale" : "Mrs G’s active role makes her a public figure, so privacy is outweighed by public interest",
+    "duplicateOf" : null,
+    "factor" : "target_status",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P5",
+      "side" : "applicant",
+      "text" : "The mandatory publication of the judgment’s extract in the publisher’s own magazine amounts to a state‑mandated editorial decision, effectively compelling the applicant to endorse the state’s version of events. This coercive element is not contemplated by the statutory provisions and exceeds the proportional limits set by Article 10, undermining the claim that the injunction was a proportionate remedy."
+    },
+    "category" : "SEVERITY_OF_SANCTION",
+    "strength" : 0.7,
+    "rationale" : "Mandating a state‑endorsed editorial choice exceeds proportional limits",
+    "duplicateOf" : null,
+    "factor" : "sanction",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P6",
+      "side" : "applicant",
+      "text" : "The sanctions were imposed despite the article’s ironical style and the court’s own acknowledgment that the comparison with ‘Bonnie and Clyde’ was understood as a colloquial reference to a couple on the run. The courts failed to consider the contextual interpretation of the text, thereby treating a harmless, satirical statement as defamatory. This shows a lack of good‑faith assessment of the factual basis, a requirement in Article 10 case‑law."
+    },
+    "category" : "TRUTH_AND_VERIFICATION",
+    "strength" : 0.55,
+    "rationale" : "Court ignored contextual irony, violating good‑faith assessment",
+    "duplicateOf" : null,
+    "factor" : "good_faith",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D4",
+      "side" : "government",
+      "text" : "Rebuttal: The courts correctly identified Mrs G as a private individual rather than a public figure; her participation in the escape and subsequent interviews does not confer the status of a public figure under the Convention’s jurisprudence, which requires a person to be a prominent figure whose private life is already the subject of public scrutiny. Consequently, the privacy interest in her personal image outweighs the public interest in the matter, justifying the sanction."
+    },
+    "category" : "STATUS_OF_PERSON",
+    "strength" : 0.6,
+    "rationale" : "Mrs G remains a private individual; privacy outweighs public interest",
+    "duplicateOf" : null,
+    "factor" : "target_status",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D5",
+      "side" : "government",
+      "text" : "Rebuttal: The order to publish an extract of the judgment in the publisher’s own magazine does not constitute a state‑mandated editorial decision; it is a lawful remedy under §78 UrhG and §111 StGB, aimed at correcting the record and ensuring public access to the judicial decision, not at coercing the publisher to endorse the state’s narrative. The measure is proportionate, being limited to a brief extract and not imposing a broader editorial mandate."
+    },
+    "category" : "SEVERITY_OF_SANCTION",
+    "strength" : 0.6,
+    "rationale" : "Extract publication corrects record, not coerces editorial stance",
+    "duplicateOf" : null,
+    "factor" : "sanction",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D6",
+      "side" : "government",
+      "text" : "Reinforcement: D2’s claim that the sanctions pursued a legitimate aim is strengthened by the statutory mandate of §78 UrhG, which explicitly protects a person’s legitimate interests in privacy against the publication of their image without consent, and by §111 StGB, which criminalises the dissemination of false allegations that harm a person’s reputation. The domestic courts applied these provisions consistently, satisfying the ‘prescribed by law’ and ‘legitimate aim’ requirements of Article 10."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.5,
+    "rationale" : "Statutory mandate confirms legitimate aim of privacy protection",
+    "duplicateOf" : null,
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P7",
+      "side" : "applicant",
+      "text" : "The order to publish an extract of the judgment in the applicant’s own magazine is not a neutral, corrective measure but a state‑mandated editorial decision that compels the publisher to repeat the court’s narrative. This coercion goes beyond the purpose of §78 UrhG, which is to prevent the unjustified publication of a person’s image, and violates the principle that the press must retain editorial independence when reporting on public matters. Consequently, the injunction exceeds the limits of proportionality and is not a legitimate remedy under Article 10."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.65,
+    "rationale" : "Coercive editorial mandate exceeds proportionality",
+    "duplicateOf" : null,
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P8",
+      "side" : "applicant",
+      "text" : "The courts’ finding of defamation disregards the article’s clear satirical intent and the fact that the comparison with ‘Bonnie and Clyde’ was understood by the average reader as a colloquial reference to a couple on the run. Without a factual basis that the statement was a false allegation of criminal conduct, the alleged harm to Mrs G’s reputation is unsubstantiated, and the interference with the publisher’s expression is therefore unlawful under Article 10."
+    },
+    "category" : "TRUTH_AND_VERIFICATION",
+    "strength" : 0.85,
+    "rationale" : "Defamation claim lacks factual basis; satirical intent protects expression",
+    "duplicateOf" : null,
+    "factor" : "fact_or_opinion",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P9",
+      "side" : "applicant",
+      "text" : "The domestic courts failed to conduct a good‑faith assessment of the factual basis of the alleged defamation, as required by Article 10 jurisprudence. They accepted the court’s own conclusion that the comparison was defamatory without verifying whether a reasonable reader would have linked Mrs G to criminal conduct, thereby violating the procedural safeguards that protect freedom of expression."
+    },
+    "category" : "TRUTH_AND_VERIFICATION",
+    "strength" : 0.75,
+    "rationale" : "Court failed good‑faith assessment of factual basis",
+    "duplicateOf" : null,
+    "factor" : "good_faith",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D7",
+      "side" : "government",
+      "text" : "The courts’ determination that the comparison with \"Bonnie and Clyde\" was defamatory was grounded in a factual assessment of the ordinary reader’s interpretation, as reflected in the statutory definition of defamation under §111 §1 StGB, which requires a false allegation that damages a person’s reputation. The judgments explicitly stated that the reader would associate \"Bonnie\" with a criminal who participated in violent offences, thereby establishing the necessary factual basis for the defamation claim."
+    },
+    "category" : "TRUTH_AND_VERIFICATION",
+    "strength" : 0.8,
+    "rationale" : "Judicial assessment confirms ordinary reader links to criminal conduct",
+    "duplicateOf" : null,
+    "factor" : "fact_or_opinion",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D8",
+      "side" : "government",
+      "text" : "The Supreme Court’s decision to order the publication of an extract of the judgment in the magazine was a procedural remedy, not a coercive editorial mandate. Under §78 UrhG the court may require the publication of a judicial decision to ensure public access to the law and to correct a published statement, thereby fulfilling a legitimate aim of safeguarding the integrity of the judicial process without infringing the publisher’s editorial independence."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.78,
+    "rationale" : "Publication of judgment extract is procedural remedy, not coercive",
+    "duplicateOf" : null,
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D9",
+      "side" : "government",
+      "text" : "The sanctions imposed—namely the monetary fine, reimbursement of costs, and the limited publication of the judgment extract—constitute a proportionate and necessary remedy in a democratic society, as they effectively prevent the continued dissemination of a statement that the law recognises as false and damaging to a private individual, while allowing the publisher to continue reporting on the matter of public interest, thereby satisfying the necessity requirement of Article 10."
+    },
+    "category" : "OTHER",
+    "strength" : 0.7,
+    "rationale" : "Sanctions proportionate and necessary to protect private individual",
+    "duplicateOf" : null,
+    "factor" : "necessity_overall",
+    "secondFactor" : null,
+    "concession" : false
+  } ],
+  "pruned" : { },
+  "violationStrength" : 0.9924891484375,
+  "noViolationStrength" : 0.9989317823799999,
+  "strengths" : {
+    "V" : 0.9924891484375,
+    "NV" : 0.9989317823799999,
+    "P1" : 0.35,
+    "P2" : 0.949375,
+    "P3" : 0.45,
+    "D1" : 0.85,
+    "D2" : 0.8480000000000001,
+    "D3" : 0.9062967,
+    "P4" : 0.26,
+    "P5" : 0.07481320000000002,
+    "P6" : 0.8875,
+    "D4" : 0.6,
+    "D5" : 0.5142,
+    "D6" : 0.5,
+    "P7" : 0.14300000000000002,
+    "P8" : 0.16999999999999993,
+    "P9" : 0.75,
+    "D7" : 0.8,
+    "D8" : 0.78,
+    "D9" : 0.7
+  },
+  "predicted" : "no_violation",
+  "actual" : null,
+  "semantics" : "DF-QuAD",
+  "alternatives" : {
+    "df-quad" : {
+      "name" : "DF-QuAD",
+      "violationStrength" : 0.9924891484375,
+      "noViolationStrength" : 0.9989317823799999,
+      "leading" : "no_violation"
+    },
+    "quad" : {
+      "name" : "QuAD",
+      "violationStrength" : 0.9924891484375,
+      "noViolationStrength" : 0.9963699282025,
+      "leading" : "no_violation"
+    },
+    "euler" : {
+      "name" : "Euler-based",
+      "violationStrength" : 0.8709682002771874,
+      "noViolationStrength" : 0.8855311017375096,
+      "leading" : "no_violation"
+    }
+  },
+  "comparison" : {
+    "actual" : null,
+    "simulated" : {
+      "predicted" : "no_violation",
+      "violationStrength" : 0.9924891484375,
+      "noViolationStrength" : 0.9989317823799999,
+      "margin" : -0.006442633942499887,
+      "arguments" : {
+        "applicant" : 9,
+        "government" : 9
+      },
+      "attacks" : 8,
+      "supports" : 11,
+      "maxDepth" : 4,
+      "multiTarget" : 1,
+      "baseScoreByCategory" : {
+        "applicant" : {
+          "lawfulness_and_aim" : 1.55,
+          "other" : 0.45,
+          "severity_of_sanction" : 0.7,
+          "status_of_person" : 0.65,
+          "truth_and_verification" : 2.15
+        },
+        "government" : {
+          "lawfulness_and_aim" : 2.9299999999999997,
+          "other" : 1.45,
+          "severity_of_sanction" : 0.6,
+          "status_of_person" : 0.6,
+          "truth_and_verification" : 0.8
+        }
+      }
+    },
+    "recorded" : {
+      "predicted" : "no_violation",
+      "violationStrength" : 0.975,
+      "noViolationStrength" : 0.9982,
+      "margin" : -0.0232,
+      "arguments" : {
+        "government" : 4,
+        "applicant" : 2
+      },
+      "attacks" : 0,
+      "supports" : 6,
+      "maxDepth" : 1,
+      "multiTarget" : 0,
+      "baseScoreByCategory" : {
+        "government" : {
+          "other" : 2.95
+        },
+        "applicant" : {
+          "public_interest" : 0.75,
+          "truth_and_verification" : 0.8
+        }
+      }
+    },
+    "simulatedMatchesActual" : false,
+    "simulatedMatchesRecorded" : true,
+    "leaderChangedInRounds" : [ ],
+    "settledFromRound" : 1
+  },
+  "graph" : {
+    "caseId" : "001-192010",
+    "title" : "Wirtschafts-Trend Zeitschriften-Verlagsgesellschaft m.b.H. (no 3) v. Austria",
+    "decisions" : [ {
+      "id" : "V",
+      "text" : "There has been a violation of Article 10 of the Convention.",
+      "outcome" : "violation",
+      "strength" : 0.9924891484375
+    }, {
+      "id" : "NV",
+      "text" : "There has been no violation of Article 10 of the Convention.",
+      "outcome" : "no_violation",
+      "strength" : 0.9989317823799999
+    } ],
+    "actualOutcome" : null,
+    "predictedOutcome" : "no_violation",
+    "violationStrength" : 0.9924891484375,
+    "noViolationStrength" : 0.9989317823799999,
+    "arguments" : [ {
+      "id" : "P1",
+      "side" : "applicant",
+      "text" : "The regional court’s imposition of a €1,453.46 monetary sanction, the order to reimburse legal costs, and the mandatory publication of an extract of the judgment in the applicant’s magazine constitute a direct interference with the applicant’s freedom of expression, as the applicant was prevented from publishing the article and was compelled to publish a state‑mandated statement in its own medium.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.35,
+      "baseScore" : 0.35,
+      "finalStrength" : 0.35,
+      "edges" : [ {
+        "from" : "P1",
+        "to" : "V",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "Limited interference – the article was still published",
+      "factor" : "interference",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "P2",
+      "side" : "applicant",
+      "text" : "The interference was not justified by a legitimate aim. The courts’ reasoning relied on a presumed damage to Mrs G’s legitimate interest in privacy, yet the article concerned a matter of great public interest – the criminal proceedings against a sitting Member of Parliament – and the publisher exercised the right to report on it. The courts failed to demonstrate that the protection of Mrs G’s privacy outweighed the public interest in the information disseminated.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.55,
+      "baseScore" : 0.55,
+      "finalStrength" : 0.949375,
+      "edges" : [ {
+        "from" : "P2",
+        "to" : "V",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "Privacy claim must be weighed against high public‑interest value",
+      "factor" : "legitimate_aim",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "P3",
+      "side" : "applicant",
+      "text" : "The sanctions imposed are disproportionate to the alleged harm. The criminal defamation and copyright penalties are severe, particularly the order to publish the judgment’s extract, which effectively coerces the publisher to broadcast state‑approved content. Such a measure exceeds what is necessary to safeguard Mrs G’s interests and therefore violates the proportionality principle underlying Article 10.",
+      "category" : "other",
+      "strength" : 0.45,
+      "baseScore" : 0.45,
+      "finalStrength" : 0.45,
+      "edges" : [ {
+        "from" : "P3",
+        "to" : "V",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "Sanctions fall within the range of legally prescribed remedies",
+      "factor" : "necessity_overall",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "D1",
+      "side" : "government",
+      "text" : "The domestic courts’ orders were fully prescribed by law: the Criminal Code’s §111 §1 and the Copyright Act §78 explicitly provide for defamation and photo‑copyright sanctions, and the courts applied those provisions in a manner consistent with the statutory text, thereby satisfying the ‘prescribed by law’ requirement of Article 10.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.85,
+      "baseScore" : 0.85,
+      "finalStrength" : 0.85,
+      "edges" : [ {
+        "from" : "D1",
+        "to" : "NV",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "Statutory provisions are clear and directly applied",
+      "factor" : "legal_basis",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "D2",
+      "side" : "government",
+      "text" : "The sanctions pursued a legitimate aim—protecting Mrs G’s legitimate interest in privacy and the integrity of her personal image—while also preserving the rule of law. The courts demonstrated that the publication of the photo in connection with a criminal accusation could cause unwarranted harm to her reputation, and the law expressly permits such protection when a person’s privacy is at stake.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.8,
+      "baseScore" : 0.8,
+      "finalStrength" : 0.8480000000000001,
+      "edges" : [ {
+        "from" : "D2",
+        "to" : "NV",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "Privacy protection is a recognised legitimate aim",
+      "factor" : "legitimate_aim",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "D3",
+      "side" : "government",
+      "text" : "The interference was necessary in a democratic society because the courts offered a proportionate remedy: the monetary fine, reimbursement of costs, and a modest requirement to publish the judgment extract. These measures are adequate to safeguard Mrs G’s interests without unnecessarily impeding the publisher’s right to report on a matter of substantial public interest, thus meeting the necessity and proportionality thresholds of Article 10.",
+      "category" : "other",
+      "strength" : 0.75,
+      "baseScore" : 0.75,
+      "finalStrength" : 0.9062967,
+      "edges" : [ {
+        "from" : "D3",
+        "to" : "NV",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "Remedy is proportionate to the harm claimed",
+      "factor" : "necessity_overall",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "P4",
+      "side" : "applicant",
+      "text" : "The courts’ justification rests on the presumption that a spouse of a suspect enjoys a higher privacy interest than the public’s right to know about a criminal investigation involving a Member of Parliament. However, the facts show that Mrs G actively participated in the escape and gave interviews, thereby making her a public figure in the context of the proceedings. Under Article 10 jurisprudence, a public figure’s privacy interest is substantially outweighed by the public interest in the information, so the courts’ balancing exercise was defective.",
+      "category" : "status_of_person",
+      "strength" : 0.65,
+      "baseScore" : 0.65,
+      "finalStrength" : 0.26,
+      "edges" : [ {
+        "from" : "P4",
+        "to" : "D2",
+        "relation" : "attack"
+      } ],
+      "depth" : 2,
+      "rationale" : "Mrs G’s active role makes her a public figure, so privacy is outweighed by public interest",
+      "factor" : "target_status",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "P5",
+      "side" : "applicant",
+      "text" : "The mandatory publication of the judgment’s extract in the publisher’s own magazine amounts to a state‑mandated editorial decision, effectively compelling the applicant to endorse the state’s version of events. This coercive element is not contemplated by the statutory provisions and exceeds the proportional limits set by Article 10, undermining the claim that the injunction was a proportionate remedy.",
+      "category" : "severity_of_sanction",
+      "strength" : 0.7,
+      "baseScore" : 0.7,
+      "finalStrength" : 0.07481320000000002,
+      "edges" : [ {
+        "from" : "P5",
+        "to" : "D3",
+        "relation" : "attack"
+      } ],
+      "depth" : 2,
+      "rationale" : "Mandating a state‑endorsed editorial choice exceeds proportional limits",
+      "factor" : "sanction",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "P6",
+      "side" : "applicant",
+      "text" : "The sanctions were imposed despite the article’s ironical style and the court’s own acknowledgment that the comparison with ‘Bonnie and Clyde’ was understood as a colloquial reference to a couple on the run. The courts failed to consider the contextual interpretation of the text, thereby treating a harmless, satirical statement as defamatory. This shows a lack of good‑faith assessment of the factual basis, a requirement in Article 10 case‑law.",
+      "category" : "truth_and_verification",
+      "strength" : 0.55,
+      "baseScore" : 0.55,
+      "finalStrength" : 0.8875,
+      "edges" : [ {
+        "from" : "P6",
+        "to" : "P2",
+        "relation" : "support"
+      } ],
+      "depth" : 2,
+      "rationale" : "Court ignored contextual irony, violating good‑faith assessment",
+      "factor" : "good_faith",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "D4",
+      "side" : "government",
+      "text" : "Rebuttal: The courts correctly identified Mrs G as a private individual rather than a public figure; her participation in the escape and subsequent interviews does not confer the status of a public figure under the Convention’s jurisprudence, which requires a person to be a prominent figure whose private life is already the subject of public scrutiny. Consequently, the privacy interest in her personal image outweighs the public interest in the matter, justifying the sanction.",
+      "category" : "status_of_person",
+      "strength" : 0.6,
+      "baseScore" : 0.6,
+      "finalStrength" : 0.6,
+      "edges" : [ {
+        "from" : "D4",
+        "to" : "P4",
+        "relation" : "attack"
+      } ],
+      "depth" : 3,
+      "rationale" : "Mrs G remains a private individual; privacy outweighs public interest",
+      "factor" : "target_status",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "D5",
+      "side" : "government",
+      "text" : "Rebuttal: The order to publish an extract of the judgment in the publisher’s own magazine does not constitute a state‑mandated editorial decision; it is a lawful remedy under §78 UrhG and §111 StGB, aimed at correcting the record and ensuring public access to the judicial decision, not at coercing the publisher to endorse the state’s narrative. The measure is proportionate, being limited to a brief extract and not imposing a broader editorial mandate.",
+      "category" : "severity_of_sanction",
+      "strength" : 0.6,
+      "baseScore" : 0.6,
+      "finalStrength" : 0.5142,
+      "edges" : [ {
+        "from" : "D5",
+        "to" : "P5",
+        "relation" : "attack"
+      } ],
+      "depth" : 3,
+      "rationale" : "Extract publication corrects record, not coerces editorial stance",
+      "factor" : "sanction",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "D6",
+      "side" : "government",
+      "text" : "Reinforcement: D2’s claim that the sanctions pursued a legitimate aim is strengthened by the statutory mandate of §78 UrhG, which explicitly protects a person’s legitimate interests in privacy against the publication of their image without consent, and by §111 StGB, which criminalises the dissemination of false allegations that harm a person’s reputation. The domestic courts applied these provisions consistently, satisfying the ‘prescribed by law’ and ‘legitimate aim’ requirements of Article 10.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.5,
+      "baseScore" : 0.5,
+      "finalStrength" : 0.5,
+      "edges" : [ {
+        "from" : "D6",
+        "to" : "D2",
+        "relation" : "support"
+      } ],
+      "depth" : 2,
+      "rationale" : "Statutory mandate confirms legitimate aim of privacy protection",
+      "factor" : "legitimate_aim",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "P7",
+      "side" : "applicant",
+      "text" : "The order to publish an extract of the judgment in the applicant’s own magazine is not a neutral, corrective measure but a state‑mandated editorial decision that compels the publisher to repeat the court’s narrative. This coercion goes beyond the purpose of §78 UrhG, which is to prevent the unjustified publication of a person’s image, and violates the principle that the press must retain editorial independence when reporting on public matters. Consequently, the injunction exceeds the limits of proportionality and is not a legitimate remedy under Article 10.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.65,
+      "baseScore" : 0.65,
+      "finalStrength" : 0.14300000000000002,
+      "edges" : [ {
+        "from" : "P7",
+        "to" : "D5",
+        "relation" : "attack"
+      } ],
+      "depth" : 4,
+      "rationale" : "Coercive editorial mandate exceeds proportionality",
+      "factor" : "legitimate_aim",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "P8",
+      "side" : "applicant",
+      "text" : "The courts’ finding of defamation disregards the article’s clear satirical intent and the fact that the comparison with ‘Bonnie and Clyde’ was understood by the average reader as a colloquial reference to a couple on the run. Without a factual basis that the statement was a false allegation of criminal conduct, the alleged harm to Mrs G’s reputation is unsubstantiated, and the interference with the publisher’s expression is therefore unlawful under Article 10.",
+      "category" : "truth_and_verification",
+      "strength" : 0.85,
+      "baseScore" : 0.85,
+      "finalStrength" : 0.16999999999999993,
+      "edges" : [ {
+        "from" : "P8",
+        "to" : "V",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "Defamation claim lacks factual basis; satirical intent protects expression",
+      "factor" : "fact_or_opinion",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "P9",
+      "side" : "applicant",
+      "text" : "The domestic courts failed to conduct a good‑faith assessment of the factual basis of the alleged defamation, as required by Article 10 jurisprudence. They accepted the court’s own conclusion that the comparison was defamatory without verifying whether a reasonable reader would have linked Mrs G to criminal conduct, thereby violating the procedural safeguards that protect freedom of expression.",
+      "category" : "truth_and_verification",
+      "strength" : 0.75,
+      "baseScore" : 0.75,
+      "finalStrength" : 0.75,
+      "edges" : [ {
+        "from" : "P9",
+        "to" : "P6",
+        "relation" : "support"
+      } ],
+      "depth" : 3,
+      "rationale" : "Court failed good‑faith assessment of factual basis",
+      "factor" : "good_faith",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "D7",
+      "side" : "government",
+      "text" : "The courts’ determination that the comparison with \"Bonnie and Clyde\" was defamatory was grounded in a factual assessment of the ordinary reader’s interpretation, as reflected in the statutory definition of defamation under §111 §1 StGB, which requires a false allegation that damages a person’s reputation. The judgments explicitly stated that the reader would associate \"Bonnie\" with a criminal who participated in violent offences, thereby establishing the necessary factual basis for the defamation claim.",
+      "category" : "truth_and_verification",
+      "strength" : 0.8,
+      "baseScore" : 0.8,
+      "finalStrength" : 0.8,
+      "edges" : [ {
+        "from" : "D7",
+        "to" : "P8",
+        "relation" : "attack"
+      } ],
+      "depth" : 2,
+      "rationale" : "Judicial assessment confirms ordinary reader links to criminal conduct",
+      "factor" : "fact_or_opinion",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "D8",
+      "side" : "government",
+      "text" : "The Supreme Court’s decision to order the publication of an extract of the judgment in the magazine was a procedural remedy, not a coercive editorial mandate. Under §78 UrhG the court may require the publication of a judicial decision to ensure public access to the law and to correct a published statement, thereby fulfilling a legitimate aim of safeguarding the integrity of the judicial process without infringing the publisher’s editorial independence.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.78,
+      "baseScore" : 0.78,
+      "finalStrength" : 0.78,
+      "edges" : [ {
+        "from" : "D8",
+        "to" : "P5",
+        "relation" : "attack"
+      }, {
+        "from" : "D8",
+        "to" : "P7",
+        "relation" : "attack"
+      } ],
+      "depth" : 3,
+      "rationale" : "Publication of judgment extract is procedural remedy, not coercive",
+      "factor" : "legitimate_aim",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "D9",
+      "side" : "government",
+      "text" : "The sanctions imposed—namely the monetary fine, reimbursement of costs, and the limited publication of the judgment extract—constitute a proportionate and necessary remedy in a democratic society, as they effectively prevent the continued dissemination of a statement that the law recognises as false and damaging to a private individual, while allowing the publisher to continue reporting on the matter of public interest, thereby satisfying the necessity requirement of Article 10.",
+      "category" : "other",
+      "strength" : 0.7,
+      "baseScore" : 0.7,
+      "finalStrength" : 0.7,
+      "edges" : [ {
+        "from" : "D9",
+        "to" : "D3",
+        "relation" : "support"
+      } ],
+      "depth" : 2,
+      "rationale" : "Sanctions proportionate and necessary to protect private individual",
+      "factor" : "necessity_overall",
+      "secondFactor" : null,
+      "concession" : false
+    } ],
+    "pruned" : [ ]
+  }
+}

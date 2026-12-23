@@ -1,0 +1,151 @@
+{
+  "caseId" : "001-251025",
+  "title" : "Kunstelj v. Slovenia",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.55
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.98292736
+  } ],
+  "actualOutcome" : null,
+  "predictedOutcome" : "no_violation",
+  "violationStrength" : 0.55,
+  "noViolationStrength" : 0.98292736,
+  "arguments" : [ {
+    "id" : "G1",
+    "side" : "government",
+    "text" : "The Government acknowledged that the prison sentence against the applicant had constituted an interference with his right to freedom of expression. They pointed out that the interference had been based on Articles 158 and 159 of the Criminal Code and had pursued the legitimate aim of protecting the reputation or rights of others.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "G1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Standard admission of interference and legal basis, establishing the procedural framework for the analysis.",
+    "factor" : "interference",
+    "secondFactor" : "legal_basis",
+    "concession" : true
+  }, {
+    "id" : "A2",
+    "side" : "applicant",
+    "text" : "He further argued that his posts did not fall within the category of hate speech or incitement to violence.",
+    "category" : "content_and_form",
+    "strength" : 0.1,
+    "baseScore" : 0.1,
+    "finalStrength" : 0.1,
+    "edges" : [ {
+      "from" : "A2",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Irrelevant distinction; the core issue is the severity of the sanction for insults, not the classification as hate speech.",
+    "factor" : "incitement",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G2",
+    "side" : "government",
+    "text" : "As to the necessity of that interference, the Government argued that the domestic courts had carefully weighed the two conflicting rights, namely the applicant's right to freedom of expression and V.V. and Š.P.'s right to the protection of their reputation.",
+    "category" : "other",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.392,
+    "edges" : [ {
+      "from" : "G2",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "General assertion of balancing without specific legal reasoning; weak on its own but part of the state's case.",
+    "factor" : "domestic_reasoning",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G3",
+    "side" : "government",
+    "text" : "As regards the factors considered by the domestic courts in carrying out their balancing exercise, the Government emphasised that the domestic courts had taken into account various factors that had contributed to the conclusion that the only appropriate sanction in the applicant's case was the imposition of a prison sentence.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.35,
+    "baseScore" : 0.35,
+    "finalStrength" : 0.35,
+    "edges" : [ {
+      "from" : "G3",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Vague reference to factors; lacks the specific evidentiary support found in G4, making it less persuasive.",
+    "factor" : "sanction",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G5",
+    "side" : "government",
+    "text" : "Moreover, the present case did not involve political speech or a debate of broader public importance, and since V.V. and Š.P. were private individuals, they were entitled to stronger protection of their privacy than public figures.",
+    "category" : "status_of_person",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.784,
+    "edges" : [ {
+      "from" : "G5",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Strong point: targets are private individuals, not public figures, lowering the threshold for protection of reputation.",
+    "factor" : "target_status",
+    "secondFactor" : "public_interest",
+    "concession" : false
+  }, {
+    "id" : "A1",
+    "side" : "applicant",
+    "text" : "The applicant argued that the interference with his right to freedom of expression had not been necessary in a democratic society. He pointed out that, as a journalist with a blog documenting his thoughts and observations on his past experiences, current events and general topics of interest to his readership, he was protected under Article 10 of the Convention.",
+    "category" : "other",
+    "strength" : 0.2,
+    "baseScore" : 0.2,
+    "finalStrength" : 0.01999999999999999,
+    "edges" : [ {
+      "from" : "A1",
+      "to" : "G5",
+      "relation" : "attack"
+    }, {
+      "from" : "A1",
+      "to" : "G2",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Weak claim; applicant is not a professional journalist, and the content was personal attacks, not public debate.",
+    "factor" : "speaker_role",
+    "secondFactor" : "public_interest",
+    "concession" : false
+  }, {
+    "id" : "G4",
+    "side" : "government",
+    "text" : "In particular, the applicant had repeatedly published unprovoked, offensive blog posts over a long period of time, inventing fictitious events and witnesses while targeting V.V. and Š.P. with escalating threats, including violence. Despite court injunctions and fines, he had openly refused to stop, continued his insults even during hearings and shown no self-criticism.",
+    "category" : "prior_conduct",
+    "strength" : 0.9,
+    "baseScore" : 0.9,
+    "finalStrength" : 0.9,
+    "edges" : [ {
+      "from" : "G4",
+      "to" : "A1",
+      "relation" : "attack"
+    } ],
+    "depth" : 3,
+    "rationale" : "Decisive factual basis: persistent, unprovoked, severe insults and refusal to comply with orders justify the strict sanction.",
+    "factor" : "prior_conduct",
+    "secondFactor" : "tone_and_form",
+    "concession" : false
+  } ],
+  "pruned" : [ ]
+}

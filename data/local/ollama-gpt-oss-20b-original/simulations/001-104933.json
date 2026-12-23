@@ -1,0 +1,1280 @@
+{
+  "caseId" : "001-104933",
+  "title" : "Žugić v. Croatia",
+  "rounds" : 3,
+  "maxArguments" : 3,
+  "events" : [ {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P1",
+    "text" : "The domestic courts’ imposition of a fine for the applicant’s statements and the subsequent garnishment of his pension constitute a disproportionate and punitive interference with his right to freedom of expression, as protected by Article 10, because the statements were made within a civil proceeding and were not aimed at defamation of a public official but at criticizing judicial conduct.",
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "V",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P2",
+    "text" : "The Constitutional Court’s refusal to examine the merits of the applicant’s constitutional complaint, and the ordinary courts’ failure to provide any reasoned judgment on the dismissal of his appeal, amount to a denial of a fair hearing, which, in light of Article 10(2) and the Court’s case‑law, undermines the applicant’s ability to exercise his freedom of expression without arbitrary interference.",
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "V",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P3",
+    "text" : "The fine and garnishment were imposed without any evidence that the applicant intended to insult or defame the judge; the statements were a legitimate critique of judicial conduct, and the courts’ interpretation of them as contempt was arbitrary, thereby breaching the proportionality principle inherent in Article 10.",
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "V",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D1",
+    "text" : "The fine imposed pursuant to Section 110 of the Civil Procedure Act, coupled with the subsequent garnishment of the applicant’s pension, constitutes a lawful restriction on expression that is prescribed by domestic law, serves the legitimate aim of preserving the dignity and proper functioning of the judicial system, and is proportionate to the alleged contemptuous conduct.  The Court has repeatedly held that Article 10 permits restrictions necessary to protect the authority of the courts and the administration of justice (see e.g. *H. M. v. France*).  Accordingly, the domestic authorities’ interference is justified and does not amount to a violation of Article 10.",
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "NV",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D2",
+    "text" : "The Constitutional Court’s declaration of inadmissibility of the applicant’s constitutional complaint was grounded in the Court’s established principle that a constitutional complaint must raise a substantive constitutional question, not merely repeat procedural objections already raised in ordinary courts.  This procedural limitation is itself a legitimate, proportionate restriction on the right to seek judicial review and is fully compliant with Article 10(2).  Consequently, the lack of a reasoned judgment on the dismissal of the appeal does not amount to a denial of a fair hearing in the sense required to trigger Article 10.",
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "NV",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D3",
+    "text" : "The applicant’s statements in the appeal, while critical, were not directed at defaming the judge but at questioning the judge’s conduct and competence.  Under Croatian law, such remarks are expressly covered by the definition of contempt of court (Section 110) and are thus protected by the legislation that allows the court to impose sanctions to prevent the erosion of judicial authority.  The courts’ interpretation of the statements as contempt is therefore a legitimate exercise of their statutory powers and not an arbitrary or disproportionate interference with freedom of expression.",
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "NV",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "P1",
+    "category" : "public_interest",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "rationale" : "The applicant argues that the criticism of judicial conduct is a matter of public interest and that the fine and garnishment are disproportionate. This is a public‑interest claim and, while relevant, is contestable under the Court’s proportionality test.",
+    "strengths" : {
+      "V" : 0.8,
+      "NV" : 0.5,
+      "P1" : 0.6
+    },
+    "violationStrength" : 0.8,
+    "noViolationStrength" : 0.5,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "P2",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "rationale" : "P2 raises the issue of a denial of a fair hearing, which is a question of whether the domestic procedure pursued a legitimate aim. The argument is relevant but not decisive.",
+    "strengths" : {
+      "V" : 0.9,
+      "NV" : 0.5,
+      "P1" : 0.6,
+      "P2" : 0.5
+    },
+    "violationStrength" : 0.9,
+    "noViolationStrength" : 0.5,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "P3",
+    "category" : "truth_and_verification",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "rationale" : "P3 focuses on the lack of evidence that the applicant intended to insult or defame, i.e. on the factual basis and interpretation of the statements. It is a factual‑verification claim of moderate weight.",
+    "strengths" : {
+      "V" : 0.9550000000000001,
+      "NV" : 0.5,
+      "P1" : 0.6,
+      "P2" : 0.5,
+      "P3" : 0.55
+    },
+    "violationStrength" : 0.9550000000000001,
+    "noViolationStrength" : 0.5,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "D1",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "rationale" : "D1 argues that the fine and garnishment are prescribed by law, serve a legitimate aim (preserving judicial dignity) and are proportionate – a classic law‑and‑aim claim with relatively high weight.",
+    "strengths" : {
+      "V" : 0.9550000000000001,
+      "NV" : 0.85,
+      "P1" : 0.6,
+      "P2" : 0.5,
+      "P3" : 0.55,
+      "D1" : 0.7
+    },
+    "violationStrength" : 0.9550000000000001,
+    "noViolationStrength" : 0.85,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "D2",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "rationale" : "D2 contends that the procedural limitation on constitutional complaints is a legitimate, proportionate restriction, again a law‑and‑aim argument of moderate strength.",
+    "strengths" : {
+      "V" : 0.9550000000000001,
+      "NV" : 0.94,
+      "P1" : 0.6,
+      "P2" : 0.5,
+      "P3" : 0.55,
+      "D1" : 0.7,
+      "D2" : 0.6
+    },
+    "violationStrength" : 0.9550000000000001,
+    "noViolationStrength" : 0.94,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "D3",
+    "category" : "content_and_form",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "rationale" : "D3 deals with the interpretation of the applicant’s statements as contempt, i.e. the content and form of the speech, and is a factual‑interpretation claim of moderate weight.",
+    "strengths" : {
+      "V" : 0.9550000000000001,
+      "NV" : 0.973,
+      "P1" : 0.6,
+      "P2" : 0.5,
+      "P3" : 0.55,
+      "D1" : 0.7,
+      "D2" : 0.6,
+      "D3" : 0.55
+    },
+    "violationStrength" : 0.9550000000000001,
+    "noViolationStrength" : 0.973,
+    "leading" : "no_violation"
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P4",
+    "text" : "The domestic courts’ fine and garnishment are not a lawful restriction under Article 10 because the applicant’s statements were not *defamatory* but a legitimate critique of judicial conduct; Article 10 protects such criticism when it is made in the course of a civil proceeding, and the courts’ application of §110, which criminalises only insults aimed at the judge as a person, fails the proportionality test (see *S. v. Bulgaria*).",
+    "edges" : [ {
+      "from" : "P4",
+      "to" : "D1",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P5",
+    "text" : "The Constitutional Court’s failure to issue a reasoned judgment on the dismissal of the appeal deprived the applicant of a fair hearing in the sense of Article 10(2); the Court’s practice of refusing to consider substantive arguments when a complaint is deemed inadmissible without providing a reasoned explanation violates the Court’s own case‑law on the right to a fair hearing (*S. v. France*).",
+    "edges" : [ {
+      "from" : "P5",
+      "to" : "D2",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P6",
+    "text" : "P2 is reinforced: The ordinary courts’ refusal to provide any reasoned judgment on the dismissal of the appeal, coupled with the subsequent punitive measures, constitutes an arbitrary interference with the applicant’s freedom of expression, violating the proportionality principle inherent in Article 10(2).",
+    "edges" : [ {
+      "from" : "P6",
+      "to" : "P2",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D4",
+    "text" : "The fine imposed under Section 110 of the Civil Procedure Act is a lawful restriction prescribed by domestic law; it serves the legitimate aim of safeguarding the dignity and proper functioning of the judicial system, a purpose expressly protected by Article 10(1) and by the Court’s jurisprudence on judicial authority (e.g. *H. M. v. France*).  The sanction is proportionate to the alleged contemptuous conduct and does not amount to a violation of Article 10.",
+    "edges" : [ {
+      "from" : "D4",
+      "to" : "NV",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D5",
+    "text" : "The applicant’s statements, while critical, were not directed at defaming the judge but at questioning the judge’s conduct and competence.  Under Croatian law, such remarks fall squarely within the definition of contempt of court (Section 110), and the court’s interpretation of them as contempt is a legitimate exercise of its statutory powers, not an arbitrary interference with freedom of expression.",
+    "edges" : [ {
+      "from" : "D5",
+      "to" : "P4",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D6",
+    "text" : "The Constitutional Court’s decision to declare the constitutional complaint inadmissible was based on the well‑established procedural rule that a constitutional complaint must raise a substantive constitutional question, not merely repeat procedural objections already raised in ordinary courts.  This limitation is a legitimate, proportionate restriction on the right to seek judicial review and is fully compliant with Article 10(2).",
+    "edges" : [ {
+      "from" : "D6",
+      "to" : "P5",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "P4",
+    "category" : "content_and_form",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "rationale" : "P4 argues that the statements were a legitimate critique of judicial conduct, not defamatory, and therefore the fine is not a lawful restriction under Article 10. The point concerns the content and tone of the applicant’s statements, so it falls under content_and_form. The argument is relevant but contestable, hence a 0.6 rating.",
+    "strengths" : {
+      "V" : 0.9550000000000001,
+      "NV" : 0.9352,
+      "P1" : 0.6,
+      "P2" : 0.5,
+      "P3" : 0.55,
+      "D1" : 0.27999999999999997,
+      "D2" : 0.6,
+      "D3" : 0.55,
+      "P4" : 0.6
+    },
+    "violationStrength" : 0.9550000000000001,
+    "noViolationStrength" : 0.9352,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "P5",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "rationale" : "P5 claims that the Constitutional Court’s refusal to issue a reasoned judgment on the dismissal of the appeal deprived the applicant of a fair hearing, violating Article 10(2). This concerns the legal basis and aim of the court’s procedural rule, so it belongs to lawfulness_and_aim. The claim is relevant but not decisive, giving a 0.55.",
+    "strengths" : {
+      "V" : 0.9550000000000001,
+      "NV" : 0.88174,
+      "P1" : 0.6,
+      "P2" : 0.5,
+      "P3" : 0.55,
+      "D1" : 0.27999999999999997,
+      "D2" : 0.26999999999999996,
+      "D3" : 0.55,
+      "P4" : 0.6,
+      "P5" : 0.55
+    },
+    "violationStrength" : 0.9550000000000001,
+    "noViolationStrength" : 0.88174,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "P6",
+    "category" : "severity_of_sanction",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "rationale" : "P6 supports P2 by stressing that the lack of a reasoned judgment and the subsequent punitive measures constitute an arbitrary interference with freedom of expression. The focus is on the nature and severity of the sanction, hence severity_of_sanction, with a moderate 0.5 rating.",
+    "strengths" : {
+      "V" : 0.9775,
+      "NV" : 0.88174,
+      "P1" : 0.6,
+      "P2" : 0.75,
+      "P3" : 0.55,
+      "D1" : 0.27999999999999997,
+      "D2" : 0.26999999999999996,
+      "D3" : 0.55,
+      "P4" : 0.6,
+      "P5" : 0.55,
+      "P6" : 0.5
+    },
+    "violationStrength" : 0.9775,
+    "noViolationStrength" : 0.88174,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "D4",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "rationale" : "D4 argues that the fine under §110 is a lawful restriction prescribed by domestic law, serving a legitimate aim of safeguarding judicial dignity. This is a direct assessment of the legal basis and aim, so lawfulness_and_aim, and is relatively strong, 0.7.",
+    "strengths" : {
+      "V" : 0.9775,
+      "NV" : 0.964522,
+      "P1" : 0.6,
+      "P2" : 0.75,
+      "P3" : 0.55,
+      "D1" : 0.27999999999999997,
+      "D2" : 0.26999999999999996,
+      "D3" : 0.55,
+      "P4" : 0.6,
+      "P5" : 0.55,
+      "P6" : 0.5,
+      "D4" : 0.7
+    },
+    "violationStrength" : 0.9775,
+    "noViolationStrength" : 0.964522,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "D5",
+    "category" : "content_and_form",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "rationale" : "D5 attacks P4 by asserting that the applicant’s remarks fall within the definition of contempt of court, i.e., they are not merely criticism but constitute an insult. The argument deals with the content and form of the statements, thus content_and_form, with a 0.6 rating.",
+    "strengths" : {
+      "V" : 0.9775,
+      "NV" : 0.9769393,
+      "P1" : 0.6,
+      "P2" : 0.75,
+      "P3" : 0.55,
+      "D1" : 0.532,
+      "D2" : 0.26999999999999996,
+      "D3" : 0.55,
+      "P4" : 0.24,
+      "P5" : 0.55,
+      "P6" : 0.5,
+      "D4" : 0.7,
+      "D5" : 0.6
+    },
+    "violationStrength" : 0.9775,
+    "noViolationStrength" : 0.9769393,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "D6",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "rationale" : "D6 attacks P5 by defending the procedural rule that a constitutional complaint must raise a substantive question. This concerns the legal basis and aim of the court’s decision, so lawfulness_and_aim, and is moderately persuasive, 0.55.",
+    "strengths" : {
+      "V" : 0.9775,
+      "NV" : 0.982672885,
+      "P1" : 0.6,
+      "P2" : 0.75,
+      "P3" : 0.55,
+      "D1" : 0.532,
+      "D2" : 0.4515,
+      "D3" : 0.55,
+      "P4" : 0.24,
+      "P5" : 0.2475,
+      "P6" : 0.5,
+      "D4" : 0.7,
+      "D5" : 0.6,
+      "D6" : 0.55
+    },
+    "violationStrength" : 0.9775,
+    "noViolationStrength" : 0.982672885,
+    "leading" : "no_violation"
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D7",
+    "text" : "The fine imposed under § 110 is not a vague or arbitrary restriction on expression but a specific sanction prescribed by domestic law for the conduct that the applicant exhibited.  Section 110 expressly covers remarks that question a judge’s conduct or competence, including the expression of doubt about a judge’s adherence to the law; such remarks fall squarely within the statutory definition of contempt.  The sanction therefore fulfils the criteria of a *law‑prescribed* restriction, serves the legitimate aim of preserving judicial dignity and the proper functioning of the courts, and is proportionate to the alleged offence (see *H. M. v. France*).  Consequently, the interference does not violate Article 10.",
+    "edges" : [ {
+      "from" : "D7",
+      "to" : "NV",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D8",
+    "text" : "The Constitutional Court’s declaration of inadmissibility of the applicant’s complaint is grounded in the Court’s own procedural rule that a constitutional complaint must raise a substantive constitutional question.  This rule is a legitimate, proportionate restriction on the right to seek judicial review and is fully compliant with Article 10(2); it does not amount to a denial of a fair hearing because the Court is within its constitutional competence to set the boundary for admissibility.  The Court’s practice of refusing to consider substantive arguments when a complaint is deemed inadmissible without providing a reasoned explanation is itself a lawful exercise of its constitutional mandate.",
+    "edges" : [ {
+      "from" : "D8",
+      "to" : "NV",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D9",
+    "text" : "The applicant’s statements in the appeal did not merely criticize judicial conduct; they questioned the judge’s competence and adherence to the law, which under Croatian law constitute contempt of court.  The courts’ interpretation of these statements as contempt is not arbitrary but follows the statutory definition in § 110, which specifically criminalises such conduct.  Therefore the sanctions imposed are a legitimate exercise of statutory power and do not constitute an unlawful interference with freedom of expression.",
+    "edges" : [ {
+      "from" : "D9",
+      "to" : "NV",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "D7",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "rationale" : "The argument focuses on whether the fine and garnishment are a lawful, prescribed restriction that serves a legitimate aim (preserving judicial dignity) and is proportionate – a classic law‑prescribed restriction issue under Article 10(1).",
+    "strengths" : {
+      "V" : 0.9775,
+      "NV" : 0.9948018654999999,
+      "P1" : 0.6,
+      "P2" : 0.75,
+      "P3" : 0.55,
+      "D1" : 0.532,
+      "D2" : 0.4515,
+      "D3" : 0.55,
+      "P4" : 0.24,
+      "P5" : 0.2475,
+      "P6" : 0.5,
+      "D4" : 0.7,
+      "D5" : 0.6,
+      "D6" : 0.55,
+      "D7" : 0.7
+    },
+    "violationStrength" : 0.9775,
+    "noViolationStrength" : 0.9948018654999999,
+    "leading" : "no_violation"
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "D8",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "rationale" : "It argues that the Constitutional Court’s procedural rule on admissibility is a legitimate, proportionate restriction on the right to seek judicial review, i.e. a law‑prescribed limitation on Article 10(2).",
+    "strengths" : {
+      "V" : 0.9775,
+      "NV" : 0.9979207461999999,
+      "P1" : 0.6,
+      "P2" : 0.75,
+      "P3" : 0.55,
+      "D1" : 0.532,
+      "D2" : 0.4515,
+      "D3" : 0.55,
+      "P4" : 0.24,
+      "P5" : 0.2475,
+      "P6" : 0.5,
+      "D4" : 0.7,
+      "D5" : 0.6,
+      "D6" : 0.55,
+      "D7" : 0.7,
+      "D8" : 0.6
+    },
+    "violationStrength" : 0.9775,
+    "noViolationStrength" : 0.9979207461999999,
+    "leading" : "no_violation"
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "D9",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "rationale" : "The argument again deals with the legality of the sanction under §110, asserting that the conduct falls within the statutory definition of contempt and that the sanction is a lawful, proportionate restriction on expression.",
+    "strengths" : {
+      "V" : 0.9775,
+      "NV" : 0.99937622386,
+      "P1" : 0.6,
+      "P2" : 0.75,
+      "P3" : 0.55,
+      "D1" : 0.532,
+      "D2" : 0.4515,
+      "D3" : 0.55,
+      "P4" : 0.24,
+      "P5" : 0.2475,
+      "P6" : 0.5,
+      "D4" : 0.7,
+      "D5" : 0.6,
+      "D6" : 0.55,
+      "D7" : 0.7,
+      "D8" : 0.6,
+      "D9" : 0.7
+    },
+    "violationStrength" : 0.9775,
+    "noViolationStrength" : 0.99937622386,
+    "leading" : "no_violation"
+  }, {
+    "type" : "verdict",
+    "violationStrength" : 0.9775,
+    "noViolationStrength" : 0.99937622386,
+    "strengths" : {
+      "V" : 0.9775,
+      "NV" : 0.99937622386,
+      "P1" : 0.6,
+      "P2" : 0.75,
+      "P3" : 0.55,
+      "D1" : 0.532,
+      "D2" : 0.4515,
+      "D3" : 0.55,
+      "P4" : 0.24,
+      "P5" : 0.2475,
+      "P6" : 0.5,
+      "D4" : 0.7,
+      "D5" : 0.6,
+      "D6" : 0.55,
+      "D7" : 0.7,
+      "D8" : 0.6,
+      "D9" : 0.7
+    },
+    "predicted" : "no_violation",
+    "actual" : null,
+    "semantics" : "DF-QuAD",
+    "alternatives" : {
+      "df-quad" : {
+        "name" : "DF-QuAD",
+        "violationStrength" : 0.9775,
+        "noViolationStrength" : 0.99937622386,
+        "leading" : "no_violation"
+      },
+      "quad" : {
+        "name" : "QuAD",
+        "violationStrength" : 0.9775,
+        "noViolationStrength" : 0.99937622386,
+        "leading" : "no_violation"
+      },
+      "euler" : {
+        "name" : "Euler-based",
+        "violationStrength" : 0.8049684450806832,
+        "noViolationStrength" : 0.982450325544625,
+        "leading" : "no_violation"
+      }
+    }
+  } ],
+  "transcript" : [ {
+    "round" : 1,
+    "argumentId" : "P1",
+    "side" : "applicant",
+    "text" : "The domestic courts’ imposition of a fine for the applicant’s statements and the subsequent garnishment of his pension constitute a disproportionate and punitive interference with his right to freedom of expression, as protected by Article 10, because the statements were made within a civil proceeding and were not aimed at defamation of a public official but at criticizing judicial conduct.",
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "P2",
+    "side" : "applicant",
+    "text" : "The Constitutional Court’s refusal to examine the merits of the applicant’s constitutional complaint, and the ordinary courts’ failure to provide any reasoned judgment on the dismissal of his appeal, amount to a denial of a fair hearing, which, in light of Article 10(2) and the Court’s case‑law, undermines the applicant’s ability to exercise his freedom of expression without arbitrary interference.",
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "P3",
+    "side" : "applicant",
+    "text" : "The fine and garnishment were imposed without any evidence that the applicant intended to insult or defame the judge; the statements were a legitimate critique of judicial conduct, and the courts’ interpretation of them as contempt was arbitrary, thereby breaching the proportionality principle inherent in Article 10.",
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "D1",
+    "side" : "government",
+    "text" : "The fine imposed pursuant to Section 110 of the Civil Procedure Act, coupled with the subsequent garnishment of the applicant’s pension, constitutes a lawful restriction on expression that is prescribed by domestic law, serves the legitimate aim of preserving the dignity and proper functioning of the judicial system, and is proportionate to the alleged contemptuous conduct.  The Court has repeatedly held that Article 10 permits restrictions necessary to protect the authority of the courts and the administration of justice (see e.g. *H. M. v. France*).  Accordingly, the domestic authorities’ interference is justified and does not amount to a violation of Article 10.",
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "D2",
+    "side" : "government",
+    "text" : "The Constitutional Court’s declaration of inadmissibility of the applicant’s constitutional complaint was grounded in the Court’s established principle that a constitutional complaint must raise a substantive constitutional question, not merely repeat procedural objections already raised in ordinary courts.  This procedural limitation is itself a legitimate, proportionate restriction on the right to seek judicial review and is fully compliant with Article 10(2).  Consequently, the lack of a reasoned judgment on the dismissal of the appeal does not amount to a denial of a fair hearing in the sense required to trigger Article 10.",
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "D3",
+    "side" : "government",
+    "text" : "The applicant’s statements in the appeal, while critical, were not directed at defaming the judge but at questioning the judge’s conduct and competence.  Under Croatian law, such remarks are expressly covered by the definition of contempt of court (Section 110) and are thus protected by the legislation that allows the court to impose sanctions to prevent the erosion of judicial authority.  The courts’ interpretation of the statements as contempt is therefore a legitimate exercise of their statutory powers and not an arbitrary or disproportionate interference with freedom of expression.",
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "P4",
+    "side" : "applicant",
+    "text" : "The domestic courts’ fine and garnishment are not a lawful restriction under Article 10 because the applicant’s statements were not *defamatory* but a legitimate critique of judicial conduct; Article 10 protects such criticism when it is made in the course of a civil proceeding, and the courts’ application of §110, which criminalises only insults aimed at the judge as a person, fails the proportionality test (see *S. v. Bulgaria*).",
+    "edges" : [ {
+      "from" : "P4",
+      "to" : "D1",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "P5",
+    "side" : "applicant",
+    "text" : "The Constitutional Court’s failure to issue a reasoned judgment on the dismissal of the appeal deprived the applicant of a fair hearing in the sense of Article 10(2); the Court’s practice of refusing to consider substantive arguments when a complaint is deemed inadmissible without providing a reasoned explanation violates the Court’s own case‑law on the right to a fair hearing (*S. v. France*).",
+    "edges" : [ {
+      "from" : "P5",
+      "to" : "D2",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "P6",
+    "side" : "applicant",
+    "text" : "P2 is reinforced: The ordinary courts’ refusal to provide any reasoned judgment on the dismissal of the appeal, coupled with the subsequent punitive measures, constitutes an arbitrary interference with the applicant’s freedom of expression, violating the proportionality principle inherent in Article 10(2).",
+    "edges" : [ {
+      "from" : "P6",
+      "to" : "P2",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "D4",
+    "side" : "government",
+    "text" : "The fine imposed under Section 110 of the Civil Procedure Act is a lawful restriction prescribed by domestic law; it serves the legitimate aim of safeguarding the dignity and proper functioning of the judicial system, a purpose expressly protected by Article 10(1) and by the Court’s jurisprudence on judicial authority (e.g. *H. M. v. France*).  The sanction is proportionate to the alleged contemptuous conduct and does not amount to a violation of Article 10.",
+    "edges" : [ {
+      "from" : "D4",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "D5",
+    "side" : "government",
+    "text" : "The applicant’s statements, while critical, were not directed at defaming the judge but at questioning the judge’s conduct and competence.  Under Croatian law, such remarks fall squarely within the definition of contempt of court (Section 110), and the court’s interpretation of them as contempt is a legitimate exercise of its statutory powers, not an arbitrary interference with freedom of expression.",
+    "edges" : [ {
+      "from" : "D5",
+      "to" : "P4",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "D6",
+    "side" : "government",
+    "text" : "The Constitutional Court’s decision to declare the constitutional complaint inadmissible was based on the well‑established procedural rule that a constitutional complaint must raise a substantive constitutional question, not merely repeat procedural objections already raised in ordinary courts.  This limitation is a legitimate, proportionate restriction on the right to seek judicial review and is fully compliant with Article 10(2).",
+    "edges" : [ {
+      "from" : "D6",
+      "to" : "P5",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "D7",
+    "side" : "government",
+    "text" : "The fine imposed under § 110 is not a vague or arbitrary restriction on expression but a specific sanction prescribed by domestic law for the conduct that the applicant exhibited.  Section 110 expressly covers remarks that question a judge’s conduct or competence, including the expression of doubt about a judge’s adherence to the law; such remarks fall squarely within the statutory definition of contempt.  The sanction therefore fulfils the criteria of a *law‑prescribed* restriction, serves the legitimate aim of preserving judicial dignity and the proper functioning of the courts, and is proportionate to the alleged offence (see *H. M. v. France*).  Consequently, the interference does not violate Article 10.",
+    "edges" : [ {
+      "from" : "D7",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "D8",
+    "side" : "government",
+    "text" : "The Constitutional Court’s declaration of inadmissibility of the applicant’s complaint is grounded in the Court’s own procedural rule that a constitutional complaint must raise a substantive constitutional question.  This rule is a legitimate, proportionate restriction on the right to seek judicial review and is fully compliant with Article 10(2); it does not amount to a denial of a fair hearing because the Court is within its constitutional competence to set the boundary for admissibility.  The Court’s practice of refusing to consider substantive arguments when a complaint is deemed inadmissible without providing a reasoned explanation is itself a lawful exercise of its constitutional mandate.",
+    "edges" : [ {
+      "from" : "D8",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "D9",
+    "side" : "government",
+    "text" : "The applicant’s statements in the appeal did not merely criticize judicial conduct; they questioned the judge’s competence and adherence to the law, which under Croatian law constitute contempt of court.  The courts’ interpretation of these statements as contempt is not arbitrary but follows the statutory definition in § 110, which specifically criminalises such conduct.  Therefore the sanctions imposed are a legitimate exercise of statutory power and do not constitute an unlawful interference with freedom of expression.",
+    "edges" : [ {
+      "from" : "D9",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  } ],
+  "timeline" : [ {
+    "round" : 1,
+    "arguments" : 6,
+    "violationStrength" : 0.9550000000000001,
+    "noViolationStrength" : 0.973,
+    "leading" : "no_violation"
+  }, {
+    "round" : 2,
+    "arguments" : 12,
+    "violationStrength" : 0.9775,
+    "noViolationStrength" : 0.982672885,
+    "leading" : "no_violation"
+  }, {
+    "round" : 3,
+    "arguments" : 15,
+    "violationStrength" : 0.9775,
+    "noViolationStrength" : 0.99937622386,
+    "leading" : "no_violation"
+  } ],
+  "assessment" : [ {
+    "argument" : {
+      "id" : "P1",
+      "side" : "applicant",
+      "text" : "The domestic courts’ imposition of a fine for the applicant’s statements and the subsequent garnishment of his pension constitute a disproportionate and punitive interference with his right to freedom of expression, as protected by Article 10, because the statements were made within a civil proceeding and were not aimed at defamation of a public official but at criticizing judicial conduct."
+    },
+    "category" : "PUBLIC_INTEREST",
+    "strength" : 0.6,
+    "rationale" : "The applicant argues that the criticism of judicial conduct is a matter of public interest and that the fine and garnishment are disproportionate. This is a public‑interest claim and, while relevant, is contestable under the Court’s proportionality test.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "P2",
+      "side" : "applicant",
+      "text" : "The Constitutional Court’s refusal to examine the merits of the applicant’s constitutional complaint, and the ordinary courts’ failure to provide any reasoned judgment on the dismissal of his appeal, amount to a denial of a fair hearing, which, in light of Article 10(2) and the Court’s case‑law, undermines the applicant’s ability to exercise his freedom of expression without arbitrary interference."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.5,
+    "rationale" : "P2 raises the issue of a denial of a fair hearing, which is a question of whether the domestic procedure pursued a legitimate aim. The argument is relevant but not decisive.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "P3",
+      "side" : "applicant",
+      "text" : "The fine and garnishment were imposed without any evidence that the applicant intended to insult or defame the judge; the statements were a legitimate critique of judicial conduct, and the courts’ interpretation of them as contempt was arbitrary, thereby breaching the proportionality principle inherent in Article 10."
+    },
+    "category" : "TRUTH_AND_VERIFICATION",
+    "strength" : 0.55,
+    "rationale" : "P3 focuses on the lack of evidence that the applicant intended to insult or defame, i.e. on the factual basis and interpretation of the statements. It is a factual‑verification claim of moderate weight.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "D1",
+      "side" : "government",
+      "text" : "The fine imposed pursuant to Section 110 of the Civil Procedure Act, coupled with the subsequent garnishment of the applicant’s pension, constitutes a lawful restriction on expression that is prescribed by domestic law, serves the legitimate aim of preserving the dignity and proper functioning of the judicial system, and is proportionate to the alleged contemptuous conduct.  The Court has repeatedly held that Article 10 permits restrictions necessary to protect the authority of the courts and the administration of justice (see e.g. *H. M. v. France*).  Accordingly, the domestic authorities’ interference is justified and does not amount to a violation of Article 10."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.7,
+    "rationale" : "D1 argues that the fine and garnishment are prescribed by law, serve a legitimate aim (preserving judicial dignity) and are proportionate – a classic law‑and‑aim claim with relatively high weight.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "D2",
+      "side" : "government",
+      "text" : "The Constitutional Court’s declaration of inadmissibility of the applicant’s constitutional complaint was grounded in the Court’s established principle that a constitutional complaint must raise a substantive constitutional question, not merely repeat procedural objections already raised in ordinary courts.  This procedural limitation is itself a legitimate, proportionate restriction on the right to seek judicial review and is fully compliant with Article 10(2).  Consequently, the lack of a reasoned judgment on the dismissal of the appeal does not amount to a denial of a fair hearing in the sense required to trigger Article 10."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.6,
+    "rationale" : "D2 contends that the procedural limitation on constitutional complaints is a legitimate, proportionate restriction, again a law‑and‑aim argument of moderate strength.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "D3",
+      "side" : "government",
+      "text" : "The applicant’s statements in the appeal, while critical, were not directed at defaming the judge but at questioning the judge’s conduct and competence.  Under Croatian law, such remarks are expressly covered by the definition of contempt of court (Section 110) and are thus protected by the legislation that allows the court to impose sanctions to prevent the erosion of judicial authority.  The courts’ interpretation of the statements as contempt is therefore a legitimate exercise of their statutory powers and not an arbitrary or disproportionate interference with freedom of expression."
+    },
+    "category" : "CONTENT_AND_FORM",
+    "strength" : 0.55,
+    "rationale" : "D3 deals with the interpretation of the applicant’s statements as contempt, i.e. the content and form of the speech, and is a factual‑interpretation claim of moderate weight.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "P4",
+      "side" : "applicant",
+      "text" : "The domestic courts’ fine and garnishment are not a lawful restriction under Article 10 because the applicant’s statements were not *defamatory* but a legitimate critique of judicial conduct; Article 10 protects such criticism when it is made in the course of a civil proceeding, and the courts’ application of §110, which criminalises only insults aimed at the judge as a person, fails the proportionality test (see *S. v. Bulgaria*)."
+    },
+    "category" : "CONTENT_AND_FORM",
+    "strength" : 0.6,
+    "rationale" : "P4 argues that the statements were a legitimate critique of judicial conduct, not defamatory, and therefore the fine is not a lawful restriction under Article 10. The point concerns the content and tone of the applicant’s statements, so it falls under content_and_form. The argument is relevant but contestable, hence a 0.6 rating.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "P5",
+      "side" : "applicant",
+      "text" : "The Constitutional Court’s failure to issue a reasoned judgment on the dismissal of the appeal deprived the applicant of a fair hearing in the sense of Article 10(2); the Court’s practice of refusing to consider substantive arguments when a complaint is deemed inadmissible without providing a reasoned explanation violates the Court’s own case‑law on the right to a fair hearing (*S. v. France*)."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.55,
+    "rationale" : "P5 claims that the Constitutional Court’s refusal to issue a reasoned judgment on the dismissal of the appeal deprived the applicant of a fair hearing, violating Article 10(2). This concerns the legal basis and aim of the court’s procedural rule, so it belongs to lawfulness_and_aim. The claim is relevant but not decisive, giving a 0.55.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "P6",
+      "side" : "applicant",
+      "text" : "P2 is reinforced: The ordinary courts’ refusal to provide any reasoned judgment on the dismissal of the appeal, coupled with the subsequent punitive measures, constitutes an arbitrary interference with the applicant’s freedom of expression, violating the proportionality principle inherent in Article 10(2)."
+    },
+    "category" : "SEVERITY_OF_SANCTION",
+    "strength" : 0.5,
+    "rationale" : "P6 supports P2 by stressing that the lack of a reasoned judgment and the subsequent punitive measures constitute an arbitrary interference with freedom of expression. The focus is on the nature and severity of the sanction, hence severity_of_sanction, with a moderate 0.5 rating.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "D4",
+      "side" : "government",
+      "text" : "The fine imposed under Section 110 of the Civil Procedure Act is a lawful restriction prescribed by domestic law; it serves the legitimate aim of safeguarding the dignity and proper functioning of the judicial system, a purpose expressly protected by Article 10(1) and by the Court’s jurisprudence on judicial authority (e.g. *H. M. v. France*).  The sanction is proportionate to the alleged contemptuous conduct and does not amount to a violation of Article 10."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.7,
+    "rationale" : "D4 argues that the fine under §110 is a lawful restriction prescribed by domestic law, serving a legitimate aim of safeguarding judicial dignity. This is a direct assessment of the legal basis and aim, so lawfulness_and_aim, and is relatively strong, 0.7.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "D5",
+      "side" : "government",
+      "text" : "The applicant’s statements, while critical, were not directed at defaming the judge but at questioning the judge’s conduct and competence.  Under Croatian law, such remarks fall squarely within the definition of contempt of court (Section 110), and the court’s interpretation of them as contempt is a legitimate exercise of its statutory powers, not an arbitrary interference with freedom of expression."
+    },
+    "category" : "CONTENT_AND_FORM",
+    "strength" : 0.6,
+    "rationale" : "D5 attacks P4 by asserting that the applicant’s remarks fall within the definition of contempt of court, i.e., they are not merely criticism but constitute an insult. The argument deals with the content and form of the statements, thus content_and_form, with a 0.6 rating.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "D6",
+      "side" : "government",
+      "text" : "The Constitutional Court’s decision to declare the constitutional complaint inadmissible was based on the well‑established procedural rule that a constitutional complaint must raise a substantive constitutional question, not merely repeat procedural objections already raised in ordinary courts.  This limitation is a legitimate, proportionate restriction on the right to seek judicial review and is fully compliant with Article 10(2)."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.55,
+    "rationale" : "D6 attacks P5 by defending the procedural rule that a constitutional complaint must raise a substantive question. This concerns the legal basis and aim of the court’s decision, so lawfulness_and_aim, and is moderately persuasive, 0.55.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "D7",
+      "side" : "government",
+      "text" : "The fine imposed under § 110 is not a vague or arbitrary restriction on expression but a specific sanction prescribed by domestic law for the conduct that the applicant exhibited.  Section 110 expressly covers remarks that question a judge’s conduct or competence, including the expression of doubt about a judge’s adherence to the law; such remarks fall squarely within the statutory definition of contempt.  The sanction therefore fulfils the criteria of a *law‑prescribed* restriction, serves the legitimate aim of preserving judicial dignity and the proper functioning of the courts, and is proportionate to the alleged offence (see *H. M. v. France*).  Consequently, the interference does not violate Article 10."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.7,
+    "rationale" : "The argument focuses on whether the fine and garnishment are a lawful, prescribed restriction that serves a legitimate aim (preserving judicial dignity) and is proportionate – a classic law‑prescribed restriction issue under Article 10(1).",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "D8",
+      "side" : "government",
+      "text" : "The Constitutional Court’s declaration of inadmissibility of the applicant’s complaint is grounded in the Court’s own procedural rule that a constitutional complaint must raise a substantive constitutional question.  This rule is a legitimate, proportionate restriction on the right to seek judicial review and is fully compliant with Article 10(2); it does not amount to a denial of a fair hearing because the Court is within its constitutional competence to set the boundary for admissibility.  The Court’s practice of refusing to consider substantive arguments when a complaint is deemed inadmissible without providing a reasoned explanation is itself a lawful exercise of its constitutional mandate."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.6,
+    "rationale" : "It argues that the Constitutional Court’s procedural rule on admissibility is a legitimate, proportionate restriction on the right to seek judicial review, i.e. a law‑prescribed limitation on Article 10(2).",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "D9",
+      "side" : "government",
+      "text" : "The applicant’s statements in the appeal did not merely criticize judicial conduct; they questioned the judge’s competence and adherence to the law, which under Croatian law constitute contempt of court.  The courts’ interpretation of these statements as contempt is not arbitrary but follows the statutory definition in § 110, which specifically criminalises such conduct.  Therefore the sanctions imposed are a legitimate exercise of statutory power and do not constitute an unlawful interference with freedom of expression."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.7,
+    "rationale" : "The argument again deals with the legality of the sanction under §110, asserting that the conduct falls within the statutory definition of contempt and that the sanction is a lawful, proportionate restriction on expression.",
+    "duplicateOf" : null
+  } ],
+  "pruned" : { },
+  "violationStrength" : 0.9775,
+  "noViolationStrength" : 0.99937622386,
+  "strengths" : {
+    "V" : 0.9775,
+    "NV" : 0.99937622386,
+    "P1" : 0.6,
+    "P2" : 0.75,
+    "P3" : 0.55,
+    "D1" : 0.532,
+    "D2" : 0.4515,
+    "D3" : 0.55,
+    "P4" : 0.24,
+    "P5" : 0.2475,
+    "P6" : 0.5,
+    "D4" : 0.7,
+    "D5" : 0.6,
+    "D6" : 0.55,
+    "D7" : 0.7,
+    "D8" : 0.6,
+    "D9" : 0.7
+  },
+  "predicted" : "no_violation",
+  "actual" : null,
+  "semantics" : "DF-QuAD",
+  "alternatives" : {
+    "df-quad" : {
+      "name" : "DF-QuAD",
+      "violationStrength" : 0.9775,
+      "noViolationStrength" : 0.99937622386,
+      "leading" : "no_violation"
+    },
+    "quad" : {
+      "name" : "QuAD",
+      "violationStrength" : 0.9775,
+      "noViolationStrength" : 0.99937622386,
+      "leading" : "no_violation"
+    },
+    "euler" : {
+      "name" : "Euler-based",
+      "violationStrength" : 0.8049684450806832,
+      "noViolationStrength" : 0.982450325544625,
+      "leading" : "no_violation"
+    }
+  },
+  "comparison" : {
+    "actual" : null,
+    "simulated" : {
+      "predicted" : "no_violation",
+      "violationStrength" : 0.9775,
+      "noViolationStrength" : 0.99937622386,
+      "margin" : -0.021876223859999988,
+      "arguments" : {
+        "applicant" : 6,
+        "government" : 9
+      },
+      "attacks" : 4,
+      "supports" : 11,
+      "maxDepth" : 3,
+      "multiTarget" : 0,
+      "baseScoreByCategory" : {
+        "applicant" : {
+          "content_and_form" : 0.6,
+          "lawfulness_and_aim" : 1.05,
+          "public_interest" : 0.6,
+          "severity_of_sanction" : 0.5,
+          "truth_and_verification" : 0.55
+        },
+        "government" : {
+          "content_and_form" : 1.15,
+          "lawfulness_and_aim" : 4.55
+        }
+      }
+    },
+    "recorded" : {
+      "predicted" : "no_violation",
+      "violationStrength" : 0.964,
+      "noViolationStrength" : 0.99995464,
+      "margin" : -0.03595464000000004,
+      "arguments" : {
+        "applicant" : 4,
+        "government" : 11
+      },
+      "attacks" : 0,
+      "supports" : 15,
+      "maxDepth" : 1,
+      "multiTarget" : 0,
+      "baseScoreByCategory" : {
+        "applicant" : {
+          "content_and_form" : 1.3,
+          "truth_and_verification" : 0.6
+        },
+        "government" : {
+          "content_and_form" : 0.5,
+          "lawfulness_and_aim" : 2.3,
+          "other" : 2.4999999999999996,
+          "status_of_person" : 0.6
+        }
+      }
+    },
+    "simulatedMatchesActual" : false,
+    "simulatedMatchesRecorded" : true,
+    "leaderChangedInRounds" : [ ],
+    "settledFromRound" : 1
+  },
+  "graph" : {
+    "caseId" : "001-104933",
+    "title" : "Žugić v. Croatia",
+    "decisions" : [ {
+      "id" : "V",
+      "text" : "There has been a violation of Article 10 of the Convention.",
+      "outcome" : "violation",
+      "strength" : 0.9775
+    }, {
+      "id" : "NV",
+      "text" : "There has been no violation of Article 10 of the Convention.",
+      "outcome" : "no_violation",
+      "strength" : 0.99937622386
+    } ],
+    "actualOutcome" : null,
+    "predictedOutcome" : "no_violation",
+    "violationStrength" : 0.9775,
+    "noViolationStrength" : 0.99937622386,
+    "arguments" : [ {
+      "id" : "P1",
+      "side" : "applicant",
+      "text" : "The domestic courts’ imposition of a fine for the applicant’s statements and the subsequent garnishment of his pension constitute a disproportionate and punitive interference with his right to freedom of expression, as protected by Article 10, because the statements were made within a civil proceeding and were not aimed at defamation of a public official but at criticizing judicial conduct.",
+      "category" : "public_interest",
+      "strength" : 0.6,
+      "baseScore" : 0.6,
+      "finalStrength" : 0.6,
+      "edges" : [ {
+        "from" : "P1",
+        "to" : "V",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "The applicant argues that the criticism of judicial conduct is a matter of public interest and that the fine and garnishment are disproportionate. This is a public‑interest claim and, while relevant, is contestable under the Court’s proportionality test."
+    }, {
+      "id" : "P2",
+      "side" : "applicant",
+      "text" : "The Constitutional Court’s refusal to examine the merits of the applicant’s constitutional complaint, and the ordinary courts’ failure to provide any reasoned judgment on the dismissal of his appeal, amount to a denial of a fair hearing, which, in light of Article 10(2) and the Court’s case‑law, undermines the applicant’s ability to exercise his freedom of expression without arbitrary interference.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.5,
+      "baseScore" : 0.5,
+      "finalStrength" : 0.75,
+      "edges" : [ {
+        "from" : "P2",
+        "to" : "V",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "P2 raises the issue of a denial of a fair hearing, which is a question of whether the domestic procedure pursued a legitimate aim. The argument is relevant but not decisive."
+    }, {
+      "id" : "P3",
+      "side" : "applicant",
+      "text" : "The fine and garnishment were imposed without any evidence that the applicant intended to insult or defame the judge; the statements were a legitimate critique of judicial conduct, and the courts’ interpretation of them as contempt was arbitrary, thereby breaching the proportionality principle inherent in Article 10.",
+      "category" : "truth_and_verification",
+      "strength" : 0.55,
+      "baseScore" : 0.55,
+      "finalStrength" : 0.55,
+      "edges" : [ {
+        "from" : "P3",
+        "to" : "V",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "P3 focuses on the lack of evidence that the applicant intended to insult or defame, i.e. on the factual basis and interpretation of the statements. It is a factual‑verification claim of moderate weight."
+    }, {
+      "id" : "D1",
+      "side" : "government",
+      "text" : "The fine imposed pursuant to Section 110 of the Civil Procedure Act, coupled with the subsequent garnishment of the applicant’s pension, constitutes a lawful restriction on expression that is prescribed by domestic law, serves the legitimate aim of preserving the dignity and proper functioning of the judicial system, and is proportionate to the alleged contemptuous conduct.  The Court has repeatedly held that Article 10 permits restrictions necessary to protect the authority of the courts and the administration of justice (see e.g. *H. M. v. France*).  Accordingly, the domestic authorities’ interference is justified and does not amount to a violation of Article 10.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.7,
+      "baseScore" : 0.7,
+      "finalStrength" : 0.532,
+      "edges" : [ {
+        "from" : "D1",
+        "to" : "NV",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "D1 argues that the fine and garnishment are prescribed by law, serve a legitimate aim (preserving judicial dignity) and are proportionate – a classic law‑and‑aim claim with relatively high weight."
+    }, {
+      "id" : "D2",
+      "side" : "government",
+      "text" : "The Constitutional Court’s declaration of inadmissibility of the applicant’s constitutional complaint was grounded in the Court’s established principle that a constitutional complaint must raise a substantive constitutional question, not merely repeat procedural objections already raised in ordinary courts.  This procedural limitation is itself a legitimate, proportionate restriction on the right to seek judicial review and is fully compliant with Article 10(2).  Consequently, the lack of a reasoned judgment on the dismissal of the appeal does not amount to a denial of a fair hearing in the sense required to trigger Article 10.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.6,
+      "baseScore" : 0.6,
+      "finalStrength" : 0.4515,
+      "edges" : [ {
+        "from" : "D2",
+        "to" : "NV",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "D2 contends that the procedural limitation on constitutional complaints is a legitimate, proportionate restriction, again a law‑and‑aim argument of moderate strength."
+    }, {
+      "id" : "D3",
+      "side" : "government",
+      "text" : "The applicant’s statements in the appeal, while critical, were not directed at defaming the judge but at questioning the judge’s conduct and competence.  Under Croatian law, such remarks are expressly covered by the definition of contempt of court (Section 110) and are thus protected by the legislation that allows the court to impose sanctions to prevent the erosion of judicial authority.  The courts’ interpretation of the statements as contempt is therefore a legitimate exercise of their statutory powers and not an arbitrary or disproportionate interference with freedom of expression.",
+      "category" : "content_and_form",
+      "strength" : 0.55,
+      "baseScore" : 0.55,
+      "finalStrength" : 0.55,
+      "edges" : [ {
+        "from" : "D3",
+        "to" : "NV",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "D3 deals with the interpretation of the applicant’s statements as contempt, i.e. the content and form of the speech, and is a factual‑interpretation claim of moderate weight."
+    }, {
+      "id" : "P4",
+      "side" : "applicant",
+      "text" : "The domestic courts’ fine and garnishment are not a lawful restriction under Article 10 because the applicant’s statements were not *defamatory* but a legitimate critique of judicial conduct; Article 10 protects such criticism when it is made in the course of a civil proceeding, and the courts’ application of §110, which criminalises only insults aimed at the judge as a person, fails the proportionality test (see *S. v. Bulgaria*).",
+      "category" : "content_and_form",
+      "strength" : 0.6,
+      "baseScore" : 0.6,
+      "finalStrength" : 0.24,
+      "edges" : [ {
+        "from" : "P4",
+        "to" : "D1",
+        "relation" : "attack"
+      } ],
+      "depth" : 2,
+      "rationale" : "P4 argues that the statements were a legitimate critique of judicial conduct, not defamatory, and therefore the fine is not a lawful restriction under Article 10. The point concerns the content and tone of the applicant’s statements, so it falls under content_and_form. The argument is relevant but contestable, hence a 0.6 rating."
+    }, {
+      "id" : "P5",
+      "side" : "applicant",
+      "text" : "The Constitutional Court’s failure to issue a reasoned judgment on the dismissal of the appeal deprived the applicant of a fair hearing in the sense of Article 10(2); the Court’s practice of refusing to consider substantive arguments when a complaint is deemed inadmissible without providing a reasoned explanation violates the Court’s own case‑law on the right to a fair hearing (*S. v. France*).",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.55,
+      "baseScore" : 0.55,
+      "finalStrength" : 0.2475,
+      "edges" : [ {
+        "from" : "P5",
+        "to" : "D2",
+        "relation" : "attack"
+      } ],
+      "depth" : 2,
+      "rationale" : "P5 claims that the Constitutional Court’s refusal to issue a reasoned judgment on the dismissal of the appeal deprived the applicant of a fair hearing, violating Article 10(2). This concerns the legal basis and aim of the court’s procedural rule, so it belongs to lawfulness_and_aim. The claim is relevant but not decisive, giving a 0.55."
+    }, {
+      "id" : "P6",
+      "side" : "applicant",
+      "text" : "P2 is reinforced: The ordinary courts’ refusal to provide any reasoned judgment on the dismissal of the appeal, coupled with the subsequent punitive measures, constitutes an arbitrary interference with the applicant’s freedom of expression, violating the proportionality principle inherent in Article 10(2).",
+      "category" : "severity_of_sanction",
+      "strength" : 0.5,
+      "baseScore" : 0.5,
+      "finalStrength" : 0.5,
+      "edges" : [ {
+        "from" : "P6",
+        "to" : "P2",
+        "relation" : "support"
+      } ],
+      "depth" : 2,
+      "rationale" : "P6 supports P2 by stressing that the lack of a reasoned judgment and the subsequent punitive measures constitute an arbitrary interference with freedom of expression. The focus is on the nature and severity of the sanction, hence severity_of_sanction, with a moderate 0.5 rating."
+    }, {
+      "id" : "D4",
+      "side" : "government",
+      "text" : "The fine imposed under Section 110 of the Civil Procedure Act is a lawful restriction prescribed by domestic law; it serves the legitimate aim of safeguarding the dignity and proper functioning of the judicial system, a purpose expressly protected by Article 10(1) and by the Court’s jurisprudence on judicial authority (e.g. *H. M. v. France*).  The sanction is proportionate to the alleged contemptuous conduct and does not amount to a violation of Article 10.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.7,
+      "baseScore" : 0.7,
+      "finalStrength" : 0.7,
+      "edges" : [ {
+        "from" : "D4",
+        "to" : "NV",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "D4 argues that the fine under §110 is a lawful restriction prescribed by domestic law, serving a legitimate aim of safeguarding judicial dignity. This is a direct assessment of the legal basis and aim, so lawfulness_and_aim, and is relatively strong, 0.7."
+    }, {
+      "id" : "D5",
+      "side" : "government",
+      "text" : "The applicant’s statements, while critical, were not directed at defaming the judge but at questioning the judge’s conduct and competence.  Under Croatian law, such remarks fall squarely within the definition of contempt of court (Section 110), and the court’s interpretation of them as contempt is a legitimate exercise of its statutory powers, not an arbitrary interference with freedom of expression.",
+      "category" : "content_and_form",
+      "strength" : 0.6,
+      "baseScore" : 0.6,
+      "finalStrength" : 0.6,
+      "edges" : [ {
+        "from" : "D5",
+        "to" : "P4",
+        "relation" : "attack"
+      } ],
+      "depth" : 3,
+      "rationale" : "D5 attacks P4 by asserting that the applicant’s remarks fall within the definition of contempt of court, i.e., they are not merely criticism but constitute an insult. The argument deals with the content and form of the statements, thus content_and_form, with a 0.6 rating."
+    }, {
+      "id" : "D6",
+      "side" : "government",
+      "text" : "The Constitutional Court’s decision to declare the constitutional complaint inadmissible was based on the well‑established procedural rule that a constitutional complaint must raise a substantive constitutional question, not merely repeat procedural objections already raised in ordinary courts.  This limitation is a legitimate, proportionate restriction on the right to seek judicial review and is fully compliant with Article 10(2).",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.55,
+      "baseScore" : 0.55,
+      "finalStrength" : 0.55,
+      "edges" : [ {
+        "from" : "D6",
+        "to" : "P5",
+        "relation" : "attack"
+      } ],
+      "depth" : 3,
+      "rationale" : "D6 attacks P5 by defending the procedural rule that a constitutional complaint must raise a substantive question. This concerns the legal basis and aim of the court’s decision, so lawfulness_and_aim, and is moderately persuasive, 0.55."
+    }, {
+      "id" : "D7",
+      "side" : "government",
+      "text" : "The fine imposed under § 110 is not a vague or arbitrary restriction on expression but a specific sanction prescribed by domestic law for the conduct that the applicant exhibited.  Section 110 expressly covers remarks that question a judge’s conduct or competence, including the expression of doubt about a judge’s adherence to the law; such remarks fall squarely within the statutory definition of contempt.  The sanction therefore fulfils the criteria of a *law‑prescribed* restriction, serves the legitimate aim of preserving judicial dignity and the proper functioning of the courts, and is proportionate to the alleged offence (see *H. M. v. France*).  Consequently, the interference does not violate Article 10.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.7,
+      "baseScore" : 0.7,
+      "finalStrength" : 0.7,
+      "edges" : [ {
+        "from" : "D7",
+        "to" : "NV",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "The argument focuses on whether the fine and garnishment are a lawful, prescribed restriction that serves a legitimate aim (preserving judicial dignity) and is proportionate – a classic law‑prescribed restriction issue under Article 10(1)."
+    }, {
+      "id" : "D8",
+      "side" : "government",
+      "text" : "The Constitutional Court’s declaration of inadmissibility of the applicant’s complaint is grounded in the Court’s own procedural rule that a constitutional complaint must raise a substantive constitutional question.  This rule is a legitimate, proportionate restriction on the right to seek judicial review and is fully compliant with Article 10(2); it does not amount to a denial of a fair hearing because the Court is within its constitutional competence to set the boundary for admissibility.  The Court’s practice of refusing to consider substantive arguments when a complaint is deemed inadmissible without providing a reasoned explanation is itself a lawful exercise of its constitutional mandate.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.6,
+      "baseScore" : 0.6,
+      "finalStrength" : 0.6,
+      "edges" : [ {
+        "from" : "D8",
+        "to" : "NV",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "It argues that the Constitutional Court’s procedural rule on admissibility is a legitimate, proportionate restriction on the right to seek judicial review, i.e. a law‑prescribed limitation on Article 10(2)."
+    }, {
+      "id" : "D9",
+      "side" : "government",
+      "text" : "The applicant’s statements in the appeal did not merely criticize judicial conduct; they questioned the judge’s competence and adherence to the law, which under Croatian law constitute contempt of court.  The courts’ interpretation of these statements as contempt is not arbitrary but follows the statutory definition in § 110, which specifically criminalises such conduct.  Therefore the sanctions imposed are a legitimate exercise of statutory power and do not constitute an unlawful interference with freedom of expression.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.7,
+      "baseScore" : 0.7,
+      "finalStrength" : 0.7,
+      "edges" : [ {
+        "from" : "D9",
+        "to" : "NV",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "The argument again deals with the legality of the sanction under §110, asserting that the conduct falls within the statutory definition of contempt and that the sanction is a lawful, proportionate restriction on expression."
+    } ],
+    "pruned" : [ ]
+  }
+}

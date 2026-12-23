@@ -1,0 +1,1044 @@
+{
+  "caseId" : "001-172458",
+  "title" : "Milisavljević v. Serbia",
+  "rounds" : 3,
+  "maxArguments" : 3,
+  "events" : [ {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P1",
+    "text" : "The interference, in the form of a criminal conviction for insult, failed to strike a fair balance between the protection of reputation and freedom of expression, as the domestic courts treated the applicant's report of a previously published allegation as a personal insult without adequately considering that the subject, Ms Kandić, was a public figure engaged in high-profile political and human rights activities and had previously been subjected to insults and threats.",
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "V",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P2",
+    "text" : "The applicant, acting as a journalist in the public interest, reported on a matter of general concern regarding the role of the ICTY and the public perception of Ms Kandić, and the domestic courts erred by failing to recognize that the press has a duty to impart information on matters of public interest and that the applicant was merely repeating a statement already in the public domain rather than making a new defamatory assertion.",
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "V",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P3",
+    "text" : "The domestic courts' reasoning was arbitrary and failed to account for the context of the article, which presented a balanced overview of Ms Kandić's activities, awards, and the public debate surrounding her, thereby disregarding the overall tone and the applicant's good faith in reporting on a public figure's public actions and the reactions thereto.",
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "V",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D1",
+    "text" : "The interference was prescribed by law and pursued the legitimate aim of protecting the reputation and rights of others, as the domestic courts clearly identified the applicant's failure to quote the phrase \"witch and a prostitute\" as indicating her adoption of the statement as her own opinion, rather than a neutral report of fact.",
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "NV",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D2",
+    "text" : "The applicant did not act in good faith or with a sufficient factual basis, as she omitted the quotation marks used in the source material and failed to attribute the statement to its original author, thereby transforming a reported allegation into a direct assertion of insult in the eyes of the public.",
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "NV",
+      "relation" : "support"
+    }, {
+      "from" : "D2",
+      "to" : "P2",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D3",
+    "text" : "The sanction imposed was a mere judicial warning without any fine or imprisonment, representing a proportionate and mild measure that did not have a disproportionate chilling effect on the applicant's freedom of expression.",
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "NV",
+      "relation" : "support"
+    }, {
+      "from" : "D3",
+      "to" : "P1",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "P1",
+    "category" : "status_of_person",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "rationale" : "Strong argument on target status and balancing, central to Article 10 analysis of public figures.",
+    "strengths" : {
+      "V" : 0.925,
+      "NV" : 0.5,
+      "P1" : 0.85
+    },
+    "violationStrength" : 0.925,
+    "noViolationStrength" : 0.5,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "P2",
+    "category" : "other",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "rationale" : "Relevant press role and public interest, but weaker than P1 as it focuses on duty rather than status.",
+    "strengths" : {
+      "V" : 0.9774999999999999,
+      "NV" : 0.5,
+      "P1" : 0.85,
+      "P2" : 0.7
+    },
+    "violationStrength" : 0.9774999999999999,
+    "noViolationStrength" : 0.5,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "P3",
+    "category" : "truth_and_verification",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "rationale" : "Context and good faith are important, but less decisive than the public figure status argument.",
+    "strengths" : {
+      "V" : 0.9909999999999999,
+      "NV" : 0.5,
+      "P1" : 0.85,
+      "P2" : 0.7,
+      "P3" : 0.6
+    },
+    "violationStrength" : 0.9909999999999999,
+    "noViolationStrength" : 0.5,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "D1",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "rationale" : "Legitimate aim is conceded, but the core issue is proportionality, not the aim itself.",
+    "strengths" : {
+      "V" : 0.9909999999999999,
+      "NV" : 0.7,
+      "P1" : 0.85,
+      "P2" : 0.7,
+      "P3" : 0.6,
+      "D1" : 0.4
+    },
+    "violationStrength" : 0.9909999999999999,
+    "noViolationStrength" : 0.7,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "D2",
+    "category" : "truth_and_verification",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "rationale" : "Good faith/factual basis is a key counter-argument, but the Court often accepts reporting of public debate.",
+    "strengths" : {
+      "V" : 0.9794500000000002,
+      "NV" : 0.865,
+      "P1" : 0.85,
+      "P2" : 0.31499999999999995,
+      "P3" : 0.6,
+      "D1" : 0.4,
+      "D2" : 0.55
+    },
+    "violationStrength" : 0.9794500000000002,
+    "noViolationStrength" : 0.865,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "D3",
+    "category" : "severity_of_sanction",
+    "strength" : 0.45,
+    "baseScore" : 0.45,
+    "rationale" : "Sanction severity is a factor, but a criminal conviction for insult is still a significant interference.",
+    "strengths" : {
+      "V" : 0.9270475,
+      "NV" : 0.92575,
+      "P1" : 0.46749999999999997,
+      "P2" : 0.31499999999999995,
+      "P3" : 0.6,
+      "D1" : 0.4,
+      "D2" : 0.55,
+      "D3" : 0.45
+    },
+    "violationStrength" : 0.9270475,
+    "noViolationStrength" : 0.92575,
+    "leading" : "violation"
+  }, {
+    "type" : "link",
+    "round" : 2,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P3",
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "NV",
+      "relation" : "attack"
+    }, {
+      "from" : "P3",
+      "to" : "D1",
+      "relation" : "attack"
+    }, {
+      "from" : "P3",
+      "to" : "D2",
+      "relation" : "attack"
+    } ],
+    "strengths" : {
+      "V" : 0.951649,
+      "NV" : 0.51982,
+      "P1" : 0.46749999999999997,
+      "P2" : 0.5459999999999999,
+      "P3" : 0.6,
+      "D1" : 0.16000000000000003,
+      "D2" : 0.22000000000000003,
+      "D3" : 0.45
+    },
+    "violationStrength" : 0.951649,
+    "noViolationStrength" : 0.51982,
+    "leading" : "violation"
+  }, {
+    "type" : "link",
+    "round" : 2,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P1",
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "D1",
+      "relation" : "attack"
+    } ],
+    "strengths" : {
+      "V" : 0.951649,
+      "NV" : 0.5037754,
+      "P1" : 0.46749999999999997,
+      "P2" : 0.5459999999999999,
+      "P3" : 0.6,
+      "D1" : 0.08520000000000005,
+      "D2" : 0.22000000000000003,
+      "D3" : 0.45
+    },
+    "violationStrength" : 0.951649,
+    "noViolationStrength" : 0.5037754,
+    "leading" : "violation"
+  }, {
+    "type" : "link",
+    "round" : 2,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D1",
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "P2",
+      "relation" : "attack"
+    } ],
+    "strengths" : {
+      "V" : 0.9466947052000001,
+      "NV" : 0.5037754,
+      "P1" : 0.46749999999999997,
+      "P2" : 0.49948079999999995,
+      "P3" : 0.6,
+      "D1" : 0.08520000000000005,
+      "D2" : 0.22000000000000003,
+      "D3" : 0.45
+    },
+    "violationStrength" : 0.9466947052000001,
+    "noViolationStrength" : 0.5037754,
+    "leading" : "violation"
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D4",
+    "text" : "The domestic courts' finding that the applicant adopted the phrase as her own opinion was a reasonable interpretation of her conduct, as she expressly admitted in her defence that she intentionally omitted the quotation marks when paraphrasing or presenting the statement.",
+    "edges" : [ {
+      "from" : "D4",
+      "to" : "D2",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D5",
+    "text" : "The interference was necessary in a democratic society because the applicant's statement was a value judgment without a sufficient factual basis, as she failed to provide the specific documentation or source for the allegation that Ms Kandić had been called a prostitute in the context of the article.",
+    "edges" : [ {
+      "from" : "D5",
+      "to" : "NV",
+      "relation" : "support"
+    }, {
+      "from" : "D5",
+      "to" : "P2",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D6",
+    "text" : "The applicant's assertion that she was merely repeating a statement in the public domain is undermined by the fact that she did not attribute the source of the allegation, thereby failing to meet the standard of care required of a journalist reporting on a private individual's reputation.",
+    "edges" : [ {
+      "from" : "D6",
+      "to" : "P2",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "D4",
+    "category" : "truth_and_verification",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "rationale" : "The applicant's admission of omitting quotes is a strong factual basis for the domestic court's finding of adoption.",
+    "strengths" : {
+      "V" : 0.91651693975,
+      "NV" : 0.6150951250000001,
+      "P1" : 0.46749999999999997,
+      "P2" : 0.21612149999999997,
+      "P3" : 0.6,
+      "D1" : 0.08520000000000005,
+      "D2" : 0.6625000000000001,
+      "D3" : 0.45,
+      "D4" : 0.85
+    },
+    "violationStrength" : 0.91651693975,
+    "noViolationStrength" : 0.6150951250000001,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "D5",
+    "category" : "truth_and_verification",
+    "strength" : 0.2,
+    "baseScore" : 0.2,
+    "rationale" : "Contradicted by facts: the applicant provided details of the source, and the statement was a report of prior public allegations.",
+    "strengths" : {
+      "V" : 0.9119135517999999,
+      "NV" : 0.6320760999999999,
+      "P1" : 0.46749999999999997,
+      "P2" : 0.17289719999999986,
+      "P3" : 0.6,
+      "D1" : 0.08520000000000005,
+      "D2" : 0.6625000000000001,
+      "D3" : 0.45,
+      "D4" : 0.85,
+      "D5" : 0.2
+    },
+    "violationStrength" : 0.9119135517999999,
+    "noViolationStrength" : 0.6320760999999999,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "D6",
+    "category" : "status_of_person",
+    "strength" : 0.15,
+    "baseScore" : 0.15,
+    "rationale" : "Mischaracterizes the target as a private individual; Ms Kandić was a prominent public figure and human rights activist.",
+    "strengths" : {
+      "V" : 0.9091515190299999,
+      "NV" : 0.6320760999999999,
+      "P1" : 0.46749999999999997,
+      "P2" : 0.14696261999999993,
+      "P3" : 0.6,
+      "D1" : 0.08520000000000005,
+      "D2" : 0.6625000000000001,
+      "D3" : 0.45,
+      "D4" : 0.85,
+      "D5" : 0.2,
+      "D6" : 0.15
+    },
+    "violationStrength" : 0.9091515190299999,
+    "noViolationStrength" : 0.6320760999999999,
+    "leading" : "violation"
+  }, {
+    "type" : "verdict",
+    "violationStrength" : 0.9091515190299999,
+    "noViolationStrength" : 0.6320760999999999,
+    "strengths" : {
+      "V" : 0.9091515190299999,
+      "NV" : 0.6320760999999999,
+      "P1" : 0.46749999999999997,
+      "P2" : 0.14696261999999993,
+      "P3" : 0.6,
+      "D1" : 0.08520000000000005,
+      "D2" : 0.6625000000000001,
+      "D3" : 0.45,
+      "D4" : 0.85,
+      "D5" : 0.2,
+      "D6" : 0.15
+    },
+    "predicted" : "violation",
+    "actual" : null,
+    "semantics" : "DF-QuAD",
+    "alternatives" : {
+      "df-quad" : {
+        "name" : "DF-QuAD",
+        "violationStrength" : 0.9091515190299999,
+        "noViolationStrength" : 0.6320760999999999,
+        "leading" : "violation"
+      },
+      "quad" : {
+        "name" : "QuAD",
+        "violationStrength" : 0.913151351671,
+        "noViolationStrength" : 0.557358885,
+        "leading" : "violation"
+      },
+      "euler" : {
+        "name" : "Euler-based",
+        "violationStrength" : 0.840323755234061,
+        "noViolationStrength" : 0.6590508743812544,
+        "leading" : "violation"
+      }
+    }
+  } ],
+  "transcript" : [ {
+    "round" : 1,
+    "argumentId" : "P1",
+    "side" : "applicant",
+    "text" : "The interference, in the form of a criminal conviction for insult, failed to strike a fair balance between the protection of reputation and freedom of expression, as the domestic courts treated the applicant's report of a previously published allegation as a personal insult without adequately considering that the subject, Ms Kandić, was a public figure engaged in high-profile political and human rights activities and had previously been subjected to insults and threats.",
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "P2",
+    "side" : "applicant",
+    "text" : "The applicant, acting as a journalist in the public interest, reported on a matter of general concern regarding the role of the ICTY and the public perception of Ms Kandić, and the domestic courts erred by failing to recognize that the press has a duty to impart information on matters of public interest and that the applicant was merely repeating a statement already in the public domain rather than making a new defamatory assertion.",
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "P3",
+    "side" : "applicant",
+    "text" : "The domestic courts' reasoning was arbitrary and failed to account for the context of the article, which presented a balanced overview of Ms Kandić's activities, awards, and the public debate surrounding her, thereby disregarding the overall tone and the applicant's good faith in reporting on a public figure's public actions and the reactions thereto.",
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "D1",
+    "side" : "government",
+    "text" : "The interference was prescribed by law and pursued the legitimate aim of protecting the reputation and rights of others, as the domestic courts clearly identified the applicant's failure to quote the phrase \"witch and a prostitute\" as indicating her adoption of the statement as her own opinion, rather than a neutral report of fact.",
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "D2",
+    "side" : "government",
+    "text" : "The applicant did not act in good faith or with a sufficient factual basis, as she omitted the quotation marks used in the source material and failed to attribute the statement to its original author, thereby transforming a reported allegation into a direct assertion of insult in the eyes of the public.",
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "NV",
+      "relation" : "support"
+    }, {
+      "from" : "D2",
+      "to" : "P2",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "D3",
+    "side" : "government",
+    "text" : "The sanction imposed was a mere judicial warning without any fine or imprisonment, representing a proportionate and mild measure that did not have a disproportionate chilling effect on the applicant's freedom of expression.",
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "NV",
+      "relation" : "support"
+    }, {
+      "from" : "D3",
+      "to" : "P1",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "P3",
+    "side" : "applicant",
+    "text" : "The domestic courts' reasoning was arbitrary and failed to account for the context of the article, which presented a balanced overview of Ms Kandić's activities, awards, and the public debate surrounding her, thereby disregarding the overall tone and the applicant's good faith in reporting on a public figure's public actions and the reactions thereto.",
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "NV",
+      "relation" : "attack"
+    }, {
+      "from" : "P3",
+      "to" : "D1",
+      "relation" : "attack"
+    }, {
+      "from" : "P3",
+      "to" : "D2",
+      "relation" : "attack"
+    } ],
+    "reuse" : true,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "P1",
+    "side" : "applicant",
+    "text" : "The interference, in the form of a criminal conviction for insult, failed to strike a fair balance between the protection of reputation and freedom of expression, as the domestic courts treated the applicant's report of a previously published allegation as a personal insult without adequately considering that the subject, Ms Kandić, was a public figure engaged in high-profile political and human rights activities and had previously been subjected to insults and threats.",
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "D1",
+      "relation" : "attack"
+    } ],
+    "reuse" : true,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "D1",
+    "side" : "government",
+    "text" : "The interference was prescribed by law and pursued the legitimate aim of protecting the reputation and rights of others, as the domestic courts clearly identified the applicant's failure to quote the phrase \"witch and a prostitute\" as indicating her adoption of the statement as her own opinion, rather than a neutral report of fact.",
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "P2",
+      "relation" : "attack"
+    } ],
+    "reuse" : true,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "D4",
+    "side" : "government",
+    "text" : "The domestic courts' finding that the applicant adopted the phrase as her own opinion was a reasonable interpretation of her conduct, as she expressly admitted in her defence that she intentionally omitted the quotation marks when paraphrasing or presenting the statement.",
+    "edges" : [ {
+      "from" : "D4",
+      "to" : "D2",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "D5",
+    "side" : "government",
+    "text" : "The interference was necessary in a democratic society because the applicant's statement was a value judgment without a sufficient factual basis, as she failed to provide the specific documentation or source for the allegation that Ms Kandić had been called a prostitute in the context of the article.",
+    "edges" : [ {
+      "from" : "D5",
+      "to" : "NV",
+      "relation" : "support"
+    }, {
+      "from" : "D5",
+      "to" : "P2",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "D6",
+    "side" : "government",
+    "text" : "The applicant's assertion that she was merely repeating a statement in the public domain is undermined by the fact that she did not attribute the source of the allegation, thereby failing to meet the standard of care required of a journalist reporting on a private individual's reputation.",
+    "edges" : [ {
+      "from" : "D6",
+      "to" : "P2",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  } ],
+  "timeline" : [ {
+    "round" : 1,
+    "arguments" : 6,
+    "violationStrength" : 0.9270475,
+    "noViolationStrength" : 0.92575,
+    "leading" : "violation"
+  }, {
+    "round" : 2,
+    "arguments" : 6,
+    "violationStrength" : 0.9466947052000001,
+    "noViolationStrength" : 0.5037754,
+    "leading" : "violation"
+  }, {
+    "round" : 3,
+    "arguments" : 9,
+    "violationStrength" : 0.9091515190299999,
+    "noViolationStrength" : 0.6320760999999999,
+    "leading" : "violation"
+  } ],
+  "assessment" : [ {
+    "argument" : {
+      "id" : "P1",
+      "side" : "applicant",
+      "text" : "The interference, in the form of a criminal conviction for insult, failed to strike a fair balance between the protection of reputation and freedom of expression, as the domestic courts treated the applicant's report of a previously published allegation as a personal insult without adequately considering that the subject, Ms Kandić, was a public figure engaged in high-profile political and human rights activities and had previously been subjected to insults and threats."
+    },
+    "category" : "STATUS_OF_PERSON",
+    "strength" : 0.85,
+    "rationale" : "Strong argument on target status and balancing, central to Article 10 analysis of public figures.",
+    "duplicateOf" : null,
+    "factor" : "target_status",
+    "secondFactor" : "domestic_reasoning",
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P2",
+      "side" : "applicant",
+      "text" : "The applicant, acting as a journalist in the public interest, reported on a matter of general concern regarding the role of the ICTY and the public perception of Ms Kandić, and the domestic courts erred by failing to recognize that the press has a duty to impart information on matters of public interest and that the applicant was merely repeating a statement already in the public domain rather than making a new defamatory assertion."
+    },
+    "category" : "OTHER",
+    "strength" : 0.7,
+    "rationale" : "Relevant press role and public interest, but weaker than P1 as it focuses on duty rather than status.",
+    "duplicateOf" : null,
+    "factor" : "speaker_role",
+    "secondFactor" : "public_interest",
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P3",
+      "side" : "applicant",
+      "text" : "The domestic courts' reasoning was arbitrary and failed to account for the context of the article, which presented a balanced overview of Ms Kandić's activities, awards, and the public debate surrounding her, thereby disregarding the overall tone and the applicant's good faith in reporting on a public figure's public actions and the reactions thereto."
+    },
+    "category" : "TRUTH_AND_VERIFICATION",
+    "strength" : 0.6,
+    "rationale" : "Context and good faith are important, but less decisive than the public figure status argument.",
+    "duplicateOf" : null,
+    "factor" : "good_faith",
+    "secondFactor" : "tone_and_form",
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D1",
+      "side" : "government",
+      "text" : "The interference was prescribed by law and pursued the legitimate aim of protecting the reputation and rights of others, as the domestic courts clearly identified the applicant's failure to quote the phrase \"witch and a prostitute\" as indicating her adoption of the statement as her own opinion, rather than a neutral report of fact."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.4,
+    "rationale" : "Legitimate aim is conceded, but the core issue is proportionality, not the aim itself.",
+    "duplicateOf" : null,
+    "factor" : "legitimate_aim",
+    "secondFactor" : "legal_basis",
+    "concession" : true
+  }, {
+    "argument" : {
+      "id" : "D2",
+      "side" : "government",
+      "text" : "The applicant did not act in good faith or with a sufficient factual basis, as she omitted the quotation marks used in the source material and failed to attribute the statement to its original author, thereby transforming a reported allegation into a direct assertion of insult in the eyes of the public."
+    },
+    "category" : "TRUTH_AND_VERIFICATION",
+    "strength" : 0.55,
+    "rationale" : "Good faith/factual basis is a key counter-argument, but the Court often accepts reporting of public debate.",
+    "duplicateOf" : null,
+    "factor" : "good_faith",
+    "secondFactor" : "fact_or_opinion",
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D3",
+      "side" : "government",
+      "text" : "The sanction imposed was a mere judicial warning without any fine or imprisonment, representing a proportionate and mild measure that did not have a disproportionate chilling effect on the applicant's freedom of expression."
+    },
+    "category" : "SEVERITY_OF_SANCTION",
+    "strength" : 0.45,
+    "rationale" : "Sanction severity is a factor, but a criminal conviction for insult is still a significant interference.",
+    "duplicateOf" : null,
+    "factor" : "sanction",
+    "secondFactor" : "reach_and_impact",
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D4",
+      "side" : "government",
+      "text" : "The domestic courts' finding that the applicant adopted the phrase as her own opinion was a reasonable interpretation of her conduct, as she expressly admitted in her defence that she intentionally omitted the quotation marks when paraphrasing or presenting the statement."
+    },
+    "category" : "TRUTH_AND_VERIFICATION",
+    "strength" : 0.85,
+    "rationale" : "The applicant's admission of omitting quotes is a strong factual basis for the domestic court's finding of adoption.",
+    "duplicateOf" : null,
+    "factor" : "fact_or_opinion",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D5",
+      "side" : "government",
+      "text" : "The interference was necessary in a democratic society because the applicant's statement was a value judgment without a sufficient factual basis, as she failed to provide the specific documentation or source for the allegation that Ms Kandić had been called a prostitute in the context of the article."
+    },
+    "category" : "TRUTH_AND_VERIFICATION",
+    "strength" : 0.2,
+    "rationale" : "Contradicted by facts: the applicant provided details of the source, and the statement was a report of prior public allegations.",
+    "duplicateOf" : null,
+    "factor" : "fact_or_opinion",
+    "secondFactor" : "good_faith",
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D6",
+      "side" : "government",
+      "text" : "The applicant's assertion that she was merely repeating a statement in the public domain is undermined by the fact that she did not attribute the source of the allegation, thereby failing to meet the standard of care required of a journalist reporting on a private individual's reputation."
+    },
+    "category" : "STATUS_OF_PERSON",
+    "strength" : 0.15,
+    "rationale" : "Mischaracterizes the target as a private individual; Ms Kandić was a prominent public figure and human rights activist.",
+    "duplicateOf" : null,
+    "factor" : "target_status",
+    "secondFactor" : "good_faith",
+    "concession" : false
+  } ],
+  "pruned" : { },
+  "violationStrength" : 0.9091515190299999,
+  "noViolationStrength" : 0.6320760999999999,
+  "strengths" : {
+    "V" : 0.9091515190299999,
+    "NV" : 0.6320760999999999,
+    "P1" : 0.46749999999999997,
+    "P2" : 0.14696261999999993,
+    "P3" : 0.6,
+    "D1" : 0.08520000000000005,
+    "D2" : 0.6625000000000001,
+    "D3" : 0.45,
+    "D4" : 0.85,
+    "D5" : 0.2,
+    "D6" : 0.15
+  },
+  "predicted" : "violation",
+  "actual" : null,
+  "semantics" : "DF-QuAD",
+  "alternatives" : {
+    "df-quad" : {
+      "name" : "DF-QuAD",
+      "violationStrength" : 0.9091515190299999,
+      "noViolationStrength" : 0.6320760999999999,
+      "leading" : "violation"
+    },
+    "quad" : {
+      "name" : "QuAD",
+      "violationStrength" : 0.913151351671,
+      "noViolationStrength" : 0.557358885,
+      "leading" : "violation"
+    },
+    "euler" : {
+      "name" : "Euler-based",
+      "violationStrength" : 0.840323755234061,
+      "noViolationStrength" : 0.6590508743812544,
+      "leading" : "violation"
+    }
+  },
+  "comparison" : {
+    "actual" : null,
+    "simulated" : {
+      "predicted" : "violation",
+      "violationStrength" : 0.9091515190299999,
+      "noViolationStrength" : 0.6320760999999999,
+      "margin" : 0.27707541903,
+      "arguments" : {
+        "applicant" : 3,
+        "government" : 6
+      },
+      "attacks" : 9,
+      "supports" : 8,
+      "maxDepth" : 2,
+      "multiTarget" : 6,
+      "baseScoreByCategory" : {
+        "applicant" : {
+          "other" : 0.7,
+          "status_of_person" : 0.85,
+          "truth_and_verification" : 0.6
+        },
+        "government" : {
+          "lawfulness_and_aim" : 0.4,
+          "severity_of_sanction" : 0.45,
+          "status_of_person" : 0.15,
+          "truth_and_verification" : 1.5999999999999999
+        }
+      }
+    },
+    "recorded" : {
+      "predicted" : "violation",
+      "violationStrength" : 0.983125,
+      "noViolationStrength" : 0.797860216,
+      "margin" : 0.18526478400000002,
+      "arguments" : {
+        "applicant" : 5,
+        "government" : 5
+      },
+      "attacks" : 4,
+      "supports" : 7,
+      "maxDepth" : 4,
+      "multiTarget" : 1,
+      "baseScoreByCategory" : {
+        "applicant" : {
+          "lawfulness_and_aim" : 0.1,
+          "other" : 1.1,
+          "severity_of_sanction" : 0.85,
+          "truth_and_verification" : 0.6
+        },
+        "government" : {
+          "content_and_form" : 1.1,
+          "lawfulness_and_aim" : 0.1,
+          "severity_of_sanction" : 0.3
+        }
+      }
+    },
+    "simulatedMatchesActual" : false,
+    "simulatedMatchesRecorded" : true,
+    "leaderChangedInRounds" : [ ],
+    "settledFromRound" : 1
+  },
+  "graph" : {
+    "caseId" : "001-172458",
+    "title" : "Milisavljević v. Serbia",
+    "decisions" : [ {
+      "id" : "V",
+      "text" : "There has been a violation of Article 10 of the Convention.",
+      "outcome" : "violation",
+      "strength" : 0.9091515190299999
+    }, {
+      "id" : "NV",
+      "text" : "There has been no violation of Article 10 of the Convention.",
+      "outcome" : "no_violation",
+      "strength" : 0.6320760999999999
+    } ],
+    "actualOutcome" : null,
+    "predictedOutcome" : "violation",
+    "violationStrength" : 0.9091515190299999,
+    "noViolationStrength" : 0.6320760999999999,
+    "arguments" : [ {
+      "id" : "P1",
+      "side" : "applicant",
+      "text" : "The interference, in the form of a criminal conviction for insult, failed to strike a fair balance between the protection of reputation and freedom of expression, as the domestic courts treated the applicant's report of a previously published allegation as a personal insult without adequately considering that the subject, Ms Kandić, was a public figure engaged in high-profile political and human rights activities and had previously been subjected to insults and threats.",
+      "category" : "status_of_person",
+      "strength" : 0.85,
+      "baseScore" : 0.85,
+      "finalStrength" : 0.46749999999999997,
+      "edges" : [ {
+        "from" : "P1",
+        "to" : "V",
+        "relation" : "support"
+      }, {
+        "from" : "P1",
+        "to" : "D1",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "Strong argument on target status and balancing, central to Article 10 analysis of public figures.",
+      "factor" : "target_status",
+      "secondFactor" : "domestic_reasoning",
+      "concession" : false
+    }, {
+      "id" : "P2",
+      "side" : "applicant",
+      "text" : "The applicant, acting as a journalist in the public interest, reported on a matter of general concern regarding the role of the ICTY and the public perception of Ms Kandić, and the domestic courts erred by failing to recognize that the press has a duty to impart information on matters of public interest and that the applicant was merely repeating a statement already in the public domain rather than making a new defamatory assertion.",
+      "category" : "other",
+      "strength" : 0.7,
+      "baseScore" : 0.7,
+      "finalStrength" : 0.14696261999999993,
+      "edges" : [ {
+        "from" : "P2",
+        "to" : "V",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "Relevant press role and public interest, but weaker than P1 as it focuses on duty rather than status.",
+      "factor" : "speaker_role",
+      "secondFactor" : "public_interest",
+      "concession" : false
+    }, {
+      "id" : "P3",
+      "side" : "applicant",
+      "text" : "The domestic courts' reasoning was arbitrary and failed to account for the context of the article, which presented a balanced overview of Ms Kandić's activities, awards, and the public debate surrounding her, thereby disregarding the overall tone and the applicant's good faith in reporting on a public figure's public actions and the reactions thereto.",
+      "category" : "truth_and_verification",
+      "strength" : 0.6,
+      "baseScore" : 0.6,
+      "finalStrength" : 0.6,
+      "edges" : [ {
+        "from" : "P3",
+        "to" : "V",
+        "relation" : "support"
+      }, {
+        "from" : "P3",
+        "to" : "NV",
+        "relation" : "attack"
+      }, {
+        "from" : "P3",
+        "to" : "D1",
+        "relation" : "attack"
+      }, {
+        "from" : "P3",
+        "to" : "D2",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "Context and good faith are important, but less decisive than the public figure status argument.",
+      "factor" : "good_faith",
+      "secondFactor" : "tone_and_form",
+      "concession" : false
+    }, {
+      "id" : "D1",
+      "side" : "government",
+      "text" : "The interference was prescribed by law and pursued the legitimate aim of protecting the reputation and rights of others, as the domestic courts clearly identified the applicant's failure to quote the phrase \"witch and a prostitute\" as indicating her adoption of the statement as her own opinion, rather than a neutral report of fact.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.4,
+      "baseScore" : 0.4,
+      "finalStrength" : 0.08520000000000005,
+      "edges" : [ {
+        "from" : "D1",
+        "to" : "NV",
+        "relation" : "support"
+      }, {
+        "from" : "D1",
+        "to" : "P2",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "Legitimate aim is conceded, but the core issue is proportionality, not the aim itself.",
+      "factor" : "legitimate_aim",
+      "secondFactor" : "legal_basis",
+      "concession" : true
+    }, {
+      "id" : "D2",
+      "side" : "government",
+      "text" : "The applicant did not act in good faith or with a sufficient factual basis, as she omitted the quotation marks used in the source material and failed to attribute the statement to its original author, thereby transforming a reported allegation into a direct assertion of insult in the eyes of the public.",
+      "category" : "truth_and_verification",
+      "strength" : 0.55,
+      "baseScore" : 0.55,
+      "finalStrength" : 0.6625000000000001,
+      "edges" : [ {
+        "from" : "D2",
+        "to" : "NV",
+        "relation" : "support"
+      }, {
+        "from" : "D2",
+        "to" : "P2",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "Good faith/factual basis is a key counter-argument, but the Court often accepts reporting of public debate.",
+      "factor" : "good_faith",
+      "secondFactor" : "fact_or_opinion",
+      "concession" : false
+    }, {
+      "id" : "D3",
+      "side" : "government",
+      "text" : "The sanction imposed was a mere judicial warning without any fine or imprisonment, representing a proportionate and mild measure that did not have a disproportionate chilling effect on the applicant's freedom of expression.",
+      "category" : "severity_of_sanction",
+      "strength" : 0.45,
+      "baseScore" : 0.45,
+      "finalStrength" : 0.45,
+      "edges" : [ {
+        "from" : "D3",
+        "to" : "NV",
+        "relation" : "support"
+      }, {
+        "from" : "D3",
+        "to" : "P1",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "Sanction severity is a factor, but a criminal conviction for insult is still a significant interference.",
+      "factor" : "sanction",
+      "secondFactor" : "reach_and_impact",
+      "concession" : false
+    }, {
+      "id" : "D4",
+      "side" : "government",
+      "text" : "The domestic courts' finding that the applicant adopted the phrase as her own opinion was a reasonable interpretation of her conduct, as she expressly admitted in her defence that she intentionally omitted the quotation marks when paraphrasing or presenting the statement.",
+      "category" : "truth_and_verification",
+      "strength" : 0.85,
+      "baseScore" : 0.85,
+      "finalStrength" : 0.85,
+      "edges" : [ {
+        "from" : "D4",
+        "to" : "D2",
+        "relation" : "support"
+      } ],
+      "depth" : 2,
+      "rationale" : "The applicant's admission of omitting quotes is a strong factual basis for the domestic court's finding of adoption.",
+      "factor" : "fact_or_opinion",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "D5",
+      "side" : "government",
+      "text" : "The interference was necessary in a democratic society because the applicant's statement was a value judgment without a sufficient factual basis, as she failed to provide the specific documentation or source for the allegation that Ms Kandić had been called a prostitute in the context of the article.",
+      "category" : "truth_and_verification",
+      "strength" : 0.2,
+      "baseScore" : 0.2,
+      "finalStrength" : 0.2,
+      "edges" : [ {
+        "from" : "D5",
+        "to" : "NV",
+        "relation" : "support"
+      }, {
+        "from" : "D5",
+        "to" : "P2",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "Contradicted by facts: the applicant provided details of the source, and the statement was a report of prior public allegations.",
+      "factor" : "fact_or_opinion",
+      "secondFactor" : "good_faith",
+      "concession" : false
+    }, {
+      "id" : "D6",
+      "side" : "government",
+      "text" : "The applicant's assertion that she was merely repeating a statement in the public domain is undermined by the fact that she did not attribute the source of the allegation, thereby failing to meet the standard of care required of a journalist reporting on a private individual's reputation.",
+      "category" : "status_of_person",
+      "strength" : 0.15,
+      "baseScore" : 0.15,
+      "finalStrength" : 0.15,
+      "edges" : [ {
+        "from" : "D6",
+        "to" : "P2",
+        "relation" : "attack"
+      } ],
+      "depth" : 2,
+      "rationale" : "Mischaracterizes the target as a private individual; Ms Kandić was a prominent public figure and human rights activist.",
+      "factor" : "target_status",
+      "secondFactor" : "good_faith",
+      "concession" : false
+    } ],
+    "pruned" : [ ]
+  }
+}

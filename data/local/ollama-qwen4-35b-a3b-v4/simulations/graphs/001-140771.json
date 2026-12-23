@@ -1,0 +1,219 @@
+{
+  "caseId" : "001-140771",
+  "title" : "Tešić v. Serbia",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.3057687455749999
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.405144379425
+  } ],
+  "actualOutcome" : null,
+  "predictedOutcome" : "no_violation",
+  "violationStrength" : 0.3057687455749999,
+  "noViolationStrength" : 0.405144379425,
+  "arguments" : [ {
+    "id" : "P1",
+    "side" : "applicant",
+    "text" : "The dual sanction—the criminal conviction for defamation and a civil damages award of approximately EUR 4,900—imposed on a woman living on a pension of roughly EUR 80 per month, of which two-thirds must now be garnished leaving her approximately EUR 60, is grossly disproportionate to the legitimate aim of protecting Mr NB's reputation. The Court has repeatedly held that the severity of a sanction, particularly where it threatens an individual's basic subsistence, can produce a chilling effect on freedom of expression that Article 10 cannot tolerate, as demonstrated in Tolstoy Miloslavsky v. the United Kingdom.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.88,
+    "baseScore" : 0.88,
+    "finalStrength" : 0.2772,
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "P1",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Disproportionate dual sanction on subsistence-level pensioner; Tolstoy Miloslavsky directly on point.",
+    "factor" : "sanction",
+    "secondFactor" : "necessity_overall",
+    "concession" : false
+  }, {
+    "id" : "P2",
+    "side" : "applicant",
+    "text" : "The applicant's statements, though unflattering, were made in good faith and had an identifiable factual basis: she genuinely believed her lawyer had failed to represent her properly, the Novi Sad Police Department had indeed filed a criminal complaint against Mr NB on 15 May 2002 (albeit later dismissed on statute-of-limitation grounds), and she subsequently attempted to prosecute him as a subsidiary prosecutor. The domestic courts never engaged with whether the applicant honestly and reasonably believed her allegations were true; they simply declared them to lack 'any factual basis' without addressing the objective steps she had taken to verify and pursue them.",
+    "category" : "truth_and_verification",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "finalStrength" : 0.187,
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "P2",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Applicant had some factual basis (police complaint, subsidiary prosecution attempt); courts ignored good-faith inquiry.",
+    "factor" : "good_faith",
+    "secondFactor" : "fact_or_opinion",
+    "concession" : false
+  }, {
+    "id" : "P3",
+    "side" : "applicant",
+    "text" : "The expression at issue—criticism of a lawyer's professional conduct by his own client—falls squarely within the core of political and professional speech that attracts the strongest protection under Article 10. A power imbalance exists between the parties: Mr NB is described by the domestic courts themselves as 'a highly respected member of the Novi Sad legal community and a former judge,' while the applicant was a private individual and pensioner. The Court's case-law requires heightened scrutiny where the speaker occupies a vulnerable position relative to the person defamed.",
+    "category" : "other",
+    "strength" : 0.45,
+    "baseScore" : 0.45,
+    "finalStrength" : 0.131625,
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "P3",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Client criticism of lawyer is protected speech, but not clearly 'political'; power imbalance argument is contestable.",
+    "factor" : "speaker_role",
+    "secondFactor" : "target_status",
+    "concession" : false
+  }, {
+    "id" : "D1",
+    "side" : "government",
+    "text" : "The interference with the applicant's freedom of expression was prescribed by law—Serbian criminal and civil law on defamation—and pursued the legitimate aim of protecting the reputation and rights of others, namely Mr NB, a lawyer and former judge whose professional honour had been impugned; the applicant does not contest that these threshold requirements of Article 10 § 2 are met.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "finalStrength" : 0.3,
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "NV",
+      "relation" : "support"
+    }, {
+      "from" : "D1",
+      "to" : "V",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Concedes interference and legitimate aim; threshold requirements undisputed but not decisive for proportionality.",
+    "factor" : "legal_basis",
+    "secondFactor" : "legitimate_aim",
+    "concession" : true
+  }, {
+    "id" : "D2",
+    "side" : "government",
+    "text" : "The domestic courts' finding that the applicant's assertions lacked 'any factual basis' was not arbitrary: the Novi Sad Municipal Public Prosecutor formally rejected the criminal complaint against Mr NB by 5 July 2002 on statute-of-limitation grounds, and the courts ultimately rejected the applicant's attempt to take over prosecution as a subsidiary prosecutor by 30 September 2004. A dismissal on limitation grounds does not constitute an exoneration or confirmation of the applicant's allegations about Mr NB's professional conduct; the applicant cannot transform a procedural closure into substantive proof of her claims.",
+    "category" : "truth_and_verification",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "P2",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Limitation dismissal is procedural, not substantive exoneration; effectively rebuts factual-basis claim.",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : "good_faith",
+    "concession" : false
+  }, {
+    "id" : "D3",
+    "side" : "government",
+    "text" : "The article published in Dnevnik was prepared by journalist Ms SN—who was herself convicted of the same offence on the same date—not by the applicant; the applicant's role was merely to provide information to a professional journalist. The domestic courts correctly held that the article's assertions were aimed solely at harming Mr NB's honour and reputation, and the applicant has not demonstrated that the published article constituted responsible journalism on a matter of public interest rather than a personal vendetta against a specific individual.",
+    "category" : "public_interest",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "finalStrength" : 0.55,
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "P1",
+      "relation" : "attack"
+    }, {
+      "from" : "D3",
+      "to" : "P3",
+      "relation" : "attack"
+    }, {
+      "from" : "D3",
+      "to" : "V",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Applicant merely provided info to journalist; no public-interest debate; personal vendetta framing weakens protection.",
+    "factor" : "public_interest",
+    "secondFactor" : "tone_and_form",
+    "concession" : false
+  }, {
+    "id" : "D4",
+    "side" : "government",
+    "text" : "Even accepting that the applicant's role was limited to providing information to a journalist, Serbian law treats the instigator and the principal author of a defamatory statement as equally liable; the applicant's deliberate decision to supply false information to Ms SN with the knowledge that it would be published in Dnevnik was the proximate cause of the reputational harm to Mr NB, and Article 10 does not insulate a person who knowingly sets defamatory allegations in motion.",
+    "category" : "truth_and_verification",
+    "strength" : 0.35,
+    "baseScore" : 0.35,
+    "finalStrength" : 0.35,
+    "edges" : [ {
+      "from" : "D4",
+      "to" : "P3",
+      "relation" : "attack"
+    }, {
+      "from" : "D4",
+      "to" : "V",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Assumes falsity and bad faith without proof; applicant's good faith is contested and courts never addressed her honest belief.",
+    "factor" : "good_faith",
+    "secondFactor" : "fact_or_opinion",
+    "concession" : false
+  }, {
+    "id" : "D5",
+    "side" : "government",
+    "text" : "The applicant's reliance on Tolstoy Miloslavsky is misplaced: that case concerned an exorbitant damages award in a high-profile media context, whereas the RSD 300,000 awarded here was a modest sum by Serbian standards for compensation of non-pecuniary damage in a defamation action, and it was the cumulative effect of the garnishment of the applicant's pension—not the amount awarded per se—that created financial hardship; the applicant's personal economic circumstances cannot dictate the threshold of proportionality required by Article 10.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "finalStrength" : 0.3,
+    "edges" : [ {
+      "from" : "D5",
+      "to" : "P1",
+      "relation" : "attack"
+    }, {
+      "from" : "D5",
+      "to" : "V",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "ECtHR routinely considers the sanction's impact on the speaker's circumstances; dismissing personal economic context contradicts established case-law.",
+    "factor" : "sanction",
+    "secondFactor" : "necessity_overall",
+    "concession" : false
+  }, {
+    "id" : "D6",
+    "side" : "government",
+    "text" : "The applicant's decision to take over the prosecution as a subsidiary prosecutor was rejected by the courts by 30 September 2004, well before the article was published on 12 December 2002—indeed the article preceded the final rejection of her subsidiary-prosecutor status—and the domestic courts found that the article was aimed solely at harming Mr NB; the applicant cannot now recast her pre-publication actions as evidence of good-faith verification when the courts found the published assertions themselves were baseless.",
+    "category" : "truth_and_verification",
+    "strength" : 0.15,
+    "baseScore" : 0.15,
+    "finalStrength" : 0.15,
+    "edges" : [ {
+      "from" : "D6",
+      "to" : "P2",
+      "relation" : "attack"
+    }, {
+      "from" : "D6",
+      "to" : "V",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Contains a clear factual error: claims rejection of subsidiary-prosecutor status preceded publication, when the facts show the opposite.",
+    "factor" : "good_faith",
+    "secondFactor" : "fact_or_opinion",
+    "concession" : false
+  } ],
+  "pruned" : [ ]
+}

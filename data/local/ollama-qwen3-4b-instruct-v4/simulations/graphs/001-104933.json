@@ -1,0 +1,265 @@
+{
+  "caseId" : "001-104933",
+  "title" : "Žugić v. Croatia",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.9540778834732
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 4.410000000000802E-4
+  } ],
+  "actualOutcome" : null,
+  "predictedOutcome" : "violation",
+  "violationStrength" : 0.9540778834732,
+  "noViolationStrength" : 4.410000000000802E-4,
+  "arguments" : [ {
+    "id" : "P1",
+    "side" : "applicant",
+    "text" : "The applicant's appeal contained a factual and contextual description of the judge's conduct during the hearing, including a direct question about whether she had examined the case file and a comment on the absence of a reasoned judgment, which were made in the ordinary course of legal argumentation and did not constitute an insult or incitement to hatred or violence.",
+    "category" : "content_and_form",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "finalStrength" : 0.964,
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "P1",
+      "to" : "NV",
+      "relation" : "attack"
+    }, {
+      "from" : "P1",
+      "to" : "D4",
+      "relation" : "attack"
+    }, {
+      "from" : "P1",
+      "to" : "D5",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Description of judge's conduct in legal context",
+    "factor" : "tone_and_form",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P2",
+    "side" : "applicant",
+    "text" : "The domestic court's finding that the applicant's statements constituted an insult to the court is not supported by the facts, as the statements were made in a procedural context of challenging the lack of a reasoned judgment and the absence of a hearing, and were consistent with the right to contest the fairness of a judicial process under Article 10.",
+    "category" : "other",
+    "strength" : 0.9,
+    "baseScore" : 0.9,
+    "finalStrength" : 0.8775000000000001,
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Right to challenge judicial fairness under Article 10",
+    "factor" : "procedural_fairness",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P3",
+    "side" : "applicant",
+    "text" : "The applicant, a layperson with a legal background, was entitled to express concerns about the procedural irregularities of the hearing—such as the absence of a reasoned judgment and the lack of a proper hearing—without being penalized for doing so, as such expressions are fundamental to the exercise of freedom of expression in a democratic legal system.",
+    "category" : "other",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.8,
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Layperson with legal background expressing procedural concerns",
+    "factor" : "speaker_role",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D1",
+    "side" : "government",
+    "text" : "The applicant's statements in the appeal were not expressions of free thought or public opinion, but a direct challenge to the procedural conduct of the judge during a hearing, which falls within the scope of court rules governing courtroom decorum and judicial conduct, and is therefore not protected under Article 10 of the Convention.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "finalStrength" : 0.044999999999999984,
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "V",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Statements not public opinion but courtroom decorum",
+    "factor" : "interference",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D2",
+    "side" : "government",
+    "text" : "The applicant's description of the judge's conduct—such as asking whether she had examined the case file and criticizing the absence of a reasoned judgment—was not made in the ordinary course of legal argumentation, but as a personal and confrontational assertion of disrespect, which exceeds the bounds of permissible legal critique and is not protected by Article 10.",
+    "category" : "content_and_form",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.03999999999999998,
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "P1",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Personal assertion of disrespect exceeds legal critique",
+    "factor" : "tone_and_form",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D3",
+    "side" : "government",
+    "text" : "The domestic courts correctly interpreted the statements as expressing disrespect for the court, as they were made in a context of challenging judicial misconduct, not in the course of a legitimate legal argument, and thus the interference with expression was lawful and justified under the principle of judicial professionalism.",
+    "category" : "public_interest",
+    "strength" : 0.25,
+    "baseScore" : 0.25,
+    "finalStrength" : 0.024999999999999994,
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "P2",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Challenging misconduct in judicial process",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P4",
+    "side" : "applicant",
+    "text" : "The applicant's statements in the appeal were not personal or confrontational assertions, but a factual description of procedural deficiencies—such as the absence of a reasoned judgment and the lack of a proper hearing—rooted in the law and directly tied to the right to a fair hearing under Article 354 of the Civil Procedure Act. Such expressions by a layperson with legal training are protected as part of the public scrutiny of judicial processes, and are not equivalent to an assertion of personal disrespect.",
+    "category" : "content_and_form",
+    "strength" : 0.9,
+    "baseScore" : 0.9,
+    "finalStrength" : 0.9,
+    "edges" : [ {
+      "from" : "P4",
+      "to" : "D2",
+      "relation" : "attack"
+    }, {
+      "from" : "P4",
+      "to" : "D3",
+      "relation" : "attack"
+    } ],
+    "depth" : 3,
+    "rationale" : "Factual description of procedural flaws, not personal insult",
+    "factor" : "tone_and_form",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P5",
+    "side" : "applicant",
+    "text" : "The applicant's appeal was not a challenge to courtroom decorum, but a legitimate exercise of the right to contest the fairness of judicial proceedings, as permitted under the structure of civil litigation. Expressions of concern about procedural irregularities, especially when grounded in legal provisions, are integral to the functioning of a democratic legal system and fall within the scope of protected free expression under Article 10.",
+    "category" : "public_interest",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "finalStrength" : 0.85,
+    "edges" : [ {
+      "from" : "P5",
+      "to" : "D1",
+      "relation" : "attack"
+    }, {
+      "from" : "P5",
+      "to" : "D5",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Procedural fairness in litigation is public interest",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P6",
+    "side" : "applicant",
+    "text" : "The applicant, having a formal legal education and representing himself in the proceedings, was in a position to understand and articulate legal procedural standards. His description of the judge's conduct—such as failing to examine the case file or deliver a reasoned judgment—was made in the context of a legal argument about the validity of the judgment, not as an attack on the judge as a person, and thus constitutes protected expression under Article 10.",
+    "category" : "other",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.8,
+    "edges" : [ {
+      "from" : "P6",
+      "to" : "P1",
+      "relation" : "support"
+    }, {
+      "from" : "P6",
+      "to" : "NV",
+      "relation" : "attack"
+    }, {
+      "from" : "P6",
+      "to" : "D6",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Legal education and self-representation justify expression on procedural defects",
+    "factor" : "procedural_fairness",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D4",
+    "side" : "government",
+    "text" : "The applicant's statements in the appeal were not grounded in legal standards or procedural requirements, but were personal assertions of disrespect—such as questioning whether the judge had examined the case file—made in a confrontational tone and without reference to any legal provision, and thus did not constitute a legitimate expression of public opinion or legal argumentation under Article 10.",
+    "category" : "content_and_form",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "finalStrength" : 0.010800000000000032,
+    "edges" : [ {
+      "from" : "D4",
+      "to" : "V",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Statements were not personal, but procedural critiques",
+    "factor" : "tone_and_form",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D5",
+    "side" : "government",
+    "text" : "The appeal was not a legitimate exercise of public scrutiny of judicial processes, but a personal challenge to the judge's professional conduct, which, as a private dispute between parties, does not fall within the scope of protected expression under Article 10, especially when it involves direct criticism of a judge's competence and behavior.",
+    "category" : "public_interest",
+    "strength" : 0.2,
+    "baseScore" : 0.2,
+    "finalStrength" : 0.0010799999999999699,
+    "edges" : [ {
+      "from" : "D5",
+      "to" : "V",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Private dispute between parties not public scrutiny",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D6",
+    "side" : "government",
+    "text" : "The applicant, though formally educated in law, represented himself in a private civil proceeding and had no standing to make claims about the validity of judicial conduct in a way that would be protected as public expression. His statements were not part of a legal argument about procedural fairness, but a private assertion of personal disrespect, which is not protected under Article 10.",
+    "category" : "other",
+    "strength" : 0.15,
+    "baseScore" : 0.15,
+    "finalStrength" : 0.03,
+    "edges" : [ {
+      "from" : "D6",
+      "to" : "V",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Private civil proceeding limits standing for public expression",
+    "factor" : "speaker_role",
+    "secondFactor" : null,
+    "concession" : false
+  } ],
+  "pruned" : [ ]
+}

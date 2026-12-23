@@ -1,0 +1,175 @@
+{
+  "caseId" : "001-111421",
+  "title" : "Tatár and Fáber v. Hungary",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.9578359519228514
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.6418965366406251
+  } ],
+  "actualOutcome" : null,
+  "predictedOutcome" : "violation",
+  "violationStrength" : 0.9578359519228514,
+  "noViolationStrength" : 0.6418965366406251,
+  "arguments" : [ {
+    "id" : "P1",
+    "side" : "applicant",
+    "text" : "The applicants' act of hanging dirty clothing on the fence around Parliament as a symbolic 'political performance' to 'hang out the nation's dirty laundry' constitutes a form of artistic and political expression protected by Article 10, as it was a non-violent, symbolic gesture intended to comment on the political crisis in the country.",
+    "category" : "public_interest",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "finalStrength" : 0.7812456249999999,
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Establishes the core Article 10 protection for symbolic political speech, a decisive factor in such cases.",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D1",
+    "side" : "government",
+    "text" : "The domestic authorities' decision to fine the applicants was prescribed by law, as it was based on the specific and foreseeable requirements of the Assembly Act regarding the notification of organized public events.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.45,
+    "baseScore" : 0.45,
+    "finalStrength" : 0.08088750000000006,
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "NV",
+      "relation" : "support"
+    }, {
+      "from" : "D1",
+      "to" : "P1",
+      "relation" : "attack"
+    }, {
+      "from" : "D1",
+      "to" : "V",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Asserts legal basis, but the classification of a 13-minute act as an 'assembly' is legally contestable.",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D2",
+    "side" : "government",
+    "text" : "The interference pursued the legitimate aim of maintaining public order and preventing disorder by ensuring that public events in sensitive areas, such as the perimeter of Parliament, are properly regulated and notified to the authorities.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.03500000000000003,
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "NV",
+      "relation" : "support"
+    }, {
+      "from" : "D2",
+      "to" : "P2",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Legitimate aim is generally accepted, but weak when the specific act was minor and non-disruptive.",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D3",
+    "side" : "government",
+    "text" : "The sanction imposed was proportionate to the gravity of the offence, consisting of a modest fine of approximately 250 euros per applicant, and was necessary to ensure compliance with the law without unduly restricting the applicants' freedom of expression.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "finalStrength" : 0.1925,
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Argues proportionality based on the low fine amount, a relevant but contestable point given the context.",
+    "factor" : "sanction",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P2",
+    "side" : "applicant",
+    "text" : "The interference is not prescribed by law because the Assembly Act’s notification requirement is inapplicable to the applicants’ conduct, as hanging clothes on a fence for 13 minutes without gathering a crowd does not constitute a 'demonstration' or 'assembly' under the Act, rendering the legal basis for the sanction unclear and unforeseeable.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "finalStrength" : 0.8202499999999999,
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "D1",
+      "relation" : "attack"
+    }, {
+      "from" : "P2",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Strong argument that the conduct did not fit the legal definition of an assembly, challenging the legal basis.",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P3",
+    "side" : "applicant",
+    "text" : "The interference was not necessary in a democratic society because the applicants posed no threat to public order, having spent only 13 minutes on the scene, answered journalists, and left voluntarily without any violence, disorder, or obstruction of traffic or the functioning of Parliament.",
+    "category" : "other",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "finalStrength" : 0.75,
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "D2",
+      "relation" : "attack"
+    }, {
+      "from" : "P3",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Highlights the trivial nature of the act (13 minutes, no crowd) to rebut the public order aim.",
+    "factor" : "necessity_overall",
+    "secondFactor" : "legitimate_aim",
+    "concession" : false
+  }, {
+    "id" : "P4",
+    "side" : "applicant",
+    "text" : "The domestic courts failed to conduct a meaningful proportionality analysis by treating the symbolic gesture as a regulated assembly, thereby disregarding the specific context of the expression and the lack of any actual or potential disturbance, which violates the requirement of a fair balancing of rights under Article 10.",
+    "category" : "other",
+    "strength" : 0.65,
+    "baseScore" : 0.65,
+    "finalStrength" : 0.65,
+    "edges" : [ {
+      "from" : "P4",
+      "to" : "D3",
+      "relation" : "attack"
+    }, {
+      "from" : "P4",
+      "to" : "D2",
+      "relation" : "attack"
+    }, {
+      "from" : "P4",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Critiques the domestic courts' failure to balance the specific context of the symbolic expression.",
+    "factor" : "domestic_reasoning",
+    "secondFactor" : null,
+    "concession" : false
+  } ],
+  "pruned" : [ ]
+}

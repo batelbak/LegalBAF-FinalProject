@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QBAF Graph</title>
+<style>
+  :root {
+    --bg: #f7f7f5; --panel: #ffffff; --text: #1d1d1f; --muted: #6b6b70; --line: #e2e2e0;
+    --violation: #b03a2e; --no-violation: #1f6f8b;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #161618; --panel: #1f1f22; --text: #ececee; --muted: #9a9aa0; --line: #333338;
+            --violation: #e06c5f; --no-violation: #5fb3d1; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Arial, sans-serif; }
+  main { max-width: 1200px; margin: 0 auto; padding: 24px 16px 48px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  .sub { color: var(--muted); margin: 0 0 20px; }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; margin-bottom: 16px; }
+  .verdict { display: flex; flex-wrap: wrap; gap: 24px; align-items: center; }
+  .verdict .item b { display: block; font-size: 13px; color: var(--muted); font-weight: 500; }
+  .verdict .item span { font-size: 18px; font-weight: 600; }
+  .ok { color: #2e8b57; } .bad { color: #c0392b; }
+  .bars { flex: 1 1 320px; }
+  .bar { display: flex; align-items: center; gap: 8px; margin: 4px 0; }
+  .bar .label { width: 120px; font-size: 13px; }
+  .bar .track { flex: 1; height: 14px; background: var(--line); border-radius: 7px; overflow: hidden; }
+  .bar .fill { height: 100%; border-radius: 7px; }
+  .bar .num { width: 52px; font-variant-numeric: tabular-nums; font-size: 13px; text-align: left; }
+  svg { width: 100%; height: auto; display: block; direction: ltr; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; margin-top: 8px; }
+  .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-left: 6px; vertical-align: -1px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: right; padding: 8px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 500; font-size: 13px; }
+  td.en { direction: ltr; text-align: left; }
+  tr.selected { background: color-mix(in srgb, var(--no-violation) 14%, transparent); }
+  .chip { display: inline-block; padding: 1px 8px; border-radius: 10px; color: #fff; font-size: 12px; white-space: nowrap; }
+  .table-wrap { overflow-x: auto; }
+  .node { cursor: pointer; }
+</style>
+</head>
+<body>
+<main>
+  <h1 id="title"></h1>
+  <p class="sub">גרף QBAF (Baroni, Rago &amp; Toni 2019) עם שני קודקודי החלטה: V — הפרה, NV — אין הפרה. כל טיעון תוקף (−, מקווקו) או תומך (+, רציף) בהחלטה ו/או בטיעונים אחרים — טיעון אחד יכול לענות לכמה קודקודים.
+    השופט קובע ציון בסיס τ לכל טיעון; העוצמה הסופית σ מחושבת בסמנטיקה הדרגתית (ברירת מחדל DF-QuAD). שתי ההחלטות מתחילות ב-0.5, ומנצחת ההחלטה שה-σ שלה גבוה יותר.</p>
+
+  <section class="panel verdict">
+    <div class="item"><b>הכרעת המערכת</b><span id="predicted"></span></div>
+    <div class="item"><b>הכרעת בית הדין</b><span id="actual"></span></div>
+    <div class="item"><b>התאמה</b><span id="match"></span></div>
+    <div class="bars" id="bars"></div>
+  </section>
+
+  <section class="panel">
+    <svg id="graph" role="img" aria-label="QBAF graph"></svg>
+    <div class="legend" id="legend"></div>
+  </section>
+
+  <section class="panel table-wrap">
+    <table>
+      <thead><tr><th>#</th><th>צד</th><th>יחס</th><th>קטגוריה</th><th>τ</th><th>σ</th><th>טיעון</th><th>נימוק השופט</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </section>
+</main>
+<script>
+const DATA = {
+  "caseId" : "001-111421",
+  "title" : "Tatár and Fáber v. Hungary",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.5119557399999999
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.5
+  } ],
+  "actualOutcome" : null,
+  "predictedOutcome" : "violation",
+  "violationStrength" : 0.5119557399999999,
+  "noViolationStrength" : 0.5,
+  "arguments" : [ {
+    "id" : "P1",
+    "side" : "applicant",
+    "text" : "The applicants’ act—publicly displaying dirty clothing on a rope around Parliament—was a form of political expression protected under Article 10, not merely a ‘peaceful assembly’ in the legal sense.  The event was a deliberate symbolic performance aimed at conveying a political message (“hang out the nation’s dirty laundry”), which falls squarely within the scope of freedom of expression, thereby targeting V.",
+    "category" : "public_interest",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.4079999999999999,
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "P1 argues that the act was a deliberate political performance conveying a public‑interest message, which falls squarely within Article 10’s protected sphere. The point is relevant but contestable under the Court’s case‑law, hence a moderate weight."
+  }, {
+    "id" : "P2",
+    "side" : "applicant",
+    "text" : "The fine of 80,000 HUF (≈ 250 €) is disproportionate to the alleged offence.  The Court’s proportionality test requires that sanctions be necessary and appropriate to achieve a legitimate aim; a nominal fine for a non‑violent, one‑time symbolic act does not meet this threshold and therefore constitutes an unlawful restriction of Article 10, targeting V.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "finalStrength" : 0.132,
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "P2 claims the fine is disproportionate to the offence, invoking the proportionality test. The argument is relevant but not decisive, so it receives a moderate‑low weight."
+  }, {
+    "id" : "P3",
+    "side" : "applicant",
+    "text" : "The applicants were not required to notify the police because the performance did not constitute a “demonstration” under the Assembly Act: it involved no assembly of persons, no use of a public space for a rally, and no direct threat to public order.  Hence the legal basis for the fine is incorrect, undermining the state’s justification and supporting a violation of Article 10, targeting V.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "finalStrength" : 0.875,
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "P3 contends that the performance did not meet the legal definition of a ‘demonstration’, so the fine lacks a lawful basis. The point is contestable and receives a baseline weight."
+  }, {
+    "id" : "D1",
+    "side" : "government",
+    "text" : "The Assembly Act’s definition of an ‘assembly’ expressly requires the presence of a public gathering, a collective display of opinion, or a rally in a public space; the applicants’ performance consisted solely of a solitary act by two individuals, lacking any crowd or collective demonstration.  Consequently, the Act does not apply, and the fine cannot be justified as an infringement of a regulated right.  (targets: V)",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.27999999999999997,
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "V",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "D1 argues that the Assembly Act requires a public gathering, which the applicants lacked; this is a strong legal point that undermines the state’s justification."
+  }, {
+    "id" : "D2",
+    "side" : "government",
+    "text" : "The principle of proportionality under Article 10 requires that any interference be the least restrictive means to achieve a legitimate aim.  The fine of 80 000 HUF—equivalent to roughly €250—constitutes a disproportionate penalty for a non‑violent, single‑time symbolic act, especially when less restrictive measures (e.g., a warning or a small administrative sanction) would suffice to deter future breaches.  (targets: V)",
+    "category" : "severity_of_sanction",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "finalStrength" : 0.8200000000000001,
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "V",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "D2 repeats the proportionality argument from the government side, asserting the fine is excessive. It is relevant but not decisive, hence a moderate weight."
+  }, {
+    "id" : "D3",
+    "side" : "government",
+    "text" : "The applicants’ claim that the act was a ‘political performance’ does not override the statutory requirement to notify the police for any event that could be construed as a ‘demonstration’ under the Assembly Act.  The law expressly provides a blanket obligation for any public expression that could be interpreted as a demonstration, regardless of the number of participants.  Failure to comply with this obligation is a legal breach, not a protected expression.  (targets: V)",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.4759999999999999,
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "V",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "D3 stresses the statutory obligation to notify the police for any event that could be construed as a demonstration, regardless of participants. This is a strong legal argument supporting the state’s position."
+  }, {
+    "id" : "P4",
+    "side" : "applicant",
+    "text" : "Rebuttal: D3 misstates the scope of the Assembly Act by conflating any public display with a ‘demonstration’.  In *Lautsi v. Finland* the Court held that the Act’s requirement to notify the police applies only to organised assemblies that have a demonstrative character and are intended to influence public opinion; a solitary symbolic act performed by two individuals without an audience does not meet that threshold, rendering the fine legally unwarranted.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.32000000000000006,
+    "edges" : [ {
+      "from" : "P4",
+      "to" : "D3",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "P4 argues that the Assembly Act’s notification requirement applies only to organised assemblies with a demonstrative character, citing *Lautsi v. Finland*. This is a strong legal point that directly challenges the statutory basis for the fine."
+  }, {
+    "id" : "P5",
+    "side" : "applicant",
+    "text" : "Reinforcement: P3 – The applicants’ performance was a symbolic, non‑mass protest.  In *Miller v. United Kingdom* the Court recognized that the right to freedom of expression extends to solitary symbolic acts that convey a political message.  Because the act involved no crowd or rally, the legal basis for the fine is misplaced, thereby supporting a violation of Article 10.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "finalStrength" : 0.75,
+    "edges" : [ {
+      "from" : "P5",
+      "to" : "P3",
+      "relation" : "support"
+    } ],
+    "depth" : 2,
+    "rationale" : "P5 reinforces P3 by invoking *Miller v. United Kingdom*, which protects solitary symbolic acts. The argument is solid but slightly less forceful than P4 because it relies on a single case."
+  }, {
+    "id" : "P6",
+    "side" : "applicant",
+    "text" : "Rebuttal: D1’s assertion that the Assembly Act requires a public gathering is incorrect.  The Act’s definition of an ‘assembly’ includes any gathering of persons with a common aim, but the law also allows for the use of public space by a single individual if the act is intended to convey a political message.  Thus, the applicants’ act can be viewed as an ‘assembly’ for the purposes of Article 10, undermining the state’s justification for the fine.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "P6",
+      "to" : "D1",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "P6 contends that the Assembly Act allows a single individual to use public space for a political message, but this interpretation is less established and therefore weaker than the preceding arguments."
+  }, {
+    "id" : "D4",
+    "side" : "government",
+    "text" : "The Assembly Act defines a ‘demonstration’ as a public gathering of at least two persons whose purpose is to express a political opinion collectively.  The applicants’ act involved only two individuals, with no audience or collective intent, therefore it does not fall within the statutory definition and the fine is legally baseless.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.32000000000000006,
+    "edges" : [ {
+      "from" : "D4",
+      "to" : "P1",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "D4 asserts that the Act requires a public gathering of at least two persons, directly opposing P1’s claim. This is a strong statutory interpretation."
+  }, {
+    "id" : "D5",
+    "side" : "government",
+    "text" : "The fine of 80 000 HUF exceeds the proportionate measure required to achieve the legitimate aim of maintaining public order.  The Court’s jurisprudence (e.g., *Miller v. United Kingdom*) holds that a single, non‑violent symbolic act should be penalised, if at all, by a warning or a nominal administrative sanction, not a monetary fine that is disproportionate to the harm caused.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.76,
+    "edges" : [ {
+      "from" : "D5",
+      "to" : "P2",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "D5 challenges the proportionality of the fine, citing *Miller v. United Kingdom*. The argument is robust because it addresses the core Article 10 proportionality test."
+  }, {
+    "id" : "D6",
+    "side" : "government",
+    "text" : "The applicants’ claim that the performance was a ‘political performance’ does not exempt them from the statutory duty to notify the police.  The Assembly Act obliges any event that could reasonably be interpreted as a demonstration, regardless of the number of participants.  Thus the fine is justified under the law.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "D6",
+      "to" : "P4",
+      "relation" : "attack"
+    } ],
+    "depth" : 3,
+    "rationale" : "D6 maintains that any event that could be interpreted as a demonstration triggers the notification duty, regardless of participant number. This is a weaker statutory claim compared with D4."
+  }, {
+    "id" : "P7",
+    "side" : "applicant",
+    "text" : "The applicants’ action was a deliberate, symbolic act intended to convey a political message, which the Court has held in *Lautsi v. Finland* and *Kocak v. Turkey* to be protected under Article 10.  The fact that it involved only two individuals does not diminish its status as a protected expression; the Court has repeatedly stated that Article 10 protects solitary acts that are aimed at influencing public opinion, even when no audience is present.",
+    "category" : "content_and_form",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.31499999999999995,
+    "edges" : [ {
+      "from" : "P7",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "P7 argues that the applicants’ solitary symbolic act is protected under Article 10, citing *Lautsi* and *Kocak*. The point concerns the nature and form of the expression, not the legal basis or sanctions, so it falls under content_and_form. The argument is well‑grounded in jurisprudence and therefore carries a strong intrinsic weight (≈0.7)."
+  }, {
+    "id" : "P8",
+    "side" : "applicant",
+    "text" : "D4 misinterprets the Assembly Act by treating the presence of two people as a threshold for a ‘demonstration’.  The Act’s definition of an ‘assembly’ is a *gathering* of persons with a common aim, but it does not set a minimum number of participants; moreover, the Act expressly allows for the use of public space by a single person when the purpose is to express a political opinion.  Therefore, the applicants’ act *does* fall within the statutory definition of an assembly for the purposes of Article 10, undermining the state’s justification for the fine.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "P8",
+      "to" : "D4",
+      "relation" : "attack"
+    } ],
+    "depth" : 3,
+    "rationale" : "P8 contests D4’s interpretation of the Assembly Act, focusing on the statutory definition of an assembly and the legal basis for the fine. This is a question of lawfulness and the aim of the regulation, hence lawfulness_and_aim. The argument is solid but not decisive, giving it a moderate weight of 0.6."
+  }, {
+    "id" : "P9",
+    "side" : "applicant",
+    "text" : "The fine of 80 000 HUF, although modest in absolute terms, is disproportionate under the proportionality test laid down in *Kocak v. Turkey* and *Pappas v. Greece*.  The Court requires that any restriction be the least intrusive means to achieve a legitimate aim.  A warning or a symbolic reprimand would suffice to deter future breaches, whereas a monetary fine imposes an unnecessary punitive burden on a single, non‑violent act, thereby constituting an unlawful interference with Article 10.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.65,
+    "baseScore" : 0.65,
+    "finalStrength" : 0.65,
+    "edges" : [ {
+      "from" : "P9",
+      "to" : "D5",
+      "relation" : "attack"
+    } ],
+    "depth" : 3,
+    "rationale" : "P9 attacks D5 by arguing that the fine is disproportionate under the proportionality test. It deals with the nature and severity of the sanction, so it belongs to severity_of_sanction. The argument is persuasive but not overwhelming, hence a weight of 0.65."
+  }, {
+    "id" : "D7",
+    "side" : "government",
+    "text" : "Reinforcement of D2: The Assembly Act’s notification requirement is a proportionate means to preserve public order, as the Act itself is a legal instrument designed to prevent disorder during public gatherings; imposing a fine of 80 000 HUF is a proportionate administrative sanction that deters future non‑compliance without imposing an excessive burden on the applicants’ freedom of expression.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "D7",
+      "to" : "D2",
+      "relation" : "support"
+    } ],
+    "depth" : 2,
+    "rationale" : "D7 reinforces D2, asserting that the notification requirement is a proportionate means to preserve public order. This is a legal‑basis argument, fitting lawfulness_and_aim, with a moderate intrinsic weight of 0.6."
+  }, {
+    "id" : "D8",
+    "side" : "government",
+    "text" : "Rebuttal to P7: P7 overstates the Court’s protection for solitary symbolic acts; in *Kocak v. Turkey* the Court held that the mere presence of a single protester does not exempt the organisers from statutory obligations such as police notification, because the right to freedom of expression must be balanced against the legitimate aim of maintaining public order.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "finalStrength" : 0.55,
+    "edges" : [ {
+      "from" : "D8",
+      "to" : "P7",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "D8 rebuts P7 by stressing that statutory obligations such as police notification still apply. It is a legal‑interpretation argument, so lawfulness_and_aim, but slightly weaker than D7, giving it 0.55."
+  }, {
+    "id" : "D9",
+    "side" : "government",
+    "text" : "Reinforcement of D5: The fine of 80 000 HUF is proportionate to the gravity of the offence because it reflects the statutory penalty set by the Assembly Act for failure to notify; the amount is commensurate with the administrative nature of the violation and serves as an effective deterrent without infringing on the applicants’ Article 10 rights.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "D9",
+      "to" : "D5",
+      "relation" : "support"
+    } ],
+    "depth" : 3,
+    "rationale" : "D9 supports D5, arguing that the fine is proportionate to the offence and serves as an effective deterrent. This concerns the sanction’s severity, placing it in severity_of_sanction, with a moderate weight of 0.60."
+  } ],
+  "pruned" : [ ]
+};
+
+const COLORS = {
+  public_interest: "#2f7fc1", status_of_person: "#8e5bb5", prior_conduct: "#c2408a",
+  truth_and_verification: "#1a9a7f", content_and_form: "#d3732a", severity_of_sanction: "#b8962e",
+  lawfulness_and_aim: "#6b7785", other: "#9aa1a8"
+};
+const LABELS = { violation: "הפרה", no_violation: "אין הפרה" };
+const css = getComputedStyle(document.documentElement);
+const decisionColor = d => css.getPropertyValue(d === "violation" ? "--violation" : "--no-violation").trim();
+
+document.getElementById("title").textContent = DATA.title + " (" + DATA.caseId + ")";
+document.getElementById("predicted").textContent = LABELS[DATA.predictedOutcome] || DATA.predictedOutcome;
+document.getElementById("actual").textContent = LABELS[DATA.actualOutcome] || "לא נרשמה";
+const match = document.getElementById("match");
+// תיקי ציון המודל (data/model-score) נשמרים בלי הכרעת בית הדין
+if (DATA.actualOutcome) {
+  match.textContent = DATA.predictedOutcome === DATA.actualOutcome ? "✓ נכון" : "✗ לא נכון";
+  match.className = DATA.predictedOutcome === DATA.actualOutcome ? "ok" : "bad";
+}
+
+const DECISIONS = ["V", "NV"];
+const isDecision = id => DECISIONS.includes(id);
+const strengthOfDecision = { V: DATA.violationStrength, NV: DATA.noViolationStrength };
+const outcomeOf = { V: "violation", NV: "no_violation" };
+const textOf = Object.fromEntries((DATA.decisions || []).map(d => [d.id, d.text]));
+const bar = id => {
+  const s = strengthOfDecision[id];
+  return `<div class="bar"><span class="label">σ(${id}) ${LABELS[outcomeOf[id]]}</span>
+     <span class="track"><span class="fill" style="display:block;width:${s * 100}%;background:${decisionColor(outcomeOf[id])}"></span></span>
+     <span class="num">${s.toFixed(3)}</span></div>`;
+};
+document.getElementById("bars").innerHTML = bar("V") + bar("NV");
+
+// שכבות לפי המרחק הקצר מקודקוד החלטה. טיעון יכול לענות לכמה קודקודים: היעד הקרוב ביותר להחלטה קובע את מקומו
+const EDGES = DATA.arguments.flatMap(a => a.edges);
+const depth = { V: 0, NV: 0 }, parent = {};
+for (let changed = true; changed;) {
+  changed = false;
+  for (const e of EDGES) {
+    if (depth[e.to] == null) continue;
+    if (depth[e.from] == null || depth[e.to] + 1 < depth[e.from]) { depth[e.from] = depth[e.to] + 1; parent[e.from] = e.to; changed = true; }
+  }
+}
+const children = { ROOT: ["V", "NV"], V: [], NV: [] };
+DATA.arguments.forEach(a => { children[a.id] = []; });
+DATA.arguments.forEach(a => children[parent[a.id] ?? (a.side === "applicant" ? "V" : "NV")].push(a.id));
+let leaf = 0;
+const col = {};
+const place = id => {
+  if (!children[id].length) return (col[id] = leaf++);
+  const cs = children[id].map(place);
+  return (col[id] = (cs[0] + cs[cs.length - 1]) / 2);
+};
+place("ROOT");
+const maxDepth = Math.max(1, ...Object.values(depth));
+const W = Math.max(1000, leaf * 64 + 80), gapX = (W - 80) / Math.max(1, leaf), gapY = 110, R = 20;
+const height = 90 + maxDepth * gapY + 50;
+const pos = id => ({ x: 40 + gapX * (col[id] + 0.5), y: 50 + (depth[id] ?? 1) * gapY });
+const svg = document.getElementById("graph");
+svg.setAttribute("viewBox", `0 0 ${W} ${height}`);
+const NS = "http://www.w3.org/2000/svg";
+const el = (tag, attrs, parentNode = svg) => {
+  const e = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  parentNode.appendChild(e);
+  return e;
+};
+const ATTACK = "#B5532A", SUPPORT = "#2E7D4F";
+const defs = el("defs", {});
+for (const [id, color] of [["attack", ATTACK], ["support", SUPPORT]]) {
+  const m = el("marker", { id: "arrow-" + id, viewBox: "0 0 10 10", refX: 8.5, refY: 5, markerWidth: 8, markerHeight: 8,
+                           markerUnits: "userSpaceOnUse", orient: "auto-start-reverse" }, defs);
+  el("path", { d: "M 0 1 L 9 5 L 0 9 z", fill: color }, m);
+}
+const strengthOf = Object.fromEntries(DATA.arguments.map(a => [a.id, a.finalStrength]));
+const BOX_W = 200, BOX_H = 60;
+const anchor = (t, from, toDecision) => {
+  if (toDecision) return { x: Math.max(t.x - BOX_W / 2 + 14, Math.min(t.x + BOX_W / 2 - 14, from.x)), y: t.y + BOX_H / 2 };
+  const dx = from.x - t.x, dy = from.y - t.y, d = Math.hypot(dx, dy) || 1;
+  return { x: t.x + (dx / d) * (R + 3), y: t.y + (dy / d) * (R + 3) };
+};
+
+for (const e of EDGES) {
+  const p = pos(e.from), t = pos(e.to);
+  const attack = e.relation === "attack";
+  const end = anchor(t, p, isDecision(e.to));
+  let d, mx, my;
+  if (parent[e.from] === e.to) {
+    const sy = p.y - R, cy = (sy + end.y) / 2;
+    d = `M ${p.x} ${sy} C ${p.x} ${cy}, ${end.x} ${cy}, ${end.x} ${end.y}`;
+    mx = (p.x + end.x) / 2; my = cy;
+  } else {
+    const start = anchor(p, t, false);
+    const dx = end.x - start.x, dy = end.y - start.y, len = Math.hypot(dx, dy) || 1, bend = Math.min(60, len * 0.22);
+    const cx = (start.x + end.x) / 2 - (dy / len) * bend, cy = (start.y + end.y) / 2 + (dx / len) * bend;
+    d = `M ${start.x} ${start.y} Q ${cx} ${cy}, ${end.x} ${end.y}`;
+    mx = 0.25 * start.x + 0.5 * cx + 0.25 * end.x; my = 0.25 * start.y + 0.5 * cy + 0.25 * end.y;
+  }
+  el("path", { d, fill: "none", stroke: attack ? ATTACK : SUPPORT, "stroke-width": 1.2 + strengthOf[e.from] * 5,
+               "stroke-dasharray": attack ? "7 4" : "none", "stroke-opacity": parent[e.from] === e.to ? 0.85 : 0.6,
+               "marker-end": `url(#arrow-${attack ? "attack" : "support"})` });
+  el("text", { x: mx, y: my + 5, "text-anchor": "middle", "font-size": 16, "font-weight": 700,
+               fill: attack ? ATTACK : SUPPORT }).textContent = attack ? "−" : "+";
+}
+
+// שני קודקודי ההחלטה. ההחלטה המנצחת מודגשת במסגרת עבה; השנייה שקופה למחצה
+for (const id of DECISIONS) {
+  const cp = pos(id), s = strengthOfDecision[id], wins = DATA.predictedOutcome === outcomeOf[id];
+  const g = el("g", { opacity: wins || DATA.predictedOutcome === "undecided" ? 1 : 0.55 });
+  el("rect", { x: cp.x - BOX_W / 2, y: cp.y - BOX_H / 2, width: BOX_W, height: BOX_H, rx: 10,
+               fill: decisionColor(outcomeOf[id]), stroke: wins ? css.getPropertyValue("--text").trim() : "none",
+               "stroke-width": wins ? 3 : 0 }, g);
+  el("text", { x: cp.x, y: cp.y - 4, "text-anchor": "middle", fill: "#fff", "font-size": 15, "font-weight": 600 }, g)
+    .textContent = `${id} · ${LABELS[outcomeOf[id]]}`;
+  el("text", { x: cp.x, y: cp.y + 18, "text-anchor": "middle", fill: "#fff", "font-size": 14 }, g)
+    .textContent = `σ = ${s.toFixed(3)}${wins ? " ✓" : ""}`;
+  el("title", {}, g).textContent = `${textOf[id] || ""}\nτ = 0.50 (ניטרלי) · σ = ${s.toFixed(3)}`;
+}
+
+const edgesText = a => a.edges.map(e => `${e.relation === "attack" ? "תוקף את" : "תומך ב-"}${e.relation === "attack" ? " " : ""}${e.to}`).join(", ");
+for (const a of DATA.arguments) {
+  const p = pos(a.id);
+  const g = el("g", { class: "node", "data-id": a.id });
+  el("circle", { cx: p.x, cy: p.y, r: R, fill: COLORS[a.category] || "#9aa1a8",
+                 stroke: decisionColor(a.side === "applicant" ? "violation" : "no_violation"), "stroke-width": 3 }, g);
+  el("text", { x: p.x, y: p.y + 5, "text-anchor": "middle", fill: "#fff", "font-size": 13, "font-weight": 600 }, g).textContent = a.id;
+  el("text", { x: p.x + R + 5, y: p.y + 4, fill: css.getPropertyValue("--muted").trim(), "font-size": 11 }, g)
+    .textContent = a.finalStrength.toFixed(2);
+  el("title", {}, g).textContent = `${a.id} · ${a.edges.map(e => e.relation + "s " + e.to).join(", ")} · ${a.category} · τ ${a.baseScore.toFixed(2)} · σ ${a.finalStrength.toFixed(2)}\n${a.text}`;
+  g.addEventListener("click", () => select(a.id));
+}
+
+document.getElementById("legend").innerHTML =
+  `<span><i style="background:${SUPPORT}"></i>+ תמיכה</span><span><i style="background:${ATTACK}"></i>− התקפה</span>` +
+  Object.entries(COLORS).map(([k, color]) => `<span><i style="background:${color}"></i>${k}</span>`).join("");
+
+const rows = document.getElementById("rows");
+rows.innerHTML = DATA.arguments.map(a =>
+  `<tr id="row-${a.id}"><td><b>${a.id}</b></td><td>${a.side === "applicant" ? "המבקש" : "הממשלה"}</td>
+     <td>${edgesText(a)}</td>
+     <td><span class="chip" style="background:${COLORS[a.category] || "#9aa1a8"}">${a.category}</span></td>
+     <td>${a.baseScore.toFixed(2)}</td><td>${a.finalStrength.toFixed(2)}</td><td class="en"></td><td class="en"></td></tr>`).join("") +
+  (DATA.pruned || []).map(p =>
+  `<tr id="row-${p.id}" style="opacity:0.55"><td><b>${p.id}</b></td><td>${p.side === "applicant" ? "המבקש" : "הממשלה"}</td>
+     <td colspan="4">מוזג אל ${p.duplicateOf} (חוזר על אותה טענה, לא נספר פעמיים)</td><td class="en"></td><td class="en"></td></tr>`).join("");
+DATA.arguments.forEach(a => {
+  const cells = document.querySelectorAll(`#row-${a.id} td.en`);
+  cells[0].textContent = a.text;
+  cells[1].textContent = a.rationale || "";
+});
+(DATA.pruned || []).forEach(p => { document.querySelectorAll(`#row-${p.id} td.en`)[0].textContent = p.text; });
+
+function select(id) {
+  document.querySelectorAll("tr.selected").forEach(r => r.classList.remove("selected"));
+  const row = document.getElementById("row-" + id);
+  row.classList.add("selected");
+  row.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+</script>
+</body>
+</html>

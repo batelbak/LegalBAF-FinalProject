@@ -1,0 +1,219 @@
+{
+  "caseId" : "001-158467",
+  "title" : "J.B. v. Poland",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.9726110354973319
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.8425887616000001
+  } ],
+  "actualOutcome" : null,
+  "predictedOutcome" : "violation",
+  "violationStrength" : 0.9726110354973319,
+  "noViolationStrength" : 0.8425887616000001,
+  "arguments" : [ {
+    "id" : "P1",
+    "side" : "applicant",
+    "text" : "The applicant, a member of the Polish parliament, was exercising his constitutional right to participate in a debate of public interest concerning press ethics and the dissemination of false allegations against a public figure, which falls within the core of Article 10 protection.",
+    "category" : "other",
+    "strength" : 0.65,
+    "baseScore" : 0.65,
+    "finalStrength" : 0.22992652799999996,
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Politician's speech on press ethics is core Article 10, but specific factual allegations limit protection.",
+    "factor" : "speaker_role",
+    "secondFactor" : "public_interest",
+    "concession" : false
+  }, {
+    "id" : "P2",
+    "side" : "applicant",
+    "text" : "The domestic courts required the applicant to prove the veracity of his allegations regarding the journalists' conduct, a standard that is incompatible with the Convention where the statement is a value judgment or an accusation made in good faith in a public debate, as the applicant acted in response to serious personal accusations published by the press.",
+    "category" : "truth_and_verification",
+    "strength" : 0.45,
+    "baseScore" : 0.45,
+    "finalStrength" : 0.15917990399999998,
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "P2",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Court correctly distinguished fact from opinion; applicant failed to prove specific factual allegations of corruption.",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : "good_faith",
+    "concession" : false
+  }, {
+    "id" : "P3",
+    "side" : "applicant",
+    "text" : "The sanctions imposed, requiring the publication of detailed apologies in major newspapers and on television, were disproportionate and had a significant chilling effect on the applicant's right to criticize the press, far exceeding what was necessary to protect the reputation of the newspaper's editor-in-chief.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.35,
+    "baseScore" : 0.35,
+    "finalStrength" : 0.15399999999999997,
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Sanction was limited to specific media/time slots, not excessive; chilling effect claim is weak.",
+    "factor" : "sanction",
+    "secondFactor" : "alternatives",
+    "concession" : false
+  }, {
+    "id" : "D1",
+    "side" : "government",
+    "text" : "The domestic courts correctly found that the applicant's allegation that the journalists cooperated with informers to obtain money under false pretences was a statement of fact requiring proof of veracity, which the applicant failed to provide, thereby infringing the plaintiffs' personal rights.",
+    "category" : "truth_and_verification",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "finalStrength" : 0.6256,
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "NV",
+      "relation" : "support"
+    }, {
+      "from" : "D1",
+      "to" : "P2",
+      "relation" : "attack"
+    }, {
+      "from" : "D1",
+      "to" : "P1",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Allegation of obtaining money under false pretences is a verifiable fact, not a value judgment.",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : "good_faith",
+    "concession" : false
+  }, {
+    "id" : "D2",
+    "side" : "government",
+    "text" : "The applicant made the allegations in a confrontational and accusatory tone, explicitly threatening to lodge criminal complaints against specific journalists, which went beyond the limits of permissible criticism of a public body and lacked the good faith and factual basis required by Article 10.",
+    "category" : "content_and_form",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "finalStrength" : 0.05520000000000014,
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "NV",
+      "relation" : "support"
+    }, {
+      "from" : "D2",
+      "to" : "P1",
+      "relation" : "attack"
+    }, {
+      "from" : "D2",
+      "to" : "P2",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Accusatory tone and specific threats against named journalists exceed permissible criticism limits.",
+    "factor" : "tone_and_form",
+    "secondFactor" : "good_faith",
+    "concession" : false
+  }, {
+    "id" : "D3",
+    "side" : "government",
+    "text" : "The sanctions imposed were proportionate to the severity of the interference, as the courts ordered the apology to be published on a single page of a single newspaper and on a specific time slot of a TV channel, while explicitly refusing to order publication in other dailies or on other media outlets, thus respecting the margin of appreciation afforded to domestic authorities.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.56,
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "NV",
+      "relation" : "support"
+    }, {
+      "from" : "D3",
+      "to" : "P3",
+      "relation" : "attack"
+    }, {
+      "from" : "D3",
+      "to" : "P5",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Domestic courts explicitly limited the scope of the apology, showing proportionality and balancing interests.",
+    "factor" : "sanction",
+    "secondFactor" : "domestic_reasoning",
+    "concession" : false
+  }, {
+    "id" : "P4",
+    "side" : "applicant",
+    "text" : "The applicant's statements were made in direct response to the publication of serious and damaging allegations regarding his personal conduct, which the applicant later successfully challenged in criminal proceedings where the journalist was acquitted, confirming that the applicant was acting in good faith to defend his reputation against what was objectively a defamatory press campaign.",
+    "category" : "truth_and_verification",
+    "strength" : 0.9,
+    "baseScore" : 0.9,
+    "finalStrength" : 0.9,
+    "edges" : [ {
+      "from" : "P4",
+      "to" : "D2",
+      "relation" : "attack"
+    }, {
+      "from" : "P4",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "The acquittal of the journalist confirms the applicant's good faith and factual basis, a decisive factor in Article 10 cases.",
+    "factor" : "good_faith",
+    "secondFactor" : "fact_or_opinion",
+    "concession" : false
+  }, {
+    "id" : "P5",
+    "side" : "applicant",
+    "text" : "The domestic courts failed to adequately consider the public interest in the debate regarding journalistic ethics and the press's responsibility when reporting on public figures, placing excessive weight on the protection of the commercial entity's reputation over the democratic right of a Member of Parliament to hold the media accountable for their conduct.",
+    "category" : "public_interest",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.26399999999999996,
+    "edges" : [ {
+      "from" : "P5",
+      "to" : "D1",
+      "relation" : "attack"
+    }, {
+      "from" : "P5",
+      "to" : "D2",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "While relevant, the public interest in press ethics is weaker than the specific proof of good faith provided by the acquittal.",
+    "factor" : "public_interest",
+    "secondFactor" : "domestic_reasoning",
+    "concession" : false
+  }, {
+    "id" : "P6",
+    "side" : "applicant",
+    "text" : "The requirement to publish an apology in the very newspaper and on the TV channel that had previously reported the allegations effectively forced the applicant to publicly validate the premise of the original controversy, a form of sanction that is particularly intrusive for a public figure and undermines the purpose of freedom of expression in a democratic society.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "finalStrength" : 0.3,
+    "edges" : [ {
+      "from" : "P6",
+      "to" : "D3",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "The argument that the apology format is intrusive is legally weak, as the Court generally accepts such remedies if proportionate.",
+    "factor" : "sanction",
+    "secondFactor" : "reach_and_impact",
+    "concession" : false
+  } ],
+  "pruned" : [ ]
+}

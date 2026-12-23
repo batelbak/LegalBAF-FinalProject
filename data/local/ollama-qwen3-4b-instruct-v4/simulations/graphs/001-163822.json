@@ -1,0 +1,235 @@
+{
+  "caseId" : "001-163822",
+  "title" : "Soares v. Portugal",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.5749685
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.018437099999999984
+  } ],
+  "actualOutcome" : null,
+  "predictedOutcome" : "violation",
+  "violationStrength" : 0.5749685,
+  "noViolationStrength" : 0.018437099999999984,
+  "arguments" : [ {
+    "id" : "P1",
+    "side" : "applicant",
+    "text" : "The applicant's communication, though made in a professional context, was a report of a rumour he had heard, not a verified fact, and the domestic authorities' response—criminal prosecution and disciplinary sanction—was disproportionate and punitive, particularly given that multiple investigations found no evidence of wrongdoing.",
+    "category" : "truth_and_verification",
+    "strength" : 0.95,
+    "baseScore" : 0.95,
+    "finalStrength" : 0.95,
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Unverified rumour lacks factual basis for defamation claim",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P2",
+    "side" : "applicant",
+    "text" : "The interference with the applicant's freedom of expression was not prescribed by a clear and foreseeable law, as no legal framework exists that authorizes criminal or disciplinary action against military personnel for reporting alleged misconduct based on unverified rumours, especially when such reports are made in good faith and within the context of institutional oversight.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "finalStrength" : 0.7735,
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "No clear legal framework for prosecuting rumours in institutional reporting",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P3",
+    "side" : "applicant",
+    "text" : "The applicant, as a military officer, had a duty to report concerns about misconduct, and the domestic authorities' response—by criminalizing a report of a rumour and imposing a disciplinary sanction—effectively chilled any future expression of concerns, thereby undermining the public interest in whistle-blowing and the role of internal reporting mechanisms.",
+    "category" : "public_interest",
+    "strength" : 0.9,
+    "baseScore" : 0.9,
+    "finalStrength" : 0.9,
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Whistle-blowing in public service undermines institutional transparency",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D1",
+    "side" : "government",
+    "text" : "The interference with the applicant's freedom of expression was prescribed by law, as the General Command of the National Republican Guard has established disciplinary procedures under which military personnel may be sanctioned for breaches of duty, and the criminal law permits prosecution for defamation when statements are made with intent to harm reputation. The existence of such procedures is clear, foreseeable, and applied in this case.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.08999999999999997,
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "V",
+      "relation" : "attack"
+    }, {
+      "from" : "D1",
+      "to" : "P2",
+      "relation" : "attack"
+    }, {
+      "from" : "D1",
+      "to" : "P6",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Disciplinary rules exist and are foreseeable for military personnel",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D2",
+    "side" : "government",
+    "text" : "The domestic authorities pursued a legitimate aim in protecting the integrity of public institutions and the professional reputation of military officers, particularly given the context of financial misuse and potential abuse of authority in a public service role.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.7,
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "V",
+      "relation" : "attack"
+    }, {
+      "from" : "D2",
+      "to" : "P5",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Protection of institutional integrity justifies restriction",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D3",
+    "side" : "government",
+    "text" : "The disciplinary sanction imposed — suspension for six days with enforcement suspended for twelve months — is proportionate and minimal, and the criminal proceedings were discontinued due to lack of evidence, indicating that the authorities did not treat the report as a serious or criminal matter, and thus the interference was not excessive or disproportionate.",
+    "category" : "other",
+    "strength" : 0.45,
+    "baseScore" : 0.45,
+    "finalStrength" : 0.45,
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "V",
+      "relation" : "attack"
+    }, {
+      "from" : "D3",
+      "to" : "P4",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Sanction is minor and proceedings discontinued; no serious breach",
+    "factor" : "necessity_overall",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P4",
+    "side" : "applicant",
+    "text" : "The criminal prosecution and disciplinary sanction were disproportionate because they targeted a report of an unverified rumour, not a proven fact, and the domestic authorities failed to consider that the applicant had no means to verify the allegation, and that such a report—though unconfirmed—was made in good faith and within the institutional reporting context.",
+    "category" : "other",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "finalStrength" : 0.46749999999999997,
+    "edges" : [ {
+      "from" : "P4",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Proportionality of sanction against unverified rumour",
+    "factor" : "necessity_overall",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P5",
+    "side" : "applicant",
+    "text" : "The aim of protecting institutional integrity does not justify criminalizing a report of a rumour without evidence, as the public interest in enabling individuals to report concerns about misconduct—especially in a public service—outweighs the need to protect the professional reputation of officers based on unverified information.",
+    "category" : "public_interest",
+    "strength" : 0.9,
+    "baseScore" : 0.9,
+    "finalStrength" : 0.92,
+    "edges" : [ {
+      "from" : "P5",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Public interest in whistle-blowing outweighs reputational protection",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P6",
+    "side" : "applicant",
+    "text" : "There is no clear and foreseeable legal provision that authorizes criminal prosecution or disciplinary sanction for military personnel who report alleged misconduct based on unverified rumours, especially when such reports are made in good faith and within the institutional context of internal oversight.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.92,
+    "baseScore" : 0.92,
+    "finalStrength" : 0.8372,
+    "edges" : [ {
+      "from" : "P6",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "No law authorizes punishment for reporting unverified rumours.",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P7",
+    "side" : "applicant",
+    "text" : "The disciplinary procedures of the National Republican Guard do not specify that reporting a rumour—especially one lacking verification—is a breach of duty; the only finding of breach was the failure to inform superiors, which does not constitute a violation of duty in the context of a report made in good faith about a potential misconduct concern.",
+    "category" : "other",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "finalStrength" : 0.85,
+    "edges" : [ {
+      "from" : "P7",
+      "to" : "D1",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Military officer's duty to report does not extend to reporting unverified rumours.",
+    "factor" : "speaker_role",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P8",
+    "side" : "applicant",
+    "text" : "The public interest in enabling military personnel to report concerns about potential misuse of authority—particularly in a public service role—outweighs the need to protect an officer's reputation based on unverified information, especially when no evidence supports the allegation and multiple investigations found no wrongdoing.",
+    "category" : "public_interest",
+    "strength" : 0.9,
+    "baseScore" : 0.9,
+    "finalStrength" : 0.9,
+    "edges" : [ {
+      "from" : "P8",
+      "to" : "P5",
+      "relation" : "support"
+    } ],
+    "depth" : 2,
+    "rationale" : "Whistle-blowing in public service outweighs reputational protection from unverified claims.",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  } ],
+  "pruned" : [ ]
+}

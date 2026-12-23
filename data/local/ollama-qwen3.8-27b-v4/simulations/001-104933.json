@@ -1,0 +1,1201 @@
+{
+  "caseId" : "001-104933",
+  "title" : "Žugić v. Croatia",
+  "rounds" : 3,
+  "maxArguments" : 3,
+  "events" : [ {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P1",
+    "text" : "The applicant’s statements in his appeal were value judgments regarding the conduct and professionalism of the judge during a hearing, not assertions of fact, and therefore entitled to strong protection under Article 10.",
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "V",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P2",
+    "text" : "The interference was not prescribed by law in a manner that satisfied the requirement of foreseeability, as the domestic courts applied a criminal-style concept of 'insult' to civil procedural comments without clear legal standards defining the limits of permissible criticism.",
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "V",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P3",
+    "text" : "The fine of 500 HRK constitutes a disproportionate sanction that chills the exercise of the right to effectively defend oneself and to criticize judicial conduct, especially considering the applicant was self-represented and the comments were made in the context of a formal legal remedy.",
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "V",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D1",
+    "text" : "The applicant's statements, including the explicit conclusion that the judge was 'ignorant and incompetent' and the rhetorical question 'What judicial professionalism this is!', were not merely value judgments but direct personal attacks on the judge's integrity and competence, falling outside the core of protected criticism of the judicial system.",
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "P1",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D2",
+    "text" : "The interference was prescribed by law, as the Civil Procedure Act explicitly authorizes fines for contempt of court and defines the limits of permissible conduct, providing sufficient legal certainty for a party to foresee that personal insults directed at a judge would be sanctioned.",
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "P2",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D3",
+    "text" : "The sanction of 500 HRK was proportionate and necessary in a democratic society to protect the authority of the judiciary and the dignity of the judge, which are essential for the administration of justice, and was not excessive given the context of the applicant's deliberate and repeated personal attacks.",
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "P3",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "P1",
+    "category" : "truth_and_verification",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "rationale" : "Value judgments on judicial conduct are protected, but the specific wording here was highly personal and insulting.",
+    "strengths" : {
+      "V" : 0.8,
+      "NV" : 0.5,
+      "P1" : 0.6
+    },
+    "violationStrength" : 0.8,
+    "noViolationStrength" : 0.5,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "P2",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.2,
+    "baseScore" : 0.2,
+    "rationale" : "The legal basis (Civil Procedure Act) was clear and accessible; the 'insult' concept is standard in civil procedure.",
+    "strengths" : {
+      "V" : 0.8400000000000001,
+      "NV" : 0.5,
+      "P1" : 0.6,
+      "P2" : 0.2
+    },
+    "violationStrength" : 0.8400000000000001,
+    "noViolationStrength" : 0.5,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "P3",
+    "category" : "severity_of_sanction",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "rationale" : "The fine was small (500 HRK) and the chilling effect argument is weak given the severity of the insult.",
+    "strengths" : {
+      "V" : 0.888,
+      "NV" : 0.5,
+      "P1" : 0.6,
+      "P2" : 0.2,
+      "P3" : 0.3
+    },
+    "violationStrength" : 0.888,
+    "noViolationStrength" : 0.5,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "D1",
+    "category" : "content_and_form",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "rationale" : "The statements were direct personal attacks on the judge's competence and integrity, not just abstract criticism.",
+    "strengths" : {
+      "V" : 0.7452,
+      "NV" : 0.5,
+      "P1" : 0.08999999999999997,
+      "P2" : 0.2,
+      "P3" : 0.3,
+      "D1" : 0.85
+    },
+    "violationStrength" : 0.7452,
+    "noViolationStrength" : 0.5,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "D2",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "rationale" : "The law was clear and foreseeable; parties know they must maintain respect for the court.",
+    "strengths" : {
+      "V" : 0.70061,
+      "NV" : 0.5,
+      "P1" : 0.08999999999999997,
+      "P2" : 0.060000000000000026,
+      "P3" : 0.3,
+      "D1" : 0.85,
+      "D2" : 0.7
+    },
+    "violationStrength" : 0.70061,
+    "noViolationStrength" : 0.5,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "D3",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "rationale" : "Protecting judicial authority is a legitimate aim, and the sanction was proportionate to the insult.",
+    "strengths" : {
+      "V" : 0.6043775,
+      "NV" : 0.5,
+      "P1" : 0.08999999999999997,
+      "P2" : 0.060000000000000026,
+      "P3" : 0.07500000000000001,
+      "D1" : 0.85,
+      "D2" : 0.7,
+      "D3" : 0.75
+    },
+    "violationStrength" : 0.6043775,
+    "noViolationStrength" : 0.5,
+    "leading" : "violation"
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D4",
+    "text" : "The applicant’s remarks were made in the context of a pending civil dispute where he was a self-represented party with a direct financial interest in the outcome, rather than as a journalist or observer contributing to a debate of general public interest, which places a higher duty of restraint on his speech.",
+    "edges" : [ {
+      "from" : "D4",
+      "to" : "P1",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D5",
+    "text" : "The domestic courts provided sufficient procedural safeguards by allowing the applicant to appeal the fine before an independent second-instance court, which confirmed the finding that the statements exceeded the limits of permissible respect for the court.",
+    "edges" : [ {
+      "from" : "D5",
+      "to" : "P2",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D6",
+    "text" : "The sanction was a modest civil fine intended to maintain order in the proceedings, not a criminal penalty, and its severity was proportionate to the need to protect the dignity of the judiciary in a specific case context.",
+    "edges" : [ {
+      "from" : "D6",
+      "to" : "P3",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "D4",
+    "category" : "other",
+    "strength" : 0.45,
+    "baseScore" : 0.45,
+    "rationale" : "Context of private litigation limits protection compared to public debate, but does not remove Article 10 rights.",
+    "strengths" : {
+      "V" : 0.586770125,
+      "NV" : 0.5,
+      "P1" : 0.04949999999999999,
+      "P2" : 0.060000000000000026,
+      "P3" : 0.07500000000000001,
+      "D1" : 0.85,
+      "D2" : 0.7,
+      "D3" : 0.75,
+      "D4" : 0.45
+    },
+    "violationStrength" : 0.586770125,
+    "noViolationStrength" : 0.5,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "D5",
+    "category" : "other",
+    "strength" : 0.35,
+    "baseScore" : 0.35,
+    "rationale" : "Procedural safeguards are relevant but do not cure the substantive lack of legal clarity or proportionality.",
+    "strengths" : {
+      "V" : 0.57753839375,
+      "NV" : 0.5,
+      "P1" : 0.04949999999999999,
+      "P2" : 0.039000000000000035,
+      "P3" : 0.07500000000000001,
+      "D1" : 0.85,
+      "D2" : 0.7,
+      "D3" : 0.75,
+      "D4" : 0.45,
+      "D5" : 0.35
+    },
+    "violationStrength" : 0.57753839375,
+    "noViolationStrength" : 0.5,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "D6",
+    "category" : "severity_of_sanction",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "rationale" : "Low monetary value supports proportionality, but chilling effect on legal defense remains a key concern.",
+    "strengths" : {
+      "V" : 0.5586988896875,
+      "NV" : 0.5,
+      "P1" : 0.04949999999999999,
+      "P2" : 0.039000000000000035,
+      "P3" : 0.03375,
+      "D1" : 0.85,
+      "D2" : 0.7,
+      "D3" : 0.75,
+      "D4" : 0.45,
+      "D5" : 0.35,
+      "D6" : 0.55
+    },
+    "violationStrength" : 0.5586988896875,
+    "noViolationStrength" : 0.5,
+    "leading" : "violation"
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P4",
+    "text" : "R1",
+    "edges" : [ {
+      "from" : "P4",
+      "to" : "D1",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P5",
+    "text" : "R2",
+    "edges" : [ {
+      "from" : "P5",
+      "to" : "D6",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P6",
+    "text" : "R3",
+    "edges" : [ {
+      "from" : "P6",
+      "to" : "D4",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "link",
+    "round" : 3,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D5",
+    "edges" : [ {
+      "from" : "D5",
+      "to" : "P4",
+      "relation" : "attack"
+    } ],
+    "strengths" : {
+      "V" : 0.5586988896875,
+      "NV" : 0.5,
+      "P1" : 0.04949999999999999,
+      "P2" : 0.039000000000000035,
+      "P3" : 0.03375,
+      "D1" : 0.85,
+      "D2" : 0.7,
+      "D3" : 0.75,
+      "D4" : 0.45,
+      "D5" : 0.35,
+      "D6" : 0.55
+    },
+    "violationStrength" : 0.5586988896875,
+    "noViolationStrength" : 0.5,
+    "leading" : "violation"
+  }, {
+    "type" : "link",
+    "round" : 3,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D3",
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "P5",
+      "relation" : "attack"
+    } ],
+    "strengths" : {
+      "V" : 0.5586988896875,
+      "NV" : 0.5,
+      "P1" : 0.04949999999999999,
+      "P2" : 0.039000000000000035,
+      "P3" : 0.03375,
+      "D1" : 0.85,
+      "D2" : 0.7,
+      "D3" : 0.75,
+      "D4" : 0.45,
+      "D5" : 0.35,
+      "D6" : 0.55
+    },
+    "violationStrength" : 0.5586988896875,
+    "noViolationStrength" : 0.5,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "P4",
+    "category" : "other",
+    "strength" : 0.0,
+    "baseScore" : 0.0,
+    "rationale" : "The argument is a placeholder with no legal content, rendering it irrelevant to the assessment.",
+    "strengths" : {
+      "V" : 0.5586988896875,
+      "NV" : 0.5,
+      "P1" : 0.04949999999999999,
+      "P2" : 0.039000000000000035,
+      "P3" : 0.03375,
+      "D1" : 0.85,
+      "D2" : 0.7,
+      "D3" : 0.75,
+      "D4" : 0.45,
+      "D5" : 0.35,
+      "D6" : 0.55,
+      "P4" : 0.0
+    },
+    "violationStrength" : 0.5586988896875,
+    "noViolationStrength" : 0.5,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "P5",
+    "category" : "other",
+    "strength" : 0.0,
+    "baseScore" : 0.0,
+    "rationale" : "The argument is a placeholder with no legal content, rendering it irrelevant to the assessment.",
+    "strengths" : {
+      "V" : 0.5586988896875,
+      "NV" : 0.5,
+      "P1" : 0.04949999999999999,
+      "P2" : 0.039000000000000035,
+      "P3" : 0.03375,
+      "D1" : 0.85,
+      "D2" : 0.7,
+      "D3" : 0.75,
+      "D4" : 0.45,
+      "D5" : 0.35,
+      "D6" : 0.55,
+      "P4" : 0.0,
+      "P5" : 0.0
+    },
+    "violationStrength" : 0.5586988896875,
+    "noViolationStrength" : 0.5,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "P6",
+    "category" : "other",
+    "strength" : 0.0,
+    "baseScore" : 0.0,
+    "rationale" : "The argument is a placeholder with no legal content, rendering it irrelevant to the assessment.",
+    "strengths" : {
+      "V" : 0.5586988896875,
+      "NV" : 0.5,
+      "P1" : 0.04949999999999999,
+      "P2" : 0.039000000000000035,
+      "P3" : 0.03375,
+      "D1" : 0.85,
+      "D2" : 0.7,
+      "D3" : 0.75,
+      "D4" : 0.45,
+      "D5" : 0.35,
+      "D6" : 0.55,
+      "P4" : 0.0,
+      "P5" : 0.0,
+      "P6" : 0.0
+    },
+    "violationStrength" : 0.5586988896875,
+    "noViolationStrength" : 0.5,
+    "leading" : "violation"
+  }, {
+    "type" : "verdict",
+    "violationStrength" : 0.5586988896875,
+    "noViolationStrength" : 0.5,
+    "strengths" : {
+      "V" : 0.5586988896875,
+      "NV" : 0.5,
+      "P1" : 0.04949999999999999,
+      "P2" : 0.039000000000000035,
+      "P3" : 0.03375,
+      "D1" : 0.85,
+      "D2" : 0.7,
+      "D3" : 0.75,
+      "D4" : 0.45,
+      "D5" : 0.35,
+      "D6" : 0.55,
+      "P4" : 0.0,
+      "P5" : 0.0,
+      "P6" : 0.0
+    },
+    "predicted" : "violation",
+    "actual" : null,
+    "semantics" : "DF-QuAD",
+    "alternatives" : {
+      "df-quad" : {
+        "name" : "DF-QuAD",
+        "violationStrength" : 0.5586988896875,
+        "noViolationStrength" : 0.5,
+        "leading" : "violation"
+      },
+      "quad" : {
+        "name" : "QuAD",
+        "violationStrength" : 0.5586988896875,
+        "noViolationStrength" : 0.5,
+        "leading" : "violation"
+      },
+      "euler" : {
+        "name" : "Euler-based",
+        "violationStrength" : 0.6284440163462819,
+        "noViolationStrength" : 0.5,
+        "leading" : "violation"
+      }
+    }
+  } ],
+  "transcript" : [ {
+    "round" : 1,
+    "argumentId" : "P1",
+    "side" : "applicant",
+    "text" : "The applicant’s statements in his appeal were value judgments regarding the conduct and professionalism of the judge during a hearing, not assertions of fact, and therefore entitled to strong protection under Article 10.",
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "P2",
+    "side" : "applicant",
+    "text" : "The interference was not prescribed by law in a manner that satisfied the requirement of foreseeability, as the domestic courts applied a criminal-style concept of 'insult' to civil procedural comments without clear legal standards defining the limits of permissible criticism.",
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "P3",
+    "side" : "applicant",
+    "text" : "The fine of 500 HRK constitutes a disproportionate sanction that chills the exercise of the right to effectively defend oneself and to criticize judicial conduct, especially considering the applicant was self-represented and the comments were made in the context of a formal legal remedy.",
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "D1",
+    "side" : "government",
+    "text" : "The applicant's statements, including the explicit conclusion that the judge was 'ignorant and incompetent' and the rhetorical question 'What judicial professionalism this is!', were not merely value judgments but direct personal attacks on the judge's integrity and competence, falling outside the core of protected criticism of the judicial system.",
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "P1",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "D2",
+    "side" : "government",
+    "text" : "The interference was prescribed by law, as the Civil Procedure Act explicitly authorizes fines for contempt of court and defines the limits of permissible conduct, providing sufficient legal certainty for a party to foresee that personal insults directed at a judge would be sanctioned.",
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "P2",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "D3",
+    "side" : "government",
+    "text" : "The sanction of 500 HRK was proportionate and necessary in a democratic society to protect the authority of the judiciary and the dignity of the judge, which are essential for the administration of justice, and was not excessive given the context of the applicant's deliberate and repeated personal attacks.",
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "P3",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "D4",
+    "side" : "government",
+    "text" : "The applicant’s remarks were made in the context of a pending civil dispute where he was a self-represented party with a direct financial interest in the outcome, rather than as a journalist or observer contributing to a debate of general public interest, which places a higher duty of restraint on his speech.",
+    "edges" : [ {
+      "from" : "D4",
+      "to" : "P1",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "D5",
+    "side" : "government",
+    "text" : "The domestic courts provided sufficient procedural safeguards by allowing the applicant to appeal the fine before an independent second-instance court, which confirmed the finding that the statements exceeded the limits of permissible respect for the court.",
+    "edges" : [ {
+      "from" : "D5",
+      "to" : "P2",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "D6",
+    "side" : "government",
+    "text" : "The sanction was a modest civil fine intended to maintain order in the proceedings, not a criminal penalty, and its severity was proportionate to the need to protect the dignity of the judiciary in a specific case context.",
+    "edges" : [ {
+      "from" : "D6",
+      "to" : "P3",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "P4",
+    "side" : "applicant",
+    "text" : "R1",
+    "edges" : [ {
+      "from" : "P4",
+      "to" : "D1",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "P5",
+    "side" : "applicant",
+    "text" : "R2",
+    "edges" : [ {
+      "from" : "P5",
+      "to" : "D6",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "P6",
+    "side" : "applicant",
+    "text" : "R3",
+    "edges" : [ {
+      "from" : "P6",
+      "to" : "D4",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "D5",
+    "side" : "government",
+    "text" : "The domestic courts provided sufficient procedural safeguards by allowing the applicant to appeal the fine before an independent second-instance court, which confirmed the finding that the statements exceeded the limits of permissible respect for the court.",
+    "edges" : [ {
+      "from" : "D5",
+      "to" : "P4",
+      "relation" : "attack"
+    } ],
+    "reuse" : true,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "D3",
+    "side" : "government",
+    "text" : "The sanction of 500 HRK was proportionate and necessary in a democratic society to protect the authority of the judiciary and the dignity of the judge, which are essential for the administration of justice, and was not excessive given the context of the applicant's deliberate and repeated personal attacks.",
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "P5",
+      "relation" : "attack"
+    } ],
+    "reuse" : true,
+    "duplicateOf" : null
+  } ],
+  "timeline" : [ {
+    "round" : 1,
+    "arguments" : 6,
+    "violationStrength" : 0.6043775,
+    "noViolationStrength" : 0.5,
+    "leading" : "violation"
+  }, {
+    "round" : 2,
+    "arguments" : 9,
+    "violationStrength" : 0.5586988896875,
+    "noViolationStrength" : 0.5,
+    "leading" : "violation"
+  }, {
+    "round" : 3,
+    "arguments" : 12,
+    "violationStrength" : 0.5586988896875,
+    "noViolationStrength" : 0.5,
+    "leading" : "violation"
+  } ],
+  "assessment" : [ {
+    "argument" : {
+      "id" : "P1",
+      "side" : "applicant",
+      "text" : "The applicant’s statements in his appeal were value judgments regarding the conduct and professionalism of the judge during a hearing, not assertions of fact, and therefore entitled to strong protection under Article 10."
+    },
+    "category" : "TRUTH_AND_VERIFICATION",
+    "strength" : 0.6,
+    "rationale" : "Value judgments on judicial conduct are protected, but the specific wording here was highly personal and insulting.",
+    "duplicateOf" : null,
+    "factor" : "fact_or_opinion",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P2",
+      "side" : "applicant",
+      "text" : "The interference was not prescribed by law in a manner that satisfied the requirement of foreseeability, as the domestic courts applied a criminal-style concept of 'insult' to civil procedural comments without clear legal standards defining the limits of permissible criticism."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.2,
+    "rationale" : "The legal basis (Civil Procedure Act) was clear and accessible; the 'insult' concept is standard in civil procedure.",
+    "duplicateOf" : null,
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P3",
+      "side" : "applicant",
+      "text" : "The fine of 500 HRK constitutes a disproportionate sanction that chills the exercise of the right to effectively defend oneself and to criticize judicial conduct, especially considering the applicant was self-represented and the comments were made in the context of a formal legal remedy."
+    },
+    "category" : "SEVERITY_OF_SANCTION",
+    "strength" : 0.3,
+    "rationale" : "The fine was small (500 HRK) and the chilling effect argument is weak given the severity of the insult.",
+    "duplicateOf" : null,
+    "factor" : "sanction",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D1",
+      "side" : "government",
+      "text" : "The applicant's statements, including the explicit conclusion that the judge was 'ignorant and incompetent' and the rhetorical question 'What judicial professionalism this is!', were not merely value judgments but direct personal attacks on the judge's integrity and competence, falling outside the core of protected criticism of the judicial system."
+    },
+    "category" : "CONTENT_AND_FORM",
+    "strength" : 0.85,
+    "rationale" : "The statements were direct personal attacks on the judge's competence and integrity, not just abstract criticism.",
+    "duplicateOf" : null,
+    "factor" : "tone_and_form",
+    "secondFactor" : "target_status",
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D2",
+      "side" : "government",
+      "text" : "The interference was prescribed by law, as the Civil Procedure Act explicitly authorizes fines for contempt of court and defines the limits of permissible conduct, providing sufficient legal certainty for a party to foresee that personal insults directed at a judge would be sanctioned."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.7,
+    "rationale" : "The law was clear and foreseeable; parties know they must maintain respect for the court.",
+    "duplicateOf" : null,
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D3",
+      "side" : "government",
+      "text" : "The sanction of 500 HRK was proportionate and necessary in a democratic society to protect the authority of the judiciary and the dignity of the judge, which are essential for the administration of justice, and was not excessive given the context of the applicant's deliberate and repeated personal attacks."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.75,
+    "rationale" : "Protecting judicial authority is a legitimate aim, and the sanction was proportionate to the insult.",
+    "duplicateOf" : null,
+    "factor" : "legitimate_aim",
+    "secondFactor" : "sanction",
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D4",
+      "side" : "government",
+      "text" : "The applicant’s remarks were made in the context of a pending civil dispute where he was a self-represented party with a direct financial interest in the outcome, rather than as a journalist or observer contributing to a debate of general public interest, which places a higher duty of restraint on his speech."
+    },
+    "category" : "OTHER",
+    "strength" : 0.45,
+    "rationale" : "Context of private litigation limits protection compared to public debate, but does not remove Article 10 rights.",
+    "duplicateOf" : null,
+    "factor" : "speaker_role",
+    "secondFactor" : "public_interest",
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D5",
+      "side" : "government",
+      "text" : "The domestic courts provided sufficient procedural safeguards by allowing the applicant to appeal the fine before an independent second-instance court, which confirmed the finding that the statements exceeded the limits of permissible respect for the court."
+    },
+    "category" : "OTHER",
+    "strength" : 0.35,
+    "rationale" : "Procedural safeguards are relevant but do not cure the substantive lack of legal clarity or proportionality.",
+    "duplicateOf" : null,
+    "factor" : "procedural_fairness",
+    "secondFactor" : "legal_basis",
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D6",
+      "side" : "government",
+      "text" : "The sanction was a modest civil fine intended to maintain order in the proceedings, not a criminal penalty, and its severity was proportionate to the need to protect the dignity of the judiciary in a specific case context."
+    },
+    "category" : "SEVERITY_OF_SANCTION",
+    "strength" : 0.55,
+    "rationale" : "Low monetary value supports proportionality, but chilling effect on legal defense remains a key concern.",
+    "duplicateOf" : null,
+    "factor" : "sanction",
+    "secondFactor" : "competing_interest",
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P4",
+      "side" : "applicant",
+      "text" : "R1"
+    },
+    "category" : "OTHER",
+    "strength" : 0.0,
+    "rationale" : "The argument is a placeholder with no legal content, rendering it irrelevant to the assessment.",
+    "duplicateOf" : null,
+    "factor" : "other",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P5",
+      "side" : "applicant",
+      "text" : "R2"
+    },
+    "category" : "OTHER",
+    "strength" : 0.0,
+    "rationale" : "The argument is a placeholder with no legal content, rendering it irrelevant to the assessment.",
+    "duplicateOf" : null,
+    "factor" : "other",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P6",
+      "side" : "applicant",
+      "text" : "R3"
+    },
+    "category" : "OTHER",
+    "strength" : 0.0,
+    "rationale" : "The argument is a placeholder with no legal content, rendering it irrelevant to the assessment.",
+    "duplicateOf" : null,
+    "factor" : "other",
+    "secondFactor" : null,
+    "concession" : false
+  } ],
+  "pruned" : { },
+  "violationStrength" : 0.5586988896875,
+  "noViolationStrength" : 0.5,
+  "strengths" : {
+    "V" : 0.5586988896875,
+    "NV" : 0.5,
+    "P1" : 0.04949999999999999,
+    "P2" : 0.039000000000000035,
+    "P3" : 0.03375,
+    "D1" : 0.85,
+    "D2" : 0.7,
+    "D3" : 0.75,
+    "D4" : 0.45,
+    "D5" : 0.35,
+    "D6" : 0.55,
+    "P4" : 0.0,
+    "P5" : 0.0,
+    "P6" : 0.0
+  },
+  "predicted" : "violation",
+  "actual" : null,
+  "semantics" : "DF-QuAD",
+  "alternatives" : {
+    "df-quad" : {
+      "name" : "DF-QuAD",
+      "violationStrength" : 0.5586988896875,
+      "noViolationStrength" : 0.5,
+      "leading" : "violation"
+    },
+    "quad" : {
+      "name" : "QuAD",
+      "violationStrength" : 0.5586988896875,
+      "noViolationStrength" : 0.5,
+      "leading" : "violation"
+    },
+    "euler" : {
+      "name" : "Euler-based",
+      "violationStrength" : 0.6284440163462819,
+      "noViolationStrength" : 0.5,
+      "leading" : "violation"
+    }
+  },
+  "comparison" : {
+    "actual" : null,
+    "simulated" : {
+      "predicted" : "violation",
+      "violationStrength" : 0.5586988896875,
+      "noViolationStrength" : 0.5,
+      "margin" : 0.05869888968750003,
+      "arguments" : {
+        "applicant" : 6,
+        "government" : 6
+      },
+      "attacks" : 11,
+      "supports" : 3,
+      "maxDepth" : 3,
+      "multiTarget" : 2,
+      "baseScoreByCategory" : {
+        "applicant" : {
+          "lawfulness_and_aim" : 0.2,
+          "other" : 0.0,
+          "severity_of_sanction" : 0.3,
+          "truth_and_verification" : 0.6
+        },
+        "government" : {
+          "content_and_form" : 0.85,
+          "lawfulness_and_aim" : 1.45,
+          "other" : 0.8,
+          "severity_of_sanction" : 0.55
+        }
+      }
+    },
+    "recorded" : {
+      "predicted" : "violation",
+      "violationStrength" : 0.937,
+      "noViolationStrength" : 0.5619700444999999,
+      "margin" : 0.3750299555000002,
+      "arguments" : {
+        "government" : 9,
+        "applicant" : 4
+      },
+      "attacks" : 3,
+      "supports" : 12,
+      "maxDepth" : 2,
+      "multiTarget" : 2,
+      "baseScoreByCategory" : {
+        "government" : {
+          "lawfulness_and_aim" : 1.5999999999999999,
+          "other" : 1.2000000000000002,
+          "prior_conduct" : 0.55,
+          "severity_of_sanction" : 1.25
+        },
+        "applicant" : {
+          "content_and_form" : 0.1,
+          "public_interest" : 0.65,
+          "status_of_person" : 0.6,
+          "truth_and_verification" : 0.7
+        }
+      }
+    },
+    "simulatedMatchesActual" : false,
+    "simulatedMatchesRecorded" : true,
+    "leaderChangedInRounds" : [ ],
+    "settledFromRound" : 1
+  },
+  "graph" : {
+    "caseId" : "001-104933",
+    "title" : "Žugić v. Croatia",
+    "decisions" : [ {
+      "id" : "V",
+      "text" : "There has been a violation of Article 10 of the Convention.",
+      "outcome" : "violation",
+      "strength" : 0.5586988896875
+    }, {
+      "id" : "NV",
+      "text" : "There has been no violation of Article 10 of the Convention.",
+      "outcome" : "no_violation",
+      "strength" : 0.5
+    } ],
+    "actualOutcome" : null,
+    "predictedOutcome" : "violation",
+    "violationStrength" : 0.5586988896875,
+    "noViolationStrength" : 0.5,
+    "arguments" : [ {
+      "id" : "P1",
+      "side" : "applicant",
+      "text" : "The applicant’s statements in his appeal were value judgments regarding the conduct and professionalism of the judge during a hearing, not assertions of fact, and therefore entitled to strong protection under Article 10.",
+      "category" : "truth_and_verification",
+      "strength" : 0.6,
+      "baseScore" : 0.6,
+      "finalStrength" : 0.04949999999999999,
+      "edges" : [ {
+        "from" : "P1",
+        "to" : "V",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "Value judgments on judicial conduct are protected, but the specific wording here was highly personal and insulting.",
+      "factor" : "fact_or_opinion",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "P2",
+      "side" : "applicant",
+      "text" : "The interference was not prescribed by law in a manner that satisfied the requirement of foreseeability, as the domestic courts applied a criminal-style concept of 'insult' to civil procedural comments without clear legal standards defining the limits of permissible criticism.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.2,
+      "baseScore" : 0.2,
+      "finalStrength" : 0.039000000000000035,
+      "edges" : [ {
+        "from" : "P2",
+        "to" : "V",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "The legal basis (Civil Procedure Act) was clear and accessible; the 'insult' concept is standard in civil procedure.",
+      "factor" : "legal_basis",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "P3",
+      "side" : "applicant",
+      "text" : "The fine of 500 HRK constitutes a disproportionate sanction that chills the exercise of the right to effectively defend oneself and to criticize judicial conduct, especially considering the applicant was self-represented and the comments were made in the context of a formal legal remedy.",
+      "category" : "severity_of_sanction",
+      "strength" : 0.3,
+      "baseScore" : 0.3,
+      "finalStrength" : 0.03375,
+      "edges" : [ {
+        "from" : "P3",
+        "to" : "V",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "The fine was small (500 HRK) and the chilling effect argument is weak given the severity of the insult.",
+      "factor" : "sanction",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "D1",
+      "side" : "government",
+      "text" : "The applicant's statements, including the explicit conclusion that the judge was 'ignorant and incompetent' and the rhetorical question 'What judicial professionalism this is!', were not merely value judgments but direct personal attacks on the judge's integrity and competence, falling outside the core of protected criticism of the judicial system.",
+      "category" : "content_and_form",
+      "strength" : 0.85,
+      "baseScore" : 0.85,
+      "finalStrength" : 0.85,
+      "edges" : [ {
+        "from" : "D1",
+        "to" : "P1",
+        "relation" : "attack"
+      } ],
+      "depth" : 2,
+      "rationale" : "The statements were direct personal attacks on the judge's competence and integrity, not just abstract criticism.",
+      "factor" : "tone_and_form",
+      "secondFactor" : "target_status",
+      "concession" : false
+    }, {
+      "id" : "D2",
+      "side" : "government",
+      "text" : "The interference was prescribed by law, as the Civil Procedure Act explicitly authorizes fines for contempt of court and defines the limits of permissible conduct, providing sufficient legal certainty for a party to foresee that personal insults directed at a judge would be sanctioned.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.7,
+      "baseScore" : 0.7,
+      "finalStrength" : 0.7,
+      "edges" : [ {
+        "from" : "D2",
+        "to" : "P2",
+        "relation" : "attack"
+      } ],
+      "depth" : 2,
+      "rationale" : "The law was clear and foreseeable; parties know they must maintain respect for the court.",
+      "factor" : "legal_basis",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "D3",
+      "side" : "government",
+      "text" : "The sanction of 500 HRK was proportionate and necessary in a democratic society to protect the authority of the judiciary and the dignity of the judge, which are essential for the administration of justice, and was not excessive given the context of the applicant's deliberate and repeated personal attacks.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.75,
+      "baseScore" : 0.75,
+      "finalStrength" : 0.75,
+      "edges" : [ {
+        "from" : "D3",
+        "to" : "P3",
+        "relation" : "attack"
+      }, {
+        "from" : "D3",
+        "to" : "P5",
+        "relation" : "attack"
+      } ],
+      "depth" : 2,
+      "rationale" : "Protecting judicial authority is a legitimate aim, and the sanction was proportionate to the insult.",
+      "factor" : "legitimate_aim",
+      "secondFactor" : "sanction",
+      "concession" : false
+    }, {
+      "id" : "D4",
+      "side" : "government",
+      "text" : "The applicant’s remarks were made in the context of a pending civil dispute where he was a self-represented party with a direct financial interest in the outcome, rather than as a journalist or observer contributing to a debate of general public interest, which places a higher duty of restraint on his speech.",
+      "category" : "other",
+      "strength" : 0.45,
+      "baseScore" : 0.45,
+      "finalStrength" : 0.45,
+      "edges" : [ {
+        "from" : "D4",
+        "to" : "P1",
+        "relation" : "attack"
+      } ],
+      "depth" : 2,
+      "rationale" : "Context of private litigation limits protection compared to public debate, but does not remove Article 10 rights.",
+      "factor" : "speaker_role",
+      "secondFactor" : "public_interest",
+      "concession" : false
+    }, {
+      "id" : "D5",
+      "side" : "government",
+      "text" : "The domestic courts provided sufficient procedural safeguards by allowing the applicant to appeal the fine before an independent second-instance court, which confirmed the finding that the statements exceeded the limits of permissible respect for the court.",
+      "category" : "other",
+      "strength" : 0.35,
+      "baseScore" : 0.35,
+      "finalStrength" : 0.35,
+      "edges" : [ {
+        "from" : "D5",
+        "to" : "P2",
+        "relation" : "attack"
+      }, {
+        "from" : "D5",
+        "to" : "P4",
+        "relation" : "attack"
+      } ],
+      "depth" : 2,
+      "rationale" : "Procedural safeguards are relevant but do not cure the substantive lack of legal clarity or proportionality.",
+      "factor" : "procedural_fairness",
+      "secondFactor" : "legal_basis",
+      "concession" : false
+    }, {
+      "id" : "D6",
+      "side" : "government",
+      "text" : "The sanction was a modest civil fine intended to maintain order in the proceedings, not a criminal penalty, and its severity was proportionate to the need to protect the dignity of the judiciary in a specific case context.",
+      "category" : "severity_of_sanction",
+      "strength" : 0.55,
+      "baseScore" : 0.55,
+      "finalStrength" : 0.55,
+      "edges" : [ {
+        "from" : "D6",
+        "to" : "P3",
+        "relation" : "attack"
+      } ],
+      "depth" : 2,
+      "rationale" : "Low monetary value supports proportionality, but chilling effect on legal defense remains a key concern.",
+      "factor" : "sanction",
+      "secondFactor" : "competing_interest",
+      "concession" : false
+    }, {
+      "id" : "P4",
+      "side" : "applicant",
+      "text" : "R1",
+      "category" : "other",
+      "strength" : 0.0,
+      "baseScore" : 0.0,
+      "finalStrength" : 0.0,
+      "edges" : [ {
+        "from" : "P4",
+        "to" : "D1",
+        "relation" : "attack"
+      } ],
+      "depth" : 3,
+      "rationale" : "The argument is a placeholder with no legal content, rendering it irrelevant to the assessment.",
+      "factor" : "other",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "P5",
+      "side" : "applicant",
+      "text" : "R2",
+      "category" : "other",
+      "strength" : 0.0,
+      "baseScore" : 0.0,
+      "finalStrength" : 0.0,
+      "edges" : [ {
+        "from" : "P5",
+        "to" : "D6",
+        "relation" : "attack"
+      } ],
+      "depth" : 3,
+      "rationale" : "The argument is a placeholder with no legal content, rendering it irrelevant to the assessment.",
+      "factor" : "other",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "P6",
+      "side" : "applicant",
+      "text" : "R3",
+      "category" : "other",
+      "strength" : 0.0,
+      "baseScore" : 0.0,
+      "finalStrength" : 0.0,
+      "edges" : [ {
+        "from" : "P6",
+        "to" : "D4",
+        "relation" : "attack"
+      } ],
+      "depth" : 3,
+      "rationale" : "The argument is a placeholder with no legal content, rendering it irrelevant to the assessment.",
+      "factor" : "other",
+      "secondFactor" : null,
+      "concession" : false
+    } ],
+    "pruned" : [ ]
+  }
+}

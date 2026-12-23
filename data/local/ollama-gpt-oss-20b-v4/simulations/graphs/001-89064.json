@@ -1,0 +1,319 @@
+{
+  "caseId" : "001-89064",
+  "title" : "Godlevskiy v. Russia",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.85225
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.5001410305625
+  } ],
+  "actualOutcome" : null,
+  "predictedOutcome" : "violation",
+  "violationStrength" : 0.85225,
+  "noViolationStrength" : 0.5001410305625,
+  "arguments" : [ {
+    "id" : "P1",
+    "side" : "applicant",
+    "text" : "The domestic courts imposed a rectification, an apology and a financial penalty on the newspaper and its publisher, thereby constituting a direct interference with the applicant’s freedom of expression. The interference is not limited to a mere judicial determination of the truth of the statements; it also deprived the applicant of his right to publish, to be heard, and to pursue his journalistic activity without state‑imposed sanctions.  This interference targets V.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.25,
+    "baseScore" : 0.25,
+    "finalStrength" : 0.25,
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Rectification is not a direct interference with the right to publish",
+    "factor" : "interference",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P2",
+    "side" : "applicant",
+    "text" : "The domestic courts’ decision to penalise the applicant for publishing statements that refer only to a police unit and that are not addressed to any specific individual fails to satisfy the requirement of a clear and foreseeable legal basis for the restriction.  The Russian Civil Code allows a claim of defamation only when the defamatory content is aimed at a specific person or a clearly identifiable group; the applicant’s article does not meet this criterion, as the expert report and the court’s own reasoning explicitly found no personal reference.  Hence the interference is not prescribed by a clear and foreseeable law, undermining its legality.  This argument attacks NV.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.88,
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Defamation law requires a specific target, which the article lacks",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P3",
+    "side" : "applicant",
+    "text" : "The domestic courts’ reasoning lacks the necessary proportionality assessment, in particular the absence of a genuine assessment of the seriousness of the alleged harm to the plaintiffs’ reputation and the absence of consideration of less restrictive measures such as a single correctional notice.  The imposed rectification, apology and damages amount to a heavy sanction that is disproportionate to the risk of false statements, especially given that the article did not name any officer.  This further supports the claim that the interference violates Article 10.  This argument targets V.",
+    "category" : "other",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "No proportionality assessment or less restrictive alternatives considered",
+    "factor" : "necessity_overall",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D1",
+    "side" : "government",
+    "text" : "The domestic courts acted within a clear legal framework: the Russian Civil Code expressly allows the imposition of rectification, apology and damages for defamation. The applicant’s claim was adjudicated under this statutory regime, which was both foreseeable and prescribed by law. Thus the interference is lawful and targets the NV node.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.08999999999999997,
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Civil Code provides a clear legal basis for rectification and damages",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D2",
+    "side" : "government",
+    "text" : "The applicant’s argument that the sanctions constitute a direct deprivation of the right to publish is incorrect. Rectification and apology are corrective measures aimed at restoring the plaintiffs’ reputation, not punitive restrictions on future speech. The sanctions are therefore not a substantive interference with the applicant’s freedom of expression, countering P1 and attacking the V node.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "finalStrength" : 0.22499999999999998,
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "V",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Rectification and apology are corrective, not prohibitive, measures",
+    "factor" : "interference",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D3",
+    "side" : "government",
+    "text" : "The courts duly considered the legitimate aim of protecting the reputation of public officials and the public interest in accurate information about law‑enforcement conduct. The sanctions were tailored to the severity of the alleged harm and were proportionate to the potential damage to the officers’ honour, thereby satisfying the proportionality requirement and reinforcing the first argument.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.13465500000000008,
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Sanctions aimed at protecting officials’ reputation and public interest",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P4",
+    "side" : "applicant",
+    "text" : "The courts’ sanctioning of the applicant did not merely correct the record; it imposed a punitive penalty that prevented the applicant from continuing his journalistic activity in the same form, thereby constituting a substantive restriction on the freedom to publish. Rectification and apology are not the same as a criminal conviction or a prohibition on future speech; they carry the effect of chilling further reporting, especially when accompanied by a monetary fine that undermines the economic viability of the publication. Consequently, the interference is a direct and substantive restriction on the applicant’s right to express himself, undermining D2’s claim that it is merely corrective.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "finalStrength" : 0.55,
+    "edges" : [ {
+      "from" : "P4",
+      "to" : "D2",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Sanctions are punitive and restrict future speech, but civil‑defamation remedies are generally permissible",
+    "factor" : "sanction",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P5",
+    "side" : "applicant",
+    "text" : "The proportionality assessment performed by the domestic courts is inadequate because it ignores the principle of least restrictive means under Article 10(2)(c). The courts failed to consider whether a simple correction notice or a limited injunction would have sufficed to protect the plaintiffs’ reputation while allowing the applicant to continue publishing. The imposition of a rectification, apology and €200 per plaintiff, coupled with the threat of future sanctions, represents a disproportionate burden on the applicant’s expression, especially given that the article did not name any individual officer. This attacks D3’s assertion that the sanctions were proportionate.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.04499999999999993,
+    "edges" : [ {
+      "from" : "P5",
+      "to" : "D3",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Least‑restrictive‑means test is relevant but courts considered proportionality",
+    "factor" : "alternatives",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P6",
+    "side" : "applicant",
+    "text" : "The lack of a clear, foreseeable legal basis is compounded by the courts’ failure to apply the 'public interest' test required by Article 10(2)(c). The article’s content—an investigative report on alleged police misconduct—falls squarely within the public interest, and the courts’ reliance on a vague civil‑defamation statute that does not explicitly cover such public‑interest reporting leaves the applicant without a legitimate legal ground for the sanctions. This reinforces P2’s claim that the interference is not prescribed by clear and foreseeable law.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "P6",
+      "to" : "P2",
+      "relation" : "support"
+    } ],
+    "depth" : 2,
+    "rationale" : "Clear legal basis and public‑interest test are key to Article 10(2)(c)",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P7",
+    "side" : "applicant",
+    "text" : "The Civil Code’s defamation provisions apply only when a statement is directed at a specific person or a clearly identifiable group; the article in question makes no such reference, and the expert report and the court’s own reasoning explicitly state that the content is aimed at a police unit as a whole. Consequently, the statutory basis invoked by the courts is not clear and foreseeable for the sanctions imposed, undermining the legal foundation of the interference.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "finalStrength" : 0.85,
+    "edges" : [ {
+      "from" : "P7",
+      "to" : "D1",
+      "relation" : "attack"
+    }, {
+      "from" : "P7",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "The expert report and court reasoning found no personal reference, so the statutory basis is unclear.",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P8",
+    "side" : "applicant",
+    "text" : "Even if the courts accepted a legal basis, they failed to perform the proportionality assessment required by Article 10(2)(c). They did not weigh the seriousness of the alleged reputational harm against the profound impact of a rectification, apology and financial penalty on the applicant’s editorial freedom, nor did they explore whether a less restrictive corrective measure—such as a single notice of correction—would have sufficed. This omission renders the sanctions disproportionate.",
+    "category" : "other",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.05999999999999994,
+    "edges" : [ {
+      "from" : "P8",
+      "to" : "D3",
+      "relation" : "attack"
+    }, {
+      "from" : "P8",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "The courts did not weigh reputational harm against the impact of rectification, apology and fine, missing proportionality assessment.",
+    "factor" : "necessity_overall",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P9",
+    "side" : "applicant",
+    "text" : "The domestic courts’ reliance on a broad defamation rule ignores the specific nature of public‑interest journalism. By treating the publication as a mere factual claim about a police unit, they sidestepped the necessity of applying the ‘public interest’ test, which is central to Article 10(2)(c). This oversight invalidates the legitimacy of the interference and strengthens the claim that the sanctions are not justified.",
+    "category" : "public_interest",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "finalStrength" : 0.75,
+    "edges" : [ {
+      "from" : "P9",
+      "to" : "D3",
+      "relation" : "attack"
+    }, {
+      "from" : "P9",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Treating the article as a mere factual claim ignores the public‑interest test required by Article 10(2)(c).",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D4",
+    "side" : "government",
+    "text" : "The sanctions imposed – rectification, apology and damages – are the standard remedial measures available under the Civil Code for a defamation claim.  They do not constitute a prohibition on future speech or a punitive restraint on the applicant’s journalistic activity, and the courts therefore did not overstep the bounds of Article 10(2)(c).",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.7,
+    "edges" : [ {
+      "from" : "D4",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Rectification, apology and damages are standard remedial measures under the Civil Code, not a prohibition on future speech.",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D5",
+    "side" : "government",
+    "text" : "In assessing proportionality, the courts weighed the gravity of the reputational harm alleged by the plaintiffs against the minimal remedial nature of the sanctions.  The rectification and apology serve to restore the officers’ reputation, while the modest financial award of 5 000 rubles per plaintiff is a proportionate response to the alleged damage; no more restrictive or punitive measures were necessary or appropriate.",
+    "category" : "other",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "finalStrength" : 0.75,
+    "edges" : [ {
+      "from" : "D5",
+      "to" : "NV",
+      "relation" : "support"
+    }, {
+      "from" : "D5",
+      "to" : "P5",
+      "relation" : "attack"
+    }, {
+      "from" : "D5",
+      "to" : "P8",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "The courts weighed reputational harm and found the modest fine proportionate to the alleged damage.",
+    "factor" : "necessity_overall",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D6",
+    "side" : "government",
+    "text" : "The principle of least restrictive means is satisfied by the choice of a corrective remedy rather than an injunction or criminal sanction.  A simple correction notice would have been insufficient to address the plaintiffs’ claim of false statements that had caused reputational injury, whereas the rectification and apology directly counter the defamatory content and prevent future misunderstanding.",
+    "category" : "other",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.7,
+    "edges" : [ {
+      "from" : "D6",
+      "to" : "NV",
+      "relation" : "support"
+    }, {
+      "from" : "D6",
+      "to" : "P5",
+      "relation" : "attack"
+    }, {
+      "from" : "D6",
+      "to" : "P8",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "A corrective remedy was chosen rather than an injunction or criminal sanction, satisfying least‑restrictive‑means principle.",
+    "factor" : "necessity_overall",
+    "secondFactor" : null,
+    "concession" : false
+  } ],
+  "pruned" : [ ]
+}

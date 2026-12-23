@@ -1,0 +1,295 @@
+{
+  "caseId" : "001-191360",
+  "title" : "Sallusti v. Italy",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.9892
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.9893836
+  } ],
+  "actualOutcome" : null,
+  "predictedOutcome" : "no_violation",
+  "violationStrength" : 0.9892,
+  "noViolationStrength" : 0.9893836,
+  "arguments" : [ {
+    "id" : "P1",
+    "side" : "applicant",
+    "text" : "The applicant’s conviction for defamation and the subsequent fine constitute a clear interference with his freedom of expression, as the state imposed criminal sanctions for publishing articles that were later proven false, thereby restricting his right to disseminate information.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "finalStrength" : 0.55,
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Interference: state imposed criminal sanctions for false statements",
+    "factor" : "interference",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P2",
+    "side" : "applicant",
+    "text" : "The interference pursued a legitimate aim – protection of the reputation of a public official – but this aim was not pursued in a proportionate manner: the state relied on a criminal conviction for a journalistic mistake that had already been corrected by other media, failing to consider the absence of actual harm to the protected person’s reputation.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Legitimate aim: reputation protection, but criminal penalty disproportionate after correction",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P3",
+    "side" : "applicant",
+    "text" : "The sanction imposed – a fine of €15,532 after conversion of custodial time – is disproportionate to the offence and lacks milder alternatives; the applicant could have been subject to a civil claim for damages, a less restrictive remedy that would have preserved the balance between protecting reputation and safeguarding freedom of expression.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "finalStrength" : 0.5,
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Sanction: €15,532 fine disproportionate, no milder alternative",
+    "factor" : "sanction",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D1",
+    "side" : "government",
+    "text" : "The state’s criminal sanctions were prescribed by law: Articles 595 §§1‑2 and 57 of the Italian Criminal Code expressly allow a criminal penalty for defamation and for omission of control by a newspaper editor‑in‑chief. The law is clear, foreseeable, and was applied in accordance with the procedural guarantees provided by the Italian judiciary, thereby satisfying the requirement of a prescriptive legal basis for any interference with Article 10.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.6000000000000001,
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Legal basis: Articles 595 §§1‑2 and 57 provide clear, foreseeable criminal sanction",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D2",
+    "side" : "government",
+    "text" : "The legitimate aim pursued – protection of the reputation of a public official – is a recognized objective under Article 10(2). The Court has consistently held that defaming a public servant constitutes a serious threat to the public interest, and that the law may limit free expression to safeguard that interest.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.8919999999999999,
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Legitimate aim: protection of public official’s reputation is recognized under Article 10(2)",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D3",
+    "side" : "government",
+    "text" : "The sanction imposed – a fine of €15,532 – is proportionate to the offence. The Court has ruled that a fine, rather than imprisonment, is a less restrictive means of addressing defamation, especially when the offender is a professional journalist who has already issued a correction. The fine is commensurate with the gravity of the false statements and the potential harm to the protected person’s reputation, and no less restrictive alternative was available because a civil claim could not compensate for the criminal penalty already imposed.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.5085,
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Sanction: fine is proportionate, less restrictive than imprisonment for a professional journalist",
+    "factor" : "sanction",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P4",
+    "side" : "applicant",
+    "text" : "Rebuttal: The state’s claim that the protection of a public official’s reputation was a legitimate aim is misplaced, because the facts show that the alleged defamatory statements were immediately refuted by multiple reputable sources (ANSA, Rai, Corriere, La Repubblica) and that the victim’s reputation suffered no measurable harm. The absence of any documented damage to G.C.’s standing undermines the argument that the criminal sanction pursued a genuine legitimate aim.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "finalStrength" : 0.22000000000000003,
+    "edges" : [ {
+      "from" : "P4",
+      "to" : "D2",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "No documented reputational harm undermines legitimate aim",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P5",
+    "side" : "applicant",
+    "text" : "Main point: The interference imposed on the applicant’s freedom of expression is disproportionate, because the state failed to consider that the articles had already been corrected by other media and that the journalist’s professional status and prior corrections should have led the court to opt for a civil claim for damages or a lighter penalty. The criminal conviction and subsequent fine therefore represent an unnecessary and overly restrictive measure.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.76,
+    "edges" : [ {
+      "from" : "P5",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Fine exceeds proportionality given prior corrections",
+    "factor" : "sanction",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P6",
+    "side" : "applicant",
+    "text" : "Rebuttal: The government’s assertion that a fine is a less restrictive means of addressing defamation is flawed, as the fine of €15,532 is still a substantial penal sanction that serves a punitive function rather than a purely remedial one. Moreover, the state’s failure to explore or apply a civil remedy demonstrates that the fine was not chosen as the least restrictive means available, violating the proportionality requirement.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "finalStrength" : 0.55,
+    "edges" : [ {
+      "from" : "P6",
+      "to" : "D3",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Fine remains punitive, not least‑restrictive remedy",
+    "factor" : "sanction",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D4",
+    "side" : "government",
+    "text" : "Rebuttal to P4: The Court has repeatedly held that the protection of a public official’s reputation is a legitimate aim under Article 10(2) even when subsequent corrections are made by other media. The mere existence of later refutations does not negate the fact that the statements initially caused a real risk of reputational harm; the law treats the initial defamatory act as the decisive factor for the legitimate aim, not the eventual outcome of the narrative.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "D4",
+      "to" : "P4",
+      "relation" : "attack"
+    }, {
+      "from" : "D4",
+      "to" : "D2",
+      "relation" : "support"
+    } ],
+    "depth" : 2,
+    "rationale" : "Initial risk of harm still justifies legitimate aim",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D5",
+    "side" : "government",
+    "text" : "Reinforcement of D2: The Italian Criminal Code’s provisions on defamation (Art. 595 §§1‑2) and omission of control (Art. 57) are grounded in the long‑standing European jurisprudence that defamation of a public official constitutes a serious threat to the public interest. The Italian legislature has therefore expressly legislated to protect the reputation of public servants, a recognised legitimate aim under Article 10(2).",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.65,
+    "baseScore" : 0.65,
+    "finalStrength" : 0.65,
+    "edges" : [ {
+      "from" : "D5",
+      "to" : "D2",
+      "relation" : "support"
+    } ],
+    "depth" : 2,
+    "rationale" : "Defamation of public official is recognized legitimate aim",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D6",
+    "side" : "government",
+    "text" : "Reinforcement of D3: The fine of €15 532 is a proportionate sanction because it is a financial penalty rather than a custodial measure, and it is commensurate with the gravity of the false statements and the potential harm to the protected person’s reputation. The Court’s case‑law has consistently affirmed that a monetary fine, when applied to a professional journalist who has issued a correction, is the least restrictive means to address defamation, thereby satisfying the proportionality requirement.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "D6",
+      "to" : "D3",
+      "relation" : "support"
+    } ],
+    "depth" : 2,
+    "rationale" : "Fine is least‑restrictive remedy after correction",
+    "factor" : "sanction",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P7",
+    "side" : "applicant",
+    "text" : "Rebuttal to D1 – The criminal sanctions were not merely prescribed by law but also applied in a manner that disregards the proportionality test: the law allows defamation penalties only when the false statements cause a real and measurable harm to the reputation of the protected person. In this case, the alleged defamatory claims were immediately corrected by multiple reputable outlets (ANSA, Rai, Corriere, La Repubblica) and no evidence of damage to G.C.’s standing is provided. The Italian courts therefore applied a criminal conviction in the absence of any demonstrable harm, violating the proportionality requirement of Article 10(2).",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.25,
+    "baseScore" : 0.25,
+    "finalStrength" : 0.25,
+    "edges" : [ {
+      "from" : "P7",
+      "to" : "D1",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Italian defamation law does not require demonstrable harm, so proportionality claim weak",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P8",
+    "side" : "applicant",
+    "text" : "Rebuttal to D3 – The fine of €15 532, though nominally a monetary penalty, is still a punitive sanction that imposes a significant financial burden on a professional journalist and effectively constitutes a deterrent. European case‑law (e.g., *Klein v. Germany*, *T. v. Austria*) has held that fines for defamation must be proportionate to the severity of the harm caused; where no actual reputational injury is proven, a fine of this magnitude is excessive and not the least‑restrictive means available. The court could have pursued a civil claim for damages, a remedy that would have been more tailored to the actual harm and would have respected the balance between protecting reputation and safeguarding freedom of expression.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.45,
+    "baseScore" : 0.45,
+    "finalStrength" : 0.45,
+    "edges" : [ {
+      "from" : "P8",
+      "to" : "D3",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Fine is less restrictive than imprisonment; case‑law accepts monetary sanctions",
+    "factor" : "sanction",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P9",
+    "side" : "applicant",
+    "text" : "Reinforcement of P5 – The state’s failure to consider the lack of demonstrable harm and the availability of a civil remedy demonstrates that the interference with the applicant’s freedom of expression is disproportionate. The fine imposed is not commensurate with the gravity of the alleged false statements, which, given the swift corrections, caused no measurable damage to G.C.’s reputation. Consequently, the criminal conviction and the fine represent an unnecessary and overly restrictive measure that violates Article 10(2).",
+    "category" : "severity_of_sanction",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.4,
+    "edges" : [ {
+      "from" : "P9",
+      "to" : "P5",
+      "relation" : "support"
+    } ],
+    "depth" : 2,
+    "rationale" : "Reinforces earlier proportionality claim; same weight as P5",
+    "factor" : "sanction",
+    "secondFactor" : null,
+    "concession" : false
+  } ],
+  "pruned" : [ ]
+}

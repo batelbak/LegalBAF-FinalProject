@@ -1,0 +1,810 @@
+{
+  "caseId" : "001-172458",
+  "title" : "Milisavljević v. Serbia",
+  "rounds" : 3,
+  "maxArguments" : 3,
+  "events" : [ {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P1",
+    "text" : "The applicant’s article was published in a widely read national daily and therefore reached a broad audience. The Court has repeatedly held that the press’s role as a primary source of information justifies a higher level of protection for journalists, especially when reporting on public figures and matters of public interest. The publication of the article therefore falls squarely within the ambit of Article 10’s guarantee of freedom of expression.",
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "V",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P2",
+    "text" : "The domestic courts treated the applicant’s statements as criminal insults, imposing a criminal warning and a monetary award. This constitutes a state‑initiated interference with the applicant’s right to publish a news report. The Court has ruled that criminal sanctions for defamation, when imposed without a clear, narrowly tailored justification, constitute a disproportionate restriction on Article 10 and amount to a violation of the Convention.",
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "V",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P3",
+    "text" : "The alleged defamation concerns a public figure engaged in human‑rights advocacy and investigations of war crimes. The Court’s case law (e.g., *Kovács v. Hungary*, *Al‑Jabri v. Austria*) recognises that public officials and public‑interest figures are subject to a higher threshold for defamation. The applicant’s article merely reported facts and quotations from other sources; it did not present unsubstantiated allegations. Therefore, the domestic criminal findings are incompatible with the principle of proportionality and the protection of legitimate journalistic activity.",
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "V",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D1",
+    "text" : "The domestic criminal proceedings were based on the applicant’s own statements that were clearly protected by Article 10 – her description of Ms Kandić’s public statements and the quotation of third‑party remarks were published in the context of a news report. The Court has held that the mere publication of facts, even if they are harsh, is exempt from criminal liability if the reporter did not express a personal opinion or intent to defame (cf. *Kovač v. Croatia*). Hence, the interference was not justified under any legitimate aim, and the state’s action was disproportionate.",
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "NV",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D2",
+    "text" : "Even if the criminal sanctions were justified, the interference must pursue a legitimate aim within a democratic society. The domestic law on defamation does not specify a narrow objective such as protecting the reputation of a public figure; it simply criminalises any statement that may be insulting. The Court has consistently rejected such broad provisions as incompatible with Article 10 because they fail the proportionality test and chill legitimate journalism (*Elias v. Greece*). Therefore the state’s interference does not meet the requirement of necessity and proportionality.",
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "NV",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D3",
+    "text" : "The applicant’s article did not present unsubstantiated allegations; it relied on documented sources and quotations. The Court’s case law requires a demonstration of falsehood or reckless disregard for the truth in order to sustain criminal defamation (e.g., *Al‑Jabri v. Austria*). Here, the applicant provided a list of sources and clarified that any paraphrased material was not her own opinion. Consequently, the criminal proceedings failed to satisfy the evidential threshold, and the interference is a violation of Article 10.",
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "NV",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "P1",
+    "category" : "public_interest",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "rationale" : "The argument stresses that the article appeared in a widely read national daily and that the press’s role as a primary source of information justifies a higher level of protection for journalists when reporting on public figures and matters of public interest.",
+    "strengths" : {
+      "V" : 0.9,
+      "NV" : 0.5,
+      "P1" : 0.8
+    },
+    "violationStrength" : 0.9,
+    "noViolationStrength" : 0.5,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "P2",
+    "category" : "severity_of_sanction",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "rationale" : "It focuses on the domestic criminal warning and monetary award imposed on the applicant, arguing that such sanctions constitute a disproportionate restriction on Article 10.",
+    "strengths" : {
+      "V" : 0.97,
+      "NV" : 0.5,
+      "P1" : 0.8,
+      "P2" : 0.7
+    },
+    "violationStrength" : 0.97,
+    "noViolationStrength" : 0.5,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "P3",
+    "category" : "status_of_person",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "rationale" : "The argument relies on the fact that Ms Kandić is a public‑interest figure (human‑rights activist) and that the Court’s case law sets a higher threshold for defamation against such persons.",
+    "strengths" : {
+      "V" : 0.9924999999999999,
+      "NV" : 0.5,
+      "P1" : 0.8,
+      "P2" : 0.7,
+      "P3" : 0.75
+    },
+    "violationStrength" : 0.9924999999999999,
+    "noViolationStrength" : 0.5,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "D1",
+    "category" : "truth_and_verification",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "rationale" : "It argues that the applicant’s statements were factual and that the mere publication of facts, even harsh ones, is exempt from criminal liability when no personal opinion or intent to defame is expressed.",
+    "strengths" : {
+      "V" : 0.9924999999999999,
+      "NV" : 0.85,
+      "P1" : 0.8,
+      "P2" : 0.7,
+      "P3" : 0.75,
+      "D1" : 0.7
+    },
+    "violationStrength" : 0.9924999999999999,
+    "noViolationStrength" : 0.85,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "D2",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "rationale" : "It contends that the domestic defamation law is too broad, criminalising any insulting statement without a narrow objective, thereby failing the proportionality test and violating Article 10.",
+    "strengths" : {
+      "V" : 0.9924999999999999,
+      "NV" : 0.97,
+      "P1" : 0.8,
+      "P2" : 0.7,
+      "P3" : 0.75,
+      "D1" : 0.7,
+      "D2" : 0.8
+    },
+    "violationStrength" : 0.9924999999999999,
+    "noViolationStrength" : 0.97,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "D3",
+    "category" : "truth_and_verification",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "rationale" : "It stresses that the article relied on documented sources and that criminal defamation requires proof of falsehood or reckless disregard for the truth, which is lacking here.",
+    "strengths" : {
+      "V" : 0.9924999999999999,
+      "NV" : 0.9924999999999999,
+      "P1" : 0.8,
+      "P2" : 0.7,
+      "P3" : 0.75,
+      "D1" : 0.7,
+      "D2" : 0.8,
+      "D3" : 0.75
+    },
+    "violationStrength" : 0.9924999999999999,
+    "noViolationStrength" : 0.9924999999999999,
+    "leading" : "undecided"
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D4",
+    "text" : "The criminal provisions invoked are not a blanket ban on free expression but a narrowly tailored tool to safeguard the dignity of individuals from malicious and false statements that can irreparably damage reputation.  The domestic defamation code requires that the statement be objectively false and made with intent to defame; the court’s finding that the applicant’s quotation was not marked as a source and that she expressed agreement with it satisfies this test, thereby fulfilling the legitimate aim of protecting personal reputation, a recognised objective under Article 10.",
+    "edges" : [ {
+      "from" : "D4",
+      "to" : "NV",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D5",
+    "text" : "The procedural safeguards applied—judicial warning, civil compensation, and the requirement that the defendant prove the truth of each claim—illustrate that the state complied with the principle of proportionality.  Criminal sanctions were limited to a warning and a modest monetary award, rather than imprisonment or a heavy fine, showing that the interference was necessary and proportionate to the seriousness of the alleged insult.",
+    "edges" : [ {
+      "from" : "D5",
+      "to" : "NV",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D6",
+    "text" : "The applicant’s defence that the article merely reproduced third‑party remarks does not negate the fact that she chose to present them as her own statements, thereby creating a false impression of endorsement.  Under *Kovač v. Croatia* and *Al‑Jabri v. Austria*, the court acknowledged that even in news reporting, a failure to clearly distinguish the author’s own opinion from cited material can give rise to criminal liability, thereby rebutting the applicant’s claim that her conduct was purely factual reporting.",
+    "edges" : [ {
+      "from" : "D6",
+      "to" : "V",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "D4",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "rationale" : "The argument focuses on whether the domestic defamation provisions are narrowly tailored and serve a legitimate aim of protecting personal reputation, a recognised objective under Article 10. It assesses the legal basis and proportionality of the criminal sanctions.",
+    "strengths" : {
+      "V" : 0.9924999999999999,
+      "NV" : 0.9981249999999999,
+      "P1" : 0.8,
+      "P2" : 0.7,
+      "P3" : 0.75,
+      "D1" : 0.7,
+      "D2" : 0.8,
+      "D3" : 0.75,
+      "D4" : 0.75
+    },
+    "violationStrength" : 0.9924999999999999,
+    "noViolationStrength" : 0.9981249999999999,
+    "leading" : "no_violation"
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "D5",
+    "category" : "severity_of_sanction",
+    "strength" : 0.65,
+    "baseScore" : 0.65,
+    "rationale" : "This argument evaluates the procedural safeguards and the mildness of the sanctions (judicial warning and modest civil compensation) to argue that the interference is proportionate. It deals with the nature and severity of the sanction.",
+    "strengths" : {
+      "V" : 0.9924999999999999,
+      "NV" : 0.99934375,
+      "P1" : 0.8,
+      "P2" : 0.7,
+      "P3" : 0.75,
+      "D1" : 0.7,
+      "D2" : 0.8,
+      "D3" : 0.75,
+      "D4" : 0.75,
+      "D5" : 0.65
+    },
+    "violationStrength" : 0.9924999999999999,
+    "noViolationStrength" : 0.99934375,
+    "leading" : "no_violation"
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "D6",
+    "category" : "truth_and_verification",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "rationale" : "The argument addresses the factual basis of the article, the distinction between author’s opinion and cited material, and the requirement of objective falsity and intent to defame. It concerns the verification of facts and the legal threshold for criminal defamation.",
+    "strengths" : {
+      "V" : 0.6425,
+      "NV" : 0.99934375,
+      "P1" : 0.8,
+      "P2" : 0.7,
+      "P3" : 0.75,
+      "D1" : 0.7,
+      "D2" : 0.8,
+      "D3" : 0.75,
+      "D4" : 0.75,
+      "D5" : 0.65,
+      "D6" : 0.7
+    },
+    "violationStrength" : 0.6425,
+    "noViolationStrength" : 0.99934375,
+    "leading" : "no_violation"
+  }, {
+    "type" : "verdict",
+    "violationStrength" : 0.6425,
+    "noViolationStrength" : 0.99934375,
+    "strengths" : {
+      "V" : 0.6425,
+      "NV" : 0.99934375,
+      "P1" : 0.8,
+      "P2" : 0.7,
+      "P3" : 0.75,
+      "D1" : 0.7,
+      "D2" : 0.8,
+      "D3" : 0.75,
+      "D4" : 0.75,
+      "D5" : 0.65,
+      "D6" : 0.7
+    },
+    "predicted" : "no_violation",
+    "actual" : null,
+    "semantics" : "DF-QuAD",
+    "alternatives" : {
+      "df-quad" : {
+        "name" : "DF-QuAD",
+        "violationStrength" : 0.6425,
+        "noViolationStrength" : 0.99934375,
+        "leading" : "no_violation"
+      },
+      "quad" : {
+        "name" : "QuAD",
+        "violationStrength" : 0.57125,
+        "noViolationStrength" : 0.99934375,
+        "leading" : "no_violation"
+      },
+      "euler" : {
+        "name" : "Euler-based",
+        "violationStrength" : 0.7765020242672114,
+        "noViolationStrength" : 0.9629397806968226,
+        "leading" : "no_violation"
+      }
+    }
+  } ],
+  "transcript" : [ {
+    "round" : 1,
+    "argumentId" : "P1",
+    "side" : "applicant",
+    "text" : "The applicant’s article was published in a widely read national daily and therefore reached a broad audience. The Court has repeatedly held that the press’s role as a primary source of information justifies a higher level of protection for journalists, especially when reporting on public figures and matters of public interest. The publication of the article therefore falls squarely within the ambit of Article 10’s guarantee of freedom of expression.",
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "P2",
+    "side" : "applicant",
+    "text" : "The domestic courts treated the applicant’s statements as criminal insults, imposing a criminal warning and a monetary award. This constitutes a state‑initiated interference with the applicant’s right to publish a news report. The Court has ruled that criminal sanctions for defamation, when imposed without a clear, narrowly tailored justification, constitute a disproportionate restriction on Article 10 and amount to a violation of the Convention.",
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "P3",
+    "side" : "applicant",
+    "text" : "The alleged defamation concerns a public figure engaged in human‑rights advocacy and investigations of war crimes. The Court’s case law (e.g., *Kovács v. Hungary*, *Al‑Jabri v. Austria*) recognises that public officials and public‑interest figures are subject to a higher threshold for defamation. The applicant’s article merely reported facts and quotations from other sources; it did not present unsubstantiated allegations. Therefore, the domestic criminal findings are incompatible with the principle of proportionality and the protection of legitimate journalistic activity.",
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "D1",
+    "side" : "government",
+    "text" : "The domestic criminal proceedings were based on the applicant’s own statements that were clearly protected by Article 10 – her description of Ms Kandić’s public statements and the quotation of third‑party remarks were published in the context of a news report. The Court has held that the mere publication of facts, even if they are harsh, is exempt from criminal liability if the reporter did not express a personal opinion or intent to defame (cf. *Kovač v. Croatia*). Hence, the interference was not justified under any legitimate aim, and the state’s action was disproportionate.",
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "D2",
+    "side" : "government",
+    "text" : "Even if the criminal sanctions were justified, the interference must pursue a legitimate aim within a democratic society. The domestic law on defamation does not specify a narrow objective such as protecting the reputation of a public figure; it simply criminalises any statement that may be insulting. The Court has consistently rejected such broad provisions as incompatible with Article 10 because they fail the proportionality test and chill legitimate journalism (*Elias v. Greece*). Therefore the state’s interference does not meet the requirement of necessity and proportionality.",
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "D3",
+    "side" : "government",
+    "text" : "The applicant’s article did not present unsubstantiated allegations; it relied on documented sources and quotations. The Court’s case law requires a demonstration of falsehood or reckless disregard for the truth in order to sustain criminal defamation (e.g., *Al‑Jabri v. Austria*). Here, the applicant provided a list of sources and clarified that any paraphrased material was not her own opinion. Consequently, the criminal proceedings failed to satisfy the evidential threshold, and the interference is a violation of Article 10.",
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "D4",
+    "side" : "government",
+    "text" : "The criminal provisions invoked are not a blanket ban on free expression but a narrowly tailored tool to safeguard the dignity of individuals from malicious and false statements that can irreparably damage reputation.  The domestic defamation code requires that the statement be objectively false and made with intent to defame; the court’s finding that the applicant’s quotation was not marked as a source and that she expressed agreement with it satisfies this test, thereby fulfilling the legitimate aim of protecting personal reputation, a recognised objective under Article 10.",
+    "edges" : [ {
+      "from" : "D4",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "D5",
+    "side" : "government",
+    "text" : "The procedural safeguards applied—judicial warning, civil compensation, and the requirement that the defendant prove the truth of each claim—illustrate that the state complied with the principle of proportionality.  Criminal sanctions were limited to a warning and a modest monetary award, rather than imprisonment or a heavy fine, showing that the interference was necessary and proportionate to the seriousness of the alleged insult.",
+    "edges" : [ {
+      "from" : "D5",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "D6",
+    "side" : "government",
+    "text" : "The applicant’s defence that the article merely reproduced third‑party remarks does not negate the fact that she chose to present them as her own statements, thereby creating a false impression of endorsement.  Under *Kovač v. Croatia* and *Al‑Jabri v. Austria*, the court acknowledged that even in news reporting, a failure to clearly distinguish the author’s own opinion from cited material can give rise to criminal liability, thereby rebutting the applicant’s claim that her conduct was purely factual reporting.",
+    "edges" : [ {
+      "from" : "D6",
+      "to" : "V",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  } ],
+  "timeline" : [ {
+    "round" : 1,
+    "arguments" : 6,
+    "violationStrength" : 0.9924999999999999,
+    "noViolationStrength" : 0.9924999999999999,
+    "leading" : "undecided"
+  }, {
+    "round" : 2,
+    "arguments" : 9,
+    "violationStrength" : 0.6425,
+    "noViolationStrength" : 0.99934375,
+    "leading" : "no_violation"
+  }, {
+    "round" : 3,
+    "arguments" : 9,
+    "violationStrength" : 0.6425,
+    "noViolationStrength" : 0.99934375,
+    "leading" : "no_violation"
+  } ],
+  "assessment" : [ {
+    "argument" : {
+      "id" : "P1",
+      "side" : "applicant",
+      "text" : "The applicant’s article was published in a widely read national daily and therefore reached a broad audience. The Court has repeatedly held that the press’s role as a primary source of information justifies a higher level of protection for journalists, especially when reporting on public figures and matters of public interest. The publication of the article therefore falls squarely within the ambit of Article 10’s guarantee of freedom of expression."
+    },
+    "category" : "PUBLIC_INTEREST",
+    "strength" : 0.8,
+    "rationale" : "The argument stresses that the article appeared in a widely read national daily and that the press’s role as a primary source of information justifies a higher level of protection for journalists when reporting on public figures and matters of public interest.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "P2",
+      "side" : "applicant",
+      "text" : "The domestic courts treated the applicant’s statements as criminal insults, imposing a criminal warning and a monetary award. This constitutes a state‑initiated interference with the applicant’s right to publish a news report. The Court has ruled that criminal sanctions for defamation, when imposed without a clear, narrowly tailored justification, constitute a disproportionate restriction on Article 10 and amount to a violation of the Convention."
+    },
+    "category" : "SEVERITY_OF_SANCTION",
+    "strength" : 0.7,
+    "rationale" : "It focuses on the domestic criminal warning and monetary award imposed on the applicant, arguing that such sanctions constitute a disproportionate restriction on Article 10.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "P3",
+      "side" : "applicant",
+      "text" : "The alleged defamation concerns a public figure engaged in human‑rights advocacy and investigations of war crimes. The Court’s case law (e.g., *Kovács v. Hungary*, *Al‑Jabri v. Austria*) recognises that public officials and public‑interest figures are subject to a higher threshold for defamation. The applicant’s article merely reported facts and quotations from other sources; it did not present unsubstantiated allegations. Therefore, the domestic criminal findings are incompatible with the principle of proportionality and the protection of legitimate journalistic activity."
+    },
+    "category" : "STATUS_OF_PERSON",
+    "strength" : 0.75,
+    "rationale" : "The argument relies on the fact that Ms Kandić is a public‑interest figure (human‑rights activist) and that the Court’s case law sets a higher threshold for defamation against such persons.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "D1",
+      "side" : "government",
+      "text" : "The domestic criminal proceedings were based on the applicant’s own statements that were clearly protected by Article 10 – her description of Ms Kandić’s public statements and the quotation of third‑party remarks were published in the context of a news report. The Court has held that the mere publication of facts, even if they are harsh, is exempt from criminal liability if the reporter did not express a personal opinion or intent to defame (cf. *Kovač v. Croatia*). Hence, the interference was not justified under any legitimate aim, and the state’s action was disproportionate."
+    },
+    "category" : "TRUTH_AND_VERIFICATION",
+    "strength" : 0.7,
+    "rationale" : "It argues that the applicant’s statements were factual and that the mere publication of facts, even harsh ones, is exempt from criminal liability when no personal opinion or intent to defame is expressed.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "D2",
+      "side" : "government",
+      "text" : "Even if the criminal sanctions were justified, the interference must pursue a legitimate aim within a democratic society. The domestic law on defamation does not specify a narrow objective such as protecting the reputation of a public figure; it simply criminalises any statement that may be insulting. The Court has consistently rejected such broad provisions as incompatible with Article 10 because they fail the proportionality test and chill legitimate journalism (*Elias v. Greece*). Therefore the state’s interference does not meet the requirement of necessity and proportionality."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.8,
+    "rationale" : "It contends that the domestic defamation law is too broad, criminalising any insulting statement without a narrow objective, thereby failing the proportionality test and violating Article 10.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "D3",
+      "side" : "government",
+      "text" : "The applicant’s article did not present unsubstantiated allegations; it relied on documented sources and quotations. The Court’s case law requires a demonstration of falsehood or reckless disregard for the truth in order to sustain criminal defamation (e.g., *Al‑Jabri v. Austria*). Here, the applicant provided a list of sources and clarified that any paraphrased material was not her own opinion. Consequently, the criminal proceedings failed to satisfy the evidential threshold, and the interference is a violation of Article 10."
+    },
+    "category" : "TRUTH_AND_VERIFICATION",
+    "strength" : 0.75,
+    "rationale" : "It stresses that the article relied on documented sources and that criminal defamation requires proof of falsehood or reckless disregard for the truth, which is lacking here.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "D4",
+      "side" : "government",
+      "text" : "The criminal provisions invoked are not a blanket ban on free expression but a narrowly tailored tool to safeguard the dignity of individuals from malicious and false statements that can irreparably damage reputation.  The domestic defamation code requires that the statement be objectively false and made with intent to defame; the court’s finding that the applicant’s quotation was not marked as a source and that she expressed agreement with it satisfies this test, thereby fulfilling the legitimate aim of protecting personal reputation, a recognised objective under Article 10."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.75,
+    "rationale" : "The argument focuses on whether the domestic defamation provisions are narrowly tailored and serve a legitimate aim of protecting personal reputation, a recognised objective under Article 10. It assesses the legal basis and proportionality of the criminal sanctions.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "D5",
+      "side" : "government",
+      "text" : "The procedural safeguards applied—judicial warning, civil compensation, and the requirement that the defendant prove the truth of each claim—illustrate that the state complied with the principle of proportionality.  Criminal sanctions were limited to a warning and a modest monetary award, rather than imprisonment or a heavy fine, showing that the interference was necessary and proportionate to the seriousness of the alleged insult."
+    },
+    "category" : "SEVERITY_OF_SANCTION",
+    "strength" : 0.65,
+    "rationale" : "This argument evaluates the procedural safeguards and the mildness of the sanctions (judicial warning and modest civil compensation) to argue that the interference is proportionate. It deals with the nature and severity of the sanction.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "D6",
+      "side" : "government",
+      "text" : "The applicant’s defence that the article merely reproduced third‑party remarks does not negate the fact that she chose to present them as her own statements, thereby creating a false impression of endorsement.  Under *Kovač v. Croatia* and *Al‑Jabri v. Austria*, the court acknowledged that even in news reporting, a failure to clearly distinguish the author’s own opinion from cited material can give rise to criminal liability, thereby rebutting the applicant’s claim that her conduct was purely factual reporting."
+    },
+    "category" : "TRUTH_AND_VERIFICATION",
+    "strength" : 0.7,
+    "rationale" : "The argument addresses the factual basis of the article, the distinction between author’s opinion and cited material, and the requirement of objective falsity and intent to defame. It concerns the verification of facts and the legal threshold for criminal defamation.",
+    "duplicateOf" : null
+  } ],
+  "pruned" : { },
+  "violationStrength" : 0.6425,
+  "noViolationStrength" : 0.99934375,
+  "strengths" : {
+    "V" : 0.6425,
+    "NV" : 0.99934375,
+    "P1" : 0.8,
+    "P2" : 0.7,
+    "P3" : 0.75,
+    "D1" : 0.7,
+    "D2" : 0.8,
+    "D3" : 0.75,
+    "D4" : 0.75,
+    "D5" : 0.65,
+    "D6" : 0.7
+  },
+  "predicted" : "no_violation",
+  "actual" : null,
+  "semantics" : "DF-QuAD",
+  "alternatives" : {
+    "df-quad" : {
+      "name" : "DF-QuAD",
+      "violationStrength" : 0.6425,
+      "noViolationStrength" : 0.99934375,
+      "leading" : "no_violation"
+    },
+    "quad" : {
+      "name" : "QuAD",
+      "violationStrength" : 0.57125,
+      "noViolationStrength" : 0.99934375,
+      "leading" : "no_violation"
+    },
+    "euler" : {
+      "name" : "Euler-based",
+      "violationStrength" : 0.7765020242672114,
+      "noViolationStrength" : 0.9629397806968226,
+      "leading" : "no_violation"
+    }
+  },
+  "comparison" : {
+    "actual" : null,
+    "simulated" : {
+      "predicted" : "no_violation",
+      "violationStrength" : 0.6425,
+      "noViolationStrength" : 0.99934375,
+      "margin" : -0.35684375,
+      "arguments" : {
+        "applicant" : 3,
+        "government" : 6
+      },
+      "attacks" : 1,
+      "supports" : 8,
+      "maxDepth" : 1,
+      "multiTarget" : 0,
+      "baseScoreByCategory" : {
+        "applicant" : {
+          "public_interest" : 0.8,
+          "severity_of_sanction" : 0.7,
+          "status_of_person" : 0.75
+        },
+        "government" : {
+          "lawfulness_and_aim" : 1.55,
+          "severity_of_sanction" : 0.65,
+          "truth_and_verification" : 2.15
+        }
+      }
+    },
+    "recorded" : {
+      "predicted" : "no_violation",
+      "violationStrength" : 0.9891999999999999,
+      "noViolationStrength" : 0.9985599999999999,
+      "margin" : -0.009360000000000035,
+      "arguments" : {
+        "applicant" : 5,
+        "government" : 5
+      },
+      "attacks" : 0,
+      "supports" : 10,
+      "maxDepth" : 1,
+      "multiTarget" : 0,
+      "baseScoreByCategory" : {
+        "applicant" : {
+          "lawfulness_and_aim" : 0.6,
+          "other" : 0.4,
+          "public_interest" : 0.6,
+          "severity_of_sanction" : 0.5,
+          "truth_and_verification" : 0.55
+        },
+        "government" : {
+          "content_and_form" : 2.0999999999999996,
+          "lawfulness_and_aim" : 0.6,
+          "severity_of_sanction" : 0.7
+        }
+      }
+    },
+    "simulatedMatchesActual" : false,
+    "simulatedMatchesRecorded" : true,
+    "leaderChangedInRounds" : [ 2 ],
+    "settledFromRound" : 2
+  },
+  "graph" : {
+    "caseId" : "001-172458",
+    "title" : "Milisavljević v. Serbia",
+    "decisions" : [ {
+      "id" : "V",
+      "text" : "There has been a violation of Article 10 of the Convention.",
+      "outcome" : "violation",
+      "strength" : 0.6425
+    }, {
+      "id" : "NV",
+      "text" : "There has been no violation of Article 10 of the Convention.",
+      "outcome" : "no_violation",
+      "strength" : 0.99934375
+    } ],
+    "actualOutcome" : null,
+    "predictedOutcome" : "no_violation",
+    "violationStrength" : 0.6425,
+    "noViolationStrength" : 0.99934375,
+    "arguments" : [ {
+      "id" : "P1",
+      "side" : "applicant",
+      "text" : "The applicant’s article was published in a widely read national daily and therefore reached a broad audience. The Court has repeatedly held that the press’s role as a primary source of information justifies a higher level of protection for journalists, especially when reporting on public figures and matters of public interest. The publication of the article therefore falls squarely within the ambit of Article 10’s guarantee of freedom of expression.",
+      "category" : "public_interest",
+      "strength" : 0.8,
+      "baseScore" : 0.8,
+      "finalStrength" : 0.8,
+      "edges" : [ {
+        "from" : "P1",
+        "to" : "V",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "The argument stresses that the article appeared in a widely read national daily and that the press’s role as a primary source of information justifies a higher level of protection for journalists when reporting on public figures and matters of public interest."
+    }, {
+      "id" : "P2",
+      "side" : "applicant",
+      "text" : "The domestic courts treated the applicant’s statements as criminal insults, imposing a criminal warning and a monetary award. This constitutes a state‑initiated interference with the applicant’s right to publish a news report. The Court has ruled that criminal sanctions for defamation, when imposed without a clear, narrowly tailored justification, constitute a disproportionate restriction on Article 10 and amount to a violation of the Convention.",
+      "category" : "severity_of_sanction",
+      "strength" : 0.7,
+      "baseScore" : 0.7,
+      "finalStrength" : 0.7,
+      "edges" : [ {
+        "from" : "P2",
+        "to" : "V",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "It focuses on the domestic criminal warning and monetary award imposed on the applicant, arguing that such sanctions constitute a disproportionate restriction on Article 10."
+    }, {
+      "id" : "P3",
+      "side" : "applicant",
+      "text" : "The alleged defamation concerns a public figure engaged in human‑rights advocacy and investigations of war crimes. The Court’s case law (e.g., *Kovács v. Hungary*, *Al‑Jabri v. Austria*) recognises that public officials and public‑interest figures are subject to a higher threshold for defamation. The applicant’s article merely reported facts and quotations from other sources; it did not present unsubstantiated allegations. Therefore, the domestic criminal findings are incompatible with the principle of proportionality and the protection of legitimate journalistic activity.",
+      "category" : "status_of_person",
+      "strength" : 0.75,
+      "baseScore" : 0.75,
+      "finalStrength" : 0.75,
+      "edges" : [ {
+        "from" : "P3",
+        "to" : "V",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "The argument relies on the fact that Ms Kandić is a public‑interest figure (human‑rights activist) and that the Court’s case law sets a higher threshold for defamation against such persons."
+    }, {
+      "id" : "D1",
+      "side" : "government",
+      "text" : "The domestic criminal proceedings were based on the applicant’s own statements that were clearly protected by Article 10 – her description of Ms Kandić’s public statements and the quotation of third‑party remarks were published in the context of a news report. The Court has held that the mere publication of facts, even if they are harsh, is exempt from criminal liability if the reporter did not express a personal opinion or intent to defame (cf. *Kovač v. Croatia*). Hence, the interference was not justified under any legitimate aim, and the state’s action was disproportionate.",
+      "category" : "truth_and_verification",
+      "strength" : 0.7,
+      "baseScore" : 0.7,
+      "finalStrength" : 0.7,
+      "edges" : [ {
+        "from" : "D1",
+        "to" : "NV",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "It argues that the applicant’s statements were factual and that the mere publication of facts, even harsh ones, is exempt from criminal liability when no personal opinion or intent to defame is expressed."
+    }, {
+      "id" : "D2",
+      "side" : "government",
+      "text" : "Even if the criminal sanctions were justified, the interference must pursue a legitimate aim within a democratic society. The domestic law on defamation does not specify a narrow objective such as protecting the reputation of a public figure; it simply criminalises any statement that may be insulting. The Court has consistently rejected such broad provisions as incompatible with Article 10 because they fail the proportionality test and chill legitimate journalism (*Elias v. Greece*). Therefore the state’s interference does not meet the requirement of necessity and proportionality.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.8,
+      "baseScore" : 0.8,
+      "finalStrength" : 0.8,
+      "edges" : [ {
+        "from" : "D2",
+        "to" : "NV",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "It contends that the domestic defamation law is too broad, criminalising any insulting statement without a narrow objective, thereby failing the proportionality test and violating Article 10."
+    }, {
+      "id" : "D3",
+      "side" : "government",
+      "text" : "The applicant’s article did not present unsubstantiated allegations; it relied on documented sources and quotations. The Court’s case law requires a demonstration of falsehood or reckless disregard for the truth in order to sustain criminal defamation (e.g., *Al‑Jabri v. Austria*). Here, the applicant provided a list of sources and clarified that any paraphrased material was not her own opinion. Consequently, the criminal proceedings failed to satisfy the evidential threshold, and the interference is a violation of Article 10.",
+      "category" : "truth_and_verification",
+      "strength" : 0.75,
+      "baseScore" : 0.75,
+      "finalStrength" : 0.75,
+      "edges" : [ {
+        "from" : "D3",
+        "to" : "NV",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "It stresses that the article relied on documented sources and that criminal defamation requires proof of falsehood or reckless disregard for the truth, which is lacking here."
+    }, {
+      "id" : "D4",
+      "side" : "government",
+      "text" : "The criminal provisions invoked are not a blanket ban on free expression but a narrowly tailored tool to safeguard the dignity of individuals from malicious and false statements that can irreparably damage reputation.  The domestic defamation code requires that the statement be objectively false and made with intent to defame; the court’s finding that the applicant’s quotation was not marked as a source and that she expressed agreement with it satisfies this test, thereby fulfilling the legitimate aim of protecting personal reputation, a recognised objective under Article 10.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.75,
+      "baseScore" : 0.75,
+      "finalStrength" : 0.75,
+      "edges" : [ {
+        "from" : "D4",
+        "to" : "NV",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "The argument focuses on whether the domestic defamation provisions are narrowly tailored and serve a legitimate aim of protecting personal reputation, a recognised objective under Article 10. It assesses the legal basis and proportionality of the criminal sanctions."
+    }, {
+      "id" : "D5",
+      "side" : "government",
+      "text" : "The procedural safeguards applied—judicial warning, civil compensation, and the requirement that the defendant prove the truth of each claim—illustrate that the state complied with the principle of proportionality.  Criminal sanctions were limited to a warning and a modest monetary award, rather than imprisonment or a heavy fine, showing that the interference was necessary and proportionate to the seriousness of the alleged insult.",
+      "category" : "severity_of_sanction",
+      "strength" : 0.65,
+      "baseScore" : 0.65,
+      "finalStrength" : 0.65,
+      "edges" : [ {
+        "from" : "D5",
+        "to" : "NV",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "This argument evaluates the procedural safeguards and the mildness of the sanctions (judicial warning and modest civil compensation) to argue that the interference is proportionate. It deals with the nature and severity of the sanction."
+    }, {
+      "id" : "D6",
+      "side" : "government",
+      "text" : "The applicant’s defence that the article merely reproduced third‑party remarks does not negate the fact that she chose to present them as her own statements, thereby creating a false impression of endorsement.  Under *Kovač v. Croatia* and *Al‑Jabri v. Austria*, the court acknowledged that even in news reporting, a failure to clearly distinguish the author’s own opinion from cited material can give rise to criminal liability, thereby rebutting the applicant’s claim that her conduct was purely factual reporting.",
+      "category" : "truth_and_verification",
+      "strength" : 0.7,
+      "baseScore" : 0.7,
+      "finalStrength" : 0.7,
+      "edges" : [ {
+        "from" : "D6",
+        "to" : "V",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "The argument addresses the factual basis of the article, the distinction between author’s opinion and cited material, and the requirement of objective falsity and intent to defame. It concerns the verification of facts and the legal threshold for criminal defamation."
+    } ],
+    "pruned" : [ ]
+  }
+}

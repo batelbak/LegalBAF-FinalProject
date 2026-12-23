@@ -1,0 +1,1170 @@
+{
+  "caseId" : "001-98062",
+  "title" : "Ruokanen and Others v. Finland",
+  "rounds" : 3,
+  "maxArguments" : 3,
+  "events" : [ {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P1",
+    "text" : "The article reported a serious allegation of a criminal offense that was based on a corroborated statement from the victim, supported by two witnesses and several other persons, which provided a sufficient factual basis for the publication despite the lack of a prior police investigation.",
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "V",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P2",
+    "text" : "The domestic courts failed to adequately balance the competing rights by imposing criminal sanctions and high civil damages, thereby disproportionately restricting the applicants' freedom of expression without sufficient justification under Article 10 § 2.",
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "V",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P3",
+    "text" : "The article did not identify specific individuals as perpetrators, thus preserving the presumption of innocence and avoiding 'trial by the media' in violation of the standard applied in cases like 'Wirtschafts-Trend' Zeitschriften-Verlagsgesellschaft mbH v. Austria.",
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "V",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D1",
+    "text" : "The domestic courts correctly identified that the article attributed serious criminal liability to the entire baseball team, thereby violating the presumption of innocence and the players' honour, which constitutes a legitimate aim for the interference with freedom of expression.",
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "V",
+      "relation" : "attack"
+    }, {
+      "from" : "D1",
+      "to" : "NV",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D2",
+    "text" : "The applicants failed to meet the heightened duty of verification required for serious criminal allegations because they did not attempt to contact the alleged perpetrators or their team for comment before publication, contrary to ordinary journalistic obligations.",
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "P1",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D3",
+    "text" : "The publication of an unverified allegation of rape against a specific group of individuals without prior judicial or official confirmation renders the claim of a sufficient factual basis untenable, as the domestic courts found that the statement alone was not reliable enough to justify such a serious accusation.",
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "P3",
+      "relation" : "attack"
+    }, {
+      "from" : "D3",
+      "to" : "P1",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "P1",
+    "category" : "truth_and_verification",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "rationale" : "Corroboration by witnesses supports the factual basis, but the lack of official verification weakens it for such a serious crime.",
+    "strengths" : {
+      "V" : 0.8,
+      "NV" : 0.5,
+      "P1" : 0.6
+    },
+    "violationStrength" : 0.8,
+    "noViolationStrength" : 0.5,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "P2",
+    "category" : "other",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "rationale" : "General claim of disproportionality without specific legal analysis of the sanction's necessity or the balancing test.",
+    "strengths" : {
+      "V" : 0.88,
+      "NV" : 0.5,
+      "P1" : 0.6,
+      "P2" : 0.4
+    },
+    "violationStrength" : 0.88,
+    "noViolationStrength" : 0.5,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "P3",
+    "category" : "truth_and_verification",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "rationale" : "The article explicitly stated 'several players' participated, which is a specific accusation against a defined group, not a vague one.",
+    "strengths" : {
+      "V" : 0.916,
+      "NV" : 0.5,
+      "P1" : 0.6,
+      "P2" : 0.4,
+      "P3" : 0.3
+    },
+    "violationStrength" : 0.916,
+    "noViolationStrength" : 0.5,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "D1",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "rationale" : "Protecting reputation and presumption of innocence is a core legitimate aim under Article 10 § 2, strongly supported by the facts.",
+    "strengths" : {
+      "V" : 0.49100000000000005,
+      "NV" : 0.925,
+      "P1" : 0.6,
+      "P2" : 0.4,
+      "P3" : 0.3,
+      "D1" : 0.85
+    },
+    "violationStrength" : 0.49100000000000005,
+    "noViolationStrength" : 0.925,
+    "leading" : "no_violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "D2",
+    "category" : "truth_and_verification",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "rationale" : "Failure to contact the accused for comment is a significant breach of responsible journalism standards for serious allegations.",
+    "strengths" : {
+      "V" : 0.39020000000000005,
+      "NV" : 0.925,
+      "P1" : 0.12,
+      "P2" : 0.4,
+      "P3" : 0.3,
+      "D1" : 0.85,
+      "D2" : 0.8
+    },
+    "violationStrength" : 0.39020000000000005,
+    "noViolationStrength" : 0.925,
+    "leading" : "no_violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "D3",
+    "category" : "other",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "rationale" : "The domestic courts' finding that the factual basis was insufficient for such a grave accusation is a relevant and sufficient reason.",
+    "strengths" : {
+      "V" : 0.305825,
+      "NV" : 0.925,
+      "P1" : 0.030000000000000027,
+      "P2" : 0.4,
+      "P3" : 0.07500000000000001,
+      "D1" : 0.85,
+      "D2" : 0.8,
+      "D3" : 0.75
+    },
+    "violationStrength" : 0.305825,
+    "noViolationStrength" : 0.925,
+    "leading" : "no_violation"
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P4",
+    "text" : "The article served a vital function of public interest in a democratic society by revealing a serious criminal allegation that had been concealed from the police and the public, thereby acting as a watchdog against the misuse of power and social responsibility by local institutions and the sports team.",
+    "edges" : [ {
+      "from" : "P4",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "P4",
+      "to" : "NV",
+      "relation" : "attack"
+    }, {
+      "from" : "P4",
+      "to" : "D3",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P5",
+    "text" : "The domestic courts' reliance on the lack of prior police action to deem the factual basis insufficient is flawed, as the article explicitly stated that the victim did not wish to report the incident, and the police only initiated an investigation after the publication, meaning the press acted as the catalyst for official scrutiny rather than bypassing it.",
+    "edges" : [ {
+      "from" : "P5",
+      "to" : "D3",
+      "relation" : "attack"
+    }, {
+      "from" : "P5",
+      "to" : "D1",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P6",
+    "text" : "The imposition of criminal penalties (day-fines) and substantial civil damages (EUR 89,000) for a non-defamatory report on a matter of public interest constitutes a disproportionate interference that chills the press's freedom to report on serious social issues, violating the principle of proportionality under Article 10 § 2.",
+    "edges" : [ {
+      "from" : "P6",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "P6",
+      "to" : "P2",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "link",
+    "round" : 2,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D1",
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "P3",
+      "relation" : "attack"
+    } ],
+    "strengths" : {
+      "V" : 0.28727375,
+      "NV" : 0.925,
+      "P1" : 0.030000000000000027,
+      "P2" : 0.4,
+      "P3" : 0.011249999999999982,
+      "D1" : 0.85,
+      "D2" : 0.8,
+      "D3" : 0.75
+    },
+    "violationStrength" : 0.28727375,
+    "noViolationStrength" : 0.925,
+    "leading" : "no_violation"
+  }, {
+    "type" : "link",
+    "round" : 2,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D2",
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "P2",
+      "relation" : "attack"
+    }, {
+      "from" : "D2",
+      "to" : "P6",
+      "relation" : "attack"
+    } ],
+    "strengths" : {
+      "V" : 0.13381975000000002,
+      "NV" : 0.925,
+      "P1" : 0.030000000000000027,
+      "P2" : 0.07999999999999996,
+      "P3" : 0.011249999999999982,
+      "D1" : 0.85,
+      "D2" : 0.8,
+      "D3" : 0.75
+    },
+    "violationStrength" : 0.13381975000000002,
+    "noViolationStrength" : 0.925,
+    "leading" : "no_violation"
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "P4",
+    "category" : "public_interest",
+    "strength" : 0.2,
+    "baseScore" : 0.2,
+    "rationale" : "The claim of concealment is factually unsupported; the article stated the victim did not wish to report to police.",
+    "strengths" : {
+      "V" : 0.23097004799999998,
+      "NV" : 0.825,
+      "P1" : 0.04800000000000004,
+      "P2" : 0.07999999999999996,
+      "P3" : 0.018000000000000016,
+      "D1" : 0.85,
+      "D2" : 0.8,
+      "D3" : 0.6,
+      "P4" : 0.2
+    },
+    "violationStrength" : 0.23097004799999998,
+    "noViolationStrength" : 0.825,
+    "leading" : "no_violation"
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "P5",
+    "category" : "other",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "rationale" : "The argument mischaracterizes the domestic courts' reasoning, which focused on the lack of verification by the press, not police inaction.",
+    "strengths" : {
+      "V" : 0.38424082598400006,
+      "NV" : 0.6975,
+      "P1" : 0.0696000000000001,
+      "P2" : 0.07999999999999996,
+      "P3" : 0.07047000000000003,
+      "D1" : 0.595,
+      "D2" : 0.8,
+      "D3" : 0.42,
+      "P4" : 0.2,
+      "P5" : 0.3
+    },
+    "violationStrength" : 0.38424082598400006,
+    "noViolationStrength" : 0.6975,
+    "leading" : "no_violation"
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "P6",
+    "category" : "severity_of_sanction",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "rationale" : "The severity of the sanction is a relevant factor, but the underlying finding of defamation weakens the proportionality claim.",
+    "strengths" : {
+      "V" : 0.42852036323840004,
+      "NV" : 0.6975,
+      "P1" : 0.0696000000000001,
+      "P2" : 0.12,
+      "P3" : 0.07047000000000003,
+      "D1" : 0.595,
+      "D2" : 0.8,
+      "D3" : 0.42,
+      "P4" : 0.2,
+      "P5" : 0.3,
+      "P6" : 0.09999999999999998
+    },
+    "violationStrength" : 0.42852036323840004,
+    "noViolationStrength" : 0.6975,
+    "leading" : "no_violation"
+  }, {
+    "type" : "link",
+    "round" : 3,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P2",
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "strengths" : {
+      "V" : 0.42852036323840004,
+      "NV" : 0.6495,
+      "P1" : 0.0696000000000001,
+      "P2" : 0.12,
+      "P3" : 0.07047000000000003,
+      "D1" : 0.595,
+      "D2" : 0.8,
+      "D3" : 0.42,
+      "P4" : 0.2,
+      "P5" : 0.3,
+      "P6" : 0.09999999999999998
+    },
+    "violationStrength" : 0.42852036323840004,
+    "noViolationStrength" : 0.6495,
+    "leading" : "no_violation"
+  }, {
+    "type" : "link",
+    "round" : 3,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D2",
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "NV",
+      "relation" : "support"
+    }, {
+      "from" : "D2",
+      "to" : "V",
+      "relation" : "attack"
+    } ],
+    "strengths" : {
+      "V" : 0.2665203632384,
+      "NV" : 0.8115,
+      "P1" : 0.0696000000000001,
+      "P2" : 0.12,
+      "P3" : 0.07047000000000003,
+      "D1" : 0.595,
+      "D2" : 0.8,
+      "D3" : 0.42,
+      "P4" : 0.2,
+      "P5" : 0.3,
+      "P6" : 0.09999999999999998
+    },
+    "violationStrength" : 0.2665203632384,
+    "noViolationStrength" : 0.8115,
+    "leading" : "no_violation"
+  }, {
+    "type" : "link",
+    "round" : 3,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D1",
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "P4",
+      "relation" : "attack"
+    } ],
+    "strengths" : {
+      "V" : 0.22063893354502478,
+      "NV" : 0.8638600000000001,
+      "P1" : 0.06210300000000002,
+      "P2" : 0.12,
+      "P3" : 0.06287928749999999,
+      "D1" : 0.595,
+      "D2" : 0.8,
+      "D3" : 0.482475,
+      "P4" : 0.08100000000000002,
+      "P5" : 0.3,
+      "P6" : 0.09999999999999998
+    },
+    "violationStrength" : 0.22063893354502478,
+    "noViolationStrength" : 0.8638600000000001,
+    "leading" : "no_violation"
+  }, {
+    "type" : "verdict",
+    "violationStrength" : 0.22063893354502478,
+    "noViolationStrength" : 0.8638600000000001,
+    "strengths" : {
+      "V" : 0.22063893354502478,
+      "NV" : 0.8638600000000001,
+      "P1" : 0.06210300000000002,
+      "P2" : 0.12,
+      "P3" : 0.06287928749999999,
+      "D1" : 0.595,
+      "D2" : 0.8,
+      "D3" : 0.482475,
+      "P4" : 0.08100000000000002,
+      "P5" : 0.3,
+      "P6" : 0.09999999999999998
+    },
+    "predicted" : "no_violation",
+    "actual" : null,
+    "semantics" : "DF-QuAD",
+    "alternatives" : {
+      "df-quad" : {
+        "name" : "DF-QuAD",
+        "violationStrength" : 0.22063893354502478,
+        "noViolationStrength" : 0.8638600000000001,
+        "leading" : "no_violation"
+      },
+      "quad" : {
+        "name" : "QuAD",
+        "violationStrength" : 0.3875803531181069,
+        "noViolationStrength" : 0.6474675,
+        "leading" : "no_violation"
+      },
+      "euler" : {
+        "name" : "Euler-based",
+        "violationStrength" : 0.4664568247080718,
+        "noViolationStrength" : 0.7139616629014232,
+        "leading" : "no_violation"
+      }
+    }
+  } ],
+  "transcript" : [ {
+    "round" : 1,
+    "argumentId" : "P1",
+    "side" : "applicant",
+    "text" : "The article reported a serious allegation of a criminal offense that was based on a corroborated statement from the victim, supported by two witnesses and several other persons, which provided a sufficient factual basis for the publication despite the lack of a prior police investigation.",
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "P2",
+    "side" : "applicant",
+    "text" : "The domestic courts failed to adequately balance the competing rights by imposing criminal sanctions and high civil damages, thereby disproportionately restricting the applicants' freedom of expression without sufficient justification under Article 10 § 2.",
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "P3",
+    "side" : "applicant",
+    "text" : "The article did not identify specific individuals as perpetrators, thus preserving the presumption of innocence and avoiding 'trial by the media' in violation of the standard applied in cases like 'Wirtschafts-Trend' Zeitschriften-Verlagsgesellschaft mbH v. Austria.",
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "D1",
+    "side" : "government",
+    "text" : "The domestic courts correctly identified that the article attributed serious criminal liability to the entire baseball team, thereby violating the presumption of innocence and the players' honour, which constitutes a legitimate aim for the interference with freedom of expression.",
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "V",
+      "relation" : "attack"
+    }, {
+      "from" : "D1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "D2",
+    "side" : "government",
+    "text" : "The applicants failed to meet the heightened duty of verification required for serious criminal allegations because they did not attempt to contact the alleged perpetrators or their team for comment before publication, contrary to ordinary journalistic obligations.",
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "P1",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "D3",
+    "side" : "government",
+    "text" : "The publication of an unverified allegation of rape against a specific group of individuals without prior judicial or official confirmation renders the claim of a sufficient factual basis untenable, as the domestic courts found that the statement alone was not reliable enough to justify such a serious accusation.",
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "P3",
+      "relation" : "attack"
+    }, {
+      "from" : "D3",
+      "to" : "P1",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "P4",
+    "side" : "applicant",
+    "text" : "The article served a vital function of public interest in a democratic society by revealing a serious criminal allegation that had been concealed from the police and the public, thereby acting as a watchdog against the misuse of power and social responsibility by local institutions and the sports team.",
+    "edges" : [ {
+      "from" : "P4",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "P4",
+      "to" : "NV",
+      "relation" : "attack"
+    }, {
+      "from" : "P4",
+      "to" : "D3",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "P5",
+    "side" : "applicant",
+    "text" : "The domestic courts' reliance on the lack of prior police action to deem the factual basis insufficient is flawed, as the article explicitly stated that the victim did not wish to report the incident, and the police only initiated an investigation after the publication, meaning the press acted as the catalyst for official scrutiny rather than bypassing it.",
+    "edges" : [ {
+      "from" : "P5",
+      "to" : "D3",
+      "relation" : "attack"
+    }, {
+      "from" : "P5",
+      "to" : "D1",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "P6",
+    "side" : "applicant",
+    "text" : "The imposition of criminal penalties (day-fines) and substantial civil damages (EUR 89,000) for a non-defamatory report on a matter of public interest constitutes a disproportionate interference that chills the press's freedom to report on serious social issues, violating the principle of proportionality under Article 10 § 2.",
+    "edges" : [ {
+      "from" : "P6",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "P6",
+      "to" : "P2",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "D1",
+    "side" : "government",
+    "text" : "The domestic courts correctly identified that the article attributed serious criminal liability to the entire baseball team, thereby violating the presumption of innocence and the players' honour, which constitutes a legitimate aim for the interference with freedom of expression.",
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "P3",
+      "relation" : "attack"
+    } ],
+    "reuse" : true,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "D2",
+    "side" : "government",
+    "text" : "The applicants failed to meet the heightened duty of verification required for serious criminal allegations because they did not attempt to contact the alleged perpetrators or their team for comment before publication, contrary to ordinary journalistic obligations.",
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "P2",
+      "relation" : "attack"
+    }, {
+      "from" : "D2",
+      "to" : "P6",
+      "relation" : "attack"
+    } ],
+    "reuse" : true,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "P2",
+    "side" : "applicant",
+    "text" : "The domestic courts failed to adequately balance the competing rights by imposing criminal sanctions and high civil damages, thereby disproportionately restricting the applicants' freedom of expression without sufficient justification under Article 10 § 2.",
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "reuse" : true,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "D2",
+    "side" : "government",
+    "text" : "The applicants failed to meet the heightened duty of verification required for serious criminal allegations because they did not attempt to contact the alleged perpetrators or their team for comment before publication, contrary to ordinary journalistic obligations.",
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "NV",
+      "relation" : "support"
+    }, {
+      "from" : "D2",
+      "to" : "V",
+      "relation" : "attack"
+    } ],
+    "reuse" : true,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "D1",
+    "side" : "government",
+    "text" : "The domestic courts correctly identified that the article attributed serious criminal liability to the entire baseball team, thereby violating the presumption of innocence and the players' honour, which constitutes a legitimate aim for the interference with freedom of expression.",
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "P4",
+      "relation" : "attack"
+    } ],
+    "reuse" : true,
+    "duplicateOf" : null
+  } ],
+  "timeline" : [ {
+    "round" : 1,
+    "arguments" : 6,
+    "violationStrength" : 0.305825,
+    "noViolationStrength" : 0.925,
+    "leading" : "no_violation"
+  }, {
+    "round" : 2,
+    "arguments" : 9,
+    "violationStrength" : 0.42852036323840004,
+    "noViolationStrength" : 0.6975,
+    "leading" : "no_violation"
+  }, {
+    "round" : 3,
+    "arguments" : 9,
+    "violationStrength" : 0.22063893354502478,
+    "noViolationStrength" : 0.8638600000000001,
+    "leading" : "no_violation"
+  } ],
+  "assessment" : [ {
+    "argument" : {
+      "id" : "P1",
+      "side" : "applicant",
+      "text" : "The article reported a serious allegation of a criminal offense that was based on a corroborated statement from the victim, supported by two witnesses and several other persons, which provided a sufficient factual basis for the publication despite the lack of a prior police investigation."
+    },
+    "category" : "TRUTH_AND_VERIFICATION",
+    "strength" : 0.6,
+    "rationale" : "Corroboration by witnesses supports the factual basis, but the lack of official verification weakens it for such a serious crime.",
+    "duplicateOf" : null,
+    "factor" : "fact_or_opinion",
+    "secondFactor" : "good_faith",
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P2",
+      "side" : "applicant",
+      "text" : "The domestic courts failed to adequately balance the competing rights by imposing criminal sanctions and high civil damages, thereby disproportionately restricting the applicants' freedom of expression without sufficient justification under Article 10 § 2."
+    },
+    "category" : "OTHER",
+    "strength" : 0.4,
+    "rationale" : "General claim of disproportionality without specific legal analysis of the sanction's necessity or the balancing test.",
+    "duplicateOf" : null,
+    "factor" : "necessity_overall",
+    "secondFactor" : "sanction",
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P3",
+      "side" : "applicant",
+      "text" : "The article did not identify specific individuals as perpetrators, thus preserving the presumption of innocence and avoiding 'trial by the media' in violation of the standard applied in cases like 'Wirtschafts-Trend' Zeitschriften-Verlagsgesellschaft mbH v. Austria."
+    },
+    "category" : "TRUTH_AND_VERIFICATION",
+    "strength" : 0.3,
+    "rationale" : "The article explicitly stated 'several players' participated, which is a specific accusation against a defined group, not a vague one.",
+    "duplicateOf" : null,
+    "factor" : "fact_or_opinion",
+    "secondFactor" : "target_status",
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D1",
+      "side" : "government",
+      "text" : "The domestic courts correctly identified that the article attributed serious criminal liability to the entire baseball team, thereby violating the presumption of innocence and the players' honour, which constitutes a legitimate aim for the interference with freedom of expression."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.85,
+    "rationale" : "Protecting reputation and presumption of innocence is a core legitimate aim under Article 10 § 2, strongly supported by the facts.",
+    "duplicateOf" : null,
+    "factor" : "legitimate_aim",
+    "secondFactor" : "competing_interest",
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D2",
+      "side" : "government",
+      "text" : "The applicants failed to meet the heightened duty of verification required for serious criminal allegations because they did not attempt to contact the alleged perpetrators or their team for comment before publication, contrary to ordinary journalistic obligations."
+    },
+    "category" : "TRUTH_AND_VERIFICATION",
+    "strength" : 0.8,
+    "rationale" : "Failure to contact the accused for comment is a significant breach of responsible journalism standards for serious allegations.",
+    "duplicateOf" : null,
+    "factor" : "good_faith",
+    "secondFactor" : "speaker_role",
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D3",
+      "side" : "government",
+      "text" : "The publication of an unverified allegation of rape against a specific group of individuals without prior judicial or official confirmation renders the claim of a sufficient factual basis untenable, as the domestic courts found that the statement alone was not reliable enough to justify such a serious accusation."
+    },
+    "category" : "OTHER",
+    "strength" : 0.75,
+    "rationale" : "The domestic courts' finding that the factual basis was insufficient for such a grave accusation is a relevant and sufficient reason.",
+    "duplicateOf" : null,
+    "factor" : "domestic_reasoning",
+    "secondFactor" : "fact_or_opinion",
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P4",
+      "side" : "applicant",
+      "text" : "The article served a vital function of public interest in a democratic society by revealing a serious criminal allegation that had been concealed from the police and the public, thereby acting as a watchdog against the misuse of power and social responsibility by local institutions and the sports team."
+    },
+    "category" : "PUBLIC_INTEREST",
+    "strength" : 0.2,
+    "rationale" : "The claim of concealment is factually unsupported; the article stated the victim did not wish to report to police.",
+    "duplicateOf" : null,
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P5",
+      "side" : "applicant",
+      "text" : "The domestic courts' reliance on the lack of prior police action to deem the factual basis insufficient is flawed, as the article explicitly stated that the victim did not wish to report the incident, and the police only initiated an investigation after the publication, meaning the press acted as the catalyst for official scrutiny rather than bypassing it."
+    },
+    "category" : "OTHER",
+    "strength" : 0.3,
+    "rationale" : "The argument mischaracterizes the domestic courts' reasoning, which focused on the lack of verification by the press, not police inaction.",
+    "duplicateOf" : null,
+    "factor" : "domestic_reasoning",
+    "secondFactor" : "fact_or_opinion",
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P6",
+      "side" : "applicant",
+      "text" : "The imposition of criminal penalties (day-fines) and substantial civil damages (EUR 89,000) for a non-defamatory report on a matter of public interest constitutes a disproportionate interference that chills the press's freedom to report on serious social issues, violating the principle of proportionality under Article 10 § 2."
+    },
+    "category" : "SEVERITY_OF_SANCTION",
+    "strength" : 0.5,
+    "rationale" : "The severity of the sanction is a relevant factor, but the underlying finding of defamation weakens the proportionality claim.",
+    "duplicateOf" : null,
+    "factor" : "sanction",
+    "secondFactor" : "necessity_overall",
+    "concession" : false
+  } ],
+  "pruned" : { },
+  "violationStrength" : 0.22063893354502478,
+  "noViolationStrength" : 0.8638600000000001,
+  "strengths" : {
+    "V" : 0.22063893354502478,
+    "NV" : 0.8638600000000001,
+    "P1" : 0.06210300000000002,
+    "P2" : 0.12,
+    "P3" : 0.06287928749999999,
+    "D1" : 0.595,
+    "D2" : 0.8,
+    "D3" : 0.482475,
+    "P4" : 0.08100000000000002,
+    "P5" : 0.3,
+    "P6" : 0.09999999999999998
+  },
+  "predicted" : "no_violation",
+  "actual" : null,
+  "semantics" : "DF-QuAD",
+  "alternatives" : {
+    "df-quad" : {
+      "name" : "DF-QuAD",
+      "violationStrength" : 0.22063893354502478,
+      "noViolationStrength" : 0.8638600000000001,
+      "leading" : "no_violation"
+    },
+    "quad" : {
+      "name" : "QuAD",
+      "violationStrength" : 0.3875803531181069,
+      "noViolationStrength" : 0.6474675,
+      "leading" : "no_violation"
+    },
+    "euler" : {
+      "name" : "Euler-based",
+      "violationStrength" : 0.4664568247080718,
+      "noViolationStrength" : 0.7139616629014232,
+      "leading" : "no_violation"
+    }
+  },
+  "comparison" : {
+    "actual" : null,
+    "simulated" : {
+      "predicted" : "no_violation",
+      "violationStrength" : 0.22063893354502478,
+      "noViolationStrength" : 0.8638600000000001,
+      "margin" : -0.6432210664549753,
+      "arguments" : {
+        "applicant" : 6,
+        "government" : 3
+      },
+      "attacks" : 14,
+      "supports" : 8,
+      "maxDepth" : 2,
+      "multiTarget" : 7,
+      "baseScoreByCategory" : {
+        "applicant" : {
+          "other" : 0.7,
+          "public_interest" : 0.2,
+          "severity_of_sanction" : 0.5,
+          "truth_and_verification" : 0.8999999999999999
+        },
+        "government" : {
+          "lawfulness_and_aim" : 0.85,
+          "other" : 0.75,
+          "truth_and_verification" : 0.8
+        }
+      }
+    },
+    "recorded" : {
+      "predicted" : "no_violation",
+      "violationStrength" : 0.8161267999999999,
+      "noViolationStrength" : 0.9269704,
+      "margin" : -0.11084360000000004,
+      "arguments" : {
+        "applicant" : 6,
+        "government" : 10
+      },
+      "attacks" : 7,
+      "supports" : 9,
+      "maxDepth" : 3,
+      "multiTarget" : 0,
+      "baseScoreByCategory" : {
+        "applicant" : {
+          "public_interest" : 0.8999999999999999,
+          "truth_and_verification" : 1.5499999999999998
+        },
+        "government" : {
+          "content_and_form" : 0.7,
+          "lawfulness_and_aim" : 0.4,
+          "other" : 0.9,
+          "public_interest" : 0.6,
+          "severity_of_sanction" : 0.2,
+          "truth_and_verification" : 1.85
+        }
+      }
+    },
+    "simulatedMatchesActual" : false,
+    "simulatedMatchesRecorded" : true,
+    "leaderChangedInRounds" : [ ],
+    "settledFromRound" : 1
+  },
+  "graph" : {
+    "caseId" : "001-98062",
+    "title" : "Ruokanen and Others v. Finland",
+    "decisions" : [ {
+      "id" : "V",
+      "text" : "There has been a violation of Article 10 of the Convention.",
+      "outcome" : "violation",
+      "strength" : 0.22063893354502478
+    }, {
+      "id" : "NV",
+      "text" : "There has been no violation of Article 10 of the Convention.",
+      "outcome" : "no_violation",
+      "strength" : 0.8638600000000001
+    } ],
+    "actualOutcome" : null,
+    "predictedOutcome" : "no_violation",
+    "violationStrength" : 0.22063893354502478,
+    "noViolationStrength" : 0.8638600000000001,
+    "arguments" : [ {
+      "id" : "P1",
+      "side" : "applicant",
+      "text" : "The article reported a serious allegation of a criminal offense that was based on a corroborated statement from the victim, supported by two witnesses and several other persons, which provided a sufficient factual basis for the publication despite the lack of a prior police investigation.",
+      "category" : "truth_and_verification",
+      "strength" : 0.6,
+      "baseScore" : 0.6,
+      "finalStrength" : 0.06210300000000002,
+      "edges" : [ {
+        "from" : "P1",
+        "to" : "V",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "Corroboration by witnesses supports the factual basis, but the lack of official verification weakens it for such a serious crime.",
+      "factor" : "fact_or_opinion",
+      "secondFactor" : "good_faith",
+      "concession" : false
+    }, {
+      "id" : "P2",
+      "side" : "applicant",
+      "text" : "The domestic courts failed to adequately balance the competing rights by imposing criminal sanctions and high civil damages, thereby disproportionately restricting the applicants' freedom of expression without sufficient justification under Article 10 § 2.",
+      "category" : "other",
+      "strength" : 0.4,
+      "baseScore" : 0.4,
+      "finalStrength" : 0.12,
+      "edges" : [ {
+        "from" : "P2",
+        "to" : "V",
+        "relation" : "support"
+      }, {
+        "from" : "P2",
+        "to" : "NV",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "General claim of disproportionality without specific legal analysis of the sanction's necessity or the balancing test.",
+      "factor" : "necessity_overall",
+      "secondFactor" : "sanction",
+      "concession" : false
+    }, {
+      "id" : "P3",
+      "side" : "applicant",
+      "text" : "The article did not identify specific individuals as perpetrators, thus preserving the presumption of innocence and avoiding 'trial by the media' in violation of the standard applied in cases like 'Wirtschafts-Trend' Zeitschriften-Verlagsgesellschaft mbH v. Austria.",
+      "category" : "truth_and_verification",
+      "strength" : 0.3,
+      "baseScore" : 0.3,
+      "finalStrength" : 0.06287928749999999,
+      "edges" : [ {
+        "from" : "P3",
+        "to" : "V",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "The article explicitly stated 'several players' participated, which is a specific accusation against a defined group, not a vague one.",
+      "factor" : "fact_or_opinion",
+      "secondFactor" : "target_status",
+      "concession" : false
+    }, {
+      "id" : "D1",
+      "side" : "government",
+      "text" : "The domestic courts correctly identified that the article attributed serious criminal liability to the entire baseball team, thereby violating the presumption of innocence and the players' honour, which constitutes a legitimate aim for the interference with freedom of expression.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.85,
+      "baseScore" : 0.85,
+      "finalStrength" : 0.595,
+      "edges" : [ {
+        "from" : "D1",
+        "to" : "V",
+        "relation" : "attack"
+      }, {
+        "from" : "D1",
+        "to" : "NV",
+        "relation" : "support"
+      }, {
+        "from" : "D1",
+        "to" : "P3",
+        "relation" : "attack"
+      }, {
+        "from" : "D1",
+        "to" : "P4",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "Protecting reputation and presumption of innocence is a core legitimate aim under Article 10 § 2, strongly supported by the facts.",
+      "factor" : "legitimate_aim",
+      "secondFactor" : "competing_interest",
+      "concession" : false
+    }, {
+      "id" : "D2",
+      "side" : "government",
+      "text" : "The applicants failed to meet the heightened duty of verification required for serious criminal allegations because they did not attempt to contact the alleged perpetrators or their team for comment before publication, contrary to ordinary journalistic obligations.",
+      "category" : "truth_and_verification",
+      "strength" : 0.8,
+      "baseScore" : 0.8,
+      "finalStrength" : 0.8,
+      "edges" : [ {
+        "from" : "D2",
+        "to" : "P1",
+        "relation" : "attack"
+      }, {
+        "from" : "D2",
+        "to" : "P2",
+        "relation" : "attack"
+      }, {
+        "from" : "D2",
+        "to" : "P6",
+        "relation" : "attack"
+      }, {
+        "from" : "D2",
+        "to" : "NV",
+        "relation" : "support"
+      }, {
+        "from" : "D2",
+        "to" : "V",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "Failure to contact the accused for comment is a significant breach of responsible journalism standards for serious allegations.",
+      "factor" : "good_faith",
+      "secondFactor" : "speaker_role",
+      "concession" : false
+    }, {
+      "id" : "D3",
+      "side" : "government",
+      "text" : "The publication of an unverified allegation of rape against a specific group of individuals without prior judicial or official confirmation renders the claim of a sufficient factual basis untenable, as the domestic courts found that the statement alone was not reliable enough to justify such a serious accusation.",
+      "category" : "other",
+      "strength" : 0.75,
+      "baseScore" : 0.75,
+      "finalStrength" : 0.482475,
+      "edges" : [ {
+        "from" : "D3",
+        "to" : "P3",
+        "relation" : "attack"
+      }, {
+        "from" : "D3",
+        "to" : "P1",
+        "relation" : "attack"
+      } ],
+      "depth" : 2,
+      "rationale" : "The domestic courts' finding that the factual basis was insufficient for such a grave accusation is a relevant and sufficient reason.",
+      "factor" : "domestic_reasoning",
+      "secondFactor" : "fact_or_opinion",
+      "concession" : false
+    }, {
+      "id" : "P4",
+      "side" : "applicant",
+      "text" : "The article served a vital function of public interest in a democratic society by revealing a serious criminal allegation that had been concealed from the police and the public, thereby acting as a watchdog against the misuse of power and social responsibility by local institutions and the sports team.",
+      "category" : "public_interest",
+      "strength" : 0.2,
+      "baseScore" : 0.2,
+      "finalStrength" : 0.08100000000000002,
+      "edges" : [ {
+        "from" : "P4",
+        "to" : "V",
+        "relation" : "support"
+      }, {
+        "from" : "P4",
+        "to" : "NV",
+        "relation" : "attack"
+      }, {
+        "from" : "P4",
+        "to" : "D3",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "The claim of concealment is factually unsupported; the article stated the victim did not wish to report to police.",
+      "factor" : "public_interest",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "P5",
+      "side" : "applicant",
+      "text" : "The domestic courts' reliance on the lack of prior police action to deem the factual basis insufficient is flawed, as the article explicitly stated that the victim did not wish to report the incident, and the police only initiated an investigation after the publication, meaning the press acted as the catalyst for official scrutiny rather than bypassing it.",
+      "category" : "other",
+      "strength" : 0.3,
+      "baseScore" : 0.3,
+      "finalStrength" : 0.3,
+      "edges" : [ {
+        "from" : "P5",
+        "to" : "D3",
+        "relation" : "attack"
+      }, {
+        "from" : "P5",
+        "to" : "D1",
+        "relation" : "attack"
+      } ],
+      "depth" : 2,
+      "rationale" : "The argument mischaracterizes the domestic courts' reasoning, which focused on the lack of verification by the press, not police inaction.",
+      "factor" : "domestic_reasoning",
+      "secondFactor" : "fact_or_opinion",
+      "concession" : false
+    }, {
+      "id" : "P6",
+      "side" : "applicant",
+      "text" : "The imposition of criminal penalties (day-fines) and substantial civil damages (EUR 89,000) for a non-defamatory report on a matter of public interest constitutes a disproportionate interference that chills the press's freedom to report on serious social issues, violating the principle of proportionality under Article 10 § 2.",
+      "category" : "severity_of_sanction",
+      "strength" : 0.5,
+      "baseScore" : 0.5,
+      "finalStrength" : 0.09999999999999998,
+      "edges" : [ {
+        "from" : "P6",
+        "to" : "V",
+        "relation" : "support"
+      }, {
+        "from" : "P6",
+        "to" : "P2",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "The severity of the sanction is a relevant factor, but the underlying finding of defamation weakens the proportionality claim.",
+      "factor" : "sanction",
+      "secondFactor" : "necessity_overall",
+      "concession" : false
+    } ],
+    "pruned" : [ ]
+  }
+}

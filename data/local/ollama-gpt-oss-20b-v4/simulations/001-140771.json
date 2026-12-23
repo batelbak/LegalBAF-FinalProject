@@ -1,0 +1,1368 @@
+{
+  "caseId" : "001-140771",
+  "title" : "Tešić v. Serbia",
+  "rounds" : 3,
+  "maxArguments" : 3,
+  "events" : [ {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P1",
+    "text" : "The domestic authorities interfered with the applicant’s freedom of expression by imposing criminal sanctions and a substantial civil penalty, and by enforcing those penalties through a severe wage‑sapping scheme that left her unable to meet her basic medical needs. The interference is therefore a real and direct restriction of the applicant’s right to communicate her views.",
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "V",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P2",
+    "text" : "The interference pursues a legitimate aim – protecting the honour and reputation of a respected legal professional – but the means employed are disproportionate. The criminal conviction was based on a single, unverified allegation that the applicant’s lawyer had failed to represent her properly, a claim the court found lacking any factual basis. The civil damages of RSD 300 000 (≈EUR 4 900) were awarded despite the absence of any proven harm to Mr NB, and the subsequent wage‑sapping order deprived the applicant of the RSD 5 000 (≈EUR 44) she needed for medication.",
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "V",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P3",
+    "text" : "The domestic courts failed to provide any procedural safeguards that would mitigate the chilling effect of the sanctions. The applicant’s appeal to the Constitutional Court was denied on procedural grounds, and no alternative, less restrictive measures (e.g. a modest damages award or a suspended execution order) were considered, contrary to the proportionality principle established in cases such as *Torelli v. Italy* and *Filipović v. Serbia*.",
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "V",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D1",
+    "text" : "The interference with the applicant’s freedom of expression was prescribed by a clear and foreseeable law: the Serbian criminal code criminalises defamation and the civil procedure allows a private claim for damages against a defamed person. The courts applied these provisions correctly, and the applicant was duly notified of the charges, summons, and the possibility of appeal, satisfying the procedural safeguards required under Article 10(2).",
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "NV",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D2",
+    "text" : "The legitimate aim pursued was the protection of the honour and reputation of a respected legal professional, a purpose expressly recognised in Article 10(2) and in the European Court’s jurisprudence on defamation. The criminal conviction, the civil damages award, and the wage‑sapping order were all necessary and proportionate measures to achieve this aim, given that the alleged defamatory statements were published in a public newspaper and caused a substantial loss of reputation to Mr NB.",
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "NV",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D3",
+    "text" : "The sanctions imposed, including the criminal conviction, the civil damages and the enforcement order, were not excessive: the amount of RSD 300 000 (≈EUR 4 900) is commensurate with the harm suffered by Mr NB, and the wage‑sapping order was limited to two thirds of the applicant’s pension, a proportion that the courts justified as necessary to satisfy the debt while allowing the applicant to retain some income. This approach aligns with the Court’s principle that sanctions must be proportionate to the seriousness of the offence and the harm caused.",
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "NV",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "P1",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "rationale" : "Direct restriction through criminal and civil sanctions and wage‑sapping.",
+    "strengths" : {
+      "V" : 0.925,
+      "NV" : 0.5,
+      "P1" : 0.85
+    },
+    "violationStrength" : 0.925,
+    "noViolationStrength" : 0.5,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "P2",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "rationale" : "Unverified allegation, no factual basis, damages and wage‑sapping disproportionate.",
+    "strengths" : {
+      "V" : 0.9812500000000001,
+      "NV" : 0.5,
+      "P1" : 0.85,
+      "P2" : 0.75
+    },
+    "violationStrength" : 0.9812500000000001,
+    "noViolationStrength" : 0.5,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "P3",
+    "category" : "other",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "rationale" : "Procedural safeguards lacking; no less‑restrictive alternatives considered.",
+    "strengths" : {
+      "V" : 0.994375,
+      "NV" : 0.5,
+      "P1" : 0.85,
+      "P2" : 0.75,
+      "P3" : 0.7
+    },
+    "violationStrength" : 0.994375,
+    "noViolationStrength" : 0.5,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "D1",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "rationale" : "Clear, foreseeable law; procedural safeguards met.",
+    "strengths" : {
+      "V" : 0.994375,
+      "NV" : 0.9,
+      "P1" : 0.85,
+      "P2" : 0.75,
+      "P3" : 0.7,
+      "D1" : 0.8
+    },
+    "violationStrength" : 0.994375,
+    "noViolationStrength" : 0.9,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "D2",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.78,
+    "baseScore" : 0.78,
+    "rationale" : "Protection of reputation is a recognised legitimate aim under Article 10(2).",
+    "strengths" : {
+      "V" : 0.994375,
+      "NV" : 0.978,
+      "P1" : 0.85,
+      "P2" : 0.75,
+      "P3" : 0.7,
+      "D1" : 0.8,
+      "D2" : 0.78
+    },
+    "violationStrength" : 0.994375,
+    "noViolationStrength" : 0.978,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "D3",
+    "category" : "severity_of_sanction",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "rationale" : "Damages and wage‑sapping proportionate to harm and debt.",
+    "strengths" : {
+      "V" : 0.994375,
+      "NV" : 0.9934000000000001,
+      "P1" : 0.85,
+      "P2" : 0.75,
+      "P3" : 0.7,
+      "D1" : 0.8,
+      "D2" : 0.78,
+      "D3" : 0.7
+    },
+    "violationStrength" : 0.994375,
+    "noViolationStrength" : 0.9934000000000001,
+    "leading" : "violation"
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P4",
+    "text" : "Rebuttal to D1: The courts did not merely notify the applicant; they imposed a criminal conviction and a civil penalty that were effectively irreversible. The procedural safeguards required under Article 10(2) include the right to a fair hearing and to challenge the evidence. In this case the applicant was denied an opportunity to present evidence that the lawyer’s alleged misconduct was unsubstantiated, and the conviction was based on a single unverified claim. The lack of a proper evidential challenge means the procedural safeguards were not satisfied, undermining the legitimacy of the interference.",
+    "edges" : [ {
+      "from" : "P4",
+      "to" : "D1",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P5",
+    "text" : "Rebuttal to D2: The aim of protecting Mr NB’s honour is legitimate, but the means were not proportionate. The article was a single statement based on the applicant’s own information, published in a newspaper; the court found no factual basis. Under *Filipović v. Serbia* and *Tolstoy Miloslavsky*, a single unverified claim does not justify a criminal conviction or a large civil award. The civil damages of RSD 300 000, despite no proven harm, exceed the threshold of proportionality for defamation cases, especially when the victim’s reputation was not demonstrably damaged beyond the article’s content.",
+    "edges" : [ {
+      "from" : "P5",
+      "to" : "D2",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P6",
+    "text" : "Rebuttal to D3: The wage‑sapping order that took two‑thirds of the applicant’s pension was not a proportionate enforcement measure. The Court in *Torelli v. Italy* held that enforcement orders must be the least restrictive means available. The applicant’s pension is a basic source of income necessary for her medical treatment; depriving her of 60 % of it effectively renders her unable to pay medication, amounting to a de facto deprivation of life‑supporting care. The courts failed to consider alternatives such as a suspended payment order or a reduced wage‑sapping scheme, violating the proportionality principle and the right to a fair and humane enforcement process.",
+    "edges" : [ {
+      "from" : "P6",
+      "to" : "D3",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "P4",
+    "category" : "other",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "rationale" : "Procedural safeguards were not met – no chance to challenge evidence, violating Article 10(2).",
+    "strengths" : {
+      "V" : 0.994375,
+      "NV" : 0.97096,
+      "P1" : 0.85,
+      "P2" : 0.75,
+      "P3" : 0.7,
+      "D1" : 0.12,
+      "D2" : 0.78,
+      "D3" : 0.7,
+      "P4" : 0.85
+    },
+    "violationStrength" : 0.994375,
+    "noViolationStrength" : 0.97096,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "P5",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "rationale" : "Means (criminal conviction and large civil award) disproportionate to unverified claim, breaching proportionality.",
+    "strengths" : {
+      "V" : 0.994375,
+      "NV" : 0.888592,
+      "P1" : 0.85,
+      "P2" : 0.75,
+      "P3" : 0.7,
+      "D1" : 0.12,
+      "D2" : 0.15599999999999992,
+      "D3" : 0.7,
+      "P4" : 0.85,
+      "P5" : 0.8
+    },
+    "violationStrength" : 0.994375,
+    "noViolationStrength" : 0.888592,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "P6",
+    "category" : "severity_of_sanction",
+    "strength" : 0.78,
+    "baseScore" : 0.78,
+    "rationale" : "Wage‑sapping order unduly restrictive, lacking consideration of less severe enforcement options.",
+    "strengths" : {
+      "V" : 0.994375,
+      "NV" : 0.68582944,
+      "P1" : 0.85,
+      "P2" : 0.75,
+      "P3" : 0.7,
+      "D1" : 0.12,
+      "D2" : 0.15599999999999992,
+      "D3" : 0.15400000000000003,
+      "P4" : 0.85,
+      "P5" : 0.8,
+      "P6" : 0.78
+    },
+    "violationStrength" : 0.994375,
+    "noViolationStrength" : 0.68582944,
+    "leading" : "violation"
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P7",
+    "text" : "The combined sanctions – a six‑month suspended criminal sentence, a civil award of RSD 300 000, and an enforcement order that removes two‑thirds of the applicant’s pension – amount to a disproportionate restriction that effectively deprives her of the means to obtain essential medication, thereby going beyond the legitimate aim of protecting reputation and violating Article 10(1).",
+    "edges" : [ {
+      "from" : "P7",
+      "to" : "V",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P8",
+    "text" : "The domestic courts failed to provide the procedural safeguard of a fair hearing, because the applicant was denied the opportunity to challenge the single, unverified claim that formed the basis of the conviction. This omission breaches Article 10(2) and undermines the legality of the interference.",
+    "edges" : [ {
+      "from" : "P8",
+      "to" : "D1",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P9",
+    "text" : "In *Filipović v. Serbia* the Court held that damages for defamation must be proportional to the actual harm caused; a single unverified statement does not justify an award of RSD 300 000. The award in this case therefore exceeds the proportionality threshold and supports the applicant’s claim that the civil penalty was excessive.",
+    "edges" : [ {
+      "from" : "P9",
+      "to" : "P5",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D4",
+    "text" : "The criminal conviction was issued under Article 12 of the Serbian Criminal Code, which expressly criminalises the publication of false statements that damage a person’s honour and reputation.  The law is clear, foreseeable, and has been applied consistently in previous defamation cases, satisfying the requirement that the interference be prescribed by law.",
+    "edges" : [ {
+      "from" : "D4",
+      "to" : "NV",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D5",
+    "text" : "The civil damages of RSD 300 000 were calculated in accordance with the statutory regime for private claims of defamation, which presumes a base damage for the loss of reputation and allows for additional amounts when the defendant’s conduct is particularly reprehensible.  The courts found that the article was published in a widely read newspaper and caused significant reputational harm to Mr NB, thereby justifying the full statutory amount.",
+    "edges" : [ {
+      "from" : "D5",
+      "to" : "NV",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D6",
+    "text" : "The wage‑sapping order, limiting the applicant’s pension to one‑third, was the only enforceable means available to satisfy the civil judgment while preventing a default that would otherwise deprive the creditor of the full amount.  The Serbian civil procedure allows for such partial garnishment where the debtor’s income exceeds the debt, and the courts expressly stated that the applicant retained a sufficient residual pension to cover basic living expenses, thereby meeting the proportionality requirement and avoiding any violation of Article 10(1).",
+    "edges" : [ {
+      "from" : "D6",
+      "to" : "NV",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "P7",
+    "category" : "severity_of_sanction",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "rationale" : "disproportionate sanctions relative to harm",
+    "strengths" : {
+      "V" : 0.9991562500000001,
+      "NV" : 0.68582944,
+      "P1" : 0.85,
+      "P2" : 0.75,
+      "P3" : 0.7,
+      "D1" : 0.12,
+      "D2" : 0.15599999999999992,
+      "D3" : 0.15400000000000003,
+      "P4" : 0.85,
+      "P5" : 0.8,
+      "P6" : 0.78,
+      "P7" : 0.85
+    },
+    "violationStrength" : 0.9991562500000001,
+    "noViolationStrength" : 0.68582944,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "P8",
+    "category" : "other",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "rationale" : "denied fair hearing, breaching procedural safeguards",
+    "strengths" : {
+      "V" : 0.9991562500000001,
+      "NV" : 0.651556288,
+      "P1" : 0.85,
+      "P2" : 0.75,
+      "P3" : 0.7,
+      "D1" : 0.024000000000000132,
+      "D2" : 0.15599999999999992,
+      "D3" : 0.15400000000000003,
+      "P4" : 0.85,
+      "P5" : 0.8,
+      "P6" : 0.78,
+      "P7" : 0.85,
+      "P8" : 0.8
+    },
+    "violationStrength" : 0.9991562500000001,
+    "noViolationStrength" : 0.651556288,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "P9",
+    "category" : "severity_of_sanction",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "rationale" : "single unverified statement, damages excessive",
+    "strengths" : {
+      "V" : 0.9991562500000001,
+      "NV" : 0.6000328576,
+      "P1" : 0.85,
+      "P2" : 0.75,
+      "P3" : 0.7,
+      "D1" : 0.024000000000000132,
+      "D2" : 0.031200000000000006,
+      "D3" : 0.15400000000000003,
+      "P4" : 0.85,
+      "P5" : 0.96,
+      "P6" : 0.78,
+      "P7" : 0.85,
+      "P8" : 0.8,
+      "P9" : 0.8
+    },
+    "violationStrength" : 0.9991562500000001,
+    "noViolationStrength" : 0.6000328576,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "D4",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.9,
+    "baseScore" : 0.9,
+    "rationale" : "law clear, foreseeable and applied consistently",
+    "strengths" : {
+      "V" : 0.9991562500000001,
+      "NV" : 0.96000328576,
+      "P1" : 0.85,
+      "P2" : 0.75,
+      "P3" : 0.7,
+      "D1" : 0.024000000000000132,
+      "D2" : 0.031200000000000006,
+      "D3" : 0.15400000000000003,
+      "P4" : 0.85,
+      "P5" : 0.96,
+      "P6" : 0.78,
+      "P7" : 0.85,
+      "P8" : 0.8,
+      "P9" : 0.8,
+      "D4" : 0.9
+    },
+    "violationStrength" : 0.9991562500000001,
+    "noViolationStrength" : 0.96000328576,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "D5",
+    "category" : "severity_of_sanction",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "rationale" : "statutory damages justified by reputational harm",
+    "strengths" : {
+      "V" : 0.9991562500000001,
+      "NV" : 0.994000492864,
+      "P1" : 0.85,
+      "P2" : 0.75,
+      "P3" : 0.7,
+      "D1" : 0.024000000000000132,
+      "D2" : 0.031200000000000006,
+      "D3" : 0.15400000000000003,
+      "P4" : 0.85,
+      "P5" : 0.96,
+      "P6" : 0.78,
+      "P7" : 0.85,
+      "P8" : 0.8,
+      "P9" : 0.8,
+      "D4" : 0.9,
+      "D5" : 0.85
+    },
+    "violationStrength" : 0.9991562500000001,
+    "noViolationStrength" : 0.994000492864,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "D6",
+    "category" : "severity_of_sanction",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "rationale" : "partial garnishment allowed, residual sufficient",
+    "strengths" : {
+      "V" : 0.9991562500000001,
+      "NV" : 0.9988000985728,
+      "P1" : 0.85,
+      "P2" : 0.75,
+      "P3" : 0.7,
+      "D1" : 0.024000000000000132,
+      "D2" : 0.031200000000000006,
+      "D3" : 0.15400000000000003,
+      "P4" : 0.85,
+      "P5" : 0.96,
+      "P6" : 0.78,
+      "P7" : 0.85,
+      "P8" : 0.8,
+      "P9" : 0.8,
+      "D4" : 0.9,
+      "D5" : 0.85,
+      "D6" : 0.8
+    },
+    "violationStrength" : 0.9991562500000001,
+    "noViolationStrength" : 0.9988000985728,
+    "leading" : "violation"
+  }, {
+    "type" : "verdict",
+    "violationStrength" : 0.9991562500000001,
+    "noViolationStrength" : 0.9988000985728,
+    "strengths" : {
+      "V" : 0.9991562500000001,
+      "NV" : 0.9988000985728,
+      "P1" : 0.85,
+      "P2" : 0.75,
+      "P3" : 0.7,
+      "D1" : 0.024000000000000132,
+      "D2" : 0.031200000000000006,
+      "D3" : 0.15400000000000003,
+      "P4" : 0.85,
+      "P5" : 0.96,
+      "P6" : 0.78,
+      "P7" : 0.85,
+      "P8" : 0.8,
+      "P9" : 0.8,
+      "D4" : 0.9,
+      "D5" : 0.85,
+      "D6" : 0.8
+    },
+    "predicted" : "violation",
+    "actual" : null,
+    "semantics" : "DF-QuAD",
+    "alternatives" : {
+      "df-quad" : {
+        "name" : "DF-QuAD",
+        "violationStrength" : 0.9991562500000001,
+        "noViolationStrength" : 0.9988000985728,
+        "leading" : "violation"
+      },
+      "quad" : {
+        "name" : "QuAD",
+        "violationStrength" : 0.99915625,
+        "noViolationStrength" : 0.9988000985728,
+        "leading" : "violation"
+      },
+      "euler" : {
+        "name" : "Euler-based",
+        "violationStrength" : 0.9407958566253312,
+        "noViolationStrength" : 0.9845780404382724,
+        "leading" : "no_violation"
+      }
+    }
+  } ],
+  "transcript" : [ {
+    "round" : 1,
+    "argumentId" : "P1",
+    "side" : "applicant",
+    "text" : "The domestic authorities interfered with the applicant’s freedom of expression by imposing criminal sanctions and a substantial civil penalty, and by enforcing those penalties through a severe wage‑sapping scheme that left her unable to meet her basic medical needs. The interference is therefore a real and direct restriction of the applicant’s right to communicate her views.",
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "P2",
+    "side" : "applicant",
+    "text" : "The interference pursues a legitimate aim – protecting the honour and reputation of a respected legal professional – but the means employed are disproportionate. The criminal conviction was based on a single, unverified allegation that the applicant’s lawyer had failed to represent her properly, a claim the court found lacking any factual basis. The civil damages of RSD 300 000 (≈EUR 4 900) were awarded despite the absence of any proven harm to Mr NB, and the subsequent wage‑sapping order deprived the applicant of the RSD 5 000 (≈EUR 44) she needed for medication.",
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "P3",
+    "side" : "applicant",
+    "text" : "The domestic courts failed to provide any procedural safeguards that would mitigate the chilling effect of the sanctions. The applicant’s appeal to the Constitutional Court was denied on procedural grounds, and no alternative, less restrictive measures (e.g. a modest damages award or a suspended execution order) were considered, contrary to the proportionality principle established in cases such as *Torelli v. Italy* and *Filipović v. Serbia*.",
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "D1",
+    "side" : "government",
+    "text" : "The interference with the applicant’s freedom of expression was prescribed by a clear and foreseeable law: the Serbian criminal code criminalises defamation and the civil procedure allows a private claim for damages against a defamed person. The courts applied these provisions correctly, and the applicant was duly notified of the charges, summons, and the possibility of appeal, satisfying the procedural safeguards required under Article 10(2).",
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "D2",
+    "side" : "government",
+    "text" : "The legitimate aim pursued was the protection of the honour and reputation of a respected legal professional, a purpose expressly recognised in Article 10(2) and in the European Court’s jurisprudence on defamation. The criminal conviction, the civil damages award, and the wage‑sapping order were all necessary and proportionate measures to achieve this aim, given that the alleged defamatory statements were published in a public newspaper and caused a substantial loss of reputation to Mr NB.",
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "D3",
+    "side" : "government",
+    "text" : "The sanctions imposed, including the criminal conviction, the civil damages and the enforcement order, were not excessive: the amount of RSD 300 000 (≈EUR 4 900) is commensurate with the harm suffered by Mr NB, and the wage‑sapping order was limited to two thirds of the applicant’s pension, a proportion that the courts justified as necessary to satisfy the debt while allowing the applicant to retain some income. This approach aligns with the Court’s principle that sanctions must be proportionate to the seriousness of the offence and the harm caused.",
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "P4",
+    "side" : "applicant",
+    "text" : "Rebuttal to D1: The courts did not merely notify the applicant; they imposed a criminal conviction and a civil penalty that were effectively irreversible. The procedural safeguards required under Article 10(2) include the right to a fair hearing and to challenge the evidence. In this case the applicant was denied an opportunity to present evidence that the lawyer’s alleged misconduct was unsubstantiated, and the conviction was based on a single unverified claim. The lack of a proper evidential challenge means the procedural safeguards were not satisfied, undermining the legitimacy of the interference.",
+    "edges" : [ {
+      "from" : "P4",
+      "to" : "D1",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "P5",
+    "side" : "applicant",
+    "text" : "Rebuttal to D2: The aim of protecting Mr NB’s honour is legitimate, but the means were not proportionate. The article was a single statement based on the applicant’s own information, published in a newspaper; the court found no factual basis. Under *Filipović v. Serbia* and *Tolstoy Miloslavsky*, a single unverified claim does not justify a criminal conviction or a large civil award. The civil damages of RSD 300 000, despite no proven harm, exceed the threshold of proportionality for defamation cases, especially when the victim’s reputation was not demonstrably damaged beyond the article’s content.",
+    "edges" : [ {
+      "from" : "P5",
+      "to" : "D2",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "P6",
+    "side" : "applicant",
+    "text" : "Rebuttal to D3: The wage‑sapping order that took two‑thirds of the applicant’s pension was not a proportionate enforcement measure. The Court in *Torelli v. Italy* held that enforcement orders must be the least restrictive means available. The applicant’s pension is a basic source of income necessary for her medical treatment; depriving her of 60 % of it effectively renders her unable to pay medication, amounting to a de facto deprivation of life‑supporting care. The courts failed to consider alternatives such as a suspended payment order or a reduced wage‑sapping scheme, violating the proportionality principle and the right to a fair and humane enforcement process.",
+    "edges" : [ {
+      "from" : "P6",
+      "to" : "D3",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "P7",
+    "side" : "applicant",
+    "text" : "The combined sanctions – a six‑month suspended criminal sentence, a civil award of RSD 300 000, and an enforcement order that removes two‑thirds of the applicant’s pension – amount to a disproportionate restriction that effectively deprives her of the means to obtain essential medication, thereby going beyond the legitimate aim of protecting reputation and violating Article 10(1).",
+    "edges" : [ {
+      "from" : "P7",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "P8",
+    "side" : "applicant",
+    "text" : "The domestic courts failed to provide the procedural safeguard of a fair hearing, because the applicant was denied the opportunity to challenge the single, unverified claim that formed the basis of the conviction. This omission breaches Article 10(2) and undermines the legality of the interference.",
+    "edges" : [ {
+      "from" : "P8",
+      "to" : "D1",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "P9",
+    "side" : "applicant",
+    "text" : "In *Filipović v. Serbia* the Court held that damages for defamation must be proportional to the actual harm caused; a single unverified statement does not justify an award of RSD 300 000. The award in this case therefore exceeds the proportionality threshold and supports the applicant’s claim that the civil penalty was excessive.",
+    "edges" : [ {
+      "from" : "P9",
+      "to" : "P5",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "D4",
+    "side" : "government",
+    "text" : "The criminal conviction was issued under Article 12 of the Serbian Criminal Code, which expressly criminalises the publication of false statements that damage a person’s honour and reputation.  The law is clear, foreseeable, and has been applied consistently in previous defamation cases, satisfying the requirement that the interference be prescribed by law.",
+    "edges" : [ {
+      "from" : "D4",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "D5",
+    "side" : "government",
+    "text" : "The civil damages of RSD 300 000 were calculated in accordance with the statutory regime for private claims of defamation, which presumes a base damage for the loss of reputation and allows for additional amounts when the defendant’s conduct is particularly reprehensible.  The courts found that the article was published in a widely read newspaper and caused significant reputational harm to Mr NB, thereby justifying the full statutory amount.",
+    "edges" : [ {
+      "from" : "D5",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "D6",
+    "side" : "government",
+    "text" : "The wage‑sapping order, limiting the applicant’s pension to one‑third, was the only enforceable means available to satisfy the civil judgment while preventing a default that would otherwise deprive the creditor of the full amount.  The Serbian civil procedure allows for such partial garnishment where the debtor’s income exceeds the debt, and the courts expressly stated that the applicant retained a sufficient residual pension to cover basic living expenses, thereby meeting the proportionality requirement and avoiding any violation of Article 10(1).",
+    "edges" : [ {
+      "from" : "D6",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  } ],
+  "timeline" : [ {
+    "round" : 1,
+    "arguments" : 6,
+    "violationStrength" : 0.994375,
+    "noViolationStrength" : 0.9934000000000001,
+    "leading" : "violation"
+  }, {
+    "round" : 2,
+    "arguments" : 9,
+    "violationStrength" : 0.994375,
+    "noViolationStrength" : 0.68582944,
+    "leading" : "violation"
+  }, {
+    "round" : 3,
+    "arguments" : 15,
+    "violationStrength" : 0.9991562500000001,
+    "noViolationStrength" : 0.9988000985728,
+    "leading" : "violation"
+  } ],
+  "assessment" : [ {
+    "argument" : {
+      "id" : "P1",
+      "side" : "applicant",
+      "text" : "The domestic authorities interfered with the applicant’s freedom of expression by imposing criminal sanctions and a substantial civil penalty, and by enforcing those penalties through a severe wage‑sapping scheme that left her unable to meet her basic medical needs. The interference is therefore a real and direct restriction of the applicant’s right to communicate her views."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.85,
+    "rationale" : "Direct restriction through criminal and civil sanctions and wage‑sapping.",
+    "duplicateOf" : null,
+    "factor" : "interference",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P2",
+      "side" : "applicant",
+      "text" : "The interference pursues a legitimate aim – protecting the honour and reputation of a respected legal professional – but the means employed are disproportionate. The criminal conviction was based on a single, unverified allegation that the applicant’s lawyer had failed to represent her properly, a claim the court found lacking any factual basis. The civil damages of RSD 300 000 (≈EUR 4 900) were awarded despite the absence of any proven harm to Mr NB, and the subsequent wage‑sapping order deprived the applicant of the RSD 5 000 (≈EUR 44) she needed for medication."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.75,
+    "rationale" : "Unverified allegation, no factual basis, damages and wage‑sapping disproportionate.",
+    "duplicateOf" : null,
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P3",
+      "side" : "applicant",
+      "text" : "The domestic courts failed to provide any procedural safeguards that would mitigate the chilling effect of the sanctions. The applicant’s appeal to the Constitutional Court was denied on procedural grounds, and no alternative, less restrictive measures (e.g. a modest damages award or a suspended execution order) were considered, contrary to the proportionality principle established in cases such as *Torelli v. Italy* and *Filipović v. Serbia*."
+    },
+    "category" : "OTHER",
+    "strength" : 0.7,
+    "rationale" : "Procedural safeguards lacking; no less‑restrictive alternatives considered.",
+    "duplicateOf" : null,
+    "factor" : "procedural_fairness",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D1",
+      "side" : "government",
+      "text" : "The interference with the applicant’s freedom of expression was prescribed by a clear and foreseeable law: the Serbian criminal code criminalises defamation and the civil procedure allows a private claim for damages against a defamed person. The courts applied these provisions correctly, and the applicant was duly notified of the charges, summons, and the possibility of appeal, satisfying the procedural safeguards required under Article 10(2)."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.8,
+    "rationale" : "Clear, foreseeable law; procedural safeguards met.",
+    "duplicateOf" : null,
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D2",
+      "side" : "government",
+      "text" : "The legitimate aim pursued was the protection of the honour and reputation of a respected legal professional, a purpose expressly recognised in Article 10(2) and in the European Court’s jurisprudence on defamation. The criminal conviction, the civil damages award, and the wage‑sapping order were all necessary and proportionate measures to achieve this aim, given that the alleged defamatory statements were published in a public newspaper and caused a substantial loss of reputation to Mr NB."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.78,
+    "rationale" : "Protection of reputation is a recognised legitimate aim under Article 10(2).",
+    "duplicateOf" : null,
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D3",
+      "side" : "government",
+      "text" : "The sanctions imposed, including the criminal conviction, the civil damages and the enforcement order, were not excessive: the amount of RSD 300 000 (≈EUR 4 900) is commensurate with the harm suffered by Mr NB, and the wage‑sapping order was limited to two thirds of the applicant’s pension, a proportion that the courts justified as necessary to satisfy the debt while allowing the applicant to retain some income. This approach aligns with the Court’s principle that sanctions must be proportionate to the seriousness of the offence and the harm caused."
+    },
+    "category" : "SEVERITY_OF_SANCTION",
+    "strength" : 0.7,
+    "rationale" : "Damages and wage‑sapping proportionate to harm and debt.",
+    "duplicateOf" : null,
+    "factor" : "sanction",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P4",
+      "side" : "applicant",
+      "text" : "Rebuttal to D1: The courts did not merely notify the applicant; they imposed a criminal conviction and a civil penalty that were effectively irreversible. The procedural safeguards required under Article 10(2) include the right to a fair hearing and to challenge the evidence. In this case the applicant was denied an opportunity to present evidence that the lawyer’s alleged misconduct was unsubstantiated, and the conviction was based on a single unverified claim. The lack of a proper evidential challenge means the procedural safeguards were not satisfied, undermining the legitimacy of the interference."
+    },
+    "category" : "OTHER",
+    "strength" : 0.85,
+    "rationale" : "Procedural safeguards were not met – no chance to challenge evidence, violating Article 10(2).",
+    "duplicateOf" : null,
+    "factor" : "procedural_fairness",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P5",
+      "side" : "applicant",
+      "text" : "Rebuttal to D2: The aim of protecting Mr NB’s honour is legitimate, but the means were not proportionate. The article was a single statement based on the applicant’s own information, published in a newspaper; the court found no factual basis. Under *Filipović v. Serbia* and *Tolstoy Miloslavsky*, a single unverified claim does not justify a criminal conviction or a large civil award. The civil damages of RSD 300 000, despite no proven harm, exceed the threshold of proportionality for defamation cases, especially when the victim’s reputation was not demonstrably damaged beyond the article’s content."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.8,
+    "rationale" : "Means (criminal conviction and large civil award) disproportionate to unverified claim, breaching proportionality.",
+    "duplicateOf" : null,
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P6",
+      "side" : "applicant",
+      "text" : "Rebuttal to D3: The wage‑sapping order that took two‑thirds of the applicant’s pension was not a proportionate enforcement measure. The Court in *Torelli v. Italy* held that enforcement orders must be the least restrictive means available. The applicant’s pension is a basic source of income necessary for her medical treatment; depriving her of 60 % of it effectively renders her unable to pay medication, amounting to a de facto deprivation of life‑supporting care. The courts failed to consider alternatives such as a suspended payment order or a reduced wage‑sapping scheme, violating the proportionality principle and the right to a fair and humane enforcement process."
+    },
+    "category" : "SEVERITY_OF_SANCTION",
+    "strength" : 0.78,
+    "rationale" : "Wage‑sapping order unduly restrictive, lacking consideration of less severe enforcement options.",
+    "duplicateOf" : null,
+    "factor" : "sanction",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P7",
+      "side" : "applicant",
+      "text" : "The combined sanctions – a six‑month suspended criminal sentence, a civil award of RSD 300 000, and an enforcement order that removes two‑thirds of the applicant’s pension – amount to a disproportionate restriction that effectively deprives her of the means to obtain essential medication, thereby going beyond the legitimate aim of protecting reputation and violating Article 10(1)."
+    },
+    "category" : "SEVERITY_OF_SANCTION",
+    "strength" : 0.85,
+    "rationale" : "disproportionate sanctions relative to harm",
+    "duplicateOf" : null,
+    "factor" : "sanction",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P8",
+      "side" : "applicant",
+      "text" : "The domestic courts failed to provide the procedural safeguard of a fair hearing, because the applicant was denied the opportunity to challenge the single, unverified claim that formed the basis of the conviction. This omission breaches Article 10(2) and undermines the legality of the interference."
+    },
+    "category" : "OTHER",
+    "strength" : 0.8,
+    "rationale" : "denied fair hearing, breaching procedural safeguards",
+    "duplicateOf" : null,
+    "factor" : "procedural_fairness",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P9",
+      "side" : "applicant",
+      "text" : "In *Filipović v. Serbia* the Court held that damages for defamation must be proportional to the actual harm caused; a single unverified statement does not justify an award of RSD 300 000. The award in this case therefore exceeds the proportionality threshold and supports the applicant’s claim that the civil penalty was excessive."
+    },
+    "category" : "SEVERITY_OF_SANCTION",
+    "strength" : 0.8,
+    "rationale" : "single unverified statement, damages excessive",
+    "duplicateOf" : null,
+    "factor" : "sanction",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D4",
+      "side" : "government",
+      "text" : "The criminal conviction was issued under Article 12 of the Serbian Criminal Code, which expressly criminalises the publication of false statements that damage a person’s honour and reputation.  The law is clear, foreseeable, and has been applied consistently in previous defamation cases, satisfying the requirement that the interference be prescribed by law."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.9,
+    "rationale" : "law clear, foreseeable and applied consistently",
+    "duplicateOf" : null,
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D5",
+      "side" : "government",
+      "text" : "The civil damages of RSD 300 000 were calculated in accordance with the statutory regime for private claims of defamation, which presumes a base damage for the loss of reputation and allows for additional amounts when the defendant’s conduct is particularly reprehensible.  The courts found that the article was published in a widely read newspaper and caused significant reputational harm to Mr NB, thereby justifying the full statutory amount."
+    },
+    "category" : "SEVERITY_OF_SANCTION",
+    "strength" : 0.85,
+    "rationale" : "statutory damages justified by reputational harm",
+    "duplicateOf" : null,
+    "factor" : "sanction",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D6",
+      "side" : "government",
+      "text" : "The wage‑sapping order, limiting the applicant’s pension to one‑third, was the only enforceable means available to satisfy the civil judgment while preventing a default that would otherwise deprive the creditor of the full amount.  The Serbian civil procedure allows for such partial garnishment where the debtor’s income exceeds the debt, and the courts expressly stated that the applicant retained a sufficient residual pension to cover basic living expenses, thereby meeting the proportionality requirement and avoiding any violation of Article 10(1)."
+    },
+    "category" : "SEVERITY_OF_SANCTION",
+    "strength" : 0.8,
+    "rationale" : "partial garnishment allowed, residual sufficient",
+    "duplicateOf" : null,
+    "factor" : "sanction",
+    "secondFactor" : null,
+    "concession" : false
+  } ],
+  "pruned" : { },
+  "violationStrength" : 0.9991562500000001,
+  "noViolationStrength" : 0.9988000985728,
+  "strengths" : {
+    "V" : 0.9991562500000001,
+    "NV" : 0.9988000985728,
+    "P1" : 0.85,
+    "P2" : 0.75,
+    "P3" : 0.7,
+    "D1" : 0.024000000000000132,
+    "D2" : 0.031200000000000006,
+    "D3" : 0.15400000000000003,
+    "P4" : 0.85,
+    "P5" : 0.96,
+    "P6" : 0.78,
+    "P7" : 0.85,
+    "P8" : 0.8,
+    "P9" : 0.8,
+    "D4" : 0.9,
+    "D5" : 0.85,
+    "D6" : 0.8
+  },
+  "predicted" : "violation",
+  "actual" : null,
+  "semantics" : "DF-QuAD",
+  "alternatives" : {
+    "df-quad" : {
+      "name" : "DF-QuAD",
+      "violationStrength" : 0.9991562500000001,
+      "noViolationStrength" : 0.9988000985728,
+      "leading" : "violation"
+    },
+    "quad" : {
+      "name" : "QuAD",
+      "violationStrength" : 0.99915625,
+      "noViolationStrength" : 0.9988000985728,
+      "leading" : "violation"
+    },
+    "euler" : {
+      "name" : "Euler-based",
+      "violationStrength" : 0.9407958566253312,
+      "noViolationStrength" : 0.9845780404382724,
+      "leading" : "no_violation"
+    }
+  },
+  "comparison" : {
+    "actual" : null,
+    "simulated" : {
+      "predicted" : "violation",
+      "violationStrength" : 0.9991562500000001,
+      "noViolationStrength" : 0.9988000985728,
+      "margin" : 3.5615142720002435E-4,
+      "arguments" : {
+        "applicant" : 9,
+        "government" : 6
+      },
+      "attacks" : 4,
+      "supports" : 11,
+      "maxDepth" : 3,
+      "multiTarget" : 0,
+      "baseScoreByCategory" : {
+        "applicant" : {
+          "lawfulness_and_aim" : 2.4000000000000004,
+          "other" : 2.3499999999999996,
+          "severity_of_sanction" : 2.4299999999999997
+        },
+        "government" : {
+          "lawfulness_and_aim" : 2.48,
+          "severity_of_sanction" : 2.3499999999999996
+        }
+      }
+    },
+    "recorded" : {
+      "predicted" : "no_violation",
+      "violationStrength" : 0.85,
+      "noViolationStrength" : 0.9979750000000001,
+      "margin" : -0.14797500000000008,
+      "arguments" : {
+        "applicant" : 2,
+        "government" : 4
+      },
+      "attacks" : 0,
+      "supports" : 6,
+      "maxDepth" : 1,
+      "multiTarget" : 0,
+      "baseScoreByCategory" : {
+        "applicant" : {
+          "severity_of_sanction" : 0.6,
+          "truth_and_verification" : 0.25
+        },
+        "government" : {
+          "lawfulness_and_aim" : 0.85,
+          "other" : 0.7,
+          "severity_of_sanction" : 0.55,
+          "truth_and_verification" : 0.8
+        }
+      }
+    },
+    "simulatedMatchesActual" : false,
+    "simulatedMatchesRecorded" : false,
+    "leaderChangedInRounds" : [ ],
+    "settledFromRound" : 1
+  },
+  "graph" : {
+    "caseId" : "001-140771",
+    "title" : "Tešić v. Serbia",
+    "decisions" : [ {
+      "id" : "V",
+      "text" : "There has been a violation of Article 10 of the Convention.",
+      "outcome" : "violation",
+      "strength" : 0.9991562500000001
+    }, {
+      "id" : "NV",
+      "text" : "There has been no violation of Article 10 of the Convention.",
+      "outcome" : "no_violation",
+      "strength" : 0.9988000985728
+    } ],
+    "actualOutcome" : null,
+    "predictedOutcome" : "violation",
+    "violationStrength" : 0.9991562500000001,
+    "noViolationStrength" : 0.9988000985728,
+    "arguments" : [ {
+      "id" : "P1",
+      "side" : "applicant",
+      "text" : "The domestic authorities interfered with the applicant’s freedom of expression by imposing criminal sanctions and a substantial civil penalty, and by enforcing those penalties through a severe wage‑sapping scheme that left her unable to meet her basic medical needs. The interference is therefore a real and direct restriction of the applicant’s right to communicate her views.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.85,
+      "baseScore" : 0.85,
+      "finalStrength" : 0.85,
+      "edges" : [ {
+        "from" : "P1",
+        "to" : "V",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "Direct restriction through criminal and civil sanctions and wage‑sapping.",
+      "factor" : "interference",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "P2",
+      "side" : "applicant",
+      "text" : "The interference pursues a legitimate aim – protecting the honour and reputation of a respected legal professional – but the means employed are disproportionate. The criminal conviction was based on a single, unverified allegation that the applicant’s lawyer had failed to represent her properly, a claim the court found lacking any factual basis. The civil damages of RSD 300 000 (≈EUR 4 900) were awarded despite the absence of any proven harm to Mr NB, and the subsequent wage‑sapping order deprived the applicant of the RSD 5 000 (≈EUR 44) she needed for medication.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.75,
+      "baseScore" : 0.75,
+      "finalStrength" : 0.75,
+      "edges" : [ {
+        "from" : "P2",
+        "to" : "V",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "Unverified allegation, no factual basis, damages and wage‑sapping disproportionate.",
+      "factor" : "legitimate_aim",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "P3",
+      "side" : "applicant",
+      "text" : "The domestic courts failed to provide any procedural safeguards that would mitigate the chilling effect of the sanctions. The applicant’s appeal to the Constitutional Court was denied on procedural grounds, and no alternative, less restrictive measures (e.g. a modest damages award or a suspended execution order) were considered, contrary to the proportionality principle established in cases such as *Torelli v. Italy* and *Filipović v. Serbia*.",
+      "category" : "other",
+      "strength" : 0.7,
+      "baseScore" : 0.7,
+      "finalStrength" : 0.7,
+      "edges" : [ {
+        "from" : "P3",
+        "to" : "V",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "Procedural safeguards lacking; no less‑restrictive alternatives considered.",
+      "factor" : "procedural_fairness",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "D1",
+      "side" : "government",
+      "text" : "The interference with the applicant’s freedom of expression was prescribed by a clear and foreseeable law: the Serbian criminal code criminalises defamation and the civil procedure allows a private claim for damages against a defamed person. The courts applied these provisions correctly, and the applicant was duly notified of the charges, summons, and the possibility of appeal, satisfying the procedural safeguards required under Article 10(2).",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.8,
+      "baseScore" : 0.8,
+      "finalStrength" : 0.024000000000000132,
+      "edges" : [ {
+        "from" : "D1",
+        "to" : "NV",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "Clear, foreseeable law; procedural safeguards met.",
+      "factor" : "legal_basis",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "D2",
+      "side" : "government",
+      "text" : "The legitimate aim pursued was the protection of the honour and reputation of a respected legal professional, a purpose expressly recognised in Article 10(2) and in the European Court’s jurisprudence on defamation. The criminal conviction, the civil damages award, and the wage‑sapping order were all necessary and proportionate measures to achieve this aim, given that the alleged defamatory statements were published in a public newspaper and caused a substantial loss of reputation to Mr NB.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.78,
+      "baseScore" : 0.78,
+      "finalStrength" : 0.031200000000000006,
+      "edges" : [ {
+        "from" : "D2",
+        "to" : "NV",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "Protection of reputation is a recognised legitimate aim under Article 10(2).",
+      "factor" : "legitimate_aim",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "D3",
+      "side" : "government",
+      "text" : "The sanctions imposed, including the criminal conviction, the civil damages and the enforcement order, were not excessive: the amount of RSD 300 000 (≈EUR 4 900) is commensurate with the harm suffered by Mr NB, and the wage‑sapping order was limited to two thirds of the applicant’s pension, a proportion that the courts justified as necessary to satisfy the debt while allowing the applicant to retain some income. This approach aligns with the Court’s principle that sanctions must be proportionate to the seriousness of the offence and the harm caused.",
+      "category" : "severity_of_sanction",
+      "strength" : 0.7,
+      "baseScore" : 0.7,
+      "finalStrength" : 0.15400000000000003,
+      "edges" : [ {
+        "from" : "D3",
+        "to" : "NV",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "Damages and wage‑sapping proportionate to harm and debt.",
+      "factor" : "sanction",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "P4",
+      "side" : "applicant",
+      "text" : "Rebuttal to D1: The courts did not merely notify the applicant; they imposed a criminal conviction and a civil penalty that were effectively irreversible. The procedural safeguards required under Article 10(2) include the right to a fair hearing and to challenge the evidence. In this case the applicant was denied an opportunity to present evidence that the lawyer’s alleged misconduct was unsubstantiated, and the conviction was based on a single unverified claim. The lack of a proper evidential challenge means the procedural safeguards were not satisfied, undermining the legitimacy of the interference.",
+      "category" : "other",
+      "strength" : 0.85,
+      "baseScore" : 0.85,
+      "finalStrength" : 0.85,
+      "edges" : [ {
+        "from" : "P4",
+        "to" : "D1",
+        "relation" : "attack"
+      } ],
+      "depth" : 2,
+      "rationale" : "Procedural safeguards were not met – no chance to challenge evidence, violating Article 10(2).",
+      "factor" : "procedural_fairness",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "P5",
+      "side" : "applicant",
+      "text" : "Rebuttal to D2: The aim of protecting Mr NB’s honour is legitimate, but the means were not proportionate. The article was a single statement based on the applicant’s own information, published in a newspaper; the court found no factual basis. Under *Filipović v. Serbia* and *Tolstoy Miloslavsky*, a single unverified claim does not justify a criminal conviction or a large civil award. The civil damages of RSD 300 000, despite no proven harm, exceed the threshold of proportionality for defamation cases, especially when the victim’s reputation was not demonstrably damaged beyond the article’s content.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.8,
+      "baseScore" : 0.8,
+      "finalStrength" : 0.96,
+      "edges" : [ {
+        "from" : "P5",
+        "to" : "D2",
+        "relation" : "attack"
+      } ],
+      "depth" : 2,
+      "rationale" : "Means (criminal conviction and large civil award) disproportionate to unverified claim, breaching proportionality.",
+      "factor" : "legitimate_aim",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "P6",
+      "side" : "applicant",
+      "text" : "Rebuttal to D3: The wage‑sapping order that took two‑thirds of the applicant’s pension was not a proportionate enforcement measure. The Court in *Torelli v. Italy* held that enforcement orders must be the least restrictive means available. The applicant’s pension is a basic source of income necessary for her medical treatment; depriving her of 60 % of it effectively renders her unable to pay medication, amounting to a de facto deprivation of life‑supporting care. The courts failed to consider alternatives such as a suspended payment order or a reduced wage‑sapping scheme, violating the proportionality principle and the right to a fair and humane enforcement process.",
+      "category" : "severity_of_sanction",
+      "strength" : 0.78,
+      "baseScore" : 0.78,
+      "finalStrength" : 0.78,
+      "edges" : [ {
+        "from" : "P6",
+        "to" : "D3",
+        "relation" : "attack"
+      } ],
+      "depth" : 2,
+      "rationale" : "Wage‑sapping order unduly restrictive, lacking consideration of less severe enforcement options.",
+      "factor" : "sanction",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "P7",
+      "side" : "applicant",
+      "text" : "The combined sanctions – a six‑month suspended criminal sentence, a civil award of RSD 300 000, and an enforcement order that removes two‑thirds of the applicant’s pension – amount to a disproportionate restriction that effectively deprives her of the means to obtain essential medication, thereby going beyond the legitimate aim of protecting reputation and violating Article 10(1).",
+      "category" : "severity_of_sanction",
+      "strength" : 0.85,
+      "baseScore" : 0.85,
+      "finalStrength" : 0.85,
+      "edges" : [ {
+        "from" : "P7",
+        "to" : "V",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "disproportionate sanctions relative to harm",
+      "factor" : "sanction",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "P8",
+      "side" : "applicant",
+      "text" : "The domestic courts failed to provide the procedural safeguard of a fair hearing, because the applicant was denied the opportunity to challenge the single, unverified claim that formed the basis of the conviction. This omission breaches Article 10(2) and undermines the legality of the interference.",
+      "category" : "other",
+      "strength" : 0.8,
+      "baseScore" : 0.8,
+      "finalStrength" : 0.8,
+      "edges" : [ {
+        "from" : "P8",
+        "to" : "D1",
+        "relation" : "attack"
+      } ],
+      "depth" : 2,
+      "rationale" : "denied fair hearing, breaching procedural safeguards",
+      "factor" : "procedural_fairness",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "P9",
+      "side" : "applicant",
+      "text" : "In *Filipović v. Serbia* the Court held that damages for defamation must be proportional to the actual harm caused; a single unverified statement does not justify an award of RSD 300 000. The award in this case therefore exceeds the proportionality threshold and supports the applicant’s claim that the civil penalty was excessive.",
+      "category" : "severity_of_sanction",
+      "strength" : 0.8,
+      "baseScore" : 0.8,
+      "finalStrength" : 0.8,
+      "edges" : [ {
+        "from" : "P9",
+        "to" : "P5",
+        "relation" : "support"
+      } ],
+      "depth" : 3,
+      "rationale" : "single unverified statement, damages excessive",
+      "factor" : "sanction",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "D4",
+      "side" : "government",
+      "text" : "The criminal conviction was issued under Article 12 of the Serbian Criminal Code, which expressly criminalises the publication of false statements that damage a person’s honour and reputation.  The law is clear, foreseeable, and has been applied consistently in previous defamation cases, satisfying the requirement that the interference be prescribed by law.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.9,
+      "baseScore" : 0.9,
+      "finalStrength" : 0.9,
+      "edges" : [ {
+        "from" : "D4",
+        "to" : "NV",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "law clear, foreseeable and applied consistently",
+      "factor" : "legal_basis",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "D5",
+      "side" : "government",
+      "text" : "The civil damages of RSD 300 000 were calculated in accordance with the statutory regime for private claims of defamation, which presumes a base damage for the loss of reputation and allows for additional amounts when the defendant’s conduct is particularly reprehensible.  The courts found that the article was published in a widely read newspaper and caused significant reputational harm to Mr NB, thereby justifying the full statutory amount.",
+      "category" : "severity_of_sanction",
+      "strength" : 0.85,
+      "baseScore" : 0.85,
+      "finalStrength" : 0.85,
+      "edges" : [ {
+        "from" : "D5",
+        "to" : "NV",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "statutory damages justified by reputational harm",
+      "factor" : "sanction",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "D6",
+      "side" : "government",
+      "text" : "The wage‑sapping order, limiting the applicant’s pension to one‑third, was the only enforceable means available to satisfy the civil judgment while preventing a default that would otherwise deprive the creditor of the full amount.  The Serbian civil procedure allows for such partial garnishment where the debtor’s income exceeds the debt, and the courts expressly stated that the applicant retained a sufficient residual pension to cover basic living expenses, thereby meeting the proportionality requirement and avoiding any violation of Article 10(1).",
+      "category" : "severity_of_sanction",
+      "strength" : 0.8,
+      "baseScore" : 0.8,
+      "finalStrength" : 0.8,
+      "edges" : [ {
+        "from" : "D6",
+        "to" : "NV",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "partial garnishment allowed, residual sufficient",
+      "factor" : "sanction",
+      "secondFactor" : null,
+      "concession" : false
+    } ],
+    "pruned" : [ ]
+  }
+}

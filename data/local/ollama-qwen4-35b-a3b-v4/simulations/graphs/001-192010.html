@@ -1,0 +1,599 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QBAF Graph</title>
+<style>
+  :root {
+    --bg: #f7f7f5; --panel: #ffffff; --text: #1d1d1f; --muted: #6b6b70; --line: #e2e2e0;
+    --violation: #b03a2e; --no-violation: #1f6f8b;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #161618; --panel: #1f1f22; --text: #ececee; --muted: #9a9aa0; --line: #333338;
+            --violation: #e06c5f; --no-violation: #5fb3d1; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Arial, sans-serif; }
+  main { max-width: 1200px; margin: 0 auto; padding: 24px 16px 48px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  .sub { color: var(--muted); margin: 0 0 20px; }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; margin-bottom: 16px; }
+  .verdict { display: flex; flex-wrap: wrap; gap: 24px; align-items: center; }
+  .verdict .item b { display: block; font-size: 13px; color: var(--muted); font-weight: 500; }
+  .verdict .item span { font-size: 18px; font-weight: 600; }
+  .ok { color: #2e8b57; } .bad { color: #c0392b; }
+  .bars { flex: 1 1 320px; }
+  .bar { display: flex; align-items: center; gap: 8px; margin: 4px 0; }
+  .bar .label { width: 120px; font-size: 13px; }
+  .bar .track { flex: 1; height: 14px; background: var(--line); border-radius: 7px; overflow: hidden; }
+  .bar .fill { height: 100%; border-radius: 7px; }
+  .bar .num { width: 52px; font-variant-numeric: tabular-nums; font-size: 13px; text-align: left; }
+  svg { width: 100%; height: auto; display: block; direction: ltr; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; margin-top: 8px; }
+  .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-left: 6px; vertical-align: -1px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: right; padding: 8px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 500; font-size: 13px; }
+  td.en { direction: ltr; text-align: left; }
+  tr.selected { background: color-mix(in srgb, var(--no-violation) 14%, transparent); }
+  .chip { display: inline-block; padding: 1px 8px; border-radius: 10px; color: #fff; font-size: 12px; white-space: nowrap; }
+  .table-wrap { overflow-x: auto; }
+  .node { cursor: pointer; }
+</style>
+</head>
+<body>
+<main>
+  <h1 id="title"></h1>
+  <p class="sub">גרף QBAF (Baroni, Rago &amp; Toni 2019) עם שני קודקודי החלטה: V — הפרה, NV — אין הפרה. כל טיעון תוקף (−, מקווקו) או תומך (+, רציף) בהחלטה ו/או בטיעונים אחרים — טיעון אחד יכול לענות לכמה קודקודים.
+    השופט קובע ציון בסיס τ לכל טיעון; העוצמה הסופית σ מחושבת בסמנטיקה הדרגתית (ברירת מחדל DF-QuAD). שתי ההחלטות מתחילות ב-0.5, ומנצחת ההחלטה שה-σ שלה גבוה יותר.</p>
+
+  <section class="panel verdict">
+    <div class="item"><b>הכרעת המערכת</b><span id="predicted"></span></div>
+    <div class="item"><b>הכרעת בית הדין</b><span id="actual"></span></div>
+    <div class="item"><b>התאמה</b><span id="match"></span></div>
+    <div class="bars" id="bars"></div>
+  </section>
+
+  <section class="panel">
+    <svg id="graph" role="img" aria-label="QBAF graph"></svg>
+    <div class="legend" id="legend"></div>
+  </section>
+
+  <section class="panel table-wrap">
+    <table>
+      <thead><tr><th>#</th><th>צד</th><th>יחס</th><th>קטגוריה</th><th>τ</th><th>σ</th><th>טיעון</th><th>נימוק השופט</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </section>
+</main>
+<script>
+const DATA = {
+  "caseId" : "001-192010",
+  "title" : "Wirtschafts-Trend Zeitschriften-Verlagsgesellschaft m.b.H. (no 3) v. Austria",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.4589650713926966
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.5897363865104206
+  } ],
+  "actualOutcome" : null,
+  "predictedOutcome" : "no_violation",
+  "violationStrength" : 0.4589650713926966,
+  "noViolationStrength" : 0.5897363865104206,
+  "arguments" : [ {
+    "id" : "P1",
+    "side" : "applicant",
+    "text" : "The article concerned a matter of overwhelming public interest: the flight of a sitting member of Parliament suspected of aggravated fraud and fraudulent conversion, the international arrest warrant issued against him, and his subsequent arrest in Brazil. The applicant company, as publisher of a weekly news magazine, was performing its role of press monitoring in reporting on events that had captivated national attention, and the domestic courts failed to accord sufficient weight to the public's right to receive information on this topic.",
+    "category" : "public_interest",
+    "strength" : 0.82,
+    "baseScore" : 0.82,
+    "finalStrength" : 0.82,
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Strong public-interest context: flight of sitting MP, international warrant, arrest; press reporting role weighs heavily in Art. 10 balancing.",
+    "factor" : "public_interest",
+    "secondFactor" : "speaker_role",
+    "concession" : false
+  }, {
+    "id" : "P2",
+    "side" : "applicant",
+    "text" : "The domestic courts, in particular the Court of Appeal, adopted an implausible interpretation of the term \"Bonnie and Clyde\" that ignored both the article's overall ironic tone and its explicit statement that no suspicion existed against Mrs G. The article used the comparison to characterise a couple on the run in a colourful journalistic manner; reading it as an accusation that Mrs G. participated in criminal offences requires disregarding the contextual cues, including the humorous framing and the disclaimer expressly clearing her of wrongdoing.",
+    "category" : "content_and_form",
+    "strength" : 0.72,
+    "baseScore" : 0.72,
+    "finalStrength" : 0.07542068897728516,
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "P2",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Contextual cues—ironic tone and explicit disclaimer clearing Mrs G.—make the domestic courts' literal reading implausible under Art. 10.",
+    "factor" : "tone_and_form",
+    "secondFactor" : "domestic_reasoning",
+    "concession" : false
+  }, {
+    "id" : "P3",
+    "side" : "applicant",
+    "text" : "Mrs G. herself contributed to the public discourse by giving interviews about the events following Mr R.'s arrest and by allowing her picture to be taken by journalists, thereby voluntarily inserting herself into media coverage of a highly newsworthy criminal case. A person who actively engages with the press on a matter of public concern must be expected to exhibit a greater degree of tolerance towards media commentary than a private individual who has done nothing to attract attention.",
+    "category" : "prior_conduct",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "finalStrength" : 0.10449999999999998,
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "P3",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Mrs G. voluntarily engaged press and allowed photos; ECtHR case-law grants wider press latitude for persons who courted publicity.",
+    "factor" : "prior_conduct",
+    "secondFactor" : "target_status",
+    "concession" : false
+  }, {
+    "id" : "D1",
+    "side" : "government",
+    "text" : "The domestic courts' finding that the comparison with \"Bonnie and Clyde\" constituted defamation was a reasonable interpretation that fell squarely within the State's margin of appreciation. The Supreme Court of the United States in a famous 1967 film, and popular culture at large, associates \"Bonnie\" with a woman who actively participates in violent crime—bank robberies and killings. The Regional Court correctly noted that \"nobody would have connected Bonnie only with a naive angel\" but rather with a woman who would kill to assist the common purpose of escape. The domestic courts did not act unreasonably in finding that the average reader would make this connection, particularly given the well-documented cultural resonance of the reference.",
+    "category" : "other",
+    "strength" : 0.62,
+    "baseScore" : 0.62,
+    "finalStrength" : 0.39440533184000004,
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "V",
+      "relation" : "attack"
+    }, {
+      "from" : "D1",
+      "to" : "P2",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Cultural resonance of 'Bonnie and Clyde' as violent criminals is a specific, factually grounded point supporting the domestic courts' reading.",
+    "factor" : "domestic_reasoning",
+    "secondFactor" : "fact_or_opinion",
+    "concession" : false
+  }, {
+    "id" : "D2",
+    "side" : "government",
+    "text" : "Mrs G.'s voluntary engagement with the press does not strip her of her right to protection of her reputation. While the applicant company argues she inserted herself into public discourse, Mrs G. was not a public figure in her own right—she was the cohabitee of a suspect. The fact that she gave interviews after her partner's arrest does not constitute a waiver of her personality rights, especially regarding the specific defamatory comparison with a notorious criminal figure. Article 10 protects the press but also safeguards individual reputation; the domestic courts appropriately balanced these competing interests and found the \"Bonnie and Clyde\" comparison crossed the line into actionable defamation regardless of Mrs G.'s earlier press appearances.",
+    "category" : "status_of_person",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "finalStrength" : 0.5,
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "V",
+      "relation" : "attack"
+    }, {
+      "from" : "D2",
+      "to" : "P3",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Correctly identifies Mrs G. as a limited-purpose public figure; voluntary interviews do not waive reputation rights, but argument is somewhat general.",
+    "factor" : "target_status",
+    "secondFactor" : "competing_interest",
+    "concession" : false
+  }, {
+    "id" : "D3",
+    "side" : "government",
+    "text" : "The interference with the applicant company's freedom of expression was prescribed by law—specifically Section 111 § 1 of the Criminal Code (defamation) and Section 6 of the Media Act—and pursued the legitimate aim of protecting the reputation and rights of others. The domestic courts applied these provisions through a coherent chain of reasoning across multiple instances of jurisdiction, and the applicant company had full procedural safeguards to challenge the findings. The sanction imposed—compensation of ATS 20,000 (approximately 1,453 euros) and publication of the judgment extract—was modest and proportionate, unlikely to produce any significant chilling effect on press freedom in Austria.",
+    "category" : "other",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.35151200000000005,
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "V",
+      "relation" : "attack"
+    }, {
+      "from" : "D3",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Standard Art. 10 § 2 checklist (lawful, legitimate aim, modest sanction); necessary but largely formulaic and does not address core balancing.",
+    "factor" : "necessity_overall",
+    "secondFactor" : "sanction",
+    "concession" : false
+  }, {
+    "id" : "P4",
+    "side" : "applicant",
+    "text" : "The domestic courts' reasoning reveals a manifest failure to consider the article as a whole, engaging only with isolated phrases stripped of their context. The article was titled \"Diary of an escape\" with the subtitle \"The reconstruction of a banal reality,\" used ironic language throughout (describing the couple as \"dreaming of a decent life as pub owners\"), and contained an express factual statement that \"no suspicion exists\" against Mrs G. The Court of Appeal itself acknowledged that the article \"expressly stated that no suspicion had existed against Mrs G.,\" yet concluded that defamation had nonetheless occurred—a finding that is internally contradictory and demonstrates that the courts substituted their own literal reading for the article's clearly ironic and exculpatory purpose.",
+    "category" : "other",
+    "strength" : 0.78,
+    "baseScore" : 0.78,
+    "finalStrength" : 0.05896800000000002,
+    "edges" : [ {
+      "from" : "P4",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "P4",
+      "to" : "D1",
+      "relation" : "attack"
+    }, {
+      "from" : "P4",
+      "to" : "P2",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Demonstrates concrete internal contradiction in domestic courts' reasoning (acknowledging disclaimer yet finding defamation), directly challenging proportionality of interference.",
+    "factor" : "domestic_reasoning",
+    "secondFactor" : "tone_and_form",
+    "concession" : false
+  }, {
+    "id" : "P5",
+    "side" : "applicant",
+    "text" : "The domestic courts applied an impossibly strict standard for journalistic metaphor by treating the \"Bonnie and Clyde\" comparison as a factual accusation rather than a value judgment or stylistic device. The article deployed the comparison repeatedly in quotation marks—a recognised journalistic convention signalling irony or non-literal usage—and situated it within a humorous narrative about a couple's mundane experiences in Brazil (hotel life, aspirations to run a bar). Even the Regional Court's original judgment, before being quashed, recognised that \"the average reader would have understood 'Bonnie and Clyde' as a synonym for a couple on the run\" and as \"a pictorial description with a humorous and entertaining message\"—an interpretation that the appellate courts rejected without demonstrating why the reader of a satirical weekly magazine would not share this understanding.",
+    "category" : "content_and_form",
+    "strength" : 0.72,
+    "baseScore" : 0.72,
+    "finalStrength" : 0.32399999999999995,
+    "edges" : [ {
+      "from" : "P5",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "P5",
+      "to" : "D1",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Strong factual support: quotation marks convention, original court's reasonable reading, and appellate rejection without adequate justification.",
+    "factor" : "tone_and_form",
+    "secondFactor" : "fact_or_opinion",
+    "concession" : false
+  }, {
+    "id" : "P6",
+    "side" : "applicant",
+    "text" : "The permanent injunction prohibiting the applicant company from publishing Mrs G.'s picture while comparing her and Mr R. with \"Bonnie and Clyde\" constitutes a prior restraint on future reporting that produces a far greater chilling effect than the modest monetary sanction alone would have. By foreclosing an entire category of journalistic expression—any future report connecting Mrs G. with criminal offences or using the \"Bonnie and Clyde\" comparison—the Supreme Court's ruling imposes a restriction disproportionate to the protective aim pursued, particularly given that the article contained an explicit disclaimer clearing Mrs G. of wrongdoing and that the comparison appeared in quotation marks as an acknowledged metaphor about a couple on the run.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "finalStrength" : 0.12122,
+    "edges" : [ {
+      "from" : "P6",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "P6",
+      "to" : "D3",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Permanent injunction is a genuine concern for press freedom, but ECtHR case-law treats post hoc judicial injunctions differently from prior restraints.",
+    "factor" : "sanction",
+    "secondFactor" : "necessity_overall",
+    "concession" : false
+  }, {
+    "id" : "D4",
+    "side" : "government",
+    "text" : "The applicant company's argument that the injunction constitutes an impermissible prior restraint mischaracterises its nature: it is a permanent injunction imposed as a remedy after adjudicated defamation proceedings, with full procedural safeguards, not a system of prior censorship. The Court's case-law consistently distinguishes between such post hoc sanctions imposed by judicial authority after adversarial proceedings and genuine prior restraints, finding the former generally less dangerous to press freedom where the underlying proceedings afford adequate safeguards.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.42,
+    "baseScore" : 0.42,
+    "finalStrength" : 0.42,
+    "edges" : [ {
+      "from" : "D4",
+      "to" : "V",
+      "relation" : "attack"
+    }, {
+      "from" : "D4",
+      "to" : "P6",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Technically accurate legal distinction between post hoc injunction and prior restraint, but does not address whether the injunction was proportionate.",
+    "factor" : "sanction",
+    "secondFactor" : "procedural_fairness",
+    "concession" : false
+  }, {
+    "id" : "D5",
+    "side" : "government",
+    "text" : "The applicant company repeatedly invokes the article's allegedly ironic tone to explain away the \"Bonnie and Clyde\" comparison, yet irony is a recognised vehicle for conveying meaning—including harmful meaning—and does not immunise a publisher from defamation liability. A comparison with notorious violent criminals who killed fourteen people in two years carries an inherent defamatory imputation of criminal participation for the female counterpart, and the presence of quotation marks or an ironic framing does not negate the impression created in readers' minds, as the Regional Court itself ultimately confirmed when applying the Court of Appeal's binding legal assessment.",
+    "category" : "content_and_form",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "finalStrength" : 0.55,
+    "edges" : [ {
+      "from" : "D5",
+      "to" : "V",
+      "relation" : "attack"
+    }, {
+      "from" : "D5",
+      "to" : "P2",
+      "relation" : "attack"
+    }, {
+      "from" : "D5",
+      "to" : "P4",
+      "relation" : "attack"
+    }, {
+      "from" : "D5",
+      "to" : "P5",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Important principle that irony can convey defamatory meaning, but somewhat contradicts the article's explicit disclaimer and quotation-mark convention.",
+    "factor" : "tone_and_form",
+    "secondFactor" : "fact_or_opinion",
+    "concession" : false
+  }, {
+    "id" : "D6",
+    "side" : "government",
+    "text" : "The applicant company's reliance on Mrs G.'s voluntary press engagement (P3) proves too much: if engaging with the media on a specific event forfeited one's right to protection of reputation regarding that event, any person thrust into the public eye against their will—such as the cohabitee of a person facing criminal prosecution—would have no recourse against defamatory characterisations. The domestic courts correctly recognised that Mrs G. was not a public figure who had sought office or public attention; her interviews were prompted by crisis, and her tolerance threshold should be assessed with sensitivity to the involuntary nature of her media exposure, which the Court's case-law protects as a particularly vulnerable category of public figure.",
+    "category" : "status_of_person",
+    "strength" : 0.62,
+    "baseScore" : 0.62,
+    "finalStrength" : 0.62,
+    "edges" : [ {
+      "from" : "D6",
+      "to" : "V",
+      "relation" : "attack"
+    }, {
+      "from" : "D6",
+      "to" : "P3",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Persuasive distinction between voluntary public figure and involuntary semi-public figure; aligns with ECtHR protection of persons drawn into public eye by crisis.",
+    "factor" : "target_status",
+    "secondFactor" : "prior_conduct",
+    "concession" : false
+  }, {
+    "id" : "D7",
+    "side" : "government",
+    "text" : "Even if the article's primary audience understood \"Bonnie and Clyde\" as a humorous shorthand for a couple on the run, the applicant company chose to publish Mrs G.'s photograph alongside this comparison in a widely circulated weekly magazine; by doing so, it exposed Mrs G. to a broader readership—including individuals unfamiliar with the article's ironic register—who might draw the literal connection to violent criminal participation that the domestic courts identified. The publisher cannot invoke a narrow \"sophisticated reader\" assumption to justify a comparison whose defamatory potential extends to the general public.",
+    "category" : "content_and_form",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.4,
+    "edges" : [ {
+      "from" : "D7",
+      "to" : "V",
+      "relation" : "attack"
+    }, {
+      "from" : "D7",
+      "to" : "P2",
+      "relation" : "attack"
+    }, {
+      "from" : "D7",
+      "to" : "P4",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Reach-and-impact point about mass-media exposure is plausible but speculative; the article's context and quotation marks mitigate the literal-reading risk.",
+    "factor" : "reach_and_impact",
+    "secondFactor" : "tone_and_form",
+    "concession" : false
+  }, {
+    "id" : "D8",
+    "side" : "government",
+    "text" : "The applicant company's argument that the injunction constitutes a disproportionate prior restraint (P6) ignores the fact that the injunction is narrowly tailored: it prohibits only the specific combination of Mrs G.'s photograph with the \"Bonnie and Clyde\" comparison or with connections to criminal offences. It does not bar the company from reporting on Mrs G., from publishing her photograph in other contexts, or from using the \"Bonnie and Clyde\" metaphor about other individuals. Such a targeted remedy, imposed after full adversarial proceedings, is the least intrusive means of vindicing Mrs G.'s reputation without imposing a blanket ban on reporting.",
+    "category" : "other",
+    "strength" : 0.62,
+    "baseScore" : 0.62,
+    "finalStrength" : 0.62,
+    "edges" : [ {
+      "from" : "D8",
+      "to" : "V",
+      "relation" : "attack"
+    }, {
+      "from" : "D8",
+      "to" : "P6",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Narrow tailoring of the injunction is factually accurate and directly rebuts the prior-restraint claim; a strong proportionality counterpoint.",
+    "factor" : "necessity_overall",
+    "secondFactor" : "alternatives",
+    "concession" : false
+  }, {
+    "id" : "D9",
+    "side" : "government",
+    "text" : "The applicant company's repeated emphasis on the explicit disclaimer that \"no suspicion exists\" against Mrs G. is self-defeating: if the article already expressly cleared her of wrongdoing, the additional \"Bonnie and Clyde\" comparison served no journalistic purpose in informing the public about the criminal proceedings; its only function was to create a sensationalist association with violent crime, which the domestic courts were entitled to find defamatory. The disclaimer does not cure the harm caused by the comparison—it merely highlights that the comparison was gratuitous rather than necessary to the public's right to information.",
+    "category" : "truth_and_verification",
+    "strength" : 0.72,
+    "baseScore" : 0.72,
+    "finalStrength" : 0.72,
+    "edges" : [ {
+      "from" : "D9",
+      "to" : "V",
+      "relation" : "attack"
+    }, {
+      "from" : "D9",
+      "to" : "P2",
+      "relation" : "attack"
+    }, {
+      "from" : "D9",
+      "to" : "P4",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Sharp logical insight: the disclaimer proves the comparison was gratuitous, not necessary for public information; effectively undermines the applicant's core defense.",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : "public_interest",
+    "concession" : false
+  } ],
+  "pruned" : [ ]
+};
+
+const COLORS = {
+  public_interest: "#2f7fc1", status_of_person: "#8e5bb5", prior_conduct: "#c2408a",
+  truth_and_verification: "#1a9a7f", content_and_form: "#d3732a", severity_of_sanction: "#b8962e",
+  lawfulness_and_aim: "#6b7785", other: "#9aa1a8"
+};
+const LABELS = { violation: "הפרה", no_violation: "אין הפרה" };
+const css = getComputedStyle(document.documentElement);
+const decisionColor = d => css.getPropertyValue(d === "violation" ? "--violation" : "--no-violation").trim();
+
+document.getElementById("title").textContent = DATA.title + " (" + DATA.caseId + ")";
+document.getElementById("predicted").textContent = LABELS[DATA.predictedOutcome] || DATA.predictedOutcome;
+document.getElementById("actual").textContent = LABELS[DATA.actualOutcome] || "לא נרשמה";
+const match = document.getElementById("match");
+// תיקי ציון המודל (data/model-score) נשמרים בלי הכרעת בית הדין
+if (DATA.actualOutcome) {
+  match.textContent = DATA.predictedOutcome === DATA.actualOutcome ? "✓ נכון" : "✗ לא נכון";
+  match.className = DATA.predictedOutcome === DATA.actualOutcome ? "ok" : "bad";
+}
+
+const DECISIONS = ["V", "NV"];
+const isDecision = id => DECISIONS.includes(id);
+const strengthOfDecision = { V: DATA.violationStrength, NV: DATA.noViolationStrength };
+const outcomeOf = { V: "violation", NV: "no_violation" };
+const textOf = Object.fromEntries((DATA.decisions || []).map(d => [d.id, d.text]));
+const bar = id => {
+  const s = strengthOfDecision[id];
+  return `<div class="bar"><span class="label">σ(${id}) ${LABELS[outcomeOf[id]]}</span>
+     <span class="track"><span class="fill" style="display:block;width:${s * 100}%;background:${decisionColor(outcomeOf[id])}"></span></span>
+     <span class="num">${s.toFixed(3)}</span></div>`;
+};
+document.getElementById("bars").innerHTML = bar("V") + bar("NV");
+
+// שכבות לפי המרחק הקצר מקודקוד החלטה. טיעון יכול לענות לכמה קודקודים: היעד הקרוב ביותר להחלטה קובע את מקומו
+const EDGES = DATA.arguments.flatMap(a => a.edges);
+const depth = { V: 0, NV: 0 }, parent = {};
+for (let changed = true; changed;) {
+  changed = false;
+  for (const e of EDGES) {
+    if (depth[e.to] == null) continue;
+    if (depth[e.from] == null || depth[e.to] + 1 < depth[e.from]) { depth[e.from] = depth[e.to] + 1; parent[e.from] = e.to; changed = true; }
+  }
+}
+const children = { ROOT: ["V", "NV"], V: [], NV: [] };
+DATA.arguments.forEach(a => { children[a.id] = []; });
+DATA.arguments.forEach(a => children[parent[a.id] ?? (a.side === "applicant" ? "V" : "NV")].push(a.id));
+let leaf = 0;
+const col = {};
+const place = id => {
+  if (!children[id].length) return (col[id] = leaf++);
+  const cs = children[id].map(place);
+  return (col[id] = (cs[0] + cs[cs.length - 1]) / 2);
+};
+place("ROOT");
+const maxDepth = Math.max(1, ...Object.values(depth));
+const W = Math.max(1000, leaf * 64 + 80), gapX = (W - 80) / Math.max(1, leaf), gapY = 110, R = 20;
+const height = 90 + maxDepth * gapY + 50;
+const pos = id => ({ x: 40 + gapX * (col[id] + 0.5), y: 50 + (depth[id] ?? 1) * gapY });
+const svg = document.getElementById("graph");
+svg.setAttribute("viewBox", `0 0 ${W} ${height}`);
+const NS = "http://www.w3.org/2000/svg";
+const el = (tag, attrs, parentNode = svg) => {
+  const e = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  parentNode.appendChild(e);
+  return e;
+};
+const ATTACK = "#B5532A", SUPPORT = "#2E7D4F";
+const defs = el("defs", {});
+for (const [id, color] of [["attack", ATTACK], ["support", SUPPORT]]) {
+  const m = el("marker", { id: "arrow-" + id, viewBox: "0 0 10 10", refX: 8.5, refY: 5, markerWidth: 8, markerHeight: 8,
+                           markerUnits: "userSpaceOnUse", orient: "auto-start-reverse" }, defs);
+  el("path", { d: "M 0 1 L 9 5 L 0 9 z", fill: color }, m);
+}
+const strengthOf = Object.fromEntries(DATA.arguments.map(a => [a.id, a.finalStrength]));
+const BOX_W = 200, BOX_H = 60;
+const anchor = (t, from, toDecision) => {
+  if (toDecision) return { x: Math.max(t.x - BOX_W / 2 + 14, Math.min(t.x + BOX_W / 2 - 14, from.x)), y: t.y + BOX_H / 2 };
+  const dx = from.x - t.x, dy = from.y - t.y, d = Math.hypot(dx, dy) || 1;
+  return { x: t.x + (dx / d) * (R + 3), y: t.y + (dy / d) * (R + 3) };
+};
+
+for (const e of EDGES) {
+  const p = pos(e.from), t = pos(e.to);
+  const attack = e.relation === "attack";
+  const end = anchor(t, p, isDecision(e.to));
+  let d, mx, my;
+  if (parent[e.from] === e.to) {
+    const sy = p.y - R, cy = (sy + end.y) / 2;
+    d = `M ${p.x} ${sy} C ${p.x} ${cy}, ${end.x} ${cy}, ${end.x} ${end.y}`;
+    mx = (p.x + end.x) / 2; my = cy;
+  } else {
+    const start = anchor(p, t, false);
+    const dx = end.x - start.x, dy = end.y - start.y, len = Math.hypot(dx, dy) || 1, bend = Math.min(60, len * 0.22);
+    const cx = (start.x + end.x) / 2 - (dy / len) * bend, cy = (start.y + end.y) / 2 + (dx / len) * bend;
+    d = `M ${start.x} ${start.y} Q ${cx} ${cy}, ${end.x} ${end.y}`;
+    mx = 0.25 * start.x + 0.5 * cx + 0.25 * end.x; my = 0.25 * start.y + 0.5 * cy + 0.25 * end.y;
+  }
+  el("path", { d, fill: "none", stroke: attack ? ATTACK : SUPPORT, "stroke-width": 1.2 + strengthOf[e.from] * 5,
+               "stroke-dasharray": attack ? "7 4" : "none", "stroke-opacity": parent[e.from] === e.to ? 0.85 : 0.6,
+               "marker-end": `url(#arrow-${attack ? "attack" : "support"})` });
+  el("text", { x: mx, y: my + 5, "text-anchor": "middle", "font-size": 16, "font-weight": 700,
+               fill: attack ? ATTACK : SUPPORT }).textContent = attack ? "−" : "+";
+}
+
+// שני קודקודי ההחלטה. ההחלטה המנצחת מודגשת במסגרת עבה; השנייה שקופה למחצה
+for (const id of DECISIONS) {
+  const cp = pos(id), s = strengthOfDecision[id], wins = DATA.predictedOutcome === outcomeOf[id];
+  const g = el("g", { opacity: wins || DATA.predictedOutcome === "undecided" ? 1 : 0.55 });
+  el("rect", { x: cp.x - BOX_W / 2, y: cp.y - BOX_H / 2, width: BOX_W, height: BOX_H, rx: 10,
+               fill: decisionColor(outcomeOf[id]), stroke: wins ? css.getPropertyValue("--text").trim() : "none",
+               "stroke-width": wins ? 3 : 0 }, g);
+  el("text", { x: cp.x, y: cp.y - 4, "text-anchor": "middle", fill: "#fff", "font-size": 15, "font-weight": 600 }, g)
+    .textContent = `${id} · ${LABELS[outcomeOf[id]]}`;
+  el("text", { x: cp.x, y: cp.y + 18, "text-anchor": "middle", fill: "#fff", "font-size": 14 }, g)
+    .textContent = `σ = ${s.toFixed(3)}${wins ? " ✓" : ""}`;
+  el("title", {}, g).textContent = `${textOf[id] || ""}\nτ = 0.50 (ניטרלי) · σ = ${s.toFixed(3)}`;
+}
+
+const edgesText = a => a.edges.map(e => `${e.relation === "attack" ? "תוקף את" : "תומך ב-"}${e.relation === "attack" ? " " : ""}${e.to}`).join(", ");
+for (const a of DATA.arguments) {
+  const p = pos(a.id);
+  const g = el("g", { class: "node", "data-id": a.id });
+  el("circle", { cx: p.x, cy: p.y, r: R, fill: COLORS[a.category] || "#9aa1a8",
+                 stroke: decisionColor(a.side === "applicant" ? "violation" : "no_violation"), "stroke-width": 3 }, g);
+  el("text", { x: p.x, y: p.y + 5, "text-anchor": "middle", fill: "#fff", "font-size": 13, "font-weight": 600 }, g).textContent = a.id;
+  el("text", { x: p.x + R + 5, y: p.y + 4, fill: css.getPropertyValue("--muted").trim(), "font-size": 11 }, g)
+    .textContent = a.finalStrength.toFixed(2);
+  el("title", {}, g).textContent = `${a.id} · ${a.edges.map(e => e.relation + "s " + e.to).join(", ")} · ${a.category} · τ ${a.baseScore.toFixed(2)} · σ ${a.finalStrength.toFixed(2)}\n${a.text}`;
+  g.addEventListener("click", () => select(a.id));
+}
+
+document.getElementById("legend").innerHTML =
+  `<span><i style="background:${SUPPORT}"></i>+ תמיכה</span><span><i style="background:${ATTACK}"></i>− התקפה</span>` +
+  Object.entries(COLORS).map(([k, color]) => `<span><i style="background:${color}"></i>${k}</span>`).join("");
+
+const rows = document.getElementById("rows");
+rows.innerHTML = DATA.arguments.map(a =>
+  `<tr id="row-${a.id}"><td><b>${a.id}</b></td><td>${a.side === "applicant" ? "המבקש" : "הממשלה"}</td>
+     <td>${edgesText(a)}</td>
+     <td><span class="chip" style="background:${COLORS[a.category] || "#9aa1a8"}">${a.category}</span></td>
+     <td>${a.baseScore.toFixed(2)}</td><td>${a.finalStrength.toFixed(2)}</td><td class="en"></td><td class="en"></td></tr>`).join("") +
+  (DATA.pruned || []).map(p =>
+  `<tr id="row-${p.id}" style="opacity:0.55"><td><b>${p.id}</b></td><td>${p.side === "applicant" ? "המבקש" : "הממשלה"}</td>
+     <td colspan="4">מוזג אל ${p.duplicateOf} (חוזר על אותה טענה, לא נספר פעמיים)</td><td class="en"></td><td class="en"></td></tr>`).join("");
+DATA.arguments.forEach(a => {
+  const cells = document.querySelectorAll(`#row-${a.id} td.en`);
+  cells[0].textContent = a.text;
+  cells[1].textContent = a.rationale || "";
+});
+(DATA.pruned || []).forEach(p => { document.querySelectorAll(`#row-${p.id} td.en`)[0].textContent = p.text; });
+
+function select(id) {
+  document.querySelectorAll("tr.selected").forEach(r => r.classList.remove("selected"));
+  const row = document.getElementById("row-" + id);
+  row.classList.add("selected");
+  row.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+</script>
+</body>
+</html>

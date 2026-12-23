@@ -1,0 +1,1172 @@
+{
+  "caseId" : "001-111421",
+  "title" : "Tatár and Fáber v. Hungary",
+  "rounds" : 3,
+  "maxArguments" : 3,
+  "events" : [ {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P1",
+    "text" : "The applicants' act was a symbolic political performance, not a public demonstration or assembly, and thus did not fall within the scope of the legal requirement to notify the police, as the Assembly Act distinguishes between types of events.",
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "V",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P2",
+    "text" : "The domestic court failed to assess whether the applicants' performance was protected as artistic or political expression under the principle of freedom of expression, and instead relied solely on the publication of a website announcement, which does not establish public notice or invitation.",
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "NV",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P3",
+    "text" : "The applicants did not invite any participants or public attendees; the website announcement was made by the applicants' organisation, but was not a public invitation, and the event was limited to a brief, unannounced, and non-organised act, which undermines the finding that it constituted an 'organised event' under the Assembly Act.",
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "NV",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D1",
+    "text" : "The applicants' act, which involved public exposure of clothing on a fence around Parliament, was an organised public event that met the definition of an 'assembly' under the Assembly Act, as it was publicly announced on the website of their organisation and was visible to members of the public, thereby falling within the scope of the law requiring prior notification.",
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "V",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D2",
+    "text" : "The domestic court correctly assessed that the publication of an announcement on the applicants' organisation's website constituted public notice, as it was accessible to the public and referenced in media coverage, satisfying the legal requirement for notice of an organised event under the Assembly Act.",
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "P2",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D3",
+    "text" : "The event was not limited to a private or unannounced act; the applicants' organisation made a public announcement on its website, which was independently reported by the media, confirming that the performance was visible and accessible to the public, thus establishing an organised event within the meaning of the Assembly Act.",
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "P3",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "P1",
+    "category" : "public_interest",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "rationale" : "Performance addressed political crisis, relevant to public debate",
+    "strengths" : {
+      "V" : 0.875,
+      "NV" : 0.5,
+      "P1" : 0.75
+    },
+    "violationStrength" : 0.875,
+    "noViolationStrength" : 0.5,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "P2",
+    "category" : "other",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "rationale" : "Artistic/political expression protected under freedom of expression",
+    "strengths" : {
+      "V" : 0.875,
+      "NV" : 0.2,
+      "P1" : 0.75,
+      "P2" : 0.6
+    },
+    "violationStrength" : 0.875,
+    "noViolationStrength" : 0.2,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "P3",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "rationale" : "Event was not unannounced; public visibility established by media and website",
+    "strengths" : {
+      "V" : 0.875,
+      "NV" : 0.09000000000000008,
+      "P1" : 0.75,
+      "P2" : 0.6,
+      "P3" : 0.55
+    },
+    "violationStrength" : 0.875,
+    "noViolationStrength" : 0.09000000000000008,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "D1",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "rationale" : "Website announcement meets public notice requirement under Assembly Act",
+    "strengths" : {
+      "V" : 0.45,
+      "NV" : 0.09000000000000008,
+      "P1" : 0.75,
+      "P2" : 0.6,
+      "P3" : 0.55,
+      "D1" : 0.85
+    },
+    "violationStrength" : 0.45,
+    "noViolationStrength" : 0.09000000000000008,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "D2",
+    "category" : "other",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "rationale" : "Court properly relied on public access and media coverage of announcement",
+    "strengths" : {
+      "V" : 0.45,
+      "NV" : 0.1845,
+      "P1" : 0.75,
+      "P2" : 0.18,
+      "P3" : 0.55,
+      "D1" : 0.85,
+      "D2" : 0.7
+    },
+    "violationStrength" : 0.45,
+    "noViolationStrength" : 0.1845,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "D3",
+    "category" : "public_interest",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "rationale" : "Performance visible and accessible to public, met criteria for organised event",
+    "strengths" : {
+      "V" : 0.45,
+      "NV" : 0.3649,
+      "P1" : 0.75,
+      "P2" : 0.18,
+      "P3" : 0.10999999999999999,
+      "D1" : 0.85,
+      "D2" : 0.7,
+      "D3" : 0.8
+    },
+    "violationStrength" : 0.45,
+    "noViolationStrength" : 0.3649,
+    "leading" : "violation"
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P4",
+    "text" : "The applicants' act was a brief, non-interactive, symbolic performance—similar to a public art installation—designed to convey a political message through artistic expression, not to organise or invite public participation. Such expressions, particularly when uninvited and unstructured, are protected under Article 10 as forms of artistic and political expression, and the domestic authorities' interpretation of the event as an 'organised assembly' fails to account for its fundamental character as a personal, non-interactive act of expression.",
+    "edges" : [ {
+      "from" : "P4",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "P4",
+      "to" : "D3",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P5",
+    "text" : "The publication of an announcement on the applicants' organisation's website, while accessible, was not a public invitation or notice to the general public; it was made by an organisation to its members and was not independently reported or widely disseminated. The media coverage of the incident, while brief, was not a result of the announcement but a consequence of the event's visibility, and thus does not establish that the event was publicly organised or invited.",
+    "edges" : [ {
+      "from" : "P5",
+      "to" : "NV",
+      "relation" : "attack"
+    }, {
+      "from" : "P5",
+      "to" : "P3",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "link",
+    "round" : 2,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D3",
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "P5",
+      "relation" : "attack"
+    } ],
+    "strengths" : {
+      "V" : 0.45,
+      "NV" : 0.3649,
+      "P1" : 0.75,
+      "P2" : 0.18,
+      "P3" : 0.10999999999999999,
+      "D1" : 0.85,
+      "D2" : 0.7,
+      "D3" : 0.8
+    },
+    "violationStrength" : 0.45,
+    "noViolationStrength" : 0.3649,
+    "leading" : "violation"
+  }, {
+    "type" : "link",
+    "round" : 2,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D1",
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "P4",
+      "relation" : "attack"
+    } ],
+    "strengths" : {
+      "V" : 0.45,
+      "NV" : 0.3649,
+      "P1" : 0.75,
+      "P2" : 0.18,
+      "P3" : 0.10999999999999999,
+      "D1" : 0.85,
+      "D2" : 0.7,
+      "D3" : 0.8
+    },
+    "violationStrength" : 0.45,
+    "noViolationStrength" : 0.3649,
+    "leading" : "violation"
+  }, {
+    "type" : "link",
+    "round" : 2,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D2",
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "P5",
+      "relation" : "attack"
+    } ],
+    "strengths" : {
+      "V" : 0.45,
+      "NV" : 0.3649,
+      "P1" : 0.75,
+      "P2" : 0.18,
+      "P3" : 0.10999999999999999,
+      "D1" : 0.85,
+      "D2" : 0.7,
+      "D3" : 0.8
+    },
+    "violationStrength" : 0.45,
+    "noViolationStrength" : 0.3649,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "P4",
+    "category" : "public_interest",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "rationale" : "Performance addressed political crisis, added to public debate",
+    "strengths" : {
+      "V" : 0.4659375,
+      "NV" : 0.34189899999999995,
+      "P1" : 0.75,
+      "P2" : 0.18,
+      "P3" : 0.16610000000000003,
+      "D1" : 0.85,
+      "D2" : 0.7,
+      "D3" : 0.698,
+      "P4" : 0.12750000000000006
+    },
+    "violationStrength" : 0.4659375,
+    "noViolationStrength" : 0.34189899999999995,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "P5",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "rationale" : "Website notice not public or independent; no evidence of public invitation",
+    "strengths" : {
+      "V" : 0.4659375,
+      "NV" : 0.3117215450248,
+      "P1" : 0.75,
+      "P2" : 0.18,
+      "P3" : 0.195998,
+      "D1" : 0.85,
+      "D2" : 0.7,
+      "D3" : 0.698,
+      "P4" : 0.12750000000000006,
+      "P5" : 0.054359999999999964
+    },
+    "violationStrength" : 0.4659375,
+    "noViolationStrength" : 0.3117215450248,
+    "leading" : "violation"
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P6",
+    "text" : "The applicants' act was a non-participatory, symbolic artistic performance—like a public art installation—designed to convey a political message through personal expression, not to invite or organise public participation. Such acts, lacking any interaction with the public or formal organisation, are protected under Article 10 as forms of artistic and political expression, and do not constitute an 'assembly' under the Assembly Act.",
+    "edges" : [ {
+      "from" : "P6",
+      "to" : "V",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P7",
+    "text" : "The publication of an announcement on the applicants' organisation's website was not publicly accessible to the general public in a way that constituted a public invitation; it was directed to members of the organisation and was not independently reported or widely disseminated. The media coverage was a result of the event's visibility, not a consequence of any public notice or invitation.",
+    "edges" : [ {
+      "from" : "P7",
+      "to" : "D3",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "link",
+    "round" : 3,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D2",
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "P4",
+      "relation" : "attack"
+    } ],
+    "strengths" : {
+      "V" : 0.45478125,
+      "NV" : 0.3341683115738319,
+      "P1" : 0.75,
+      "P2" : 0.18,
+      "P3" : 0.1496594000000001,
+      "D1" : 0.85,
+      "D2" : 0.7,
+      "D3" : 0.7694,
+      "P4" : 0.03825000000000012,
+      "P5" : 0.0415080000000001
+    },
+    "violationStrength" : 0.45478125,
+    "noViolationStrength" : 0.3341683115738319,
+    "leading" : "violation"
+  }, {
+    "type" : "link",
+    "round" : 3,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D1",
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "P6",
+      "relation" : "attack"
+    } ],
+    "strengths" : {
+      "V" : 0.45478125,
+      "NV" : 0.3341683115738319,
+      "P1" : 0.75,
+      "P2" : 0.18,
+      "P3" : 0.1496594000000001,
+      "D1" : 0.85,
+      "D2" : 0.7,
+      "D3" : 0.7694,
+      "P4" : 0.03825000000000012,
+      "P5" : 0.0415080000000001
+    },
+    "violationStrength" : 0.45478125,
+    "noViolationStrength" : 0.3341683115738319,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "P6",
+    "category" : "other",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "rationale" : "Artistic performance protected under freedom of expression",
+    "strengths" : {
+      "V" : 0.47010914062500003,
+      "NV" : 0.3341683115738319,
+      "P1" : 0.75,
+      "P2" : 0.18,
+      "P3" : 0.1496594000000001,
+      "D1" : 0.85,
+      "D2" : 0.7,
+      "D3" : 0.7694,
+      "P4" : 0.03825000000000012,
+      "P5" : 0.0415080000000001,
+      "P6" : 0.12750000000000006
+    },
+    "violationStrength" : 0.47010914062500003,
+    "noViolationStrength" : 0.3341683115738319,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "P7",
+    "category" : "public_interest",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "rationale" : "Media visibility does not equate to public invitation",
+    "strengths" : {
+      "V" : 0.47010914062500003,
+      "NV" : 0.1769006156640449,
+      "P1" : 0.75,
+      "P2" : 0.18,
+      "P3" : 0.49919782,
+      "D1" : 0.85,
+      "D2" : 0.7,
+      "D3" : 0.23082000000000003,
+      "P4" : 0.03825000000000012,
+      "P5" : 0.13845240000000003,
+      "P6" : 0.12750000000000006,
+      "P7" : 0.7
+    },
+    "violationStrength" : 0.47010914062500003,
+    "noViolationStrength" : 0.1769006156640449,
+    "leading" : "violation"
+  }, {
+    "type" : "verdict",
+    "violationStrength" : 0.47010914062500003,
+    "noViolationStrength" : 0.1769006156640449,
+    "strengths" : {
+      "V" : 0.47010914062500003,
+      "NV" : 0.1769006156640449,
+      "P1" : 0.75,
+      "P2" : 0.18,
+      "P3" : 0.49919782,
+      "D1" : 0.85,
+      "D2" : 0.7,
+      "D3" : 0.23082000000000003,
+      "P4" : 0.03825000000000012,
+      "P5" : 0.13845240000000003,
+      "P6" : 0.12750000000000006,
+      "P7" : 0.7
+    },
+    "predicted" : "violation",
+    "actual" : null,
+    "semantics" : "DF-QuAD",
+    "alternatives" : {
+      "df-quad" : {
+        "name" : "DF-QuAD",
+        "violationStrength" : 0.47010914062500003,
+        "noViolationStrength" : 0.1769006156640449,
+        "leading" : "violation"
+      },
+      "quad" : {
+        "name" : "QuAD",
+        "violationStrength" : 0.4850545703125,
+        "noViolationStrength" : 0.17037338225717433,
+        "leading" : "violation"
+      },
+      "euler" : {
+        "name" : "Euler-based",
+        "violationStrength" : 0.7623510352153994,
+        "noViolationStrength" : 0.3279686160959805,
+        "leading" : "violation"
+      }
+    }
+  } ],
+  "transcript" : [ {
+    "round" : 1,
+    "argumentId" : "P1",
+    "side" : "applicant",
+    "text" : "The applicants' act was a symbolic political performance, not a public demonstration or assembly, and thus did not fall within the scope of the legal requirement to notify the police, as the Assembly Act distinguishes between types of events.",
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "P2",
+    "side" : "applicant",
+    "text" : "The domestic court failed to assess whether the applicants' performance was protected as artistic or political expression under the principle of freedom of expression, and instead relied solely on the publication of a website announcement, which does not establish public notice or invitation.",
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "P3",
+    "side" : "applicant",
+    "text" : "The applicants did not invite any participants or public attendees; the website announcement was made by the applicants' organisation, but was not a public invitation, and the event was limited to a brief, unannounced, and non-organised act, which undermines the finding that it constituted an 'organised event' under the Assembly Act.",
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "D1",
+    "side" : "government",
+    "text" : "The applicants' act, which involved public exposure of clothing on a fence around Parliament, was an organised public event that met the definition of an 'assembly' under the Assembly Act, as it was publicly announced on the website of their organisation and was visible to members of the public, thereby falling within the scope of the law requiring prior notification.",
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "V",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "D2",
+    "side" : "government",
+    "text" : "The domestic court correctly assessed that the publication of an announcement on the applicants' organisation's website constituted public notice, as it was accessible to the public and referenced in media coverage, satisfying the legal requirement for notice of an organised event under the Assembly Act.",
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "P2",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "D3",
+    "side" : "government",
+    "text" : "The event was not limited to a private or unannounced act; the applicants' organisation made a public announcement on its website, which was independently reported by the media, confirming that the performance was visible and accessible to the public, thus establishing an organised event within the meaning of the Assembly Act.",
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "P3",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "P4",
+    "side" : "applicant",
+    "text" : "The applicants' act was a brief, non-interactive, symbolic performance—similar to a public art installation—designed to convey a political message through artistic expression, not to organise or invite public participation. Such expressions, particularly when uninvited and unstructured, are protected under Article 10 as forms of artistic and political expression, and the domestic authorities' interpretation of the event as an 'organised assembly' fails to account for its fundamental character as a personal, non-interactive act of expression.",
+    "edges" : [ {
+      "from" : "P4",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "P4",
+      "to" : "D3",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "P5",
+    "side" : "applicant",
+    "text" : "The publication of an announcement on the applicants' organisation's website, while accessible, was not a public invitation or notice to the general public; it was made by an organisation to its members and was not independently reported or widely disseminated. The media coverage of the incident, while brief, was not a result of the announcement but a consequence of the event's visibility, and thus does not establish that the event was publicly organised or invited.",
+    "edges" : [ {
+      "from" : "P5",
+      "to" : "NV",
+      "relation" : "attack"
+    }, {
+      "from" : "P5",
+      "to" : "P3",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "D3",
+    "side" : "government",
+    "text" : "The event was not limited to a private or unannounced act; the applicants' organisation made a public announcement on its website, which was independently reported by the media, confirming that the performance was visible and accessible to the public, thus establishing an organised event within the meaning of the Assembly Act.",
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "P5",
+      "relation" : "attack"
+    } ],
+    "reuse" : true,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "D1",
+    "side" : "government",
+    "text" : "The applicants' act, which involved public exposure of clothing on a fence around Parliament, was an organised public event that met the definition of an 'assembly' under the Assembly Act, as it was publicly announced on the website of their organisation and was visible to members of the public, thereby falling within the scope of the law requiring prior notification.",
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "P4",
+      "relation" : "attack"
+    } ],
+    "reuse" : true,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "D2",
+    "side" : "government",
+    "text" : "The domestic court correctly assessed that the publication of an announcement on the applicants' organisation's website constituted public notice, as it was accessible to the public and referenced in media coverage, satisfying the legal requirement for notice of an organised event under the Assembly Act.",
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "P5",
+      "relation" : "attack"
+    } ],
+    "reuse" : true,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "P6",
+    "side" : "applicant",
+    "text" : "The applicants' act was a non-participatory, symbolic artistic performance—like a public art installation—designed to convey a political message through personal expression, not to invite or organise public participation. Such acts, lacking any interaction with the public or formal organisation, are protected under Article 10 as forms of artistic and political expression, and do not constitute an 'assembly' under the Assembly Act.",
+    "edges" : [ {
+      "from" : "P6",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "P7",
+    "side" : "applicant",
+    "text" : "The publication of an announcement on the applicants' organisation's website was not publicly accessible to the general public in a way that constituted a public invitation; it was directed to members of the organisation and was not independently reported or widely disseminated. The media coverage was a result of the event's visibility, not a consequence of any public notice or invitation.",
+    "edges" : [ {
+      "from" : "P7",
+      "to" : "D3",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "D2",
+    "side" : "government",
+    "text" : "The domestic court correctly assessed that the publication of an announcement on the applicants' organisation's website constituted public notice, as it was accessible to the public and referenced in media coverage, satisfying the legal requirement for notice of an organised event under the Assembly Act.",
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "P4",
+      "relation" : "attack"
+    } ],
+    "reuse" : true,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "D1",
+    "side" : "government",
+    "text" : "The applicants' act, which involved public exposure of clothing on a fence around Parliament, was an organised public event that met the definition of an 'assembly' under the Assembly Act, as it was publicly announced on the website of their organisation and was visible to members of the public, thereby falling within the scope of the law requiring prior notification.",
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "P6",
+      "relation" : "attack"
+    } ],
+    "reuse" : true,
+    "duplicateOf" : null
+  } ],
+  "timeline" : [ {
+    "round" : 1,
+    "arguments" : 6,
+    "violationStrength" : 0.45,
+    "noViolationStrength" : 0.3649,
+    "leading" : "violation"
+  }, {
+    "round" : 2,
+    "arguments" : 8,
+    "violationStrength" : 0.4659375,
+    "noViolationStrength" : 0.3117215450248,
+    "leading" : "violation"
+  }, {
+    "round" : 3,
+    "arguments" : 10,
+    "violationStrength" : 0.47010914062500003,
+    "noViolationStrength" : 0.1769006156640449,
+    "leading" : "violation"
+  } ],
+  "assessment" : [ {
+    "argument" : {
+      "id" : "P1",
+      "side" : "applicant",
+      "text" : "The applicants' act was a symbolic political performance, not a public demonstration or assembly, and thus did not fall within the scope of the legal requirement to notify the police, as the Assembly Act distinguishes between types of events."
+    },
+    "category" : "PUBLIC_INTEREST",
+    "strength" : 0.75,
+    "rationale" : "Performance addressed political crisis, relevant to public debate",
+    "duplicateOf" : null,
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P2",
+      "side" : "applicant",
+      "text" : "The domestic court failed to assess whether the applicants' performance was protected as artistic or political expression under the principle of freedom of expression, and instead relied solely on the publication of a website announcement, which does not establish public notice or invitation."
+    },
+    "category" : "OTHER",
+    "strength" : 0.6,
+    "rationale" : "Artistic/political expression protected under freedom of expression",
+    "duplicateOf" : null,
+    "factor" : "speaker_role",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P3",
+      "side" : "applicant",
+      "text" : "The applicants did not invite any participants or public attendees; the website announcement was made by the applicants' organisation, but was not a public invitation, and the event was limited to a brief, unannounced, and non-organised act, which undermines the finding that it constituted an 'organised event' under the Assembly Act."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.55,
+    "rationale" : "Event was not unannounced; public visibility established by media and website",
+    "duplicateOf" : null,
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D1",
+      "side" : "government",
+      "text" : "The applicants' act, which involved public exposure of clothing on a fence around Parliament, was an organised public event that met the definition of an 'assembly' under the Assembly Act, as it was publicly announced on the website of their organisation and was visible to members of the public, thereby falling within the scope of the law requiring prior notification."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.85,
+    "rationale" : "Website announcement meets public notice requirement under Assembly Act",
+    "duplicateOf" : null,
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D2",
+      "side" : "government",
+      "text" : "The domestic court correctly assessed that the publication of an announcement on the applicants' organisation's website constituted public notice, as it was accessible to the public and referenced in media coverage, satisfying the legal requirement for notice of an organised event under the Assembly Act."
+    },
+    "category" : "OTHER",
+    "strength" : 0.7,
+    "rationale" : "Court properly relied on public access and media coverage of announcement",
+    "duplicateOf" : null,
+    "factor" : "procedural_fairness",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D3",
+      "side" : "government",
+      "text" : "The event was not limited to a private or unannounced act; the applicants' organisation made a public announcement on its website, which was independently reported by the media, confirming that the performance was visible and accessible to the public, thus establishing an organised event within the meaning of the Assembly Act."
+    },
+    "category" : "PUBLIC_INTEREST",
+    "strength" : 0.8,
+    "rationale" : "Performance visible and accessible to public, met criteria for organised event",
+    "duplicateOf" : null,
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P4",
+      "side" : "applicant",
+      "text" : "The applicants' act was a brief, non-interactive, symbolic performance—similar to a public art installation—designed to convey a political message through artistic expression, not to organise or invite public participation. Such expressions, particularly when uninvited and unstructured, are protected under Article 10 as forms of artistic and political expression, and the domestic authorities' interpretation of the event as an 'organised assembly' fails to account for its fundamental character as a personal, non-interactive act of expression."
+    },
+    "category" : "PUBLIC_INTEREST",
+    "strength" : 0.85,
+    "rationale" : "Performance addressed political crisis, added to public debate",
+    "duplicateOf" : null,
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P5",
+      "side" : "applicant",
+      "text" : "The publication of an announcement on the applicants' organisation's website, while accessible, was not a public invitation or notice to the general public; it was made by an organisation to its members and was not independently reported or widely disseminated. The media coverage of the incident, while brief, was not a result of the announcement but a consequence of the event's visibility, and thus does not establish that the event was publicly organised or invited."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.6,
+    "rationale" : "Website notice not public or independent; no evidence of public invitation",
+    "duplicateOf" : null,
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P6",
+      "side" : "applicant",
+      "text" : "The applicants' act was a non-participatory, symbolic artistic performance—like a public art installation—designed to convey a political message through personal expression, not to invite or organise public participation. Such acts, lacking any interaction with the public or formal organisation, are protected under Article 10 as forms of artistic and political expression, and do not constitute an 'assembly' under the Assembly Act."
+    },
+    "category" : "OTHER",
+    "strength" : 0.85,
+    "rationale" : "Artistic performance protected under freedom of expression",
+    "duplicateOf" : null,
+    "factor" : "speaker_role",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P7",
+      "side" : "applicant",
+      "text" : "The publication of an announcement on the applicants' organisation's website was not publicly accessible to the general public in a way that constituted a public invitation; it was directed to members of the organisation and was not independently reported or widely disseminated. The media coverage was a result of the event's visibility, not a consequence of any public notice or invitation."
+    },
+    "category" : "PUBLIC_INTEREST",
+    "strength" : 0.7,
+    "rationale" : "Media visibility does not equate to public invitation",
+    "duplicateOf" : null,
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  } ],
+  "pruned" : { },
+  "violationStrength" : 0.47010914062500003,
+  "noViolationStrength" : 0.1769006156640449,
+  "strengths" : {
+    "V" : 0.47010914062500003,
+    "NV" : 0.1769006156640449,
+    "P1" : 0.75,
+    "P2" : 0.18,
+    "P3" : 0.49919782,
+    "D1" : 0.85,
+    "D2" : 0.7,
+    "D3" : 0.23082000000000003,
+    "P4" : 0.03825000000000012,
+    "P5" : 0.13845240000000003,
+    "P6" : 0.12750000000000006,
+    "P7" : 0.7
+  },
+  "predicted" : "violation",
+  "actual" : null,
+  "semantics" : "DF-QuAD",
+  "alternatives" : {
+    "df-quad" : {
+      "name" : "DF-QuAD",
+      "violationStrength" : 0.47010914062500003,
+      "noViolationStrength" : 0.1769006156640449,
+      "leading" : "violation"
+    },
+    "quad" : {
+      "name" : "QuAD",
+      "violationStrength" : 0.4850545703125,
+      "noViolationStrength" : 0.17037338225717433,
+      "leading" : "violation"
+    },
+    "euler" : {
+      "name" : "Euler-based",
+      "violationStrength" : 0.7623510352153994,
+      "noViolationStrength" : 0.3279686160959805,
+      "leading" : "violation"
+    }
+  },
+  "comparison" : {
+    "actual" : null,
+    "simulated" : {
+      "predicted" : "violation",
+      "violationStrength" : 0.47010914062500003,
+      "noViolationStrength" : 0.1769006156640449,
+      "margin" : 0.2932085249609551,
+      "arguments" : {
+        "applicant" : 7,
+        "government" : 3
+      },
+      "attacks" : 13,
+      "supports" : 4,
+      "maxDepth" : 3,
+      "multiTarget" : 5,
+      "baseScoreByCategory" : {
+        "applicant" : {
+          "lawfulness_and_aim" : 1.15,
+          "other" : 1.45,
+          "public_interest" : 2.3
+        },
+        "government" : {
+          "lawfulness_and_aim" : 0.85,
+          "other" : 0.7,
+          "public_interest" : 0.8
+        }
+      }
+    },
+    "recorded" : {
+      "predicted" : "no_violation",
+      "violationStrength" : 2.062499999999634E-4,
+      "noViolationStrength" : 0.9982430278125,
+      "margin" : -0.9980367778125,
+      "arguments" : {
+        "applicant" : 2,
+        "government" : 14
+      },
+      "attacks" : 9,
+      "supports" : 8,
+      "maxDepth" : 2,
+      "multiTarget" : 1,
+      "baseScoreByCategory" : {
+        "applicant" : {
+          "lawfulness_and_aim" : 0.25,
+          "public_interest" : 0.3
+        },
+        "government" : {
+          "lawfulness_and_aim" : 4.3,
+          "other" : 1.4,
+          "public_interest" : 3.8999999999999995,
+          "severity_of_sanction" : 1.75
+        }
+      }
+    },
+    "simulatedMatchesActual" : false,
+    "simulatedMatchesRecorded" : false,
+    "leaderChangedInRounds" : [ ],
+    "settledFromRound" : 1
+  },
+  "graph" : {
+    "caseId" : "001-111421",
+    "title" : "Tatár and Fáber v. Hungary",
+    "decisions" : [ {
+      "id" : "V",
+      "text" : "There has been a violation of Article 10 of the Convention.",
+      "outcome" : "violation",
+      "strength" : 0.47010914062500003
+    }, {
+      "id" : "NV",
+      "text" : "There has been no violation of Article 10 of the Convention.",
+      "outcome" : "no_violation",
+      "strength" : 0.1769006156640449
+    } ],
+    "actualOutcome" : null,
+    "predictedOutcome" : "violation",
+    "violationStrength" : 0.47010914062500003,
+    "noViolationStrength" : 0.1769006156640449,
+    "arguments" : [ {
+      "id" : "P1",
+      "side" : "applicant",
+      "text" : "The applicants' act was a symbolic political performance, not a public demonstration or assembly, and thus did not fall within the scope of the legal requirement to notify the police, as the Assembly Act distinguishes between types of events.",
+      "category" : "public_interest",
+      "strength" : 0.75,
+      "baseScore" : 0.75,
+      "finalStrength" : 0.75,
+      "edges" : [ {
+        "from" : "P1",
+        "to" : "V",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "Performance addressed political crisis, relevant to public debate",
+      "factor" : "public_interest",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "P2",
+      "side" : "applicant",
+      "text" : "The domestic court failed to assess whether the applicants' performance was protected as artistic or political expression under the principle of freedom of expression, and instead relied solely on the publication of a website announcement, which does not establish public notice or invitation.",
+      "category" : "other",
+      "strength" : 0.6,
+      "baseScore" : 0.6,
+      "finalStrength" : 0.18,
+      "edges" : [ {
+        "from" : "P2",
+        "to" : "NV",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "Artistic/political expression protected under freedom of expression",
+      "factor" : "speaker_role",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "P3",
+      "side" : "applicant",
+      "text" : "The applicants did not invite any participants or public attendees; the website announcement was made by the applicants' organisation, but was not a public invitation, and the event was limited to a brief, unannounced, and non-organised act, which undermines the finding that it constituted an 'organised event' under the Assembly Act.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.55,
+      "baseScore" : 0.55,
+      "finalStrength" : 0.49919782,
+      "edges" : [ {
+        "from" : "P3",
+        "to" : "NV",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "Event was not unannounced; public visibility established by media and website",
+      "factor" : "legitimate_aim",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "D1",
+      "side" : "government",
+      "text" : "The applicants' act, which involved public exposure of clothing on a fence around Parliament, was an organised public event that met the definition of an 'assembly' under the Assembly Act, as it was publicly announced on the website of their organisation and was visible to members of the public, thereby falling within the scope of the law requiring prior notification.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.85,
+      "baseScore" : 0.85,
+      "finalStrength" : 0.85,
+      "edges" : [ {
+        "from" : "D1",
+        "to" : "V",
+        "relation" : "attack"
+      }, {
+        "from" : "D1",
+        "to" : "P4",
+        "relation" : "attack"
+      }, {
+        "from" : "D1",
+        "to" : "P6",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "Website announcement meets public notice requirement under Assembly Act",
+      "factor" : "legal_basis",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "D2",
+      "side" : "government",
+      "text" : "The domestic court correctly assessed that the publication of an announcement on the applicants' organisation's website constituted public notice, as it was accessible to the public and referenced in media coverage, satisfying the legal requirement for notice of an organised event under the Assembly Act.",
+      "category" : "other",
+      "strength" : 0.7,
+      "baseScore" : 0.7,
+      "finalStrength" : 0.7,
+      "edges" : [ {
+        "from" : "D2",
+        "to" : "P2",
+        "relation" : "attack"
+      }, {
+        "from" : "D2",
+        "to" : "P5",
+        "relation" : "attack"
+      }, {
+        "from" : "D2",
+        "to" : "P4",
+        "relation" : "attack"
+      } ],
+      "depth" : 2,
+      "rationale" : "Court properly relied on public access and media coverage of announcement",
+      "factor" : "procedural_fairness",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "D3",
+      "side" : "government",
+      "text" : "The event was not limited to a private or unannounced act; the applicants' organisation made a public announcement on its website, which was independently reported by the media, confirming that the performance was visible and accessible to the public, thus establishing an organised event within the meaning of the Assembly Act.",
+      "category" : "public_interest",
+      "strength" : 0.8,
+      "baseScore" : 0.8,
+      "finalStrength" : 0.23082000000000003,
+      "edges" : [ {
+        "from" : "D3",
+        "to" : "P3",
+        "relation" : "attack"
+      }, {
+        "from" : "D3",
+        "to" : "P5",
+        "relation" : "attack"
+      } ],
+      "depth" : 2,
+      "rationale" : "Performance visible and accessible to public, met criteria for organised event",
+      "factor" : "public_interest",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "P4",
+      "side" : "applicant",
+      "text" : "The applicants' act was a brief, non-interactive, symbolic performance—similar to a public art installation—designed to convey a political message through artistic expression, not to organise or invite public participation. Such expressions, particularly when uninvited and unstructured, are protected under Article 10 as forms of artistic and political expression, and the domestic authorities' interpretation of the event as an 'organised assembly' fails to account for its fundamental character as a personal, non-interactive act of expression.",
+      "category" : "public_interest",
+      "strength" : 0.85,
+      "baseScore" : 0.85,
+      "finalStrength" : 0.03825000000000012,
+      "edges" : [ {
+        "from" : "P4",
+        "to" : "V",
+        "relation" : "support"
+      }, {
+        "from" : "P4",
+        "to" : "D3",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "Performance addressed political crisis, added to public debate",
+      "factor" : "public_interest",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "P5",
+      "side" : "applicant",
+      "text" : "The publication of an announcement on the applicants' organisation's website, while accessible, was not a public invitation or notice to the general public; it was made by an organisation to its members and was not independently reported or widely disseminated. The media coverage of the incident, while brief, was not a result of the announcement but a consequence of the event's visibility, and thus does not establish that the event was publicly organised or invited.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.6,
+      "baseScore" : 0.6,
+      "finalStrength" : 0.13845240000000003,
+      "edges" : [ {
+        "from" : "P5",
+        "to" : "NV",
+        "relation" : "attack"
+      }, {
+        "from" : "P5",
+        "to" : "P3",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "Website notice not public or independent; no evidence of public invitation",
+      "factor" : "legal_basis",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "P6",
+      "side" : "applicant",
+      "text" : "The applicants' act was a non-participatory, symbolic artistic performance—like a public art installation—designed to convey a political message through personal expression, not to invite or organise public participation. Such acts, lacking any interaction with the public or formal organisation, are protected under Article 10 as forms of artistic and political expression, and do not constitute an 'assembly' under the Assembly Act.",
+      "category" : "other",
+      "strength" : 0.85,
+      "baseScore" : 0.85,
+      "finalStrength" : 0.12750000000000006,
+      "edges" : [ {
+        "from" : "P6",
+        "to" : "V",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "Artistic performance protected under freedom of expression",
+      "factor" : "speaker_role",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "P7",
+      "side" : "applicant",
+      "text" : "The publication of an announcement on the applicants' organisation's website was not publicly accessible to the general public in a way that constituted a public invitation; it was directed to members of the organisation and was not independently reported or widely disseminated. The media coverage was a result of the event's visibility, not a consequence of any public notice or invitation.",
+      "category" : "public_interest",
+      "strength" : 0.7,
+      "baseScore" : 0.7,
+      "finalStrength" : 0.7,
+      "edges" : [ {
+        "from" : "P7",
+        "to" : "D3",
+        "relation" : "attack"
+      } ],
+      "depth" : 3,
+      "rationale" : "Media visibility does not equate to public invitation",
+      "factor" : "public_interest",
+      "secondFactor" : null,
+      "concession" : false
+    } ],
+    "pruned" : [ ]
+  }
+}

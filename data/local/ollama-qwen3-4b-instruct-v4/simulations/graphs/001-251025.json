@@ -1,0 +1,171 @@
+{
+  "caseId" : "001-251025",
+  "title" : "Kunstelj v. Slovenia",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.01782874999999995
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.42114608759304295
+  } ],
+  "actualOutcome" : null,
+  "predictedOutcome" : "no_violation",
+  "violationStrength" : 0.01782874999999995,
+  "noViolationStrength" : 0.42114608759304295,
+  "arguments" : [ {
+    "id" : "P1",
+    "side" : "applicant",
+    "text" : "The applicant's blog posts were not directed at public figures or matters of public interest, but at private individuals whose intimate personal lives were subjected to highly offensive and defamatory value judgments, which were not part of any legitimate public debate or criticism of public affairs.",
+    "category" : "public_interest",
+    "strength" : 0.35,
+    "baseScore" : 0.35,
+    "finalStrength" : 0.034999999999999976,
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "P1",
+      "to" : "D3",
+      "relation" : "attack"
+    }, {
+      "from" : "P1",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "No public debate or criticism of public affairs involved",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P2",
+    "side" : "applicant",
+    "text" : "The domestic courts failed to establish that the applicant's statements were protected as political speech or as part of public discourse, and thus did not meet the threshold of expression serving a legitimate public interest, as required by the Court's case law on freedom of expression.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.45,
+    "baseScore" : 0.45,
+    "finalStrength" : 0.05917499999999998,
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "No protected expression in public discourse",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P3",
+    "side" : "applicant",
+    "text" : "The domestic authorities' interference was not limited to a clearly defined and foreseeable legal framework, as the courts did not provide a precise standard for distinguishing between protected private criticism and unprotected defamation, leaving the applicant exposed to arbitrary and disproportionate penalties for speech that lacked factual basis and public relevance.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "finalStrength" : 0.02750000000000008,
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "No clear standard for protected speech",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D1",
+    "side" : "government",
+    "text" : "The applicant's blog posts were directed at private individuals and contained defamatory value judgments about their intimate personal lives, which were not part of any public debate or criticism of public affairs, and thus did not fall within the scope of protected expression under Article 10 of the Convention.",
+    "category" : "public_interest",
+    "strength" : 0.9,
+    "baseScore" : 0.9,
+    "finalStrength" : 0.9,
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "V",
+      "relation" : "attack"
+    }, {
+      "from" : "D1",
+      "to" : "P1",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Speech not part of public debate",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D2",
+    "side" : "government",
+    "text" : "The domestic courts established a clear and foreseeable legal standard: speech that defames private individuals with unverified and offensive content, especially when it involves intimate personal conduct, is not protected by freedom of expression, and such speech is subject to criminal sanction under the Criminal Code.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.95,
+    "baseScore" : 0.95,
+    "finalStrength" : 0.95,
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "V",
+      "relation" : "attack"
+    }, {
+      "from" : "D2",
+      "to" : "P3",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Clear standard for unprotected speech",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D3",
+    "side" : "government",
+    "text" : "The interference pursued a legitimate aim—protecting the dignity and personal rights of private individuals from being undermined by false and offensive statements—and was necessary in a democratic society, as such interference is essential to prevent harm to personal reputation and mental well-being, particularly when the speech incites distress and anxiety, as demonstrated by the testimony of the private prosecutors.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.9,
+    "baseScore" : 0.9,
+    "finalStrength" : 0.8685,
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "V",
+      "relation" : "attack"
+    }, {
+      "from" : "D3",
+      "to" : "P2",
+      "relation" : "attack"
+    }, {
+      "from" : "D3",
+      "to" : "P4",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Protection of personal dignity and mental well-being",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P4",
+    "side" : "applicant",
+    "text" : "The interference pursued no legitimate public interest, as the applicant's speech did not contribute to public discourse, nor was it necessary to protect any public interest, and the private prosecutors' distress was not attributable to any public concern or democratic need.",
+    "category" : "public_interest",
+    "strength" : 0.35,
+    "baseScore" : 0.35,
+    "finalStrength" : 0.04602499999999998,
+    "edges" : [ {
+      "from" : "P4",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Speech not part of public debate or criticism of public affairs",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  } ],
+  "pruned" : [ ]
+}

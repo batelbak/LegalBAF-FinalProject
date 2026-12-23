@@ -1,0 +1,663 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QBAF Graph</title>
+<style>
+  :root {
+    --bg: #f7f7f5; --panel: #ffffff; --text: #1d1d1f; --muted: #6b6b70; --line: #e2e2e0;
+    --violation: #b03a2e; --no-violation: #1f6f8b;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #161618; --panel: #1f1f22; --text: #ececee; --muted: #9a9aa0; --line: #333338;
+            --violation: #e06c5f; --no-violation: #5fb3d1; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Arial, sans-serif; }
+  main { max-width: 1200px; margin: 0 auto; padding: 24px 16px 48px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  .sub { color: var(--muted); margin: 0 0 20px; }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; margin-bottom: 16px; }
+  .verdict { display: flex; flex-wrap: wrap; gap: 24px; align-items: center; }
+  .verdict .item b { display: block; font-size: 13px; color: var(--muted); font-weight: 500; }
+  .verdict .item span { font-size: 18px; font-weight: 600; }
+  .ok { color: #2e8b57; } .bad { color: #c0392b; }
+  .bars { flex: 1 1 320px; }
+  .bar { display: flex; align-items: center; gap: 8px; margin: 4px 0; }
+  .bar .label { width: 120px; font-size: 13px; }
+  .bar .track { flex: 1; height: 14px; background: var(--line); border-radius: 7px; overflow: hidden; }
+  .bar .fill { height: 100%; border-radius: 7px; }
+  .bar .num { width: 52px; font-variant-numeric: tabular-nums; font-size: 13px; text-align: left; }
+  svg { width: 100%; height: auto; display: block; direction: ltr; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; margin-top: 8px; }
+  .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-left: 6px; vertical-align: -1px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: right; padding: 8px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 500; font-size: 13px; }
+  td.en { direction: ltr; text-align: left; }
+  tr.selected { background: color-mix(in srgb, var(--no-violation) 14%, transparent); }
+  .chip { display: inline-block; padding: 1px 8px; border-radius: 10px; color: #fff; font-size: 12px; white-space: nowrap; }
+  .table-wrap { overflow-x: auto; }
+  .node { cursor: pointer; }
+</style>
+</head>
+<body>
+<main>
+  <h1 id="title"></h1>
+  <p class="sub">גרף QBAF (Baroni, Rago &amp; Toni 2019) עם שני קודקודי החלטה: V — הפרה, NV — אין הפרה. כל טיעון תוקף (−, מקווקו) או תומך (+, רציף) בהחלטה ו/או בטיעונים אחרים — טיעון אחד יכול לענות לכמה קודקודים.
+    השופט קובע ציון בסיס τ לכל טיעון; העוצמה הסופית σ מחושבת בסמנטיקה הדרגתית (ברירת מחדל DF-QuAD). שתי ההחלטות מתחילות ב-0.5, ומנצחת ההחלטה שה-σ שלה גבוה יותר.</p>
+
+  <section class="panel verdict">
+    <div class="item"><b>הכרעת המערכת</b><span id="predicted"></span></div>
+    <div class="item"><b>הכרעת בית הדין</b><span id="actual"></span></div>
+    <div class="item"><b>התאמה</b><span id="match"></span></div>
+    <div class="bars" id="bars"></div>
+  </section>
+
+  <section class="panel">
+    <svg id="graph" role="img" aria-label="QBAF graph"></svg>
+    <div class="legend" id="legend"></div>
+  </section>
+
+  <section class="panel table-wrap">
+    <table>
+      <thead><tr><th>#</th><th>צד</th><th>יחס</th><th>קטגוריה</th><th>τ</th><th>σ</th><th>טיעון</th><th>נימוק השופט</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </section>
+</main>
+<script>
+const DATA = {
+  "caseId" : "001-158467",
+  "title" : "J.B. v. Poland",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.3946140000339322
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.13185769535999997
+  } ],
+  "actualOutcome" : null,
+  "predictedOutcome" : "violation",
+  "violationStrength" : 0.3946140000339322,
+  "noViolationStrength" : 0.13185769535999997,
+  "arguments" : [ {
+    "id" : "P1",
+    "side" : "applicant",
+    "text" : "The applicant, a member of parliament, was responding to a devastating press campaign that accused him of sexually abusing students in the 1980s and of a prior criminal conviction for assaulting a woman on a train; his statements at the press conference — alleging blackmail and that journalists cooperated with informers to obtain money under false pretences — were made in self-defence against a serious media intrusion into his private past, and the public interest in allowing a politician to respond to such allegations weighs heavily in favour of protection under Article 10.",
+    "category" : "prior_conduct",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "finalStrength" : 0.03028062455897551,
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Provoked-response context is relevant but does not cure the failure to prove concrete factual accusations of criminal conduct.",
+    "factor" : "prior_conduct",
+    "secondFactor" : "public_interest",
+    "concession" : false
+  }, {
+    "id" : "P2",
+    "side" : "applicant",
+    "text" : "The domestic courts failed to conduct a proper balancing exercise: the Regional Court itself acknowledged the applicant's right to criticise socially negative phenomena under Article 10, yet imposed an order to publish apologies without adequately considering whether the applicant's statements, though perhaps ill-advised in tone, constituted a value judgment or a provoked reaction falling within the permissible scope of political debate, rather than baseless factual accusations made in bad faith.",
+    "category" : "other",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.03227318357440939,
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Courts did acknowledge Art. 10 and gave reasons; the balancing argument is contestable but not decisive.",
+    "factor" : "domestic_reasoning",
+    "secondFactor" : "fact_or_opinion",
+    "concession" : false
+  }, {
+    "id" : "D1",
+    "side" : "government",
+    "text" : "The applicant's statements at the press conference were not mere rhetorical hyperbole or a value judgment but were concrete factual assertions — that journalists from Super Express cooperated with an informer, received money under false pretences, and were paid a percentage of the amount obtained — and the domestic courts found, with reasoning the Supreme Court upheld, that the applicant entirely failed to prove the veracity of these serious accusations, both at the time and throughout the civil proceedings.",
+    "category" : "truth_and_verification",
+    "strength" : 0.82,
+    "baseScore" : 0.82,
+    "finalStrength" : 0.69858424,
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "V",
+      "relation" : "attack"
+    }, {
+      "from" : "D1",
+      "to" : "P2",
+      "relation" : "attack"
+    }, {
+      "from" : "D1",
+      "to" : "P1",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Statements were verifiable factual claims of criminal conduct; total failure to prove veracity is decisive under Art. 10 case-law.",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : "procedural_fairness",
+    "concession" : false
+  }, {
+    "id" : "D2",
+    "side" : "government",
+    "text" : "The domestic courts did conduct the requisite balancing exercise: the Regional Court expressly acknowledged the applicant's Article 10 rights as a parliamentarian, yet found that he had overstepped the permissible limits of criticism by spreading groundless accusations. The courts then exercised restraint by refusing the plaintiffs' request to publish apologies in five other dailies and on TVN, limiting the remedy to Rzeczpospolita — a proportionate response that the Court of Appeal only partially expanded.",
+    "category" : "other",
+    "strength" : 0.62,
+    "baseScore" : 0.62,
+    "finalStrength" : 0.21778578764784,
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "V",
+      "relation" : "attack"
+    }, {
+      "from" : "D2",
+      "to" : "P2",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Courts gave explicit reasons, acknowledged Art. 10, and exercised restraint; margin of appreciation applies.",
+    "factor" : "domestic_reasoning",
+    "secondFactor" : "sanction",
+    "concession" : false
+  }, {
+    "id" : "D3",
+    "side" : "government",
+    "text" : "The press conference statements directly targeted identifiable journalists at Super Express — the Court of Appeal found that for the average reader, the context made it clear the accusations were directed at that newspaper — and the applicant's own words ('the first complaint will be lodged against you [with the court] tomorrow') confirmed the personal and retaliatory nature of the remarks. This was not abstract political debate about socially negative phenomena but a specific attack on the personal honour and professional credibility of named individuals, engaging their rights under Article 8 to a significant degree.",
+    "category" : "status_of_person",
+    "strength" : 0.72,
+    "baseScore" : 0.72,
+    "finalStrength" : 0.6577919999999999,
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "V",
+      "relation" : "attack"
+    }, {
+      "from" : "D3",
+      "to" : "P1",
+      "relation" : "attack"
+    }, {
+      "from" : "D3",
+      "to" : "P2",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Identifiable targeting of specific journalists engaging Art. 8 reputation rights; strong competing-interest point.",
+    "factor" : "target_status",
+    "secondFactor" : "competing_interest",
+    "concession" : false
+  }, {
+    "id" : "P3",
+    "side" : "applicant",
+    "text" : "The sanctions imposed on the applicant carry a significant chilling effect on political speech: compelling a directly elected member of parliament to issue public apologies — and doing so through television — for statements made in the Sejm building during a press conference about matters of public concern creates a deterrent effect on politicians' ability to respond forcefully to media attacks, undermining the robust debate that Article 10 protects in a democratic society.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "finalStrength" : 0.55,
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "P3",
+      "to" : "NV",
+      "relation" : "attack"
+    }, {
+      "from" : "P3",
+      "to" : "D2",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Chilling effect on parliamentary speech is a recognized systemic concern under Article 10, but the applicant made serious unproven factual accusations, weakening the claim.",
+    "factor" : "sanction",
+    "secondFactor" : "speaker_role",
+    "concession" : false
+  }, {
+    "id" : "P4",
+    "side" : "applicant",
+    "text" : "The Government's reliance on the applicant's failure to prove the veracity of his accusations applies too rigid a standard: in the context of a politician responding to a devastating press campaign, the courts should have considered whether the statements were a provoked reaction — the press had already published detailed allegations of sexual abuse and criminal conviction — rather than treating them as free-standing factual assertions requiring full evidentiary proof, a standard more appropriate to defamation proceedings between private parties.",
+    "category" : "prior_conduct",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "finalStrength" : 0.0675,
+    "edges" : [ {
+      "from" : "P4",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "P4",
+      "to" : "D1",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Provocation doctrine is a recognized Article 10 concept, but the applicant's statements were concrete factual assertions he could not prove, not mere value judgments.",
+    "factor" : "prior_conduct",
+    "secondFactor" : "fact_or_opinion",
+    "concession" : false
+  }, {
+    "id" : "P5",
+    "side" : "applicant",
+    "text" : "Even accepting that the applicant's statements went too far in places, the remedy ordered by the Court of Appeal was disproportionate: requiring the applicant to broadcast a televised apology on TVN24 between midday and 4 p.m. for statements made at his own press conference — a medium he had chosen precisely to address the press campaign — amounts to a severe and punitive measure that goes beyond what is necessary to protect the journalists' reputation and instead serves as an additional form of public humiliation.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.48,
+    "baseScore" : 0.48,
+    "finalStrength" : 0.08488367999999996,
+    "edges" : [ {
+      "from" : "P5",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "P5",
+      "to" : "D2",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Proportionality of remedy is a key factor, but the televised apology mirrors the medium chosen and reaches the same audience, making it defensible.",
+    "factor" : "sanction",
+    "secondFactor" : "necessity_overall",
+    "concession" : false
+  }, {
+    "id" : "D4",
+    "side" : "government",
+    "text" : "The applicant was found guilty of two counts of slander in criminal proceedings against journalist J.H. and paid a fine — he was not merely a passive victim but an active participant in a cycle of retaliatory accusations; this demonstrates that the domestic courts faced a situation where multiple parties were making unfounded allegations against each other and had to draw boundaries, not merely protect one side's speech.",
+    "category" : "prior_conduct",
+    "strength" : 0.62,
+    "baseScore" : 0.62,
+    "finalStrength" : 0.46624,
+    "edges" : [ {
+      "from" : "D4",
+      "to" : "V",
+      "relation" : "attack"
+    }, {
+      "from" : "D4",
+      "to" : "P1",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "The applicant's own criminal conviction for slander shows he was an active aggressor, not merely exercising political speech rights.",
+    "factor" : "prior_conduct",
+    "secondFactor" : "target_status",
+    "concession" : false
+  }, {
+    "id" : "D5",
+    "side" : "government",
+    "text" : "The applicant's claim that he never spoke to the Rzeczpospolita journalist G.P. and did not approve the article attributing to him the statement that 'the disclosure of these matters is in effect a plot in which Super Express was involved' is undermined by his own conduct: he held a press conference the previous day to address the same subject matter, made statements there directly targeting Super Express journalists, and the court reasonably inferred he would have followed press coverage of his own conference — his subsequent denial lacks credibility.",
+    "category" : "truth_and_verification",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "finalStrength" : 0.55,
+    "edges" : [ {
+      "from" : "D5",
+      "to" : "V",
+      "relation" : "attack"
+    }, {
+      "from" : "D5",
+      "to" : "P4",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "The applicant's denial of authorizing the Rzeczpospolita article is contradicted by his own conduct; the domestic court's inference was reasonable.",
+    "factor" : "good_faith",
+    "secondFactor" : "fact_or_opinion",
+    "concession" : false
+  }, {
+    "id" : "D6",
+    "side" : "government",
+    "text" : "The applicant's characterization of the remedy as disproportionate ignores that the Court of Appeal's televised apology order was a measured response calibrated to the medium he chose: he seized the opportunity of live television broadcast to make his accusations, and the court ordered the apology on the same channel and time slot, ensuring that the same audience exposed to the defamatory statements would also receive the correction — a remedy designed to restore the balance rather than punish.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.58,
+    "baseScore" : 0.58,
+    "finalStrength" : 0.49473999999999996,
+    "edges" : [ {
+      "from" : "D6",
+      "to" : "V",
+      "relation" : "attack"
+    }, {
+      "from" : "D6",
+      "to" : "P5",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "The mirror-image remedy (same channel, same time slot) is a recognized proportionality technique to restore balance for the audience exposed to the statements.",
+    "factor" : "sanction",
+    "secondFactor" : "necessity_overall",
+    "concession" : false
+  }, {
+    "id" : "P6",
+    "side" : "applicant",
+    "text" : "The Government's argument that the applicant was an \"active participant\" in retaliatory accusations (D4) conflates two distinct proceedings: the civil action against the applicant brought by the editor and publisher of Super Express, and the applicant's own private criminal prosecution against J.H. The outcome of the latter — in which J.H. was ultimately acquitted because his published information was found to be truthful — confirms that the press had factual grounds for its reporting and that the applicant's frustration at being unable to rebut true but deeply private allegations is precisely the kind of provoked context Article 10 requires the courts to weigh; rather than neutralising the applicant's Article 10 rights, the criminal proceedings against him compounded the restriction on his political speech.",
+    "category" : "prior_conduct",
+    "strength" : 0.62,
+    "baseScore" : 0.62,
+    "finalStrength" : 0.248,
+    "edges" : [ {
+      "from" : "P6",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "P6",
+      "to" : "NV",
+      "relation" : "attack"
+    }, {
+      "from" : "P6",
+      "to" : "D4",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "J.H.'s acquittal for truthful reporting confirms provocation context; the dual-proceeding distinction is factually grounded and legally relevant.",
+    "factor" : "prior_conduct",
+    "secondFactor" : "speaker_role",
+    "concession" : false
+  }, {
+    "id" : "P7",
+    "side" : "applicant",
+    "text" : "The Regional Court refused the plaintiffs' request for publication in five additional dailies and on TVN precisely because such a remedy \"would exceed the severity of the infringement\" — yet the Court of Appeal, without providing any new reasoning to explain why the infringement warranted greater severity than the first-instance court found, expanded the remedy to include a televised apology on TVN24. This unexplained escalation on appeal demonstrates that the domestic courts failed to provide rigorous, proportionate reasoning at the appellate stage, undermining the Government's claim (D2 and D6) that the final remedy was a carefully calibrated and proportionate response.",
+    "category" : "other",
+    "strength" : 0.42,
+    "baseScore" : 0.42,
+    "finalStrength" : 0.14699999999999996,
+    "edges" : [ {
+      "from" : "P7",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "P7",
+      "to" : "NV",
+      "relation" : "attack"
+    }, {
+      "from" : "P7",
+      "to" : "D2",
+      "relation" : "attack"
+    }, {
+      "from" : "P7",
+      "to" : "D6",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Factual observation about appellate escalation is accurate, but D9 provides a coherent justification; the 'unexplained' label is overstated.",
+    "factor" : "domestic_reasoning",
+    "secondFactor" : "procedural_fairness",
+    "concession" : false
+  }, {
+    "id" : "P8",
+    "side" : "applicant",
+    "text" : "The context of the press campaign is crucial to assessing proportionality: the allegations published against the applicant — sexual abuse of students and a criminal conviction for assaulting a passenger — were of the gravest possible character, capable of destroying a public career. When the domestic courts ordered the applicant to apologise, they did not consider that the very extremity of the attack on his reputation shaped the range of responses a reasonable person in his position might make; the courts treated his statements in isolation rather than as a reaction to a devastating media exposure, thereby failing to apply the principle that the degree of nuisance caused by the interference must be weighed against the provocation suffered.",
+    "category" : "prior_conduct",
+    "strength" : 0.72,
+    "baseScore" : 0.72,
+    "finalStrength" : 0.08640000000000003,
+    "edges" : [ {
+      "from" : "P8",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "P8",
+      "to" : "NV",
+      "relation" : "attack"
+    }, {
+      "from" : "P8",
+      "to" : "D1",
+      "relation" : "attack"
+    }, {
+      "from" : "P8",
+      "to" : "D3",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Sexual-abuse allegations against a parliamentarian constitute extreme provocation; failure of domestic courts to weigh this is a strong proportionality point.",
+    "factor" : "prior_conduct",
+    "secondFactor" : "necessity_overall",
+    "concession" : false
+  }, {
+    "id" : "D7",
+    "side" : "government",
+    "text" : "The applicant's own conduct at the press conference undermines any claim that he was merely a passive victim of provocation: when journalist J.H. publicly identified himself and asked about the people who inspired the articles, the applicant responded with a specific threat of litigation — 'the first complaint will be lodged against you tomorrow' — rather than with measured political commentary, demonstrating that he chose to engage in retaliatory accusations rather than exercising the restraint the courts expected of a member of parliament.",
+    "category" : "prior_conduct",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "D7",
+      "to" : "V",
+      "relation" : "attack"
+    }, {
+      "from" : "D7",
+      "to" : "P6",
+      "relation" : "attack"
+    }, {
+      "from" : "D7",
+      "to" : "P8",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Applicant's own threatening words at the conference show active retaliation, not passive provocation; directly undercuts the provoked-reaction narrative.",
+    "factor" : "prior_conduct",
+    "secondFactor" : "speaker_role",
+    "concession" : false
+  }, {
+    "id" : "D8",
+    "side" : "government",
+    "text" : "Even accepting that the applicant faced a devastating press campaign, the very fact that J.H. was ultimately acquitted in criminal proceedings because he had published truthful information about the applicant's past criminal conviction — including a conviction for assaulting a woman passenger — demonstrates that the press reporting was based on facts, and the applicant's accusations of blackmail and financial corruption against those journalists were unfounded regardless of the provocation he felt; the right of reply does not extend to making false factual allegations about the honesty of those reporting on matters of public concern.",
+    "category" : "truth_and_verification",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.7,
+    "edges" : [ {
+      "from" : "D8",
+      "to" : "V",
+      "relation" : "attack"
+    }, {
+      "from" : "D8",
+      "to" : "P4",
+      "relation" : "attack"
+    }, {
+      "from" : "D8",
+      "to" : "P8",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "J.H.'s acquittal for truthful reporting proves the press was factually grounded; applicant's accusations of blackmail were false regardless of provocation.",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : "prior_conduct",
+    "concession" : false
+  }, {
+    "id" : "D9",
+    "side" : "government",
+    "text" : "The applicant's argument (P7) that the Court of Appeal's expansion of the remedy from a newspaper apology to also include a televised apology on TVN24 was an 'unexplained escalation' mischaracterises the appellate court's reasoning: the Court of Appeal conducted its own independent analysis of the press conference statements, found that the context made the accusations clearly directed at Super Express journalists, and ordered the televised apology specifically for those press conference remarks — which had been broadcast live on TVN24 — thereby ensuring the correction reached the same audience, which is a logically coherent and proportionate response rather than an unexplained escalation.",
+    "category" : "other",
+    "strength" : 0.65,
+    "baseScore" : 0.65,
+    "finalStrength" : 0.65,
+    "edges" : [ {
+      "from" : "D9",
+      "to" : "V",
+      "relation" : "attack"
+    }, {
+      "from" : "D9",
+      "to" : "P7",
+      "relation" : "attack"
+    }, {
+      "from" : "D9",
+      "to" : "P5",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Provides a specific, factually grounded explanation for the appellate court's expansion of the remedy, directly neutralising P7's 'unexplained escalation' claim.",
+    "factor" : "domestic_reasoning",
+    "secondFactor" : "reach_and_impact",
+    "concession" : false
+  } ],
+  "pruned" : [ ]
+};
+
+const COLORS = {
+  public_interest: "#2f7fc1", status_of_person: "#8e5bb5", prior_conduct: "#c2408a",
+  truth_and_verification: "#1a9a7f", content_and_form: "#d3732a", severity_of_sanction: "#b8962e",
+  lawfulness_and_aim: "#6b7785", other: "#9aa1a8"
+};
+const LABELS = { violation: "הפרה", no_violation: "אין הפרה" };
+const css = getComputedStyle(document.documentElement);
+const decisionColor = d => css.getPropertyValue(d === "violation" ? "--violation" : "--no-violation").trim();
+
+document.getElementById("title").textContent = DATA.title + " (" + DATA.caseId + ")";
+document.getElementById("predicted").textContent = LABELS[DATA.predictedOutcome] || DATA.predictedOutcome;
+document.getElementById("actual").textContent = LABELS[DATA.actualOutcome] || "לא נרשמה";
+const match = document.getElementById("match");
+// תיקי ציון המודל (data/model-score) נשמרים בלי הכרעת בית הדין
+if (DATA.actualOutcome) {
+  match.textContent = DATA.predictedOutcome === DATA.actualOutcome ? "✓ נכון" : "✗ לא נכון";
+  match.className = DATA.predictedOutcome === DATA.actualOutcome ? "ok" : "bad";
+}
+
+const DECISIONS = ["V", "NV"];
+const isDecision = id => DECISIONS.includes(id);
+const strengthOfDecision = { V: DATA.violationStrength, NV: DATA.noViolationStrength };
+const outcomeOf = { V: "violation", NV: "no_violation" };
+const textOf = Object.fromEntries((DATA.decisions || []).map(d => [d.id, d.text]));
+const bar = id => {
+  const s = strengthOfDecision[id];
+  return `<div class="bar"><span class="label">σ(${id}) ${LABELS[outcomeOf[id]]}</span>
+     <span class="track"><span class="fill" style="display:block;width:${s * 100}%;background:${decisionColor(outcomeOf[id])}"></span></span>
+     <span class="num">${s.toFixed(3)}</span></div>`;
+};
+document.getElementById("bars").innerHTML = bar("V") + bar("NV");
+
+// שכבות לפי המרחק הקצר מקודקוד החלטה. טיעון יכול לענות לכמה קודקודים: היעד הקרוב ביותר להחלטה קובע את מקומו
+const EDGES = DATA.arguments.flatMap(a => a.edges);
+const depth = { V: 0, NV: 0 }, parent = {};
+for (let changed = true; changed;) {
+  changed = false;
+  for (const e of EDGES) {
+    if (depth[e.to] == null) continue;
+    if (depth[e.from] == null || depth[e.to] + 1 < depth[e.from]) { depth[e.from] = depth[e.to] + 1; parent[e.from] = e.to; changed = true; }
+  }
+}
+const children = { ROOT: ["V", "NV"], V: [], NV: [] };
+DATA.arguments.forEach(a => { children[a.id] = []; });
+DATA.arguments.forEach(a => children[parent[a.id] ?? (a.side === "applicant" ? "V" : "NV")].push(a.id));
+let leaf = 0;
+const col = {};
+const place = id => {
+  if (!children[id].length) return (col[id] = leaf++);
+  const cs = children[id].map(place);
+  return (col[id] = (cs[0] + cs[cs.length - 1]) / 2);
+};
+place("ROOT");
+const maxDepth = Math.max(1, ...Object.values(depth));
+const W = Math.max(1000, leaf * 64 + 80), gapX = (W - 80) / Math.max(1, leaf), gapY = 110, R = 20;
+const height = 90 + maxDepth * gapY + 50;
+const pos = id => ({ x: 40 + gapX * (col[id] + 0.5), y: 50 + (depth[id] ?? 1) * gapY });
+const svg = document.getElementById("graph");
+svg.setAttribute("viewBox", `0 0 ${W} ${height}`);
+const NS = "http://www.w3.org/2000/svg";
+const el = (tag, attrs, parentNode = svg) => {
+  const e = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  parentNode.appendChild(e);
+  return e;
+};
+const ATTACK = "#B5532A", SUPPORT = "#2E7D4F";
+const defs = el("defs", {});
+for (const [id, color] of [["attack", ATTACK], ["support", SUPPORT]]) {
+  const m = el("marker", { id: "arrow-" + id, viewBox: "0 0 10 10", refX: 8.5, refY: 5, markerWidth: 8, markerHeight: 8,
+                           markerUnits: "userSpaceOnUse", orient: "auto-start-reverse" }, defs);
+  el("path", { d: "M 0 1 L 9 5 L 0 9 z", fill: color }, m);
+}
+const strengthOf = Object.fromEntries(DATA.arguments.map(a => [a.id, a.finalStrength]));
+const BOX_W = 200, BOX_H = 60;
+const anchor = (t, from, toDecision) => {
+  if (toDecision) return { x: Math.max(t.x - BOX_W / 2 + 14, Math.min(t.x + BOX_W / 2 - 14, from.x)), y: t.y + BOX_H / 2 };
+  const dx = from.x - t.x, dy = from.y - t.y, d = Math.hypot(dx, dy) || 1;
+  return { x: t.x + (dx / d) * (R + 3), y: t.y + (dy / d) * (R + 3) };
+};
+
+for (const e of EDGES) {
+  const p = pos(e.from), t = pos(e.to);
+  const attack = e.relation === "attack";
+  const end = anchor(t, p, isDecision(e.to));
+  let d, mx, my;
+  if (parent[e.from] === e.to) {
+    const sy = p.y - R, cy = (sy + end.y) / 2;
+    d = `M ${p.x} ${sy} C ${p.x} ${cy}, ${end.x} ${cy}, ${end.x} ${end.y}`;
+    mx = (p.x + end.x) / 2; my = cy;
+  } else {
+    const start = anchor(p, t, false);
+    const dx = end.x - start.x, dy = end.y - start.y, len = Math.hypot(dx, dy) || 1, bend = Math.min(60, len * 0.22);
+    const cx = (start.x + end.x) / 2 - (dy / len) * bend, cy = (start.y + end.y) / 2 + (dx / len) * bend;
+    d = `M ${start.x} ${start.y} Q ${cx} ${cy}, ${end.x} ${end.y}`;
+    mx = 0.25 * start.x + 0.5 * cx + 0.25 * end.x; my = 0.25 * start.y + 0.5 * cy + 0.25 * end.y;
+  }
+  el("path", { d, fill: "none", stroke: attack ? ATTACK : SUPPORT, "stroke-width": 1.2 + strengthOf[e.from] * 5,
+               "stroke-dasharray": attack ? "7 4" : "none", "stroke-opacity": parent[e.from] === e.to ? 0.85 : 0.6,
+               "marker-end": `url(#arrow-${attack ? "attack" : "support"})` });
+  el("text", { x: mx, y: my + 5, "text-anchor": "middle", "font-size": 16, "font-weight": 700,
+               fill: attack ? ATTACK : SUPPORT }).textContent = attack ? "−" : "+";
+}
+
+// שני קודקודי ההחלטה. ההחלטה המנצחת מודגשת במסגרת עבה; השנייה שקופה למחצה
+for (const id of DECISIONS) {
+  const cp = pos(id), s = strengthOfDecision[id], wins = DATA.predictedOutcome === outcomeOf[id];
+  const g = el("g", { opacity: wins || DATA.predictedOutcome === "undecided" ? 1 : 0.55 });
+  el("rect", { x: cp.x - BOX_W / 2, y: cp.y - BOX_H / 2, width: BOX_W, height: BOX_H, rx: 10,
+               fill: decisionColor(outcomeOf[id]), stroke: wins ? css.getPropertyValue("--text").trim() : "none",
+               "stroke-width": wins ? 3 : 0 }, g);
+  el("text", { x: cp.x, y: cp.y - 4, "text-anchor": "middle", fill: "#fff", "font-size": 15, "font-weight": 600 }, g)
+    .textContent = `${id} · ${LABELS[outcomeOf[id]]}`;
+  el("text", { x: cp.x, y: cp.y + 18, "text-anchor": "middle", fill: "#fff", "font-size": 14 }, g)
+    .textContent = `σ = ${s.toFixed(3)}${wins ? " ✓" : ""}`;
+  el("title", {}, g).textContent = `${textOf[id] || ""}\nτ = 0.50 (ניטרלי) · σ = ${s.toFixed(3)}`;
+}
+
+const edgesText = a => a.edges.map(e => `${e.relation === "attack" ? "תוקף את" : "תומך ב-"}${e.relation === "attack" ? " " : ""}${e.to}`).join(", ");
+for (const a of DATA.arguments) {
+  const p = pos(a.id);
+  const g = el("g", { class: "node", "data-id": a.id });
+  el("circle", { cx: p.x, cy: p.y, r: R, fill: COLORS[a.category] || "#9aa1a8",
+                 stroke: decisionColor(a.side === "applicant" ? "violation" : "no_violation"), "stroke-width": 3 }, g);
+  el("text", { x: p.x, y: p.y + 5, "text-anchor": "middle", fill: "#fff", "font-size": 13, "font-weight": 600 }, g).textContent = a.id;
+  el("text", { x: p.x + R + 5, y: p.y + 4, fill: css.getPropertyValue("--muted").trim(), "font-size": 11 }, g)
+    .textContent = a.finalStrength.toFixed(2);
+  el("title", {}, g).textContent = `${a.id} · ${a.edges.map(e => e.relation + "s " + e.to).join(", ")} · ${a.category} · τ ${a.baseScore.toFixed(2)} · σ ${a.finalStrength.toFixed(2)}\n${a.text}`;
+  g.addEventListener("click", () => select(a.id));
+}
+
+document.getElementById("legend").innerHTML =
+  `<span><i style="background:${SUPPORT}"></i>+ תמיכה</span><span><i style="background:${ATTACK}"></i>− התקפה</span>` +
+  Object.entries(COLORS).map(([k, color]) => `<span><i style="background:${color}"></i>${k}</span>`).join("");
+
+const rows = document.getElementById("rows");
+rows.innerHTML = DATA.arguments.map(a =>
+  `<tr id="row-${a.id}"><td><b>${a.id}</b></td><td>${a.side === "applicant" ? "המבקש" : "הממשלה"}</td>
+     <td>${edgesText(a)}</td>
+     <td><span class="chip" style="background:${COLORS[a.category] || "#9aa1a8"}">${a.category}</span></td>
+     <td>${a.baseScore.toFixed(2)}</td><td>${a.finalStrength.toFixed(2)}</td><td class="en"></td><td class="en"></td></tr>`).join("") +
+  (DATA.pruned || []).map(p =>
+  `<tr id="row-${p.id}" style="opacity:0.55"><td><b>${p.id}</b></td><td>${p.side === "applicant" ? "המבקש" : "הממשלה"}</td>
+     <td colspan="4">מוזג אל ${p.duplicateOf} (חוזר על אותה טענה, לא נספר פעמיים)</td><td class="en"></td><td class="en"></td></tr>`).join("");
+DATA.arguments.forEach(a => {
+  const cells = document.querySelectorAll(`#row-${a.id} td.en`);
+  cells[0].textContent = a.text;
+  cells[1].textContent = a.rationale || "";
+});
+(DATA.pruned || []).forEach(p => { document.querySelectorAll(`#row-${p.id} td.en`)[0].textContent = p.text; });
+
+function select(id) {
+  document.querySelectorAll("tr.selected").forEach(r => r.classList.remove("selected"));
+  const row = document.getElementById("row-" + id);
+  row.classList.add("selected");
+  row.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,173 @@
+{
+  "caseId" : "001-200435",
+  "title" : "Studio Monitori and Others v. Georgia",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.45756549999999996
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.0675
+  } ],
+  "actualOutcome" : null,
+  "predictedOutcome" : "violation",
+  "violationStrength" : 0.45756549999999996,
+  "noViolationStrength" : 0.0675,
+  "arguments" : [ {
+    "id" : "P1",
+    "side" : "applicant",
+    "text" : "The applicant, as a journalist and founding member of a non-governmental organisation dedicated to journalistic investigations into matters of public interest, sought access to a criminal case file for the purpose of conducting a journalistic investigation. This pursuit falls squarely within the scope of freedom of expression as protected by Article 10 of the Convention, particularly in relation to the right to obtain information of public interest.",
+    "category" : "other",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "finalStrength" : 0.85,
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "P1",
+      "to" : "D2",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Journalist role entitles to public information access",
+    "factor" : "speaker_role",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P2",
+    "side" : "applicant",
+    "text" : "The domestic courts held that Article 37 § 1 of the General Administrative Code, which grants the right to access public information, does not apply to judicial proceedings, even though the criminal case file in question is part of public records. This interpretation fails to recognise that judicial records, especially those relating to criminal proceedings, are inherently public in nature and form a part of the public sphere, especially when accessed by a journalist for a legitimate investigation.",
+    "category" : "public_interest",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.7,
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "NV",
+      "relation" : "attack"
+    }, {
+      "from" : "P2",
+      "to" : "D4",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Criminal records are public domain in public sphere",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P3",
+    "side" : "applicant",
+    "text" : "The applicant did not provide specific details about the journalistic project, but the fact that she sought access to a criminal case file for the purpose of a journalistic investigation—supported by her own statements at the hearing—demonstrates a genuine and legitimate interest in public information, which is central to the exercise of freedom of expression under Article 10.",
+    "category" : "truth_and_verification",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "finalStrength" : 0.55,
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Statement at hearing shows genuine interest",
+    "factor" : "good_faith",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D1",
+    "side" : "government",
+    "text" : "The interference with the applicant's request for access to a criminal case file was not a restriction on freedom of expression, but a lawful and proportionate measure to protect sensitive investigative information and personal data, as expressly prohibited by section 5(1) and (2) of the Special Investigative Activities Act and Article 37 § 2 of the General Administrative Code, both of which are clear, foreseeable, and directly applicable to the situation.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.9,
+    "baseScore" : 0.9,
+    "finalStrength" : 0.9,
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "V",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Protection of sensitive data is legitimate aim",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D2",
+    "side" : "government",
+    "text" : "The domestic courts correctly held that the right to access public information under Article 37 § 1 of the General Administrative Code does not extend to judicial records in ongoing criminal proceedings, as such records are not public information in the ordinary sense, but are subject to specific legal safeguards to protect the integrity of investigations and the privacy of individuals involved.",
+    "category" : "other",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.12,
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "V",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Judicial confidentiality overrides public access",
+    "factor" : "competing_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D3",
+    "side" : "government",
+    "text" : "The applicant's failure to specify the purpose of her request or the nature of her journalistic project—despite having stated at the hearing that the investigation was terminated—demonstrates a lack of concrete justification for access, and undermines the claim that the request was a legitimate exercise of freedom of expression under Article 10.",
+    "category" : "truth_and_verification",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "finalStrength" : 0.044999999999999984,
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "V",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "No specific project undermines legitimacy",
+    "factor" : "good_faith",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P4",
+    "side" : "applicant",
+    "text" : "The applicant’s failure to specify the purpose of her request does not undermine the legitimacy of her freedom of expression, as she was not required to provide detailed project information at the outset, and her subsequent statement at the hearing confirming the termination of the investigation and publication of results demonstrates a genuine, lawful, and public interest-based purpose.",
+    "category" : "public_interest",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "finalStrength" : 0.85,
+    "edges" : [ {
+      "from" : "P4",
+      "to" : "D3",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Journalistic investigation into public matters falls within public interest.",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D4",
+    "side" : "government",
+    "text" : "The domestic courts' interpretation of the Special Investigative Activities Act and the General Administrative Code correctly identifies that criminal case files containing classified investigative information and personal data are not public information under Article 37 § 1, as such information is protected by specific legal provisions that apply strictly to safeguard the integrity of investigations and individual privacy, and these protections are essential to maintaining public trust in the justice system.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "finalStrength" : 0.2250000000000001,
+    "edges" : [ {
+      "from" : "D4",
+      "to" : "V",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Protection of investigative integrity and privacy is a legitimate aim under Article 10 § 2.",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  } ],
+  "pruned" : [ ]
+}

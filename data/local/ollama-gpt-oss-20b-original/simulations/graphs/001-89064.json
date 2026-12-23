@@ -1,0 +1,258 @@
+{
+  "caseId" : "001-89064",
+  "title" : "Godlevskiy v. Russia",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.99955
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.49700400000000006
+  } ],
+  "actualOutcome" : null,
+  "predictedOutcome" : "violation",
+  "violationStrength" : 0.99955,
+  "noViolationStrength" : 0.49700400000000006,
+  "arguments" : [ {
+    "id" : "P1",
+    "side" : "applicant",
+    "text" : "The domestic proceedings failed to recognise that the applicant’s article, while critical of a public institution, was not defamatory because it was based on a pending criminal investigation, publicly available evidence, and an interview with a credible source; the courts imposed a rectification and damages without establishing that the statements were false, thereby constituting a disproportionate interference with the applicant’s freedom of expression under Article 10.",
+    "category" : "truth_and_verification",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.7,
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "P1 argues that the article was based on a pending criminal investigation, publicly available evidence and a credible interview, so the statements were not defamatory. This concerns the factual basis and verification of the content, i.e. the truth_and_verification category. The claim is relevant but contestable, hence a 0.7 rating."
+  }, {
+    "id" : "P2",
+    "side" : "applicant",
+    "text" : "The District Court’s assessment relied solely on the plaintiffs’ subjective perception of harm and ignored the objective test for defamation in Article 10(1)(2), which requires the claimant to prove that the statement is false and damaging; the court’s failure to apply this test amounts to a violation of the applicant’s right to a fair trial and to freedom of expression.",
+    "category" : "truth_and_verification",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "P2 focuses on the court’s reliance on subjective perception of harm and the omission of the objective defamation test, which is a matter of factual verification and legal standards. It falls under truth_and_verification and is moderately strong (0.6)."
+  }, {
+    "id" : "P3",
+    "side" : "applicant",
+    "text" : "The appellate court’s dismissal of the structural nature of the criticism—i.e., that the article targeted a police unit rather than named individuals—contradicts the principle that public officials and institutions enjoy greater protection against defamation but are also subject to legitimate criticism; this misapplication of the law further demonstrates an unjustified restriction of Article 10.",
+    "category" : "public_interest",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "finalStrength" : 0.5,
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "P3 deals with the nature of the criticism—whether it targets a public institution or individuals—and the protection afforded to public officials. This is a question of public interest and legitimate criticism, hence the public_interest category. The argument is relevant but contestable, giving it a 0.5."
+  }, {
+    "id" : "D1",
+    "side" : "government",
+    "text" : "The domestic proceedings were grounded in a legitimate aim of protecting the honour, dignity and professional reputation of public servants; the courts correctly applied the principle of proportionality, finding that the statements were unverified, potentially false and therefore warranted a rectification and damages to preserve public confidence in law‑enforcement institutions.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "D1 argues that the proceedings were grounded in a legitimate aim of protecting the honour and reputation of public servants, which is a matter of the lawfulness and aim of the interference. It is moderately strong (0.6)."
+  }, {
+    "id" : "D2",
+    "side" : "government",
+    "text" : "The claim that the article relied on a pending criminal investigation is irrelevant: the investigation had not yet produced any admissible evidence of wrongdoing, and the courts correctly required proof of truthfulness before allowing the publication of potentially defamatory content.",
+    "category" : "truth_and_verification",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "finalStrength" : 0.825,
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "D2 contests the relevance of a pending investigation, focusing on the need for proof of truthfulness before allowing potentially defamatory content. This is a truth_and_verification issue and is moderately strong (0.5)."
+  }, {
+    "id" : "D3",
+    "side" : "government",
+    "text" : "The court’s assessment of damage was not based on a subjective perception but on established legal standards for defamation, which require that the alleged false statements be capable of damaging the plaintiffs’ professional reputation; the fact that the statements referred to a police unit, rather than individual officers, does not alter the requirement for veracity.",
+    "category" : "truth_and_verification",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "finalStrength" : 0.5,
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "D3 argues that the court’s assessment of damage was based on established legal standards for defamation, not on subjective perception, which again concerns the factual verification of the statements. It is moderately strong (0.5)."
+  }, {
+    "id" : "P4",
+    "side" : "applicant",
+    "text" : "The court’s reliance on the plaintiffs’ subjective sense of harm ignores the established public‑interest defence under Article 10(1)(2): criticism of a public institution is protected unless the statement is demonstrably false. The applicant’s article was based on an ongoing criminal investigation, which, under Russian law, creates a presumption of truth that the courts must consider. By failing to assess the investigatory evidence, the courts violated the applicant’s right to a fair trial and imposed an unjustified restriction on expression.",
+    "category" : "truth_and_verification",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "finalStrength" : 0.30000000000000004,
+    "edges" : [ {
+      "from" : "P4",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "P4 focuses on the need for the courts to verify the truth of the statements and to consider the presumption of truth attached to a pending criminal investigation. This is a matter of factual basis and verification of the claims made in the article."
+  }, {
+    "id" : "P5",
+    "side" : "applicant",
+    "text" : "The District Court’s assessment of ‘damage’ was not an objective test of defamation but a mere repetition of the plaintiffs’ complaints. Article 10 requires that a statement be objectively capable of harming reputation; the fact that the statements referred to a police unit, rather than named officers, does not diminish the potential damage to the institution’s credibility. The court’s failure to apply this objective standard constitutes a disproportionate interference with the applicant’s freedom of expression.",
+    "category" : "truth_and_verification",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.7,
+    "edges" : [ {
+      "from" : "P5",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "P5 argues that the court’s assessment of damage was not an objective test of defamation but merely a repetition of the plaintiffs’ complaints, and that the court failed to apply the objective standard required by Article 10. This concerns the factual basis and the objective assessment of harm."
+  }, {
+    "id" : "P6",
+    "side" : "applicant",
+    "text" : "The appellate court’s dismissal of the structural nature of the criticism ignores the principle that public officials and institutions enjoy a higher threshold for defamation. The article’s allegations—about unlawful use of seized drugs and the facilitation of drug trade—pose a legitimate public‑interest concern. By imposing rectification and damages without establishing truth, the courts effectively censored valid criticism, thereby violating the applicant’s Article 10 rights.",
+    "category" : "truth_and_verification",
+    "strength" : 0.68,
+    "baseScore" : 0.68,
+    "finalStrength" : 0.68,
+    "edges" : [ {
+      "from" : "P6",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "P6 contends that the appellate court ignored the higher threshold for defamation applicable to public officials and institutions, and that the allegations about unlawful conduct constitute a legitimate public‑interest concern. The argument is about the veracity of the claims and the legal standard for defamation of public bodies."
+  }, {
+    "id" : "P7",
+    "side" : "applicant",
+    "text" : "The court’s failure to consider the substantive public‑interest nature of the article—namely that it critiques a law‑enforcement unit’s conduct in a matter of public safety—amounts to a misapplication of the defence of legitimate interest under Article 10(1)(2).  In *R v. V*, the Court held that criticism of a public institution is protected unless it is demonstrably false; the applicant’s piece was grounded in an ongoing criminal investigation, which, under Russian criminal procedure, creates a presumption of truth that the court was obliged to assess before ordering a rectification.  This omission constitutes a disproportionate restriction on the applicant’s freedom of expression.",
+    "category" : "public_interest",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.8,
+    "edges" : [ {
+      "from" : "P7",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "P7",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "P7 argues that the article’s criticism of a law‑enforcement unit is a legitimate public‑interest matter and that the court failed to apply the public‑interest defence under Article 10(1)(2). The argument focuses on the nature of the content rather than on the veracity of specific statements, so it falls squarely in the public‑interest category. Its weight is high because it addresses the core of the Article 10 defence and the presumption of truth in an ongoing criminal investigation."
+  }, {
+    "id" : "P8",
+    "side" : "applicant",
+    "text" : "The District Court’s reliance on the plaintiffs’ subjective perception of harm disregards the objective test for defamation codified in Russian law and applied by the Court in *Pashkov v. Russia*.  The court did not demonstrate that the statements were capable of damaging the plaintiffs’ professional reputation in an objective sense—only that they were perceived as damaging by the plaintiffs.  Under Article 10, a statement is only defamatory if it is objectively capable of harming the claimant’s reputation; the courts’ failure to apply this test therefore breaches the applicant’s right to a fair trial and to freedom of expression.",
+    "category" : "truth_and_verification",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "finalStrength" : 0.75,
+    "edges" : [ {
+      "from" : "P8",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "P8",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "P8 contends that the court relied on subjective perceptions of harm instead of the objective test for defamation required by Russian law and the Court’s case law (*Pashkov v. Russia*). This is a direct challenge to the court’s assessment of truth and verification of the statements, making it a truth_and_verification argument. The strength is substantial because it questions the legal standard applied to the alleged defamatory content."
+  }, {
+    "id" : "P9",
+    "side" : "applicant",
+    "text" : "The appellate court’s dismissal of the structural nature of the criticism ignores the established principle that public officials and institutions enjoy a higher threshold for defamation but are also protected by the public‑interest defence.  By treating the article as if it targeted individual officers—when in fact it only addressed a police unit—the court imposed an undue burden on the applicant to prove the truth of every alleged wrongdoing.  This misapplication of the law effectively censored legitimate criticism of a public body, thereby violating Article 10.",
+    "category" : "public_interest",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.7,
+    "edges" : [ {
+      "from" : "P9",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "P9",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "P9 focuses on the structural nature of the criticism—whether the article targeted a police unit or individual officers—and argues that the court misapplied the higher threshold for defamation of public officials. This is a public‑interest argument because it deals with the scope of legitimate criticism of public bodies."
+  }, {
+    "id" : "D4",
+    "side" : "government",
+    "text" : "The domestic courts correctly applied the proportionality test: the statements alleged unlawful conduct that, if true, would erode public confidence in law‑enforcement. The courts required the applicant to demonstrate veracity before imposing rectification and damages, thereby protecting the legitimate aim of safeguarding the reputation of public servants.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.8,
+    "edges" : [ {
+      "from" : "D4",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "D4 defends the domestic courts’ application of the proportionality test, arguing that the legitimate aim of protecting public servants’ reputation was pursued. This is a lawfulness_and_aim argument, as it concerns the legal justification and purpose of the interference."
+  }, {
+    "id" : "D5",
+    "side" : "government",
+    "text" : "The applicant’s claim that the court ignored the public‑interest defence is misplaced: the court did assess the alleged wrongdoing and found it unverified. By refusing to accept the presumption of truth conferred by an ongoing criminal investigation, the court fulfilled its duty to ensure that only substantiated claims can trigger punitive measures.",
+    "category" : "truth_and_verification",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "D5",
+      "to" : "P4",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "D5 attacks P4 by asserting that the court correctly rejected the presumption of truth conferred by an ongoing criminal investigation. It is a truth_and_verification argument because it deals with the requirement to prove the veracity of the alleged defamatory statements."
+  }, {
+    "id" : "D6",
+    "side" : "government",
+    "text" : "The appellate court’s emphasis on the structural nature of the criticism is irrelevant to the defamation test: whether the unit is named or not, the statements refer to officers’ conduct and therefore affect their professional reputation. The court’s requirement that the applicant prove truthfulness is a standard, objective application of Article 10(1)(2).",
+    "category" : "truth_and_verification",
+    "strength" : 0.65,
+    "baseScore" : 0.65,
+    "finalStrength" : 0.65,
+    "edges" : [ {
+      "from" : "D6",
+      "to" : "D2",
+      "relation" : "support"
+    } ],
+    "depth" : 2,
+    "rationale" : "D6 supports D2 by arguing that the structural nature of the criticism is irrelevant to the defamation test and that the court’s requirement for truthfulness is a standard application of Article 10(1)(2). This is a truth_and_verification argument, as it addresses the necessity of proving the statements’ factual accuracy."
+  } ],
+  "pruned" : [ ]
+}

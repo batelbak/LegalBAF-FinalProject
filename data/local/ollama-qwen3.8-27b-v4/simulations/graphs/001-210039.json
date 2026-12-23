@@ -1,0 +1,289 @@
+{
+  "caseId" : "001-210039",
+  "title" : "Dareskizb Ltd v. Armenia",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.9739205395529233
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.44403181675366005
+  } ],
+  "actualOutcome" : null,
+  "predictedOutcome" : "violation",
+  "violationStrength" : 0.9739205395529233,
+  "noViolationStrength" : 0.44403181675366005,
+  "arguments" : [ {
+    "id" : "P1",
+    "side" : "applicant",
+    "text" : "The statements concerned matters of significant public interest, specifically the alleged corruption and criminal activities of high-ranking elected officials and state authorities, which falls within the core protection of Article 10 for political speech and debate on issues of general concern.",
+    "category" : "public_interest",
+    "strength" : 0.9,
+    "baseScore" : 0.9,
+    "finalStrength" : 0.22499999999999998,
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Core protection for political speech on corruption of high officials.",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P2",
+    "side" : "applicant",
+    "text" : "The domestic courts failed to strike a fair balance between the competing rights by imposing the maximum possible statutory damages of 2,000,000 AMD per plaintiff, an amount that exceeded the applicant's monthly income and effectively imposed a penalty disproportionate to the alleged harm.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "finalStrength" : 0.7989999999999999,
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "P2",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Disproportionate sanction exceeding income chills press freedom.",
+    "factor" : "sanction",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P3",
+    "side" : "applicant",
+    "text" : "The applicant acted in good faith and exercised reasonable journalistic diligence by citing the source of the information, Mr S.K., who stated he had seen the list first-hand and that the information was provided by Russian law-enforcement agencies, thereby meeting the requirement to verify information to a reasonable extent before publication.",
+    "category" : "truth_and_verification",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.272097843264,
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Reliance on a specific source is weak for grave criminal allegations.",
+    "factor" : "good_faith",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D1",
+    "side" : "government",
+    "text" : "The domestic courts correctly applied the statutory requirement that the applicant prove the truth of the imputations, and the applicant failed to provide any evidence confirming the involvement of the plaintiffs in criminal acts, as confirmed by the letter from the General Prosecutor's Office of Russia.",
+    "category" : "truth_and_verification",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.15864,
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "NV",
+      "relation" : "support"
+    }, {
+      "from" : "D1",
+      "to" : "P3",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Failure to prove truth of serious criminal imputations is decisive.",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D2",
+    "side" : "government",
+    "text" : "The impugned statements were assertions of fact alleging specific criminal offenses such as drug and human trafficking and money laundering, which, if true, would constitute grave criminal conduct, and the applicant's failure to verify these serious allegations before publication justified the domestic courts' finding of defamation.",
+    "category" : "truth_and_verification",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "finalStrength" : 0.75,
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "NV",
+      "relation" : "support"
+    }, {
+      "from" : "D2",
+      "to" : "P1",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Serious criminal allegations require rigorous verification before publication.",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D3",
+    "side" : "government",
+    "text" : "The plaintiffs were high-ranking elected officials whose public role required them to display a high degree of tolerance toward criticism, yet the applicant's refusal to retract the defamatory statements after being formally notified of their inaccuracy demonstrated a lack of good faith and disregard for the plaintiffs' right to reputation.",
+    "category" : "status_of_person",
+    "strength" : 0.2,
+    "baseScore" : 0.2,
+    "finalStrength" : 0.10166,
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "NV",
+      "relation" : "support"
+    }, {
+      "from" : "D3",
+      "to" : "P3",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Contradicts established case law on tolerance for politicians.",
+    "factor" : "target_status",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D4",
+    "side" : "government",
+    "text" : "The applicant company was represented by a London-based advocacy organization, indicating that its primary interest was in promoting a political narrative rather than in the diligent verification of facts, which undermines the claim of good faith journalistic diligence.",
+    "category" : "truth_and_verification",
+    "strength" : 0.1,
+    "baseScore" : 0.1,
+    "finalStrength" : 0.1,
+    "edges" : [ {
+      "from" : "D4",
+      "to" : "NV",
+      "relation" : "support"
+    }, {
+      "from" : "D4",
+      "to" : "P3",
+      "relation" : "attack"
+    }, {
+      "from" : "D4",
+      "to" : "P6",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Irrelevant legal point; representation by an NGO does not negate journalistic good faith or verification duties.",
+    "factor" : "good_faith",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D5",
+    "side" : "government",
+    "text" : "The domestic courts provided a reasoned justification for the sanction by specifically noting that Members of Parliament are expected to have impeccable behaviour and exemplary standing in the eyes of society, thereby ensuring the interference was foreseeable and proportionate to the plaintiffs' high status.",
+    "category" : "other",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "finalStrength" : 0.06,
+    "edges" : [ {
+      "from" : "D5",
+      "to" : "NV",
+      "relation" : "support"
+    }, {
+      "from" : "D5",
+      "to" : "P2",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Weak argument; high status of MPs does not justify disproportionate damages or override public interest in corruption.",
+    "factor" : "domestic_reasoning",
+    "secondFactor" : "sanction",
+    "concession" : false
+  }, {
+    "id" : "D6",
+    "side" : "government",
+    "text" : "The applicant refused to publish a retraction despite the plaintiffs' specific demand and the existence of a letter from the Russian General Prosecutor's Office confirming the absence of criminal material, which demonstrates a deliberate disregard for the truth and validates the necessity of the interference.",
+    "category" : "truth_and_verification",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.04830000000000001,
+    "edges" : [ {
+      "from" : "D6",
+      "to" : "NV",
+      "relation" : "support"
+    }, {
+      "from" : "D6",
+      "to" : "D3",
+      "relation" : "support"
+    }, {
+      "from" : "D6",
+      "to" : "D1",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Strong point; refusal to retract despite external evidence of inaccuracy undermines the claim of good faith.",
+    "factor" : "good_faith",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P4",
+    "side" : "applicant",
+    "text" : "The letter from the Russian General Prosecutor's Office, dated 19 October 2010, post-dated the publication of the article on 14 October 2010 and thus could not have been known to the applicant at the time of publication, rendering it irrelevant to the assessment of the applicant's journalistic diligence and good faith at the material time.",
+    "category" : "truth_and_verification",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "finalStrength" : 0.85,
+    "edges" : [ {
+      "from" : "P4",
+      "to" : "D1",
+      "relation" : "attack"
+    }, {
+      "from" : "P4",
+      "to" : "D6",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Chronological impossibility of knowledge at time of publication invalidates the evidence used to negate good faith.",
+    "factor" : "good_faith",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P5",
+    "side" : "applicant",
+    "text" : "The domestic courts' justification for the maximum sanction based on the plaintiffs' 'exemplary standing' conflates the high status of the plaintiffs with a lower threshold for liability, thereby failing to account for the enhanced duty of the press to inform the public on matters of significant political interest and the chilling effect such a high penalty has on political speech.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.8,
+    "edges" : [ {
+      "from" : "P5",
+      "to" : "D5",
+      "relation" : "attack"
+    }, {
+      "from" : "P5",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "High damages on political speech create a chilling effect, violating the proportionality requirement for press freedom.",
+    "factor" : "sanction",
+    "secondFactor" : "public_interest",
+    "concession" : false
+  }, {
+    "id" : "P6",
+    "side" : "applicant",
+    "text" : "The applicant's refusal to retract the article was a lawful exercise of its editorial independence, as the plaintiffs failed to specify the factual inaccuracies alleged, and the applicant had already provided a specific source (Mr S.K.) who claimed to have seen the list first-hand, demonstrating that the applicant did not act with a deliberate intent to harm but rather in reliance on its journalistic source.",
+    "category" : "truth_and_verification",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.54,
+    "edges" : [ {
+      "from" : "P6",
+      "to" : "D3",
+      "relation" : "attack"
+    }, {
+      "from" : "P6",
+      "to" : "D6",
+      "relation" : "attack"
+    }, {
+      "from" : "P6",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Reliance on a specific source and refusal to retract without specific inaccuracies demonstrates reasonable journalistic diligence.",
+    "factor" : "good_faith",
+    "secondFactor" : null,
+    "concession" : false
+  } ],
+  "pruned" : [ ]
+}

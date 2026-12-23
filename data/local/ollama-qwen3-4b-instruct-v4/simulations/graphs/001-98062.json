@@ -1,0 +1,269 @@
+{
+  "caseId" : "001-98062",
+  "title" : "Ruokanen and Others v. Finland",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.7742569347653321
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.23596191484404294
+  } ],
+  "actualOutcome" : null,
+  "predictedOutcome" : "violation",
+  "violationStrength" : 0.7742569347653321,
+  "noViolationStrength" : 0.23596191484404294,
+  "arguments" : [ {
+    "id" : "P1",
+    "side" : "applicant",
+    "text" : "The article made a serious allegation—specifically, that players of a victorious baseball team were guilty of rape—without any verification of the facts, without identifying the perpetrators, and without contacting the victim or the players. Such a statement, given the gravity of the alleged crime, constitutes a premature public judgment that violates the presumption of innocence and undermines the integrity of the criminal justice process.",
+    "category" : "truth_and_verification",
+    "strength" : 0.95,
+    "baseScore" : 0.95,
+    "finalStrength" : 0.95,
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Serious criminal allegation without factual verification",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P2",
+    "side" : "applicant",
+    "text" : "The domestic courts did not find that the applicants had sufficient reasons to believe the allegations were true, nor did they accept that the police had known of the incident and failed to act. The article did not state that the police had concealed the matter or that any official body had attempted to hide it; rather, it reported that the victim declined to report the incident to the police, and the folk high school reported it to officials and sponsors, which does not amount to concealment.",
+    "category" : "public_interest",
+    "strength" : 0.35,
+    "baseScore" : 0.35,
+    "finalStrength" : 0.35,
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "No evidence of concealment by authorities",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P3",
+    "side" : "applicant",
+    "text" : "The applicants failed to verify the factual basis of the claim, relying solely on a statement by the victim made in a private context and not corroborated by any independent evidence, and declined to disclose their sources. This lack of due diligence, in light of the serious nature of the allegation, demonstrates a failure to meet the journalistic standard of accuracy required when reporting on potentially criminal acts.",
+    "category" : "truth_and_verification",
+    "strength" : 0.9,
+    "baseScore" : 0.9,
+    "finalStrength" : 0.9,
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Failure to verify and disclose sources undermines journalistic standards",
+    "factor" : "good_faith",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D1",
+    "side" : "government",
+    "text" : "The domestic legal framework, as established in the Appeal Court's judgment, clearly prescribes that journalists must verify serious allegations of criminal acts before reporting them, particularly when such allegations involve specific individuals and serious offences like rape. This requirement is grounded in established case law, including Pedersen and Baadsgaard v. Denmark, which holds that journalists must have a sufficiently accurate and reliable factual basis for serious allegations to avoid infringing on the presumption of innocence.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.95,
+    "baseScore" : 0.95,
+    "finalStrength" : 0.1496249999999999,
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "NV",
+      "relation" : "support"
+    }, {
+      "from" : "D1",
+      "to" : "V",
+      "relation" : "attack"
+    }, {
+      "from" : "D1",
+      "to" : "P4",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Domestic law clearly requires verification for serious criminal allegations",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D2",
+    "side" : "government",
+    "text" : "The interference was aimed at protecting the presumption of innocence, a fundamental principle of criminal justice in democratic societies. By requiring that serious allegations of criminal conduct be verified before public disclosure, the domestic legal system ensures that individuals are not subjected to public judgment before a judicial investigation has concluded.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.9,
+    "baseScore" : 0.9,
+    "finalStrength" : 0.31499999999999995,
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "NV",
+      "relation" : "support"
+    }, {
+      "from" : "D2",
+      "to" : "V",
+      "relation" : "attack"
+    }, {
+      "from" : "D2",
+      "to" : "P6",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Preservation of presumption of innocence is a legitimate aim",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D3",
+    "side" : "government",
+    "text" : "The article's content—specifically, the claim that players of a victorious baseball team were guilty of rape—was not only serious but also highly specific, placing individual members of a team at risk of reputational harm. The domestic courts correctly found that such allegations, given their gravity, required a higher standard of factual verification, and that failure to verify them constituted a disproportionate interference with freedom of expression.",
+    "category" : "status_of_person",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "finalStrength" : 0.049772812500000096,
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "NV",
+      "relation" : "support"
+    }, {
+      "from" : "D3",
+      "to" : "V",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Individuals in a team face reputational harm from specific criminal allegations",
+    "factor" : "target_status",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P4",
+    "side" : "applicant",
+    "text" : "The article was published on the cover with the title 'Baseball winning party ended in a rape', which created a public impression that the police had been aware of the incident and failed to act, despite the fact that the folk high school reported the incident to city officials and sponsors. This public framing, combined with the absence of any official response, raised a serious public concern about institutional failure and the potential for criminal concealment.",
+    "category" : "public_interest",
+    "strength" : 0.65,
+    "baseScore" : 0.65,
+    "finalStrength" : 0.5527437500000001,
+    "edges" : [ {
+      "from" : "P4",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Public concern about institutional failure amplifies public interest",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P5",
+    "side" : "applicant",
+    "text" : "The applicants did not claim that the police had concealed the incident, but their failure to verify the facts—while the police had been informed through official channels—means that the public was left with a false impression that a serious crime had gone unreported, which is a matter of public relevance that the press is entitled to report, even if preliminary.",
+    "category" : "truth_and_verification",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "finalStrength" : 0.55,
+    "edges" : [ {
+      "from" : "P5",
+      "to" : "D1",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Failure to verify facts creates false public impression of concealment",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P6",
+    "side" : "applicant",
+    "text" : "The article's specific and serious allegation—that players of a winning baseball team were guilty of rape—was made in a prominent format and context, which significantly increased its reach and impact, thereby amplifying the public interest in the issue, even if the factual basis was not independently verified.",
+    "category" : "public_interest",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.47950000000000004,
+    "edges" : [ {
+      "from" : "P6",
+      "to" : "D3",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Prominent format increases public interest in serious allegation",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P7",
+    "side" : "applicant",
+    "text" : "The article was published only after the police had initiated an investigation into the alleged rape, and the public was led to believe that the police had been aware of the incident and failed to act. This created a false impression of institutional inaction, which is a matter of public relevance that the press is entitled to report, even if preliminary, because it implicates public trust in law enforcement and the criminal justice system.",
+    "category" : "public_interest",
+    "strength" : 0.65,
+    "baseScore" : 0.65,
+    "finalStrength" : 0.65,
+    "edges" : [ {
+      "from" : "P7",
+      "to" : "NV",
+      "relation" : "attack"
+    }, {
+      "from" : "P7",
+      "to" : "D1",
+      "relation" : "attack"
+    }, {
+      "from" : "P7",
+      "to" : "D2",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Public concern over police inaction implicates law enforcement trust.",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P8",
+    "side" : "applicant",
+    "text" : "The allegation that players of a baseball team were guilty of rape was not supported by any independent evidence, nor was it verified through contact with the victim or the players. The statement was made in a private context by the victim to a school, and the absence of corroboration renders it insufficient as a factual basis for a serious public accusation, especially when the article was published before any criminal investigation had concluded.",
+    "category" : "truth_and_verification",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "finalStrength" : 0.75,
+    "edges" : [ {
+      "from" : "P8",
+      "to" : "NV",
+      "relation" : "attack"
+    }, {
+      "from" : "P8",
+      "to" : "D3",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "No independent evidence undermines factual basis of serious allegation.",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P9",
+    "side" : "applicant",
+    "text" : "The article’s claim that players of a winning team were guilty of rape was not only specific but also placed individual members of a team at risk of reputational harm, yet the domestic courts failed to recognize that such a serious allegation, without independent verification, could not be considered to meet the threshold of public interest under Article 10, especially when the public was not made aware of the incident before the article's publication.",
+    "category" : "public_interest",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "finalStrength" : 0.55,
+    "edges" : [ {
+      "from" : "P9",
+      "to" : "D3",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Serious allegation without verification fails public interest threshold.",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  } ],
+  "pruned" : [ ]
+}

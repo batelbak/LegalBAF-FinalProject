@@ -1,0 +1,887 @@
+{
+  "caseId" : "001-200435",
+  "title" : "Studio Monitori and Others v. Georgia",
+  "rounds" : 3,
+  "maxArguments" : 3,
+  "events" : [ {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P1",
+    "text" : "The interference was not prescribed by law as it lacked sufficient clarity and foreseeability, as the domestic authorities failed to clearly define the scope of 'classified investigative information' or establish a proportionate procedure for granting access to public case files.",
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "V",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P2",
+    "text" : "The applicants, acting as a journalist and a legal professional, were exercising their right to seek information on matters of public interest, a role the Court recognizes as essential to the functioning of a democratic society under Article 10.",
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "V",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P3",
+    "text" : "The domestic courts' reasoning was flawed because they dismissed the applicants' claims based on the mere existence of personal data or ongoing proceedings, without conducting a specific proportionality analysis or balancing the public interest in transparency against the private interests of the individuals concerned.",
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "NV",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D1",
+    "text" : "The interference was prescribed by law as it was based on the clear and accessible provisions of Article 37 § 2 of the General Administrative Code and Section 5 of the Special Investigative Activities Act, which explicitly defined the grounds for restricting access to personal data and classified investigative materials.",
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "NV",
+      "relation" : "support"
+    }, {
+      "from" : "D1",
+      "to" : "P1",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D2",
+    "text" : "The interference pursued the legitimate aims of protecting the rights and reputations of others, specifically by safeguarding the personal data of individuals involved in the criminal proceedings, including the third applicant's victims and other parties.",
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "NV",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D3",
+    "text" : "The domestic courts conducted a relevant and sufficient proportionality analysis by correctly applying domestic law to conclude that the specific restrictions on disclosing detention orders and criminal case files were necessary to protect the ongoing administration of justice and the rights of the parties involved.",
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "NV",
+      "relation" : "support"
+    }, {
+      "from" : "D3",
+      "to" : "P3",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "P1",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.2,
+    "baseScore" : 0.2,
+    "rationale" : "The domestic law cited was specific and accessible, making the claim of lack of foreseeability weak.",
+    "strengths" : {
+      "V" : 0.6,
+      "NV" : 0.5,
+      "P1" : 0.2
+    },
+    "violationStrength" : 0.6,
+    "noViolationStrength" : 0.5,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "P2",
+    "category" : "public_interest",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "rationale" : "The applicants failed to specify the public interest or purpose, weakening the claim of essential democratic role.",
+    "strengths" : {
+      "V" : 0.72,
+      "NV" : 0.5,
+      "P1" : 0.2,
+      "P2" : 0.3
+    },
+    "violationStrength" : 0.72,
+    "noViolationStrength" : 0.5,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "P3",
+    "category" : "other",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "rationale" : "The domestic courts provided specific legal grounds for refusal, contradicting the claim of lack of balancing.",
+    "strengths" : {
+      "V" : 0.72,
+      "NV" : 0.3,
+      "P1" : 0.2,
+      "P2" : 0.3,
+      "P3" : 0.4
+    },
+    "violationStrength" : 0.72,
+    "noViolationStrength" : 0.3,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "D1",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "rationale" : "The cited statutes were clear and accessible, satisfying the 'prescribed by law' requirement effectively.",
+    "strengths" : {
+      "V" : 0.6639999999999999,
+      "NV" : 0.7,
+      "P1" : 0.03999999999999998,
+      "P2" : 0.3,
+      "P3" : 0.4,
+      "D1" : 0.8
+    },
+    "violationStrength" : 0.6639999999999999,
+    "noViolationStrength" : 0.7,
+    "leading" : "no_violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "D2",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "rationale" : "Protecting personal data and rights of others is a recognized legitimate aim under Article 10 § 2.",
+    "strengths" : {
+      "V" : 0.6639999999999999,
+      "NV" : 0.77,
+      "P1" : 0.03999999999999998,
+      "P2" : 0.3,
+      "P3" : 0.4,
+      "D1" : 0.8,
+      "D2" : 0.7
+    },
+    "violationStrength" : 0.6639999999999999,
+    "noViolationStrength" : 0.77,
+    "leading" : "no_violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "D3",
+    "category" : "other",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "rationale" : "The courts applied specific legal provisions to justify the restriction, demonstrating sufficient reasoning.",
+    "strengths" : {
+      "V" : 0.6639999999999999,
+      "NV" : 0.9424999999999999,
+      "P1" : 0.03999999999999998,
+      "P2" : 0.3,
+      "P3" : 0.09999999999999998,
+      "D1" : 0.8,
+      "D2" : 0.7,
+      "D3" : 0.75
+    },
+    "violationStrength" : 0.6639999999999999,
+    "noViolationStrength" : 0.9424999999999999,
+    "leading" : "no_violation"
+  }, {
+    "type" : "link",
+    "round" : 2,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P3",
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "D2",
+      "relation" : "attack"
+    } ],
+    "strengths" : {
+      "V" : 0.6639999999999999,
+      "NV" : 0.94075,
+      "P1" : 0.03999999999999998,
+      "P2" : 0.3,
+      "P3" : 0.09999999999999998,
+      "D1" : 0.8,
+      "D2" : 0.63,
+      "D3" : 0.75
+    },
+    "violationStrength" : 0.6639999999999999,
+    "noViolationStrength" : 0.94075,
+    "leading" : "no_violation"
+  }, {
+    "type" : "link",
+    "round" : 2,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D1",
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "P2",
+      "relation" : "attack"
+    } ],
+    "strengths" : {
+      "V" : 0.5488,
+      "NV" : 0.94075,
+      "P1" : 0.03999999999999998,
+      "P2" : 0.06,
+      "P3" : 0.09999999999999998,
+      "D1" : 0.8,
+      "D2" : 0.63,
+      "D3" : 0.75
+    },
+    "violationStrength" : 0.5488,
+    "noViolationStrength" : 0.94075,
+    "leading" : "no_violation"
+  }, {
+    "type" : "link",
+    "round" : 2,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D3",
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "P2",
+      "relation" : "attack"
+    } ],
+    "strengths" : {
+      "V" : 0.5272,
+      "NV" : 0.94075,
+      "P1" : 0.03999999999999998,
+      "P2" : 0.015000000000000013,
+      "P3" : 0.09999999999999998,
+      "D1" : 0.8,
+      "D2" : 0.63,
+      "D3" : 0.75
+    },
+    "violationStrength" : 0.5272,
+    "noViolationStrength" : 0.94075,
+    "leading" : "no_violation"
+  }, {
+    "type" : "link",
+    "round" : 3,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P2",
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "D2",
+      "relation" : "attack"
+    } ],
+    "strengths" : {
+      "V" : 0.5272,
+      "NV" : 0.94051375,
+      "P1" : 0.03999999999999998,
+      "P2" : 0.015000000000000013,
+      "P3" : 0.09999999999999998,
+      "D1" : 0.8,
+      "D2" : 0.6205499999999999,
+      "D3" : 0.75
+    },
+    "violationStrength" : 0.5272,
+    "noViolationStrength" : 0.94051375,
+    "leading" : "no_violation"
+  }, {
+    "type" : "link",
+    "round" : 3,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P3",
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "D1",
+      "relation" : "attack"
+    } ],
+    "strengths" : {
+      "V" : 0.537912,
+      "NV" : 0.9365869499999999,
+      "P1" : 0.055999999999999994,
+      "P2" : 0.020999999999999963,
+      "P3" : 0.09999999999999998,
+      "D1" : 0.7200000000000001,
+      "D2" : 0.61677,
+      "D3" : 0.75
+    },
+    "violationStrength" : 0.537912,
+    "noViolationStrength" : 0.9365869499999999,
+    "leading" : "no_violation"
+  }, {
+    "type" : "link",
+    "round" : 3,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D3",
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "V",
+      "relation" : "attack"
+    } ],
+    "strengths" : {
+      "V" : 0.162912,
+      "NV" : 0.9365869499999999,
+      "P1" : 0.055999999999999994,
+      "P2" : 0.020999999999999963,
+      "P3" : 0.09999999999999998,
+      "D1" : 0.7200000000000001,
+      "D2" : 0.61677,
+      "D3" : 0.75
+    },
+    "violationStrength" : 0.162912,
+    "noViolationStrength" : 0.9365869499999999,
+    "leading" : "no_violation"
+  }, {
+    "type" : "verdict",
+    "violationStrength" : 0.162912,
+    "noViolationStrength" : 0.9365869499999999,
+    "strengths" : {
+      "V" : 0.162912,
+      "NV" : 0.9365869499999999,
+      "P1" : 0.055999999999999994,
+      "P2" : 0.020999999999999963,
+      "P3" : 0.09999999999999998,
+      "D1" : 0.7200000000000001,
+      "D2" : 0.61677,
+      "D3" : 0.75
+    },
+    "predicted" : "no_violation",
+    "actual" : null,
+    "semantics" : "DF-QuAD",
+    "alternatives" : {
+      "df-quad" : {
+        "name" : "DF-QuAD",
+        "violationStrength" : 0.162912,
+        "noViolationStrength" : 0.9365869499999999,
+        "leading" : "no_violation"
+      },
+      "quad" : {
+        "name" : "QuAD",
+        "violationStrength" : 0.33145600000000003,
+        "noViolationStrength" : 0.718293475,
+        "leading" : "no_violation"
+      },
+      "euler" : {
+        "name" : "Euler-based",
+        "violationStrength" : 0.42678545248840105,
+        "noViolationStrength" : 0.8245757370289409,
+        "leading" : "no_violation"
+      }
+    }
+  } ],
+  "transcript" : [ {
+    "round" : 1,
+    "argumentId" : "P1",
+    "side" : "applicant",
+    "text" : "The interference was not prescribed by law as it lacked sufficient clarity and foreseeability, as the domestic authorities failed to clearly define the scope of 'classified investigative information' or establish a proportionate procedure for granting access to public case files.",
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "P2",
+    "side" : "applicant",
+    "text" : "The applicants, acting as a journalist and a legal professional, were exercising their right to seek information on matters of public interest, a role the Court recognizes as essential to the functioning of a democratic society under Article 10.",
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "P3",
+    "side" : "applicant",
+    "text" : "The domestic courts' reasoning was flawed because they dismissed the applicants' claims based on the mere existence of personal data or ongoing proceedings, without conducting a specific proportionality analysis or balancing the public interest in transparency against the private interests of the individuals concerned.",
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "D1",
+    "side" : "government",
+    "text" : "The interference was prescribed by law as it was based on the clear and accessible provisions of Article 37 § 2 of the General Administrative Code and Section 5 of the Special Investigative Activities Act, which explicitly defined the grounds for restricting access to personal data and classified investigative materials.",
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "NV",
+      "relation" : "support"
+    }, {
+      "from" : "D1",
+      "to" : "P1",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "D2",
+    "side" : "government",
+    "text" : "The interference pursued the legitimate aims of protecting the rights and reputations of others, specifically by safeguarding the personal data of individuals involved in the criminal proceedings, including the third applicant's victims and other parties.",
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "D3",
+    "side" : "government",
+    "text" : "The domestic courts conducted a relevant and sufficient proportionality analysis by correctly applying domestic law to conclude that the specific restrictions on disclosing detention orders and criminal case files were necessary to protect the ongoing administration of justice and the rights of the parties involved.",
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "NV",
+      "relation" : "support"
+    }, {
+      "from" : "D3",
+      "to" : "P3",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "P3",
+    "side" : "applicant",
+    "text" : "The domestic courts' reasoning was flawed because they dismissed the applicants' claims based on the mere existence of personal data or ongoing proceedings, without conducting a specific proportionality analysis or balancing the public interest in transparency against the private interests of the individuals concerned.",
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "D2",
+      "relation" : "attack"
+    } ],
+    "reuse" : true,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "D1",
+    "side" : "government",
+    "text" : "The interference was prescribed by law as it was based on the clear and accessible provisions of Article 37 § 2 of the General Administrative Code and Section 5 of the Special Investigative Activities Act, which explicitly defined the grounds for restricting access to personal data and classified investigative materials.",
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "P2",
+      "relation" : "attack"
+    } ],
+    "reuse" : true,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "D3",
+    "side" : "government",
+    "text" : "The domestic courts conducted a relevant and sufficient proportionality analysis by correctly applying domestic law to conclude that the specific restrictions on disclosing detention orders and criminal case files were necessary to protect the ongoing administration of justice and the rights of the parties involved.",
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "P2",
+      "relation" : "attack"
+    } ],
+    "reuse" : true,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "P2",
+    "side" : "applicant",
+    "text" : "The applicants, acting as a journalist and a legal professional, were exercising their right to seek information on matters of public interest, a role the Court recognizes as essential to the functioning of a democratic society under Article 10.",
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "D2",
+      "relation" : "attack"
+    } ],
+    "reuse" : true,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "P3",
+    "side" : "applicant",
+    "text" : "The domestic courts' reasoning was flawed because they dismissed the applicants' claims based on the mere existence of personal data or ongoing proceedings, without conducting a specific proportionality analysis or balancing the public interest in transparency against the private interests of the individuals concerned.",
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "D1",
+      "relation" : "attack"
+    } ],
+    "reuse" : true,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "D3",
+    "side" : "government",
+    "text" : "The domestic courts conducted a relevant and sufficient proportionality analysis by correctly applying domestic law to conclude that the specific restrictions on disclosing detention orders and criminal case files were necessary to protect the ongoing administration of justice and the rights of the parties involved.",
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "V",
+      "relation" : "attack"
+    } ],
+    "reuse" : true,
+    "duplicateOf" : null
+  } ],
+  "timeline" : [ {
+    "round" : 1,
+    "arguments" : 6,
+    "violationStrength" : 0.6639999999999999,
+    "noViolationStrength" : 0.9424999999999999,
+    "leading" : "no_violation"
+  }, {
+    "round" : 2,
+    "arguments" : 6,
+    "violationStrength" : 0.5272,
+    "noViolationStrength" : 0.94075,
+    "leading" : "no_violation"
+  }, {
+    "round" : 3,
+    "arguments" : 6,
+    "violationStrength" : 0.162912,
+    "noViolationStrength" : 0.9365869499999999,
+    "leading" : "no_violation"
+  } ],
+  "assessment" : [ {
+    "argument" : {
+      "id" : "P1",
+      "side" : "applicant",
+      "text" : "The interference was not prescribed by law as it lacked sufficient clarity and foreseeability, as the domestic authorities failed to clearly define the scope of 'classified investigative information' or establish a proportionate procedure for granting access to public case files."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.2,
+    "rationale" : "The domestic law cited was specific and accessible, making the claim of lack of foreseeability weak.",
+    "duplicateOf" : null,
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P2",
+      "side" : "applicant",
+      "text" : "The applicants, acting as a journalist and a legal professional, were exercising their right to seek information on matters of public interest, a role the Court recognizes as essential to the functioning of a democratic society under Article 10."
+    },
+    "category" : "PUBLIC_INTEREST",
+    "strength" : 0.3,
+    "rationale" : "The applicants failed to specify the public interest or purpose, weakening the claim of essential democratic role.",
+    "duplicateOf" : null,
+    "factor" : "public_interest",
+    "secondFactor" : "speaker_role",
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P3",
+      "side" : "applicant",
+      "text" : "The domestic courts' reasoning was flawed because they dismissed the applicants' claims based on the mere existence of personal data or ongoing proceedings, without conducting a specific proportionality analysis or balancing the public interest in transparency against the private interests of the individuals concerned."
+    },
+    "category" : "OTHER",
+    "strength" : 0.4,
+    "rationale" : "The domestic courts provided specific legal grounds for refusal, contradicting the claim of lack of balancing.",
+    "duplicateOf" : null,
+    "factor" : "domestic_reasoning",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D1",
+      "side" : "government",
+      "text" : "The interference was prescribed by law as it was based on the clear and accessible provisions of Article 37 § 2 of the General Administrative Code and Section 5 of the Special Investigative Activities Act, which explicitly defined the grounds for restricting access to personal data and classified investigative materials."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.8,
+    "rationale" : "The cited statutes were clear and accessible, satisfying the 'prescribed by law' requirement effectively.",
+    "duplicateOf" : null,
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D2",
+      "side" : "government",
+      "text" : "The interference pursued the legitimate aims of protecting the rights and reputations of others, specifically by safeguarding the personal data of individuals involved in the criminal proceedings, including the third applicant's victims and other parties."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.7,
+    "rationale" : "Protecting personal data and rights of others is a recognized legitimate aim under Article 10 § 2.",
+    "duplicateOf" : null,
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D3",
+      "side" : "government",
+      "text" : "The domestic courts conducted a relevant and sufficient proportionality analysis by correctly applying domestic law to conclude that the specific restrictions on disclosing detention orders and criminal case files were necessary to protect the ongoing administration of justice and the rights of the parties involved."
+    },
+    "category" : "OTHER",
+    "strength" : 0.75,
+    "rationale" : "The courts applied specific legal provisions to justify the restriction, demonstrating sufficient reasoning.",
+    "duplicateOf" : null,
+    "factor" : "domestic_reasoning",
+    "secondFactor" : null,
+    "concession" : false
+  } ],
+  "pruned" : { },
+  "violationStrength" : 0.162912,
+  "noViolationStrength" : 0.9365869499999999,
+  "strengths" : {
+    "V" : 0.162912,
+    "NV" : 0.9365869499999999,
+    "P1" : 0.055999999999999994,
+    "P2" : 0.020999999999999963,
+    "P3" : 0.09999999999999998,
+    "D1" : 0.7200000000000001,
+    "D2" : 0.61677,
+    "D3" : 0.75
+  },
+  "predicted" : "no_violation",
+  "actual" : null,
+  "semantics" : "DF-QuAD",
+  "alternatives" : {
+    "df-quad" : {
+      "name" : "DF-QuAD",
+      "violationStrength" : 0.162912,
+      "noViolationStrength" : 0.9365869499999999,
+      "leading" : "no_violation"
+    },
+    "quad" : {
+      "name" : "QuAD",
+      "violationStrength" : 0.33145600000000003,
+      "noViolationStrength" : 0.718293475,
+      "leading" : "no_violation"
+    },
+    "euler" : {
+      "name" : "Euler-based",
+      "violationStrength" : 0.42678545248840105,
+      "noViolationStrength" : 0.8245757370289409,
+      "leading" : "no_violation"
+    }
+  },
+  "comparison" : {
+    "actual" : null,
+    "simulated" : {
+      "predicted" : "no_violation",
+      "violationStrength" : 0.162912,
+      "noViolationStrength" : 0.9365869499999999,
+      "margin" : -0.77367495,
+      "arguments" : {
+        "applicant" : 3,
+        "government" : 3
+      },
+      "attacks" : 9,
+      "supports" : 5,
+      "maxDepth" : 1,
+      "multiTarget" : 4,
+      "baseScoreByCategory" : {
+        "applicant" : {
+          "lawfulness_and_aim" : 0.2,
+          "other" : 0.4,
+          "public_interest" : 0.3
+        },
+        "government" : {
+          "lawfulness_and_aim" : 1.5,
+          "other" : 0.75
+        }
+      }
+    },
+    "recorded" : {
+      "predicted" : "violation",
+      "violationStrength" : 0.991306,
+      "noViolationStrength" : 0.9699392,
+      "margin" : 0.02136680000000002,
+      "arguments" : {
+        "applicant" : 10,
+        "government" : 6
+      },
+      "attacks" : 6,
+      "supports" : 10,
+      "maxDepth" : 3,
+      "multiTarget" : 0,
+      "baseScoreByCategory" : {
+        "applicant" : {
+          "content_and_form" : 0.3,
+          "lawfulness_and_aim" : 2.25,
+          "other" : 0.6000000000000001,
+          "public_interest" : 0.9
+        },
+        "government" : {
+          "content_and_form" : 0.1,
+          "lawfulness_and_aim" : 1.0,
+          "other" : 1.45,
+          "public_interest" : 0.6
+        }
+      }
+    },
+    "simulatedMatchesActual" : false,
+    "simulatedMatchesRecorded" : false,
+    "leaderChangedInRounds" : [ ],
+    "settledFromRound" : 1
+  },
+  "graph" : {
+    "caseId" : "001-200435",
+    "title" : "Studio Monitori and Others v. Georgia",
+    "decisions" : [ {
+      "id" : "V",
+      "text" : "There has been a violation of Article 10 of the Convention.",
+      "outcome" : "violation",
+      "strength" : 0.162912
+    }, {
+      "id" : "NV",
+      "text" : "There has been no violation of Article 10 of the Convention.",
+      "outcome" : "no_violation",
+      "strength" : 0.9365869499999999
+    } ],
+    "actualOutcome" : null,
+    "predictedOutcome" : "no_violation",
+    "violationStrength" : 0.162912,
+    "noViolationStrength" : 0.9365869499999999,
+    "arguments" : [ {
+      "id" : "P1",
+      "side" : "applicant",
+      "text" : "The interference was not prescribed by law as it lacked sufficient clarity and foreseeability, as the domestic authorities failed to clearly define the scope of 'classified investigative information' or establish a proportionate procedure for granting access to public case files.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.2,
+      "baseScore" : 0.2,
+      "finalStrength" : 0.055999999999999994,
+      "edges" : [ {
+        "from" : "P1",
+        "to" : "V",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "The domestic law cited was specific and accessible, making the claim of lack of foreseeability weak.",
+      "factor" : "legal_basis",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "P2",
+      "side" : "applicant",
+      "text" : "The applicants, acting as a journalist and a legal professional, were exercising their right to seek information on matters of public interest, a role the Court recognizes as essential to the functioning of a democratic society under Article 10.",
+      "category" : "public_interest",
+      "strength" : 0.3,
+      "baseScore" : 0.3,
+      "finalStrength" : 0.020999999999999963,
+      "edges" : [ {
+        "from" : "P2",
+        "to" : "V",
+        "relation" : "support"
+      }, {
+        "from" : "P2",
+        "to" : "D2",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "The applicants failed to specify the public interest or purpose, weakening the claim of essential democratic role.",
+      "factor" : "public_interest",
+      "secondFactor" : "speaker_role",
+      "concession" : false
+    }, {
+      "id" : "P3",
+      "side" : "applicant",
+      "text" : "The domestic courts' reasoning was flawed because they dismissed the applicants' claims based on the mere existence of personal data or ongoing proceedings, without conducting a specific proportionality analysis or balancing the public interest in transparency against the private interests of the individuals concerned.",
+      "category" : "other",
+      "strength" : 0.4,
+      "baseScore" : 0.4,
+      "finalStrength" : 0.09999999999999998,
+      "edges" : [ {
+        "from" : "P3",
+        "to" : "NV",
+        "relation" : "attack"
+      }, {
+        "from" : "P3",
+        "to" : "D2",
+        "relation" : "attack"
+      }, {
+        "from" : "P3",
+        "to" : "D1",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "The domestic courts provided specific legal grounds for refusal, contradicting the claim of lack of balancing.",
+      "factor" : "domestic_reasoning",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "D1",
+      "side" : "government",
+      "text" : "The interference was prescribed by law as it was based on the clear and accessible provisions of Article 37 § 2 of the General Administrative Code and Section 5 of the Special Investigative Activities Act, which explicitly defined the grounds for restricting access to personal data and classified investigative materials.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.8,
+      "baseScore" : 0.8,
+      "finalStrength" : 0.7200000000000001,
+      "edges" : [ {
+        "from" : "D1",
+        "to" : "NV",
+        "relation" : "support"
+      }, {
+        "from" : "D1",
+        "to" : "P1",
+        "relation" : "attack"
+      }, {
+        "from" : "D1",
+        "to" : "P2",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "The cited statutes were clear and accessible, satisfying the 'prescribed by law' requirement effectively.",
+      "factor" : "legal_basis",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "D2",
+      "side" : "government",
+      "text" : "The interference pursued the legitimate aims of protecting the rights and reputations of others, specifically by safeguarding the personal data of individuals involved in the criminal proceedings, including the third applicant's victims and other parties.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.7,
+      "baseScore" : 0.7,
+      "finalStrength" : 0.61677,
+      "edges" : [ {
+        "from" : "D2",
+        "to" : "NV",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "Protecting personal data and rights of others is a recognized legitimate aim under Article 10 § 2.",
+      "factor" : "legitimate_aim",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "D3",
+      "side" : "government",
+      "text" : "The domestic courts conducted a relevant and sufficient proportionality analysis by correctly applying domestic law to conclude that the specific restrictions on disclosing detention orders and criminal case files were necessary to protect the ongoing administration of justice and the rights of the parties involved.",
+      "category" : "other",
+      "strength" : 0.75,
+      "baseScore" : 0.75,
+      "finalStrength" : 0.75,
+      "edges" : [ {
+        "from" : "D3",
+        "to" : "NV",
+        "relation" : "support"
+      }, {
+        "from" : "D3",
+        "to" : "P3",
+        "relation" : "attack"
+      }, {
+        "from" : "D3",
+        "to" : "P2",
+        "relation" : "attack"
+      }, {
+        "from" : "D3",
+        "to" : "V",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "The courts applied specific legal provisions to justify the restriction, demonstrating sufficient reasoning.",
+      "factor" : "domestic_reasoning",
+      "secondFactor" : null,
+      "concession" : false
+    } ],
+    "pruned" : [ ]
+  }
+}

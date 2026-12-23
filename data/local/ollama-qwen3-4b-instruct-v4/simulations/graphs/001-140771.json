@@ -1,0 +1,193 @@
+{
+  "caseId" : "001-140771",
+  "title" : "Tešić v. Serbia",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.9369994453125
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.14768805468749996
+  } ],
+  "actualOutcome" : null,
+  "predictedOutcome" : "violation",
+  "violationStrength" : 0.9369994453125,
+  "noViolationStrength" : 0.14768805468749996,
+  "arguments" : [ {
+    "id" : "P1",
+    "side" : "applicant",
+    "text" : "The applicant's publication of information about her client's professional misconduct was not a criminal defamation act but a journalistic report based on factual information provided by her, and the criminal conviction was therefore not justified by a legitimate public interest in protecting a legal professional's reputation.",
+    "category" : "truth_and_verification",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "finalStrength" : 0.75,
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "P1",
+      "to" : "D2",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "The statement was based on factual information from client, not a value judgment.",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P2",
+    "side" : "applicant",
+    "text" : "The domestic courts failed to assess whether the publication was protected by freedom of expression, particularly given that the applicant was a journalist and the information was based on information provided by her client, and the criminal proceedings were initiated without any independent verification of the facts.",
+    "category" : "other",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.8,
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "NV",
+      "relation" : "attack"
+    }, {
+      "from" : "P2",
+      "to" : "D3",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Courts failed to assess expression's protection under freedom of speech.",
+    "factor" : "procedural_fairness",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P3",
+    "side" : "applicant",
+    "text" : "The imposition of civil damages and ongoing deductions from the applicant's pension, which reduced her monthly income from approximately EUR 170 to EUR 60, created a severe financial hardship that directly interfered with her ability to afford essential medical treatment, including medication, thereby undermining her right to life and health, both protected under Article 8 and indirectly under Article 10 in relation to the right to live with dignity.",
+    "category" : "other",
+    "strength" : 0.9,
+    "baseScore" : 0.9,
+    "finalStrength" : 0.8775,
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "P3",
+      "to" : "D1",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Financial hardship undermines health and life, protected under Article 8 and indirectly under Article 10.",
+    "factor" : "competing_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D1",
+    "side" : "government",
+    "text" : "The interference with the applicant's freedom of expression was prescribed by the criminal law on defamation, which is a clear, publicly available, and consistently applied provision of Serbian law, and was not dependent on the specific circumstances of the publication or the identity of the speaker.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.049000000000000044,
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "NV",
+      "relation" : "support"
+    }, {
+      "from" : "D1",
+      "to" : "V",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Defamation law is accessible and consistently applied.",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D2",
+    "side" : "government",
+    "text" : "The public interest in protecting the professional reputation of a judge and legal practitioner — especially one who has held a position of public trust — is a legitimate aim, as such individuals are central to the administration of justice and public confidence in the legal system.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.65,
+    "baseScore" : 0.65,
+    "finalStrength" : 0.024374999999999925,
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "NV",
+      "relation" : "support"
+    }, {
+      "from" : "D2",
+      "to" : "V",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Protection of legal professionals' reputation serves public interest in justice.",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D3",
+    "side" : "government",
+    "text" : "The Municipal Court and Appeals Court found that the article lacked factual basis and was aimed solely at harming Mr NB's honour and reputation, and this finding was well-reasoned and based on the evidence presented, including the police's initial complaint and the public prosecutor's rejection due to the statute of limitation.",
+    "category" : "truth_and_verification",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "finalStrength" : 0.025000000000000022,
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "NV",
+      "relation" : "support"
+    }, {
+      "from" : "D3",
+      "to" : "P3",
+      "relation" : "attack"
+    }, {
+      "from" : "D3",
+      "to" : "V",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Court found article lacked factual basis and was aimed at harming reputation.",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P4",
+    "side" : "applicant",
+    "text" : "The applicant was a journalist, not a private individual, and the information she reported was provided by her client in the course of legal representation; the public interest in protecting a legal professional's reputation does not justify criminal defamation when the content was part of professional journalistic reporting and not a personal attack on a private individual.",
+    "category" : "other",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "finalStrength" : 0.85,
+    "edges" : [ {
+      "from" : "P4",
+      "to" : "D2",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Journalist's role grants greater protection under Article 10",
+    "factor" : "speaker_role",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P5",
+    "side" : "applicant",
+    "text" : "The domestic courts did not independently verify the factual basis of the allegations, nor did they assess whether the information was provided by the applicant’s client or was a valid journalistic report; the absence of such verification undermines the legitimacy of the finding that the article lacked factual basis.",
+    "category" : "truth_and_verification",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "finalStrength" : 0.75,
+    "edges" : [ {
+      "from" : "P5",
+      "to" : "D3",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Lack of factual verification undermines claim of no basis",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : null,
+    "concession" : false
+  } ],
+  "pruned" : [ ]
+}

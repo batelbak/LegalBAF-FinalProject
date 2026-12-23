@@ -1,0 +1,1087 @@
+{
+  "caseId" : "001-191360",
+  "title" : "Sallusti v. Italy",
+  "rounds" : 3,
+  "maxArguments" : 3,
+  "events" : [ {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P1",
+    "text" : "The interference with the applicant's freedom of expression was disproportionate, as the domestic courts imposed a custodial sentence of one year and two months' imprisonment, which is a severe sanction that creates a chilling effect on journalistic freedom and is not necessary in a democratic society.",
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "NV",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P2",
+    "text" : "The applicant acted in good faith and with due diligence, as the initial report of coercion was disseminated by a major national newspaper and was not immediately contradicted by the specific sources cited in the Libero articles, justifying the newspaper's initial reliance on that information.",
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "V",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P3",
+    "text" : "The domestic courts' reasoning was flawed because they failed to adequately balance the right to reputation against the public interest in reporting on the conduct of a public official, the guardianship judge, thereby failing to provide the 'convincing and sufficient reasons' required by Article 10 § 2.",
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "NV",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D1",
+    "text" : "The applicant's liability was grounded in his specific role as editor-in-chief, who failed to exercise the requisite professional diligence and control over publications under his name (Article 57 of the Criminal Code), a standard of care that is objectively higher than that of an ordinary reader or even a junior reporter.",
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "NV",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D2",
+    "text" : "The applicant was found to be a recidivist, and the domestic courts justifiably relied on this aggravating circumstance, alongside the imputation of a specific criminal fact to a member of the judiciary, to conclude that a custodial sentence was necessary to protect the public interest in the integrity of the judicial system.",
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "NV",
+      "relation" : "support"
+    }, {
+      "from" : "D2",
+      "to" : "P1",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D3",
+    "text" : "The applicant's claim of good faith is undermined by the fact that the false information regarding the coercion of the minor was already explicitly and widely refuted by multiple authoritative sources, including the National Press Agency (ANSA) and public television channels, on the day prior to the publication of the Libero articles.",
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "NV",
+      "relation" : "support"
+    }, {
+      "from" : "D3",
+      "to" : "P2",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "P1",
+    "category" : "severity_of_sanction",
+    "strength" : 0.9,
+    "baseScore" : 0.9,
+    "rationale" : "Custodial sentences for defamation are generally disproportionate and chilling under Article 10 case-law.",
+    "strengths" : {
+      "V" : 0.5,
+      "NV" : 0.04999999999999999,
+      "P1" : 0.9
+    },
+    "violationStrength" : 0.5,
+    "noViolationStrength" : 0.04999999999999999,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "P2",
+    "category" : "truth_and_verification",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "rationale" : "Claim of good faith is weakly supported given the prior day's widespread refutation of the facts.",
+    "strengths" : {
+      "V" : 0.65,
+      "NV" : 0.04999999999999999,
+      "P1" : 0.9,
+      "P2" : 0.3
+    },
+    "violationStrength" : 0.65,
+    "noViolationStrength" : 0.04999999999999999,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "P3",
+    "category" : "other",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "rationale" : "Domestic courts provided specific reasons (recidivism, false facts) justifying the restriction, making this argument weak.",
+    "strengths" : {
+      "V" : 0.65,
+      "NV" : 0.030000000000000027,
+      "P1" : 0.9,
+      "P2" : 0.3,
+      "P3" : 0.4
+    },
+    "violationStrength" : 0.65,
+    "noViolationStrength" : 0.030000000000000027,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "D1",
+    "category" : "other",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "rationale" : "Editorial responsibility is a standard legal basis for liability, but does not justify the severity of the sanction.",
+    "strengths" : {
+      "V" : 0.65,
+      "NV" : 0.28,
+      "P1" : 0.9,
+      "P2" : 0.3,
+      "P3" : 0.4,
+      "D1" : 0.5
+    },
+    "violationStrength" : 0.65,
+    "noViolationStrength" : 0.28,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "D2",
+    "category" : "prior_conduct",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "rationale" : "Recidivism and target status are relevant aggravating factors, but do not override the general prohibition on custodial sentences for press offenses.",
+    "strengths" : {
+      "V" : 0.65,
+      "NV" : 0.5920000000000001,
+      "P1" : 0.36,
+      "P2" : 0.3,
+      "P3" : 0.4,
+      "D1" : 0.5,
+      "D2" : 0.6
+    },
+    "violationStrength" : 0.65,
+    "noViolationStrength" : 0.5920000000000001,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "D3",
+    "category" : "truth_and_verification",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "rationale" : "The prior day's refutation by authoritative sources strongly undermines the claim of good faith and due diligence.",
+    "strengths" : {
+      "V" : 0.53,
+      "NV" : 0.6719999999999999,
+      "P1" : 0.36,
+      "P2" : 0.06,
+      "P3" : 0.4,
+      "D1" : 0.5,
+      "D2" : 0.6,
+      "D3" : 0.8
+    },
+    "violationStrength" : 0.53,
+    "noViolationStrength" : 0.6719999999999999,
+    "leading" : "no_violation"
+  }, {
+    "type" : "link",
+    "round" : 2,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P1",
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "strengths" : {
+      "V" : 0.6992,
+      "NV" : 0.6719999999999999,
+      "P1" : 0.36,
+      "P2" : 0.06,
+      "P3" : 0.4,
+      "D1" : 0.5,
+      "D2" : 0.6,
+      "D3" : 0.8
+    },
+    "violationStrength" : 0.6992,
+    "noViolationStrength" : 0.6719999999999999,
+    "leading" : "violation"
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D4",
+    "text" : "The domestic courts did not require the applicant to verify the truth of the report in the face of the widespread and immediate public refutation by authoritative sources like ANSA and Rai, but rather held him to the standard of an editor-in-chief whose duty of control failed precisely because he allowed false information to be published despite its known falsity.",
+    "edges" : [ {
+      "from" : "D4",
+      "to" : "NV",
+      "relation" : "support"
+    }, {
+      "from" : "D4",
+      "to" : "D3",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D5",
+    "text" : "The domestic courts provided specific and pertinent reasons for the severity of the sanction, explicitly citing the applicant's recidivism, the imputation of a specific criminal fact to a member of the judiciary, and the serious damage to the victim's reputation, which satisfies the requirement of 'convincing and sufficient reasons' under Article 10 § 2.",
+    "edges" : [ {
+      "from" : "D5",
+      "to" : "NV",
+      "relation" : "support"
+    }, {
+      "from" : "D5",
+      "to" : "P3",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D6",
+    "text" : "The applicant's status as a well-known professional journalist and editor-in-chief of a national daily implies a heightened duty of care to verify facts, especially when contradicting widely disseminated clarifications, which distinguishes this case from situations where a layperson or a lower-ranking reporter might benefit from a lower threshold of diligence.",
+    "edges" : [ {
+      "from" : "D6",
+      "to" : "NV",
+      "relation" : "support"
+    }, {
+      "from" : "D6",
+      "to" : "D1",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "D4",
+    "category" : "truth_and_verification",
+    "strength" : 0.1,
+    "baseScore" : 0.1,
+    "rationale" : "The argument is factually incorrect; the courts did hold the applicant to a standard of verification and control, which he failed.",
+    "strengths" : {
+      "V" : 0.69728,
+      "NV" : 0.6758,
+      "P1" : 0.36,
+      "P2" : 0.05399999999999999,
+      "P3" : 0.4,
+      "D1" : 0.5,
+      "D2" : 0.6,
+      "D3" : 0.8200000000000001,
+      "D4" : 0.1
+    },
+    "violationStrength" : 0.69728,
+    "noViolationStrength" : 0.6758,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "D5",
+    "category" : "other",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "rationale" : "The domestic courts provided specific, relevant reasons (recidivism, target status) for the sanction, satisfying the requirement of sufficient reasoning.",
+    "strengths" : {
+      "V" : 0.69728,
+      "NV" : 0.77674,
+      "P1" : 0.36,
+      "P2" : 0.05399999999999999,
+      "P3" : 0.12000000000000005,
+      "D1" : 0.5,
+      "D2" : 0.6,
+      "D3" : 0.8200000000000001,
+      "D4" : 0.1,
+      "D5" : 0.7
+    },
+    "violationStrength" : 0.69728,
+    "noViolationStrength" : 0.77674,
+    "leading" : "no_violation"
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "D6",
+    "category" : "other",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "rationale" : "The applicant's role as editor-in-chief imposes a higher duty of care and verification than that of a junior reporter.",
+    "strengths" : {
+      "V" : 0.69728,
+      "NV" : 0.7808224,
+      "P1" : 0.36,
+      "P2" : 0.05399999999999999,
+      "P3" : 0.12000000000000005,
+      "D1" : 0.8,
+      "D2" : 0.6,
+      "D3" : 0.8200000000000001,
+      "D4" : 0.1,
+      "D5" : 0.7,
+      "D6" : 0.6
+    },
+    "violationStrength" : 0.69728,
+    "noViolationStrength" : 0.7808224,
+    "leading" : "no_violation"
+  }, {
+    "type" : "link",
+    "round" : 3,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P1",
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "D5",
+      "relation" : "attack"
+    } ],
+    "strengths" : {
+      "V" : 0.69728,
+      "NV" : 0.7479132160000002,
+      "P1" : 0.36,
+      "P2" : 0.05399999999999999,
+      "P3" : 0.22080000000000002,
+      "D1" : 0.8,
+      "D2" : 0.6,
+      "D3" : 0.8200000000000001,
+      "D4" : 0.1,
+      "D5" : 0.44799999999999995,
+      "D6" : 0.6
+    },
+    "violationStrength" : 0.69728,
+    "noViolationStrength" : 0.7479132160000002,
+    "leading" : "no_violation"
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D7",
+    "text" : "The interference was prescribed by law, as the applicant was convicted pursuant to the clear and foreseeable provisions of Article 595 of the Criminal Code (defamation) and Article 57 of the Criminal Code (failure of control by an editor-in-chief), which provide a sufficient legal basis for the interference.",
+    "edges" : [ {
+      "from" : "D7",
+      "to" : "NV",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "D7",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.1,
+    "baseScore" : 0.1,
+    "rationale" : "Legal basis is a threshold requirement, but the applicant does not dispute the clarity of the law.",
+    "strengths" : {
+      "V" : 0.69728,
+      "NV" : 0.7480562944000001,
+      "P1" : 0.36,
+      "P2" : 0.05399999999999999,
+      "P3" : 0.22080000000000002,
+      "D1" : 0.8,
+      "D2" : 0.6,
+      "D3" : 0.8200000000000001,
+      "D4" : 0.1,
+      "D5" : 0.44799999999999995,
+      "D6" : 0.6,
+      "D7" : 0.1
+    },
+    "violationStrength" : 0.69728,
+    "noViolationStrength" : 0.7480562944000001,
+    "leading" : "no_violation"
+  }, {
+    "type" : "verdict",
+    "violationStrength" : 0.69728,
+    "noViolationStrength" : 0.7480562944000001,
+    "strengths" : {
+      "V" : 0.69728,
+      "NV" : 0.7480562944000001,
+      "P1" : 0.36,
+      "P2" : 0.05399999999999999,
+      "P3" : 0.22080000000000002,
+      "D1" : 0.8,
+      "D2" : 0.6,
+      "D3" : 0.8200000000000001,
+      "D4" : 0.1,
+      "D5" : 0.44799999999999995,
+      "D6" : 0.6,
+      "D7" : 0.1
+    },
+    "predicted" : "no_violation",
+    "actual" : null,
+    "semantics" : "DF-QuAD",
+    "alternatives" : {
+      "df-quad" : {
+        "name" : "DF-QuAD",
+        "violationStrength" : 0.69728,
+        "noViolationStrength" : 0.7480562944000001,
+        "leading" : "no_violation"
+      },
+      "quad" : {
+        "name" : "QuAD",
+        "violationStrength" : 0.69728,
+        "noViolationStrength" : 0.6240281472,
+        "leading" : "violation"
+      },
+      "euler" : {
+        "name" : "Euler-based",
+        "violationStrength" : 0.6948474045301782,
+        "noViolationStrength" : 0.8681831687026949,
+        "leading" : "no_violation"
+      }
+    }
+  } ],
+  "transcript" : [ {
+    "round" : 1,
+    "argumentId" : "P1",
+    "side" : "applicant",
+    "text" : "The interference with the applicant's freedom of expression was disproportionate, as the domestic courts imposed a custodial sentence of one year and two months' imprisonment, which is a severe sanction that creates a chilling effect on journalistic freedom and is not necessary in a democratic society.",
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "P2",
+    "side" : "applicant",
+    "text" : "The applicant acted in good faith and with due diligence, as the initial report of coercion was disseminated by a major national newspaper and was not immediately contradicted by the specific sources cited in the Libero articles, justifying the newspaper's initial reliance on that information.",
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "P3",
+    "side" : "applicant",
+    "text" : "The domestic courts' reasoning was flawed because they failed to adequately balance the right to reputation against the public interest in reporting on the conduct of a public official, the guardianship judge, thereby failing to provide the 'convincing and sufficient reasons' required by Article 10 § 2.",
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "D1",
+    "side" : "government",
+    "text" : "The applicant's liability was grounded in his specific role as editor-in-chief, who failed to exercise the requisite professional diligence and control over publications under his name (Article 57 of the Criminal Code), a standard of care that is objectively higher than that of an ordinary reader or even a junior reporter.",
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "D2",
+    "side" : "government",
+    "text" : "The applicant was found to be a recidivist, and the domestic courts justifiably relied on this aggravating circumstance, alongside the imputation of a specific criminal fact to a member of the judiciary, to conclude that a custodial sentence was necessary to protect the public interest in the integrity of the judicial system.",
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "NV",
+      "relation" : "support"
+    }, {
+      "from" : "D2",
+      "to" : "P1",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "D3",
+    "side" : "government",
+    "text" : "The applicant's claim of good faith is undermined by the fact that the false information regarding the coercion of the minor was already explicitly and widely refuted by multiple authoritative sources, including the National Press Agency (ANSA) and public television channels, on the day prior to the publication of the Libero articles.",
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "NV",
+      "relation" : "support"
+    }, {
+      "from" : "D3",
+      "to" : "P2",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "P1",
+    "side" : "applicant",
+    "text" : "The interference with the applicant's freedom of expression was disproportionate, as the domestic courts imposed a custodial sentence of one year and two months' imprisonment, which is a severe sanction that creates a chilling effect on journalistic freedom and is not necessary in a democratic society.",
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "reuse" : true,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "D4",
+    "side" : "government",
+    "text" : "The domestic courts did not require the applicant to verify the truth of the report in the face of the widespread and immediate public refutation by authoritative sources like ANSA and Rai, but rather held him to the standard of an editor-in-chief whose duty of control failed precisely because he allowed false information to be published despite its known falsity.",
+    "edges" : [ {
+      "from" : "D4",
+      "to" : "NV",
+      "relation" : "support"
+    }, {
+      "from" : "D4",
+      "to" : "D3",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "D5",
+    "side" : "government",
+    "text" : "The domestic courts provided specific and pertinent reasons for the severity of the sanction, explicitly citing the applicant's recidivism, the imputation of a specific criminal fact to a member of the judiciary, and the serious damage to the victim's reputation, which satisfies the requirement of 'convincing and sufficient reasons' under Article 10 § 2.",
+    "edges" : [ {
+      "from" : "D5",
+      "to" : "NV",
+      "relation" : "support"
+    }, {
+      "from" : "D5",
+      "to" : "P3",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "D6",
+    "side" : "government",
+    "text" : "The applicant's status as a well-known professional journalist and editor-in-chief of a national daily implies a heightened duty of care to verify facts, especially when contradicting widely disseminated clarifications, which distinguishes this case from situations where a layperson or a lower-ranking reporter might benefit from a lower threshold of diligence.",
+    "edges" : [ {
+      "from" : "D6",
+      "to" : "NV",
+      "relation" : "support"
+    }, {
+      "from" : "D6",
+      "to" : "D1",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "P1",
+    "side" : "applicant",
+    "text" : "The interference with the applicant's freedom of expression was disproportionate, as the domestic courts imposed a custodial sentence of one year and two months' imprisonment, which is a severe sanction that creates a chilling effect on journalistic freedom and is not necessary in a democratic society.",
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "D5",
+      "relation" : "attack"
+    } ],
+    "reuse" : true,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "D7",
+    "side" : "government",
+    "text" : "The interference was prescribed by law, as the applicant was convicted pursuant to the clear and foreseeable provisions of Article 595 of the Criminal Code (defamation) and Article 57 of the Criminal Code (failure of control by an editor-in-chief), which provide a sufficient legal basis for the interference.",
+    "edges" : [ {
+      "from" : "D7",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  } ],
+  "timeline" : [ {
+    "round" : 1,
+    "arguments" : 6,
+    "violationStrength" : 0.53,
+    "noViolationStrength" : 0.6719999999999999,
+    "leading" : "no_violation"
+  }, {
+    "round" : 2,
+    "arguments" : 9,
+    "violationStrength" : 0.69728,
+    "noViolationStrength" : 0.7808224,
+    "leading" : "no_violation"
+  }, {
+    "round" : 3,
+    "arguments" : 10,
+    "violationStrength" : 0.69728,
+    "noViolationStrength" : 0.7480562944000001,
+    "leading" : "no_violation"
+  } ],
+  "assessment" : [ {
+    "argument" : {
+      "id" : "P1",
+      "side" : "applicant",
+      "text" : "The interference with the applicant's freedom of expression was disproportionate, as the domestic courts imposed a custodial sentence of one year and two months' imprisonment, which is a severe sanction that creates a chilling effect on journalistic freedom and is not necessary in a democratic society."
+    },
+    "category" : "SEVERITY_OF_SANCTION",
+    "strength" : 0.9,
+    "rationale" : "Custodial sentences for defamation are generally disproportionate and chilling under Article 10 case-law.",
+    "duplicateOf" : null,
+    "factor" : "sanction",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P2",
+      "side" : "applicant",
+      "text" : "The applicant acted in good faith and with due diligence, as the initial report of coercion was disseminated by a major national newspaper and was not immediately contradicted by the specific sources cited in the Libero articles, justifying the newspaper's initial reliance on that information."
+    },
+    "category" : "TRUTH_AND_VERIFICATION",
+    "strength" : 0.3,
+    "rationale" : "Claim of good faith is weakly supported given the prior day's widespread refutation of the facts.",
+    "duplicateOf" : null,
+    "factor" : "good_faith",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P3",
+      "side" : "applicant",
+      "text" : "The domestic courts' reasoning was flawed because they failed to adequately balance the right to reputation against the public interest in reporting on the conduct of a public official, the guardianship judge, thereby failing to provide the 'convincing and sufficient reasons' required by Article 10 § 2."
+    },
+    "category" : "OTHER",
+    "strength" : 0.4,
+    "rationale" : "Domestic courts provided specific reasons (recidivism, false facts) justifying the restriction, making this argument weak.",
+    "duplicateOf" : null,
+    "factor" : "domestic_reasoning",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D1",
+      "side" : "government",
+      "text" : "The applicant's liability was grounded in his specific role as editor-in-chief, who failed to exercise the requisite professional diligence and control over publications under his name (Article 57 of the Criminal Code), a standard of care that is objectively higher than that of an ordinary reader or even a junior reporter."
+    },
+    "category" : "OTHER",
+    "strength" : 0.5,
+    "rationale" : "Editorial responsibility is a standard legal basis for liability, but does not justify the severity of the sanction.",
+    "duplicateOf" : null,
+    "factor" : "speaker_role",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D2",
+      "side" : "government",
+      "text" : "The applicant was found to be a recidivist, and the domestic courts justifiably relied on this aggravating circumstance, alongside the imputation of a specific criminal fact to a member of the judiciary, to conclude that a custodial sentence was necessary to protect the public interest in the integrity of the judicial system."
+    },
+    "category" : "PRIOR_CONDUCT",
+    "strength" : 0.6,
+    "rationale" : "Recidivism and target status are relevant aggravating factors, but do not override the general prohibition on custodial sentences for press offenses.",
+    "duplicateOf" : null,
+    "factor" : "prior_conduct",
+    "secondFactor" : "target_status",
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D3",
+      "side" : "government",
+      "text" : "The applicant's claim of good faith is undermined by the fact that the false information regarding the coercion of the minor was already explicitly and widely refuted by multiple authoritative sources, including the National Press Agency (ANSA) and public television channels, on the day prior to the publication of the Libero articles."
+    },
+    "category" : "TRUTH_AND_VERIFICATION",
+    "strength" : 0.8,
+    "rationale" : "The prior day's refutation by authoritative sources strongly undermines the claim of good faith and due diligence.",
+    "duplicateOf" : null,
+    "factor" : "good_faith",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D4",
+      "side" : "government",
+      "text" : "The domestic courts did not require the applicant to verify the truth of the report in the face of the widespread and immediate public refutation by authoritative sources like ANSA and Rai, but rather held him to the standard of an editor-in-chief whose duty of control failed precisely because he allowed false information to be published despite its known falsity."
+    },
+    "category" : "TRUTH_AND_VERIFICATION",
+    "strength" : 0.1,
+    "rationale" : "The argument is factually incorrect; the courts did hold the applicant to a standard of verification and control, which he failed.",
+    "duplicateOf" : null,
+    "factor" : "good_faith",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D5",
+      "side" : "government",
+      "text" : "The domestic courts provided specific and pertinent reasons for the severity of the sanction, explicitly citing the applicant's recidivism, the imputation of a specific criminal fact to a member of the judiciary, and the serious damage to the victim's reputation, which satisfies the requirement of 'convincing and sufficient reasons' under Article 10 § 2."
+    },
+    "category" : "OTHER",
+    "strength" : 0.7,
+    "rationale" : "The domestic courts provided specific, relevant reasons (recidivism, target status) for the sanction, satisfying the requirement of sufficient reasoning.",
+    "duplicateOf" : null,
+    "factor" : "domestic_reasoning",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D6",
+      "side" : "government",
+      "text" : "The applicant's status as a well-known professional journalist and editor-in-chief of a national daily implies a heightened duty of care to verify facts, especially when contradicting widely disseminated clarifications, which distinguishes this case from situations where a layperson or a lower-ranking reporter might benefit from a lower threshold of diligence."
+    },
+    "category" : "OTHER",
+    "strength" : 0.6,
+    "rationale" : "The applicant's role as editor-in-chief imposes a higher duty of care and verification than that of a junior reporter.",
+    "duplicateOf" : null,
+    "factor" : "speaker_role",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D7",
+      "side" : "government",
+      "text" : "The interference was prescribed by law, as the applicant was convicted pursuant to the clear and foreseeable provisions of Article 595 of the Criminal Code (defamation) and Article 57 of the Criminal Code (failure of control by an editor-in-chief), which provide a sufficient legal basis for the interference."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.1,
+    "rationale" : "Legal basis is a threshold requirement, but the applicant does not dispute the clarity of the law.",
+    "duplicateOf" : null,
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  } ],
+  "pruned" : { },
+  "violationStrength" : 0.69728,
+  "noViolationStrength" : 0.7480562944000001,
+  "strengths" : {
+    "V" : 0.69728,
+    "NV" : 0.7480562944000001,
+    "P1" : 0.36,
+    "P2" : 0.05399999999999999,
+    "P3" : 0.22080000000000002,
+    "D1" : 0.8,
+    "D2" : 0.6,
+    "D3" : 0.8200000000000001,
+    "D4" : 0.1,
+    "D5" : 0.44799999999999995,
+    "D6" : 0.6,
+    "D7" : 0.1
+  },
+  "predicted" : "no_violation",
+  "actual" : null,
+  "semantics" : "DF-QuAD",
+  "alternatives" : {
+    "df-quad" : {
+      "name" : "DF-QuAD",
+      "violationStrength" : 0.69728,
+      "noViolationStrength" : 0.7480562944000001,
+      "leading" : "no_violation"
+    },
+    "quad" : {
+      "name" : "QuAD",
+      "violationStrength" : 0.69728,
+      "noViolationStrength" : 0.6240281472,
+      "leading" : "violation"
+    },
+    "euler" : {
+      "name" : "Euler-based",
+      "violationStrength" : 0.6948474045301782,
+      "noViolationStrength" : 0.8681831687026949,
+      "leading" : "no_violation"
+    }
+  },
+  "comparison" : {
+    "actual" : null,
+    "simulated" : {
+      "predicted" : "no_violation",
+      "violationStrength" : 0.69728,
+      "noViolationStrength" : 0.7480562944000001,
+      "margin" : -0.05077629440000009,
+      "arguments" : {
+        "applicant" : 3,
+        "government" : 7
+      },
+      "attacks" : 6,
+      "supports" : 11,
+      "maxDepth" : 1,
+      "multiTarget" : 6,
+      "baseScoreByCategory" : {
+        "applicant" : {
+          "other" : 0.4,
+          "severity_of_sanction" : 0.9,
+          "truth_and_verification" : 0.3
+        },
+        "government" : {
+          "lawfulness_and_aim" : 0.1,
+          "other" : 1.7999999999999998,
+          "prior_conduct" : 0.6,
+          "truth_and_verification" : 0.9
+        }
+      }
+    },
+    "recorded" : {
+      "predicted" : "violation",
+      "violationStrength" : 0.9783999999999999,
+      "noViolationStrength" : 0.8280099999999999,
+      "margin" : 0.15039000000000002,
+      "arguments" : {
+        "government" : 5,
+        "applicant" : 7
+      },
+      "attacks" : 3,
+      "supports" : 9,
+      "maxDepth" : 2,
+      "multiTarget" : 0,
+      "baseScoreByCategory" : {
+        "government" : {
+          "other" : 0.65,
+          "truth_and_verification" : 0.6000000000000001
+        },
+        "applicant" : {
+          "content_and_form" : 0.7,
+          "other" : 0.85,
+          "severity_of_sanction" : 1.6
+        }
+      }
+    },
+    "simulatedMatchesActual" : false,
+    "simulatedMatchesRecorded" : false,
+    "leaderChangedInRounds" : [ ],
+    "settledFromRound" : 1
+  },
+  "graph" : {
+    "caseId" : "001-191360",
+    "title" : "Sallusti v. Italy",
+    "decisions" : [ {
+      "id" : "V",
+      "text" : "There has been a violation of Article 10 of the Convention.",
+      "outcome" : "violation",
+      "strength" : 0.69728
+    }, {
+      "id" : "NV",
+      "text" : "There has been no violation of Article 10 of the Convention.",
+      "outcome" : "no_violation",
+      "strength" : 0.7480562944000001
+    } ],
+    "actualOutcome" : null,
+    "predictedOutcome" : "no_violation",
+    "violationStrength" : 0.69728,
+    "noViolationStrength" : 0.7480562944000001,
+    "arguments" : [ {
+      "id" : "P1",
+      "side" : "applicant",
+      "text" : "The interference with the applicant's freedom of expression was disproportionate, as the domestic courts imposed a custodial sentence of one year and two months' imprisonment, which is a severe sanction that creates a chilling effect on journalistic freedom and is not necessary in a democratic society.",
+      "category" : "severity_of_sanction",
+      "strength" : 0.9,
+      "baseScore" : 0.9,
+      "finalStrength" : 0.36,
+      "edges" : [ {
+        "from" : "P1",
+        "to" : "NV",
+        "relation" : "attack"
+      }, {
+        "from" : "P1",
+        "to" : "V",
+        "relation" : "support"
+      }, {
+        "from" : "P1",
+        "to" : "D5",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "Custodial sentences for defamation are generally disproportionate and chilling under Article 10 case-law.",
+      "factor" : "sanction",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "P2",
+      "side" : "applicant",
+      "text" : "The applicant acted in good faith and with due diligence, as the initial report of coercion was disseminated by a major national newspaper and was not immediately contradicted by the specific sources cited in the Libero articles, justifying the newspaper's initial reliance on that information.",
+      "category" : "truth_and_verification",
+      "strength" : 0.3,
+      "baseScore" : 0.3,
+      "finalStrength" : 0.05399999999999999,
+      "edges" : [ {
+        "from" : "P2",
+        "to" : "V",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "Claim of good faith is weakly supported given the prior day's widespread refutation of the facts.",
+      "factor" : "good_faith",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "P3",
+      "side" : "applicant",
+      "text" : "The domestic courts' reasoning was flawed because they failed to adequately balance the right to reputation against the public interest in reporting on the conduct of a public official, the guardianship judge, thereby failing to provide the 'convincing and sufficient reasons' required by Article 10 § 2.",
+      "category" : "other",
+      "strength" : 0.4,
+      "baseScore" : 0.4,
+      "finalStrength" : 0.22080000000000002,
+      "edges" : [ {
+        "from" : "P3",
+        "to" : "NV",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "Domestic courts provided specific reasons (recidivism, false facts) justifying the restriction, making this argument weak.",
+      "factor" : "domestic_reasoning",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "D1",
+      "side" : "government",
+      "text" : "The applicant's liability was grounded in his specific role as editor-in-chief, who failed to exercise the requisite professional diligence and control over publications under his name (Article 57 of the Criminal Code), a standard of care that is objectively higher than that of an ordinary reader or even a junior reporter.",
+      "category" : "other",
+      "strength" : 0.5,
+      "baseScore" : 0.5,
+      "finalStrength" : 0.8,
+      "edges" : [ {
+        "from" : "D1",
+        "to" : "NV",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "Editorial responsibility is a standard legal basis for liability, but does not justify the severity of the sanction.",
+      "factor" : "speaker_role",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "D2",
+      "side" : "government",
+      "text" : "The applicant was found to be a recidivist, and the domestic courts justifiably relied on this aggravating circumstance, alongside the imputation of a specific criminal fact to a member of the judiciary, to conclude that a custodial sentence was necessary to protect the public interest in the integrity of the judicial system.",
+      "category" : "prior_conduct",
+      "strength" : 0.6,
+      "baseScore" : 0.6,
+      "finalStrength" : 0.6,
+      "edges" : [ {
+        "from" : "D2",
+        "to" : "NV",
+        "relation" : "support"
+      }, {
+        "from" : "D2",
+        "to" : "P1",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "Recidivism and target status are relevant aggravating factors, but do not override the general prohibition on custodial sentences for press offenses.",
+      "factor" : "prior_conduct",
+      "secondFactor" : "target_status",
+      "concession" : false
+    }, {
+      "id" : "D3",
+      "side" : "government",
+      "text" : "The applicant's claim of good faith is undermined by the fact that the false information regarding the coercion of the minor was already explicitly and widely refuted by multiple authoritative sources, including the National Press Agency (ANSA) and public television channels, on the day prior to the publication of the Libero articles.",
+      "category" : "truth_and_verification",
+      "strength" : 0.8,
+      "baseScore" : 0.8,
+      "finalStrength" : 0.8200000000000001,
+      "edges" : [ {
+        "from" : "D3",
+        "to" : "NV",
+        "relation" : "support"
+      }, {
+        "from" : "D3",
+        "to" : "P2",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "The prior day's refutation by authoritative sources strongly undermines the claim of good faith and due diligence.",
+      "factor" : "good_faith",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "D4",
+      "side" : "government",
+      "text" : "The domestic courts did not require the applicant to verify the truth of the report in the face of the widespread and immediate public refutation by authoritative sources like ANSA and Rai, but rather held him to the standard of an editor-in-chief whose duty of control failed precisely because he allowed false information to be published despite its known falsity.",
+      "category" : "truth_and_verification",
+      "strength" : 0.1,
+      "baseScore" : 0.1,
+      "finalStrength" : 0.1,
+      "edges" : [ {
+        "from" : "D4",
+        "to" : "NV",
+        "relation" : "support"
+      }, {
+        "from" : "D4",
+        "to" : "D3",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "The argument is factually incorrect; the courts did hold the applicant to a standard of verification and control, which he failed.",
+      "factor" : "good_faith",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "D5",
+      "side" : "government",
+      "text" : "The domestic courts provided specific and pertinent reasons for the severity of the sanction, explicitly citing the applicant's recidivism, the imputation of a specific criminal fact to a member of the judiciary, and the serious damage to the victim's reputation, which satisfies the requirement of 'convincing and sufficient reasons' under Article 10 § 2.",
+      "category" : "other",
+      "strength" : 0.7,
+      "baseScore" : 0.7,
+      "finalStrength" : 0.44799999999999995,
+      "edges" : [ {
+        "from" : "D5",
+        "to" : "NV",
+        "relation" : "support"
+      }, {
+        "from" : "D5",
+        "to" : "P3",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "The domestic courts provided specific, relevant reasons (recidivism, target status) for the sanction, satisfying the requirement of sufficient reasoning.",
+      "factor" : "domestic_reasoning",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "D6",
+      "side" : "government",
+      "text" : "The applicant's status as a well-known professional journalist and editor-in-chief of a national daily implies a heightened duty of care to verify facts, especially when contradicting widely disseminated clarifications, which distinguishes this case from situations where a layperson or a lower-ranking reporter might benefit from a lower threshold of diligence.",
+      "category" : "other",
+      "strength" : 0.6,
+      "baseScore" : 0.6,
+      "finalStrength" : 0.6,
+      "edges" : [ {
+        "from" : "D6",
+        "to" : "NV",
+        "relation" : "support"
+      }, {
+        "from" : "D6",
+        "to" : "D1",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "The applicant's role as editor-in-chief imposes a higher duty of care and verification than that of a junior reporter.",
+      "factor" : "speaker_role",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "D7",
+      "side" : "government",
+      "text" : "The interference was prescribed by law, as the applicant was convicted pursuant to the clear and foreseeable provisions of Article 595 of the Criminal Code (defamation) and Article 57 of the Criminal Code (failure of control by an editor-in-chief), which provide a sufficient legal basis for the interference.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.1,
+      "baseScore" : 0.1,
+      "finalStrength" : 0.1,
+      "edges" : [ {
+        "from" : "D7",
+        "to" : "NV",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "Legal basis is a threshold requirement, but the applicant does not dispute the clarity of the law.",
+      "factor" : "legal_basis",
+      "secondFactor" : null,
+      "concession" : false
+    } ],
+    "pruned" : [ ]
+  }
+}

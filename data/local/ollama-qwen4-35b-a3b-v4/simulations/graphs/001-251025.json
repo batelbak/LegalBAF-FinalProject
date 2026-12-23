@@ -1,0 +1,433 @@
+{
+  "caseId" : "001-251025",
+  "title" : "Kunstelj v. Slovenia",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.49415506022217504
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.21366599999802394
+  } ],
+  "actualOutcome" : null,
+  "predictedOutcome" : "violation",
+  "violationStrength" : 0.49415506022217504,
+  "noViolationStrength" : 0.21366599999802394,
+  "arguments" : [ {
+    "id" : "P1",
+    "side" : "applicant",
+    "text" : "The imposition of an unconditional six-month prison sentence for expressions made on a personal blog constitutes a manifestly disproportionate sanction that has a severe chilling effect on freedom of expression. The Court has consistently held in cases such as Incal v. Turkey that imprisonment is never appropriate for defamation as a sanction, and even where the expression is abusive, the sanction must be the least intrusive means capable of achieving the protective aim. Here, despite the Slovenian courts' characterization, the applicant was exercising a right protected by Article 10, and the criminal conviction with incarceration goes far beyond what is necessary to protect V.V.'s and Š.P.'s reputations.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.82,
+    "baseScore" : 0.82,
+    "finalStrength" : 0.82,
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Incal establishes imprisonment for defamation is disproportionate; strong precedent directly on point.",
+    "factor" : "sanction",
+    "secondFactor" : "necessity_overall",
+    "concession" : false
+  }, {
+    "id" : "P2",
+    "side" : "applicant",
+    "text" : "The domestic courts' reasoning fundamentally mischaracterized the applicant's conduct by declaring that his expression fell entirely outside the protection of Article 10 – the Supreme Court stated this was not even \"freedom of expression\" but merely the \"abuse of the human ability to speak.\" This approach effectively creates a category of speech that receives no protection whatsoever, which is incompatible with Article 10's framework. The Court's case-law establishes that Article 10 applies to all expressions, however offensive, and that even statements which \"offend, shock or disturb\" fall within its protection; the proper analysis requires proportionality balancing, not exclusion of the speech from Article 10 entirely.",
+    "category" : "other",
+    "strength" : 0.78,
+    "baseScore" : 0.78,
+    "finalStrength" : 0.8557680000000001,
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Handasyan v. France confirms Article 10 applies to all expression; domestic exclusion approach is legally wrong.",
+    "factor" : "domestic_reasoning",
+    "secondFactor" : "tone_and_form",
+    "concession" : false
+  }, {
+    "id" : "P3",
+    "side" : "applicant",
+    "text" : "The context in which the applicant's statements were made is crucially important: he alleged that V.V. had physically assaulted and sexually harassed him, and that V.V. abused animals. These are serious allegations made by the applicant in good faith about events he claims personally experienced. While the value judgments expressed were harsh, they were provoked by the applicant's own experience of the events he described. The domestic courts failed to properly consider whether the applicant had a factual basis for his allegations about sexual harassment and animal abuse, and whether his statements, however poorly expressed, constituted a response to a personal grievance rather than unprovoked attacks on private individuals.",
+    "category" : "prior_conduct",
+    "strength" : 0.28,
+    "baseScore" : 0.28,
+    "finalStrength" : 0.07552302614527998,
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Provocation context is weak: applicant's conduct (defiance, republishing, threats) undermines good-faith claim.",
+    "factor" : "prior_conduct",
+    "secondFactor" : "fact_or_opinion",
+    "concession" : false
+  }, {
+    "id" : "D1",
+    "side" : "government",
+    "text" : "Even assuming Article 10 applies, the interference here was prescribed by law (Articles 158 and 159 of the Slovenian Criminal Code), pursued the legitimate aims of protecting the reputation and rights of others, and the sanction of six months' imprisonment was neither disproportionate nor accompanied by a chilling effect that would undermine freedom of expression in general, given the extraordinary volume, duration, and severity of the applicant's campaign against two private individuals — conduct the domestic courts found to be unprecedented in Slovenian judicial practice.",
+    "category" : "other",
+    "strength" : 0.35,
+    "baseScore" : 0.35,
+    "finalStrength" : 0.20542727743999997,
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "NV",
+      "relation" : "support"
+    }, {
+      "from" : "D1",
+      "to" : "V",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "General proportionality assertion; conclusory without detailed balancing of specific factors.",
+    "factor" : "necessity_overall",
+    "secondFactor" : null,
+    "concession" : true
+  }, {
+    "id" : "D2",
+    "side" : "government",
+    "text" : "The applicant's blog had 35,000 followers and other media outlets linked to it, amplifying its reach; moreover, the applicant himself characterized his blog as a 'private journal' yet continued publishing after court-ordered deletions, republished content on a new platform, refused to pay civil fines, and was sanctioned for contempt — conduct demonstrating bad faith rather than good faith, and undermining his claim that his statements constituted a proportionate response to personal grievance.",
+    "category" : "truth_and_verification",
+    "strength" : 0.72,
+    "baseScore" : 0.72,
+    "finalStrength" : 0.623232,
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "V",
+      "relation" : "attack"
+    }, {
+      "from" : "D2",
+      "to" : "P3",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Strong factual rebuttal: 35,000 followers, defiance of court orders, republishing all show bad faith and wide reach.",
+    "factor" : "good_faith",
+    "secondFactor" : "reach_and_impact",
+    "concession" : false
+  }, {
+    "id" : "D3",
+    "side" : "government",
+    "text" : "V.V. and Š.P. were private individuals — not public figures, not journalists in official capacity, and not involved in any public debate — who suffered documented psychological harm: V.V. testified to severe distress, and Š.P. experienced anxiety attacks requiring sedatives and suffered sleep disorders; the protection of these persons' private life under Article 8 constitutes a compelling countervailing interest that the domestic courts properly weighed in concluding that only an unconditional custodial sentence could deter further attacks given the applicant's demonstrated refusal to comply with any lesser measure.",
+    "category" : "other",
+    "strength" : 0.68,
+    "baseScore" : 0.68,
+    "finalStrength" : 0.1540942721024,
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "NV",
+      "relation" : "support"
+    }, {
+      "from" : "D3",
+      "to" : "V",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Documented psychological harm and private status of targets provide compelling countervailing interest under Article 8.",
+    "factor" : "competing_interest",
+    "secondFactor" : "target_status",
+    "concession" : false
+  }, {
+    "id" : "P4",
+    "side" : "applicant",
+    "text" : "Even accepting that the applicant's conduct demonstrated persistent non-compliance with court orders, the State's response must still satisfy the necessity test under Article 10 § 2. The fact that civil fines of EUR 10,000 each failed to deter the applicant does not automatically render imprisonment the only effective measure; the State remains obligated to consider whether other non-custodial sanctions — such as a larger fine, community service, or a suspended sentence with enhanced monitoring — could have protected V.V.'s and Š.P.'s reputations without resorting to incarceration, which the Court has repeatedly identified as having a devastating chilling effect on expression.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.72,
+    "baseScore" : 0.72,
+    "finalStrength" : 0.74688,
+    "edges" : [ {
+      "from" : "P4",
+      "to" : "NV",
+      "relation" : "attack"
+    }, {
+      "from" : "P4",
+      "to" : "D3",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Imprisonment for expression is a core Article 10 concern; alternatives argument is strong but weakened by applicant's total defiance.",
+    "factor" : "sanction",
+    "secondFactor" : "alternatives",
+    "concession" : false
+  }, {
+    "id" : "P5",
+    "side" : "applicant",
+    "text" : "The government's reliance on the psychological harm suffered by V.V. and Š.P. as a countervailing interest under Article 8 actually undermines the proportionality of the State's response: the harm inflicted by the applicant was, in the domestic courts' own words, \"unprecedented\" precisely because of the cumulative effect of years of persistent attacks, yet no single act of expression — each blog post taken individually — would warrant imprisonment under any mainstream European standard. The State's obligation under Article 10 is not merely to react to aggregate harm but to calibrate sanctions proportionally to each individual expression, and the courts' failure to do so transformed a series of protected (if abusive) expressions into a single criminal narrative warranting incarceration.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "finalStrength" : 0.104736,
+    "edges" : [ {
+      "from" : "P5",
+      "to" : "NV",
+      "relation" : "attack"
+    }, {
+      "from" : "P5",
+      "to" : "D3",
+      "relation" : "attack"
+    }, {
+      "from" : "P5",
+      "to" : "D1",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "The premise that each post must be assessed in isolation is legally unsound; cumulative conduct is a legitimate consideration.",
+    "factor" : "sanction",
+    "secondFactor" : "necessity_overall",
+    "concession" : false
+  }, {
+    "id" : "P6",
+    "side" : "applicant",
+    "text" : "The government's argument in D2 that the applicant's blog had 35,000 followers and was therefore effectively a mass-media channel conflates reach with intent and function. Under the Court's case-law, the boundary between personal expression and public communication cannot turn solely on audience size; a personal blog remains a form of personal expression regardless of its popularity, and the applicant's characterization of it as his \"private journal\" — while not dispositive — reflects that he subjectively intended personal communication. Moreover, the fact that third parties linked to his blog is attributable to their editorial choices, not to the applicant's control, and cannot retroactively strip his expression of Article 10 protection.",
+    "category" : "other",
+    "strength" : 0.42,
+    "baseScore" : 0.42,
+    "finalStrength" : 0.13439999999999996,
+    "edges" : [ {
+      "from" : "P6",
+      "to" : "NV",
+      "relation" : "attack"
+    }, {
+      "from" : "P6",
+      "to" : "D2",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Reach alone does not determine Article 10 protection; legally valid point but applicant's conduct undermines the subjective-intent claim.",
+    "factor" : "speaker_role",
+    "secondFactor" : "reach_and_impact",
+    "concession" : false
+  }, {
+    "id" : "D4",
+    "side" : "government",
+    "text" : "The applicant's own characterization of his blog as a \"private journal\" is contradicted by his conduct: when ordered by the court to delete the offending posts, he did not cease — he immediately republished the same content on a new platform (Google Blogger), demonstrating that he understood his blog was a public communication channel and deliberately circumvented judicial orders. The domestic courts' finding that the offences were committed through mass media is therefore not undermined by the applicant's subjective characterization but confirmed by his deliberate acts of evasion.",
+    "category" : "other",
+    "strength" : 0.68,
+    "baseScore" : 0.68,
+    "finalStrength" : 0.68,
+    "edges" : [ {
+      "from" : "D4",
+      "to" : "V",
+      "relation" : "attack"
+    }, {
+      "from" : "D4",
+      "to" : "P6",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Applicant's conduct of republishing on new platform objectively contradicts his private-journal claim; strong factual rebuttal.",
+    "factor" : "speaker_role",
+    "secondFactor" : "good_faith",
+    "concession" : false
+  }, {
+    "id" : "D5",
+    "side" : "government",
+    "text" : "The applicant's argument in P5 that each individual blog post should be assessed in isolation misrepresents the domestic courts' reasoning: all three levels of Slovenian courts — District, Higher, and Supreme — expressly considered the cumulative pattern of conduct, including the applicant's persistent refusal to comply with any sanction, his re-publication of deleted content, and his continued attacks even after criminal proceedings had commenced. The Supreme Court specifically noted that the applicant's prior conviction for other offences had failed to deter him, and that a fine would likewise be ineffective, concluding that only imprisonment could protect V.V.'s and Š.P.'s rights — reasoning that reflects a proportionality analysis, not an arbitrary aggregation.",
+    "category" : "other",
+    "strength" : 0.72,
+    "baseScore" : 0.72,
+    "finalStrength" : 0.65088,
+    "edges" : [ {
+      "from" : "D5",
+      "to" : "V",
+      "relation" : "attack"
+    }, {
+      "from" : "D5",
+      "to" : "P5",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Accurately reflects domestic courts' cumulative proportionality analysis; effectively rebuts P5's flawed isolation premise.",
+    "factor" : "domestic_reasoning",
+    "secondFactor" : "sanction",
+    "concession" : false
+  }, {
+    "id" : "D6",
+    "side" : "government",
+    "text" : "The applicant's claim in P3 that his statements were \"provoked\" by personal experience of assault and harassment is unsupported by any finding in the domestic proceedings — in fact, the Higher Court expressly held that the writings were \"unprovoked\" and that there had been no prior contact between the applicant and the private prosecutors. The domestic courts had the evidence before them and found that the applicant's allegations of sexual harassment and animal abuse were untruthful; the applicant cannot now recharacterize those findings before this Court without evidence to the contrary.",
+    "category" : "prior_conduct",
+    "strength" : 0.78,
+    "baseScore" : 0.78,
+    "finalStrength" : 0.667368,
+    "edges" : [ {
+      "from" : "D6",
+      "to" : "V",
+      "relation" : "attack"
+    }, {
+      "from" : "D6",
+      "to" : "P3",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Higher Court expressly found writings unprovoked and allegations untruthful; directly contradicts P3's factual premise.",
+    "factor" : "prior_conduct",
+    "secondFactor" : "fact_or_opinion",
+    "concession" : false
+  }, {
+    "id" : "P7",
+    "side" : "applicant",
+    "text" : "The domestic courts' conclusion that the applicant's speech fell entirely outside Article 10 protection, as expressed by the Supreme Court's characterization of the conduct as mere \"abuse of the human ability to speak,\" sets a dangerous precedent that could be invoked to deny protection to any expression deemed sufficiently offensive. Even the most egregious speech receives at least some degree of Article 10 protection in the Court's jurisprudence, and the proper analytical framework requires the Court to assess proportionality of the interference rather than to accept a categorical exclusion of speech from the Convention's scope. If the Court were to endorse this approach, it would effectively allow domestic authorities to remove entire categories of expression from scrutiny, undermining the universal applicability of Article 10.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.82,
+    "baseScore" : 0.82,
+    "finalStrength" : 0.34440000000000004,
+    "edges" : [ {
+      "from" : "P7",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "P7",
+      "to" : "NV",
+      "relation" : "attack"
+    }, {
+      "from" : "P7",
+      "to" : "P2",
+      "relation" : "support"
+    }, {
+      "from" : "P7",
+      "to" : "D1",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Correctly invokes Handyside principle that Article 10 applies to all expression regardless of offensiveness; categorically excludes speech is structurally incompatible with Article 10.",
+    "factor" : "interference",
+    "secondFactor" : "domestic_reasoning",
+    "concession" : false
+  }, {
+    "id" : "P8",
+    "side" : "applicant",
+    "text" : "The Slovenian courts never examined whether the applicant's allegations — that V.V. forced him into a sexual encounter and abused dogs — might constitute statements of fact with a sufficient factual basis, rather than mere value judgments. Under the Court's case-law, even clearly excessive value judgments may enjoy some protection where they are linked to a factual basis, and the domestic courts' failure to conduct this analysis represents a gap in the proportionality assessment that this Court should identify. The applicant was entitled to have his claim that he personally experienced assault and harassment subjected to genuine judicial scrutiny rather than dismissed summarily as part of a blanket characterization of all his writings as \"untruthful and objectively insulting.\"",
+    "category" : "truth_and_verification",
+    "strength" : 0.38,
+    "baseScore" : 0.38,
+    "finalStrength" : 0.1444,
+    "edges" : [ {
+      "from" : "P8",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "P8",
+      "to" : "NV",
+      "relation" : "attack"
+    }, {
+      "from" : "P8",
+      "to" : "P3",
+      "relation" : "support"
+    }, {
+      "from" : "P8",
+      "to" : "D6",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Raises legitimate analytical gap (fact/opinion distinction), but applicant never proved factual allegations domestically, severely undermining the argument.",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : "procedural_fairness",
+    "concession" : false
+  }, {
+    "id" : "P9",
+    "side" : "applicant",
+    "text" : "The severity of the sanction here — six months' unconditional imprisonment — must be assessed not only against the individual expressions but against the broader context of the applicant's total situation: he was unemployed with no income or assets, had already served a prison sentence for an unrelated offence that failed to deter him, and faced two EUR 10,000 civil fines he could not or would not pay. The cumulative effect of these overlapping sanctions — criminal imprisonment on top of unpayable civil fines and a prior custodial sentence — created a punitive regime that was disproportionate in its total impact on the applicant's ability to exercise any form of expression. The State cannot impose layer upon layer of sanctions without eventually crossing the threshold of proportionality, and that threshold was plainly crossed here.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "finalStrength" : 0.09599999999999997,
+    "edges" : [ {
+      "from" : "P9",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "P9",
+      "to" : "NV",
+      "relation" : "attack"
+    }, {
+      "from" : "P9",
+      "to" : "P4",
+      "relation" : "support"
+    }, {
+      "from" : "P9",
+      "to" : "D5",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Cumulative sanctions argument is factually weak: civil fines addressed contempt, prior conviction concerned different conduct; conflates independent sanctions into artificial aggregate.",
+    "factor" : "sanction",
+    "secondFactor" : "necessity_overall",
+    "concession" : false
+  }, {
+    "id" : "D7",
+    "side" : "government",
+    "text" : "The applicant's argument in P8 that the domestic courts failed to distinguish between statements of fact and value judgments is untenable: the applicant's own characterization of the disputed content as \"value judgments\" is contradicted by the fact that he alleged specific factual events — that V.V. forced him into a sexual encounter, groped him, and abused dogs — yet never produced any evidence in the domestic proceedings to support these claims, and the Higher Court expressly found the writings to be defamatory and \"not based on facts.\" The courts' finding that the allegations were untruthful necessarily encompassed both the factual claims and the value judgments derived from them, and a party cannot benefit from asserting facts he cannot prove.",
+    "category" : "truth_and_verification",
+    "strength" : 0.62,
+    "baseScore" : 0.62,
+    "finalStrength" : 0.62,
+    "edges" : [ {
+      "from" : "D7",
+      "to" : "V",
+      "relation" : "attack"
+    }, {
+      "from" : "D7",
+      "to" : "P8",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Accurately notes applicant alleged specific facts but produced no evidence; domestic courts found allegations untruthful, effectively resolving the fact/opinion question.",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : "good_faith",
+    "concession" : false
+  }, {
+    "id" : "D8",
+    "side" : "government",
+    "text" : "The applicant's reliance in P7 on the principle that all speech, however offensive, receives Article 10 protection conflates applicability with outcome: the Supreme Court's characterization of the conduct as mere \"abuse of the human ability to speak\" was made in the context of explaining why the sanction was proportionate, not as a jurisdictional ruling excluding the case from Convention scrutiny. Indeed, the Slovenian Constitutional Court subsequently engaged in a full proportionality analysis — examining whether the speech constituted political expression, whether it contributed to public debate, and whether the sanction was justified — without finding that Article 10 did not apply, confirming that the domestic framework operated within Convention parameters throughout.",
+    "category" : "other",
+    "strength" : 0.58,
+    "baseScore" : 0.58,
+    "finalStrength" : 0.58,
+    "edges" : [ {
+      "from" : "D8",
+      "to" : "V",
+      "relation" : "attack"
+    }, {
+      "from" : "D8",
+      "to" : "P7",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Correctly identifies that Constitutional Court conducted full proportionality analysis, confirming Article 10 framework was applied; Supreme Court remark was contextual, not jurisdictional.",
+    "factor" : "domestic_reasoning",
+    "secondFactor" : "interference",
+    "concession" : false
+  }, {
+    "id" : "D9",
+    "side" : "government",
+    "text" : "The applicant's argument in P9 that the cumulative effect of overlapping sanctions was disproportionate presupposes that each sanction was imposed by the State as punishment for the same conduct; in fact, the civil fines of EUR 10,000 each were imposed in separate civil proceedings for failure to comply with interim injunctions — a form of contempt sanction distinct from the criminal conviction — and the prior conviction for \"other offences\" concerned entirely different conduct. The applicant's inability or refusal to pay civil fines that were imposed for his procedural non-compliance cannot transform independently lawful sanctions into an impermissible cumulative burden, particularly when the criminal conviction addressed a separate legal interest (reputation and personal dignity) from the civil injunctions (compliance with court orders).",
+    "category" : "severity_of_sanction",
+    "strength" : 0.68,
+    "baseScore" : 0.68,
+    "finalStrength" : 0.68,
+    "edges" : [ {
+      "from" : "D9",
+      "to" : "V",
+      "relation" : "attack"
+    }, {
+      "from" : "D9",
+      "to" : "P9",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Accurately distinguishes civil contempt fines and prior conviction as addressing different conduct and legal interests, dismantling the cumulative-sanctions argument.",
+    "factor" : "sanction",
+    "secondFactor" : "necessity_overall",
+    "concession" : false
+  } ],
+  "pruned" : [ ]
+}

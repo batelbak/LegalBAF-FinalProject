@@ -1,0 +1,658 @@
+{
+  "caseId" : "001-158467",
+  "title" : "J.B. v. Poland",
+  "rounds" : 3,
+  "maxArguments" : 3,
+  "events" : [ {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D1",
+    "text" : "The interference was prescribed by Polish law: the Civil Code and the Criminal Code provide for civil claims for the protection of personal rights, and the courts’ orders to publish apologies were issued pursuant to Article 15(1) of the Civil Code, which is a legal instrument expressly allowing the state to restrict the exercise of Article 10 when it is necessary to protect the personal rights of another, thereby meeting the first requirement of the prohibition on arbitrary interference.",
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "NV",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D2",
+    "text" : "The legitimate aim pursued was the protection of the good name and professional credibility of the newspapers and their publisher, a core personal right protected by Article 10. The courts’ orders were aimed at redressing the unverified accusations that harmed these parties’ reputations, a legitimate aim within the scope of the Convention.",
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "NV",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D3",
+    "text" : "The interference was necessary in a democratic society: the statements made by the applicant were unverified suspicions that could be construed as defamation; the courts’ remedial measures were proportionate, limited to the publication of apologies in the same media that had carried the statements, and did not constitute a blanket ban on the applicant’s speech, thus satisfying the necessity test.",
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "NV",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "D1",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "rationale" : "The argument focuses on the legal basis for the interference – that Polish civil and criminal law provide a statutory instrument (Article 15(1) Civil Code) that permits the state to restrict Article 10 to protect personal rights. This is a core legal‑policy point and is highly relevant to the Court’s Article 10 analysis.",
+    "strengths" : {
+      "V" : 0.5,
+      "NV" : 0.925,
+      "D1" : 0.85
+    },
+    "violationStrength" : 0.5,
+    "noViolationStrength" : 0.925,
+    "leading" : "no_violation"
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "D2",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "rationale" : "This argument addresses the legitimate aim pursued – protection of the newspapers’ good name and professional credibility, a personal right under Article 10. It is a distinct but related legal‑policy point, hence a separate argument with a strong weight.",
+    "strengths" : {
+      "V" : 0.5,
+      "NV" : 0.9849999999999999,
+      "D1" : 0.85,
+      "D2" : 0.8
+    },
+    "violationStrength" : 0.5,
+    "noViolationStrength" : 0.9849999999999999,
+    "leading" : "no_violation"
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "D3",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "rationale" : "The argument concerns the necessity test in a democratic society, arguing that the remedial measures were proportionate and did not constitute a blanket ban. It is a distinct legal‑policy point, though somewhat overlapping with D1 and D2, and therefore receives a slightly lower weight.",
+    "strengths" : {
+      "V" : 0.5,
+      "NV" : 0.9962499999999999,
+      "D1" : 0.85,
+      "D2" : 0.8,
+      "D3" : 0.75
+    },
+    "violationStrength" : 0.5,
+    "noViolationStrength" : 0.9962499999999999,
+    "leading" : "no_violation"
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P1",
+    "text" : "The courts’ order to publish apologies in the very same media that disseminated the alleged defamatory statements constitutes an impermissibly restrictive interference, because it amounts to a de facto ban on the applicant’s speech in those outlets, violating the proportionality principle of Article 10(2). The order obliges the applicant to make public statements that he is effectively barred from making, thereby exceeding what is necessary to protect the newspapers’ reputations. The Supreme Court’s refusal to examine the appeal shows that the higher court recognised that the interference was excessive and not justified by a legitimate aim.",
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "D1",
+      "relation" : "attack"
+    }, {
+      "from" : "P1",
+      "to" : "D2",
+      "relation" : "attack"
+    }, {
+      "from" : "P1",
+      "to" : "D3",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P2",
+    "text" : "The applicant’s statements were not mere “unverified suspicions”; they were expressions of a public official’s right to criticise alleged wrongdoing by a media entity, a core part of the freedom of expression protected by Article 10. The Court of Appeal’s finding that the statements could be understood as accusations against Super Express journalists is a misinterpretation of the applicant’s language, which was directed at the alleged collusion with informers, not at the journalists themselves. Therefore, the interference was based on a mistaken factual assessment and cannot be considered a legitimate restriction.",
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "D1",
+      "relation" : "attack"
+    }, {
+      "from" : "P2",
+      "to" : "D2",
+      "relation" : "attack"
+    }, {
+      "from" : "P2",
+      "to" : "D3",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P3",
+    "text" : "The Civil Code’s Article 15(1) allows courts to order a statement of apology, but this provision is not a blanket rule for all defamation cases; it applies only when the plaintiff can demonstrate that the defendant’s conduct was unequivocally defamatory and that the apology is necessary to repair the damage. In this case, the applicant’s claims that the newspapers were involved in a “plot” were unsubstantiated, and the courts failed to show that a public apology was indispensable to restore the newspapers’ reputations. Consequently, the Court’s orders were not justified by the first requirement of the prohibition on arbitrary interference.",
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "D1",
+      "relation" : "attack"
+    }, {
+      "from" : "P3",
+      "to" : "D2",
+      "relation" : "attack"
+    }, {
+      "from" : "P3",
+      "to" : "D3",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "P1",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.65,
+    "baseScore" : 0.65,
+    "rationale" : "P1 argues that the state’s interference (orders to publish apologies in the same media) is disproportionate and exceeds what is necessary to protect the newspapers’ reputations, thereby questioning the lawfulness and aim of the restriction. The argument is relevant but contestable, hence a 0.65 rating.",
+    "strengths" : {
+      "V" : 0.5,
+      "NV" : 0.81348625,
+      "D1" : 0.2975,
+      "D2" : 0.28,
+      "D3" : 0.26249999999999996,
+      "P1" : 0.65
+    },
+    "violationStrength" : 0.5,
+    "noViolationStrength" : 0.81348625,
+    "leading" : "no_violation"
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "P2",
+    "category" : "content_and_form",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "rationale" : "P2 focuses on the content of the applicant’s statements – that they were expressions of a public official’s right to criticize alleged wrongdoing – and claims the interference is based on a mistaken factual assessment. This is a relevant but contestable point, so 0.55.",
+    "strengths" : {
+      "V" : 0.5,
+      "NV" : 0.6662132888281249,
+      "D1" : 0.13387499999999986,
+      "D2" : 0.1259999999999999,
+      "D3" : 0.11812499999999992,
+      "P1" : 0.65,
+      "P2" : 0.55
+    },
+    "violationStrength" : 0.5,
+    "noViolationStrength" : 0.6662132888281249,
+    "leading" : "no_violation"
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "P3",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "rationale" : "P3 challenges the legal basis of the apology orders under Article 15(1) of the Civil Code, arguing that the provision is not a blanket rule and that the apology was not indispensable. This is a relevant but contestable argument, hence 0.6.",
+    "strengths" : {
+      "V" : 0.5,
+      "NV" : 0.571858483235,
+      "D1" : 0.053549999999999986,
+      "D2" : 0.0504,
+      "D3" : 0.047250000000000014,
+      "P1" : 0.65,
+      "P2" : 0.55,
+      "P3" : 0.6
+    },
+    "violationStrength" : 0.5,
+    "noViolationStrength" : 0.571858483235,
+    "leading" : "no_violation"
+  }, {
+    "type" : "verdict",
+    "violationStrength" : 0.5,
+    "noViolationStrength" : 0.571858483235,
+    "strengths" : {
+      "V" : 0.5,
+      "NV" : 0.571858483235,
+      "D1" : 0.053549999999999986,
+      "D2" : 0.0504,
+      "D3" : 0.047250000000000014,
+      "P1" : 0.65,
+      "P2" : 0.55,
+      "P3" : 0.6
+    },
+    "predicted" : "no_violation",
+    "actual" : null,
+    "semantics" : "DF-QuAD",
+    "alternatives" : {
+      "df-quad" : {
+        "name" : "DF-QuAD",
+        "violationStrength" : 0.5,
+        "noViolationStrength" : 0.571858483235,
+        "leading" : "no_violation"
+      },
+      "quad" : {
+        "name" : "QuAD",
+        "violationStrength" : 0.5,
+        "noViolationStrength" : 0.571858483235,
+        "leading" : "no_violation"
+      },
+      "euler" : {
+        "name" : "Euler-based",
+        "violationStrength" : 0.5,
+        "noViolationStrength" : 0.8463733374931609,
+        "leading" : "no_violation"
+      }
+    }
+  } ],
+  "transcript" : [ {
+    "round" : 2,
+    "argumentId" : "D1",
+    "side" : "government",
+    "text" : "The interference was prescribed by Polish law: the Civil Code and the Criminal Code provide for civil claims for the protection of personal rights, and the courts’ orders to publish apologies were issued pursuant to Article 15(1) of the Civil Code, which is a legal instrument expressly allowing the state to restrict the exercise of Article 10 when it is necessary to protect the personal rights of another, thereby meeting the first requirement of the prohibition on arbitrary interference.",
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "D2",
+    "side" : "government",
+    "text" : "The legitimate aim pursued was the protection of the good name and professional credibility of the newspapers and their publisher, a core personal right protected by Article 10. The courts’ orders were aimed at redressing the unverified accusations that harmed these parties’ reputations, a legitimate aim within the scope of the Convention.",
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "D3",
+    "side" : "government",
+    "text" : "The interference was necessary in a democratic society: the statements made by the applicant were unverified suspicions that could be construed as defamation; the courts’ remedial measures were proportionate, limited to the publication of apologies in the same media that had carried the statements, and did not constitute a blanket ban on the applicant’s speech, thus satisfying the necessity test.",
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "P1",
+    "side" : "applicant",
+    "text" : "The courts’ order to publish apologies in the very same media that disseminated the alleged defamatory statements constitutes an impermissibly restrictive interference, because it amounts to a de facto ban on the applicant’s speech in those outlets, violating the proportionality principle of Article 10(2). The order obliges the applicant to make public statements that he is effectively barred from making, thereby exceeding what is necessary to protect the newspapers’ reputations. The Supreme Court’s refusal to examine the appeal shows that the higher court recognised that the interference was excessive and not justified by a legitimate aim.",
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "D1",
+      "relation" : "attack"
+    }, {
+      "from" : "P1",
+      "to" : "D2",
+      "relation" : "attack"
+    }, {
+      "from" : "P1",
+      "to" : "D3",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "P2",
+    "side" : "applicant",
+    "text" : "The applicant’s statements were not mere “unverified suspicions”; they were expressions of a public official’s right to criticise alleged wrongdoing by a media entity, a core part of the freedom of expression protected by Article 10. The Court of Appeal’s finding that the statements could be understood as accusations against Super Express journalists is a misinterpretation of the applicant’s language, which was directed at the alleged collusion with informers, not at the journalists themselves. Therefore, the interference was based on a mistaken factual assessment and cannot be considered a legitimate restriction.",
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "D1",
+      "relation" : "attack"
+    }, {
+      "from" : "P2",
+      "to" : "D2",
+      "relation" : "attack"
+    }, {
+      "from" : "P2",
+      "to" : "D3",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "P3",
+    "side" : "applicant",
+    "text" : "The Civil Code’s Article 15(1) allows courts to order a statement of apology, but this provision is not a blanket rule for all defamation cases; it applies only when the plaintiff can demonstrate that the defendant’s conduct was unequivocally defamatory and that the apology is necessary to repair the damage. In this case, the applicant’s claims that the newspapers were involved in a “plot” were unsubstantiated, and the courts failed to show that a public apology was indispensable to restore the newspapers’ reputations. Consequently, the Court’s orders were not justified by the first requirement of the prohibition on arbitrary interference.",
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "D1",
+      "relation" : "attack"
+    }, {
+      "from" : "P3",
+      "to" : "D2",
+      "relation" : "attack"
+    }, {
+      "from" : "P3",
+      "to" : "D3",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  } ],
+  "timeline" : [ {
+    "round" : 1,
+    "arguments" : 0,
+    "violationStrength" : 0.5,
+    "noViolationStrength" : 0.5,
+    "leading" : "undecided"
+  }, {
+    "round" : 2,
+    "arguments" : 3,
+    "violationStrength" : 0.5,
+    "noViolationStrength" : 0.9962499999999999,
+    "leading" : "no_violation"
+  }, {
+    "round" : 3,
+    "arguments" : 6,
+    "violationStrength" : 0.5,
+    "noViolationStrength" : 0.571858483235,
+    "leading" : "no_violation"
+  } ],
+  "assessment" : [ {
+    "argument" : {
+      "id" : "D1",
+      "side" : "government",
+      "text" : "The interference was prescribed by Polish law: the Civil Code and the Criminal Code provide for civil claims for the protection of personal rights, and the courts’ orders to publish apologies were issued pursuant to Article 15(1) of the Civil Code, which is a legal instrument expressly allowing the state to restrict the exercise of Article 10 when it is necessary to protect the personal rights of another, thereby meeting the first requirement of the prohibition on arbitrary interference."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.85,
+    "rationale" : "The argument focuses on the legal basis for the interference – that Polish civil and criminal law provide a statutory instrument (Article 15(1) Civil Code) that permits the state to restrict Article 10 to protect personal rights. This is a core legal‑policy point and is highly relevant to the Court’s Article 10 analysis.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "D2",
+      "side" : "government",
+      "text" : "The legitimate aim pursued was the protection of the good name and professional credibility of the newspapers and their publisher, a core personal right protected by Article 10. The courts’ orders were aimed at redressing the unverified accusations that harmed these parties’ reputations, a legitimate aim within the scope of the Convention."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.8,
+    "rationale" : "This argument addresses the legitimate aim pursued – protection of the newspapers’ good name and professional credibility, a personal right under Article 10. It is a distinct but related legal‑policy point, hence a separate argument with a strong weight.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "D3",
+      "side" : "government",
+      "text" : "The interference was necessary in a democratic society: the statements made by the applicant were unverified suspicions that could be construed as defamation; the courts’ remedial measures were proportionate, limited to the publication of apologies in the same media that had carried the statements, and did not constitute a blanket ban on the applicant’s speech, thus satisfying the necessity test."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.75,
+    "rationale" : "The argument concerns the necessity test in a democratic society, arguing that the remedial measures were proportionate and did not constitute a blanket ban. It is a distinct legal‑policy point, though somewhat overlapping with D1 and D2, and therefore receives a slightly lower weight.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "P1",
+      "side" : "applicant",
+      "text" : "The courts’ order to publish apologies in the very same media that disseminated the alleged defamatory statements constitutes an impermissibly restrictive interference, because it amounts to a de facto ban on the applicant’s speech in those outlets, violating the proportionality principle of Article 10(2). The order obliges the applicant to make public statements that he is effectively barred from making, thereby exceeding what is necessary to protect the newspapers’ reputations. The Supreme Court’s refusal to examine the appeal shows that the higher court recognised that the interference was excessive and not justified by a legitimate aim."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.65,
+    "rationale" : "P1 argues that the state’s interference (orders to publish apologies in the same media) is disproportionate and exceeds what is necessary to protect the newspapers’ reputations, thereby questioning the lawfulness and aim of the restriction. The argument is relevant but contestable, hence a 0.65 rating.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "P2",
+      "side" : "applicant",
+      "text" : "The applicant’s statements were not mere “unverified suspicions”; they were expressions of a public official’s right to criticise alleged wrongdoing by a media entity, a core part of the freedom of expression protected by Article 10. The Court of Appeal’s finding that the statements could be understood as accusations against Super Express journalists is a misinterpretation of the applicant’s language, which was directed at the alleged collusion with informers, not at the journalists themselves. Therefore, the interference was based on a mistaken factual assessment and cannot be considered a legitimate restriction."
+    },
+    "category" : "CONTENT_AND_FORM",
+    "strength" : 0.55,
+    "rationale" : "P2 focuses on the content of the applicant’s statements – that they were expressions of a public official’s right to criticize alleged wrongdoing – and claims the interference is based on a mistaken factual assessment. This is a relevant but contestable point, so 0.55.",
+    "duplicateOf" : null
+  }, {
+    "argument" : {
+      "id" : "P3",
+      "side" : "applicant",
+      "text" : "The Civil Code’s Article 15(1) allows courts to order a statement of apology, but this provision is not a blanket rule for all defamation cases; it applies only when the plaintiff can demonstrate that the defendant’s conduct was unequivocally defamatory and that the apology is necessary to repair the damage. In this case, the applicant’s claims that the newspapers were involved in a “plot” were unsubstantiated, and the courts failed to show that a public apology was indispensable to restore the newspapers’ reputations. Consequently, the Court’s orders were not justified by the first requirement of the prohibition on arbitrary interference."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.6,
+    "rationale" : "P3 challenges the legal basis of the apology orders under Article 15(1) of the Civil Code, arguing that the provision is not a blanket rule and that the apology was not indispensable. This is a relevant but contestable argument, hence 0.6.",
+    "duplicateOf" : null
+  } ],
+  "pruned" : { },
+  "violationStrength" : 0.5,
+  "noViolationStrength" : 0.571858483235,
+  "strengths" : {
+    "V" : 0.5,
+    "NV" : 0.571858483235,
+    "D1" : 0.053549999999999986,
+    "D2" : 0.0504,
+    "D3" : 0.047250000000000014,
+    "P1" : 0.65,
+    "P2" : 0.55,
+    "P3" : 0.6
+  },
+  "predicted" : "no_violation",
+  "actual" : null,
+  "semantics" : "DF-QuAD",
+  "alternatives" : {
+    "df-quad" : {
+      "name" : "DF-QuAD",
+      "violationStrength" : 0.5,
+      "noViolationStrength" : 0.571858483235,
+      "leading" : "no_violation"
+    },
+    "quad" : {
+      "name" : "QuAD",
+      "violationStrength" : 0.5,
+      "noViolationStrength" : 0.571858483235,
+      "leading" : "no_violation"
+    },
+    "euler" : {
+      "name" : "Euler-based",
+      "violationStrength" : 0.5,
+      "noViolationStrength" : 0.8463733374931609,
+      "leading" : "no_violation"
+    }
+  },
+  "comparison" : {
+    "actual" : null,
+    "simulated" : {
+      "predicted" : "no_violation",
+      "violationStrength" : 0.5,
+      "noViolationStrength" : 0.571858483235,
+      "margin" : -0.07185848323499999,
+      "arguments" : {
+        "government" : 3,
+        "applicant" : 3
+      },
+      "attacks" : 9,
+      "supports" : 3,
+      "maxDepth" : 2,
+      "multiTarget" : 3,
+      "baseScoreByCategory" : {
+        "government" : {
+          "lawfulness_and_aim" : 2.4
+        },
+        "applicant" : {
+          "content_and_form" : 0.55,
+          "lawfulness_and_aim" : 1.25
+        }
+      }
+    },
+    "recorded" : {
+      "predicted" : "no_violation",
+      "violationStrength" : 0.973,
+      "noViolationStrength" : 0.994,
+      "margin" : -0.02100000000000002,
+      "arguments" : {
+        "applicant" : 4,
+        "government" : 5
+      },
+      "attacks" : 0,
+      "supports" : 9,
+      "maxDepth" : 1,
+      "multiTarget" : 0,
+      "baseScoreByCategory" : {
+        "applicant" : {
+          "content_and_form" : 0.5,
+          "public_interest" : 0.55,
+          "severity_of_sanction" : 0.4,
+          "truth_and_verification" : 0.6
+        },
+        "government" : {
+          "content_and_form" : 0.6,
+          "lawfulness_and_aim" : 0.5,
+          "public_interest" : 0.6,
+          "severity_of_sanction" : 0.5,
+          "truth_and_verification" : 0.7
+        }
+      }
+    },
+    "simulatedMatchesActual" : false,
+    "simulatedMatchesRecorded" : true,
+    "leaderChangedInRounds" : [ 2 ],
+    "settledFromRound" : 2
+  },
+  "graph" : {
+    "caseId" : "001-158467",
+    "title" : "J.B. v. Poland",
+    "decisions" : [ {
+      "id" : "V",
+      "text" : "There has been a violation of Article 10 of the Convention.",
+      "outcome" : "violation",
+      "strength" : 0.5
+    }, {
+      "id" : "NV",
+      "text" : "There has been no violation of Article 10 of the Convention.",
+      "outcome" : "no_violation",
+      "strength" : 0.571858483235
+    } ],
+    "actualOutcome" : null,
+    "predictedOutcome" : "no_violation",
+    "violationStrength" : 0.5,
+    "noViolationStrength" : 0.571858483235,
+    "arguments" : [ {
+      "id" : "D1",
+      "side" : "government",
+      "text" : "The interference was prescribed by Polish law: the Civil Code and the Criminal Code provide for civil claims for the protection of personal rights, and the courts’ orders to publish apologies were issued pursuant to Article 15(1) of the Civil Code, which is a legal instrument expressly allowing the state to restrict the exercise of Article 10 when it is necessary to protect the personal rights of another, thereby meeting the first requirement of the prohibition on arbitrary interference.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.85,
+      "baseScore" : 0.85,
+      "finalStrength" : 0.053549999999999986,
+      "edges" : [ {
+        "from" : "D1",
+        "to" : "NV",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "The argument focuses on the legal basis for the interference – that Polish civil and criminal law provide a statutory instrument (Article 15(1) Civil Code) that permits the state to restrict Article 10 to protect personal rights. This is a core legal‑policy point and is highly relevant to the Court’s Article 10 analysis."
+    }, {
+      "id" : "D2",
+      "side" : "government",
+      "text" : "The legitimate aim pursued was the protection of the good name and professional credibility of the newspapers and their publisher, a core personal right protected by Article 10. The courts’ orders were aimed at redressing the unverified accusations that harmed these parties’ reputations, a legitimate aim within the scope of the Convention.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.8,
+      "baseScore" : 0.8,
+      "finalStrength" : 0.0504,
+      "edges" : [ {
+        "from" : "D2",
+        "to" : "NV",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "This argument addresses the legitimate aim pursued – protection of the newspapers’ good name and professional credibility, a personal right under Article 10. It is a distinct but related legal‑policy point, hence a separate argument with a strong weight."
+    }, {
+      "id" : "D3",
+      "side" : "government",
+      "text" : "The interference was necessary in a democratic society: the statements made by the applicant were unverified suspicions that could be construed as defamation; the courts’ remedial measures were proportionate, limited to the publication of apologies in the same media that had carried the statements, and did not constitute a blanket ban on the applicant’s speech, thus satisfying the necessity test.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.75,
+      "baseScore" : 0.75,
+      "finalStrength" : 0.047250000000000014,
+      "edges" : [ {
+        "from" : "D3",
+        "to" : "NV",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "The argument concerns the necessity test in a democratic society, arguing that the remedial measures were proportionate and did not constitute a blanket ban. It is a distinct legal‑policy point, though somewhat overlapping with D1 and D2, and therefore receives a slightly lower weight."
+    }, {
+      "id" : "P1",
+      "side" : "applicant",
+      "text" : "The courts’ order to publish apologies in the very same media that disseminated the alleged defamatory statements constitutes an impermissibly restrictive interference, because it amounts to a de facto ban on the applicant’s speech in those outlets, violating the proportionality principle of Article 10(2). The order obliges the applicant to make public statements that he is effectively barred from making, thereby exceeding what is necessary to protect the newspapers’ reputations. The Supreme Court’s refusal to examine the appeal shows that the higher court recognised that the interference was excessive and not justified by a legitimate aim.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.65,
+      "baseScore" : 0.65,
+      "finalStrength" : 0.65,
+      "edges" : [ {
+        "from" : "P1",
+        "to" : "D1",
+        "relation" : "attack"
+      }, {
+        "from" : "P1",
+        "to" : "D2",
+        "relation" : "attack"
+      }, {
+        "from" : "P1",
+        "to" : "D3",
+        "relation" : "attack"
+      } ],
+      "depth" : 2,
+      "rationale" : "P1 argues that the state’s interference (orders to publish apologies in the same media) is disproportionate and exceeds what is necessary to protect the newspapers’ reputations, thereby questioning the lawfulness and aim of the restriction. The argument is relevant but contestable, hence a 0.65 rating."
+    }, {
+      "id" : "P2",
+      "side" : "applicant",
+      "text" : "The applicant’s statements were not mere “unverified suspicions”; they were expressions of a public official’s right to criticise alleged wrongdoing by a media entity, a core part of the freedom of expression protected by Article 10. The Court of Appeal’s finding that the statements could be understood as accusations against Super Express journalists is a misinterpretation of the applicant’s language, which was directed at the alleged collusion with informers, not at the journalists themselves. Therefore, the interference was based on a mistaken factual assessment and cannot be considered a legitimate restriction.",
+      "category" : "content_and_form",
+      "strength" : 0.55,
+      "baseScore" : 0.55,
+      "finalStrength" : 0.55,
+      "edges" : [ {
+        "from" : "P2",
+        "to" : "D1",
+        "relation" : "attack"
+      }, {
+        "from" : "P2",
+        "to" : "D2",
+        "relation" : "attack"
+      }, {
+        "from" : "P2",
+        "to" : "D3",
+        "relation" : "attack"
+      } ],
+      "depth" : 2,
+      "rationale" : "P2 focuses on the content of the applicant’s statements – that they were expressions of a public official’s right to criticize alleged wrongdoing – and claims the interference is based on a mistaken factual assessment. This is a relevant but contestable point, so 0.55."
+    }, {
+      "id" : "P3",
+      "side" : "applicant",
+      "text" : "The Civil Code’s Article 15(1) allows courts to order a statement of apology, but this provision is not a blanket rule for all defamation cases; it applies only when the plaintiff can demonstrate that the defendant’s conduct was unequivocally defamatory and that the apology is necessary to repair the damage. In this case, the applicant’s claims that the newspapers were involved in a “plot” were unsubstantiated, and the courts failed to show that a public apology was indispensable to restore the newspapers’ reputations. Consequently, the Court’s orders were not justified by the first requirement of the prohibition on arbitrary interference.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.6,
+      "baseScore" : 0.6,
+      "finalStrength" : 0.6,
+      "edges" : [ {
+        "from" : "P3",
+        "to" : "D1",
+        "relation" : "attack"
+      }, {
+        "from" : "P3",
+        "to" : "D2",
+        "relation" : "attack"
+      }, {
+        "from" : "P3",
+        "to" : "D3",
+        "relation" : "attack"
+      } ],
+      "depth" : 2,
+      "rationale" : "P3 challenges the legal basis of the apology orders under Article 15(1) of the Civil Code, arguing that the provision is not a blanket rule and that the apology was not indispensable. This is a relevant but contestable argument, hence 0.6."
+    } ],
+    "pruned" : [ ]
+  }
+}

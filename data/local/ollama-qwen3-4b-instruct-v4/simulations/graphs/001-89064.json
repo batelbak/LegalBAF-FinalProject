@@ -1,0 +1,177 @@
+{
+  "caseId" : "001-89064",
+  "title" : "Godlevskiy v. Russia",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.9855214999999999
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.22367593749999998
+  } ],
+  "actualOutcome" : null,
+  "predictedOutcome" : "violation",
+  "violationStrength" : 0.9855214999999999,
+  "noViolationStrength" : 0.22367593749999998,
+  "arguments" : [ {
+    "id" : "P1",
+    "side" : "applicant",
+    "text" : "The publication did not name any individual officers, nor did it allege specific misconduct by any person, but instead made general claims about a structural unit of the police, which is protected by Article 10 as a form of public expression on matters of public concern.",
+    "category" : "public_interest",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "finalStrength" : 0.7104300000000001,
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Public interest in police accountability in drug trade",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P2",
+    "side" : "applicant",
+    "text" : "The domestic court failed to assess whether the article, as a public statement about a police unit's role in drug-related crime, was a legitimate expression of opinion on a matter of public interest, and instead relied solely on the plaintiffs' subjective claims of psychological distress.",
+    "category" : "public_interest",
+    "strength" : 0.9,
+    "baseScore" : 0.9,
+    "finalStrength" : 0.8415,
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Court ignored public debate on police misconduct",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P3",
+    "side" : "applicant",
+    "text" : "The court did not consider that the article was published before any criminal charges were brought, and therefore the plaintiffs' allegations could not have been proven as true at the time of publication, which undermines the domestic court's finding that the information was false and damaging.",
+    "category" : "truth_and_verification",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "finalStrength" : 0.70125,
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Allegations unprovable at time of publication",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D1",
+    "side" : "government",
+    "text" : "The interference with the applicant's expression was prescribed by clear and foreseeable domestic law: Russian civil defamation law allows individuals to sue for damage to their honour and dignity, and such claims are assessed on the basis of factual truth and the potential harm to reputation, regardless of whether the expression concerns individuals or a structural unit.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.4,
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Defamation law is clear and accessible",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D2",
+    "side" : "government",
+    "text" : "The article made specific allegations about the conduct of a police unit, including the unlawful retention of drugs and the payment of dealers, which, when taken together, constitute a factual assertion about the functioning of a state institution, not a mere opinion. Such assertions are not protected under Article 10 as expression of opinion, because they go beyond opinion and present claims of misconduct that can be evaluated as factual.",
+    "category" : "truth_and_verification",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.1641999999999999,
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "P1",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Allegations are factual, not protected opinion",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D3",
+    "side" : "government",
+    "text" : "The domestic court properly assessed the nature of the publication as a factual claim, not an opinion, and found that the allegations were not true at the time of publication, which is a legitimate basis for concluding that the expression was not protected under Article 10, especially when the claims were not supported by evidence and were made in the absence of any criminal conviction.",
+    "category" : "other",
+    "strength" : 0.65,
+    "baseScore" : 0.65,
+    "finalStrength" : 0.06499999999999995,
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "P2",
+      "relation" : "attack"
+    }, {
+      "from" : "D3",
+      "to" : "P5",
+      "relation" : "attack"
+    }, {
+      "from" : "D3",
+      "to" : "P3",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Court properly assessed factual truth",
+    "factor" : "procedural_fairness",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P4",
+    "side" : "applicant",
+    "text" : "The article addressed a matter of pressing public concern—the spread of drug use in Oryol and the failure of the anti-narcotics unit to combat it—by questioning the effectiveness and integrity of a state institution, which is a core subject of public interest and thus protected under Article 10 as expression of opinion.",
+    "category" : "public_interest",
+    "strength" : 0.9,
+    "baseScore" : 0.9,
+    "finalStrength" : 0.9,
+    "edges" : [ {
+      "from" : "P4",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "P4",
+      "to" : "D3",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "The article addressed drug use and police failure in a public concern area.",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P5",
+    "side" : "applicant",
+    "text" : "The article did not allege specific misconduct by any named officer or with specific facts, nor did it present evidence or claims that could be verified as true at the time of publication. Its claims about the anti-narcotics unit's role were general and evaluative, not assertions of specific facts, and thus fall within the protected scope of opinion under Article 10.",
+    "category" : "truth_and_verification",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "finalStrength" : 0.7947500000000001,
+    "edges" : [ {
+      "from" : "P5",
+      "to" : "D2",
+      "relation" : "attack"
+    } ],
+    "depth" : 3,
+    "rationale" : "The claims were general and evaluative, not factual assertions.",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : null,
+    "concession" : false
+  } ],
+  "pruned" : [ ]
+}

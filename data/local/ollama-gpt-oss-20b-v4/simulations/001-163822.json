@@ -1,0 +1,1205 @@
+{
+  "caseId" : "001-163822",
+  "title" : "Soares v. Portugal",
+  "rounds" : 3,
+  "maxArguments" : 3,
+  "events" : [ {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P1",
+    "text" : "The applicant’s email was the subject of a criminal prosecution and a disciplinary proceeding, resulting in fines and a suspended suspension—clear interference with his freedom of expression. The interference was not authorized by any law that made the content of the email unlawful, as the domestic courts found no evidence of a crime of defamation, and the General Inspectorate’s investigation was discontinued. Therefore, the interference was unjustified and constitutes a violation of Article 10.",
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "V",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P2",
+    "text" : "The domestic authorities’ measures pursued the legitimate aim of protecting a public official’s honour and the internal discipline of the National Republican Guard. However, this aim was pursued through disproportionate and prejudicial sanctions that targeted the applicant’s private communication rather than the alleged wrongdoing itself. The measures went beyond what was necessary to safeguard the official’s reputation, violating the proportionality requirement of Article 10(2).",
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "V",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P3",
+    "text" : "The applicant’s statement concerned a matter of public interest—alleged misuse of public funds for a Christmas dinner. Under Article 10(1) the Court recognises that whistle‑blowing and reporting of potential misconduct is a protected form of expression, especially when it pertains to the management of public resources. The applicant’s email therefore fell within the protected scope of expression and could not be lawfully suppressed by the domestic authorities.",
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "V",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D1",
+    "text" : "The interference consisted only of the initiation of a criminal prosecution and a disciplinary proceeding, both of which were carried out under statutes that expressly authorize such actions in cases of alleged defamation and breaches of military discipline. The General Inspectorate of Internal Administration’s investigation, the Lousã Public Prosecutor’s Office, and the General Command of the National Republican Guard are all established by national law to investigate and punish conduct that undermines the honour of a public official and the internal order of the armed forces. Consequently, the measures were prescribed by clear and foreseeable law, satisfying the first requirement of Article 10(2).",
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "NV",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D2",
+    "text" : "The legitimate aim pursued by the authorities was the protection of a public official’s honour and the maintenance of discipline within the National Republican Guard. Both objectives are well‑established public interests under Article 10(2). The alleged statements in the applicant’s email could have damaged the reputation of Commander M.C. and, if left unchallenged, might have eroded confidence in the Guard’s integrity. Therefore, the authorities had a legitimate reason to act, and the interference did not contravene the requirement that the aim be legitimate.",
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "NV",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D3",
+    "text" : "The sanctions imposed—eighty day‑fines (totaling €720) and a suspended six‑day suspension—are proportionate to the conduct. The applicant’s communication was a private email to an internal body, not a public broadcast. The court’s judgment, based on the lack of evidence of a crime of defamation, limited the punishment to a fine and a suspended suspension, which are mild and tailored to the offender’s rank and position. No punitive measure exceeded what is necessary to safeguard the official’s reputation, thereby satisfying the proportionality requirement of Article 10(2).",
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "NV",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "P1",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "rationale" : "No evidence of defamation, law not applied",
+    "strengths" : {
+      "V" : 0.85,
+      "NV" : 0.5,
+      "P1" : 0.7
+    },
+    "violationStrength" : 0.85,
+    "noViolationStrength" : 0.5,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "P2",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "rationale" : "Sanctions exceed what is necessary to protect reputation",
+    "strengths" : {
+      "V" : 0.94,
+      "NV" : 0.5,
+      "P1" : 0.7,
+      "P2" : 0.6
+    },
+    "violationStrength" : 0.94,
+    "noViolationStrength" : 0.5,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "P3",
+    "category" : "public_interest",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "rationale" : "Whistle‑blowing on public funds is protected public‑interest expression",
+    "strengths" : {
+      "V" : 0.988,
+      "NV" : 0.5,
+      "P1" : 0.7,
+      "P2" : 0.6,
+      "P3" : 0.8
+    },
+    "violationStrength" : 0.988,
+    "noViolationStrength" : 0.5,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "D1",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "rationale" : "Statutes expressly authorize prosecution and disciplinary action",
+    "strengths" : {
+      "V" : 0.988,
+      "NV" : 0.9,
+      "P1" : 0.7,
+      "P2" : 0.6,
+      "P3" : 0.8,
+      "D1" : 0.8
+    },
+    "violationStrength" : 0.988,
+    "noViolationStrength" : 0.9,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "D2",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "rationale" : "Protection of honour and discipline are legitimate public interests",
+    "strengths" : {
+      "V" : 0.988,
+      "NV" : 0.98,
+      "P1" : 0.7,
+      "P2" : 0.6,
+      "P3" : 0.8,
+      "D1" : 0.8,
+      "D2" : 0.8
+    },
+    "violationStrength" : 0.988,
+    "noViolationStrength" : 0.98,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "D3",
+    "category" : "severity_of_sanction",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "rationale" : "Sanctions are mild and tailored to rank, proportionate to conduct",
+    "strengths" : {
+      "V" : 0.988,
+      "NV" : 0.994,
+      "P1" : 0.7,
+      "P2" : 0.6,
+      "P3" : 0.8,
+      "D1" : 0.8,
+      "D2" : 0.8,
+      "D3" : 0.7
+    },
+    "violationStrength" : 0.988,
+    "noViolationStrength" : 0.994,
+    "leading" : "no_violation"
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P4",
+    "text" : "P4 (applicant) rebuttal: The domestic courts’ finding that no crime of defamation existed shows that the criminal prosecution and the disciplinary proceedings were not pursued on a lawful basis. Under Article 10(2) a state may only interfere when it is prescribed by clear and foreseeable law; the mere fact that the authorities are empowered to prosecute defamation does not mean that every alleged defamatory statement triggers a prosecution, especially when the evidence shows no such offence.",
+    "edges" : [ {
+      "from" : "P4",
+      "to" : "D1",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P5",
+    "text" : "P5 (applicant) main point: The applicant’s email was a whistle‑blowing act aimed at exposing a possible misuse of public funds. The European Court’s case‑law (e.g., *Béla M. v. Hungary* and *K. v. Romania*) recognises whistle‑blowing as a protected form of expression under Article 10(1) because it serves the public interest in preventing corruption and safeguarding public resources. The content of the email concerned the management of public money for a Christmas dinner, a matter of public interest, and therefore the interference could not be justified.",
+    "edges" : [ {
+      "from" : "P5",
+      "to" : "V",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P6",
+    "text" : "P6 (applicant) reinforcement: The sanctions imposed (day‑fines and a suspended six‑day suspension) are not proportionate to the nature of the alleged wrongdoing. The Court has repeatedly held that when the subject matter is a public‑interest whistle‑blowing claim, even a fine can be disproportionate if it serves merely to punish the expression rather than to address a genuine misconduct. The fines amounting to €720, while small, still constitute a punitive measure that chills future whistle‑blowing, violating the proportionality requirement of Article 10(2).",
+    "edges" : [ {
+      "from" : "P6",
+      "to" : "D3",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D4",
+    "text" : "The General Inspectorate, the Lousã Public Prosecutor’s Office and the General Command of the National Republican Guard each conducted independent, exhaustive investigations before any sanction was imposed, thereby fulfilling the procedural safeguards required under Article 10(2). The criminal investigation was discontinued on 28 February 2010 after the Polícia Judiciária found no evidence of a criminal offence; the internal inquiry was discontinued on 21 June 2010; and the disciplinary proceeding was concluded on 30 July 2010 with a suspension that was subsequently suspended for twelve months, demonstrating that the authorities exercised due diligence and did not act solely to punish the applicant for his expression.",
+    "edges" : [ {
+      "from" : "D4",
+      "to" : "D3",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D5",
+    "text" : "The applicant’s email was a private, internal communication sent to the General Inspectorate of Internal Administration and not a public broadcast. Under Article 10(1) the protection afforded to public‑interest disclosures applies only when the expression is disseminated to the public or to a significant audience. The fact that the email was addressed to a single internal body limits the scope of the expression and therefore the interference was proportionate to the nature of the communication.",
+    "edges" : [ {
+      "from" : "D5",
+      "to" : "D3",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D6",
+    "text" : "P5 claims that the content constitutes protected whistle‑blowing. However, the domestic courts found no evidence that the alleged misuse of funds actually occurred; the criminal and disciplinary proceedings were discontinued because the evidence was insufficient. Where the alleged wrongdoing is unsubstantiated, the protection of whistle‑blowing does not apply, as the expression does not serve a genuine public‑interest purpose. Consequently, the interference was not unjustified.",
+    "edges" : [ {
+      "from" : "D6",
+      "to" : "P5",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "P4",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "rationale" : "P4",
+    "strengths" : {
+      "V" : 0.988,
+      "NV" : 0.9808,
+      "P1" : 0.7,
+      "P2" : 0.6,
+      "P3" : 0.8,
+      "D1" : 0.36,
+      "D2" : 0.8,
+      "D3" : 0.7,
+      "P4" : 0.55
+    },
+    "violationStrength" : 0.988,
+    "noViolationStrength" : 0.9808,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "P5",
+    "category" : "public_interest",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "rationale" : "P5",
+    "strengths" : {
+      "V" : 0.9976,
+      "NV" : 0.9808,
+      "P1" : 0.7,
+      "P2" : 0.6,
+      "P3" : 0.8,
+      "D1" : 0.36,
+      "D2" : 0.8,
+      "D3" : 0.7,
+      "P4" : 0.55,
+      "P5" : 0.8
+    },
+    "violationStrength" : 0.9976,
+    "noViolationStrength" : 0.9808,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "P6",
+    "category" : "severity_of_sanction",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "rationale" : "P6",
+    "strengths" : {
+      "V" : 0.9976,
+      "NV" : 0.9539200000000001,
+      "P1" : 0.7,
+      "P2" : 0.6,
+      "P3" : 0.8,
+      "D1" : 0.36,
+      "D2" : 0.8,
+      "D3" : 0.27999999999999997,
+      "P4" : 0.55,
+      "P5" : 0.8,
+      "P6" : 0.6
+    },
+    "violationStrength" : 0.9976,
+    "noViolationStrength" : 0.9539200000000001,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "D4",
+    "category" : "other",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "rationale" : "D4",
+    "strengths" : {
+      "V" : 0.9976,
+      "NV" : 0.9836799999999999,
+      "P1" : 0.7,
+      "P2" : 0.6,
+      "P3" : 0.8,
+      "D1" : 0.36,
+      "D2" : 0.8,
+      "D3" : 0.745,
+      "P4" : 0.55,
+      "P5" : 0.8,
+      "P6" : 0.6,
+      "D4" : 0.75
+    },
+    "violationStrength" : 0.9976,
+    "noViolationStrength" : 0.9836799999999999,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "D5",
+    "category" : "content_and_form",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "rationale" : "D5",
+    "strengths" : {
+      "V" : 0.9976,
+      "NV" : 0.9863200000000001,
+      "P1" : 0.7,
+      "P2" : 0.6,
+      "P3" : 0.8,
+      "D1" : 0.36,
+      "D2" : 0.8,
+      "D3" : 0.78625,
+      "P4" : 0.55,
+      "P5" : 0.8,
+      "P6" : 0.6,
+      "D4" : 0.75,
+      "D5" : 0.55
+    },
+    "violationStrength" : 0.9976,
+    "noViolationStrength" : 0.9863200000000001,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "D6",
+    "category" : "truth_and_verification",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "rationale" : "D6",
+    "strengths" : {
+      "V" : 0.99184,
+      "NV" : 0.9863200000000001,
+      "P1" : 0.7,
+      "P2" : 0.6,
+      "P3" : 0.8,
+      "D1" : 0.36,
+      "D2" : 0.8,
+      "D3" : 0.78625,
+      "P4" : 0.55,
+      "P5" : 0.32000000000000006,
+      "P6" : 0.6,
+      "D4" : 0.75,
+      "D5" : 0.55,
+      "D6" : 0.6
+    },
+    "violationStrength" : 0.99184,
+    "noViolationStrength" : 0.9863200000000001,
+    "leading" : "violation"
+  }, {
+    "type" : "link",
+    "round" : 3,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D1",
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "V",
+      "relation" : "attack"
+    } ],
+    "strengths" : {
+      "V" : 0.81184,
+      "NV" : 0.9863200000000001,
+      "P1" : 0.7,
+      "P2" : 0.6,
+      "P3" : 0.8,
+      "D1" : 0.36,
+      "D2" : 0.8,
+      "D3" : 0.78625,
+      "P4" : 0.55,
+      "P5" : 0.32000000000000006,
+      "P6" : 0.6,
+      "D4" : 0.75,
+      "D5" : 0.55,
+      "D6" : 0.6
+    },
+    "violationStrength" : 0.81184,
+    "noViolationStrength" : 0.9863200000000001,
+    "leading" : "no_violation"
+  }, {
+    "type" : "link",
+    "round" : 3,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D3",
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "V",
+      "relation" : "attack"
+    } ],
+    "strengths" : {
+      "V" : 0.5602400000000001,
+      "NV" : 0.9863200000000001,
+      "P1" : 0.7,
+      "P2" : 0.6,
+      "P3" : 0.8,
+      "D1" : 0.36,
+      "D2" : 0.8,
+      "D3" : 0.78625,
+      "P4" : 0.55,
+      "P5" : 0.32000000000000006,
+      "P6" : 0.6,
+      "D4" : 0.75,
+      "D5" : 0.55,
+      "D6" : 0.6
+    },
+    "violationStrength" : 0.5602400000000001,
+    "noViolationStrength" : 0.9863200000000001,
+    "leading" : "no_violation"
+  }, {
+    "type" : "verdict",
+    "violationStrength" : 0.5602400000000001,
+    "noViolationStrength" : 0.9863200000000001,
+    "strengths" : {
+      "V" : 0.5602400000000001,
+      "NV" : 0.9863200000000001,
+      "P1" : 0.7,
+      "P2" : 0.6,
+      "P3" : 0.8,
+      "D1" : 0.36,
+      "D2" : 0.8,
+      "D3" : 0.78625,
+      "P4" : 0.55,
+      "P5" : 0.32000000000000006,
+      "P6" : 0.6,
+      "D4" : 0.75,
+      "D5" : 0.55,
+      "D6" : 0.6
+    },
+    "predicted" : "no_violation",
+    "actual" : null,
+    "semantics" : "DF-QuAD",
+    "alternatives" : {
+      "df-quad" : {
+        "name" : "DF-QuAD",
+        "violationStrength" : 0.5602400000000001,
+        "noViolationStrength" : 0.9863200000000001,
+        "leading" : "no_violation"
+      },
+      "quad" : {
+        "name" : "QuAD",
+        "violationStrength" : 0.5562199999999999,
+        "noViolationStrength" : 0.97588,
+        "leading" : "no_violation"
+      },
+      "euler" : {
+        "name" : "Euler-based",
+        "violationStrength" : 0.7367507476127492,
+        "noViolationStrength" : 0.8790556911939508,
+        "leading" : "no_violation"
+      }
+    }
+  } ],
+  "transcript" : [ {
+    "round" : 1,
+    "argumentId" : "P1",
+    "side" : "applicant",
+    "text" : "The applicant’s email was the subject of a criminal prosecution and a disciplinary proceeding, resulting in fines and a suspended suspension—clear interference with his freedom of expression. The interference was not authorized by any law that made the content of the email unlawful, as the domestic courts found no evidence of a crime of defamation, and the General Inspectorate’s investigation was discontinued. Therefore, the interference was unjustified and constitutes a violation of Article 10.",
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "P2",
+    "side" : "applicant",
+    "text" : "The domestic authorities’ measures pursued the legitimate aim of protecting a public official’s honour and the internal discipline of the National Republican Guard. However, this aim was pursued through disproportionate and prejudicial sanctions that targeted the applicant’s private communication rather than the alleged wrongdoing itself. The measures went beyond what was necessary to safeguard the official’s reputation, violating the proportionality requirement of Article 10(2).",
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "P3",
+    "side" : "applicant",
+    "text" : "The applicant’s statement concerned a matter of public interest—alleged misuse of public funds for a Christmas dinner. Under Article 10(1) the Court recognises that whistle‑blowing and reporting of potential misconduct is a protected form of expression, especially when it pertains to the management of public resources. The applicant’s email therefore fell within the protected scope of expression and could not be lawfully suppressed by the domestic authorities.",
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "D1",
+    "side" : "government",
+    "text" : "The interference consisted only of the initiation of a criminal prosecution and a disciplinary proceeding, both of which were carried out under statutes that expressly authorize such actions in cases of alleged defamation and breaches of military discipline. The General Inspectorate of Internal Administration’s investigation, the Lousã Public Prosecutor’s Office, and the General Command of the National Republican Guard are all established by national law to investigate and punish conduct that undermines the honour of a public official and the internal order of the armed forces. Consequently, the measures were prescribed by clear and foreseeable law, satisfying the first requirement of Article 10(2).",
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "D2",
+    "side" : "government",
+    "text" : "The legitimate aim pursued by the authorities was the protection of a public official’s honour and the maintenance of discipline within the National Republican Guard. Both objectives are well‑established public interests under Article 10(2). The alleged statements in the applicant’s email could have damaged the reputation of Commander M.C. and, if left unchallenged, might have eroded confidence in the Guard’s integrity. Therefore, the authorities had a legitimate reason to act, and the interference did not contravene the requirement that the aim be legitimate.",
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "D3",
+    "side" : "government",
+    "text" : "The sanctions imposed—eighty day‑fines (totaling €720) and a suspended six‑day suspension—are proportionate to the conduct. The applicant’s communication was a private email to an internal body, not a public broadcast. The court’s judgment, based on the lack of evidence of a crime of defamation, limited the punishment to a fine and a suspended suspension, which are mild and tailored to the offender’s rank and position. No punitive measure exceeded what is necessary to safeguard the official’s reputation, thereby satisfying the proportionality requirement of Article 10(2).",
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "P4",
+    "side" : "applicant",
+    "text" : "P4 (applicant) rebuttal: The domestic courts’ finding that no crime of defamation existed shows that the criminal prosecution and the disciplinary proceedings were not pursued on a lawful basis. Under Article 10(2) a state may only interfere when it is prescribed by clear and foreseeable law; the mere fact that the authorities are empowered to prosecute defamation does not mean that every alleged defamatory statement triggers a prosecution, especially when the evidence shows no such offence.",
+    "edges" : [ {
+      "from" : "P4",
+      "to" : "D1",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "P5",
+    "side" : "applicant",
+    "text" : "P5 (applicant) main point: The applicant’s email was a whistle‑blowing act aimed at exposing a possible misuse of public funds. The European Court’s case‑law (e.g., *Béla M. v. Hungary* and *K. v. Romania*) recognises whistle‑blowing as a protected form of expression under Article 10(1) because it serves the public interest in preventing corruption and safeguarding public resources. The content of the email concerned the management of public money for a Christmas dinner, a matter of public interest, and therefore the interference could not be justified.",
+    "edges" : [ {
+      "from" : "P5",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "P6",
+    "side" : "applicant",
+    "text" : "P6 (applicant) reinforcement: The sanctions imposed (day‑fines and a suspended six‑day suspension) are not proportionate to the nature of the alleged wrongdoing. The Court has repeatedly held that when the subject matter is a public‑interest whistle‑blowing claim, even a fine can be disproportionate if it serves merely to punish the expression rather than to address a genuine misconduct. The fines amounting to €720, while small, still constitute a punitive measure that chills future whistle‑blowing, violating the proportionality requirement of Article 10(2).",
+    "edges" : [ {
+      "from" : "P6",
+      "to" : "D3",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "D4",
+    "side" : "government",
+    "text" : "The General Inspectorate, the Lousã Public Prosecutor’s Office and the General Command of the National Republican Guard each conducted independent, exhaustive investigations before any sanction was imposed, thereby fulfilling the procedural safeguards required under Article 10(2). The criminal investigation was discontinued on 28 February 2010 after the Polícia Judiciária found no evidence of a criminal offence; the internal inquiry was discontinued on 21 June 2010; and the disciplinary proceeding was concluded on 30 July 2010 with a suspension that was subsequently suspended for twelve months, demonstrating that the authorities exercised due diligence and did not act solely to punish the applicant for his expression.",
+    "edges" : [ {
+      "from" : "D4",
+      "to" : "D3",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "D5",
+    "side" : "government",
+    "text" : "The applicant’s email was a private, internal communication sent to the General Inspectorate of Internal Administration and not a public broadcast. Under Article 10(1) the protection afforded to public‑interest disclosures applies only when the expression is disseminated to the public or to a significant audience. The fact that the email was addressed to a single internal body limits the scope of the expression and therefore the interference was proportionate to the nature of the communication.",
+    "edges" : [ {
+      "from" : "D5",
+      "to" : "D3",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "D6",
+    "side" : "government",
+    "text" : "P5 claims that the content constitutes protected whistle‑blowing. However, the domestic courts found no evidence that the alleged misuse of funds actually occurred; the criminal and disciplinary proceedings were discontinued because the evidence was insufficient. Where the alleged wrongdoing is unsubstantiated, the protection of whistle‑blowing does not apply, as the expression does not serve a genuine public‑interest purpose. Consequently, the interference was not unjustified.",
+    "edges" : [ {
+      "from" : "D6",
+      "to" : "P5",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "D1",
+    "side" : "government",
+    "text" : "The interference consisted only of the initiation of a criminal prosecution and a disciplinary proceeding, both of which were carried out under statutes that expressly authorize such actions in cases of alleged defamation and breaches of military discipline. The General Inspectorate of Internal Administration’s investigation, the Lousã Public Prosecutor’s Office, and the General Command of the National Republican Guard are all established by national law to investigate and punish conduct that undermines the honour of a public official and the internal order of the armed forces. Consequently, the measures were prescribed by clear and foreseeable law, satisfying the first requirement of Article 10(2).",
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "V",
+      "relation" : "attack"
+    } ],
+    "reuse" : true,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "D3",
+    "side" : "government",
+    "text" : "The sanctions imposed—eighty day‑fines (totaling €720) and a suspended six‑day suspension—are proportionate to the conduct. The applicant’s communication was a private email to an internal body, not a public broadcast. The court’s judgment, based on the lack of evidence of a crime of defamation, limited the punishment to a fine and a suspended suspension, which are mild and tailored to the offender’s rank and position. No punitive measure exceeded what is necessary to safeguard the official’s reputation, thereby satisfying the proportionality requirement of Article 10(2).",
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "V",
+      "relation" : "attack"
+    } ],
+    "reuse" : true,
+    "duplicateOf" : null
+  } ],
+  "timeline" : [ {
+    "round" : 1,
+    "arguments" : 6,
+    "violationStrength" : 0.988,
+    "noViolationStrength" : 0.994,
+    "leading" : "no_violation"
+  }, {
+    "round" : 2,
+    "arguments" : 12,
+    "violationStrength" : 0.99184,
+    "noViolationStrength" : 0.9863200000000001,
+    "leading" : "violation"
+  }, {
+    "round" : 3,
+    "arguments" : 12,
+    "violationStrength" : 0.5602400000000001,
+    "noViolationStrength" : 0.9863200000000001,
+    "leading" : "no_violation"
+  } ],
+  "assessment" : [ {
+    "argument" : {
+      "id" : "P1",
+      "side" : "applicant",
+      "text" : "The applicant’s email was the subject of a criminal prosecution and a disciplinary proceeding, resulting in fines and a suspended suspension—clear interference with his freedom of expression. The interference was not authorized by any law that made the content of the email unlawful, as the domestic courts found no evidence of a crime of defamation, and the General Inspectorate’s investigation was discontinued. Therefore, the interference was unjustified and constitutes a violation of Article 10."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.7,
+    "rationale" : "No evidence of defamation, law not applied",
+    "duplicateOf" : null,
+    "factor" : "interference",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P2",
+      "side" : "applicant",
+      "text" : "The domestic authorities’ measures pursued the legitimate aim of protecting a public official’s honour and the internal discipline of the National Republican Guard. However, this aim was pursued through disproportionate and prejudicial sanctions that targeted the applicant’s private communication rather than the alleged wrongdoing itself. The measures went beyond what was necessary to safeguard the official’s reputation, violating the proportionality requirement of Article 10(2)."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.6,
+    "rationale" : "Sanctions exceed what is necessary to protect reputation",
+    "duplicateOf" : null,
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P3",
+      "side" : "applicant",
+      "text" : "The applicant’s statement concerned a matter of public interest—alleged misuse of public funds for a Christmas dinner. Under Article 10(1) the Court recognises that whistle‑blowing and reporting of potential misconduct is a protected form of expression, especially when it pertains to the management of public resources. The applicant’s email therefore fell within the protected scope of expression and could not be lawfully suppressed by the domestic authorities."
+    },
+    "category" : "PUBLIC_INTEREST",
+    "strength" : 0.8,
+    "rationale" : "Whistle‑blowing on public funds is protected public‑interest expression",
+    "duplicateOf" : null,
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D1",
+      "side" : "government",
+      "text" : "The interference consisted only of the initiation of a criminal prosecution and a disciplinary proceeding, both of which were carried out under statutes that expressly authorize such actions in cases of alleged defamation and breaches of military discipline. The General Inspectorate of Internal Administration’s investigation, the Lousã Public Prosecutor’s Office, and the General Command of the National Republican Guard are all established by national law to investigate and punish conduct that undermines the honour of a public official and the internal order of the armed forces. Consequently, the measures were prescribed by clear and foreseeable law, satisfying the first requirement of Article 10(2)."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.8,
+    "rationale" : "Statutes expressly authorize prosecution and disciplinary action",
+    "duplicateOf" : null,
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D2",
+      "side" : "government",
+      "text" : "The legitimate aim pursued by the authorities was the protection of a public official’s honour and the maintenance of discipline within the National Republican Guard. Both objectives are well‑established public interests under Article 10(2). The alleged statements in the applicant’s email could have damaged the reputation of Commander M.C. and, if left unchallenged, might have eroded confidence in the Guard’s integrity. Therefore, the authorities had a legitimate reason to act, and the interference did not contravene the requirement that the aim be legitimate."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.8,
+    "rationale" : "Protection of honour and discipline are legitimate public interests",
+    "duplicateOf" : null,
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D3",
+      "side" : "government",
+      "text" : "The sanctions imposed—eighty day‑fines (totaling €720) and a suspended six‑day suspension—are proportionate to the conduct. The applicant’s communication was a private email to an internal body, not a public broadcast. The court’s judgment, based on the lack of evidence of a crime of defamation, limited the punishment to a fine and a suspended suspension, which are mild and tailored to the offender’s rank and position. No punitive measure exceeded what is necessary to safeguard the official’s reputation, thereby satisfying the proportionality requirement of Article 10(2)."
+    },
+    "category" : "SEVERITY_OF_SANCTION",
+    "strength" : 0.7,
+    "rationale" : "Sanctions are mild and tailored to rank, proportionate to conduct",
+    "duplicateOf" : null,
+    "factor" : "sanction",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P4",
+      "side" : "applicant",
+      "text" : "P4 (applicant) rebuttal: The domestic courts’ finding that no crime of defamation existed shows that the criminal prosecution and the disciplinary proceedings were not pursued on a lawful basis. Under Article 10(2) a state may only interfere when it is prescribed by clear and foreseeable law; the mere fact that the authorities are empowered to prosecute defamation does not mean that every alleged defamatory statement triggers a prosecution, especially when the evidence shows no such offence."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.55,
+    "rationale" : "P4",
+    "duplicateOf" : null,
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P5",
+      "side" : "applicant",
+      "text" : "P5 (applicant) main point: The applicant’s email was a whistle‑blowing act aimed at exposing a possible misuse of public funds. The European Court’s case‑law (e.g., *Béla M. v. Hungary* and *K. v. Romania*) recognises whistle‑blowing as a protected form of expression under Article 10(1) because it serves the public interest in preventing corruption and safeguarding public resources. The content of the email concerned the management of public money for a Christmas dinner, a matter of public interest, and therefore the interference could not be justified."
+    },
+    "category" : "PUBLIC_INTEREST",
+    "strength" : 0.8,
+    "rationale" : "P5",
+    "duplicateOf" : null,
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P6",
+      "side" : "applicant",
+      "text" : "P6 (applicant) reinforcement: The sanctions imposed (day‑fines and a suspended six‑day suspension) are not proportionate to the nature of the alleged wrongdoing. The Court has repeatedly held that when the subject matter is a public‑interest whistle‑blowing claim, even a fine can be disproportionate if it serves merely to punish the expression rather than to address a genuine misconduct. The fines amounting to €720, while small, still constitute a punitive measure that chills future whistle‑blowing, violating the proportionality requirement of Article 10(2)."
+    },
+    "category" : "SEVERITY_OF_SANCTION",
+    "strength" : 0.6,
+    "rationale" : "P6",
+    "duplicateOf" : null,
+    "factor" : "sanction",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D4",
+      "side" : "government",
+      "text" : "The General Inspectorate, the Lousã Public Prosecutor’s Office and the General Command of the National Republican Guard each conducted independent, exhaustive investigations before any sanction was imposed, thereby fulfilling the procedural safeguards required under Article 10(2). The criminal investigation was discontinued on 28 February 2010 after the Polícia Judiciária found no evidence of a criminal offence; the internal inquiry was discontinued on 21 June 2010; and the disciplinary proceeding was concluded on 30 July 2010 with a suspension that was subsequently suspended for twelve months, demonstrating that the authorities exercised due diligence and did not act solely to punish the applicant for his expression."
+    },
+    "category" : "OTHER",
+    "strength" : 0.75,
+    "rationale" : "D4",
+    "duplicateOf" : null,
+    "factor" : "procedural_fairness",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D5",
+      "side" : "government",
+      "text" : "The applicant’s email was a private, internal communication sent to the General Inspectorate of Internal Administration and not a public broadcast. Under Article 10(1) the protection afforded to public‑interest disclosures applies only when the expression is disseminated to the public or to a significant audience. The fact that the email was addressed to a single internal body limits the scope of the expression and therefore the interference was proportionate to the nature of the communication."
+    },
+    "category" : "CONTENT_AND_FORM",
+    "strength" : 0.55,
+    "rationale" : "D5",
+    "duplicateOf" : null,
+    "factor" : "reach_and_impact",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D6",
+      "side" : "government",
+      "text" : "P5 claims that the content constitutes protected whistle‑blowing. However, the domestic courts found no evidence that the alleged misuse of funds actually occurred; the criminal and disciplinary proceedings were discontinued because the evidence was insufficient. Where the alleged wrongdoing is unsubstantiated, the protection of whistle‑blowing does not apply, as the expression does not serve a genuine public‑interest purpose. Consequently, the interference was not unjustified."
+    },
+    "category" : "TRUTH_AND_VERIFICATION",
+    "strength" : 0.6,
+    "rationale" : "D6",
+    "duplicateOf" : null,
+    "factor" : "fact_or_opinion",
+    "secondFactor" : null,
+    "concession" : false
+  } ],
+  "pruned" : { },
+  "violationStrength" : 0.5602400000000001,
+  "noViolationStrength" : 0.9863200000000001,
+  "strengths" : {
+    "V" : 0.5602400000000001,
+    "NV" : 0.9863200000000001,
+    "P1" : 0.7,
+    "P2" : 0.6,
+    "P3" : 0.8,
+    "D1" : 0.36,
+    "D2" : 0.8,
+    "D3" : 0.78625,
+    "P4" : 0.55,
+    "P5" : 0.32000000000000006,
+    "P6" : 0.6,
+    "D4" : 0.75,
+    "D5" : 0.55,
+    "D6" : 0.6
+  },
+  "predicted" : "no_violation",
+  "actual" : null,
+  "semantics" : "DF-QuAD",
+  "alternatives" : {
+    "df-quad" : {
+      "name" : "DF-QuAD",
+      "violationStrength" : 0.5602400000000001,
+      "noViolationStrength" : 0.9863200000000001,
+      "leading" : "no_violation"
+    },
+    "quad" : {
+      "name" : "QuAD",
+      "violationStrength" : 0.5562199999999999,
+      "noViolationStrength" : 0.97588,
+      "leading" : "no_violation"
+    },
+    "euler" : {
+      "name" : "Euler-based",
+      "violationStrength" : 0.7367507476127492,
+      "noViolationStrength" : 0.8790556911939508,
+      "leading" : "no_violation"
+    }
+  },
+  "comparison" : {
+    "actual" : null,
+    "simulated" : {
+      "predicted" : "no_violation",
+      "violationStrength" : 0.5602400000000001,
+      "noViolationStrength" : 0.9863200000000001,
+      "margin" : -0.42608,
+      "arguments" : {
+        "applicant" : 6,
+        "government" : 6
+      },
+      "attacks" : 5,
+      "supports" : 9,
+      "maxDepth" : 2,
+      "multiTarget" : 2,
+      "baseScoreByCategory" : {
+        "applicant" : {
+          "lawfulness_and_aim" : 1.8499999999999999,
+          "public_interest" : 1.6,
+          "severity_of_sanction" : 0.6
+        },
+        "government" : {
+          "content_and_form" : 0.55,
+          "lawfulness_and_aim" : 1.6,
+          "other" : 0.75,
+          "severity_of_sanction" : 0.7,
+          "truth_and_verification" : 0.6
+        }
+      }
+    },
+    "recorded" : {
+      "predicted" : "no_violation",
+      "violationStrength" : 0.9279999999999999,
+      "noViolationStrength" : 0.9818,
+      "margin" : -0.05380000000000007,
+      "arguments" : {
+        "applicant" : 4,
+        "government" : 5
+      },
+      "attacks" : 1,
+      "supports" : 8,
+      "maxDepth" : 2,
+      "multiTarget" : 0,
+      "baseScoreByCategory" : {
+        "applicant" : {
+          "lawfulness_and_aim" : 0.2,
+          "other" : 0.9,
+          "truth_and_verification" : 0.7
+        },
+        "government" : {
+          "other" : 1.5999999999999999,
+          "public_interest" : 0.5,
+          "truth_and_verification" : 0.6
+        }
+      }
+    },
+    "simulatedMatchesActual" : false,
+    "simulatedMatchesRecorded" : true,
+    "leaderChangedInRounds" : [ 2, 3 ],
+    "settledFromRound" : 3
+  },
+  "graph" : {
+    "caseId" : "001-163822",
+    "title" : "Soares v. Portugal",
+    "decisions" : [ {
+      "id" : "V",
+      "text" : "There has been a violation of Article 10 of the Convention.",
+      "outcome" : "violation",
+      "strength" : 0.5602400000000001
+    }, {
+      "id" : "NV",
+      "text" : "There has been no violation of Article 10 of the Convention.",
+      "outcome" : "no_violation",
+      "strength" : 0.9863200000000001
+    } ],
+    "actualOutcome" : null,
+    "predictedOutcome" : "no_violation",
+    "violationStrength" : 0.5602400000000001,
+    "noViolationStrength" : 0.9863200000000001,
+    "arguments" : [ {
+      "id" : "P1",
+      "side" : "applicant",
+      "text" : "The applicant’s email was the subject of a criminal prosecution and a disciplinary proceeding, resulting in fines and a suspended suspension—clear interference with his freedom of expression. The interference was not authorized by any law that made the content of the email unlawful, as the domestic courts found no evidence of a crime of defamation, and the General Inspectorate’s investigation was discontinued. Therefore, the interference was unjustified and constitutes a violation of Article 10.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.7,
+      "baseScore" : 0.7,
+      "finalStrength" : 0.7,
+      "edges" : [ {
+        "from" : "P1",
+        "to" : "V",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "No evidence of defamation, law not applied",
+      "factor" : "interference",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "P2",
+      "side" : "applicant",
+      "text" : "The domestic authorities’ measures pursued the legitimate aim of protecting a public official’s honour and the internal discipline of the National Republican Guard. However, this aim was pursued through disproportionate and prejudicial sanctions that targeted the applicant’s private communication rather than the alleged wrongdoing itself. The measures went beyond what was necessary to safeguard the official’s reputation, violating the proportionality requirement of Article 10(2).",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.6,
+      "baseScore" : 0.6,
+      "finalStrength" : 0.6,
+      "edges" : [ {
+        "from" : "P2",
+        "to" : "V",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "Sanctions exceed what is necessary to protect reputation",
+      "factor" : "legitimate_aim",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "P3",
+      "side" : "applicant",
+      "text" : "The applicant’s statement concerned a matter of public interest—alleged misuse of public funds for a Christmas dinner. Under Article 10(1) the Court recognises that whistle‑blowing and reporting of potential misconduct is a protected form of expression, especially when it pertains to the management of public resources. The applicant’s email therefore fell within the protected scope of expression and could not be lawfully suppressed by the domestic authorities.",
+      "category" : "public_interest",
+      "strength" : 0.8,
+      "baseScore" : 0.8,
+      "finalStrength" : 0.8,
+      "edges" : [ {
+        "from" : "P3",
+        "to" : "V",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "Whistle‑blowing on public funds is protected public‑interest expression",
+      "factor" : "public_interest",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "D1",
+      "side" : "government",
+      "text" : "The interference consisted only of the initiation of a criminal prosecution and a disciplinary proceeding, both of which were carried out under statutes that expressly authorize such actions in cases of alleged defamation and breaches of military discipline. The General Inspectorate of Internal Administration’s investigation, the Lousã Public Prosecutor’s Office, and the General Command of the National Republican Guard are all established by national law to investigate and punish conduct that undermines the honour of a public official and the internal order of the armed forces. Consequently, the measures were prescribed by clear and foreseeable law, satisfying the first requirement of Article 10(2).",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.8,
+      "baseScore" : 0.8,
+      "finalStrength" : 0.36,
+      "edges" : [ {
+        "from" : "D1",
+        "to" : "NV",
+        "relation" : "support"
+      }, {
+        "from" : "D1",
+        "to" : "V",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "Statutes expressly authorize prosecution and disciplinary action",
+      "factor" : "legal_basis",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "D2",
+      "side" : "government",
+      "text" : "The legitimate aim pursued by the authorities was the protection of a public official’s honour and the maintenance of discipline within the National Republican Guard. Both objectives are well‑established public interests under Article 10(2). The alleged statements in the applicant’s email could have damaged the reputation of Commander M.C. and, if left unchallenged, might have eroded confidence in the Guard’s integrity. Therefore, the authorities had a legitimate reason to act, and the interference did not contravene the requirement that the aim be legitimate.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.8,
+      "baseScore" : 0.8,
+      "finalStrength" : 0.8,
+      "edges" : [ {
+        "from" : "D2",
+        "to" : "NV",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "Protection of honour and discipline are legitimate public interests",
+      "factor" : "legitimate_aim",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "D3",
+      "side" : "government",
+      "text" : "The sanctions imposed—eighty day‑fines (totaling €720) and a suspended six‑day suspension—are proportionate to the conduct. The applicant’s communication was a private email to an internal body, not a public broadcast. The court’s judgment, based on the lack of evidence of a crime of defamation, limited the punishment to a fine and a suspended suspension, which are mild and tailored to the offender’s rank and position. No punitive measure exceeded what is necessary to safeguard the official’s reputation, thereby satisfying the proportionality requirement of Article 10(2).",
+      "category" : "severity_of_sanction",
+      "strength" : 0.7,
+      "baseScore" : 0.7,
+      "finalStrength" : 0.78625,
+      "edges" : [ {
+        "from" : "D3",
+        "to" : "NV",
+        "relation" : "support"
+      }, {
+        "from" : "D3",
+        "to" : "V",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "Sanctions are mild and tailored to rank, proportionate to conduct",
+      "factor" : "sanction",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "P4",
+      "side" : "applicant",
+      "text" : "P4 (applicant) rebuttal: The domestic courts’ finding that no crime of defamation existed shows that the criminal prosecution and the disciplinary proceedings were not pursued on a lawful basis. Under Article 10(2) a state may only interfere when it is prescribed by clear and foreseeable law; the mere fact that the authorities are empowered to prosecute defamation does not mean that every alleged defamatory statement triggers a prosecution, especially when the evidence shows no such offence.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.55,
+      "baseScore" : 0.55,
+      "finalStrength" : 0.55,
+      "edges" : [ {
+        "from" : "P4",
+        "to" : "D1",
+        "relation" : "attack"
+      } ],
+      "depth" : 2,
+      "rationale" : "P4",
+      "factor" : "legal_basis",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "P5",
+      "side" : "applicant",
+      "text" : "P5 (applicant) main point: The applicant’s email was a whistle‑blowing act aimed at exposing a possible misuse of public funds. The European Court’s case‑law (e.g., *Béla M. v. Hungary* and *K. v. Romania*) recognises whistle‑blowing as a protected form of expression under Article 10(1) because it serves the public interest in preventing corruption and safeguarding public resources. The content of the email concerned the management of public money for a Christmas dinner, a matter of public interest, and therefore the interference could not be justified.",
+      "category" : "public_interest",
+      "strength" : 0.8,
+      "baseScore" : 0.8,
+      "finalStrength" : 0.32000000000000006,
+      "edges" : [ {
+        "from" : "P5",
+        "to" : "V",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "P5",
+      "factor" : "public_interest",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "P6",
+      "side" : "applicant",
+      "text" : "P6 (applicant) reinforcement: The sanctions imposed (day‑fines and a suspended six‑day suspension) are not proportionate to the nature of the alleged wrongdoing. The Court has repeatedly held that when the subject matter is a public‑interest whistle‑blowing claim, even a fine can be disproportionate if it serves merely to punish the expression rather than to address a genuine misconduct. The fines amounting to €720, while small, still constitute a punitive measure that chills future whistle‑blowing, violating the proportionality requirement of Article 10(2).",
+      "category" : "severity_of_sanction",
+      "strength" : 0.6,
+      "baseScore" : 0.6,
+      "finalStrength" : 0.6,
+      "edges" : [ {
+        "from" : "P6",
+        "to" : "D3",
+        "relation" : "attack"
+      } ],
+      "depth" : 2,
+      "rationale" : "P6",
+      "factor" : "sanction",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "D4",
+      "side" : "government",
+      "text" : "The General Inspectorate, the Lousã Public Prosecutor’s Office and the General Command of the National Republican Guard each conducted independent, exhaustive investigations before any sanction was imposed, thereby fulfilling the procedural safeguards required under Article 10(2). The criminal investigation was discontinued on 28 February 2010 after the Polícia Judiciária found no evidence of a criminal offence; the internal inquiry was discontinued on 21 June 2010; and the disciplinary proceeding was concluded on 30 July 2010 with a suspension that was subsequently suspended for twelve months, demonstrating that the authorities exercised due diligence and did not act solely to punish the applicant for his expression.",
+      "category" : "other",
+      "strength" : 0.75,
+      "baseScore" : 0.75,
+      "finalStrength" : 0.75,
+      "edges" : [ {
+        "from" : "D4",
+        "to" : "D3",
+        "relation" : "support"
+      } ],
+      "depth" : 2,
+      "rationale" : "D4",
+      "factor" : "procedural_fairness",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "D5",
+      "side" : "government",
+      "text" : "The applicant’s email was a private, internal communication sent to the General Inspectorate of Internal Administration and not a public broadcast. Under Article 10(1) the protection afforded to public‑interest disclosures applies only when the expression is disseminated to the public or to a significant audience. The fact that the email was addressed to a single internal body limits the scope of the expression and therefore the interference was proportionate to the nature of the communication.",
+      "category" : "content_and_form",
+      "strength" : 0.55,
+      "baseScore" : 0.55,
+      "finalStrength" : 0.55,
+      "edges" : [ {
+        "from" : "D5",
+        "to" : "D3",
+        "relation" : "support"
+      } ],
+      "depth" : 2,
+      "rationale" : "D5",
+      "factor" : "reach_and_impact",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "D6",
+      "side" : "government",
+      "text" : "P5 claims that the content constitutes protected whistle‑blowing. However, the domestic courts found no evidence that the alleged misuse of funds actually occurred; the criminal and disciplinary proceedings were discontinued because the evidence was insufficient. Where the alleged wrongdoing is unsubstantiated, the protection of whistle‑blowing does not apply, as the expression does not serve a genuine public‑interest purpose. Consequently, the interference was not unjustified.",
+      "category" : "truth_and_verification",
+      "strength" : 0.6,
+      "baseScore" : 0.6,
+      "finalStrength" : 0.6,
+      "edges" : [ {
+        "from" : "D6",
+        "to" : "P5",
+        "relation" : "attack"
+      } ],
+      "depth" : 2,
+      "rationale" : "D6",
+      "factor" : "fact_or_opinion",
+      "secondFactor" : null,
+      "concession" : false
+    } ],
+    "pruned" : [ ]
+  }
+}

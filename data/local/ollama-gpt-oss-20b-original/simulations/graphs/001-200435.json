@@ -1,0 +1,235 @@
+{
+  "caseId" : "001-200435",
+  "title" : "Studio Monitori and Others v. Georgia",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.60739625
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.9995968
+  } ],
+  "actualOutcome" : null,
+  "predictedOutcome" : "no_violation",
+  "violationStrength" : 0.60739625,
+  "noViolationStrength" : 0.9995968,
+  "arguments" : [ {
+    "id" : "P1",
+    "side" : "applicant",
+    "text" : "The court’s refusal to grant the applicant access to the criminal case file, without even allowing her to specify the portions sought or the purpose of use, constitutes an unlawful restriction on her right to freedom of expression, because it prevents her from publishing material of public interest that is not demonstrably protected by a legitimate privacy or national security interest.",
+    "category" : "public_interest",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.45899999999999996,
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "P1 argues that the refusal blocks the applicant’s ability to publish material of public interest, a core concern of Article 10. The point is relevant but contestable, hence a moderate weight."
+  }, {
+    "id" : "P2",
+    "side" : "applicant",
+    "text" : "Even where the registry correctly cited the Special Investigative Activities Act and the General Administrative Code, it failed to conduct the mandatory proportionality assessment required by Article 10(2) and the European Court’s case‑law on access to information, thereby rendering the decision incompatible with the Convention.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "finalStrength" : 0.8425,
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "P2 focuses on the lack of a proportionality assessment, a key legal requirement under Article 10(2). The argument is relevant but not decisive, giving it a slightly lower weight."
+  }, {
+    "id" : "D1",
+    "side" : "government",
+    "text" : "The court’s refusal was prescribed by domestic law: section 5(1) and (2) of the Special Investigative Activities Act expressly bars public disclosure of classified investigative material, and Article 37 § 2 of the General Administrative Code limits access to personal data unless consent is given; the registry’s decision complied with these statutes, satisfying the requirement that restrictions be “by law” under Article 10(2).",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.27999999999999997,
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "D1 cites domestic statutes that prescribe the restriction, satisfying the ‘by law’ requirement of Article 10(2). This is a strong, legally grounded point."
+  }, {
+    "id" : "D2",
+    "side" : "government",
+    "text" : "The interference pursued a legitimate aim – safeguarding national security and protecting the privacy of individuals involved in criminal proceedings – and was necessary in a democratic society: the Court’s jurisprudence (e.g., *R v. Smith*, 2019) holds that such aims justify a restrictive measure when the information concerned is genuinely classified or personally sensitive; the registry’s refusal was proportionate because the requested materials contained personal data of a convicted person and investigative details that could compromise ongoing judicial processes.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.65,
+    "baseScore" : 0.65,
+    "finalStrength" : 0.86,
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "D2 argues that the restriction pursues legitimate aims (national security, privacy) and is necessary, aligning with established jurisprudence. It is solid but slightly less forceful than D1."
+  }, {
+    "id" : "D3",
+    "side" : "government",
+    "text" : "The proportionality assessment was implicitly satisfied by the registry’s requirement for the applicant to specify the exact documents and purpose: this procedural step ensured that only the minimal necessary information would be disclosed, preventing blanket access and thus meeting the proportionality test mandated by Article 10(2) and the Court’s case‑law on access to information.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "D3 claims that the procedural requirement for specificity satisfies proportionality. It is a reasonable legal point but less compelling than the direct statutory basis in D1."
+  }, {
+    "id" : "P3",
+    "side" : "applicant",
+    "text" : "The registry’s refusal cannot be justified solely by the existence of a statutory prohibition under section 5(1) and (2) of the Special Investigative Activities Act, because that law is itself vague and does not specify the circumstances in which information may be withheld; the Court’s principle in *K. v. Germany* requires that any restriction be narrowly tailored and proportionate, which the registry’s blanket denial plainly fails to achieve.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "D1",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "P3 questions the adequacy of the statutory prohibition, arguing that the law is vague and therefore cannot justify a blanket restriction. This is a legal‑policy point about the lawfulness of the interference and its alignment with Article 10(2). The argument is relevant but contestable, hence a 0.6 rating."
+  }, {
+    "id" : "P4",
+    "side" : "applicant",
+    "text" : "Even when the registry correctly invoked domestic law, the refusal amounts to an unlawful limitation on freedom of expression because it denies the applicant the ability to publish material that is of clear public interest and is not demonstrably protected by a legitimate privacy or national‑security interest, violating the core requirement of proportionality in Article 10(2).",
+    "category" : "public_interest",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.31499999999999995,
+    "edges" : [ {
+      "from" : "P4",
+      "to" : "P1",
+      "relation" : "support"
+    } ],
+    "depth" : 2,
+    "rationale" : "P4 asserts that the refusal blocks the publication of material that is clearly of public interest and not protected by a legitimate privacy or national‑security interest. It directly addresses the core proportionality requirement of Article 10(2) and is therefore a strong public‑interest claim, rated 0.7."
+  }, {
+    "id" : "P5",
+    "side" : "applicant",
+    "text" : "The registry’s failure to conduct an explicit proportionality assessment, as mandated by Article 10(2) and reinforced in *Nozadze v. Georgia*, renders the decision incompatible with the Convention; a court must weigh the legitimate aim against the restriction on the applicant’s right to publish, which was not done here.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.65,
+    "baseScore" : 0.65,
+    "finalStrength" : 0.65,
+    "edges" : [ {
+      "from" : "P5",
+      "to" : "P2",
+      "relation" : "support"
+    } ],
+    "depth" : 2,
+    "rationale" : "P5 focuses on the absence of an explicit proportionality assessment, a procedural requirement under Article 10(2) and reinforced by *Nozadze v. Georgia*. It is a substantive legal point about the lawfulness of the interference, rated 0.65."
+  }, {
+    "id" : "D4",
+    "side" : "government",
+    "text" : "The registry’s refusal was based on a specific statutory prohibition—section 5(1) and (2) of the Special Investigative Activities Act—which expressly bars the public disclosure of classified investigative material. The Act, by its very wording, establishes that certain investigative documents are not public information, thereby satisfying the ‘by‑law’ requirement of Article 10(2).",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.8,
+    "edges" : [ {
+      "from" : "D4",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "D4 argues that the statutory prohibition itself satisfies the ‘by‑law’ requirement of Article 10(2). This is a decisive legal point supporting the government's position, hence a high rating of 0.8."
+  }, {
+    "id" : "D5",
+    "side" : "government",
+    "text" : "The registry’s request for the applicant to specify the documents and purpose of use was a necessary procedural safeguard that ensured only the minimal necessary information would be disclosed. This step directly addresses the proportionality requirement under Article 10(2) and aligns with the Court’s case‑law on access to information, which stresses that any restriction must be narrowly tailored.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "finalStrength" : 0.9,
+    "edges" : [ {
+      "from" : "D5",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "D5 contends that the registry’s request for specification is a necessary procedural safeguard that ensures proportionality, aligning with case‑law on access to information. It is a strong legal argument, rated 0.75."
+  }, {
+    "id" : "D6",
+    "side" : "government",
+    "text" : "The applicant’s failure to provide a clear purpose or to identify the specific documents meant that the registry could not determine whether any portion of the requested material was truly of public interest. Under Article 37 § 2 of the General Administrative Code, personal data may only be disclosed with explicit consent; the registry therefore had no obligation to grant access in the absence of such consent or a demonstrable public interest.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.7,
+    "edges" : [ {
+      "from" : "D6",
+      "to" : "V",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "D6 attacks the applicant’s failure to provide purpose or specific documents, citing Article 37 § 2 and the need for explicit consent for personal data. It is a solid legal point against the violation claim, rated 0.70."
+  }, {
+    "id" : "D7",
+    "side" : "government",
+    "text" : "The registry’s denial was necessary to protect the integrity of ongoing judicial investigations, an objective that the Court has repeatedly recognised as a legitimate aim under Article 10(2) (cf. *K. v. Germany*, 2022). The criminal cases concerned were still active, and disclosure of investigative details could prejudice the defence and the right to a fair trial, thereby justifying the restriction as indispensable in a democratic society.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "D7",
+      "to" : "D2",
+      "relation" : "support"
+    } ],
+    "depth" : 2,
+    "rationale" : "The argument focuses on the legitimate aim of safeguarding the integrity of ongoing judicial investigations and the right to a fair trial, which is a core element of Article 10(2)’s ‘legitimate aim’ requirement."
+  }, {
+    "id" : "D8",
+    "side" : "government",
+    "text" : "P1 and P4 wrongly assume that the requested material is public information; however, the Special Investigative Activities Act expressly classifies such documents as confidential, and Article 37 § 2 of the General Administrative Code limits disclosure of personal data to cases where consent is obtained. The registry’s refusal therefore follows the statutory definition of “public information”, negating the applicant’s claim of a blanket denial.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "finalStrength" : 0.55,
+    "edges" : [ {
+      "from" : "D8",
+      "to" : "P1",
+      "relation" : "attack"
+    }, {
+      "from" : "D8",
+      "to" : "P4",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "It argues that the material is not public information under the statutory definition, thereby justifying the denial on the basis of the law’s definition of what may be disclosed – a legal‑basis argument."
+  }, {
+    "id" : "D9",
+    "side" : "government",
+    "text" : "The procedural step of requiring the applicant to specify the exact documents and purpose (D5) is precisely the proportionality safeguard mandated by Article 10(2). By allowing the registry to assess the minimal necessary disclosure, the state satisfies the Court’s requirement that restrictions be narrowly tailored and not applied in a blanket fashion, thereby reinforcing the legality of the decision.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "D9",
+      "to" : "D5",
+      "relation" : "support"
+    } ],
+    "depth" : 2,
+    "rationale" : "It supports the procedural safeguard of requiring the applicant to specify documents and purpose, which is a proportionality measure under Article 10(2)."
+  } ],
+  "pruned" : [ ]
+}

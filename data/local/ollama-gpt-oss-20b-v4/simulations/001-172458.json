@@ -1,0 +1,621 @@
+{
+  "caseId" : "001-172458",
+  "title" : "Milisavljević v. Serbia",
+  "rounds" : 3,
+  "maxArguments" : 3,
+  "events" : [ {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P1",
+    "text" : "The first‑instance and appellate courts imposed a criminal sanction—an official judicial warning—for the applicant’s statements that contained a reference to Ms Kandić being called a witch and a prostitute.  The warning constitutes a clear interference with the applicant’s freedom of expression, as it is a state‑initiated punitive measure imposed on her for the content of her published article.  The interference is therefore a direct violation of Article 10(1).",
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "V",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P2",
+    "text" : "The criminal sanction was applied without any alternative less‑restrictive measures.  The domestic courts failed to consider that the applicant had merely reproduced a factual claim that had been previously published, and that the relevant authorities could have imposed a civil claim or a formal reprimand instead.  The absence of a proportionate response shows that the interference was not prescribed by a clear and foreseeable law that protects legitimate aims, thereby contravening Article 10(2).",
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "V",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P3",
+    "text" : "The applicant’s article dealt with the public interest of a prominent public figure engaged in human‑rights work and the broader debate on Serbia’s cooperation with the ICTY.  The content was not a protected political opinion but a factual claim about Ms Kandić’s reputation.  Even if the claim was false, the domestic courts failed to demonstrate that the statement was made with malicious intent or that it was part of a broader campaign to incite hatred or violence, which are the only circumstances in which Article 10(1) can be lawfully restricted.  Hence the interference lacks a legitimate aim, violating Article 10(2).",
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "V",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "P1",
+    "category" : "severity_of_sanction",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "rationale" : "warning is a state‑initiated punitive measure",
+    "strengths" : {
+      "V" : 0.8,
+      "NV" : 0.5,
+      "P1" : 0.6
+    },
+    "violationStrength" : 0.8,
+    "noViolationStrength" : 0.5,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "P2",
+    "category" : "severity_of_sanction",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "rationale" : "no less‑restrictive alternative considered",
+    "strengths" : {
+      "V" : 0.9099999999999999,
+      "NV" : 0.5,
+      "P1" : 0.6,
+      "P2" : 0.55
+    },
+    "violationStrength" : 0.9099999999999999,
+    "noViolationStrength" : 0.5,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "P3",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "rationale" : "claim lacks legitimate aim and no malicious intent shown",
+    "strengths" : {
+      "V" : 0.955,
+      "NV" : 0.5,
+      "P1" : 0.6,
+      "P2" : 0.55,
+      "P3" : 0.5
+    },
+    "violationStrength" : 0.955,
+    "noViolationStrength" : 0.5,
+    "leading" : "violation"
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D1",
+    "text" : "The criminal sanction imposed by the domestic courts was prescribed by a clear and foreseeable law – Serbia’s General Criminal Code, which criminalises insults to a person’s honour and reputation (Art. 41, 59).  The law is well established, publicly accessible and expressly protects the legitimate aim of safeguarding the dignity of individuals, thereby satisfying Article 10(2).",
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "NV",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D2",
+    "text" : "The courts applied the sanction in a proportionate manner: a judicial warning is a minimal, non‑punitive measure, and no more restrictive alternative (e.g. civil damages) was necessary because the statement was a factual claim that had already been published elsewhere and was not part of a broader campaign to incite hatred or violence.  Thus the interference is proportionate to the legitimate aim of protecting Ms Kandić’s reputation.",
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "NV",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D3",
+    "text" : "The domestic courts explicitly considered the context of the statement – the article appeared in a mainstream newspaper, addressed a public debate on Serbia’s cooperation with the ICTY, and the remarks were not presented as an attack on the nation but as a criticism of a public figure’s reputation.  The courts therefore did not find that the content amounted to a protected political opinion or a protected public interest speech, and the restriction does not amount to a violation of Article 10(1).",
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "NV",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "D1",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "rationale" : "The law is clear, publicly accessible and protects a legitimate aim (dignity).",
+    "strengths" : {
+      "V" : 0.955,
+      "NV" : 0.925,
+      "P1" : 0.6,
+      "P2" : 0.55,
+      "P3" : 0.5,
+      "D1" : 0.85
+    },
+    "violationStrength" : 0.955,
+    "noViolationStrength" : 0.925,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "D2",
+    "category" : "severity_of_sanction",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "rationale" : "The sanction is a minimal, non‑punitive warning, proportionate to the aim of protecting reputation.",
+    "strengths" : {
+      "V" : 0.955,
+      "NV" : 0.9812500000000001,
+      "P1" : 0.6,
+      "P2" : 0.55,
+      "P3" : 0.5,
+      "D1" : 0.85,
+      "D2" : 0.75
+    },
+    "violationStrength" : 0.955,
+    "noViolationStrength" : 0.9812500000000001,
+    "leading" : "no_violation"
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "D3",
+    "category" : "status_of_person",
+    "strength" : 0.65,
+    "baseScore" : 0.65,
+    "rationale" : "The content was not a protected political opinion or public‑interest speech, so restriction is justified.",
+    "strengths" : {
+      "V" : 0.955,
+      "NV" : 0.9934375000000001,
+      "P1" : 0.6,
+      "P2" : 0.55,
+      "P3" : 0.5,
+      "D1" : 0.85,
+      "D2" : 0.75,
+      "D3" : 0.65
+    },
+    "violationStrength" : 0.955,
+    "noViolationStrength" : 0.9934375000000001,
+    "leading" : "no_violation"
+  }, {
+    "type" : "verdict",
+    "violationStrength" : 0.955,
+    "noViolationStrength" : 0.9934375000000001,
+    "strengths" : {
+      "V" : 0.955,
+      "NV" : 0.9934375000000001,
+      "P1" : 0.6,
+      "P2" : 0.55,
+      "P3" : 0.5,
+      "D1" : 0.85,
+      "D2" : 0.75,
+      "D3" : 0.65
+    },
+    "predicted" : "no_violation",
+    "actual" : null,
+    "semantics" : "DF-QuAD",
+    "alternatives" : {
+      "df-quad" : {
+        "name" : "DF-QuAD",
+        "violationStrength" : 0.955,
+        "noViolationStrength" : 0.9934375000000001,
+        "leading" : "no_violation"
+      },
+      "quad" : {
+        "name" : "QuAD",
+        "violationStrength" : 0.9550000000000001,
+        "noViolationStrength" : 0.9934375,
+        "leading" : "no_violation"
+      },
+      "euler" : {
+        "name" : "Euler-based",
+        "violationStrength" : 0.7918684336616268,
+        "noViolationStrength" : 0.8694259668426114,
+        "leading" : "no_violation"
+      }
+    }
+  } ],
+  "transcript" : [ {
+    "round" : 1,
+    "argumentId" : "P1",
+    "side" : "applicant",
+    "text" : "The first‑instance and appellate courts imposed a criminal sanction—an official judicial warning—for the applicant’s statements that contained a reference to Ms Kandić being called a witch and a prostitute.  The warning constitutes a clear interference with the applicant’s freedom of expression, as it is a state‑initiated punitive measure imposed on her for the content of her published article.  The interference is therefore a direct violation of Article 10(1).",
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "P2",
+    "side" : "applicant",
+    "text" : "The criminal sanction was applied without any alternative less‑restrictive measures.  The domestic courts failed to consider that the applicant had merely reproduced a factual claim that had been previously published, and that the relevant authorities could have imposed a civil claim or a formal reprimand instead.  The absence of a proportionate response shows that the interference was not prescribed by a clear and foreseeable law that protects legitimate aims, thereby contravening Article 10(2).",
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "P3",
+    "side" : "applicant",
+    "text" : "The applicant’s article dealt with the public interest of a prominent public figure engaged in human‑rights work and the broader debate on Serbia’s cooperation with the ICTY.  The content was not a protected political opinion but a factual claim about Ms Kandić’s reputation.  Even if the claim was false, the domestic courts failed to demonstrate that the statement was made with malicious intent or that it was part of a broader campaign to incite hatred or violence, which are the only circumstances in which Article 10(1) can be lawfully restricted.  Hence the interference lacks a legitimate aim, violating Article 10(2).",
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "D1",
+    "side" : "government",
+    "text" : "The criminal sanction imposed by the domestic courts was prescribed by a clear and foreseeable law – Serbia’s General Criminal Code, which criminalises insults to a person’s honour and reputation (Art. 41, 59).  The law is well established, publicly accessible and expressly protects the legitimate aim of safeguarding the dignity of individuals, thereby satisfying Article 10(2).",
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "D2",
+    "side" : "government",
+    "text" : "The courts applied the sanction in a proportionate manner: a judicial warning is a minimal, non‑punitive measure, and no more restrictive alternative (e.g. civil damages) was necessary because the statement was a factual claim that had already been published elsewhere and was not part of a broader campaign to incite hatred or violence.  Thus the interference is proportionate to the legitimate aim of protecting Ms Kandić’s reputation.",
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "D3",
+    "side" : "government",
+    "text" : "The domestic courts explicitly considered the context of the statement – the article appeared in a mainstream newspaper, addressed a public debate on Serbia’s cooperation with the ICTY, and the remarks were not presented as an attack on the nation but as a criticism of a public figure’s reputation.  The courts therefore did not find that the content amounted to a protected political opinion or a protected public interest speech, and the restriction does not amount to a violation of Article 10(1).",
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  } ],
+  "timeline" : [ {
+    "round" : 1,
+    "arguments" : 3,
+    "violationStrength" : 0.955,
+    "noViolationStrength" : 0.5,
+    "leading" : "violation"
+  }, {
+    "round" : 2,
+    "arguments" : 6,
+    "violationStrength" : 0.955,
+    "noViolationStrength" : 0.9934375000000001,
+    "leading" : "no_violation"
+  }, {
+    "round" : 3,
+    "arguments" : 6,
+    "violationStrength" : 0.955,
+    "noViolationStrength" : 0.9934375000000001,
+    "leading" : "no_violation"
+  } ],
+  "assessment" : [ {
+    "argument" : {
+      "id" : "P1",
+      "side" : "applicant",
+      "text" : "The first‑instance and appellate courts imposed a criminal sanction—an official judicial warning—for the applicant’s statements that contained a reference to Ms Kandić being called a witch and a prostitute.  The warning constitutes a clear interference with the applicant’s freedom of expression, as it is a state‑initiated punitive measure imposed on her for the content of her published article.  The interference is therefore a direct violation of Article 10(1)."
+    },
+    "category" : "SEVERITY_OF_SANCTION",
+    "strength" : 0.6,
+    "rationale" : "warning is a state‑initiated punitive measure",
+    "duplicateOf" : null,
+    "factor" : "sanction",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P2",
+      "side" : "applicant",
+      "text" : "The criminal sanction was applied without any alternative less‑restrictive measures.  The domestic courts failed to consider that the applicant had merely reproduced a factual claim that had been previously published, and that the relevant authorities could have imposed a civil claim or a formal reprimand instead.  The absence of a proportionate response shows that the interference was not prescribed by a clear and foreseeable law that protects legitimate aims, thereby contravening Article 10(2)."
+    },
+    "category" : "SEVERITY_OF_SANCTION",
+    "strength" : 0.55,
+    "rationale" : "no less‑restrictive alternative considered",
+    "duplicateOf" : null,
+    "factor" : "alternatives",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P3",
+      "side" : "applicant",
+      "text" : "The applicant’s article dealt with the public interest of a prominent public figure engaged in human‑rights work and the broader debate on Serbia’s cooperation with the ICTY.  The content was not a protected political opinion but a factual claim about Ms Kandić’s reputation.  Even if the claim was false, the domestic courts failed to demonstrate that the statement was made with malicious intent or that it was part of a broader campaign to incite hatred or violence, which are the only circumstances in which Article 10(1) can be lawfully restricted.  Hence the interference lacks a legitimate aim, violating Article 10(2)."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.5,
+    "rationale" : "claim lacks legitimate aim and no malicious intent shown",
+    "duplicateOf" : null,
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D1",
+      "side" : "government",
+      "text" : "The criminal sanction imposed by the domestic courts was prescribed by a clear and foreseeable law – Serbia’s General Criminal Code, which criminalises insults to a person’s honour and reputation (Art. 41, 59).  The law is well established, publicly accessible and expressly protects the legitimate aim of safeguarding the dignity of individuals, thereby satisfying Article 10(2)."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.85,
+    "rationale" : "The law is clear, publicly accessible and protects a legitimate aim (dignity).",
+    "duplicateOf" : null,
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D2",
+      "side" : "government",
+      "text" : "The courts applied the sanction in a proportionate manner: a judicial warning is a minimal, non‑punitive measure, and no more restrictive alternative (e.g. civil damages) was necessary because the statement was a factual claim that had already been published elsewhere and was not part of a broader campaign to incite hatred or violence.  Thus the interference is proportionate to the legitimate aim of protecting Ms Kandić’s reputation."
+    },
+    "category" : "SEVERITY_OF_SANCTION",
+    "strength" : 0.75,
+    "rationale" : "The sanction is a minimal, non‑punitive warning, proportionate to the aim of protecting reputation.",
+    "duplicateOf" : null,
+    "factor" : "sanction",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D3",
+      "side" : "government",
+      "text" : "The domestic courts explicitly considered the context of the statement – the article appeared in a mainstream newspaper, addressed a public debate on Serbia’s cooperation with the ICTY, and the remarks were not presented as an attack on the nation but as a criticism of a public figure’s reputation.  The courts therefore did not find that the content amounted to a protected political opinion or a protected public interest speech, and the restriction does not amount to a violation of Article 10(1)."
+    },
+    "category" : "STATUS_OF_PERSON",
+    "strength" : 0.65,
+    "rationale" : "The content was not a protected political opinion or public‑interest speech, so restriction is justified.",
+    "duplicateOf" : null,
+    "factor" : "target_status",
+    "secondFactor" : null,
+    "concession" : false
+  } ],
+  "pruned" : { },
+  "violationStrength" : 0.955,
+  "noViolationStrength" : 0.9934375000000001,
+  "strengths" : {
+    "V" : 0.955,
+    "NV" : 0.9934375000000001,
+    "P1" : 0.6,
+    "P2" : 0.55,
+    "P3" : 0.5,
+    "D1" : 0.85,
+    "D2" : 0.75,
+    "D3" : 0.65
+  },
+  "predicted" : "no_violation",
+  "actual" : null,
+  "semantics" : "DF-QuAD",
+  "alternatives" : {
+    "df-quad" : {
+      "name" : "DF-QuAD",
+      "violationStrength" : 0.955,
+      "noViolationStrength" : 0.9934375000000001,
+      "leading" : "no_violation"
+    },
+    "quad" : {
+      "name" : "QuAD",
+      "violationStrength" : 0.9550000000000001,
+      "noViolationStrength" : 0.9934375,
+      "leading" : "no_violation"
+    },
+    "euler" : {
+      "name" : "Euler-based",
+      "violationStrength" : 0.7918684336616268,
+      "noViolationStrength" : 0.8694259668426114,
+      "leading" : "no_violation"
+    }
+  },
+  "comparison" : {
+    "actual" : null,
+    "simulated" : {
+      "predicted" : "no_violation",
+      "violationStrength" : 0.955,
+      "noViolationStrength" : 0.9934375000000001,
+      "margin" : -0.038437500000000124,
+      "arguments" : {
+        "applicant" : 3,
+        "government" : 3
+      },
+      "attacks" : 0,
+      "supports" : 6,
+      "maxDepth" : 1,
+      "multiTarget" : 0,
+      "baseScoreByCategory" : {
+        "applicant" : {
+          "lawfulness_and_aim" : 0.5,
+          "severity_of_sanction" : 1.15
+        },
+        "government" : {
+          "lawfulness_and_aim" : 0.85,
+          "severity_of_sanction" : 0.75,
+          "status_of_person" : 0.65
+        }
+      }
+    },
+    "recorded" : {
+      "predicted" : "no_violation",
+      "violationStrength" : 0.9941173749999999,
+      "noViolationStrength" : 0.9955,
+      "margin" : -0.0013826250000001927,
+      "arguments" : {
+        "applicant" : 5,
+        "government" : 5
+      },
+      "attacks" : 1,
+      "supports" : 9,
+      "maxDepth" : 2,
+      "multiTarget" : 0,
+      "baseScoreByCategory" : {
+        "applicant" : {
+          "lawfulness_and_aim" : 0.65,
+          "other" : 0.7,
+          "prior_conduct" : 0.4,
+          "truth_and_verification" : 1.2000000000000002
+        },
+        "government" : {
+          "content_and_form" : 1.9999999999999998,
+          "lawfulness_and_aim" : 0.85
+        }
+      }
+    },
+    "simulatedMatchesActual" : false,
+    "simulatedMatchesRecorded" : true,
+    "leaderChangedInRounds" : [ 2 ],
+    "settledFromRound" : 2
+  },
+  "graph" : {
+    "caseId" : "001-172458",
+    "title" : "Milisavljević v. Serbia",
+    "decisions" : [ {
+      "id" : "V",
+      "text" : "There has been a violation of Article 10 of the Convention.",
+      "outcome" : "violation",
+      "strength" : 0.955
+    }, {
+      "id" : "NV",
+      "text" : "There has been no violation of Article 10 of the Convention.",
+      "outcome" : "no_violation",
+      "strength" : 0.9934375000000001
+    } ],
+    "actualOutcome" : null,
+    "predictedOutcome" : "no_violation",
+    "violationStrength" : 0.955,
+    "noViolationStrength" : 0.9934375000000001,
+    "arguments" : [ {
+      "id" : "P1",
+      "side" : "applicant",
+      "text" : "The first‑instance and appellate courts imposed a criminal sanction—an official judicial warning—for the applicant’s statements that contained a reference to Ms Kandić being called a witch and a prostitute.  The warning constitutes a clear interference with the applicant’s freedom of expression, as it is a state‑initiated punitive measure imposed on her for the content of her published article.  The interference is therefore a direct violation of Article 10(1).",
+      "category" : "severity_of_sanction",
+      "strength" : 0.6,
+      "baseScore" : 0.6,
+      "finalStrength" : 0.6,
+      "edges" : [ {
+        "from" : "P1",
+        "to" : "V",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "warning is a state‑initiated punitive measure",
+      "factor" : "sanction",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "P2",
+      "side" : "applicant",
+      "text" : "The criminal sanction was applied without any alternative less‑restrictive measures.  The domestic courts failed to consider that the applicant had merely reproduced a factual claim that had been previously published, and that the relevant authorities could have imposed a civil claim or a formal reprimand instead.  The absence of a proportionate response shows that the interference was not prescribed by a clear and foreseeable law that protects legitimate aims, thereby contravening Article 10(2).",
+      "category" : "severity_of_sanction",
+      "strength" : 0.55,
+      "baseScore" : 0.55,
+      "finalStrength" : 0.55,
+      "edges" : [ {
+        "from" : "P2",
+        "to" : "V",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "no less‑restrictive alternative considered",
+      "factor" : "alternatives",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "P3",
+      "side" : "applicant",
+      "text" : "The applicant’s article dealt with the public interest of a prominent public figure engaged in human‑rights work and the broader debate on Serbia’s cooperation with the ICTY.  The content was not a protected political opinion but a factual claim about Ms Kandić’s reputation.  Even if the claim was false, the domestic courts failed to demonstrate that the statement was made with malicious intent or that it was part of a broader campaign to incite hatred or violence, which are the only circumstances in which Article 10(1) can be lawfully restricted.  Hence the interference lacks a legitimate aim, violating Article 10(2).",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.5,
+      "baseScore" : 0.5,
+      "finalStrength" : 0.5,
+      "edges" : [ {
+        "from" : "P3",
+        "to" : "V",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "claim lacks legitimate aim and no malicious intent shown",
+      "factor" : "legitimate_aim",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "D1",
+      "side" : "government",
+      "text" : "The criminal sanction imposed by the domestic courts was prescribed by a clear and foreseeable law – Serbia’s General Criminal Code, which criminalises insults to a person’s honour and reputation (Art. 41, 59).  The law is well established, publicly accessible and expressly protects the legitimate aim of safeguarding the dignity of individuals, thereby satisfying Article 10(2).",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.85,
+      "baseScore" : 0.85,
+      "finalStrength" : 0.85,
+      "edges" : [ {
+        "from" : "D1",
+        "to" : "NV",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "The law is clear, publicly accessible and protects a legitimate aim (dignity).",
+      "factor" : "legal_basis",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "D2",
+      "side" : "government",
+      "text" : "The courts applied the sanction in a proportionate manner: a judicial warning is a minimal, non‑punitive measure, and no more restrictive alternative (e.g. civil damages) was necessary because the statement was a factual claim that had already been published elsewhere and was not part of a broader campaign to incite hatred or violence.  Thus the interference is proportionate to the legitimate aim of protecting Ms Kandić’s reputation.",
+      "category" : "severity_of_sanction",
+      "strength" : 0.75,
+      "baseScore" : 0.75,
+      "finalStrength" : 0.75,
+      "edges" : [ {
+        "from" : "D2",
+        "to" : "NV",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "The sanction is a minimal, non‑punitive warning, proportionate to the aim of protecting reputation.",
+      "factor" : "sanction",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "D3",
+      "side" : "government",
+      "text" : "The domestic courts explicitly considered the context of the statement – the article appeared in a mainstream newspaper, addressed a public debate on Serbia’s cooperation with the ICTY, and the remarks were not presented as an attack on the nation but as a criticism of a public figure’s reputation.  The courts therefore did not find that the content amounted to a protected political opinion or a protected public interest speech, and the restriction does not amount to a violation of Article 10(1).",
+      "category" : "status_of_person",
+      "strength" : 0.65,
+      "baseScore" : 0.65,
+      "finalStrength" : 0.65,
+      "edges" : [ {
+        "from" : "D3",
+        "to" : "NV",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "The content was not a protected political opinion or public‑interest speech, so restriction is justified.",
+      "factor" : "target_status",
+      "secondFactor" : null,
+      "concession" : false
+    } ],
+    "pruned" : [ ]
+  }
+}

@@ -1,0 +1,1740 @@
+{
+  "caseId" : "001-111421",
+  "title" : "Tatár and Fáber v. Hungary",
+  "rounds" : 3,
+  "maxArguments" : 3,
+  "events" : [ {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P1",
+    "text" : "The applicants' act of hanging dirty clothing on a fence near Parliament was a political expression on a matter of public concern — the political crisis following the events of late 2006 — and was made in the context of political debate. Article 10 affords the highest level of protection to political speech, and the authorities should not have treated this symbolic protest as an ordinary regulatory breach requiring criminal-type punishment.",
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "V",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P2",
+    "text" : "The sanction, though modest in amount, carries a chilling effect: penalising a spontaneous, brief political performance — lasting only 13 minutes, with no violence, no other participants, and voluntary departure — deters citizens from engaging in political expression, particularly symbolic acts of protest in politically sensitive contexts.",
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "V",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P3",
+    "text" : "The domestic authorities' characterization of the applicants' act as an \"assembly\" requiring prior notification was an over-broad application of the Assembly Act. The applicants' action was a spontaneous political gesture, not a planned gathering of persons; treating it as an \"organised event\" stretches the concept of assembly beyond its legitimate scope and undermines the freedom to express political views through unconventional means.",
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "V",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D1",
+    "text" : "The interference was prescribed by law: Hungarian law required any event constituting an \"assembly\" to be declared to the authorities three days in advance. The applicants' action took place in a public space, was deliberately provocative, and the applicants themselves acknowledged in a contemporaneous newspaper interview that the performance \"had not been notified to the police.\" The domestic courts applied a clear legal provision to established facts; the applicants cannot now claim the law was unforeseeable when they admitted at the time that they had knowingly bypassed the notification requirement.",
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "V",
+      "relation" : "attack"
+    }, {
+      "from" : "D1",
+      "to" : "P3",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D2",
+    "text" : "The sanction imposed — a fine of approximately 250 euros per applicant — is of such a modest character that it cannot reasonably be said to produce a significant chilling effect on political expression. The applicants themselves described the act as intentionally provocative and clandestine, indicating that they acted with full awareness that the law might be engaged; a minor regulatory fine for failing to follow a procedural requirement does not deter citizens from political expression in any meaningful way.",
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "P2",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D3",
+    "text" : "The domestic courts conducted a careful, multi-stage review: the police issued a decision, the applicants complained without offering any particular arguments, the Pest Central District Court upheld the decision based on evidence (the police report, street camera footage, and media coverage), and a further hearing was held at which testimony was taken and the applicants' counsel advanced a legal argument. The quality of the domestic proceedings and the applicants' own tactical choices — including offering no specific arguments on first appeal and making contradictory statements at the hearing — demonstrate that the domestic authorities acted within their margin of appreciation in applying the Assembly Act to these facts.",
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "V",
+      "relation" : "attack"
+    }, {
+      "from" : "D3",
+      "to" : "P3",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "P1",
+    "category" : "public_interest",
+    "strength" : 0.72,
+    "baseScore" : 0.72,
+    "rationale" : "Political speech near Parliament during national crisis; high protection but sanction was procedural, not content-based.",
+    "strengths" : {
+      "V" : 0.86,
+      "NV" : 0.5,
+      "P1" : 0.72
+    },
+    "violationStrength" : 0.86,
+    "noViolationStrength" : 0.5,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "P2",
+    "category" : "severity_of_sanction",
+    "strength" : 0.42,
+    "baseScore" : 0.42,
+    "rationale" : "Chilling effect claim is contestable given the modest fine amount; symbolic deterrence argument is somewhat speculative.",
+    "strengths" : {
+      "V" : 0.9188,
+      "NV" : 0.5,
+      "P1" : 0.72,
+      "P2" : 0.42
+    },
+    "violationStrength" : 0.9188,
+    "noViolationStrength" : 0.5,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "P3",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "rationale" : "Core argument that a solo act is not an 'assembly'; but applicants announced event publicly and courts found it organised.",
+    "strengths" : {
+      "V" : 0.96346,
+      "NV" : 0.5,
+      "P1" : 0.72,
+      "P2" : 0.42,
+      "P3" : 0.55
+    },
+    "violationStrength" : 0.96346,
+    "noViolationStrength" : 0.5,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "D1",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.68,
+    "baseScore" : 0.68,
+    "rationale" : "Applicants admitted knowingly bypassing notification; law was clear and applied as written, undermining foreseeability claim.",
+    "strengths" : {
+      "V" : 0.5930911999999999,
+      "NV" : 0.5,
+      "P1" : 0.72,
+      "P2" : 0.42,
+      "P3" : 0.176,
+      "D1" : 0.68
+    },
+    "violationStrength" : 0.5930911999999999,
+    "noViolationStrength" : 0.5,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "D2",
+    "category" : "severity_of_sanction",
+    "strength" : 0.58,
+    "baseScore" : 0.58,
+    "rationale" : "250-euro fine is modest; chilling effect claim is weak when sanction is trivial and applicants acted deliberately.",
+    "strengths" : {
+      "V" : 0.5649895039999999,
+      "NV" : 0.5,
+      "P1" : 0.72,
+      "P2" : 0.1764,
+      "P3" : 0.176,
+      "D1" : 0.68,
+      "D2" : 0.58
+    },
+    "violationStrength" : 0.5649895039999999,
+    "noViolationStrength" : 0.5,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "D3",
+    "category" : "other",
+    "strength" : 0.48,
+    "baseScore" : 0.48,
+    "rationale" : "Multi-stage judicial review occurred, but applicants' tactical failures do not cure substantive proportionality concerns.",
+    "strengths" : {
+      "V" : 0.47844862207999994,
+      "NV" : 0.5,
+      "P1" : 0.72,
+      "P2" : 0.1764,
+      "P3" : 0.09151999999999993,
+      "D1" : 0.68,
+      "D2" : 0.58,
+      "D3" : 0.48
+    },
+    "violationStrength" : 0.47844862207999994,
+    "noViolationStrength" : 0.5,
+    "leading" : "no_violation"
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P4",
+    "text" : "Even accepting that the interference was prescribed by law in a formal sense, the quality of the domestic courts' reasoning fails to meet Article 10 standards: the Pest Central District Court upheld the sanction in a summary procedure, merely asserting that the fine was \"proportionate\" and \"necessary to prevent further breaches\" without engaging with the applicants' fundamental right to political expression, and the applicants' initial complaint on first appeal offered no specific arguments precisely because the authorities had not required them to justify the interference by reference to a pressing social need or to demonstrate that the sanction was proportionate to the political context in which it was imposed.",
+    "edges" : [ {
+      "from" : "P4",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "P4",
+      "to" : "NV",
+      "relation" : "attack"
+    }, {
+      "from" : "P4",
+      "to" : "D3",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P5",
+    "text" : "The Government's reliance on the applicants' own acknowledgement that the performance was intentionally provocative and clandestine actually strengthens the applicant's case rather than undermining it: the deliberate, symbolic nature of the act — choosing to \"hang the nation's dirty laundry\" on a fence near Parliament — demonstrates that the applicants engaged in a carefully considered form of political commentary on a matter of acute public concern, and the fact that they acted clandestinely precisely because they foresaw that the authorities would suppress it shows that the regulatory framework itself was being used to stifle legitimate political expression rather than to serve any genuine administrative purpose.",
+    "edges" : [ {
+      "from" : "P5",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "P5",
+      "to" : "D1",
+      "relation" : "attack"
+    }, {
+      "from" : "P5",
+      "to" : "D2",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D4",
+    "text" : "The applicants' own contemporaneous statements — that the performance was deliberately provocative, clandestine, and intentionally not notified — reveal a calculated choice to violate the notification requirement precisely to maximize media attention. This is not a case of good-faith misunderstanding of regulatory obligations; the applicants strategically chose illegality as a form of political theatre, and they cannot now claim that the consequences of that choice constitute a violation of their rights.",
+    "edges" : [ {
+      "from" : "D4",
+      "to" : "V",
+      "relation" : "attack"
+    }, {
+      "from" : "D4",
+      "to" : "P5",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D5",
+    "text" : "The applicants' characterization of their act as \"spontaneous\" is contradicted by the facts: the act was prepared clandestinely, journalists were invited in advance, and the timing was chosen in response to the political crisis. A carefully planned and staged media event does not merit a lower level of regulatory scrutiny than an ordinary public gathering simply because it is labeled \"symbolic\" or \"political\"; the Assembly Act's notification requirement applies to organized expressive acts in public spaces regardless of their political content.",
+    "edges" : [ {
+      "from" : "D5",
+      "to" : "V",
+      "relation" : "attack"
+    }, {
+      "from" : "D5",
+      "to" : "P1",
+      "relation" : "attack"
+    }, {
+      "from" : "D5",
+      "to" : "P3",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 2,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D6",
+    "text" : "The applicants benefited from a full procedural framework: after the initial police decision they complained to the district court, which reviewed the evidence, and then a further hearing was held where testimony was taken under oath. The applicants' failure to articulate a coherent legal challenge — offering no specific arguments initially and making contradictory statements about advance notification — reflects their own litigation strategy rather than any deficiency in the procedural safeguards available to them.",
+    "edges" : [ {
+      "from" : "D6",
+      "to" : "V",
+      "relation" : "attack"
+    }, {
+      "from" : "D6",
+      "to" : "P4",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "P4",
+    "category" : "other",
+    "strength" : 0.72,
+    "baseScore" : 0.72,
+    "rationale" : "Domestic courts gave conclusory proportionality reasoning without engaging political-expression context; ECtLR requires rigorous balancing.",
+    "strengths" : {
+      "V" : 0.611129375977472,
+      "NV" : 0.14,
+      "P1" : 0.72,
+      "P2" : 0.1764,
+      "P3" : 0.15234560000000003,
+      "D1" : 0.68,
+      "D2" : 0.58,
+      "D3" : 0.13440000000000002,
+      "P4" : 0.72
+    },
+    "violationStrength" : 0.611129375977472,
+    "noViolationStrength" : 0.14,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "P5",
+    "category" : "public_interest",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "rationale" : "Reframes Government's facts to show deliberate political speech; persuasive but somewhat self-serving inversion of the record.",
+    "strengths" : {
+      "V" : 0.7922175792635695,
+      "NV" : 0.14,
+      "P1" : 0.72,
+      "P2" : 0.31038,
+      "P3" : 0.33039952000000006,
+      "D1" : 0.306,
+      "D2" : 0.26099999999999995,
+      "D3" : 0.13440000000000002,
+      "P4" : 0.72,
+      "P5" : 0.55
+    },
+    "violationStrength" : 0.7922175792635695,
+    "noViolationStrength" : 0.14,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "D4",
+    "category" : "prior_conduct",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "rationale" : "Applicants' own admission of strategic illegality weakens their claim but does not eliminate Article 10 protection.",
+    "strengths" : {
+      "V" : 0.6269091530769197,
+      "NV" : 0.14,
+      "P1" : 0.72,
+      "P2" : 0.256788,
+      "P3" : 0.259177952,
+      "D1" : 0.4556,
+      "D2" : 0.38859999999999995,
+      "D3" : 0.13440000000000002,
+      "P4" : 0.72,
+      "P5" : 0.33,
+      "D4" : 0.4
+    },
+    "violationStrength" : 0.6269091530769197,
+    "noViolationStrength" : 0.14,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "D5",
+    "category" : "prior_conduct",
+    "strength" : 0.38,
+    "baseScore" : 0.38,
+    "rationale" : "Factual rebuttal of 'spontaneous' label is accurate but political content still warrants high protection under Article 10.",
+    "strengths" : {
+      "V" : 0.5552575622218754,
+      "NV" : 0.14,
+      "P1" : 0.44639999999999996,
+      "P2" : 0.256788,
+      "P3" : 0.16069033023999996,
+      "D1" : 0.4556,
+      "D2" : 0.38859999999999995,
+      "D3" : 0.13440000000000002,
+      "P4" : 0.72,
+      "P5" : 0.33,
+      "D4" : 0.4,
+      "D5" : 0.38
+    },
+    "violationStrength" : 0.5552575622218754,
+    "noViolationStrength" : 0.14,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 2,
+    "argumentId" : "D6",
+    "category" : "other",
+    "strength" : 0.35,
+    "baseScore" : 0.35,
+    "rationale" : "Procedural safeguards existed but applicants' tactical failures do not cure substantive deficiency in proportionality review.",
+    "strengths" : {
+      "V" : 0.4858198715988675,
+      "NV" : 0.266,
+      "P1" : 0.44639999999999996,
+      "P2" : 0.256788,
+      "P3" : 0.13823526745599996,
+      "D1" : 0.4556,
+      "D2" : 0.38859999999999995,
+      "D3" : 0.25536000000000003,
+      "P4" : 0.46799999999999997,
+      "P5" : 0.33,
+      "D4" : 0.4,
+      "D5" : 0.38,
+      "D6" : 0.35
+    },
+    "violationStrength" : 0.4858198715988675,
+    "noViolationStrength" : 0.266,
+    "leading" : "violation"
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P6",
+    "text" : "The Government's argument (D4) that the applicants \"strategically chose illegality\" fundamentally mischaracterizes the nature of political protest in democratic societies: history demonstrates that many of the most impactful forms of political expression — from suffragette chains to civil rights sit-ins — were deliberately designed to transgress legal boundaries precisely because the existing regulatory framework itself was unjust; penalizing such calculated non-compliance punishes not merely a procedural violation but the very essence of dissent that Article 10 exists to protect.",
+    "edges" : [ {
+      "from" : "P6",
+      "to" : "NV",
+      "relation" : "attack"
+    }, {
+      "from" : "P6",
+      "to" : "D4",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P7",
+    "text" : "The domestic court's proportionality analysis was fatally deficient: it assessed the fine solely as a deterrent against \"further breaches of the law\" without ever weighing the competing public interest in allowing citizens to express political views through symbolic protest near the seat of legislative power during a recognized national political crisis, thereby treating the sanction as a purely administrative matter rather than conducting the balancing exercise that Article 10 paragraph 2 requires when freedom of expression is at stake.",
+    "edges" : [ {
+      "from" : "P7",
+      "to" : "NV",
+      "relation" : "attack"
+    }, {
+      "from" : "P7",
+      "to" : "D6",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P8",
+    "text" : "Even accepting the Government's premise that the notification requirement was foreseeable, the authorities failed to demonstrate any pressing social need for the interference: the performance lasted 13 minutes, caused no disruption to traffic or public order, involved no violence or hatred, attracted no other participants, and the applicants left voluntarily — yet the state imposed a penal sanction, and the domestic courts never identified what concrete administrative or public-order interest was actually harmed by the applicants' failure to notify.",
+    "edges" : [ {
+      "from" : "P8",
+      "to" : "NV",
+      "relation" : "attack"
+    }, {
+      "from" : "P8",
+      "to" : "D1",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D7",
+    "text" : "The applicants' appeal to the legacy of civil-rights protest is a rhetorical appeal that does not engage with the legal reality of this case: unlike those historical examples, the applicants here faced no substantive prohibition on their political expression — they were penalised solely for a procedural failure to notify the authorities, a requirement that applies equally to all organisers of public events regardless of political content, and the modest fine of approximately 250 euros per applicant cannot plausibly be equated with the systemic repression suffered by those historical dissidents.",
+    "edges" : [ {
+      "from" : "D7",
+      "to" : "V",
+      "relation" : "attack"
+    }, {
+      "from" : "D7",
+      "to" : "P6",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D8",
+    "text" : "The applicants themselves confirmed at the hearing that an announcement of the event had been published on the website of their organisation, yet they did not follow the legally required procedure of notifying the police three days in advance; the notification requirement serves legitimate administrative purposes — enabling authorities to manage public-space usage, ensure public order, and protect the rights of others — and the applicants' deliberate choice to bypass it cannot be transformed by the Court into a reason why the State should have tolerated the breach.",
+    "edges" : [ {
+      "from" : "D8",
+      "to" : "V",
+      "relation" : "attack"
+    }, {
+      "from" : "D8",
+      "to" : "P8",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 3,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D9",
+    "text" : "The applicants' argument that the domestic courts failed to conduct a proper Article 10 balancing exercise is undermined by the fact that the applicants themselves never framed their case in Article 10 terms: their initial complaint offered no particular arguments, their counsel ultimately conceded that they had wrongly assumed their actions were lawful, and the second applicant made contradictory statements about advance notification — the domestic court's reasoning must be assessed in the context of the case actually presented to it, not against an ideal standard the applicants themselves did not invoke.",
+    "edges" : [ {
+      "from" : "D9",
+      "to" : "V",
+      "relation" : "attack"
+    }, {
+      "from" : "D9",
+      "to" : "P7",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "P6",
+    "category" : "public_interest",
+    "strength" : 0.25,
+    "baseScore" : 0.25,
+    "rationale" : "Rhetorical appeal to civil-rights history; no concrete legal factor engaged, and D7 effectively neutralizes the analogy.",
+    "strengths" : {
+      "V" : 0.5047771189770835,
+      "NV" : 0.1995,
+      "P1" : 0.44639999999999996,
+      "P2" : 0.27018600000000004,
+      "P3" : 0.14773195923200005,
+      "D1" : 0.4182,
+      "D2" : 0.35669999999999996,
+      "D3" : 0.25536000000000003,
+      "P4" : 0.46799999999999997,
+      "P5" : 0.385,
+      "D4" : 0.30000000000000004,
+      "D5" : 0.38,
+      "D6" : 0.35,
+      "P6" : 0.25
+    },
+    "violationStrength" : 0.5047771189770835,
+    "noViolationStrength" : 0.1995,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "P7",
+    "category" : "other",
+    "strength" : 0.78,
+    "baseScore" : 0.78,
+    "rationale" : "Specific, fact-grounded critique of domestic court's failure to conduct Article 10 § 2 balancing; central to proportionality.",
+    "strengths" : {
+      "V" : 0.5630291811468335,
+      "NV" : 0.02767379999999997,
+      "P1" : 0.44639999999999996,
+      "P2" : 0.27018600000000004,
+      "P3" : 0.16645017618943997,
+      "D1" : 0.4182,
+      "D2" : 0.35669999999999996,
+      "D3" : 0.16101120000000002,
+      "P4" : 0.6645599999999999,
+      "P5" : 0.385,
+      "D4" : 0.30000000000000004,
+      "D5" : 0.38,
+      "D6" : 0.07700000000000001,
+      "P6" : 0.25,
+      "P7" : 0.78
+    },
+    "violationStrength" : 0.5630291811468335,
+    "noViolationStrength" : 0.02767379999999997,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "P8",
+    "category" : "other",
+    "strength" : 0.72,
+    "baseScore" : 0.72,
+    "rationale" : "Concrete facts (13 min, no disruption, no participants) show absence of pressing social need; strong necessity argument.",
+    "strengths" : {
+      "V" : 0.6172172782399067,
+      "NV" : 0.007748664000000016,
+      "P1" : 0.44639999999999996,
+      "P2" : 0.27018600000000004,
+      "P3" : 0.2525945795090432,
+      "D1" : 0.11709599999999998,
+      "D2" : 0.35669999999999996,
+      "D3" : 0.16101120000000002,
+      "P4" : 0.6645599999999999,
+      "P5" : 0.385,
+      "D4" : 0.30000000000000004,
+      "D5" : 0.38,
+      "D6" : 0.07700000000000001,
+      "P6" : 0.25,
+      "P7" : 0.78,
+      "P8" : 0.72
+    },
+    "violationStrength" : 0.6172172782399067,
+    "noViolationStrength" : 0.007748664000000016,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "D7",
+    "category" : "severity_of_sanction",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "rationale" : "Effectively rebuts P6 by distinguishing historical civil-rights cases; procedural-only penalty is a valid distinction.",
+    "strengths" : {
+      "V" : 0.5280347304089845,
+      "NV" : 0.009169252399999994,
+      "P1" : 0.44639999999999996,
+      "P2" : 0.2628171,
+      "P3" : 0.25094678570570755,
+      "D1" : 0.12285560000000006,
+      "D2" : 0.37424499999999994,
+      "D3" : 0.16101120000000002,
+      "P4" : 0.6645599999999999,
+      "P5" : 0.35475,
+      "D4" : 0.35500000000000004,
+      "D5" : 0.38,
+      "D6" : 0.07700000000000001,
+      "P6" : 0.11249999999999999,
+      "P7" : 0.78,
+      "P8" : 0.72,
+      "D7" : 0.55
+    },
+    "violationStrength" : 0.5280347304089845,
+    "noViolationStrength" : 0.009169252399999994,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "D8",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "rationale" : "Identifies legitimate administrative aims and applicants' own admission of bypassing procedure; relevant but contestable.",
+    "strengths" : {
+      "V" : 0.48997726993965274,
+      "NV" : 0.020958291199999923,
+      "P1" : 0.44639999999999996,
+      "P2" : 0.2628171,
+      "P3" : 0.20575599201304573,
+      "D1" : 0.28081280000000003,
+      "D2" : 0.37424499999999994,
+      "D3" : 0.16101120000000002,
+      "P4" : 0.6645599999999999,
+      "P5" : 0.35475,
+      "D4" : 0.35500000000000004,
+      "D5" : 0.38,
+      "D6" : 0.07700000000000001,
+      "P6" : 0.11249999999999999,
+      "P7" : 0.78,
+      "P8" : 0.36,
+      "D7" : 0.55,
+      "D8" : 0.5
+    },
+    "violationStrength" : 0.48997726993965274,
+    "noViolationStrength" : 0.020958291199999923,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 3,
+    "argumentId" : "D9",
+    "category" : "other",
+    "strength" : 0.48,
+    "baseScore" : 0.48,
+    "rationale" : "Applicants' own litigation failures weaken their domestic-reasoning complaint; tactically effective but contestable.",
+    "strengths" : {
+      "V" : 0.4650025312487526,
+      "NV" : 0.07255247541248,
+      "P1" : 0.44639999999999996,
+      "P2" : 0.2628171,
+      "P3" : 0.19464957575238123,
+      "D1" : 0.28081280000000003,
+      "D2" : 0.37424499999999994,
+      "D3" : 0.20629862399999999,
+      "P4" : 0.5702112,
+      "P5" : 0.35475,
+      "D4" : 0.35500000000000004,
+      "D5" : 0.38,
+      "D6" : 0.20803999999999997,
+      "P6" : 0.11249999999999999,
+      "P7" : 0.4056,
+      "P8" : 0.36,
+      "D7" : 0.55,
+      "D8" : 0.5,
+      "D9" : 0.48
+    },
+    "violationStrength" : 0.4650025312487526,
+    "noViolationStrength" : 0.07255247541248,
+    "leading" : "violation"
+  }, {
+    "type" : "verdict",
+    "violationStrength" : 0.4650025312487526,
+    "noViolationStrength" : 0.07255247541248,
+    "strengths" : {
+      "V" : 0.4650025312487526,
+      "NV" : 0.07255247541248,
+      "P1" : 0.44639999999999996,
+      "P2" : 0.2628171,
+      "P3" : 0.19464957575238123,
+      "D1" : 0.28081280000000003,
+      "D2" : 0.37424499999999994,
+      "D3" : 0.20629862399999999,
+      "P4" : 0.5702112,
+      "P5" : 0.35475,
+      "D4" : 0.35500000000000004,
+      "D5" : 0.38,
+      "D6" : 0.20803999999999997,
+      "P6" : 0.11249999999999999,
+      "P7" : 0.4056,
+      "P8" : 0.36,
+      "D7" : 0.55,
+      "D8" : 0.5,
+      "D9" : 0.48
+    },
+    "predicted" : "violation",
+    "actual" : null,
+    "semantics" : "DF-QuAD",
+    "alternatives" : {
+      "df-quad" : {
+        "name" : "DF-QuAD",
+        "violationStrength" : 0.4650025312487526,
+        "noViolationStrength" : 0.07255247541248,
+        "leading" : "violation"
+      },
+      "quad" : {
+        "name" : "QuAD",
+        "violationStrength" : 0.4825012656243763,
+        "noViolationStrength" : 0.07255247541248,
+        "leading" : "violation"
+      },
+      "euler" : {
+        "name" : "Euler-based",
+        "violationStrength" : 0.38017476339401546,
+        "noViolationStrength" : 0.28673637775307215,
+        "leading" : "violation"
+      }
+    }
+  } ],
+  "transcript" : [ {
+    "round" : 1,
+    "argumentId" : "P1",
+    "side" : "applicant",
+    "text" : "The applicants' act of hanging dirty clothing on a fence near Parliament was a political expression on a matter of public concern — the political crisis following the events of late 2006 — and was made in the context of political debate. Article 10 affords the highest level of protection to political speech, and the authorities should not have treated this symbolic protest as an ordinary regulatory breach requiring criminal-type punishment.",
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "P2",
+    "side" : "applicant",
+    "text" : "The sanction, though modest in amount, carries a chilling effect: penalising a spontaneous, brief political performance — lasting only 13 minutes, with no violence, no other participants, and voluntary departure — deters citizens from engaging in political expression, particularly symbolic acts of protest in politically sensitive contexts.",
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "P3",
+    "side" : "applicant",
+    "text" : "The domestic authorities' characterization of the applicants' act as an \"assembly\" requiring prior notification was an over-broad application of the Assembly Act. The applicants' action was a spontaneous political gesture, not a planned gathering of persons; treating it as an \"organised event\" stretches the concept of assembly beyond its legitimate scope and undermines the freedom to express political views through unconventional means.",
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "D1",
+    "side" : "government",
+    "text" : "The interference was prescribed by law: Hungarian law required any event constituting an \"assembly\" to be declared to the authorities three days in advance. The applicants' action took place in a public space, was deliberately provocative, and the applicants themselves acknowledged in a contemporaneous newspaper interview that the performance \"had not been notified to the police.\" The domestic courts applied a clear legal provision to established facts; the applicants cannot now claim the law was unforeseeable when they admitted at the time that they had knowingly bypassed the notification requirement.",
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "V",
+      "relation" : "attack"
+    }, {
+      "from" : "D1",
+      "to" : "P3",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "D2",
+    "side" : "government",
+    "text" : "The sanction imposed — a fine of approximately 250 euros per applicant — is of such a modest character that it cannot reasonably be said to produce a significant chilling effect on political expression. The applicants themselves described the act as intentionally provocative and clandestine, indicating that they acted with full awareness that the law might be engaged; a minor regulatory fine for failing to follow a procedural requirement does not deter citizens from political expression in any meaningful way.",
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "P2",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "D3",
+    "side" : "government",
+    "text" : "The domestic courts conducted a careful, multi-stage review: the police issued a decision, the applicants complained without offering any particular arguments, the Pest Central District Court upheld the decision based on evidence (the police report, street camera footage, and media coverage), and a further hearing was held at which testimony was taken and the applicants' counsel advanced a legal argument. The quality of the domestic proceedings and the applicants' own tactical choices — including offering no specific arguments on first appeal and making contradictory statements at the hearing — demonstrate that the domestic authorities acted within their margin of appreciation in applying the Assembly Act to these facts.",
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "V",
+      "relation" : "attack"
+    }, {
+      "from" : "D3",
+      "to" : "P3",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "P4",
+    "side" : "applicant",
+    "text" : "Even accepting that the interference was prescribed by law in a formal sense, the quality of the domestic courts' reasoning fails to meet Article 10 standards: the Pest Central District Court upheld the sanction in a summary procedure, merely asserting that the fine was \"proportionate\" and \"necessary to prevent further breaches\" without engaging with the applicants' fundamental right to political expression, and the applicants' initial complaint on first appeal offered no specific arguments precisely because the authorities had not required them to justify the interference by reference to a pressing social need or to demonstrate that the sanction was proportionate to the political context in which it was imposed.",
+    "edges" : [ {
+      "from" : "P4",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "P4",
+      "to" : "NV",
+      "relation" : "attack"
+    }, {
+      "from" : "P4",
+      "to" : "D3",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "P5",
+    "side" : "applicant",
+    "text" : "The Government's reliance on the applicants' own acknowledgement that the performance was intentionally provocative and clandestine actually strengthens the applicant's case rather than undermining it: the deliberate, symbolic nature of the act — choosing to \"hang the nation's dirty laundry\" on a fence near Parliament — demonstrates that the applicants engaged in a carefully considered form of political commentary on a matter of acute public concern, and the fact that they acted clandestinely precisely because they foresaw that the authorities would suppress it shows that the regulatory framework itself was being used to stifle legitimate political expression rather than to serve any genuine administrative purpose.",
+    "edges" : [ {
+      "from" : "P5",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "P5",
+      "to" : "D1",
+      "relation" : "attack"
+    }, {
+      "from" : "P5",
+      "to" : "D2",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "D4",
+    "side" : "government",
+    "text" : "The applicants' own contemporaneous statements — that the performance was deliberately provocative, clandestine, and intentionally not notified — reveal a calculated choice to violate the notification requirement precisely to maximize media attention. This is not a case of good-faith misunderstanding of regulatory obligations; the applicants strategically chose illegality as a form of political theatre, and they cannot now claim that the consequences of that choice constitute a violation of their rights.",
+    "edges" : [ {
+      "from" : "D4",
+      "to" : "V",
+      "relation" : "attack"
+    }, {
+      "from" : "D4",
+      "to" : "P5",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "D5",
+    "side" : "government",
+    "text" : "The applicants' characterization of their act as \"spontaneous\" is contradicted by the facts: the act was prepared clandestinely, journalists were invited in advance, and the timing was chosen in response to the political crisis. A carefully planned and staged media event does not merit a lower level of regulatory scrutiny than an ordinary public gathering simply because it is labeled \"symbolic\" or \"political\"; the Assembly Act's notification requirement applies to organized expressive acts in public spaces regardless of their political content.",
+    "edges" : [ {
+      "from" : "D5",
+      "to" : "V",
+      "relation" : "attack"
+    }, {
+      "from" : "D5",
+      "to" : "P1",
+      "relation" : "attack"
+    }, {
+      "from" : "D5",
+      "to" : "P3",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "D6",
+    "side" : "government",
+    "text" : "The applicants benefited from a full procedural framework: after the initial police decision they complained to the district court, which reviewed the evidence, and then a further hearing was held where testimony was taken under oath. The applicants' failure to articulate a coherent legal challenge — offering no specific arguments initially and making contradictory statements about advance notification — reflects their own litigation strategy rather than any deficiency in the procedural safeguards available to them.",
+    "edges" : [ {
+      "from" : "D6",
+      "to" : "V",
+      "relation" : "attack"
+    }, {
+      "from" : "D6",
+      "to" : "P4",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "P6",
+    "side" : "applicant",
+    "text" : "The Government's argument (D4) that the applicants \"strategically chose illegality\" fundamentally mischaracterizes the nature of political protest in democratic societies: history demonstrates that many of the most impactful forms of political expression — from suffragette chains to civil rights sit-ins — were deliberately designed to transgress legal boundaries precisely because the existing regulatory framework itself was unjust; penalizing such calculated non-compliance punishes not merely a procedural violation but the very essence of dissent that Article 10 exists to protect.",
+    "edges" : [ {
+      "from" : "P6",
+      "to" : "NV",
+      "relation" : "attack"
+    }, {
+      "from" : "P6",
+      "to" : "D4",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "P7",
+    "side" : "applicant",
+    "text" : "The domestic court's proportionality analysis was fatally deficient: it assessed the fine solely as a deterrent against \"further breaches of the law\" without ever weighing the competing public interest in allowing citizens to express political views through symbolic protest near the seat of legislative power during a recognized national political crisis, thereby treating the sanction as a purely administrative matter rather than conducting the balancing exercise that Article 10 paragraph 2 requires when freedom of expression is at stake.",
+    "edges" : [ {
+      "from" : "P7",
+      "to" : "NV",
+      "relation" : "attack"
+    }, {
+      "from" : "P7",
+      "to" : "D6",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "P8",
+    "side" : "applicant",
+    "text" : "Even accepting the Government's premise that the notification requirement was foreseeable, the authorities failed to demonstrate any pressing social need for the interference: the performance lasted 13 minutes, caused no disruption to traffic or public order, involved no violence or hatred, attracted no other participants, and the applicants left voluntarily — yet the state imposed a penal sanction, and the domestic courts never identified what concrete administrative or public-order interest was actually harmed by the applicants' failure to notify.",
+    "edges" : [ {
+      "from" : "P8",
+      "to" : "NV",
+      "relation" : "attack"
+    }, {
+      "from" : "P8",
+      "to" : "D1",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "D7",
+    "side" : "government",
+    "text" : "The applicants' appeal to the legacy of civil-rights protest is a rhetorical appeal that does not engage with the legal reality of this case: unlike those historical examples, the applicants here faced no substantive prohibition on their political expression — they were penalised solely for a procedural failure to notify the authorities, a requirement that applies equally to all organisers of public events regardless of political content, and the modest fine of approximately 250 euros per applicant cannot plausibly be equated with the systemic repression suffered by those historical dissidents.",
+    "edges" : [ {
+      "from" : "D7",
+      "to" : "V",
+      "relation" : "attack"
+    }, {
+      "from" : "D7",
+      "to" : "P6",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "D8",
+    "side" : "government",
+    "text" : "The applicants themselves confirmed at the hearing that an announcement of the event had been published on the website of their organisation, yet they did not follow the legally required procedure of notifying the police three days in advance; the notification requirement serves legitimate administrative purposes — enabling authorities to manage public-space usage, ensure public order, and protect the rights of others — and the applicants' deliberate choice to bypass it cannot be transformed by the Court into a reason why the State should have tolerated the breach.",
+    "edges" : [ {
+      "from" : "D8",
+      "to" : "V",
+      "relation" : "attack"
+    }, {
+      "from" : "D8",
+      "to" : "P8",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 3,
+    "argumentId" : "D9",
+    "side" : "government",
+    "text" : "The applicants' argument that the domestic courts failed to conduct a proper Article 10 balancing exercise is undermined by the fact that the applicants themselves never framed their case in Article 10 terms: their initial complaint offered no particular arguments, their counsel ultimately conceded that they had wrongly assumed their actions were lawful, and the second applicant made contradictory statements about advance notification — the domestic court's reasoning must be assessed in the context of the case actually presented to it, not against an ideal standard the applicants themselves did not invoke.",
+    "edges" : [ {
+      "from" : "D9",
+      "to" : "V",
+      "relation" : "attack"
+    }, {
+      "from" : "D9",
+      "to" : "P7",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  } ],
+  "timeline" : [ {
+    "round" : 1,
+    "arguments" : 6,
+    "violationStrength" : 0.47844862207999994,
+    "noViolationStrength" : 0.5,
+    "leading" : "no_violation"
+  }, {
+    "round" : 2,
+    "arguments" : 11,
+    "violationStrength" : 0.4858198715988675,
+    "noViolationStrength" : 0.266,
+    "leading" : "violation"
+  }, {
+    "round" : 3,
+    "arguments" : 17,
+    "violationStrength" : 0.4650025312487526,
+    "noViolationStrength" : 0.07255247541248,
+    "leading" : "violation"
+  } ],
+  "assessment" : [ {
+    "argument" : {
+      "id" : "P1",
+      "side" : "applicant",
+      "text" : "The applicants' act of hanging dirty clothing on a fence near Parliament was a political expression on a matter of public concern — the political crisis following the events of late 2006 — and was made in the context of political debate. Article 10 affords the highest level of protection to political speech, and the authorities should not have treated this symbolic protest as an ordinary regulatory breach requiring criminal-type punishment."
+    },
+    "category" : "PUBLIC_INTEREST",
+    "strength" : 0.72,
+    "rationale" : "Political speech near Parliament during national crisis; high protection but sanction was procedural, not content-based.",
+    "duplicateOf" : null,
+    "factor" : "public_interest",
+    "secondFactor" : "tone_and_form",
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P2",
+      "side" : "applicant",
+      "text" : "The sanction, though modest in amount, carries a chilling effect: penalising a spontaneous, brief political performance — lasting only 13 minutes, with no violence, no other participants, and voluntary departure — deters citizens from engaging in political expression, particularly symbolic acts of protest in politically sensitive contexts."
+    },
+    "category" : "SEVERITY_OF_SANCTION",
+    "strength" : 0.42,
+    "rationale" : "Chilling effect claim is contestable given the modest fine amount; symbolic deterrence argument is somewhat speculative.",
+    "duplicateOf" : null,
+    "factor" : "sanction",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P3",
+      "side" : "applicant",
+      "text" : "The domestic authorities' characterization of the applicants' act as an \"assembly\" requiring prior notification was an over-broad application of the Assembly Act. The applicants' action was a spontaneous political gesture, not a planned gathering of persons; treating it as an \"organised event\" stretches the concept of assembly beyond its legitimate scope and undermines the freedom to express political views through unconventional means."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.55,
+    "rationale" : "Core argument that a solo act is not an 'assembly'; but applicants announced event publicly and courts found it organised.",
+    "duplicateOf" : null,
+    "factor" : "legal_basis",
+    "secondFactor" : "domestic_reasoning",
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D1",
+      "side" : "government",
+      "text" : "The interference was prescribed by law: Hungarian law required any event constituting an \"assembly\" to be declared to the authorities three days in advance. The applicants' action took place in a public space, was deliberately provocative, and the applicants themselves acknowledged in a contemporaneous newspaper interview that the performance \"had not been notified to the police.\" The domestic courts applied a clear legal provision to established facts; the applicants cannot now claim the law was unforeseeable when they admitted at the time that they had knowingly bypassed the notification requirement."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.68,
+    "rationale" : "Applicants admitted knowingly bypassing notification; law was clear and applied as written, undermining foreseeability claim.",
+    "duplicateOf" : null,
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D2",
+      "side" : "government",
+      "text" : "The sanction imposed — a fine of approximately 250 euros per applicant — is of such a modest character that it cannot reasonably be said to produce a significant chilling effect on political expression. The applicants themselves described the act as intentionally provocative and clandestine, indicating that they acted with full awareness that the law might be engaged; a minor regulatory fine for failing to follow a procedural requirement does not deter citizens from political expression in any meaningful way."
+    },
+    "category" : "SEVERITY_OF_SANCTION",
+    "strength" : 0.58,
+    "rationale" : "250-euro fine is modest; chilling effect claim is weak when sanction is trivial and applicants acted deliberately.",
+    "duplicateOf" : null,
+    "factor" : "sanction",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D3",
+      "side" : "government",
+      "text" : "The domestic courts conducted a careful, multi-stage review: the police issued a decision, the applicants complained without offering any particular arguments, the Pest Central District Court upheld the decision based on evidence (the police report, street camera footage, and media coverage), and a further hearing was held at which testimony was taken and the applicants' counsel advanced a legal argument. The quality of the domestic proceedings and the applicants' own tactical choices — including offering no specific arguments on first appeal and making contradictory statements at the hearing — demonstrate that the domestic authorities acted within their margin of appreciation in applying the Assembly Act to these facts."
+    },
+    "category" : "OTHER",
+    "strength" : 0.48,
+    "rationale" : "Multi-stage judicial review occurred, but applicants' tactical failures do not cure substantive proportionality concerns.",
+    "duplicateOf" : null,
+    "factor" : "domestic_reasoning",
+    "secondFactor" : "procedural_fairness",
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P4",
+      "side" : "applicant",
+      "text" : "Even accepting that the interference was prescribed by law in a formal sense, the quality of the domestic courts' reasoning fails to meet Article 10 standards: the Pest Central District Court upheld the sanction in a summary procedure, merely asserting that the fine was \"proportionate\" and \"necessary to prevent further breaches\" without engaging with the applicants' fundamental right to political expression, and the applicants' initial complaint on first appeal offered no specific arguments precisely because the authorities had not required them to justify the interference by reference to a pressing social need or to demonstrate that the sanction was proportionate to the political context in which it was imposed."
+    },
+    "category" : "OTHER",
+    "strength" : 0.72,
+    "rationale" : "Domestic courts gave conclusory proportionality reasoning without engaging political-expression context; ECtLR requires rigorous balancing.",
+    "duplicateOf" : null,
+    "factor" : "domestic_reasoning",
+    "secondFactor" : "necessity_overall",
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P5",
+      "side" : "applicant",
+      "text" : "The Government's reliance on the applicants' own acknowledgement that the performance was intentionally provocative and clandestine actually strengthens the applicant's case rather than undermining it: the deliberate, symbolic nature of the act — choosing to \"hang the nation's dirty laundry\" on a fence near Parliament — demonstrates that the applicants engaged in a carefully considered form of political commentary on a matter of acute public concern, and the fact that they acted clandestinely precisely because they foresaw that the authorities would suppress it shows that the regulatory framework itself was being used to stifle legitimate political expression rather than to serve any genuine administrative purpose."
+    },
+    "category" : "PUBLIC_INTEREST",
+    "strength" : 0.55,
+    "rationale" : "Reframes Government's facts to show deliberate political speech; persuasive but somewhat self-serving inversion of the record.",
+    "duplicateOf" : null,
+    "factor" : "public_interest",
+    "secondFactor" : "prior_conduct",
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D4",
+      "side" : "government",
+      "text" : "The applicants' own contemporaneous statements — that the performance was deliberately provocative, clandestine, and intentionally not notified — reveal a calculated choice to violate the notification requirement precisely to maximize media attention. This is not a case of good-faith misunderstanding of regulatory obligations; the applicants strategically chose illegality as a form of political theatre, and they cannot now claim that the consequences of that choice constitute a violation of their rights."
+    },
+    "category" : "PRIOR_CONDUCT",
+    "strength" : 0.4,
+    "rationale" : "Applicants' own admission of strategic illegality weakens their claim but does not eliminate Article 10 protection.",
+    "duplicateOf" : null,
+    "factor" : "prior_conduct",
+    "secondFactor" : "good_faith",
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D5",
+      "side" : "government",
+      "text" : "The applicants' characterization of their act as \"spontaneous\" is contradicted by the facts: the act was prepared clandestinely, journalists were invited in advance, and the timing was chosen in response to the political crisis. A carefully planned and staged media event does not merit a lower level of regulatory scrutiny than an ordinary public gathering simply because it is labeled \"symbolic\" or \"political\"; the Assembly Act's notification requirement applies to organized expressive acts in public spaces regardless of their political content."
+    },
+    "category" : "PRIOR_CONDUCT",
+    "strength" : 0.38,
+    "rationale" : "Factual rebuttal of 'spontaneous' label is accurate but political content still warrants high protection under Article 10.",
+    "duplicateOf" : null,
+    "factor" : "prior_conduct",
+    "secondFactor" : "tone_and_form",
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D6",
+      "side" : "government",
+      "text" : "The applicants benefited from a full procedural framework: after the initial police decision they complained to the district court, which reviewed the evidence, and then a further hearing was held where testimony was taken under oath. The applicants' failure to articulate a coherent legal challenge — offering no specific arguments initially and making contradictory statements about advance notification — reflects their own litigation strategy rather than any deficiency in the procedural safeguards available to them."
+    },
+    "category" : "OTHER",
+    "strength" : 0.35,
+    "rationale" : "Procedural safeguards existed but applicants' tactical failures do not cure substantive deficiency in proportionality review.",
+    "duplicateOf" : null,
+    "factor" : "procedural_fairness",
+    "secondFactor" : "domestic_reasoning",
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P6",
+      "side" : "applicant",
+      "text" : "The Government's argument (D4) that the applicants \"strategically chose illegality\" fundamentally mischaracterizes the nature of political protest in democratic societies: history demonstrates that many of the most impactful forms of political expression — from suffragette chains to civil rights sit-ins — were deliberately designed to transgress legal boundaries precisely because the existing regulatory framework itself was unjust; penalizing such calculated non-compliance punishes not merely a procedural violation but the very essence of dissent that Article 10 exists to protect."
+    },
+    "category" : "PUBLIC_INTEREST",
+    "strength" : 0.25,
+    "rationale" : "Rhetorical appeal to civil-rights history; no concrete legal factor engaged, and D7 effectively neutralizes the analogy.",
+    "duplicateOf" : null,
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P7",
+      "side" : "applicant",
+      "text" : "The domestic court's proportionality analysis was fatally deficient: it assessed the fine solely as a deterrent against \"further breaches of the law\" without ever weighing the competing public interest in allowing citizens to express political views through symbolic protest near the seat of legislative power during a recognized national political crisis, thereby treating the sanction as a purely administrative matter rather than conducting the balancing exercise that Article 10 paragraph 2 requires when freedom of expression is at stake."
+    },
+    "category" : "OTHER",
+    "strength" : 0.78,
+    "rationale" : "Specific, fact-grounded critique of domestic court's failure to conduct Article 10 § 2 balancing; central to proportionality.",
+    "duplicateOf" : null,
+    "factor" : "domestic_reasoning",
+    "secondFactor" : "necessity_overall",
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P8",
+      "side" : "applicant",
+      "text" : "Even accepting the Government's premise that the notification requirement was foreseeable, the authorities failed to demonstrate any pressing social need for the interference: the performance lasted 13 minutes, caused no disruption to traffic or public order, involved no violence or hatred, attracted no other participants, and the applicants left voluntarily — yet the state imposed a penal sanction, and the domestic courts never identified what concrete administrative or public-order interest was actually harmed by the applicants' failure to notify."
+    },
+    "category" : "OTHER",
+    "strength" : 0.72,
+    "rationale" : "Concrete facts (13 min, no disruption, no participants) show absence of pressing social need; strong necessity argument.",
+    "duplicateOf" : null,
+    "factor" : "necessity_overall",
+    "secondFactor" : "competing_interest",
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D7",
+      "side" : "government",
+      "text" : "The applicants' appeal to the legacy of civil-rights protest is a rhetorical appeal that does not engage with the legal reality of this case: unlike those historical examples, the applicants here faced no substantive prohibition on their political expression — they were penalised solely for a procedural failure to notify the authorities, a requirement that applies equally to all organisers of public events regardless of political content, and the modest fine of approximately 250 euros per applicant cannot plausibly be equated with the systemic repression suffered by those historical dissidents."
+    },
+    "category" : "SEVERITY_OF_SANCTION",
+    "strength" : 0.55,
+    "rationale" : "Effectively rebuts P6 by distinguishing historical civil-rights cases; procedural-only penalty is a valid distinction.",
+    "duplicateOf" : null,
+    "factor" : "sanction",
+    "secondFactor" : "legal_basis",
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D8",
+      "side" : "government",
+      "text" : "The applicants themselves confirmed at the hearing that an announcement of the event had been published on the website of their organisation, yet they did not follow the legally required procedure of notifying the police three days in advance; the notification requirement serves legitimate administrative purposes — enabling authorities to manage public-space usage, ensure public order, and protect the rights of others — and the applicants' deliberate choice to bypass it cannot be transformed by the Court into a reason why the State should have tolerated the breach."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.5,
+    "rationale" : "Identifies legitimate administrative aims and applicants' own admission of bypassing procedure; relevant but contestable.",
+    "duplicateOf" : null,
+    "factor" : "legitimate_aim",
+    "secondFactor" : "prior_conduct",
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D9",
+      "side" : "government",
+      "text" : "The applicants' argument that the domestic courts failed to conduct a proper Article 10 balancing exercise is undermined by the fact that the applicants themselves never framed their case in Article 10 terms: their initial complaint offered no particular arguments, their counsel ultimately conceded that they had wrongly assumed their actions were lawful, and the second applicant made contradictory statements about advance notification — the domestic court's reasoning must be assessed in the context of the case actually presented to it, not against an ideal standard the applicants themselves did not invoke."
+    },
+    "category" : "OTHER",
+    "strength" : 0.48,
+    "rationale" : "Applicants' own litigation failures weaken their domestic-reasoning complaint; tactically effective but contestable.",
+    "duplicateOf" : null,
+    "factor" : "procedural_fairness",
+    "secondFactor" : "domestic_reasoning",
+    "concession" : false
+  } ],
+  "pruned" : { },
+  "violationStrength" : 0.4650025312487526,
+  "noViolationStrength" : 0.07255247541248,
+  "strengths" : {
+    "V" : 0.4650025312487526,
+    "NV" : 0.07255247541248,
+    "P1" : 0.44639999999999996,
+    "P2" : 0.2628171,
+    "P3" : 0.19464957575238123,
+    "D1" : 0.28081280000000003,
+    "D2" : 0.37424499999999994,
+    "D3" : 0.20629862399999999,
+    "P4" : 0.5702112,
+    "P5" : 0.35475,
+    "D4" : 0.35500000000000004,
+    "D5" : 0.38,
+    "D6" : 0.20803999999999997,
+    "P6" : 0.11249999999999999,
+    "P7" : 0.4056,
+    "P8" : 0.36,
+    "D7" : 0.55,
+    "D8" : 0.5,
+    "D9" : 0.48
+  },
+  "predicted" : "violation",
+  "actual" : null,
+  "semantics" : "DF-QuAD",
+  "alternatives" : {
+    "df-quad" : {
+      "name" : "DF-QuAD",
+      "violationStrength" : 0.4650025312487526,
+      "noViolationStrength" : 0.07255247541248,
+      "leading" : "violation"
+    },
+    "quad" : {
+      "name" : "QuAD",
+      "violationStrength" : 0.4825012656243763,
+      "noViolationStrength" : 0.07255247541248,
+      "leading" : "violation"
+    },
+    "euler" : {
+      "name" : "Euler-based",
+      "violationStrength" : 0.38017476339401546,
+      "noViolationStrength" : 0.28673637775307215,
+      "leading" : "violation"
+    }
+  },
+  "comparison" : {
+    "actual" : null,
+    "simulated" : {
+      "predicted" : "violation",
+      "violationStrength" : 0.4650025312487526,
+      "noViolationStrength" : 0.07255247541248,
+      "margin" : 0.3924500558362726,
+      "arguments" : {
+        "applicant" : 8,
+        "government" : 9
+      },
+      "attacks" : 28,
+      "supports" : 5,
+      "maxDepth" : 2,
+      "multiTarget" : 13,
+      "baseScoreByCategory" : {
+        "applicant" : {
+          "lawfulness_and_aim" : 0.55,
+          "other" : 2.2199999999999998,
+          "public_interest" : 1.52,
+          "severity_of_sanction" : 0.42
+        },
+        "government" : {
+          "lawfulness_and_aim" : 1.1800000000000002,
+          "other" : 1.31,
+          "prior_conduct" : 0.78,
+          "severity_of_sanction" : 1.13
+        }
+      }
+    },
+    "recorded" : {
+      "predicted" : "violation",
+      "violationStrength" : 0.9299999999999999,
+      "noViolationStrength" : 0.5693523338402344,
+      "margin" : 0.3606476661597655,
+      "arguments" : {
+        "applicant" : 2,
+        "government" : 13
+      },
+      "attacks" : 2,
+      "supports" : 15,
+      "maxDepth" : 1,
+      "multiTarget" : 2,
+      "baseScoreByCategory" : {
+        "applicant" : {
+          "content_and_form" : 0.5,
+          "other" : 0.72
+        },
+        "government" : {
+          "lawfulness_and_aim" : 2.7,
+          "other" : 1.1,
+          "prior_conduct" : 0.5,
+          "severity_of_sanction" : 0.8500000000000001
+        }
+      }
+    },
+    "simulatedMatchesActual" : false,
+    "simulatedMatchesRecorded" : true,
+    "leaderChangedInRounds" : [ 2 ],
+    "settledFromRound" : 2
+  },
+  "graph" : {
+    "caseId" : "001-111421",
+    "title" : "Tatár and Fáber v. Hungary",
+    "decisions" : [ {
+      "id" : "V",
+      "text" : "There has been a violation of Article 10 of the Convention.",
+      "outcome" : "violation",
+      "strength" : 0.4650025312487526
+    }, {
+      "id" : "NV",
+      "text" : "There has been no violation of Article 10 of the Convention.",
+      "outcome" : "no_violation",
+      "strength" : 0.07255247541248
+    } ],
+    "actualOutcome" : null,
+    "predictedOutcome" : "violation",
+    "violationStrength" : 0.4650025312487526,
+    "noViolationStrength" : 0.07255247541248,
+    "arguments" : [ {
+      "id" : "P1",
+      "side" : "applicant",
+      "text" : "The applicants' act of hanging dirty clothing on a fence near Parliament was a political expression on a matter of public concern — the political crisis following the events of late 2006 — and was made in the context of political debate. Article 10 affords the highest level of protection to political speech, and the authorities should not have treated this symbolic protest as an ordinary regulatory breach requiring criminal-type punishment.",
+      "category" : "public_interest",
+      "strength" : 0.72,
+      "baseScore" : 0.72,
+      "finalStrength" : 0.44639999999999996,
+      "edges" : [ {
+        "from" : "P1",
+        "to" : "V",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "Political speech near Parliament during national crisis; high protection but sanction was procedural, not content-based.",
+      "factor" : "public_interest",
+      "secondFactor" : "tone_and_form",
+      "concession" : false
+    }, {
+      "id" : "P2",
+      "side" : "applicant",
+      "text" : "The sanction, though modest in amount, carries a chilling effect: penalising a spontaneous, brief political performance — lasting only 13 minutes, with no violence, no other participants, and voluntary departure — deters citizens from engaging in political expression, particularly symbolic acts of protest in politically sensitive contexts.",
+      "category" : "severity_of_sanction",
+      "strength" : 0.42,
+      "baseScore" : 0.42,
+      "finalStrength" : 0.2628171,
+      "edges" : [ {
+        "from" : "P2",
+        "to" : "V",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "Chilling effect claim is contestable given the modest fine amount; symbolic deterrence argument is somewhat speculative.",
+      "factor" : "sanction",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "P3",
+      "side" : "applicant",
+      "text" : "The domestic authorities' characterization of the applicants' act as an \"assembly\" requiring prior notification was an over-broad application of the Assembly Act. The applicants' action was a spontaneous political gesture, not a planned gathering of persons; treating it as an \"organised event\" stretches the concept of assembly beyond its legitimate scope and undermines the freedom to express political views through unconventional means.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.55,
+      "baseScore" : 0.55,
+      "finalStrength" : 0.19464957575238123,
+      "edges" : [ {
+        "from" : "P3",
+        "to" : "V",
+        "relation" : "support"
+      } ],
+      "depth" : 1,
+      "rationale" : "Core argument that a solo act is not an 'assembly'; but applicants announced event publicly and courts found it organised.",
+      "factor" : "legal_basis",
+      "secondFactor" : "domestic_reasoning",
+      "concession" : false
+    }, {
+      "id" : "D1",
+      "side" : "government",
+      "text" : "The interference was prescribed by law: Hungarian law required any event constituting an \"assembly\" to be declared to the authorities three days in advance. The applicants' action took place in a public space, was deliberately provocative, and the applicants themselves acknowledged in a contemporaneous newspaper interview that the performance \"had not been notified to the police.\" The domestic courts applied a clear legal provision to established facts; the applicants cannot now claim the law was unforeseeable when they admitted at the time that they had knowingly bypassed the notification requirement.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.68,
+      "baseScore" : 0.68,
+      "finalStrength" : 0.28081280000000003,
+      "edges" : [ {
+        "from" : "D1",
+        "to" : "V",
+        "relation" : "attack"
+      }, {
+        "from" : "D1",
+        "to" : "P3",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "Applicants admitted knowingly bypassing notification; law was clear and applied as written, undermining foreseeability claim.",
+      "factor" : "legal_basis",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "D2",
+      "side" : "government",
+      "text" : "The sanction imposed — a fine of approximately 250 euros per applicant — is of such a modest character that it cannot reasonably be said to produce a significant chilling effect on political expression. The applicants themselves described the act as intentionally provocative and clandestine, indicating that they acted with full awareness that the law might be engaged; a minor regulatory fine for failing to follow a procedural requirement does not deter citizens from political expression in any meaningful way.",
+      "category" : "severity_of_sanction",
+      "strength" : 0.58,
+      "baseScore" : 0.58,
+      "finalStrength" : 0.37424499999999994,
+      "edges" : [ {
+        "from" : "D2",
+        "to" : "P2",
+        "relation" : "attack"
+      } ],
+      "depth" : 2,
+      "rationale" : "250-euro fine is modest; chilling effect claim is weak when sanction is trivial and applicants acted deliberately.",
+      "factor" : "sanction",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "D3",
+      "side" : "government",
+      "text" : "The domestic courts conducted a careful, multi-stage review: the police issued a decision, the applicants complained without offering any particular arguments, the Pest Central District Court upheld the decision based on evidence (the police report, street camera footage, and media coverage), and a further hearing was held at which testimony was taken and the applicants' counsel advanced a legal argument. The quality of the domestic proceedings and the applicants' own tactical choices — including offering no specific arguments on first appeal and making contradictory statements at the hearing — demonstrate that the domestic authorities acted within their margin of appreciation in applying the Assembly Act to these facts.",
+      "category" : "other",
+      "strength" : 0.48,
+      "baseScore" : 0.48,
+      "finalStrength" : 0.20629862399999999,
+      "edges" : [ {
+        "from" : "D3",
+        "to" : "V",
+        "relation" : "attack"
+      }, {
+        "from" : "D3",
+        "to" : "P3",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "Multi-stage judicial review occurred, but applicants' tactical failures do not cure substantive proportionality concerns.",
+      "factor" : "domestic_reasoning",
+      "secondFactor" : "procedural_fairness",
+      "concession" : false
+    }, {
+      "id" : "P4",
+      "side" : "applicant",
+      "text" : "Even accepting that the interference was prescribed by law in a formal sense, the quality of the domestic courts' reasoning fails to meet Article 10 standards: the Pest Central District Court upheld the sanction in a summary procedure, merely asserting that the fine was \"proportionate\" and \"necessary to prevent further breaches\" without engaging with the applicants' fundamental right to political expression, and the applicants' initial complaint on first appeal offered no specific arguments precisely because the authorities had not required them to justify the interference by reference to a pressing social need or to demonstrate that the sanction was proportionate to the political context in which it was imposed.",
+      "category" : "other",
+      "strength" : 0.72,
+      "baseScore" : 0.72,
+      "finalStrength" : 0.5702112,
+      "edges" : [ {
+        "from" : "P4",
+        "to" : "V",
+        "relation" : "support"
+      }, {
+        "from" : "P4",
+        "to" : "NV",
+        "relation" : "attack"
+      }, {
+        "from" : "P4",
+        "to" : "D3",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "Domestic courts gave conclusory proportionality reasoning without engaging political-expression context; ECtLR requires rigorous balancing.",
+      "factor" : "domestic_reasoning",
+      "secondFactor" : "necessity_overall",
+      "concession" : false
+    }, {
+      "id" : "P5",
+      "side" : "applicant",
+      "text" : "The Government's reliance on the applicants' own acknowledgement that the performance was intentionally provocative and clandestine actually strengthens the applicant's case rather than undermining it: the deliberate, symbolic nature of the act — choosing to \"hang the nation's dirty laundry\" on a fence near Parliament — demonstrates that the applicants engaged in a carefully considered form of political commentary on a matter of acute public concern, and the fact that they acted clandestinely precisely because they foresaw that the authorities would suppress it shows that the regulatory framework itself was being used to stifle legitimate political expression rather than to serve any genuine administrative purpose.",
+      "category" : "public_interest",
+      "strength" : 0.55,
+      "baseScore" : 0.55,
+      "finalStrength" : 0.35475,
+      "edges" : [ {
+        "from" : "P5",
+        "to" : "V",
+        "relation" : "support"
+      }, {
+        "from" : "P5",
+        "to" : "D1",
+        "relation" : "attack"
+      }, {
+        "from" : "P5",
+        "to" : "D2",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "Reframes Government's facts to show deliberate political speech; persuasive but somewhat self-serving inversion of the record.",
+      "factor" : "public_interest",
+      "secondFactor" : "prior_conduct",
+      "concession" : false
+    }, {
+      "id" : "D4",
+      "side" : "government",
+      "text" : "The applicants' own contemporaneous statements — that the performance was deliberately provocative, clandestine, and intentionally not notified — reveal a calculated choice to violate the notification requirement precisely to maximize media attention. This is not a case of good-faith misunderstanding of regulatory obligations; the applicants strategically chose illegality as a form of political theatre, and they cannot now claim that the consequences of that choice constitute a violation of their rights.",
+      "category" : "prior_conduct",
+      "strength" : 0.4,
+      "baseScore" : 0.4,
+      "finalStrength" : 0.35500000000000004,
+      "edges" : [ {
+        "from" : "D4",
+        "to" : "V",
+        "relation" : "attack"
+      }, {
+        "from" : "D4",
+        "to" : "P5",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "Applicants' own admission of strategic illegality weakens their claim but does not eliminate Article 10 protection.",
+      "factor" : "prior_conduct",
+      "secondFactor" : "good_faith",
+      "concession" : false
+    }, {
+      "id" : "D5",
+      "side" : "government",
+      "text" : "The applicants' characterization of their act as \"spontaneous\" is contradicted by the facts: the act was prepared clandestinely, journalists were invited in advance, and the timing was chosen in response to the political crisis. A carefully planned and staged media event does not merit a lower level of regulatory scrutiny than an ordinary public gathering simply because it is labeled \"symbolic\" or \"political\"; the Assembly Act's notification requirement applies to organized expressive acts in public spaces regardless of their political content.",
+      "category" : "prior_conduct",
+      "strength" : 0.38,
+      "baseScore" : 0.38,
+      "finalStrength" : 0.38,
+      "edges" : [ {
+        "from" : "D5",
+        "to" : "V",
+        "relation" : "attack"
+      }, {
+        "from" : "D5",
+        "to" : "P1",
+        "relation" : "attack"
+      }, {
+        "from" : "D5",
+        "to" : "P3",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "Factual rebuttal of 'spontaneous' label is accurate but political content still warrants high protection under Article 10.",
+      "factor" : "prior_conduct",
+      "secondFactor" : "tone_and_form",
+      "concession" : false
+    }, {
+      "id" : "D6",
+      "side" : "government",
+      "text" : "The applicants benefited from a full procedural framework: after the initial police decision they complained to the district court, which reviewed the evidence, and then a further hearing was held where testimony was taken under oath. The applicants' failure to articulate a coherent legal challenge — offering no specific arguments initially and making contradictory statements about advance notification — reflects their own litigation strategy rather than any deficiency in the procedural safeguards available to them.",
+      "category" : "other",
+      "strength" : 0.35,
+      "baseScore" : 0.35,
+      "finalStrength" : 0.20803999999999997,
+      "edges" : [ {
+        "from" : "D6",
+        "to" : "V",
+        "relation" : "attack"
+      }, {
+        "from" : "D6",
+        "to" : "P4",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "Procedural safeguards existed but applicants' tactical failures do not cure substantive deficiency in proportionality review.",
+      "factor" : "procedural_fairness",
+      "secondFactor" : "domestic_reasoning",
+      "concession" : false
+    }, {
+      "id" : "P6",
+      "side" : "applicant",
+      "text" : "The Government's argument (D4) that the applicants \"strategically chose illegality\" fundamentally mischaracterizes the nature of political protest in democratic societies: history demonstrates that many of the most impactful forms of political expression — from suffragette chains to civil rights sit-ins — were deliberately designed to transgress legal boundaries precisely because the existing regulatory framework itself was unjust; penalizing such calculated non-compliance punishes not merely a procedural violation but the very essence of dissent that Article 10 exists to protect.",
+      "category" : "public_interest",
+      "strength" : 0.25,
+      "baseScore" : 0.25,
+      "finalStrength" : 0.11249999999999999,
+      "edges" : [ {
+        "from" : "P6",
+        "to" : "NV",
+        "relation" : "attack"
+      }, {
+        "from" : "P6",
+        "to" : "D4",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "Rhetorical appeal to civil-rights history; no concrete legal factor engaged, and D7 effectively neutralizes the analogy.",
+      "factor" : "public_interest",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "P7",
+      "side" : "applicant",
+      "text" : "The domestic court's proportionality analysis was fatally deficient: it assessed the fine solely as a deterrent against \"further breaches of the law\" without ever weighing the competing public interest in allowing citizens to express political views through symbolic protest near the seat of legislative power during a recognized national political crisis, thereby treating the sanction as a purely administrative matter rather than conducting the balancing exercise that Article 10 paragraph 2 requires when freedom of expression is at stake.",
+      "category" : "other",
+      "strength" : 0.78,
+      "baseScore" : 0.78,
+      "finalStrength" : 0.4056,
+      "edges" : [ {
+        "from" : "P7",
+        "to" : "NV",
+        "relation" : "attack"
+      }, {
+        "from" : "P7",
+        "to" : "D6",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "Specific, fact-grounded critique of domestic court's failure to conduct Article 10 § 2 balancing; central to proportionality.",
+      "factor" : "domestic_reasoning",
+      "secondFactor" : "necessity_overall",
+      "concession" : false
+    }, {
+      "id" : "P8",
+      "side" : "applicant",
+      "text" : "Even accepting the Government's premise that the notification requirement was foreseeable, the authorities failed to demonstrate any pressing social need for the interference: the performance lasted 13 minutes, caused no disruption to traffic or public order, involved no violence or hatred, attracted no other participants, and the applicants left voluntarily — yet the state imposed a penal sanction, and the domestic courts never identified what concrete administrative or public-order interest was actually harmed by the applicants' failure to notify.",
+      "category" : "other",
+      "strength" : 0.72,
+      "baseScore" : 0.72,
+      "finalStrength" : 0.36,
+      "edges" : [ {
+        "from" : "P8",
+        "to" : "NV",
+        "relation" : "attack"
+      }, {
+        "from" : "P8",
+        "to" : "D1",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "Concrete facts (13 min, no disruption, no participants) show absence of pressing social need; strong necessity argument.",
+      "factor" : "necessity_overall",
+      "secondFactor" : "competing_interest",
+      "concession" : false
+    }, {
+      "id" : "D7",
+      "side" : "government",
+      "text" : "The applicants' appeal to the legacy of civil-rights protest is a rhetorical appeal that does not engage with the legal reality of this case: unlike those historical examples, the applicants here faced no substantive prohibition on their political expression — they were penalised solely for a procedural failure to notify the authorities, a requirement that applies equally to all organisers of public events regardless of political content, and the modest fine of approximately 250 euros per applicant cannot plausibly be equated with the systemic repression suffered by those historical dissidents.",
+      "category" : "severity_of_sanction",
+      "strength" : 0.55,
+      "baseScore" : 0.55,
+      "finalStrength" : 0.55,
+      "edges" : [ {
+        "from" : "D7",
+        "to" : "V",
+        "relation" : "attack"
+      }, {
+        "from" : "D7",
+        "to" : "P6",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "Effectively rebuts P6 by distinguishing historical civil-rights cases; procedural-only penalty is a valid distinction.",
+      "factor" : "sanction",
+      "secondFactor" : "legal_basis",
+      "concession" : false
+    }, {
+      "id" : "D8",
+      "side" : "government",
+      "text" : "The applicants themselves confirmed at the hearing that an announcement of the event had been published on the website of their organisation, yet they did not follow the legally required procedure of notifying the police three days in advance; the notification requirement serves legitimate administrative purposes — enabling authorities to manage public-space usage, ensure public order, and protect the rights of others — and the applicants' deliberate choice to bypass it cannot be transformed by the Court into a reason why the State should have tolerated the breach.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.5,
+      "baseScore" : 0.5,
+      "finalStrength" : 0.5,
+      "edges" : [ {
+        "from" : "D8",
+        "to" : "V",
+        "relation" : "attack"
+      }, {
+        "from" : "D8",
+        "to" : "P8",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "Identifies legitimate administrative aims and applicants' own admission of bypassing procedure; relevant but contestable.",
+      "factor" : "legitimate_aim",
+      "secondFactor" : "prior_conduct",
+      "concession" : false
+    }, {
+      "id" : "D9",
+      "side" : "government",
+      "text" : "The applicants' argument that the domestic courts failed to conduct a proper Article 10 balancing exercise is undermined by the fact that the applicants themselves never framed their case in Article 10 terms: their initial complaint offered no particular arguments, their counsel ultimately conceded that they had wrongly assumed their actions were lawful, and the second applicant made contradictory statements about advance notification — the domestic court's reasoning must be assessed in the context of the case actually presented to it, not against an ideal standard the applicants themselves did not invoke.",
+      "category" : "other",
+      "strength" : 0.48,
+      "baseScore" : 0.48,
+      "finalStrength" : 0.48,
+      "edges" : [ {
+        "from" : "D9",
+        "to" : "V",
+        "relation" : "attack"
+      }, {
+        "from" : "D9",
+        "to" : "P7",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "Applicants' own litigation failures weaken their domestic-reasoning complaint; tactically effective but contestable.",
+      "factor" : "procedural_fairness",
+      "secondFactor" : "domestic_reasoning",
+      "concession" : false
+    } ],
+    "pruned" : [ ]
+  }
+}

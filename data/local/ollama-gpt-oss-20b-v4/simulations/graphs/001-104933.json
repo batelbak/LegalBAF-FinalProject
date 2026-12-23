@@ -1,0 +1,295 @@
+{
+  "caseId" : "001-104933",
+  "title" : "Žugić v. Croatia",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.5149838
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.5
+  } ],
+  "actualOutcome" : null,
+  "predictedOutcome" : "violation",
+  "violationStrength" : 0.5149838,
+  "noViolationStrength" : 0.5,
+  "arguments" : [ {
+    "id" : "P1",
+    "side" : "applicant",
+    "text" : "The applicant’s statements in his appeal were lawfully protected speech under Article 10(1); the court’s decision to fine him HRK 500 for contempt constitutes an interference with that freedom.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.7,
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Fine for contempt is an interference with protected speech",
+    "factor" : "interference",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P2",
+    "side" : "applicant",
+    "text" : "The fine was imposed pursuant to § 110 of the Civil Procedure Act, a clear and foreseeable legal basis, and the court’s reasoning relied only on the applicant’s own words, showing that the sanction was prescribed by law.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.8,
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Civil Procedure Act §110 is clear, foreseeable and prescribes the sanction",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P3",
+    "side" : "applicant",
+    "text" : "The sanction is disproportionate to the alleged offence; a fine of HRK 500, followed by garnishment of pension, has a chilling effect on legitimate criticism of the judiciary, thereby violating the proportionality requirement of Article 10(2).",
+    "category" : "severity_of_sanction",
+    "strength" : 0.65,
+    "baseScore" : 0.65,
+    "finalStrength" : 0.972,
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Garnishment of pension is disproportionate to the alleged contempt",
+    "factor" : "sanction",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D1",
+    "side" : "government",
+    "text" : "The interference – the fine of HRK 500 and subsequent garnishment – was prescribed by clear and foreseeable law (Civil Procedure Act § 110) and served the legitimate aim of preserving the dignity and proper functioning of the court, a core interest protected by Article 10(2).",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "finalStrength" : 0.5343749999999999,
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "V",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Preserving court dignity is a core interest under Article 10(2)",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D2",
+    "side" : "government",
+    "text" : "The court’s decision to fine the applicant was not an arbitrary or disproportionate penalty; it was a minimal, proportionate sanction for contempt that is routinely applied to deter disrespectful conduct towards judicial officers, thereby satisfying the proportionality requirement of Article 10(2).",
+    "category" : "severity_of_sanction",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.7696,
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "V",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Fine is minimal, routinely applied to deter disrespect",
+    "factor" : "sanction",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D3",
+    "side" : "government",
+    "text" : "The applicant’s appeal contained no explicit threat of violence or incitement; the alleged contempt consisted solely of criticism of the judge’s conduct, which is a protected form of expression under Article 10(1) and therefore cannot justify a punitive sanction.",
+    "category" : "content_and_form",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.705,
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "V",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Expression is criticism, not incitement or threat",
+    "factor" : "incitement",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P4",
+    "side" : "applicant",
+    "text" : "The court’s stated aim – preserving the dignity of the judiciary – does not override the applicant’s right to criticize judicial conduct; the fine was imposed for a mere expression of opinion, not for any threat to court order, thus the interference cannot be said to pursue a legitimate aim within the meaning of Article 10(2).",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "finalStrength" : 0.55,
+    "edges" : [ {
+      "from" : "P4",
+      "to" : "D1",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "0.55",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P5",
+    "side" : "applicant",
+    "text" : "Even if the sanction were routine, the cumulative effect of a fine and pension garnishment for a single statement of opinion is excessive; the proportionality test requires that the measure be the least intrusive means to achieve the legitimate aim, which here was not satisfied.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.46799999999999997,
+    "edges" : [ {
+      "from" : "P5",
+      "to" : "D2",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "0.60",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P6",
+    "side" : "applicant",
+    "text" : "The applicant’s appeal was a protected form of criticism; the court’s sanction, being a punitive fine for such criticism, constitutes a disproportionate restriction and, as such, violates the proportionality requirement of Article 10(2).",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "P6",
+      "to" : "P3",
+      "relation" : "support"
+    } ],
+    "depth" : 2,
+    "rationale" : "0.60",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D4",
+    "side" : "government",
+    "text" : "The sanction of HRK 500 for contempt was imposed pursuant to a clear, foreseeable legal basis – Civil Procedure Act § 110 – and represents the minimal, routinely applied penalty for such conduct, thereby satisfying the proportionality requirement of Article 10(2).",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.7,
+    "edges" : [ {
+      "from" : "D4",
+      "to" : "D2",
+      "relation" : "support"
+    } ],
+    "depth" : 2,
+    "rationale" : "0.70",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D5",
+    "side" : "government",
+    "text" : "Even when combined with the subsequent garnishment of pension, the sanctions are limited to the amount actually owed for the contempt and do not amount to an undue burden; the court’s decision was confined to the monetary fine, not to a blanket deprivation of the applicant’s pension, thus avoiding a disproportionate or coercive effect on his fundamental rights.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "finalStrength" : 0.22000000000000003,
+    "edges" : [ {
+      "from" : "D5",
+      "to" : "P5",
+      "relation" : "attack"
+    } ],
+    "depth" : 3,
+    "rationale" : "0.55",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D6",
+    "side" : "government",
+    "text" : "The fine and garnishment are not a blanket punitive measure against criticism but a specific, proportionate response to a clear case of contempt, a legitimate aim to safeguard the dignity and proper functioning of the judiciary; the applicant’s statements, while protected, did not constitute a threat to court order, so the interference is justified under Article 10(2).",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "finalStrength" : 0.26249999999999996,
+    "edges" : [ {
+      "from" : "D6",
+      "to" : "D1",
+      "relation" : "support"
+    }, {
+      "from" : "D6",
+      "to" : "D3",
+      "relation" : "support"
+    } ],
+    "depth" : 2,
+    "rationale" : "0.75",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P7",
+    "side" : "applicant",
+    "text" : "The court’s reasoning relied solely on the applicant’s own words and did not consider the broader context in which the statements were made, such as the fact that the applicant was responding to alleged judicial misconduct in an ongoing civil proceeding.  Without an assessment of the content’s public interest value, the sanction cannot be said to be tailored to a legitimate aim, thereby breaching Article 10(2).",
+    "category" : "public_interest",
+    "strength" : 0.65,
+    "baseScore" : 0.65,
+    "finalStrength" : 0.65,
+    "edges" : [ {
+      "from" : "P7",
+      "to" : "D6",
+      "relation" : "attack"
+    } ],
+    "depth" : 3,
+    "rationale" : "court failed to assess public‑interest value of the criticism",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P8",
+    "side" : "applicant",
+    "text" : "Even if the fine of HRK 500 is legally prescribed, the subsequent garnishment of the applicant’s pension exceeds the scope of the sanction authorised by § 110, constituting an additional, disproportionate interference that is not justified by any legitimate aim under Article 10(2).",
+    "category" : "severity_of_sanction",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "P8",
+      "to" : "D5",
+      "relation" : "attack"
+    } ],
+    "depth" : 4,
+    "rationale" : "pension garnishment exceeds the sanction prescribed by §110",
+    "factor" : "sanction",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P9",
+    "side" : "applicant",
+    "text" : "The applicant’s statements were a protected form of criticism of judicial conduct, which falls within the core public interest of Article 10(1).  Imposing a punitive fine for such criticism amounts to a chilling effect that deters legitimate scrutiny of the judiciary, violating the proportionality test applied to restrictions on freedom of expression.",
+    "category" : "public_interest",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.8,
+    "edges" : [ {
+      "from" : "P9",
+      "to" : "P3",
+      "relation" : "support"
+    } ],
+    "depth" : 2,
+    "rationale" : "fine creates a chilling effect on legitimate criticism of the judiciary",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  } ],
+  "pruned" : [ ]
+}

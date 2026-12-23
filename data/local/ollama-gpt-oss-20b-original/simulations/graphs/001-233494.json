@@ -1,0 +1,258 @@
+{
+  "caseId" : "001-233494",
+  "title" : "Thomaidis v. Greece",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.88090383176
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.2
+  } ],
+  "actualOutcome" : null,
+  "predictedOutcome" : "violation",
+  "violationStrength" : 0.88090383176,
+  "noViolationStrength" : 0.2,
+  "arguments" : [ {
+    "id" : "P1",
+    "side" : "applicant",
+    "text" : "The domestic authorities’ interference with the applicant’s programme was an unlawful restriction of Article 10 because the information that was broadcast – the witness statement and the intercepted conversations – was already publicly known and did not constitute a matter of public interest that could justify a blanket prohibition. The interference therefore failed the proportionality test required by the Court’s Article 10 jurisprudence.",
+    "category" : "public_interest",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.5604,
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "P1 argues that the broadcasted material was already publicly known and therefore did not constitute a matter of public interest, making the restriction unlawful. The point is about the public‑interest test, so it falls under the public_interest category. The argument is relevant but contestable, hence a 0.6 rating."
+  }, {
+    "id" : "P2",
+    "side" : "applicant",
+    "text" : "The applicant’s programme was a legitimate journalistic endeavour aimed at informing the public about a matter of public concern – the alleged match‑fixing scandal – and the court’s finding that it ‘did not contribute to informing the public’ ignores the fact that the broadcast provided a platform for discussion and analysis of the issue, a purpose that is protected under Article 10.",
+    "category" : "public_interest",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.2618,
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "P2 claims the programme was a legitimate journalistic endeavour aimed at informing the public about a matter of public concern (match‑fixing). This is a public‑interest argument. It is more persuasive than P1, so it receives a 0.7 rating."
+  }, {
+    "id" : "P3",
+    "side" : "applicant",
+    "text" : "The domestic courts’ reliance on Presidential Decree 77/2003 to invalidate the broadcast amounts to an over‑broad application of national law that infringes on the applicant’s right to freedom of expression; Article 10 allows restrictions only when they are “necessary in a democratic society” and “proportionate to the legitimate aim”, and the courts’ decision fails to show that a less restrictive measure could have protected V’s rights.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "finalStrength" : 0.26599999999999996,
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "P3 contests the domestic courts’ reliance on Presidential Decree 77/2003, arguing that the restriction is over‑broad and not proportionate. This concerns the lawfulness and aim of the restriction, so it belongs to the lawfulness_and_aim category. The argument is relevant but contestable, hence a 0.5 rating."
+  }, {
+    "id" : "P4",
+    "side" : "applicant",
+    "text" : "Reinforcement: The witness statement was not yet part of the public domain at the time of the first broadcast; it was only released to the press after the court’s ruling in 2013. The applicant therefore relied on unpublished investigative material that was genuinely relevant to the public debate on match‑fixing, and the subsequent prohibition of its transmission cannot be justified as a blanket restriction on Article 10.",
+    "category" : "public_interest",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "finalStrength" : 0.3,
+    "edges" : [ {
+      "from" : "P4",
+      "to" : "P1",
+      "relation" : "support"
+    } ],
+    "depth" : 2,
+    "rationale" : "P4 argues that the witness statement was unpublished at the time of broadcast, thus contributing to a public debate on match‑fixing. The point is about the relevance of the content to public interest, so it falls under the public_interest category. The argument is weak because the court later found the statement already known and the restriction was justified, giving it a low intrinsic weight."
+  }, {
+    "id" : "P5",
+    "side" : "applicant",
+    "text" : "Reinforcement: The programme’s overall objective was to expose a systemic problem in Greek football, a matter that falls squarely within the ‘public interest’ category recognized by the Court. The mere fact that the information was later confirmed by the courts does not erase its initial relevance; the broadcast contributed to the public’s right to know and to scrutinise the governing bodies of sport, a purpose protected by Article 10.",
+    "category" : "public_interest",
+    "strength" : 0.35,
+    "baseScore" : 0.35,
+    "finalStrength" : 0.35,
+    "edges" : [ {
+      "from" : "P5",
+      "to" : "P2",
+      "relation" : "support"
+    } ],
+    "depth" : 2,
+    "rationale" : "P5 reinforces that the programme’s aim was to expose systemic problems in Greek football, a matter of public interest. It is a public_interest argument, but its weight is limited by the court’s finding that the broadcast did not add new information, hence a moderate but not decisive strength."
+  }, {
+    "id" : "P6",
+    "side" : "applicant",
+    "text" : "Rebuttal to P3: The domestic courts did not merely apply Presidential Decree 77/2003 in a blanket fashion; they applied it to specific, unlawful acts – the publication of a witness statement from a criminal investigation and the reading of unlawfully intercepted conversations. The decree expressly prohibits such acts precisely to safeguard the privacy of individuals and the integrity of ongoing investigations. The Court’s application of the decree was thus a narrow, proportionate measure aimed at protecting the rights of V M and the integrity of the criminal process, not a coercive restriction on the applicant’s freedom of expression.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "finalStrength" : 0.5,
+    "edges" : [ {
+      "from" : "P6",
+      "to" : "P3",
+      "relation" : "support"
+    } ],
+    "depth" : 2,
+    "rationale" : "P6 contests that the decree was applied narrowly to unlawful acts, arguing that this is a proportionate measure protecting privacy and the criminal process. This is a lawfulness_and_aim argument, and its intrinsic weight is moderate because the courts accepted the narrow application."
+  }, {
+    "id" : "D1",
+    "side" : "government",
+    "text" : "The domestic authorities’ restriction was necessary to safeguard V M’s right to privacy and the integrity of the ongoing criminal investigation, both legitimate aims protected under Article 10. The publication of a witness statement and unlawfully intercepted conversations would have prejudice the investigative process and potentially compromised the trial, thereby justifying the restriction as proportionate to the aim of preserving the rule of law.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.7,
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "P1",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "D1 claims the restriction was necessary to safeguard V M’s privacy and the integrity of the ongoing investigation, a legitimate aim under Article 10. The argument is strong because it aligns with the court’s reasoning and the proportionality test."
+  }, {
+    "id" : "D2",
+    "side" : "government",
+    "text" : "The Court’s finding that the programme ‘did not contribute to informing the public’ ignores that the broadcast was an integral part of a broader public debate on match‑fixing, a matter that falls squarely within the Court’s definition of public interest. The programme provided context, analysis, and a platform for discussion, thereby fulfilling the democratic function of the media and making the restriction an unjustified interference with the applicant’s freedom of expression.",
+    "category" : "public_interest",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "P2",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "D2 argues that the programme contributed to a broader public debate on match‑fixing, thus falling under public_interest. It is relatively strong because it counters the court’s finding that the broadcast did not inform the public, but the court’s decision weakens it."
+  }, {
+    "id" : "D3",
+    "side" : "government",
+    "text" : "The application of Presidential Decree 77/2003 was not an over‑broad, blanket restriction but a narrow, targeted measure that applied only to the unlawful act of publishing a witness statement from an ongoing criminal investigation and the airing of unlawfully intercepted conversations. The decree’s specific prohibitions were aimed at protecting the privacy of individuals and the integrity of the criminal process, not at censoring the applicant’s overall journalistic activity.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "P3",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "D3 mirrors P6 from the government side, asserting that the decree was narrowly applied to protect privacy and the criminal process. It is a lawfulness_and_aim argument with moderate weight, as the courts accepted the narrow application."
+  }, {
+    "id" : "P7",
+    "side" : "applicant",
+    "text" : "The Court’s reliance on Presidential Decree 77/2003 to prohibit the broadcast constituted a blanket restriction that failed the proportionality test. The decree expressly bars only the publication of material from an ongoing criminal investigation or unlawfully intercepted communications; it does not prohibit the entire programme, which remained a legitimate journalistic activity covering a matter of public interest.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "P7",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "P7 argues that the restriction imposed by Presidential Decree 77/2003 is a blanket prohibition that fails proportionality, a point that concerns the legality and purpose of the restriction under Article 10."
+  }, {
+    "id" : "P8",
+    "side" : "applicant",
+    "text" : "D1’s claim that the restriction was necessary to protect V M’s privacy and the integrity of the criminal process is misplaced. The witness statement and the intercepted conversations were already part of the public record by the time of the broadcasts, and their disclosure did not threaten the investigation or the trial, as the proceedings had already concluded in 2011 and the defendant was acquitted in 2021.",
+    "category" : "truth_and_verification",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.7,
+    "edges" : [ {
+      "from" : "P8",
+      "to" : "P1",
+      "relation" : "support"
+    } ],
+    "depth" : 2,
+    "rationale" : "P8 asserts that the witness statement and intercepted conversations were already part of the public record, addressing the factual status of the material and its relevance to the public debate."
+  }, {
+    "id" : "P9",
+    "side" : "applicant",
+    "text" : "P4 is strengthened by the fact that the witness statement was still confidential at the time of the first broadcast; the applicant relied on unpublished investigative material that was genuinely relevant to the public debate on match‑fixing, and the subsequent prohibition cannot be justified as a blanket restriction on Article 10.",
+    "category" : "truth_and_verification",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "P9",
+      "to" : "P1",
+      "relation" : "support"
+    } ],
+    "depth" : 2,
+    "rationale" : "P9 contends that the witness statement was still confidential at the time of the broadcast, again dealing with the factual nature of the material and its unpublished status."
+  }, {
+    "id" : "D4",
+    "side" : "government",
+    "text" : "The application of Presidential Decree 77/2003 was justified because the witness statement and the intercepted conversations were still part of an ongoing criminal investigation at the time of the broadcasts, and their disclosure could have prejudiced the rights of the accused and the integrity of the judicial process. The decree therefore protects a legitimate aim – safeguarding the fair administration of justice – which is a recognized exception to Article 10, and the restriction is proportionate as it applies only to the specific unlawful acts of publication, not to the entire programme.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.8,
+    "edges" : [ {
+      "from" : "D4",
+      "to" : "P1",
+      "relation" : "attack"
+    }, {
+      "from" : "D4",
+      "to" : "P2",
+      "relation" : "attack"
+    }, {
+      "from" : "D4",
+      "to" : "P3",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "D4 defends the application of Presidential Decree 77/2003 as a legitimate, proportionate measure to safeguard the fair administration of justice, a core issue of the lawfulness of the restriction."
+  }, {
+    "id" : "D5",
+    "side" : "government",
+    "text" : "The domestic courts correctly assessed that the information broadcast had no added value for the public debate, because the allegations had already been widely reported by mainstream media and the court’s own findings had confirmed the veracity of the claims. Consequently, the broadcast failed the ‘public interest’ test, and the restriction was necessary to prevent the re‑emergence of potentially defamatory content that could harm V M’s reputation, an interest protected under Article 14 of the Constitution and the European Convention on Human Rights.",
+    "category" : "public_interest",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.7,
+    "edges" : [ {
+      "from" : "D5",
+      "to" : "P1",
+      "relation" : "attack"
+    }, {
+      "from" : "D5",
+      "to" : "P2",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "D5 argues that the broadcast added no new value to the public debate, thereby questioning whether the content fell within the public‑interest exception to Article 10."
+  }, {
+    "id" : "D6",
+    "side" : "government",
+    "text" : "The alleged ‘insulting’ tone of the programme was not an isolated stylistic choice but a deliberate strategy to provoke a hostile narrative against V M, which the courts found to be a form of harassment. This aligns with the jurisprudence that permits restrictions when a broadcast is used as a vehicle for personal attacks rather than for genuine public interest journalism, thereby upholding the proportionality requirement of Article 10.",
+    "category" : "content_and_form",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "D6",
+      "to" : "P3",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "D6 claims the programme’s insulting tone constituted harassment rather than genuine journalism, a point that concerns the form and tone of the publication."
+  } ],
+  "pruned" : [ ]
+}

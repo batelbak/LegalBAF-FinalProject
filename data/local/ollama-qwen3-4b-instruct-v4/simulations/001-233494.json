@@ -1,0 +1,783 @@
+{
+  "caseId" : "001-233494",
+  "title" : "Thomaidis v. Greece",
+  "rounds" : 3,
+  "maxArguments" : 3,
+  "events" : [ {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P1",
+    "text" : "The broadcasting of unlawfully intercepted conversations and a witness statement from a criminal investigation file, which had already been publicly known, was not necessary for public awareness and served no legitimate public interest, as no new information was disclosed or a meaningful discussion on match fixing initiated.",
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "V",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P2",
+    "text" : "The domestic courts found that the programmes were designed to insult V.M. and that the dissemination of unlawfully intercepted material and an investigation file statement was disproportionate, lacking a clear legal basis for such a restriction on journalistic expression, and thus failed to meet the requirement of a clear and foreseeable law.",
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "NV",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P3",
+    "text" : "The applicant, as the main presenter of a nationwide television programme, had no obligation to prevent the reading of defamatory and unlawful content by a guest, and the failure to moderate such content did not constitute a violation of the principle of fair play, but rather reflected a failure by the domestic courts to assess the role of the speaker and the context of public discourse in journalism.",
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "V",
+      "relation" : "support"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D1",
+    "text" : "The interference was prescribed by Presidential Decree no. 77/2003, which prohibits the dissemination of materials from criminal investigations and unlawfully intercepted conversations, and is a clear and foreseeable law that applies to the broadcasting of such content in public media.",
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "V",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D2",
+    "text" : "The aim of protecting the reputation of a public figure in a high-profile institutional context—such as football governance—where public trust is essential, is a legitimate aim under Article 10, as it serves the integrity of public institutions and the public interest in fair and credible sports administration.",
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "V",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "present",
+    "round" : 1,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D3",
+    "text" : "The broadcasting of unlawfully intercepted conversations and an investigation file statement, which were already publicly known and defamatory, served no public interest in informing the public, as no new information was disclosed or a meaningful discussion on match fixing initiated, and thus the interference was necessary to prevent harm to a public figure’s reputation and to maintain public confidence in football governance.",
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "V",
+      "relation" : "attack"
+    } ]
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "P1",
+    "category" : "public_interest",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "rationale" : "No new info; no meaningful discussion on match fixing",
+    "strengths" : {
+      "V" : 0.875,
+      "NV" : 0.5,
+      "P1" : 0.75
+    },
+    "violationStrength" : 0.875,
+    "noViolationStrength" : 0.5,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "P2",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "rationale" : "Domestic courts failed to show clear, foreseeable law",
+    "strengths" : {
+      "V" : 0.875,
+      "NV" : 0.2,
+      "P1" : 0.75,
+      "P2" : 0.6
+    },
+    "violationStrength" : 0.875,
+    "noViolationStrength" : 0.2,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "P3",
+    "category" : "other",
+    "strength" : 0.45,
+    "baseScore" : 0.45,
+    "rationale" : "Main presenter has no duty to moderate guest content",
+    "strengths" : {
+      "V" : 0.9312499999999999,
+      "NV" : 0.2,
+      "P1" : 0.75,
+      "P2" : 0.6,
+      "P3" : 0.45
+    },
+    "violationStrength" : 0.9312499999999999,
+    "noViolationStrength" : 0.2,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "D1",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.9,
+    "baseScore" : 0.9,
+    "rationale" : "Presidential Decree 77/2003 is clear and foreseeable",
+    "strengths" : {
+      "V" : 0.48124999999999996,
+      "NV" : 0.2,
+      "P1" : 0.75,
+      "P2" : 0.6,
+      "P3" : 0.45,
+      "D1" : 0.9
+    },
+    "violationStrength" : 0.48124999999999996,
+    "noViolationStrength" : 0.2,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "D2",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "rationale" : "Protection of public figure's reputation in football governance is legitimate",
+    "strengths" : {
+      "V" : 0.43875,
+      "NV" : 0.2,
+      "P1" : 0.75,
+      "P2" : 0.6,
+      "P3" : 0.45,
+      "D1" : 0.9,
+      "D2" : 0.85
+    },
+    "violationStrength" : 0.43875,
+    "noViolationStrength" : 0.2,
+    "leading" : "violation"
+  }, {
+    "type" : "weigh",
+    "round" : 1,
+    "argumentId" : "D3",
+    "category" : "public_interest",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "rationale" : "No new info; no public discussion on match fixing",
+    "strengths" : {
+      "V" : 0.43349999999999994,
+      "NV" : 0.2,
+      "P1" : 0.75,
+      "P2" : 0.6,
+      "P3" : 0.45,
+      "D1" : 0.9,
+      "D2" : 0.85,
+      "D3" : 0.7
+    },
+    "violationStrength" : 0.43349999999999994,
+    "noViolationStrength" : 0.2,
+    "leading" : "violation"
+  }, {
+    "type" : "link",
+    "round" : 2,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P1",
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "strengths" : {
+      "V" : 0.43349999999999994,
+      "NV" : 0.04999999999999993,
+      "P1" : 0.75,
+      "P2" : 0.6,
+      "P3" : 0.45,
+      "D1" : 0.9,
+      "D2" : 0.85,
+      "D3" : 0.7
+    },
+    "violationStrength" : 0.43349999999999994,
+    "noViolationStrength" : 0.04999999999999993,
+    "leading" : "violation"
+  }, {
+    "type" : "link",
+    "round" : 2,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P3",
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "D3",
+      "relation" : "attack"
+    } ],
+    "strengths" : {
+      "V" : 0.4358625,
+      "NV" : 0.04999999999999993,
+      "P1" : 0.75,
+      "P2" : 0.6,
+      "P3" : 0.45,
+      "D1" : 0.9,
+      "D2" : 0.85,
+      "D3" : 0.38499999999999995
+    },
+    "violationStrength" : 0.4358625,
+    "noViolationStrength" : 0.04999999999999993,
+    "leading" : "violation"
+  }, {
+    "type" : "link",
+    "round" : 2,
+    "agent" : "prosecutor",
+    "side" : "applicant",
+    "argumentId" : "P2",
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "D1",
+      "relation" : "attack"
+    } ],
+    "strengths" : {
+      "V" : 0.46076999999999996,
+      "NV" : 0.04999999999999993,
+      "P1" : 0.75,
+      "P2" : 0.6,
+      "P3" : 0.45,
+      "D1" : 0.36,
+      "D2" : 0.85,
+      "D3" : 0.38499999999999995
+    },
+    "violationStrength" : 0.46076999999999996,
+    "noViolationStrength" : 0.04999999999999993,
+    "leading" : "violation"
+  }, {
+    "type" : "link",
+    "round" : 2,
+    "agent" : "defense",
+    "side" : "government",
+    "argumentId" : "D3",
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "P1",
+      "relation" : "attack"
+    } ],
+    "strengths" : {
+      "V" : 0.38136375,
+      "NV" : 0.10775000000000001,
+      "P1" : 0.46125000000000005,
+      "P2" : 0.6,
+      "P3" : 0.45,
+      "D1" : 0.36,
+      "D2" : 0.85,
+      "D3" : 0.38499999999999995
+    },
+    "violationStrength" : 0.38136375,
+    "noViolationStrength" : 0.10775000000000001,
+    "leading" : "violation"
+  }, {
+    "type" : "verdict",
+    "violationStrength" : 0.38136375,
+    "noViolationStrength" : 0.10775000000000001,
+    "strengths" : {
+      "V" : 0.38136375,
+      "NV" : 0.10775000000000001,
+      "P1" : 0.46125000000000005,
+      "P2" : 0.6,
+      "P3" : 0.45,
+      "D1" : 0.36,
+      "D2" : 0.85,
+      "D3" : 0.38499999999999995
+    },
+    "predicted" : "violation",
+    "actual" : null,
+    "semantics" : "DF-QuAD",
+    "alternatives" : {
+      "df-quad" : {
+        "name" : "DF-QuAD",
+        "violationStrength" : 0.38136375,
+        "noViolationStrength" : 0.10775000000000001,
+        "leading" : "violation"
+      },
+      "quad" : {
+        "name" : "QuAD",
+        "violationStrength" : 0.440681875,
+        "noViolationStrength" : 0.10775000000000001,
+        "leading" : "violation"
+      },
+      "euler" : {
+        "name" : "Euler-based",
+        "violationStrength" : 0.3452688835688288,
+        "noViolationStrength" : 0.3410709155732301,
+        "leading" : "violation"
+      }
+    }
+  } ],
+  "transcript" : [ {
+    "round" : 1,
+    "argumentId" : "P1",
+    "side" : "applicant",
+    "text" : "The broadcasting of unlawfully intercepted conversations and a witness statement from a criminal investigation file, which had already been publicly known, was not necessary for public awareness and served no legitimate public interest, as no new information was disclosed or a meaningful discussion on match fixing initiated.",
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "P2",
+    "side" : "applicant",
+    "text" : "The domestic courts found that the programmes were designed to insult V.M. and that the dissemination of unlawfully intercepted material and an investigation file statement was disproportionate, lacking a clear legal basis for such a restriction on journalistic expression, and thus failed to meet the requirement of a clear and foreseeable law.",
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "P3",
+    "side" : "applicant",
+    "text" : "The applicant, as the main presenter of a nationwide television programme, had no obligation to prevent the reading of defamatory and unlawful content by a guest, and the failure to moderate such content did not constitute a violation of the principle of fair play, but rather reflected a failure by the domestic courts to assess the role of the speaker and the context of public discourse in journalism.",
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "D1",
+    "side" : "government",
+    "text" : "The interference was prescribed by Presidential Decree no. 77/2003, which prohibits the dissemination of materials from criminal investigations and unlawfully intercepted conversations, and is a clear and foreseeable law that applies to the broadcasting of such content in public media.",
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "V",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "D2",
+    "side" : "government",
+    "text" : "The aim of protecting the reputation of a public figure in a high-profile institutional context—such as football governance—where public trust is essential, is a legitimate aim under Article 10, as it serves the integrity of public institutions and the public interest in fair and credible sports administration.",
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "V",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 1,
+    "argumentId" : "D3",
+    "side" : "government",
+    "text" : "The broadcasting of unlawfully intercepted conversations and an investigation file statement, which were already publicly known and defamatory, served no public interest in informing the public, as no new information was disclosed or a meaningful discussion on match fixing initiated, and thus the interference was necessary to prevent harm to a public figure’s reputation and to maintain public confidence in football governance.",
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "V",
+      "relation" : "attack"
+    } ],
+    "reuse" : false,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "P1",
+    "side" : "applicant",
+    "text" : "The broadcasting of unlawfully intercepted conversations and a witness statement from a criminal investigation file, which had already been publicly known, was not necessary for public awareness and served no legitimate public interest, as no new information was disclosed or a meaningful discussion on match fixing initiated.",
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "reuse" : true,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "P3",
+    "side" : "applicant",
+    "text" : "The applicant, as the main presenter of a nationwide television programme, had no obligation to prevent the reading of defamatory and unlawful content by a guest, and the failure to moderate such content did not constitute a violation of the principle of fair play, but rather reflected a failure by the domestic courts to assess the role of the speaker and the context of public discourse in journalism.",
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "D3",
+      "relation" : "attack"
+    } ],
+    "reuse" : true,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "P2",
+    "side" : "applicant",
+    "text" : "The domestic courts found that the programmes were designed to insult V.M. and that the dissemination of unlawfully intercepted material and an investigation file statement was disproportionate, lacking a clear legal basis for such a restriction on journalistic expression, and thus failed to meet the requirement of a clear and foreseeable law.",
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "D1",
+      "relation" : "attack"
+    } ],
+    "reuse" : true,
+    "duplicateOf" : null
+  }, {
+    "round" : 2,
+    "argumentId" : "D3",
+    "side" : "government",
+    "text" : "The broadcasting of unlawfully intercepted conversations and an investigation file statement, which were already publicly known and defamatory, served no public interest in informing the public, as no new information was disclosed or a meaningful discussion on match fixing initiated, and thus the interference was necessary to prevent harm to a public figure’s reputation and to maintain public confidence in football governance.",
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "P1",
+      "relation" : "attack"
+    } ],
+    "reuse" : true,
+    "duplicateOf" : null
+  } ],
+  "timeline" : [ {
+    "round" : 1,
+    "arguments" : 6,
+    "violationStrength" : 0.43349999999999994,
+    "noViolationStrength" : 0.2,
+    "leading" : "violation"
+  }, {
+    "round" : 2,
+    "arguments" : 6,
+    "violationStrength" : 0.38136375,
+    "noViolationStrength" : 0.10775000000000001,
+    "leading" : "violation"
+  }, {
+    "round" : 3,
+    "arguments" : 6,
+    "violationStrength" : 0.38136375,
+    "noViolationStrength" : 0.10775000000000001,
+    "leading" : "violation"
+  } ],
+  "assessment" : [ {
+    "argument" : {
+      "id" : "P1",
+      "side" : "applicant",
+      "text" : "The broadcasting of unlawfully intercepted conversations and a witness statement from a criminal investigation file, which had already been publicly known, was not necessary for public awareness and served no legitimate public interest, as no new information was disclosed or a meaningful discussion on match fixing initiated."
+    },
+    "category" : "PUBLIC_INTEREST",
+    "strength" : 0.75,
+    "rationale" : "No new info; no meaningful discussion on match fixing",
+    "duplicateOf" : null,
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P2",
+      "side" : "applicant",
+      "text" : "The domestic courts found that the programmes were designed to insult V.M. and that the dissemination of unlawfully intercepted material and an investigation file statement was disproportionate, lacking a clear legal basis for such a restriction on journalistic expression, and thus failed to meet the requirement of a clear and foreseeable law."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.6,
+    "rationale" : "Domestic courts failed to show clear, foreseeable law",
+    "duplicateOf" : null,
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "P3",
+      "side" : "applicant",
+      "text" : "The applicant, as the main presenter of a nationwide television programme, had no obligation to prevent the reading of defamatory and unlawful content by a guest, and the failure to moderate such content did not constitute a violation of the principle of fair play, but rather reflected a failure by the domestic courts to assess the role of the speaker and the context of public discourse in journalism."
+    },
+    "category" : "OTHER",
+    "strength" : 0.45,
+    "rationale" : "Main presenter has no duty to moderate guest content",
+    "duplicateOf" : null,
+    "factor" : "speaker_role",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D1",
+      "side" : "government",
+      "text" : "The interference was prescribed by Presidential Decree no. 77/2003, which prohibits the dissemination of materials from criminal investigations and unlawfully intercepted conversations, and is a clear and foreseeable law that applies to the broadcasting of such content in public media."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.9,
+    "rationale" : "Presidential Decree 77/2003 is clear and foreseeable",
+    "duplicateOf" : null,
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D2",
+      "side" : "government",
+      "text" : "The aim of protecting the reputation of a public figure in a high-profile institutional context—such as football governance—where public trust is essential, is a legitimate aim under Article 10, as it serves the integrity of public institutions and the public interest in fair and credible sports administration."
+    },
+    "category" : "LAWFULNESS_AND_AIM",
+    "strength" : 0.85,
+    "rationale" : "Protection of public figure's reputation in football governance is legitimate",
+    "duplicateOf" : null,
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "argument" : {
+      "id" : "D3",
+      "side" : "government",
+      "text" : "The broadcasting of unlawfully intercepted conversations and an investigation file statement, which were already publicly known and defamatory, served no public interest in informing the public, as no new information was disclosed or a meaningful discussion on match fixing initiated, and thus the interference was necessary to prevent harm to a public figure’s reputation and to maintain public confidence in football governance."
+    },
+    "category" : "PUBLIC_INTEREST",
+    "strength" : 0.7,
+    "rationale" : "No new info; no public discussion on match fixing",
+    "duplicateOf" : null,
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  } ],
+  "pruned" : { },
+  "violationStrength" : 0.38136375,
+  "noViolationStrength" : 0.10775000000000001,
+  "strengths" : {
+    "V" : 0.38136375,
+    "NV" : 0.10775000000000001,
+    "P1" : 0.46125000000000005,
+    "P2" : 0.6,
+    "P3" : 0.45,
+    "D1" : 0.36,
+    "D2" : 0.85,
+    "D3" : 0.38499999999999995
+  },
+  "predicted" : "violation",
+  "actual" : null,
+  "semantics" : "DF-QuAD",
+  "alternatives" : {
+    "df-quad" : {
+      "name" : "DF-QuAD",
+      "violationStrength" : 0.38136375,
+      "noViolationStrength" : 0.10775000000000001,
+      "leading" : "violation"
+    },
+    "quad" : {
+      "name" : "QuAD",
+      "violationStrength" : 0.440681875,
+      "noViolationStrength" : 0.10775000000000001,
+      "leading" : "violation"
+    },
+    "euler" : {
+      "name" : "Euler-based",
+      "violationStrength" : 0.3452688835688288,
+      "noViolationStrength" : 0.3410709155732301,
+      "leading" : "violation"
+    }
+  },
+  "comparison" : {
+    "actual" : null,
+    "simulated" : {
+      "predicted" : "violation",
+      "violationStrength" : 0.38136375,
+      "noViolationStrength" : 0.10775000000000001,
+      "margin" : 0.27361375,
+      "arguments" : {
+        "applicant" : 3,
+        "government" : 3
+      },
+      "attacks" : 8,
+      "supports" : 2,
+      "maxDepth" : 1,
+      "multiTarget" : 4,
+      "baseScoreByCategory" : {
+        "applicant" : {
+          "lawfulness_and_aim" : 0.6,
+          "other" : 0.45,
+          "public_interest" : 0.75
+        },
+        "government" : {
+          "lawfulness_and_aim" : 1.75,
+          "public_interest" : 0.7
+        }
+      }
+    },
+    "recorded" : {
+      "predicted" : "no_violation",
+      "violationStrength" : 0.4385902937499999,
+      "noViolationStrength" : 0.5,
+      "margin" : -0.061409706250000085,
+      "arguments" : {
+        "applicant" : 3,
+        "government" : 6
+      },
+      "attacks" : 7,
+      "supports" : 2,
+      "maxDepth" : 2,
+      "multiTarget" : 0,
+      "baseScoreByCategory" : {
+        "applicant" : {
+          "public_interest" : 0.75,
+          "severity_of_sanction" : 0.5,
+          "truth_and_verification" : 0.45
+        },
+        "government" : {
+          "lawfulness_and_aim" : 1.05,
+          "other" : 0.7,
+          "public_interest" : 0.9,
+          "severity_of_sanction" : 0.35,
+          "truth_and_verification" : 0.85
+        }
+      }
+    },
+    "simulatedMatchesActual" : false,
+    "simulatedMatchesRecorded" : false,
+    "leaderChangedInRounds" : [ ],
+    "settledFromRound" : 1
+  },
+  "graph" : {
+    "caseId" : "001-233494",
+    "title" : "Thomaidis v. Greece",
+    "decisions" : [ {
+      "id" : "V",
+      "text" : "There has been a violation of Article 10 of the Convention.",
+      "outcome" : "violation",
+      "strength" : 0.38136375
+    }, {
+      "id" : "NV",
+      "text" : "There has been no violation of Article 10 of the Convention.",
+      "outcome" : "no_violation",
+      "strength" : 0.10775000000000001
+    } ],
+    "actualOutcome" : null,
+    "predictedOutcome" : "violation",
+    "violationStrength" : 0.38136375,
+    "noViolationStrength" : 0.10775000000000001,
+    "arguments" : [ {
+      "id" : "P1",
+      "side" : "applicant",
+      "text" : "The broadcasting of unlawfully intercepted conversations and a witness statement from a criminal investigation file, which had already been publicly known, was not necessary for public awareness and served no legitimate public interest, as no new information was disclosed or a meaningful discussion on match fixing initiated.",
+      "category" : "public_interest",
+      "strength" : 0.75,
+      "baseScore" : 0.75,
+      "finalStrength" : 0.46125000000000005,
+      "edges" : [ {
+        "from" : "P1",
+        "to" : "V",
+        "relation" : "support"
+      }, {
+        "from" : "P1",
+        "to" : "NV",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "No new info; no meaningful discussion on match fixing",
+      "factor" : "public_interest",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "P2",
+      "side" : "applicant",
+      "text" : "The domestic courts found that the programmes were designed to insult V.M. and that the dissemination of unlawfully intercepted material and an investigation file statement was disproportionate, lacking a clear legal basis for such a restriction on journalistic expression, and thus failed to meet the requirement of a clear and foreseeable law.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.6,
+      "baseScore" : 0.6,
+      "finalStrength" : 0.6,
+      "edges" : [ {
+        "from" : "P2",
+        "to" : "NV",
+        "relation" : "attack"
+      }, {
+        "from" : "P2",
+        "to" : "D1",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "Domestic courts failed to show clear, foreseeable law",
+      "factor" : "legal_basis",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "P3",
+      "side" : "applicant",
+      "text" : "The applicant, as the main presenter of a nationwide television programme, had no obligation to prevent the reading of defamatory and unlawful content by a guest, and the failure to moderate such content did not constitute a violation of the principle of fair play, but rather reflected a failure by the domestic courts to assess the role of the speaker and the context of public discourse in journalism.",
+      "category" : "other",
+      "strength" : 0.45,
+      "baseScore" : 0.45,
+      "finalStrength" : 0.45,
+      "edges" : [ {
+        "from" : "P3",
+        "to" : "V",
+        "relation" : "support"
+      }, {
+        "from" : "P3",
+        "to" : "D3",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "Main presenter has no duty to moderate guest content",
+      "factor" : "speaker_role",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "D1",
+      "side" : "government",
+      "text" : "The interference was prescribed by Presidential Decree no. 77/2003, which prohibits the dissemination of materials from criminal investigations and unlawfully intercepted conversations, and is a clear and foreseeable law that applies to the broadcasting of such content in public media.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.9,
+      "baseScore" : 0.9,
+      "finalStrength" : 0.36,
+      "edges" : [ {
+        "from" : "D1",
+        "to" : "V",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "Presidential Decree 77/2003 is clear and foreseeable",
+      "factor" : "legal_basis",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "D2",
+      "side" : "government",
+      "text" : "The aim of protecting the reputation of a public figure in a high-profile institutional context—such as football governance—where public trust is essential, is a legitimate aim under Article 10, as it serves the integrity of public institutions and the public interest in fair and credible sports administration.",
+      "category" : "lawfulness_and_aim",
+      "strength" : 0.85,
+      "baseScore" : 0.85,
+      "finalStrength" : 0.85,
+      "edges" : [ {
+        "from" : "D2",
+        "to" : "V",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "Protection of public figure's reputation in football governance is legitimate",
+      "factor" : "legitimate_aim",
+      "secondFactor" : null,
+      "concession" : false
+    }, {
+      "id" : "D3",
+      "side" : "government",
+      "text" : "The broadcasting of unlawfully intercepted conversations and an investigation file statement, which were already publicly known and defamatory, served no public interest in informing the public, as no new information was disclosed or a meaningful discussion on match fixing initiated, and thus the interference was necessary to prevent harm to a public figure’s reputation and to maintain public confidence in football governance.",
+      "category" : "public_interest",
+      "strength" : 0.7,
+      "baseScore" : 0.7,
+      "finalStrength" : 0.38499999999999995,
+      "edges" : [ {
+        "from" : "D3",
+        "to" : "V",
+        "relation" : "attack"
+      }, {
+        "from" : "D3",
+        "to" : "P1",
+        "relation" : "attack"
+      } ],
+      "depth" : 1,
+      "rationale" : "No new info; no public discussion on match fixing",
+      "factor" : "public_interest",
+      "secondFactor" : null,
+      "concession" : false
+    } ],
+    "pruned" : [ ]
+  }
+}

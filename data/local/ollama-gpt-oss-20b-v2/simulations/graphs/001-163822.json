@@ -1,0 +1,303 @@
+{
+  "caseId" : "001-163822",
+  "title" : "Soares v. Portugal",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.99746875
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.6722996226875
+  } ],
+  "actualOutcome" : null,
+  "predictedOutcome" : "violation",
+  "violationStrength" : 0.99746875,
+  "noViolationStrength" : 0.6722996226875,
+  "arguments" : [ {
+    "id" : "P1",
+    "side" : "applicant",
+    "text" : "The applicant’s email was intercepted, forwarded, investigated, and ultimately resulted in criminal conviction and disciplinary sanction – a clear interference with his freedom of expression, which is protected under Article 10(1).",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "finalStrength" : 0.55,
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Interference present but legal basis exists",
+    "factor" : "interference",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P2",
+    "side" : "applicant",
+    "text" : "The domestic authorities’ interference pursued the legitimate aim of protecting the reputation of a public official (Commander M.C.) and the integrity of the National Republican Guard, but the means employed were disproportionate: the proceedings were initiated without any evidence of wrongdoing, and the applicant was convicted for allegations that were later found to be baseless.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "finalStrength" : 0.85,
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Disproportionate means despite legitimate aim",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P3",
+    "side" : "applicant",
+    "text" : "The applicant’s statement concerned a matter of public interest – alleged misuse of public funds for a Christmas dinner – and the applicant was a public servant himself, thus the expression had a public nature. The Court’s case‑law requires that any restriction on such speech be narrowly tailored and necessary, which was not the case here.",
+    "category" : "public_interest",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "finalStrength" : 0.75,
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Public‑interest content requires narrow tailoring",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D1",
+    "side" : "government",
+    "text" : "The interference with the applicant’s freedom of expression was prescribed by law: Article 10(2) expressly allows restrictions for the protection of the reputation of a public official, and the criminal law providing for aggravated defamation is a clear, foreseeable legal basis for the proceedings and the conviction. This satisfies the first requirement for a lawful restriction, thereby supporting NV.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.9,
+    "baseScore" : 0.9,
+    "finalStrength" : 0.9,
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "NV",
+      "relation" : "support"
+    }, {
+      "from" : "D1",
+      "to" : "P7",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Clear, foreseeable legal basis under Article 10(2)",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D2",
+    "side" : "government",
+    "text" : "The domestic authorities pursued a legitimate aim – the protection of the honour, dignity and professional reputation of Commander M.C. and the integrity of the National Republican Guard – which is a recognised legitimate objective under Article 10(2). The investigations were carried out by competent bodies (the Inspectorate, the public prosecutor’s office, and the Guard’s disciplinary system), ensuring that the restriction served a lawful purpose and not a pre‑textual motive.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.8,
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "NV",
+      "relation" : "support"
+    }, {
+      "from" : "D2",
+      "to" : "P6",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Legitimate aim of protecting official’s reputation",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D3",
+    "side" : "government",
+    "text" : "The restriction was necessary and proportionate: the criminal conviction was based on the court’s finding that the applicant intentionally made false statements that harmed Commander M.C.’s reputation, and the disciplinary sanction of a six‑day suspension, suspended for twelve months, was a mild internal penalty for a breach of duty. No less restrictive means (e.g., a warning or a civil injunction) would have been sufficient to safeguard the public official’s reputation, given the seriousness of the alleged defamation.",
+    "category" : "other",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "finalStrength" : 0.85,
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "NV",
+      "relation" : "support"
+    }, {
+      "from" : "D3",
+      "to" : "P5",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Necessity and proportionality of sanctions",
+    "factor" : "necessity_overall",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P4",
+    "side" : "applicant",
+    "text" : "The court must first assess whether the interference was indeed a restriction under Article 10(2); the mere existence of a criminal offence of defamation does not automatically render the measures prescribed by law. In the present case, the criminal proceedings were initiated on the basis of an unverified rumour, and the subsequent conviction was based solely on the applicant’s own admission of intent, without any corroborating evidence that the allegations were false. Therefore, the restriction lacks a clear legal basis and cannot be deemed a lawful interference, undermining D1’s claim that the proceedings were “prescribed by law.”",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.65,
+    "baseScore" : 0.65,
+    "finalStrength" : 0.13,
+    "edges" : [ {
+      "from" : "P4",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "No corroborating evidence, unverified rumour, legal basis unclear",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P5",
+    "side" : "applicant",
+    "text" : "Even if the restriction were deemed lawful, the proportionality test requires that the measures be necessary and the least restrictive means available. The applicant’s email was a single, non‑violent statement made within the context of an internal whistle‑blowing attempt. The authorities could have limited their response to a formal warning or a civil injunction against the alleged defamation, rather than pursuing a criminal trial and a disciplinary suspension. The excessive severity of the sanction shows that the restriction was not proportionate, countering D3’s argument that the measures were necessary and minimal.",
+    "category" : "other",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.026249999999999885,
+    "edges" : [ {
+      "from" : "P5",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Single non‑violent statement, warning or injunction could suffice",
+    "factor" : "necessity_overall",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P6",
+    "side" : "applicant",
+    "text" : "The applicant’s status as a public servant and the subject matter of the email (alleged misuse of public funds) place the communication squarely within the realm of public interest. Under the Court’s case‑law, any restriction on such speech must be narrowly tailored and justified by a compelling public interest. The authorities failed to demonstrate that the alleged defamation posed a genuine threat to the public interest or to the integrity of the Guard; instead, they pursued a punitive response aimed at protecting the reputation of an individual officer. This lack of a compelling public interest undermines D2’s claim that the restriction served a legitimate aim.",
+    "category" : "public_interest",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "finalStrength" : 0.030000000000000027,
+    "edges" : [ {
+      "from" : "P6",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "No genuine threat to public interest, only individual reputation harmed",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D4",
+    "side" : "government",
+    "text" : "The criminal law on aggravated defamation is a clear, foreseeable legal basis for the authorities’ actions.  The court’s conviction was not based on an unverified rumour but on its own finding that the applicant knowingly made false statements aimed at harming Commander M.C.’s reputation.  Therefore the interference was prescribed by law, directly rebutting the applicant’s claim that the proceedings lacked a legal basis (P4).",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.8,
+    "edges" : [ {
+      "from" : "D4",
+      "to" : "P4",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Defamation law clear, conviction based on intent, legal basis present",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D5",
+    "side" : "government",
+    "text" : "The disciplinary sanction of a six‑day suspension, suspended for twelve months, is a mild internal penalty and, when combined with the criminal conviction for aggravated defamation, reflects the seriousness of the offence.  Criminal proceedings were necessary because the alleged defamation concerned a public official and a matter of public interest; a warning or civil injunction would have been insufficient to safeguard the integrity of the Guard.  This counters the applicant’s assertion that the measures were disproportionate (P5).",
+    "category" : "other",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "finalStrength" : 0.75,
+    "edges" : [ {
+      "from" : "D5",
+      "to" : "P5",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Serious offence involving public official, warning insufficient",
+    "factor" : "necessity_overall",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D6",
+    "side" : "government",
+    "text" : "The legitimate aim pursued was the protection of the honour and professional reputation of a public officer and the integrity of the National Republican Guard.  The allegations concerned alleged misuse of public funds for a Christmas dinner—a matter of public interest that required investigation.  The authorities’ response was aimed at safeguarding the Guard’s reputation, not merely an individual’s, thereby affirming the presence of a compelling public interest and rebutting the applicant’s challenge to the legitimacy of the aim (P6).",
+    "category" : "public_interest",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.8,
+    "edges" : [ {
+      "from" : "D6",
+      "to" : "P6",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Matter of public interest, Guard’s reputation at stake",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P7",
+    "side" : "applicant",
+    "text" : "The conviction relied solely on the applicant’s own admission of intent to defame, with no independent evidence that the allegations were false or that the alleged misuse actually occurred.  The court’s finding of falsehood was therefore based on an uncorroborated rumour, not on a factual basis, undermining the legal requirement that a restriction under Article 10(2) be grounded in an objective factual assessment.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.05999999999999994,
+    "edges" : [ {
+      "from" : "P7",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "No objective evidence of falsehood, undermining legal basis",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P8",
+    "side" : "applicant",
+    "text" : "The criminal proceedings were initiated before the internal disciplinary inquiry had even produced a report on the applicant’s conduct.  The Guard’s own investigation, which was competent and had already found no evidence of wrongdoing, could have sufficed to protect Commander M.C.’s reputation.  Pursuing a criminal trial and a suspended six‑day suspension was therefore not necessary, violating the proportionality requirement of Article 10(2).",
+    "category" : "other",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "finalStrength" : 0.55,
+    "edges" : [ {
+      "from" : "P8",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Criminal trial pursued before internal inquiry, violating proportionality",
+    "factor" : "necessity_overall",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P9",
+    "side" : "applicant",
+    "text" : "The applicant’s email was a whistle‑blowing attempt directed to the General Inspectorate, a supervisory body, and thus falls squarely within the Court’s protection of whistle‑blowing speech.  The authorities’ response was aimed at suppressing a legitimate attempt to expose a possible misuse of public funds, not merely at protecting an individual’s reputation, confirming that the restriction served no legitimate aim and supporting a violation of Article 10.",
+    "category" : "public_interest",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.7,
+    "edges" : [ {
+      "from" : "P9",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Whistle‑blowing speech protected, restriction lacks legitimate aim",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  } ],
+  "pruned" : [ ]
+}

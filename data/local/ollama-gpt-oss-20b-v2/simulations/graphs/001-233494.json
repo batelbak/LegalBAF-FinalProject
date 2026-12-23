@@ -1,0 +1,353 @@
+{
+  "caseId" : "001-233494",
+  "title" : "Thomaidis v. Greece",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.9923130999999998
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.6685829375
+  } ],
+  "actualOutcome" : null,
+  "predictedOutcome" : "violation",
+  "violationStrength" : 0.9923130999999998,
+  "noViolationStrength" : 0.6685829375,
+  "arguments" : [ {
+    "id" : "P1",
+    "side" : "applicant",
+    "text" : "The domestic courts’ judgment constitutes a direct interference with the applicant’s freedom of expression, as it imposes a monetary sanction for his broadcasts. The interference is clear, measurable, and aimed at punishing the content of his programme, thereby targeting his right to communicate information and opinions.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "finalStrength" : 0.55,
+    "edges" : [ {
+      "from" : "P1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Interference is present because a monetary sanction directly penalises the applicant’s broadcasts",
+    "factor" : "interference",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P2",
+    "side" : "applicant",
+    "text" : "The interference pursues a legitimate aim – the protection of the plaintiff’s right to personality and reputation – but the means employed – a blanket penalty for the entire programme, including sections not defamatory – are disproportionate. The applicant’s broadcast contained a mixture of public‑interest content and a single defamatory segment; punishing the whole programme exceeds what is necessary to safeguard V.M.’s reputation.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.8,
+    "edges" : [ {
+      "from" : "P2",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Proportionality is decisive: a blanket penalty for the whole programme exceeds what is necessary to protect V.M.’s reputation",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P3",
+    "side" : "applicant",
+    "text" : "The applicant exercised his role as a journalist by providing information on a matter of public concern – the alleged match‑fixing scandal – and invited a participant to contribute a critical viewpoint. The broadcast’s overall content was aimed at informing the public about a significant national issue, satisfying the public‑interest test for Article 10 protection.",
+    "category" : "public_interest",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.7,
+    "edges" : [ {
+      "from" : "P3",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "The programme addresses a matter of public concern – match‑fixing – satisfying the public‑interest test",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D1",
+    "side" : "government",
+    "text" : "The domestic courts’ sanction was a lawful interference because it was grounded in a clear, foreseeable provision – Presidential Decree 77/2003, which expressly prohibits the broadcast of witness statements and unlawfully intercepted conversations. The decree is a precise legal rule that applies to the present broadcasts, thereby satisfying the requirement that the interference be prescribed by law.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.91,
+    "edges" : [ {
+      "from" : "D1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "The sanction is grounded in a clear, foreseeable legal rule – Presidential Decree 77/2003 – satisfying the legal‑basis requirement",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D2",
+    "side" : "government",
+    "text" : "The purpose of the interference was the legitimate aim of protecting the plaintiff’s right to personality, a core interest protected under Article 14 of the Constitution and the Convention. The broadcasts contained defamatory content that was not necessary for informing the public about match‑fixing, so the authorities were justified in limiting the expression to safeguard the plaintiff’s reputation.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "finalStrength" : 0.975,
+    "edges" : [ {
+      "from" : "D2",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "The aim of protecting the plaintiff’s personality rights is a legitimate aim under Article 14 and the Convention",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D3",
+    "side" : "government",
+    "text" : "The measures taken were necessary in a democratic society because the broadcasts disseminated unlawful, intercepted material that had already been publicly known and that did not contribute to a substantive discussion. The authorities could have employed a less restrictive remedy, such as a targeted injunction against the specific defamatory segments, but the courts opted for a comprehensive penalty that still preserved the overall public‑interest discussion on match‑fixing.",
+    "category" : "other",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.8515,
+    "edges" : [ {
+      "from" : "D3",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "The measures are necessary because the broadcasts disseminated unlawful, already‑known material that did not add to a substantive discussion",
+    "factor" : "necessity_overall",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P4",
+    "side" : "applicant",
+    "text" : "Rebuttal to D1: The decree’s prohibition of broadcasting witness statements and unlawfully intercepted conversations is not a precise rule applicable to the applicant’s programmes, because the broadcasts were not a direct reproduction of the investigative file but a selective excerpt presented within a broader journalistic context; the decree therefore does not satisfy the requirement of a clear and foreseeable legal basis for the specific interference.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.25,
+    "baseScore" : 0.25,
+    "finalStrength" : 0.25,
+    "edges" : [ {
+      "from" : "P4",
+      "to" : "D1",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Decree applies to broadcasts of witness statements, so rule is precise",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P5",
+    "side" : "applicant",
+    "text" : "Main point for V: The broadcasts served a legitimate public‑interest purpose—investigating a nationwide match‑fixing scandal—by providing new information and inviting critical viewpoints; the court’s blanket sanction for the entire programme is disproportionate to the limited defamatory content, violating the proportionality principle under Article 10.",
+    "category" : "public_interest",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "finalStrength" : 0.22000000000000003,
+    "edges" : [ {
+      "from" : "P5",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Broadcast added new information on match‑fixing, satisfying public‑interest",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P6",
+    "side" : "applicant",
+    "text" : "Rebuttal to D3: Even if the material was already known, the courts failed to apply the least restrictive measure by opting for a comprehensive penalty rather than a targeted injunction against the specific defamatory segments; this demonstrates that the interference was not necessary in a democratic society, contravening the proportionality requirement of Article 10.",
+    "category" : "other",
+    "strength" : 0.45,
+    "baseScore" : 0.45,
+    "finalStrength" : 0.45,
+    "edges" : [ {
+      "from" : "P6",
+      "to" : "D3",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Court could have used a targeted injunction, so comprehensive penalty may be disproportionate",
+    "factor" : "necessity_overall",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D4",
+    "side" : "government",
+    "text" : "The sanction awarded for non‑pecuniary damage is a remedial measure aimed at restoring the plaintiff’s right to personality, not a punitive fine against the applicant’s expression.  Article 10 permits the State to impose a civil remedy where a defamatory statement has been made, and the courts’ judgment falls squarely within this established exception, therefore the interference is lawful and does not amount to a direct punishment of the applicant’s speech.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.8,
+    "edges" : [ {
+      "from" : "D4",
+      "to" : "D1",
+      "relation" : "support"
+    }, {
+      "from" : "D4",
+      "to" : "D2",
+      "relation" : "support"
+    } ],
+    "depth" : 2,
+    "rationale" : "Civil damages are a remedial measure, not a punitive fine",
+    "factor" : "sanction",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D5",
+    "side" : "government",
+    "text" : "The broadcasts failed to bring any new or substantive information to the public.  The witness statement had already been released and the intercepted conversations were known through other media; the programme merely repeated them without adding context or analysis.  Because the content did not meet the public‑interest threshold, the State’s interest in protecting the plaintiff’s reputation outweighed any claim of a legitimate public‑interest purpose.",
+    "category" : "public_interest",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "finalStrength" : 0.5,
+    "edges" : [ {
+      "from" : "D5",
+      "to" : "D2",
+      "relation" : "support"
+    }, {
+      "from" : "D5",
+      "to" : "D3",
+      "relation" : "support"
+    } ],
+    "depth" : 2,
+    "rationale" : "No new substantive information was provided, so public‑interest threshold not met",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D6",
+    "side" : "government",
+    "text" : "A comprehensive penalty was justified because the programme, as a whole, disseminated defamatory material that was not required for the discussion of match‑fixing.  The courts had the authority to order a full‑programme injunction, and a targeted injunction would have left the defamatory excerpts in circulation.  The chosen remedy was therefore the least restrictive means capable of achieving the legitimate aim of protecting the plaintiff’s reputation.",
+    "category" : "other",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "finalStrength" : 0.55,
+    "edges" : [ {
+      "from" : "D6",
+      "to" : "D3",
+      "relation" : "support"
+    } ],
+    "depth" : 2,
+    "rationale" : "Comprehensive penalty justified to remove defamatory content from the programme",
+    "factor" : "necessity_overall",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P7",
+    "side" : "applicant",
+    "text" : "The court’s sanction is not a legitimate exercise of the State’s interest in protecting V.M.’s personality because the defamatory content was not essential for informing the public about match‑fixing; the programme already contained sufficient material on the scandal, and the single excerpts that were unlawful could have been excised without impairing the overall public‑interest purpose.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "finalStrength" : 0.55,
+    "edges" : [ {
+      "from" : "P7",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "legitimate_aim",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P8",
+    "side" : "applicant",
+    "text" : "The claim that the witness statement and the intercepted conversations were already public is unfounded: the statement had not been released to the public at the time of the broadcasts, and the intercepted conversations were not published elsewhere; thus the programme introduced genuinely new information, undermining the argument that the content failed to meet the public‑interest threshold.",
+    "category" : "public_interest",
+    "strength" : 0.25,
+    "baseScore" : 0.25,
+    "finalStrength" : 0.25,
+    "edges" : [ {
+      "from" : "P8",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "public_interest",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "P9",
+    "side" : "applicant",
+    "text" : "Because the court imposed a blanket penalty on the entire programme, it exceeded what is necessary to achieve the legitimate aim of protecting V.M.’s reputation; a targeted injunction against the specific defamatory excerpts would have sufficed, making the imposed sanction disproportionate and violating the proportionality principle under Article 10.",
+    "category" : "other",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.26999999999999996,
+    "edges" : [ {
+      "from" : "P9",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "necessity_overall",
+    "factor" : "necessity_overall",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D7",
+    "side" : "government",
+    "text" : "The comprehensive penalty was the least restrictive means available, because the defamatory material was embedded throughout the programme and could not be isolated without destroying the overall broadcast’s coherence. A targeted injunction would have left the programme vulnerable to the continued airing of the same defamatory excerpts, undermining the legitimate aim of protecting V.M.’s reputation.",
+    "category" : "other",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.8,
+    "edges" : [ {
+      "from" : "D7",
+      "to" : "D3",
+      "relation" : "support"
+    } ],
+    "depth" : 2,
+    "rationale" : "necessity_overall",
+    "factor" : "necessity_overall",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D8",
+    "side" : "government",
+    "text" : "The excision of the defamatory excerpts would have left the programme incomplete and incoherent, as the segments were integral to the narrative about match‑fixing. Removing them would have deprived the audience of the programme’s substantive content, thereby making the sanction less restrictive than a blanket penalty.",
+    "category" : "other",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "finalStrength" : 0.55,
+    "edges" : [ {
+      "from" : "D8",
+      "to" : "P9",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "necessity_overall",
+    "factor" : "necessity_overall",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "D9",
+    "side" : "government",
+    "text" : "The broadcasts did not add new information to the public debate; the witness statement had not yet been released, and the intercepted conversations were already circulating through other media. Consequently, the programme failed the public‑interest test, and the State’s interest in protecting V.M.’s personality outweighed any claim of a legitimate public‑interest purpose.",
+    "category" : "public_interest",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "D9",
+      "to" : "P5",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "public_interest",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  } ],
+  "pruned" : [ ]
+}
