@@ -21,14 +21,14 @@ FACTS_END = re.compile(
     r"^(?:[IVX]+\.?\s+|[A-Z]\.\s+|\d\.?\s+)?(?:THE )?(?:SUMMARY OF )?(?:OTHER )?(?:RELEVANT|PERTINENT|DOMESTIC LAW|"
     r"APPLICABLE|INTERNATIONAL|COMPARATIVE|EUROPEAN|COUNCIL OF EUROPE|PROCEEDINGS BEFORE THE COMMISSION|"
     r"LEGAL FRAMEWORK|LAW AND PRACTICE)\b", re.I)
-HEAD_PREFIX = re.compile(r"^(?:[IVX]+\s*\.|[A-Za-z]\s*\.|\d\s*\.?|\([a-zivx]+\)|[-–])\s+")
+HEAD_PREFIX = re.compile(r"^(?:[IVX]+\s*\.|[A-Za-z]\s*\.|\d\s*\.?|\([a-zα-ω]+\)|[-–])\s+")
 ART10_HEAD = re.compile(r"\bARTICLE 10\b")
 TOP_HEAD = re.compile(r"^[IVX]+\s*\.\s+\S")
 SUB_HEAD = re.compile(
     r"^(?:the )?(?:parties'? |parties' |applicants?'s? |government's )?(?:written |oral )?"
-    r"(?:submissions|arguments|observations|contentions)(?: (?:of|by) the (?:parties|applicants?|government))?"
+    r"(?:submissions?|arguments|observations|contentions)(?: (?:of|by) the (?:parties|applicants?|government))?"
     r"(?: (?:before|to|submitted to|made to|presented to) the (?:court|chamber|grand chamber))?$|^arguments of the parties$|^the parties$", re.I)
-APP_HEAD = re.compile(r"^the applicants?(?: (?:company|companies|association|organisation|party|newspaper))?"
+APP_HEAD = re.compile(r"^the applicants?(?: (?:company|companies|associations?|organisations?|party|newspaper))?"
                       r"(?:'s?)?(?: (?:submissions|arguments|observations))?$|"
                       r"^(?:submissions|arguments) (?:of|by) the applicants?$", re.I)
 GOV_HEAD = re.compile(r"^the (?:respondent )?government(?:'s?)?(?: (?:submissions|arguments|observations))?$|"
@@ -59,6 +59,7 @@ VIEW_OF = re.compile(
 OPENS = re.compile(r"^the (?:respondent )?" + _PARTY + r"(?:'s? (?:submissions|arguments|observations|position)|"
                    r"(?: \w+ly| also| further)* (?!need|indeed)\w+ed\b)", re.I)
 THIRD_PARA = re.compile(r"^(?:the )?(?:third[- ]party|third parties|interven|commission\b)|"
+                        r"^(?!the (?:applicant|(?:respondent )?government))[^.]{3,80} submitted (?:observations|comments) on\b|"
                         r"^[^.]{0,80}\b(?:under Article 36|as a third party|third-party (?:comments|submissions))", re.I)
 FIRST_SENTENCE = re.compile(r"^.*?[a-z\d)\]\"”']{2}\.(?=\s+[A-Z\"“]|$)", re.S)
 
@@ -112,7 +113,7 @@ def read_lines(text):
     for line in (norm(x) for x in text.split("\n")):
         if not line:
             continue
-        if lines and re.match(r"[a-z]\w* ", line) and re.search(r"[\w,]$", lines[-1]) and len(lines[-1]) > 60:
+        if lines and re.match(r"(?:[a-z]\w*(?:'s?)?|nos?\.) ", line) and re.search(r"[\w,]$", lines[-1]) and len(lines[-1]) > 60:
             lines[-1] += " " + line
         else:
             lines.append(line)
@@ -174,6 +175,51 @@ def facts(lines):
     return "\n\n".join(kept)
 
 
+TOP_HEAD_ANY = re.compile(r"^[IVX]+\s*\.\s+\S", re.I)
+WITH_ARTICLE_10 = re.compile(r"\bARTICLES? [^.;]{0,60}\b10\b")
+ALLEGED = re.compile(r"^(?:[A-Z]\. The )?alleged violations? of Article", re.I)
+ANY_ARTICLE = re.compile(r"\bArticles? \d", re.I)
+OTHER_ARTICLE = re.compile(r"^(?:[A-Z]\s*\.\s*)?Articles? (?!10\b)\d+(?: §+ ?\d+)?(?: of the Convention)?$", re.I)
+
+
+def names_article_10(line):
+    """A heading of an alleged violation of Article 10, alone or with other Articles."""
+    up = line.upper()
+    return bool(len(up) < 220 and re.search(r"VIOLATION|BREACH|COMPLAINT", up) and WITH_ARTICLE_10.search(up)
+                and (line.isupper() or TOP_HEAD_ANY.match(line) or ALLEGED.match(line)) and not NUM.match(line))
+
+
+def shares_heading(lines):
+    """True when Article 10 is only ever named in a heading together with other Articles."""
+    named = [line.upper() for line in lines[find(lines, LAW_START) + 1:] if names_article_10(line)]
+    return bool(named) and all("ARTICLES" in line for line in named)
+
+
+def shared_section(law):
+    """Article 10 under a heading it shares with other Articles, or one numbered in lower case ("ii.").
+
+    Used only when no heading names Article 10 alone. If the shared part has its own "Article 10"
+    sub-heading, the section is what follows it, up to the next Article.
+    """
+    start = next((i for i, line in enumerate(law) if names_article_10(line)), None)
+    if start is None:
+        if any(ANY_ARTICLE.search(line) for line in law if heading(line)):
+            raise Rejected("no Article 10 heading")
+        return law  # one complaint only, so the judgment gives it no heading
+    letter = re.match(r"^([A-Z])\. The alleged", law[start])
+    if letter:
+        after = re.compile(rf"^{chr(ord(letter.group(1)) + 1)}\. |^[IVX]+\. ")
+        return law[start:next((j for j in range(start + 1, len(law)) if after.match(law[j]) and heading(law[j])), len(law))]
+    end = next((j for j in range(start + 1, len(law)) if len(law[j]) < 220 and TOP_HEAD_ANY.match(law[j])
+                and re.search(r"ARTICLE|APPLICATION OF", law[j].upper()) and heading(law[j])), len(law))
+    section = law[start:end]
+    own = next((i for i, line in enumerate(section) if i and re.match(r"^(?:[A-Z]\s*\.\s*)?Article 10$", line)), None)
+    if own is None:
+        return section
+    stop = next((j for j in range(own + 1, len(section)) if OTHER_ARTICLE.match(section[j])), len(section))
+    return section[own:stop]
+
+
 def art10_section(lines):
     law = find(lines, LAW_START)
     end = find(lines, OPERATIVE, law)
@@ -187,7 +233,7 @@ def art10_section(lines):
             start = i
             break
     if start < 0:
-        raise Rejected("no Article 10 heading")
+        return shared_section(lines[law + 1:end])
     for j in range(start + 1, end):
         if TOP_HEAD.match(lines[j]) and lines[j].upper() == lines[j] and len(lines[j]) < 220:
             return lines[start:j]
@@ -220,7 +266,7 @@ BOILER = re.compile(r"^(?:the (?:applicants?|government) )(?:\w+ )?(?:contested|
 
 
 def submissions(section):
-    """(applicant's arguments, Government's arguments) from the parties' submissions on Article 10."""
+    """(applicant's paragraphs, Government's paragraphs) from the parties' submissions on Article 10, or None."""
     best = None
     i = 0
     while i < len(section):
@@ -273,7 +319,11 @@ def submissions(section):
             i += 1
     if best is None or best[0] == 0:
         return None
-    return tuple([x for p in best[1][k] for x in split_arguments(p) if not QUOTES_ARTICLE.search(x)] for k in "ag")
+    return best[1]["a"], best[1]["g"]
+
+
+def arguments(paragraphs):
+    return [x for p in paragraphs for x in split_arguments(p) if not QUOTES_ARTICLE.search(x)]
 
 
 QUOTES_ARTICLE = re.compile(r"\breads?,? (?:as follows|in so far as|as relevant|, )|\bprovides?(?: as follows)?:$|as follows:$|"
@@ -283,17 +333,21 @@ ADMISSIBILITY = re.compile(r"exhaust|domestic remed|six[- ]month|four[- ]month|i
                            r"significant disadvantage|victim status|abuse of (?:the right|petition)|ratione", re.I)
 
 
-def merits(section):
-    """The parties' arguments on the merits, or on the whole complaint when the merits have no section of their own."""
+def merits_paragraphs(section):
+    """The parties' paragraphs on the merits, or on the whole complaint when the merits have no section of their own."""
     start = next((i for i, line in enumerate(section) if (heading(line) or "").lower() in ("merits", "the merits")), None)
     found = (submissions(section[start:]) if start is not None else None) or submissions(section)
     if found is None:
         raise Rejected("no marked section with both parties' submissions")
+    return tuple([p for p in side if arguments([p])] for side in found)
+
+
+def merits(section):
+    """The same, as arguments: whole sentences in groups of up to about 450 characters."""
+    found = tuple(arguments(side) for side in merits_paragraphs(section))
     if any(sum(bool(ADMISSIBILITY.search(x)) for x in side) * 2 >= max(len(side), 1) for side in found):
         raise Rejected("submissions mostly about admissibility")
     return found
-
-
 
 
 def outcome(lines):
@@ -303,7 +357,7 @@ def outcome(lines):
         return None
     found = set()
     for line in lines[start + 1:]:
-        if re.match(r"^Done in English", line):
+        if re.match(r"^Done in (?:English|French)", line):
             break
         for m in re.finditer(r"been (a |no )(?:violation|breach) of Article 10\b(?! ?§ ?\d* ?and)", line, re.I):
             found.add("violation" if m.group(1).lower() == "a " else "no_violation")
@@ -318,7 +372,7 @@ def title_of(text, docname):
     return f"{applicant.title()} v. {state.title()}" if applicant and re.match(r"[A-Z]{3}", state) else title
 
 
-def extract(case_id, title, text):
+def extract(case_id, title, text, max_facts=40000, max_arguments=25):
     lines = read_lines(text)
     ruling = outcome(lines)
     if ruling is None:
@@ -326,12 +380,12 @@ def extract(case_id, title, text):
     f = facts(lines)
     a, g = merits(art10_section(lines))
     joined = " ".join(a + g)
-    if not 1500 <= len(f) <= 40000:
-        raise Rejected("facts shorter than 1,500 or longer than 40,000 characters")
+    if not 1500 <= len(f) <= max_facts:
+        raise Rejected(f"facts shorter than 1,500 or longer than {max_facts:,} characters")
     if len(a) < 2 or len(g) < 2:
         raise Rejected("fewer than two arguments on a side")
-    if max(len(a), len(g)) > 25:
-        raise Rejected("more than 25 arguments on a side")
+    if max(len(a), len(g)) > max_arguments:
+        raise Rejected(f"more than {max_arguments} arguments on a side")
     if any(x[:1].islower() for x in a + g):
         raise Rejected("an argument starts in the middle of a sentence")
     if EARLIER_CHAMBER.search(joined):
