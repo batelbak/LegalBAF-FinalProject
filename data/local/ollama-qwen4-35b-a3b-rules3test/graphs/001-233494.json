@@ -1,0 +1,264 @@
+{
+  "caseId" : "001-233494",
+  "title" : "Thomaidis v. Greece",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.93557265625
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.9970720750000001
+  } ],
+  "actualOutcome" : null,
+  "predictedOutcome" : "no_violation",
+  "violationStrength" : 0.93557265625,
+  "noViolationStrength" : 0.9970720750000001,
+  "arguments" : [ {
+    "id" : "A1",
+    "side" : "applicant",
+    "text" : "The applicant argued that, as a journalist, he had a duty to impart the information in the context of the public debate concerning alleged match fixing – one of the main sports topics of the time, and involving high-placed public persons, such as the plaintiff.",
+    "category" : "public_interest",
+    "strength" : 0.45,
+    "baseScore" : 0.45,
+    "finalStrength" : 0.45,
+    "edges" : [ {
+      "from" : "A1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Public-interest debate and journalist's role are relevant but undermined by facts showing no new information was added.",
+    "factor" : "public_interest",
+    "secondFactor" : "speaker_role",
+    "concession" : false
+  }, {
+    "id" : "G1",
+    "side" : "government",
+    "text" : "The Government admitted an interference with the applicant's right to freedom of expression but considered that such interference had been proportionate and necessary in a democratic society, fully in line with the Court's case-law.",
+    "category" : "other",
+    "strength" : 0.2,
+    "baseScore" : 0.0,
+    "finalStrength" : 0.0,
+    "edges" : [ {
+      "from" : "G1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "General proportionality assertion without specific supporting facts; merely a conclusion.",
+    "factor" : "necessity_overall",
+    "secondFactor" : null,
+    "concession" : true
+  }, {
+    "id" : "A2",
+    "side" : "applicant",
+    "text" : "The subject matter was in no way related to V.M.'s private or family life, but focused on his public functions.",
+    "category" : "status_of_person",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "finalStrength" : 0.3,
+    "edges" : [ {
+      "from" : "A2",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "V.M. was a football official, not a politician; limited acceptance of criticism expected compared to political figures.",
+    "factor" : "target_status",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G2",
+    "side" : "government",
+    "text" : "The interference was based on clear and accessible legal rules and pursued legitimate aims, such as protection of the reputation of others, prevention of disclosure of confidential information and protection of the judiciary.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.35,
+    "baseScore" : 0.35,
+    "finalStrength" : 0.35,
+    "edges" : [ {
+      "from" : "G2",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Legal basis and legitimate aim are essentially undisputed; this threshold question is not contested.",
+    "factor" : "legal_basis",
+    "secondFactor" : "legitimate_aim",
+    "concession" : false
+  }, {
+    "id" : "A3",
+    "side" : "applicant",
+    "text" : "The fact that the recordings had been obtained unlawfully could not alone justify the interference in question.",
+    "category" : "truth_and_verification",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "finalStrength" : 0.3,
+    "edges" : [ {
+      "from" : "A3",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Illegality of recordings is one factor among many; cannot alone determine proportionality under Article 10.",
+    "factor" : "good_faith",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G3",
+    "side" : "government",
+    "text" : "In this latter respect, in particular, the Government stressed that the publication of the witness statement from a pending criminal file had been illegal and that the conversations read out on the applicant's television programme had been unlawfully intercepted in clear breach of the standards of professional journalism.",
+    "category" : "truth_and_verification",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.8,
+    "edges" : [ {
+      "from" : "G3",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Strongly supported by facts: illegal publication and unlawful interception breach professional standards and undermine good faith.",
+    "factor" : "good_faith",
+    "secondFactor" : "legal_basis",
+    "concession" : false
+  }, {
+    "id" : "A4",
+    "side" : "applicant",
+    "text" : "Moreover, the documents were already in the public domain, reducing any harm that could be caused by their further disclosure.",
+    "category" : "public_interest",
+    "strength" : 0.25,
+    "baseScore" : 0.25,
+    "finalStrength" : 0.25,
+    "edges" : [ {
+      "from" : "A4",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Domestic courts found information already known; prior publicity cuts against public-interest justification.",
+    "factor" : "public_interest",
+    "secondFactor" : "prior_conduct",
+    "concession" : false
+  }, {
+    "id" : "G4",
+    "side" : "government",
+    "text" : "The Government pointed to the detailed review of the domestic courts which had, at three levels of jurisdiction, weighed the competing interests under Articles 8 and 10 of the Convention and had taken into account the factual circumstances of the case, thus remaining within the margin of appreciation accorded to the States in such matters.",
+    "category" : "other",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.7,
+    "edges" : [ {
+      "from" : "G4",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Three levels of domestic judicial review provide strong margin-of-appreciation support; courts gave relevant reasons.",
+    "factor" : "domestic_reasoning",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A6",
+    "side" : "applicant",
+    "text" : "Finally, he was of the opinion that the sum awarded to V.M. for non-pecuniary damage had been disproportionate and risked creating a chilling effect on journalistic freedom.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.25,
+    "baseScore" : 0.25,
+    "finalStrength" : 0.15,
+    "edges" : [ {
+      "from" : "A6",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "EUR 10,000 is modest; chilling-effect claim is general and unsupported by evidence of actual impact.",
+    "factor" : "sanction",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G5",
+    "side" : "government",
+    "text" : "These courts' decisions, in particular, concluded that the publication of the witness statement and information from the unlawfully intercepted conversations had neither been made in the context of a discussion on the reform of the championship, nor necessary to inform the public since their content had already been known; that their airing on the programmes thus added nothing new to the public debate; that A.M.'s reading from the intercepted conversation was accompanied by offensive and defamatory statements about the plaintiff; and that the applicant's intent to offend V.M. transpired from the design and presentation of the programmes.",
+    "category" : "other",
+    "strength" : 0.82,
+    "baseScore" : 0.82,
+    "finalStrength" : 0.615,
+    "edges" : [ {
+      "from" : "G5",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Detailed factual findings on intent, irrelevance to debate, and lack of new information are decisive for proportionality.",
+    "factor" : "domestic_reasoning",
+    "secondFactor" : "public_interest",
+    "concession" : false
+  }, {
+    "id" : "A5",
+    "side" : "applicant",
+    "text" : "The applicant stressed that he had not been aware of the exact nature of the statements and revelations made by A.K. on the live programme in November 2012 and that he had dissociated himself from these statements.",
+    "category" : "truth_and_verification",
+    "strength" : 0.25,
+    "baseScore" : 0.25,
+    "finalStrength" : 0.25,
+    "edges" : [ {
+      "from" : "A5",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "A5",
+      "to" : "G5",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Domestic courts found applicant planned programmes to insult; dissociation was insufficient given his role as presenter.",
+    "factor" : "good_faith",
+    "secondFactor" : "speaker_role",
+    "concession" : false
+  }, {
+    "id" : "G6",
+    "side" : "government",
+    "text" : "The Government finally submitted that the damages imposed on the applicant in civil proceedings had not been in any way disproportionate, in view of the level of damage to the plaintiff's interests carefully assessed by the courts.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.35,
+    "baseScore" : 0.35,
+    "finalStrength" : 0.35,
+    "edges" : [ {
+      "from" : "G6",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "EUR 10,000 is modest for nationwide broadcast; courts carefully assessed damage, making disproportion claim weak.",
+    "factor" : "sanction",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G7",
+    "side" : "government",
+    "text" : "The civil penalty had not in any way interfered with the applicant's journalistic career, which continued uninterrupted.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.4,
+    "edges" : [ {
+      "from" : "G7",
+      "to" : "NV",
+      "relation" : "support"
+    }, {
+      "from" : "G7",
+      "to" : "A6",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Uninterrupted career effectively refutes chilling-effect claim; factual rebuttal of A6.",
+    "factor" : "sanction",
+    "secondFactor" : null,
+    "concession" : false
+  } ],
+  "pruned" : [ ],
+  "closeCall" : false
+}

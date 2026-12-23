@@ -1,0 +1,247 @@
+{
+  "caseId" : "001-158467",
+  "title" : "J.B. v. Poland",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.93644862927625
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.5531976341375
+  } ],
+  "actualOutcome" : null,
+  "predictedOutcome" : "violation",
+  "violationStrength" : 0.93644862927625,
+  "noViolationStrength" : 0.5531976341375,
+  "arguments" : [ {
+    "id" : "A1",
+    "side" : "applicant",
+    "text" : "The applicant submitted that the interference with his freedom of expression had been in breach of Article 10 § 2 of the Convention.",
+    "category" : "other",
+    "strength" : 0.15,
+    "baseScore" : 0.15,
+    "finalStrength" : 0.129,
+    "edges" : [ {
+      "from" : "A1",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "A1",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Generic invocation of Article 10 § 2 without specifying any particular ground; carries minimal independent weight.",
+    "factor" : "necessity_overall",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G2",
+    "side" : "government",
+    "text" : "They also argued that from what was said during the press conference in question – as examined by the domestic courts – it appeared that the applicant had been referring to the newspaper Super Express and its journalists, even though no particular person had been identified by name.",
+    "category" : "truth_and_verification",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.4,
+    "edges" : [ {
+      "from" : "G2",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Contextual reading of statements; domestic courts found Super Express identifiable, undermining applicant's anonymity argument.",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A2",
+    "side" : "applicant",
+    "text" : "He argued that the domestic courts had failed to take into account that the impugned statements had been made as a form of defence against defamatory allegations contained in the press articles published before the conference.",
+    "category" : "prior_conduct",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.08999999999999997,
+    "edges" : [ {
+      "from" : "A2",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "A2",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Right of reply/provocation factor: statements were defensive against prior defamatory press coverage, a recognised mitigating circumstance.",
+    "factor" : "prior_conduct",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G4",
+    "side" : "government",
+    "text" : "The Government concluded that the domestic courts had managed to strike a fair balance between the applicant's freedom of expression and the need to protect the professional credibility of the press; the domestic courts' reaction was thus proportionate to the legitimate aim pursued. Consequently, the Government invited the Court to find no violation of Article 10 of the Convention in the present case.",
+    "category" : "other",
+    "strength" : 0.35,
+    "baseScore" : 0.35,
+    "finalStrength" : 0.13999999999999999,
+    "edges" : [ {
+      "from" : "G4",
+      "to" : "NV",
+      "relation" : "support"
+    }, {
+      "from" : "G4",
+      "to" : "A1",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "General proportionality assertion deferring to domestic courts; no specific reasoning offered beyond conclusion.",
+    "factor" : "domestic_reasoning",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A3",
+    "side" : "applicant",
+    "text" : "He further submitted that at the press conference on 30 October 2006 he had not mentioned any journalist by name or given the title of any newspaper. Therefore, he should not have been ordered to apologise for the statements he had made there.",
+    "category" : "status_of_person",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "finalStrength" : 0.55,
+    "edges" : [ {
+      "from" : "A3",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "A3",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Domestic courts themselves found statements could not unambiguously target a specific newspaper; strong factual support.",
+    "factor" : "target_status",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A4",
+    "side" : "applicant",
+    "text" : "The applicant considered the domestic court's finding in this respect arbitrary.",
+    "category" : "other",
+    "strength" : 0.1,
+    "baseScore" : 0.1,
+    "finalStrength" : 0.1,
+    "edges" : [ {
+      "from" : "A4",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Bare assertion of arbitrariness without identifying which finding or how; adds no substantive legal argument.",
+    "factor" : "domestic_reasoning",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A6",
+    "side" : "applicant",
+    "text" : "In this respect he considered that in the present case there had been no element of a “pressing social need”.",
+    "category" : "public_interest",
+    "strength" : 0.15,
+    "baseScore" : 0.15,
+    "finalStrength" : 0.010125000000000023,
+    "edges" : [ {
+      "from" : "A6",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "A6",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Blank denial of pressing social need; contradicted by facts showing serious public-interest allegations about a parliamentarian.",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G1",
+    "side" : "government",
+    "text" : "The Government submitted that the allegations made by the applicant during the press conference amounted to statements of fact rather than to value judgments and that the applicant should therefore have proved the authenticity of the facts he referred to. They stressed the domestic courts' finding that the applicant had failed to prove the veracity of his allegations.",
+    "category" : "truth_and_verification",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "finalStrength" : 0.85,
+    "edges" : [ {
+      "from" : "G1",
+      "to" : "A6",
+      "relation" : "attack"
+    }, {
+      "from" : "G1",
+      "to" : "A2",
+      "relation" : "attack"
+    }, {
+      "from" : "G1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Applicant made concrete factual allegations (blackmail, false pretences) and never proved them; decisive under Court's case-law.",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : "procedural_fairness",
+    "concession" : false
+  }, {
+    "id" : "A7",
+    "side" : "applicant",
+    "text" : "As regards the nature and severity of the sanction imposed, the applicant submitted that the order to publish apologies in the press and on the TV channel entailed costs amounting to approximately 100,000 Polish zlotys (PLN) (approx. 25,000 euros (EUR)).",
+    "category" : "severity_of_sanction",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "A7",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "A7",
+      "to" : "NV",
+      "relation" : "attack"
+    }, {
+      "from" : "A7",
+      "to" : "G4",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "EUR 25,000 in costs is a substantial sanction that could deter expression; specific and factually grounded.",
+    "factor" : "sanction",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G3",
+    "side" : "government",
+    "text" : "They further submitted that at the relevant time the applicant had been a public figure and the matter was therefore of general public concern. However, they considered that this could not justify making public untrue information infringing the personal rights of others.",
+    "category" : "public_interest",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "finalStrength" : 0.55,
+    "edges" : [ {
+      "from" : "G3",
+      "to" : "NV",
+      "relation" : "support"
+    }, {
+      "from" : "G3",
+      "to" : "A6",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Concedes public interest but correctly notes untrue factual allegations still infringe others' rights; balanced and accurate.",
+    "factor" : "public_interest",
+    "secondFactor" : "competing_interest",
+    "concession" : false
+  } ],
+  "pruned" : [ {
+    "id" : "A5",
+    "side" : "applicant",
+    "text" : "He continued that, by sanctioning him for making his statements, the domestic courts had failed to strike a fair balance in weighing up his right to freedom of expression as guaranteed by Article 10 of the Convention.",
+    "duplicateOf" : "A1"
+  } ],
+  "closeCall" : false
+}
