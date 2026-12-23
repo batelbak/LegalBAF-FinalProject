@@ -1,0 +1,278 @@
+{
+  "caseId" : "001-210039",
+  "title" : "Dareskizb Ltd v. Armenia",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.5
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.501596672
+  } ],
+  "actualOutcome" : null,
+  "predictedOutcome" : "no_violation",
+  "violationStrength" : 0.5,
+  "noViolationStrength" : 0.501596672,
+  "arguments" : [ {
+    "id" : "A1",
+    "side" : "applicant",
+    "text" : "The applicant company submitted that the interference with its right to freedom of expression, while being prescribed by law, had not pursued a legitimate aim and had not been necessary in a democratic society.",
+    "category" : "other",
+    "strength" : 0.25,
+    "baseScore" : 0.25,
+    "finalStrength" : 0.25,
+    "edges" : [ {
+      "from" : "A1",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "General claim without specific reasoning; merely asserts lack of legitimate aim and necessity without elaboration.",
+    "factor" : "necessity_overall",
+    "secondFactor" : "legitimate_aim",
+    "concession" : false
+  }, {
+    "id" : "G1",
+    "side" : "government",
+    "text" : "The Government accepted that there had been an interference with the applicant company's right to freedom of expression but argued that the interference had been justified. It had been prescribed by law, including Article 1087.1 of the CC, which was both accessible and foreseeable. The interference had also pursued a legitimate aim, namely the protection of reputation of the three MPs.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "finalStrength" : 0.5,
+    "edges" : [ {
+      "from" : "G1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Concedes interference but establishes legal basis and legitimate aim under Article 10 § 2.",
+    "factor" : "legal_basis",
+    "secondFactor" : "legitimate_aim",
+    "concession" : true
+  }, {
+    "id" : "A2",
+    "side" : "applicant",
+    "text" : "As regards the existence of a legitimate aim, the applicant company submitted that the protection of reputation of Parliament, referred to by the Government, could not be considered a legitimate aim within the meaning of Article 10 § 2 since this provision could not be extended to protect the reputation of State authorities and agencies.",
+    "category" : "status_of_person",
+    "strength" : 0.2,
+    "baseScore" : 0.2,
+    "finalStrength" : 0.2,
+    "edges" : [ {
+      "from" : "A2",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Legally incorrect: Article 10 § 2 protects 'reputation of others,' which includes individual MPs.",
+    "factor" : "target_status",
+    "secondFactor" : "legitimate_aim",
+    "concession" : false
+  }, {
+    "id" : "G2",
+    "side" : "government",
+    "text" : "The Government submitted that the article published by the applicant company had contained statements which were untrue and defamatory. The domestic law made a distinction between “statements of fact” and “value judgments” and the applicant company's publication had been found to contain the former.",
+    "category" : "truth_and_verification",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "finalStrength" : 0.75,
+    "edges" : [ {
+      "from" : "G2",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Statements were strong factual assertions; applicant never argued they were value judgments.",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A3",
+    "side" : "applicant",
+    "text" : "Furthermore, while the protection of reputation of the three MPs could be invoked as a legitimate aim, the retraction that it had been ordered to publish had gone beyond that and had included “certain Armenian public officials” who had not lodged a claim against it. There was therefore no legitimate aim justifying an interference with its right to freedom of expression as far as those individuals were concerned.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.15,
+    "baseScore" : 0.15,
+    "finalStrength" : 0.15,
+    "edges" : [ {
+      "from" : "A3",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Overly technical: retraction text was generic; interference aimed at protecting the three claimants.",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A4",
+    "side" : "applicant",
+    "text" : "As regards the necessity of the interference, the applicant organisation submitted that given its status of an opposition newspaper and its role of a public watchdog, it should have enjoyed wide protection under Article 10, whereas the persons whom the article had concerned, being elected politicians, should have demonstrated greater tolerance towards criticism.",
+    "category" : "other",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.7,
+    "edges" : [ {
+      "from" : "A4",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Core Article 10 principle: press watchdog role and politician tolerance are decisive factors.",
+    "factor" : "speaker_role",
+    "secondFactor" : "target_status",
+    "concession" : false
+  }, {
+    "id" : "G4",
+    "side" : "government",
+    "text" : "The applicant company, however, had failed to submit any evidence that would directly or indirectly give rise to doubts as to the involvement of the three MPs in any illicit or criminal activity.",
+    "category" : "truth_and_verification",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.4,
+    "edges" : [ {
+      "from" : "G4",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Overstates position: applicant had a source (S.K.) and Russian denial letter; not zero evidence.",
+    "factor" : "good_faith",
+    "secondFactor" : "fact_or_opinion",
+    "concession" : false
+  }, {
+    "id" : "A5",
+    "side" : "applicant",
+    "text" : "Of importance was also the subject matter of the publication which concerned a matter of utmost public interest. The domestic courts had also failed to examine the fact as to whether the applicant company had acted in good faith, including the fact that it had made a clear reference to the source of the disseminated information.",
+    "category" : "public_interest",
+    "strength" : 0.78,
+    "baseScore" : 0.78,
+    "finalStrength" : 0.78,
+    "edges" : [ {
+      "from" : "A5",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Strong: article concerned alleged corruption of senior officials; courts ignored good-faith analysis.",
+    "factor" : "public_interest",
+    "secondFactor" : "good_faith",
+    "concession" : false
+  }, {
+    "id" : "G5",
+    "side" : "government",
+    "text" : "Since the applicant company had relied on a secondary and hence an unreliable source for its information, namely Mr S.K., and given the seriousness of the accusations, it should have verified the truthfulness of the information in question before imparting it. Instead, it had failed to apply to any of the public bodies referred to in the publication, such as the Prosecutor's Office of Russia and Russian secret service.",
+    "category" : "truth_and_verification",
+    "strength" : 0.68,
+    "baseScore" : 0.68,
+    "finalStrength" : 0.68,
+    "edges" : [ {
+      "from" : "G5",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Applicant relied on unverified secondary source and failed to contact named authorities.",
+    "factor" : "good_faith",
+    "secondFactor" : "fact_or_opinion",
+    "concession" : false
+  }, {
+    "id" : "A6",
+    "side" : "applicant",
+    "text" : "Furthermore, the domestic courts had ordered it to pay a disproportionate amount of compensation which had placed on its excessive burden and had had a chilling effect. The amount in question had been equivalent to its average profit for a period of three and a half months and it had had to appeal to its readers for donations in order to pay that sum.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.72,
+    "baseScore" : 0.72,
+    "finalStrength" : 0.72,
+    "edges" : [ {
+      "from" : "A6",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Damages exceeded monthly income; public appeal for donations shows chilling effect.",
+    "factor" : "sanction",
+    "secondFactor" : "reach_and_impact",
+    "concession" : false
+  }, {
+    "id" : "G6",
+    "side" : "government",
+    "text" : "The Government also argued that since the targets of the applicant company's criticism had been elected representatives, the accusations contained in its publication could have also cast a shadow on the Parliament as a legislative body.",
+    "category" : "status_of_person",
+    "strength" : 0.45,
+    "baseScore" : 0.45,
+    "finalStrength" : 0.45,
+    "edges" : [ {
+      "from" : "G6",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Reputational harm to Parliament as institution is relevant but not independently decisive.",
+    "factor" : "target_status",
+    "secondFactor" : "competing_interest",
+    "concession" : false
+  }, {
+    "id" : "A7",
+    "side" : "applicant",
+    "text" : "Thus, the courts had failed to provide sufficient reasons for the interference and there was no reasonable relationship of proportionality between the measures employed and the legitimate aim pursued.",
+    "category" : "other",
+    "strength" : 0.22,
+    "baseScore" : 0.22,
+    "finalStrength" : 0.22,
+    "edges" : [ {
+      "from" : "A7",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "General proportionality claim without specific supporting facts or reasoning.",
+    "factor" : "necessity_overall",
+    "secondFactor" : "domestic_reasoning",
+    "concession" : false
+  }, {
+    "id" : "G7",
+    "side" : "government",
+    "text" : "The case had also concerned the rights of the plaintiffs protected by Article 8 of the Convention and, faced with the difficult task of choosing between the two competing interests, the domestic courts had managed to strike a fair balance. Lastly, in determining the amount of damages, the courts had taken into account that the plaintiffs had been MPs whose position in the society required them to have impeccable behaviour.",
+    "category" : "other",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "finalStrength" : 0.55,
+    "edges" : [ {
+      "from" : "G7",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Domestic courts balanced Article 8 vs Article 10 and gave relevant reasons for award.",
+    "factor" : "domestic_reasoning",
+    "secondFactor" : "competing_interest",
+    "concession" : false
+  }, {
+    "id" : "G8",
+    "side" : "government",
+    "text" : "The amount had not been excessive in view of the monthly profit made by the applicant company, the fact that its functioning had remained unaffected and that it had it been able to pay the damages within three months.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "finalStrength" : 0.3,
+    "edges" : [ {
+      "from" : "G8",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Factually weak: damages exceeded monthly income and required public fundraising.",
+    "factor" : "sanction",
+    "secondFactor" : "reach_and_impact",
+    "concession" : false
+  } ],
+  "pruned" : [ {
+    "id" : "G3",
+    "side" : "government",
+    "text" : "It was notable in this connection that the applicant company had not argued before the domestic courts or this Court that the statements in question had constituted value judgments as opposed to statements of fact. The statements in question had been presented in strong affirmative terms and had therefore amounted to statements of fact and it was incumbent on the applicant company to prove their veracity.",
+    "duplicateOf" : "G2"
+  } ]
+}
