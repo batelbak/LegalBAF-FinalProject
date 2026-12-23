@@ -68,8 +68,8 @@ Anything invalid is dropped, and the hearing continues: an unknown target, an ed
 
 `data/cases` holds the submissions cut by length, at about 450 characters, so one long argument used to become several nodes. `LegalPoints` puts them back together before anything else happens:
 
-- The model sees one party's sentences with numbers and returns groups of numbers. It never writes text for the graph, so every node is word for word what the judgment reports.
-- Every sentence is in exactly one point. An answer that breaks this is asked again with the reason, up to three times in all. After that a fixed rule places the leftover sentences with the sentence before them, and `repaired` lists them.
+- The model sees one party's sentences with numbers and gives each one the number of its point. It never writes text for the graph, so every node is word for word what the judgment reports.
+- Every sentence is in exactly one point. An answer that breaks this is asked again with the reason, up to three times in all. After that a fixed rule places a forgotten sentence with the one before it, and `repaired` lists it. If more than a tenth is missing, or the answer has leaked JSON in it, the case fails instead.
 - `python tools/check_points.py <run> --read` checks this against `data/cases` and prints the points for reading.
 - Runs without a `points` folder are read as before.
 
