@@ -1,0 +1,183 @@
+{
+  "caseId" : "001-163822",
+  "title" : "Soares v. Portugal",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.8775
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.980560216
+  } ],
+  "actualOutcome" : null,
+  "predictedOutcome" : "no_violation",
+  "violationStrength" : 0.8775,
+  "noViolationStrength" : 0.980560216,
+  "arguments" : [ {
+    "id" : "A1",
+    "side" : "applicant",
+    "text" : "The applicant submitted that his right to freedom of expression had been breached in that he had been convicted for denouncing an alleged misuse of public money within the National Republican Guard.",
+    "category" : "public_interest",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "finalStrength" : 0.3,
+    "edges" : [ {
+      "from" : "A1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Bare assertion of breach; only implicit public-interest point about denouncing misuse of public money.",
+    "factor" : "public_interest",
+    "secondFactor" : "necessity_overall",
+    "concession" : false
+  }, {
+    "id" : "G1",
+    "side" : "government",
+    "text" : "Referring to the case of Heinisch v. Germany (no. 28274/08, ECHR 2011), the Government contended that the protection of the workplace afforded by Article 10 of the Convention could be guaranteed only when a disclosure of information was made in good faith and favoured the internal channels of disclosure.",
+    "category" : "truth_and_verification",
+    "strength" : 0.58,
+    "baseScore" : 0.58,
+    "finalStrength" : 0.58,
+    "edges" : [ {
+      "from" : "G1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Heinisch test supplies a concrete standard (good faith, internal channels) applicable to workplace disclosure.",
+    "factor" : "good_faith",
+    "secondFactor" : "alternatives",
+    "concession" : false
+  }, {
+    "id" : "A2",
+    "side" : "applicant",
+    "text" : "He maintained that he had acted in good faith in disclosing the suspicion of alleged misuse of money, as the veracity of the rumour could only be proved by means of an investigation. The only reason for his disclosure was to have the alleged facts investigated.",
+    "category" : "truth_and_verification",
+    "strength" : 0.65,
+    "baseScore" : 0.65,
+    "finalStrength" : 0.65,
+    "edges" : [ {
+      "from" : "A2",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Supported by facts: he sought secrecy and investigation, expressly flagging rumour as source; purpose was verification.",
+    "factor" : "good_faith",
+    "secondFactor" : "public_interest",
+    "concession" : false
+  }, {
+    "id" : "G2",
+    "side" : "government",
+    "text" : "They considered that the allegations reported by the applicant could have been an issue of public interest given that the alleged misuse of public money was at stake. However, the applicant's allegations were based on a rumour which was none the less investigated by three different entities and not proved.",
+    "category" : "truth_and_verification",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "G2",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Allegation rested on unverified rumour; three inquiries and criminal proceedings found no evidence.",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : "public_interest",
+    "concession" : false
+  }, {
+    "id" : "G3",
+    "side" : "government",
+    "text" : "The Government submitted that the duty of loyalty was particularly binding on servicemen in the National Republican Guard, who were subject to special duties arising from the disciplinary regulations to which they were bound.",
+    "category" : "other",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "finalStrength" : 0.55,
+    "edges" : [ {
+      "from" : "G3",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Military disciplinary duties and margin of appreciation for armed forces members are relevant but contestable.",
+    "factor" : "speaker_role",
+    "secondFactor" : "domestic_reasoning",
+    "concession" : false
+  }, {
+    "id" : "G4",
+    "side" : "government",
+    "text" : "The applicant was subject to a chain of command and should have disclosed the allegations to his hierarchical superiors – namely, the commander of his territorial post or the commander of the territorial unit; there were internal channels of disclosure which, where used, had been proven effective.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.58,
+    "baseScore" : 0.58,
+    "finalStrength" : 0.20879999999999999,
+    "edges" : [ {
+      "from" : "G4",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Chain of command existed and proved effective; failure to use it weighs against protection.",
+    "factor" : "alternatives",
+    "secondFactor" : "good_faith",
+    "concession" : false
+  }, {
+    "id" : "A3",
+    "side" : "applicant",
+    "text" : "The applicant acknowledged that he could have used the existing channels within the internal hierarchy [of the National Republican Guard] to make the disclosure. However, he contended that the disclosure was made by email to an authority which had competence within the Ministry of Home Affairs to investigate the alleged facts. As such, he had complied with the chain of command.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "finalStrength" : 0.5,
+    "edges" : [ {
+      "from" : "A3",
+      "to" : "G4",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Factual reply: email went to IGAD, a competent investigating authority, so channel was not improper.",
+    "factor" : "alternatives",
+    "secondFactor" : "good_faith",
+    "concession" : false
+  }, {
+    "id" : "G5",
+    "side" : "government",
+    "text" : "Lastly, the Government submitted that past events – the fact that the applicant had allegedly been fined by Commander M.C. and that there was a poor relationship between Commander M.C. and the servicemen working at the Arganil territorial post – could lead to suspicion that the applicant may have felt some animosity towards Commander M.C.",
+    "category" : "prior_conduct",
+    "strength" : 0.35,
+    "baseScore" : 0.35,
+    "finalStrength" : 0.35,
+    "edges" : [ {
+      "from" : "G5",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Speculated animosity; disciplinary official himself deemed the prior fine innocuous and irrelevant.",
+    "factor" : "prior_conduct",
+    "secondFactor" : "good_faith",
+    "concession" : false
+  }, {
+    "id" : "A4",
+    "side" : "applicant",
+    "text" : "He concluded that demanding that the disclosure of information be made only within the hierarchy of the General Republican Guard would limit freedom of expression.",
+    "category" : "other",
+    "strength" : 0.28,
+    "baseScore" : 0.28,
+    "finalStrength" : 0.28,
+    "edges" : [ {
+      "from" : "A4",
+      "to" : "G4",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "General legal assertion that restricting disclosure to hierarchy limits expression; no supporting facts.",
+    "factor" : "necessity_overall",
+    "secondFactor" : "alternatives",
+    "concession" : false
+  } ],
+  "pruned" : [ ]
+}

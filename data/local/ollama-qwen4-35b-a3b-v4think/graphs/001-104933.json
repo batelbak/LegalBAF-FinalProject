@@ -1,0 +1,282 @@
+{
+  "caseId" : "001-104933",
+  "title" : "Žugić v. Croatia",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.8875
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.9931570398099999
+  } ],
+  "actualOutcome" : null,
+  "predictedOutcome" : "no_violation",
+  "violationStrength" : 0.8875,
+  "noViolationStrength" : 0.9931570398099999,
+  "arguments" : [ {
+    "id" : "G1",
+    "side" : "government",
+    "text" : "The Government admitted that imposing a fine for contempt of court amounted to an interference with the applicant's freedom of speech. However, they argued that the interference had been in accordance with the law, pursued a legitimate aim and had been necessary in a democratic society. The decision to fine the applicant had been based on section 110 of the Civil Procedure Act and sought to maintain the authority of the judiciary.",
+    "category" : "other",
+    "strength" : 0.35,
+    "baseScore" : 0.35,
+    "finalStrength" : 0.11199999999999999,
+    "edges" : [ {
+      "from" : "G1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Bare assertion that fine was lawful, aimed at judicial authority and necessary; concedes interference.",
+    "factor" : "necessity_overall",
+    "secondFactor" : "legal_basis",
+    "concession" : true
+  }, {
+    "id" : "A3",
+    "side" : "applicant",
+    "text" : "In his view he had been fined for speaking the truth, which had been his duty as a party to court proceedings. He also submitted that Judge J.G.F. was in no way liable for humiliating and disparaging him throughout the proceedings, whereas he had received a hefty fine for the slightest criticism of her work.",
+    "category" : "truth_and_verification",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "finalStrength" : 0.5,
+    "edges" : [ {
+      "from" : "A3",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Truthful account of judge's own conduct; reciprocity point, but 'duty to speak truth' is contestable.",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : "tone_and_form",
+    "concession" : false
+  }, {
+    "id" : "G2",
+    "side" : "government",
+    "text" : "The Government also considered that the interference had been proportionate to its aim for the following reasons.",
+    "category" : "other",
+    "strength" : 0.1,
+    "baseScore" : 0.1,
+    "finalStrength" : 0.1,
+    "edges" : [ {
+      "from" : "G2",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Empty proportionality assertion with no supporting reason; adds nothing beyond G1.",
+    "factor" : "necessity_overall",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A4",
+    "side" : "applicant",
+    "text" : "Furthermore, in the applicant's view, the judge who had felt personally offended by his remarks had fined him for contempt of court even though it had been clear that he had only criticised her performance in a particular case and not the court as an institution.",
+    "category" : "status_of_person",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "finalStrength" : 0.55,
+    "edges" : [ {
+      "from" : "A4",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Criticism targeted a judge's case conduct, not the institution; judges must tolerate such scrutiny.",
+    "factor" : "target_status",
+    "secondFactor" : "other",
+    "concession" : false
+  }, {
+    "id" : "G3",
+    "side" : "government",
+    "text" : "They first emphasised that courts were institutions with the purpose of settling disputes in a civilised manner. This required that all parties behaved appropriately in proceedings, especially in their communication with one another, and that they respected the institution of the court. Also, a general principle of civil proceedings was that parties needed to use their rights in the proceedings conscientiously, that is, without abuse.",
+    "category" : "other",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.44999999999999996,
+    "edges" : [ {
+      "from" : "G3",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Protects courts' authority and bars abuse of process; recognised interest, but contestable here.",
+    "factor" : "competing_interest",
+    "secondFactor" : "tone_and_form",
+    "concession" : false
+  }, {
+    "id" : "A1",
+    "side" : "applicant",
+    "text" : "The applicant first cited the old Latin proverb which says it is unbecoming to a judge to be angry (Iudicem irasci dedecet or Irasci iudicem non decet).",
+    "category" : "content_and_form",
+    "strength" : 0.25,
+    "baseScore" : 0.25,
+    "finalStrength" : 0.25,
+    "edges" : [ {
+      "from" : "A1",
+      "to" : "G3",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Rhetorical Latin maxim about judicial anger; suggestive of reciprocity but legally thin.",
+    "factor" : "tone_and_form",
+    "secondFactor" : "target_status",
+    "concession" : false
+  }, {
+    "id" : "G4",
+    "side" : "government",
+    "text" : "The Government further stressed that the applicant in the present case was a lawyer, of whom it was expected, having regard to his profession and experience, that he would be familiar with the rules of conduct in communication with the court.",
+    "category" : "other",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "finalStrength" : 0.5,
+    "edges" : [ {
+      "from" : "G4",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Lawyer's professional status raises expected restraint, yet case-law protects lawyers' criticism of judges.",
+    "factor" : "speaker_role",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G5",
+    "side" : "government",
+    "text" : "The Government then argued that the present case was considerably different from the Kyprianou case (see Kyprianou v. Cyprus, no. 73797/01, § 31, 27 January 2004). In that case, the applicant had committed contempt of court at the hearing, immediately after the events which provoked his anger and discontent had taken place, and therefore his reaction had been emotional.",
+    "category" : "content_and_form",
+    "strength" : 0.45,
+    "baseScore" : 0.45,
+    "finalStrength" : 0.45,
+    "edges" : [ {
+      "from" : "G5",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Distinguishes Kyprianou: spontaneous emotional outburst versus considered written appeal.",
+    "factor" : "tone_and_form",
+    "secondFactor" : "prior_conduct",
+    "concession" : false
+  }, {
+    "id" : "G7",
+    "side" : "government",
+    "text" : "The Government submitted that the applicant could have responded in a different manner to express his dissatisfaction. For example, he could have asked for his remarks to be recorded in the minutes of the hearing, or that the judge appointed to hear the case be replaced. Moreover, the applicant, as a lawyer, could have presented his arguments set out in his appeal, as well as his discontent, in an appropriate and professional manner.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "finalStrength" : 0.5,
+    "edges" : [ {
+      "from" : "G7",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Alternative channels existed (minutes, recusal, professional appeal); relevant but not decisive.",
+    "factor" : "alternatives",
+    "secondFactor" : "speaker_role",
+    "concession" : false
+  }, {
+    "id" : "G8",
+    "side" : "government",
+    "text" : "It was evident that the applicant's right to express his disagreement with the court decisions, the manner in which the proceedings had been conducted, and the conduct of the judge appointed to hear the case had not been restricted. The only issue in dispute was the manner in which the applicant had done so, that is, by inappropriate communication in contempt of court.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.35,
+    "baseScore" : 0.35,
+    "finalStrength" : 0.11199999999999999,
+    "edges" : [ {
+      "from" : "G8",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Claims only the manner was restricted; Court would still find an interference requiring justification.",
+    "factor" : "interference",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A2",
+    "side" : "applicant",
+    "text" : "He further submitted that his remarks had not been insulting, and that he had not had any intention of insulting either Judge J.G.F. or the court as an institution. Rather, his statements had been arbitrarily interpreted by the domestic courts. In particular, he had never said, as implied by the first-instance court, that Judge J.G.F. was incompetent or did not know the law.",
+    "category" : "content_and_form",
+    "strength" : 0.68,
+    "baseScore" : 0.68,
+    "finalStrength" : 0.68,
+    "edges" : [ {
+      "from" : "A2",
+      "to" : "G1",
+      "relation" : "attack"
+    }, {
+      "from" : "A2",
+      "to" : "G8",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Remarks were value judgments; domestic courts' reading as personal insult appears arbitrary.",
+    "factor" : "tone_and_form",
+    "secondFactor" : "procedural_fairness",
+    "concession" : false
+  }, {
+    "id" : "G9",
+    "side" : "government",
+    "text" : "Furthermore, the Government noted, the applicant had been entitled to appeal against the decision by which he had been fined. As opposed to the Kyprianou case, the applicant's appeal postponed the enforcement.",
+    "category" : "other",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.4,
+    "edges" : [ {
+      "from" : "G9",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Appeal existed and suspended enforcement, mitigating the sanction's effect; modest weight.",
+    "factor" : "procedural_fairness",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G10",
+    "side" : "government",
+    "text" : "Lastly, the Government averred that there was a significant difference compared to the Kyprianou case where, in spite of less severe alternatives, the applicant had received a prison sentence, which the Court assessed as disproportional. However, in the present case the applicant had received the lowest fine prescribed for the contempt of court.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "finalStrength" : 0.5,
+    "edges" : [ {
+      "from" : "G10",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "HRK 500 was the minimum fine, unlike Kyprianou's imprisonment; relevant but chilling effect persists.",
+    "factor" : "sanction",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G11",
+    "side" : "government",
+    "text" : "In the light of the foregoing, the Government considered that the interference in the present case had been “necessary in a democratic society” and therefore had not contravened Article 10 of the Convention.",
+    "category" : "other",
+    "strength" : 0.15,
+    "baseScore" : 0.15,
+    "finalStrength" : 0.15,
+    "edges" : [ {
+      "from" : "G11",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Conclusory necessity claim with no independent reasoning.",
+    "factor" : "necessity_overall",
+    "secondFactor" : null,
+    "concession" : false
+  } ],
+  "pruned" : [ {
+    "id" : "G6",
+    "side" : "government",
+    "text" : "In the instant case, the applicant had expressed his discontent in writing, that is after the events which had provoked his discontent had occurred.",
+    "duplicateOf" : "G5"
+  } ]
+}

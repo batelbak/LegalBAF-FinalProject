@@ -47,3 +47,21 @@ Ranges are 95% and come from drawing the 16 cases again 4,000 times, comparing t
 ## Checks
 
 - In run-c0246fda, case 12, the arguments P4 to P6 are only "R1", "R2" and "R3". That is the model's own answer: our code never writes such labels and saves the text as it comes. The code should have rejected it, though. The three were graded as unsound; without them the model score would rise by less than 0.1.
+
+## Does thinking make qwen4:35b-a3b a better judge? (23 December)
+
+No. Same 16 cases, links and judge prompt; only the judge ran again.
+
+| Judge | All 16 | 10 tune | 6 check |
+|---|---|---|---|
+| The scored run, no thinking | 75 | 74 | 78 |
+| The same version again, no thinking | 73 | 69 | 79 |
+| With thinking | 73 | 70 | 79 |
+
+- Thinking minus the scored run is -2 (95% range -11 to 6), and minus the repeat +1 (-7 to 8). A small gain or loss cannot be ruled out with 16 cases.
+- An exact repeat moved the score by 3 points, so smaller differences between single runs mean nothing. Even at temperature 0 the server does not give exactly the same answers.
+- Thinking took 76 to 257 s per case, 2 at a time. Nothing failed and no answer was cut off.
+
+**The thinking shows the model trying to remember the real judgment.** In 15 of the 16 cases it tried to work out which real case this was, and in about 13 it stated or guessed how the Court decided. The names it gave were often unsure, and nobody has checked them. In at least one case it then used the remembered outcome when it decided which side's arguments are stronger. The prompt does not forbid that clearly enough. The scores without thinking may be affected in the same way without showing it.
+
+The thinking text is not in the repository, because it would tell graders how cases may have ended.

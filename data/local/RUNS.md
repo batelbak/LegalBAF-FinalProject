@@ -40,6 +40,8 @@ On all 16 cases of the model score, with simulations. These are the runs that we
 | `ollama-gpt-oss-20b-v4` | run-d135acb2 | gpt-oss:20b | 17052f91a42e | commit 50b6269, one order | 22 Dec 2026 | 3 + 10 min, 3 at a time | 0 |
 | `ollama-gpt-oss-20b-original` | run-91370b79 | gpt-oss:20b | 17052f91a42e | commit 010d86d (before the changes) | 22-23 Dec 2026 | not recorded | 0 after reruns |
 | `ollama-gpt-oss-20b-v2` | none | gpt-oss:20b | 17052f91a42e | commit 3a9f700, 9 simulations only | 22 Dec 2026 | not recorded | 0 |
+| `ollama-qwen4-35b-a3b-v4think` | none | qwen4:35b-a3b, thinking on | 2590105c1e3f | judge only, on `ollama-qwen4-35b-a3b-v4` | 23 Dec 2026 | 22 min, 2 at a time (the 3 longest cases 1 at a time) | 0 |
+| `ollama-qwen4-35b-a3b-v4again` | none | qwen4:35b-a3b | 2590105c1e3f | judge only, on `ollama-qwen4-35b-a3b-v4`, an exact repeat | 23 Dec 2026 | 9 min, 2 at a time | 0 |
 
 In `ollama-gpt-oss-20b-original`, some check cases first failed because the server was busy, and were run again with one fixed context size. The prompts were the same.
 
