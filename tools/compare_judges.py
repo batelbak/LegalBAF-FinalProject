@@ -32,6 +32,16 @@ def ranking(values, no_violation, resamples=1000):
     return share(high, low), *np.percentile(spread, [2.5, 97.5])
 
 
+def average_gain(runs, now, truth, resamples=5000):
+    """Boosts minus no boosts, averaged over all the splits, with a 95% range from redrawing the cases."""
+    ids = sorted(truth)
+    gain = np.mean([[(v.get(i) == truth[i]) * 1.0 - (now.get(i) == truth[i]) for i in ids] for v, _ in runs], axis=0)
+    parts = [gain[[truth[i] == o for i in ids]] for o in accuracy_score.OUTCOMES]
+    dice = np.random.default_rng(0)
+    spread = [50 * sum(dice.choice(p, len(p)).mean() for p in parts) for _ in range(resamples)]
+    return 50 * sum(p.mean() for p in parts), *np.percentile(spread, [2.5, 97.5])
+
+
 def by_group(graphs, outcomes):
     """For each group: do the judge's scores lean the right way? Only cases with an argument in the group count.
 
@@ -83,6 +93,7 @@ def main():
         print(f"over {len(scores)} splits: mean {np.mean(scores):.1f}, {min(scores):.1f} to {max(scores):.1f}; "
               f"better than no boosts in {sum(s > plain + 1e-9 for s in scores)}, "
               f"worse in {sum(s < plain - 1e-9 for s in scores)}")
+        print("average gain over the splits: %+.1f (%+.1f to %+.1f)" % average_gain(runs, now, test))
         if reference is None:
             reference = now
         else:

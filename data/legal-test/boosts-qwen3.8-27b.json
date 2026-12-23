@@ -1,0 +1,62 @@
+{
+ "run": "data/local/ollama-qwen3.8-27b-frozen1judge/graphs",
+ "penalty": 0.03,
+ "formula": "df-quad",
+ "score_used": "1 - (1 - judge's score) ^ boost",
+ "groups": {
+  "lawfulness and aim": {
+   "boost": 0.3778,
+   "factors": [
+    "interference",
+    "legal_basis",
+    "legitimate_aim"
+   ]
+  },
+  "topic and people": {
+   "boost": 0.7159,
+   "factors": [
+    "public_interest",
+    "speaker_role",
+    "target_status",
+    "prior_conduct"
+   ]
+  },
+  "truth and care": {
+   "boost": 1.0,
+   "factors": [
+    "fact_or_opinion",
+    "good_faith"
+   ]
+  },
+  "form and harm": {
+   "boost": 0.0,
+   "factors": [
+    "tone_and_form",
+    "reach_and_impact",
+    "incitement"
+   ]
+  },
+  "domestic decision": {
+   "boost": 1.0724,
+   "factors": [
+    "competing_interest",
+    "domestic_reasoning",
+    "procedural_fairness"
+   ]
+  },
+  "sanction": {
+   "boost": 0.3283,
+   "factors": [
+    "sanction",
+    "alternatives"
+   ]
+  },
+  "necessity in general": {
+   "boost": 1.0,
+   "factors": [
+    "necessity_overall"
+   ]
+  }
+ },
+ "note": "Fixed on 23 December 2026 from all 140 cases, to be tested once on fresh cases. Do not score it on these cases."
+}
