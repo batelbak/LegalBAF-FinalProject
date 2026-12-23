@@ -13,6 +13,8 @@ import java.nio.file.Path;
  *   <li>OLLAMA_CERT_SHA256 — טביעת התעודה של שרת הפקולטה, אם הוחלפה</li>
  *   <li>LEGALSIM_THINK — true כדי להפעיל מצב חשיבה במודלים שתומכים בו (איטי יותר)</li>
  *   <li>LEGALSIM_RUN — שם לניסוי. התוצאות נשמרות בתיקייה נפרדת, data/local/&lt;profile&gt;-&lt;שם&gt;</li>
+ *   <li>LEGALSIM_PARALLEL — כמה תיקים במקביל בריצה ארוכה, ברירת מחדל 1</li>
+ *   <li>LEGALSIM_LINK_VOTES — כמה סדרים אקראיים של הטענות מקושרים לכל תיק, ברירת מחדל 3. קשר נשמר כשרובם מסכימים</li>
  *   <li>LEGALSIM_API_KEY — רק עם LEGALSIM_LLM=claude</li>
  * </ul>
  * <p>
@@ -85,6 +87,13 @@ public final class Llm {
     public static void longRun() {
         if (!usesClaude()) {
             ollama().waitForServer(java.time.Duration.ofSeconds(30), java.time.Duration.ofSeconds(30));
+        }
+    }
+
+    /** סוף ריצה ארוכה: השרת משותף, ולכן המודל לא נשאר טעון בו לחינם. */
+    public static void release() {
+        if (!usesClaude()) {
+            ollama().release();
         }
     }
 

@@ -345,6 +345,21 @@ public final class Ollama {
         }
     }
 
+    /** מפנה את המודל מהשרת. בלי זה הוא נשאר טעון עוד 30 דקות, ומי שמבקש בינתיים מודל אחר מחכה. כישלון כאן לא חשוב. */
+    public void release() {
+        try {
+            HttpRequest request = HttpRequest.newBuilder(URI.create(host + "/api/generate"))
+                    .header("Content-Type", "application/json").timeout(Duration.ofSeconds(30))
+                    .POST(HttpRequest.BodyPublishers.ofString(
+                            JSON.writeValueAsString(Map.of("model", model, "keep_alive", 0)))).build();
+            client().send(request, HttpResponse.BodyHandlers.discarding());
+        } catch (IOException e) {
+            System.out.println("could not release " + model + ": " + e.getMessage());
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
+    }
+
     private boolean reachable() throws InterruptedException {
         try {
             HttpRequest probe = HttpRequest.newBuilder(URI.create(host + "/api/version"))

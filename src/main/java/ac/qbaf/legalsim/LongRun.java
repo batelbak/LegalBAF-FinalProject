@@ -63,6 +63,7 @@ final class LongRun {
                 + (stopped[0] == null ? "" : "\n  MODEL STOPPED: " + stopped[0]
                 + ". Finished cases are saved; the next run may use it again.");
         System.out.println(summary);
+        Llm.release();
         Files.createDirectories(results);
         Files.writeString(results.resolve("runs.log"), summary + "\n", StandardOpenOption.CREATE,
                 StandardOpenOption.APPEND);

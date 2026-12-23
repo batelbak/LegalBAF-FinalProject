@@ -115,6 +115,23 @@ class OllamaTest {
         assertEquals("rest", messages.get(1).path("content").asText());
     }
 
+    @Test
+    void releasesTheModelWhenARunIsOver() throws IOException {
+        String host = start(request -> content("{}"));
+        List<JsonNode> released = new ArrayList<>();
+        server.createContext("/api/generate", exchange -> {
+            released.add(JSON.readTree(exchange.getRequestBody()));
+            send(exchange, 200, "{}");
+        });
+
+        new Ollama(host, "m", false).release();
+
+        assertEquals("m", released.get(0).path("model").asText());
+        assertEquals(0, released.get(0).path("keep_alive").asInt(-1));
+        stop();
+        new Ollama(host, "m", false).release();   // שרת סגור: לא זורק
+    }
+
     /** בקשה שנתקעת כי החיבור נפל, אחר כך שרת סגור, ואז השרת חוזר: אותה בקשה ממשיכה לבד. */
     @Test
     void aLongRunWaitsForTheServerAndContinues() throws Exception {

@@ -75,6 +75,21 @@ run-local.cmd -Local                       # use Ollama on this PC
 
 A good first test is `run-local.cmd -Cases 001-164453`, which runs one case end to end.
 
+### Long runs on the faculty server
+
+`RealGraphRun` and `SimulationRun` wait by themselves when the VPN drops and continue when it is back. Cases that are already saved are skipped, so the same command can be run again after a stop. They read these environment variables:
+
+| Variable | Meaning |
+|---|---|
+| `LEGALSIM_MODEL` | The model. On the 16 model-score cases `qwen4:35b-a3b` was the best judge of the models tried so far, so the 140-case run used it |
+| `LEGALSIM_RUN` | A name for the experiment. Results go to `data\local\<model>-<name>` |
+| `LEGALSIM_PARALLEL` | How many cases run at the same time (default 1; the 140-case run used 4) |
+| `LEGALSIM_LINK_VOTES` | How many random orders of the submissions are linked per case (default 3). A link is kept when most of them agree |
+
+A run ends early if the model crashes or answers too slowly again and again. The next run may use that model again.
+
+The server does not swap a loaded model for another one while the first is being kept loaded (30 minutes after its last call), and requests that wait for more than about 10 minutes fail with HTTP 504. Each run releases its model when it ends, so run different models one after the other, not together.
+
 ## Trying a bigger model on your own PC
 
 `gemma4:26b` is a mixture-of-experts model with about 26B parameters, but only about 4B are active per token. On the 32 GB PC it should run at a usable speed even though most of it sits in system RAM, and it should be noticeably smarter. Run `run-local.cmd -Local -Model gemma4:26b`. Its results go to their own folder, so you can compare the two models.
