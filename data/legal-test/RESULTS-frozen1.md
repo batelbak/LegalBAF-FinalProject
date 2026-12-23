@@ -60,3 +60,24 @@ Five formulas as planned. Then, to understand the result: 8 measures without a f
 - 15 non-violations: one of them moves balanced accuracy by 3.3 points.
 - The model may remember some of these judgments. A text search of its rationales found none that states this case's real outcome, but that does not rule it out.
 - One model and one run. A second frozen run would show how much the judge's scores themselves vary.
+
+# Learned boosts on top of the judge's scores (23 December, Tamir's idea)
+
+Exploratory: these 100 cases had already been looked at in many ways. Reproduce with `python tools/fit_boosts.py data/local/ollama-qwen4-35b-a3b-frozen1/graphs --splits 20`.
+
+DF-QuAD stays as it is, and every argument gets two numbers: the judge's score, and a learned boost for its group of legal factors (7 groups). The score used is `1 - (1 - score) ^ boost`. A boost of 1 changes nothing, 2 counts the argument twice, 0 removes it.
+
+This is not strictly a linear program, because DF-QuAD is not linear in the boosts. It is a series of linear programs, each finding a small step that is kept only if it helps on the real formula.
+
+| Formula | Balanced accuracy (95% range) | Violations found | Non-violations found | Plain accuracy |
+|---|---|---|---|---|
+| Always "violation" | 50.0 | 100% | 0% | 85% |
+| DF-QuAD | 72.0 (59 to 84) | 71% | 73% | 71% |
+| DF-QuAD with learned boosts | 68.0 (55 to 80) | 69% | 67% | 69% |
+
+- **No improvement:** boosts minus no boosts is -3.9 (95% range -11.8 to +1.2), from 6 changed verdicts. Over 20 ways to split the folds, the result was the same as DF-QuAD in 11, lower in 8 and higher in 1 (72.5).
+- **Three of the five folds chose boosts of 1**, so the training cases themselves gave no reason to change anything.
+- **The method can find a pattern when there is one.** On made-up runs where the judge scored one group in favour of the wrong side, it gained 13 to 35 points (12 runs at each of 3 strengths). Where the scores were noisy but not wrong, it gained nothing, as here. So this run shows no group of factors that the judge scores wrongly in a consistent way, as far as 140 cases can tell.
+- **Why not simply pick the best boosts on all 100 cases?** The best of 5,000 random sets scores 82.5 that way, but those are the cases it was picked on. The honest test above gives 68.
+
+One version was run on the real cases, with nothing adjusted afterwards. To confirm any later gain: fix the formula first, then test it once on fresh cases with enough non-violations.
