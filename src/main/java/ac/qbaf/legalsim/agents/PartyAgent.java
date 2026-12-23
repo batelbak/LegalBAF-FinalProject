@@ -82,25 +82,25 @@ public abstract class PartyAgent extends Agent {
     }
 
     /**
-     * מקסימום קודקודים שטענה אמיתית יכולה לענות להם. יותר מזה הוא כמעט תמיד העתקה של רשימת היעדים המותרים
-     * ולא קישור אמיתי, ולכן נדחה.
+     * מקסימום טענות אחרות שטענה אמיתית יכולה לענות להן, בלי לספור את קודקודי ההחלטה. יותר מזה הוא כמעט תמיד
+     * העתקה של רשימת היעדים המותרים ולא קישור אמיתי, ולכן נדחה. בסימולציות אין הגבלה, אבל אף טיעון שם לא כוון
+     * בבת אחת אל יותר משלושה טיעונים, כך שבפועל הכלל זהה.
      */
-    public static final int MAX_LINK_TARGETS = 2;
+    public static final int MAX_LINK_TARGETS = 3;
 
     /**
-     * קישור טענה אמיתית אל הקודקודים שהיא עונה להם: קודקודי החלטה בלבד — V ו/או NV (נקודה עיקרית, שכבה 1),
-     * או 1–2 טענות אחרות (תגובה, שמשפיעה על ההחלטות רק דרך הקודקוד שהיא עונה לו).
+     * קישור טענה אמיתית אל הקודקודים שהיא עונה להם, באותם כללים כמו בסימולציה: V ו/או NV, ו/או טענות אחרות.
      * reason לפני targets כדי שהמודל ינמק לפני שהוא בוחר.
      */
     public record Link(
             @JsonPropertyDescription("The id of one of your submissions, exactly as given")
             String argumentId,
-            @JsonPropertyDescription("One short sentence, written before choosing targets: the specific earlier "
-                    + "point this submission answers, or 'main point' if it argues a decision on its own")
+            @JsonPropertyDescription("One short sentence, written before choosing targets: whether this submission "
+                    + "is a reason for or against a decision on its own, and which specific submission it answers, "
+                    + "if any")
             String reason,
-            @JsonPropertyDescription("For a main point, decision ids only: V, NV, or both. For a response, the "
-                    + "ids of the one or two submissions it directly answers. Never a decision together with "
-                    + "submission ids, never a long list")
+            @JsonPropertyDescription("The ids of the nodes this submission responds to, at least one: V and/or NV, "
+                    + "and/or the ids of the submissions it directly answers. Never a long list")
             List<String> targets) {
 
         public Link(String argumentId, List<String> targets) {
@@ -234,15 +234,7 @@ public abstract class PartyAgent extends Agent {
                 The hearing is an argumentation graph. At its root are two decision nodes: V, "there has been \
                 a violation of Article 10", and NV, "there has been no violation". Every argument responds to \
                 one or more earlier nodes, given as its targets:
-                - target the decision your side seeks (%s): your argument supports it;
-                - target the decision the other side seeks (%s): your argument attacks it;
-                - target an argument of the other side: your argument attacks (rebuts or undermines) it;
-                - target one of your own side's arguments: your argument supports (reinforces) it.
-                You choose which decision or decisions an argument speaks to: a point for your own position \
-                targets %s, a point that undermines the other side's position targets %s, and a point that does \
-                both may target both. One argument may have several targets when it genuinely answers several \
-                nodes, e.g. a single point that rebuts both D2 and D4. Chains form this way: P1 supports V, D1 \
-                attacks P1, P2 attacks D1.
+                """ + targetRules() + """
 
                 You receive only the facts of the case and the graph so far. Reason only from these facts and \
                 from general principles of the Court's Article 10 case-law. Do not rely on any knowledge of how \
@@ -278,7 +270,22 @@ public abstract class PartyAgent extends Agent {
                 argument's id and targets set to the further nodes it answers. An argument cannot answer a node \
                 that itself depends on that argument.
                 - Do not assign weights or predict the outcome: the judge alone weighs the arguments."""
-                .formatted(decisionNode(), otherDecision(), decisionNode(), otherDecision(), DEFAULT_MAX_ARGUMENTS);
+                .formatted(DEFAULT_MAX_ARGUMENTS);
+    }
+
+    /** למה טיעון יכול לענות. אותו נוסח בדיוק בסימולציה ובקישור של הטענות האמיתיות, כדי ששני הגרפים יהיו ברי השוואה. */
+    private String targetRules() {
+        return """
+                - target the decision your side seeks (%s): your argument supports it;
+                - target the decision the other side seeks (%s): your argument attacks it;
+                - target an argument of the other side: your argument attacks (rebuts or undermines) it;
+                - target one of your own side's arguments: your argument supports (reinforces) it.
+                You choose which decision or decisions an argument speaks to: a point for your own position \
+                targets %s, a point that undermines the other side's position targets %s, and a point that does \
+                both may target both. One argument may have several targets when it genuinely answers several \
+                nodes, e.g. a single point that rebuts both D2 and D4. Chains form this way: P1 supports V, D1 \
+                attacks P1, P2 attacks D1.
+                """.formatted(decisionNode(), otherDecision(), decisionNode(), otherDecision());
     }
 
     /** קודקוד ההחלטה שהצד השני מבקש. */
@@ -286,32 +293,30 @@ public abstract class PartyAgent extends Agent {
         return QbafGraph.VIOLATION.equals(decisionNode()) ? QbafGraph.NO_VIOLATION : QbafGraph.VIOLATION;
     }
 
-    private String linkingPrompt() {
+    String linkingPrompt() {
         return brief() + """
 
                 The real written submissions of both parties are given, the other side's first and then yours. \
-                They will form an argumentation graph whose roots are two decision nodes: V, "there has been a \
-                violation of Article 10", and NV, "there has been no violation". Each side's submissions \
-                were written as a whole, so a submission may answer any submission of the other side, wherever it \
-                appears in the list. Classify each of YOUR submissions as exactly one of two kinds:
-                - A main point: one of the grounds of your side's case (for example legality, legitimate aim, \
-                the public interest of the speech, or the proportionality of the penalty). Its targets are \
-                decision ids only: the decision your side seeks (%s) if it is a reason for your position, the \
-                decision the other side seeks (%s) if it is a reason against theirs, or both.
-                - A response: it answers a specific other submission, either rebutting or undermining a point \
-                of the other side, or developing or reinforcing another of your own points. Its targets are \
-                that one submission, or two when it explicitly answers both. A response never also targets a \
-                decision: it affects the decisions through the point it answers.
-                The test: if the submission would still be a reason for your side's position even had the point \
-                it contradicts never been made, it is a main point, even though it also contradicts that point. \
-                Only a submission that makes sense solely as a reply (for example "dictionaries do not list these \
-                words as insults", replying to "the words were insulting") is a response. Both sides present \
-                their own case, so at least one of your submissions, and usually several, are main points.
-                Sharing a topic with another submission is not enough to answer it. Most submissions answer at \
-                most one node, and a submission never answers every other one. Two submissions cannot answer \
-                each other: link the one that replies, not the one replied to. Only the ids listed for a \
-                submission may be used. In reason, name the specific point answered before choosing targets."""
-                .formatted(decisionNode(), otherDecision());
+                They form an argumentation graph. At its root are two decision nodes: V, "there has been a \
+                violation of Article 10", and NV, "there has been no violation". Every submission responds to \
+                one or more nodes, given as its targets:
+                """ + targetRules() + """
+
+                Each side's submissions were written as a whole, so a submission may answer any submission of \
+                the other side, wherever it appears in the list. For each of YOUR submissions ask two separate \
+                questions. The answer to one does not limit the other:
+                1. Would it still be a reason for your side's position, or against the other side's, even if the \
+                other side had said nothing? If so, target the decision or decisions it speaks to. Only a \
+                submission that makes sense solely as a reply (for example "dictionaries do not list these words \
+                as insults", replying to "the words were insulting") targets no decision.
+                2. Does it also rebut or undermine a specific submission of the other side, or give a new reason \
+                for a specific submission of your own? If so, target that submission too.
+                A submission that does both has both kinds of targets. Sharing a topic with another submission \
+                is not enough to answer it: most submissions answer one other submission or none, and never more \
+                than three. Two submissions cannot answer each other: link the one that replies, not the one \
+                replied to. At least one of your submissions, and usually several, speak to a decision. Only the \
+                ids listed for a submission may be used. In reason, answer both questions before choosing \
+                targets.""";
     }
 
     /** תיאור הגרף לסוכנים ולשופט: כל קודקוד עם הצד שלו וכל הקשתות שלו. */
@@ -400,11 +405,10 @@ public abstract class PartyAgent extends Agent {
      * על קודקודי ההחלטה או על כל טענה אחרת, גם כזאת שבאה אחריה: כל צד כתב את הטענות שלו כמכלול. מעגלים
      * מוסרים ואת סדר הכניסה לגרף קובעים אחר כך (RecordedHearing.acyclic ו-RecordedHearing.order).
      * <p>
-     * כל טענה היא נקודה עיקרית (V ו/או NV בלבד) או תגובה (1–MAX_LINK_TARGETS טענות, בלי החלטות). תגובה
-     * שמסומנת גם אל החלטה מאבדת את ההחלטה, כך שהיא משפיעה על ההכרעה רק דרך הקודקוד שהיא עונה לו. תשובה עם יותר
+     * כמו בסימולציה, טענה יכולה לענות גם להחלטות וגם לטענות (עד MAX_LINK_TARGETS). תשובה עם יותר
      * מדי יעדים נשלחת למודל פעם נוספת, ואם היא עדיין לא תקינה — ההחלטה שהצד מבקש. לכל צד חייבת להיות לפחות
-     * נקודה עיקרית אחת: בלי קשת אל ההחלטות הצד לא יכול להזיז את ההכרעה לכיוון שלו. בלי נקודה עיקרית נשאלים שוב,
-     * ואם עדיין אין — הטענה הראשונה של הצד עוברת להחלטה שהצד מבקש.
+     * טענה אחת שעונה להחלטה: בלי קשת אל ההחלטות הצד לא יכול להזיז את ההכרעה. בלי טענה כזאת נשאלים שוב,
+     * ואם עדיין אין — הטענה הראשונה של הצד עונה גם להחלטה שהצד מבקש.
      * מחזיר מזהה → יעדים לטענות של הצד הזה. בלי linker, או בלי אף יעד חוקי, היעד הוא ההחלטה שהצד מבקש.
      */
     public Map<String, List<String>> linkSubmissions(String facts, List<Submission> order) {
@@ -456,10 +460,9 @@ public abstract class PartyAgent extends Agent {
         Set<String> rejected = applyLinks(linker.apply(message.toString()), allowed, result);
         if (!rejected.isEmpty()) {
             message.append("\nYour previous answer gave ").append(rejected.stream().map(labels::get).collect(java.util.stream.Collectors.joining(", ")))
-                    .append(" more than ").append(MAX_LINK_TARGETS).append(" targets, which is not a real link. ")
-                    .append("Answer again: each of them is either a main point with decision targets only (V, NV ")
-                    .append("or both), or a ")
-                    .append("response with the one or two earlier submissions it directly answers.");
+                    .append(" more than ").append(MAX_LINK_TARGETS).append(" submissions as targets, which is not a real link. ")
+                    .append("Answer again: give each of them only the decisions it speaks to and the one or two ")
+                    .append("submissions it directly answers, if any.");
             Map<String, List<String>> retried = new LinkedHashMap<>();
             applyLinks(linker.apply(message.toString()), allowed, retried);
             rejected.forEach(id -> {
@@ -468,20 +471,21 @@ public abstract class PartyAgent extends Agent {
                 }
             });
         }
-        if (!hasMainPoint(result)) {
-            // צד בלי אף נקודה עיקרית לא יכול להזיז את ההחלטות לכיוון שלו, ולכן שואלים שוב
-            message.append("\nYour answer has no main point, so your side would present no case of its own. ")
-                    .append("Answer again for all your submissions: mark as main points (decision targets only) ")
-                    .append("those that would still be reasons for your side's position even had the other side ")
-                    .append("said nothing, and keep as responses only those that make sense solely as a reply.");
+        if (!speaksToADecision(result)) {
+            // צד בלי אף טענה שעונה להחלטה לא יכול להזיז את ההחלטות לכיוון שלו, ולכן שואלים שוב
+            message.append("\nIn your answer no submission targets a decision, so your side would present no case of its own. ")
+                    .append("Answer again for all your submissions: target a decision with those that would still ")
+                    .append("be reasons for your side's position even had the other side said nothing.");
             Map<String, List<String>> retried = new LinkedHashMap<>();
             applyLinks(linker.apply(message.toString()), allowed, retried);
-            if (hasMainPoint(retried)) {
+            if (speaksToADecision(retried)) {
                 allowed.keySet().forEach(id -> result.put(id, retried.getOrDefault(id, fallback)));
             }
-            if (!hasMainPoint(result)) {
+            if (!speaksToADecision(result)) {
                 // אחרון: הטענה הראשונה של הצד, שבפסק הדין היא בדרך כלל עילת התלונה או ההגנה המרכזית
-                result.put(allowed.keySet().iterator().next(), fallback);
+                List<String> first = new ArrayList<>(fallback);
+                first.addAll(result.get(allowed.keySet().iterator().next()));
+                result.put(allowed.keySet().iterator().next(), first);
             }
         }
         return result;
@@ -489,7 +493,7 @@ public abstract class PartyAgent extends Agent {
 
     /**
      * הקישורים שרוב הערבובים מסכימים עליהם. קישור בודד תלוי הרבה בסדר שבו המודל רואה את הטענות, ולכן קישור
-     * שמופיע רק במיעוט הערבובים נחשב רעש. טענה שהרוב סימן כתגובה אבל לא הסכים למה — נקודה עיקרית של הצד שלה.
+     * שמופיע רק במיעוט הערבובים נחשב רעש. טענה שאין לה אף יעד שהרוב מסכים עליו עונה להחלטה של הצד שלה.
      */
     public static Map<String, List<String>> majority(List<Submission> order, List<Map<String, List<String>>> votes) {
         Map<String, List<String>> result = new LinkedHashMap<>();
@@ -531,7 +535,7 @@ public abstract class PartyAgent extends Agent {
 
     /**
      * דיון אינטראקטיבי: קובע על מה עונה טיעון חדש אחד של הצד הזה, שהמשתמש ניסח, מול הגרף עד עכשיו.
-     * אותם כללים כמו ב-linkSubmissions: נקודה עיקרית (החלטות בלבד) או תגובה ל-1–MAX_LINK_TARGETS טיעונים.
+     * אותם כללים כמו ב-linkSubmissions: החלטות ו/או עד MAX_LINK_TARGETS טיעונים.
      * בלי תשובה תקינה: ההחלטה שהצד מבקש.
      */
     public List<String> linkArgument(String facts, QbafGraph graph, String id, String text) {
@@ -544,28 +548,25 @@ public abstract class PartyAgent extends Agent {
         Map<String, Set<String>> allowed = Map.of(id, targets);
         String message = "<facts>\n" + facts + "\n</facts>\n\n<graph>\n" + describe(graph) + "</graph>\n\n"
                 + "This is a live hearing, so you have exactly one new submission, made after everything in the "
-                + "graph. Classify only this one. It may be a main point or a response, whichever it really is; "
-                + "your side does not need a main point in this turn.\n" + id + " (" + side() + "): " + text
+                + "graph. Link only this one. It does not have to target a decision if it is solely a reply.\n" + id + " (" + side() + "): " + text
                 + "\n\nYour submissions and the ids each may respond to:\n" + id + ": "
                 + String.join(", ", targets) + "\n";
         Map<String, List<String>> result = new LinkedHashMap<>();
         if (!applyLinks(linker.apply(message), allowed, result).isEmpty()) {
             applyLinks(linker.apply(message + "\nYour previous answer gave more than " + MAX_LINK_TARGETS
-                    + " targets, which is not a real link. Give only the one or two arguments it directly answers, "
-                    + "or decision targets only."), allowed, result);
+                    + " arguments as targets, which is not a real link. Give only the decisions it speaks to and the "
+                    + "one or two arguments it directly answers, if any."), allowed, result);
         }
         return result.getOrDefault(id, fallback);
     }
 
-    private static boolean hasMainPoint(Map<String, List<String>> links) {
-        return links.values().stream()
-                .anyMatch(targets -> !targets.isEmpty() && targets.stream().allMatch(QbafGraph::isDecision));
+    private static boolean speaksToADecision(Map<String, List<String>> links) {
+        return links.values().stream().flatMap(List::stream).anyMatch(QbafGraph::isDecision);
     }
 
     /**
-     * מכניס ל-result את הקישורים התקינים. יעד שאינו ברשימה המותרת מושמט; החלטה לצד טענות מושמטת (תגובה
-     * לא נוגעת ישירות בהחלטות). מחזיר את הטענות שקיבלו יותר מ-MAX_LINK_TARGETS יעדים — אלה לא נכנסות.
-     * נקודה עיקרית יכולה לענות לשתי ההחלטות, ולכן המגבלה חלה רק על טענות.
+     * מכניס ל-result את הקישורים התקינים. יעד שאינו ברשימה המותרת מושמט. מחזיר את הטענות שקיבלו יותר
+     * מ-MAX_LINK_TARGETS טענות כיעד — אלה לא נכנסות. קודקודי ההחלטה לא נספרים במגבלה.
      */
     private static Set<String> applyLinks(Links links, Map<String, Set<String>> allowed,
                                           Map<String, List<String>> result) {
@@ -583,10 +584,7 @@ public abstract class PartyAgent extends Agent {
                     targets.add(target.strip());
                 }
             }
-            if (targets.stream().anyMatch(t -> !QbafGraph.isDecision(t))) {
-                targets.removeIf(QbafGraph::isDecision);
-            }
-            if (targets.size() > MAX_LINK_TARGETS) {
+            if (targets.stream().filter(t -> !QbafGraph.isDecision(t)).count() > MAX_LINK_TARGETS) {
                 rejected.add(link.argumentId());
             } else if (!targets.isEmpty()) {
                 result.put(link.argumentId(), List.copyOf(targets));

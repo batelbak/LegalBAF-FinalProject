@@ -86,6 +86,8 @@ A good first test is `run-local.cmd -Cases 001-164453`, which runs one case end 
 | `LEGALSIM_PARALLEL` | How many cases run at the same time (default 1; the 140-case run used 4) |
 | `LEGALSIM_LINK_VOTES` | How many random orders of the submissions are linked per case (default 3). A link is kept when most of them agree |
 
+`RealGraphRun` first joins the submissions into legal points. `--points-only` stops after that step, so the points can be read with `python tools/check_points.py data/local/<run> --read`. A run that only judges another run's links must copy its `points` folder together with `structures`. `--no-points` keeps the submissions in the pieces of `data/cases`; the model score needs that. `--data=data/final-test` reads the cases from another folder with the same layout.
+
 A run ends early if the model crashes or answers too slowly again and again. The next run may use that model again.
 
 The server does not swap a loaded model for another one while the first is being kept loaded (30 minutes after its last call), and requests that wait for more than about 10 minutes fail with HTTP 504. Each run releases its model when it ends, so run different models one after the other, not together.

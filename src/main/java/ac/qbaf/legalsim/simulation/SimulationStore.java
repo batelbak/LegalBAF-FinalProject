@@ -1,6 +1,7 @@
 package ac.qbaf.legalsim.simulation;
 
 import ac.qbaf.legalsim.agents.JudgeAgent.ScoredArgument;
+import ac.qbaf.legalsim.agents.LegalPoints;
 import ac.qbaf.legalsim.data.LegalCase;
 import ac.qbaf.legalsim.qbaf.QbafGraph;
 import ac.qbaf.legalsim.report.GraphReport;
@@ -118,6 +119,39 @@ public final class SimulationStore {
         write(path, thoughts);
     }
 
+    public void savePoints(String caseId, LegalPoints.Grouping grouping) throws IOException {
+        Path path = pointsPath(caseId);
+        Files.createDirectories(path.getParent());
+        write(path, grouping);
+    }
+
+    public boolean hasPoints(String caseId) {
+        return Files.exists(pointsPath(caseId));
+    }
+
+    /**
+     * התיק כפי שהריצה הזאת ראתה אותו: כל טענה היא נקודה משפטית אחת, לפי points/&lt;id&gt;.json. בריצות ישנות אין
+     * קובץ כזה, והמזהים בתוצאות שלהן הם של הטענות כפי שנחתכו — ולכן התיק חוזר כמו שהוא.
+     */
+    public LegalCase withPoints(LegalCase legalCase) throws IOException {
+        return hasPoints(legalCase.id())
+                ? JSON.readValue(pointsPath(legalCase.id()).toFile(), LegalPoints.Grouping.class).apply(legalCase)
+                : legalCase;
+    }
+
+    /** מקבץ את הטענות לנקודות בפעם הראשונה ושומר. תיק שכבר קושר בלי נקודות (ריצה ישנה) לא משתנה. */
+    public LegalCase group(LegalCase legalCase, LegalPoints grouper) throws IOException {
+        if (!hasPoints(legalCase.id()) && structure(legalCase.id()) == null
+                && recordedAssessment(legalCase.id()) == null) {
+            savePoints(legalCase.id(), grouper.group(legalCase));
+        }
+        return withPoints(legalCase);
+    }
+
+    private Path pointsPath(String caseId) {
+        return resultsDir.resolve("points").resolve(caseId + ".json");
+    }
+
     private Path structurePath(String caseId) {
         return resultsDir.resolve("structures").resolve(caseId + ".json");
     }
@@ -128,6 +162,6 @@ public final class SimulationStore {
         if (assessment == null) {
             return null;
         }
-        return RecordedHearing.weighedGraph(legalCase, assessment, structure(legalCase.id()));
+        return RecordedHearing.weighedGraph(withPoints(legalCase), assessment, structure(legalCase.id()));
     }
 }

@@ -39,10 +39,11 @@ public final class GraphReport {
 
     /**
      * violationStrength: σ(V). noViolationStrength: σ(NV). ההכרעה היא ההחלטה שהעוצמה שלה גבוהה יותר.
+     * closeCall: הפער ביניהן קטן מ-QbafSemantics.CLOSE_CALL.
      */
     public record Report(String caseId, String title, List<DecisionView> decisions, String actualOutcome,
                          String predictedOutcome, double violationStrength, double noViolationStrength,
-                         List<ArgumentView> arguments, List<PrunedView> pruned) {
+                         List<ArgumentView> arguments, List<PrunedView> pruned, boolean closeCall) {
     }
 
     private static final ObjectMapper JSON = new ObjectMapper().enable(SerializationFeature.INDENT_OUTPUT);
@@ -69,7 +70,7 @@ public final class GraphReport {
                         ruling.strengths().getOrDefault(d.id(), QbafGraph.NEUTRAL)))
                 .toList();
         return new Report(legalCase.id(), legalCase.title(), decisions, legalCase.outcome(), ruling.leading(),
-                ruling.violationStrength(), ruling.noViolationStrength(), views, pruned);
+                ruling.violationStrength(), ruling.noViolationStrength(), views, pruned, ruling.closeCall());
     }
 
     /** כותב את &lt;dir&gt;/&lt;id&gt;.json ו-&lt;dir&gt;/&lt;id&gt;.html ומחזיר את נתיב ה-HTML. */

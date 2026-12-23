@@ -4,6 +4,7 @@ import ac.qbaf.legalsim.agents.PartyAgent;
 import ac.qbaf.legalsim.data.CaseLoader;
 import ac.qbaf.legalsim.data.LegalCase;
 import ac.qbaf.legalsim.llm.Llm;
+import ac.qbaf.legalsim.qbaf.QbafSemantics;
 import ac.qbaf.legalsim.simulation.SimulationComparison.Comparison;
 import ac.qbaf.legalsim.simulation.SimulationStore;
 import ac.qbaf.legalsim.simulation.TrialSimulation;
@@ -70,7 +71,9 @@ public final class SimulationRun {
     }
 
     private static void print(Result r) {
-        System.out.printf("  predicted=%s  actual=%s  sigma(V)=%.3f  sigma(NV)=%.3f%n", r.predicted(), r.actual(),
+        System.out.printf("  predicted=%s%s  actual=%s  sigma(V)=%.3f  sigma(NV)=%.3f%n", r.predicted(),
+                QbafSemantics.isCloseCall(r.violationStrength(), r.noViolationStrength()) ? " (too close to call)" : "",
+                r.actual(),
                 r.violationStrength(), r.noViolationStrength());
         for (RoundState s : r.timeline()) {
             System.out.printf("  after round %d: %d arguments, leading=%s, sigma(V)=%.3f, sigma(NV)=%.3f%n",

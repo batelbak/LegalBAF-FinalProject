@@ -123,6 +123,9 @@ def arguments(results, case_id):
 
 def strengths(results, case_id):
     """The judge's ratings of the real submissions, which are the same for every model."""
+    if (pathlib.Path(results) / "points" / f"{case_id}.json").exists():
+        raise ValueError(f"{case_id}: this run joined the submissions into legal points, so its A1, G1... are not the "
+                         "submissions that people rated. Run RealGraphRun with --no-points for the model score")
     path = pathlib.Path(results) / "assessments" / f"{case_id}.json"
     return {s["argument"]["id"]: s["strength"] for s in read(path)} if path.exists() else None
 

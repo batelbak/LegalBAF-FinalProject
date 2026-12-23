@@ -62,7 +62,7 @@ Joining the analyses: importance is averaged, a law student (`"role": "law_stude
 
 ## Scoring a new model
 
-1. Run `RealGraphRun` (the judge on the real submissions) and `SimulationRun` (the two sides) on the ids in `cases.json`.
+1. Run `RealGraphRun --no-points` (the judge on the real submissions, in the pieces that people rated) and `SimulationRun` (the two sides) on the ids in `cases.json`.
 2. `python tools/model_score.py packet data/local/<model> data/model-score/gradings/<run>.json`. The packet holds the arguments under a code name, not the model's name.
 3. Graders who do not know the model fill it in. Under `arguments`: the `issues` each one raises (ids from the checklist) and whether it is `grounded` in the case, legally `sound` and `repeats` an earlier one. Under `real`: which arguments a real one is `carried_by` and `how_well`, from 0 to 3. Tamir's part is filled in through a web form (`tools/form`, https://claude.ai/artifact/36FygekRTpMF3xSc7BHsNm): `model_score.py sheets` makes its documents for the collection `sheets`, and `model_score.py from-form` turns the collection `answers` into a grading.
 4. `python tools/two_scores.py data/local/<model> --grading tamir.json claude.json`. Where both answered the same question, the first file counts.

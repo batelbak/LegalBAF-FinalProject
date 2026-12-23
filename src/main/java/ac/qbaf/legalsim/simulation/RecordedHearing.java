@@ -73,11 +73,11 @@ public final class RecordedHearing {
 
     /**
      * סוף הדיון: ההכרעה מול פסק הדין האמיתי. semantics: הסמנטיקה שלפיה הוכרע.
-     * alternatives: σ(V), σ(NV) וההכרעה תחת כל אחת מהסמנטיקות שבמאמר.
+     * alternatives: σ(V), σ(NV) וההכרעה תחת כל אחת מהסמנטיקות שבמאמר. closeCall: הפער קטן מ-CLOSE_CALL.
      */
     public record Verdict(String type, double violationStrength, double noViolationStrength,
                           Map<String, Double> strengths, String predicted, String actual, String semantics,
-                          Map<String, Alternative> alternatives) {
+                          Map<String, Alternative> alternatives, boolean closeCall) {
     }
 
     /** תוצאת הבנייה: הגרף הסופי (עם ציונים), האירועים, והטענות שמוזגו (כפיל → מקור). */
@@ -284,7 +284,8 @@ public final class RecordedHearing {
     static Verdict verdict(JudgeAgent judge, QbafGraph graph, LegalCase legalCase) {
         Ruling ruling = judge.decide(graph);
         return new Verdict("verdict", ruling.violationStrength(), ruling.noViolationStrength(), ruling.strengths(),
-                ruling.leading(), legalCase.outcome(), judge.semanticsName(), QbafSemantics.alternatives(graph));
+                ruling.leading(), legalCase.outcome(), judge.semanticsName(), QbafSemantics.alternatives(graph),
+                ruling.closeCall());
     }
 
     /**

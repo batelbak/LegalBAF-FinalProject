@@ -186,6 +186,30 @@ class JudgeAgentTest {
     }
 
     @Test
+    void anAdmissionCountsAsZeroAndKeepsTheJudgesScore() {
+        QbafGraph graph = LegalCase.emptyGraph();
+        new DefenseAgent(m -> null).present(graph, "G1", "we accept that there was an interference", "NV");
+        JudgeAgent judge = fakeJudge(List.of(new ArgumentScore("G1", "r", "interference", "", true, 0.7, "")));
+
+        List<ScoredArgument> scored = judge.assess(CASE.facts(), JudgeAgent.argumentsIn(graph), graph);
+        judge.weigh(graph, scored, Map.of());
+
+        assertEquals(0.7, scored.get(0).strength());
+        assertEquals(0.0, graph.argument("G1").baseScore());
+        Ruling ruling = judge.decide(graph);
+        assertEquals(0.5, ruling.noViolationStrength());
+        assertTrue(ruling.closeCall());
+    }
+
+    @Test
+    void bothKindsOfHearingGiveTheAgentsTheSameLinkRules() {
+        ProsecutorAgent agent = new ProsecutorAgent(m -> null, m -> null);
+        String rules = agent.systemPrompt().substring(agent.systemPrompt().indexOf("- target the decision"),
+                agent.systemPrompt().indexOf("You receive only"));
+        assertTrue(agent.linkingPrompt().contains(rules.strip()));
+    }
+
+    @Test
     void rejectsMissingScoreOrUnknownFactor() {
         List<PartyArgument> arguments = JudgeAgent.argumentsIn(presentedGraph());
 
@@ -224,7 +248,7 @@ class JudgeAgentTest {
         List<PartyAgent.Submission> order = List.of(
                 new PartyAgent.Submission("A1", "applicant", "a1"), new PartyAgent.Submission("G1", "government", "g1"),
                 new PartyAgent.Submission("A2", "applicant", "a2"), new PartyAgent.Submission("G2", "government", "g2"));
-        // G1 עונה ל-A2, שבא אחריו (חוקי), ומסומן גם אל V — ההחלטה מושמטת; A1 לא של ההגנה, ולכן מתעלמים
+        // G1 עונה ל-A2, שבא אחריו (חוקי), ומסומן גם אל V — שני היעדים נשמרים, כמו בסימולציה; A1 לא של ההגנה, ולכן מתעלמים
         DefenseAgent defense = new DefenseAgent(m -> null, message -> {
             seen[0] = message;
             return new Links(List.of(new Link("G1", List.of("A2", "V")), new Link("G2", List.of("NV", "V")),
@@ -236,8 +260,7 @@ class JudgeAgentTest {
         Map<String, List<String>> defenseLinks = defense.linkSubmissions(CASE.facts(), order);
         Map<String, List<String>> prosecutionLinks = prosecutor.linkSubmissions(CASE.facts(), order);
 
-        // נקודה עיקרית יכולה לענות לשתי ההחלטות
-        assertEquals(Map.of("G1", List.of("A2"), "G2", List.of("NV", "V")), defenseLinks);
+        assertEquals(Map.of("G1", List.of("A2", "V"), "G2", List.of("NV", "V")), defenseLinks);
         // A2 עונה ל-G1 ול-A1, אבל לא לעצמו
         assertEquals(Map.of("A1", List.of("V"), "A2", List.of("G1", "A1")), prosecutionLinks);
         // המודל רואה מזהים מעורבבים, S1 עד S4, ולא A1/G1 שמפתים אותו לקשר לפי מספר
@@ -288,17 +311,18 @@ class JudgeAgentTest {
 
     @Test
     void aLinkToEveryEarlierNodeIsAskedAgainThenFallsBackToTheSidesDecision() {
-        // המודל מעתיק את כל הרשימה המותרת ל-G2 (V, A1, G1, A2): נשאל שוב, ובפעם השנייה עונה נכון
+        // המודל מעתיק את כל הרשימה המותרת ל-G2 (V, A1, G1, A2, A3): נשאל שוב, ובפעם השנייה עונה נכון
         List<String> messages = new java.util.ArrayList<>();
         DefenseAgent defense = new DefenseAgent(m -> null, message -> {
             messages.add(message);
             return messages.size() == 1
-                    ? new Links(List.of(new Link("G1", List.of("V")), new Link("G2", List.of("V", "A1", "G1", "A2"))))
+                    ? new Links(List.of(new Link("G1", List.of("V")), new Link("G2", List.of("V", "A1", "G1", "A2", "A3"))))
                     : new Links(List.of(new Link("G2", List.of("A2"))));
         });
         List<PartyAgent.Submission> order = List.of(
                 new PartyAgent.Submission("A1", "applicant", "a1"), new PartyAgent.Submission("G1", "government", "g1"),
-                new PartyAgent.Submission("A2", "applicant", "a2"), new PartyAgent.Submission("G2", "government", "g2"));
+                new PartyAgent.Submission("A2", "applicant", "a2"), new PartyAgent.Submission("G2", "government", "g2"),
+                new PartyAgent.Submission("A3", "applicant", "a3"));
 
         Map<String, List<String>> links = defense.linkSubmissions(CASE.facts(), order);
 
@@ -309,7 +333,7 @@ class JudgeAgentTest {
 
         // אם גם התשובה השנייה מעתיקה את הרשימה, הטענה נשארת נקודה עיקרית אל ההחלטה של הממשלה (NV)
         DefenseAgent stubborn = new DefenseAgent(m -> null,
-                message -> new Links(List.of(new Link("G2", List.of("A1", "G1", "A2")))));
+                message -> new Links(List.of(new Link("G2", List.of("A1", "G1", "A2", "A3")))));
         assertEquals(List.of("NV"), stubborn.linkSubmissions(CASE.facts(), order).get("G2"));
     }
 
@@ -328,11 +352,11 @@ class JudgeAgentTest {
         });
 
         assertEquals(Map.of("A1", List.of("G1"), "A2", List.of("V")), prosecutor.linkSubmissions(CASE.facts(), order));
-        assertTrue(messages.get(1).contains("Your answer has no main point"));
+        assertTrue(messages.get(1).contains("no submission targets a decision"));
 
-        // אם גם בפעם השנייה אין נקודה עיקרית, הטענה הראשונה של הצד עוברת להחלטה של הצד (V)
+        // אם גם בפעם השנייה אף טענה לא עונה להחלטה, הטענה הראשונה של הצד עונה גם להחלטה של הצד (V)
         ProsecutorAgent stubborn = new ProsecutorAgent(m -> null,
                 message -> new Links(List.of(new Link("A1", List.of("G1")), new Link("A2", List.of("G2")))));
-        assertEquals(Map.of("A1", List.of("V"), "A2", List.of("G2")), stubborn.linkSubmissions(CASE.facts(), order));
+        assertEquals(Map.of("A1", List.of("V", "G1"), "A2", List.of("G2")), stubborn.linkSubmissions(CASE.facts(), order));
     }
 }

@@ -81,7 +81,8 @@ const css = getComputedStyle(document.documentElement);
 const decisionColor = d => css.getPropertyValue(d === "violation" ? "--violation" : "--no-violation").trim();
 
 document.getElementById("title").textContent = DATA.title + " (" + DATA.caseId + ")";
-document.getElementById("predicted").textContent = LABELS[DATA.predictedOutcome] || DATA.predictedOutcome;
+document.getElementById("predicted").textContent = (LABELS[DATA.predictedOutcome] || DATA.predictedOutcome)
+  + (DATA.closeCall ? " (צמוד מדי להכרעה)" : "");
 document.getElementById("actual").textContent = LABELS[DATA.actualOutcome] || "לא נרשמה";
 const match = document.getElementById("match");
 // תיקי ציון המודל (data/model-score) נשמרים בלי הכרעת בית הדין

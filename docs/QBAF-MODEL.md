@@ -46,6 +46,8 @@ The agent chooses **which** decision or decisions an argument answers: V, NV, or
 - an argument → the other side's argument: attack;
 - an argument → its own side's argument: support.
 
+Real submissions and simulated arguments follow the same rules, and the agents read them in the same words (`PartyAgent.targetRules`). A submission may target a decision and other submissions together. An answer that names more than three other submissions is treated as a copied list and asked again; no simulated argument so far named more than three at once.
+
 So one argument can attack one node and support another (for example, support V and attack NV, or attack D2 and support V). That is allowed in a QBAF, where R⁻ and R⁺ are independent relations. It is more general than strict QuAD, where each argument is either a pro or a con for everything it points at.
 
 ## What is open to the agents
@@ -54,12 +56,26 @@ So one argument can attack one node and support another (for example, support V 
 |---|---|---|
 | Which nodes an argument answers (one or several), including which decision(s) | Party agents | `Draft.targets` |
 | Reuse an earlier argument of its own against further nodes, instead of restating it | Party agents | `Draft.reuse` → `PartyAgent.reuse` → `QbafGraph.addEdge` |
+| Which sentences of the real submissions make one legal point (stage A) | One prompt for both sides | `LegalPoints` → `points/<case>.json` |
 | Which nodes each real submission answers (stage A) | Party agents | `Link.targets` → `structures/<case>.json` |
 | Category and base score τ of each argument | Judge | `ArgumentScore.category`, `strength` |
 | The extremes: τ = 0 (no effect) or τ = 1 (decisive) | Judge | see "Extreme values" below |
 | Whether an argument merely restates an earlier one of the same side | Judge | `ArgumentScore.duplicateOf` → `QbafGraph.merge` |
 
 Anything invalid is dropped, and the hearing continues: an unknown target, an edge that would close a cycle, a reuse of someone else's argument, or a duplicate flag that cannot be honoured.
+
+### One legal point is one node
+
+`data/cases` holds the submissions cut by length, at about 450 characters, so one long argument used to become several nodes. `LegalPoints` puts them back together before anything else happens:
+
+- The model sees one party's sentences with numbers and returns groups of numbers. It never writes text for the graph, so every node is word for word what the judgment reports.
+- Every sentence is in exactly one point. An answer that breaks this is asked again with the reason, up to three times in all. After that a fixed rule places the leftover sentences with the sentence before them, and `repaired` lists them.
+- `python tools/check_points.py <run> --read` checks this against `data/cases` and prints the points for reading.
+- Runs without a `points` folder are read as before.
+
+### Admissions
+
+When the judge marks an argument as mainly a concession, its base score is τ = 0, whatever number the judge gave (kept as `strength`). The admission then adds nothing to its own side. Another argument that supports it still counts with its own strength. This applies to real and simulated hearings.
 
 ### Duplicates: one argument is one node
 
@@ -118,7 +134,7 @@ IJAR §4 reduces its 11 group properties to two principles. `qbaf/Principles.jav
 - σ(V) < σ(NV) means **no violation**;
 - σ(V) = σ(NV) means **undecided**.
 
-The margin σ(V) − σ(NV) is reported with every verdict.
+The margin σ(V) − σ(NV) is reported with every verdict. A margin under 0.01 is also reported as **too close to call** (`closeCall`). The verdict itself stays, and accuracy still counts it.
 
 **Saturation.** Under DF-QuAD the supporters of a node aggregate as 1 − Π(1 − σᵢ). When each side places many main points directly under its own decision, both σ(V) and σ(NV) approach 1, and the margin between them becomes small. This is a property of the semantics, not of the code. Main points that attack the other side's decision, and responses that attack the other side's arguments, are what separate the two decisions.
 

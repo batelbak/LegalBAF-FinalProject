@@ -292,9 +292,12 @@ public class JudgeAgent extends Agent {
     /**
      * קובע את ציון הבסיס של טיעון אחד: τ = ציון השופט × θ של הקטגוריה, חסום ל-[0,1].
      * קטגוריה בלי θ מקבלת 1 (כמו בשלב א').
+     * טיעון שבעיקר מודה בנקודה שעוזרת לצד השני מקבל τ = 0: הודאה לא נספרת לטובת מי שהודה. הציון של השופט
+     * נשאר ב-strength.
      */
     public void score(QbafGraph graph, ScoredArgument s, Map<ArgumentCategory, Double> theta) {
-        double tau = Math.min(1.0, Math.max(0.0, s.strength() * theta.getOrDefault(s.category(), 1.0)));
+        double tau = s.concession() ? 0.0
+                : Math.min(1.0, Math.max(0.0, s.strength() * theta.getOrDefault(s.category(), 1.0)));
         graph.score(s.argument().id(), s.category(), tau);
     }
 

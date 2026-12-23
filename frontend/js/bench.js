@@ -94,6 +94,7 @@ export function showVerdict(wrap, verdict, { decides = true } = {}) {
     return;
   }
   const match = verdict.predicted === verdict.actual;
+  const close = verdict.closeCall ? '<strong>Too close to call</strong>: the two decisions are less than 0.01 apart.<br>' : '';
   // פונקציונליות 2: הטיעונים של המשתמש, בלי תיק — אין פסק דין אמיתי להשוות אליו
   const actualLine = verdict.actual
     ? `Strasbourg Court's actual judgment: <strong>${decisionName(verdict.actual)}</strong> ${match ? '✓' : '✗'}`
@@ -105,6 +106,7 @@ export function showVerdict(wrap, verdict, { decides = true } = {}) {
   box.innerHTML = `<div class="verdict-k">Judgment of the simulated court</div>
     <div class="verdict-v">${decisionName(verdict.predicted)}</div>
     <div class="verdict-s">σ(V) = <span class="mono">${fmt(verdict.violationStrength)}</span> · σ(NV) = <span class="mono">${fmt(verdict.noViolationStrength)}</span> under ${escapeHtml(verdict.semantics || 'DF-QuAD')} (the higher one wins)<br>
+    ${close}
     ${others ? `<span class="muted">σ(V) / σ(NV) by semantics: ${others}</span><br>` : ''}
     ${actualLine}</div>`;
 }

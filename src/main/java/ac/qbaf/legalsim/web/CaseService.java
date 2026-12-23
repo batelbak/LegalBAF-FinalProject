@@ -4,6 +4,7 @@ import ac.qbaf.legalsim.agents.DefenseAgent;
 import ac.qbaf.legalsim.agents.JudgeAgent;
 import ac.qbaf.legalsim.agents.JudgeAgent.ScoredArgument;
 import ac.qbaf.legalsim.agents.Language;
+import ac.qbaf.legalsim.agents.LegalPoints;
 import ac.qbaf.legalsim.agents.ProsecutorAgent;
 import ac.qbaf.legalsim.agents.PartyAgent;
 import ac.qbaf.legalsim.data.CaseLoader;
@@ -178,21 +179,22 @@ public class CaseService {
             analyze(legalCase);
         }
         List<ScoredArgument> assessment = simulations.recordedAssessment(caseId);
-        return RecordedHearing.replay(legalCase, assessment, simulations.structure(caseId));
+        return RecordedHearing.replay(simulations.withPoints(legalCase), assessment, simulations.structure(caseId));
     }
 
     /**
-     * ניתוח ראשון של תיק: הסוכנים מקשרים את הטענות מפסק הדין (מי עונה למי) והשופט קובע ציון בסיס לכל טענה.
+     * ניתוח ראשון של תיק: המשפטים מקובצים לנקודות, הסוכנים מקשרים את הטענות מפסק הדין (מי עונה למי) והשופט קובע ציון בסיס לכל טענה.
      * נשמר בתיקיית התוצאות של המודל, כך שבפעם הבאה התיק נפתח מיד. כמו RealGraphRun.
      */
-    private synchronized void analyze(LegalCase legalCase) throws IOException {
-        if (isAssessed(legalCase.id())) {
+    private synchronized void analyze(LegalCase original) throws IOException {
+        if (isAssessed(original.id())) {
             return;
         }
         if (!Llm.available()) {
-            throw new NotFoundException(legalCase.id() + " has not been analysed with " + Llm.model()
+            throw new NotFoundException(original.id() + " has not been analysed with " + Llm.model()
                     + " yet, and the model is not running. Start it, or switch the engine to \"Demo data (no model)\".");
         }
+        LegalCase legalCase = simulations.group(original, new LegalPoints());
         Map<String, List<String>> structure = simulations.structure(legalCase.id());
         if (structure == null) {
             List<PartyAgent.Submission> order = RecordedHearing.order(legalCase);

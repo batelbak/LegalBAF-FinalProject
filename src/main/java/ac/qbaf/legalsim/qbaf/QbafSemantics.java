@@ -21,6 +21,12 @@ public class QbafSemantics {
     public static final String ENV = "LEGALSIM_SEMANTICS";
 
     private static final double EPSILON = 1e-9;
+    /** פער קטן מזה בין σ(V) ל-σ(NV) מדווח כ"צמוד מדי להכרעה". ההכרעה עצמה והדיוק לא משתנים. */
+    public static final double CLOSE_CALL = 0.01;
+
+    public static boolean isCloseCall(double violationStrength, double noViolationStrength) {
+        return Math.abs(violationStrength - noViolationStrength) < CLOSE_CALL;
+    }
 
     /**
      * strengths: σ לכל קודקוד. violationStrength: σ(V). noViolationStrength: σ(NV). leading: ההכרעה.
@@ -30,6 +36,10 @@ public class QbafSemantics {
         /** σ(V) − σ(NV): חיובי לטובת הפרה, שלילי לטובת אי-הפרה. */
         public double margin() {
             return violationStrength - noViolationStrength;
+        }
+
+        public boolean closeCall() {
+            return isCloseCall(violationStrength, noViolationStrength);
         }
     }
 

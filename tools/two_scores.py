@@ -25,7 +25,9 @@ def main():
         print("MODEL SCORE     not graded yet")
     print()
     verdicts = args.results / args.verdicts if args.verdicts in ("graphs", "simulations") else args.verdicts
-    print(accuracy_score.report(accuracy_score.score(accuracy_score.load_verdicts(verdicts), accuracy_score.load_truth())))
+    truth = accuracy_score.load_truth()
+    print(accuracy_score.report(accuracy_score.score(accuracy_score.load_verdicts(verdicts), truth),
+                                accuracy_score.close_calls(verdicts, truth)))
 
 
 if __name__ == "__main__":
