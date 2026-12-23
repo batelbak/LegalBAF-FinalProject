@@ -10,6 +10,7 @@ are counted apart: naming them proves reading, not memory.
 import concurrent.futures
 import csv
 import json
+import os
 import pathlib
 import random
 import re
@@ -103,7 +104,7 @@ def ask(folder, model, prompt=PROMPT, fields=FIELDS, content=lambda case: f"<fac
                 print(row["id"], "attempt", attempt + 1, type(e).__name__, str(e)[:100], flush=True)
                 time.sleep(5)
 
-    with concurrent.futures.ThreadPoolExecutor(4) as pool:
+    with concurrent.futures.ThreadPoolExecutor(int(os.environ.get("LEGALSIM_PARALLEL", "1"))) as pool:
         list(pool.map(one, cases()))
     print(len(list(folder.glob("0*.json"))), "answers")
 

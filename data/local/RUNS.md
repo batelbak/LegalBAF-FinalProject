@@ -25,6 +25,7 @@ These are the runs to fit and test formulas on: 100 test cases (`data/hudoc-samp
 | Folder | Model | Version | What it answers | Date | Duration | Failed |
 |---|---|---|---|---|---|---|
 | `ollama-qwen4-35b-a3b-memory` | qwen4:35b-a3b | 2590105c1e3f | Which case is this, and how did it end? Facts only | 23 Dec 2026 | 27 min, 4 at a time | 0 |
+| `ollama-qwen4-35b-a3b-direct` | qwen4:35b-a3b | 2590105c1e3f | The verdict itself, from the facts and both sides' submissions | 23 Dec 2026 | 33 min, 1 at a time | 0 |
 
 ## Small runs from choosing the prompts and the model
 
