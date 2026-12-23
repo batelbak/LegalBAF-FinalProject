@@ -79,7 +79,9 @@ public final class RealGraphRun {
         List<ScoredArgument> scored = store.recordedAssessment(id);
         if (scored == null) {
             System.out.println(id + "  the judge is scoring " + graph.partyArguments().size() + " arguments...");
+            Llm.takeThoughts();
             scored = judge.assess(legalCase.facts(), JudgeAgent.argumentsIn(graph), graph);
+            store.saveThoughts(id, Llm.takeThoughts());
             store.saveAssessment(id, scored);
         }
         // מחילים את ההערכה: כפילויות ממוזגות, ולכל שאר הטענות נקבע ציון בסיס

@@ -90,6 +90,11 @@ public final class Llm {
         }
     }
 
+    /** מה המודל כתב לעצמו לפני התשובות, בקריאות של ה-thread הזה (רק עם LEGALSIM_THINK). */
+    public static java.util.List<String> takeThoughts() {
+        return usesClaude() ? java.util.List.of() : ollama().takeThoughts();
+    }
+
     /** סוף ריצה ארוכה: השרת משותף, ולכן המודל לא נשאר טעון בו לחינם. */
     public static void release() {
         if (!usesClaude()) {

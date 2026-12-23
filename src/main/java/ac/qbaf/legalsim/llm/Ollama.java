@@ -4,6 +4,7 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.ObjectNode;
 
 import java.io.IOException;
 import java.net.ConnectException;
@@ -15,6 +16,7 @@ import java.net.http.HttpResponse;
 import java.net.http.HttpTimeoutException;
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
+import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -37,6 +39,8 @@ public final class Ollama {
     private static final int FACULTY_CONTEXT = 32768;
     /** תקרה לתשובה אחת, כדי שמודל שנתקע בלולאה לא ירוץ עד סוף החלון. */
     private static final int MAX_ANSWER_TOKENS = 8192;
+    /** במצב חשיבה התקרה כוללת גם את החשיבה. יחד עם התיק הארוך ביותר זה עדיין נכנס בחלון של השרת. */
+    private static final int MAX_THINKING_TOKENS = 20480;
     private static final int MAX_CONTEXT = 131072;
     /** מקום לתשובה עצמה (ולחשיבה, אם מופעלת). */
     private static final int OUTPUT_TOKENS = 4096;
@@ -57,6 +61,8 @@ public final class Ollama {
     private volatile Duration probeEvery;
     /** רק בריצות ארוכות, יחד עם retryEvery. */
     private volatile ModelGuard guard;
+    /** מה המודל כתב לעצמו בקריאות של ה-thread הזה, מאז takeThoughts האחרון. */
+    private final ThreadLocal<List<String>> thoughts = ThreadLocal.withInitial(ArrayList::new);
     private long calls;
     private double loadSeconds;
     private double promptSeconds;
@@ -163,6 +169,10 @@ public final class Ollama {
             } catch (JsonProcessingException e) {
                 // נדיר עם structured outputs (למשל תשובה שנחתכה): מנסים שוב
                 last = new IllegalStateException("Model " + model + " returned invalid JSON: " + e.getOriginalMessage());
+                if (think) {
+                    System.out.println("  thinking: attempt " + attempt + " gave no valid answer (" + content.length()
+                            + " characters)");
+                }
             }
         }
         throw last;
@@ -172,7 +182,7 @@ public final class Ollama {
         Map<String, Object> options = new LinkedHashMap<>();
         options.put("temperature", temperature);
         options.put("num_ctx", Math.max(minContext, contextFor(systemPrompt.length() + userMessage.length())));
-        options.put("num_predict", MAX_ANSWER_TOKENS);
+        options.put("num_predict", think ? MAX_THINKING_TOKENS : MAX_ANSWER_TOKENS);
         // העובדות בתחילת ההודעה הראשונה, לפני התפקיד: כך כל הקריאות של אותו תיק מתחילות באותו טקסט והשרת
         // לא קורא אותו שוב
         int end = userMessage.startsWith("<facts>") ? userMessage.indexOf(FACTS_END) : -1;
@@ -187,7 +197,9 @@ public final class Ollama {
                 Map.of("role", "system", "content", systemPrompt),
                 Map.of("role", "user", "content", userMessage)));
         request.put("format", JsonSchemas.of(type));
-        request.put("stream", false);
+        // חשיבה יכולה לקחת יותר מעשר דקות, והשרת שלפני Ollama מנתק בקשה ששותקת כל כך הרבה זמן. בזרם הוא רואה
+        // שהתשובה מתקדמת
+        request.put("stream", think);
         request.put("think", think);
         request.put("keep_alive", "30m");
         request.put("options", options);
@@ -233,7 +245,7 @@ public final class Ollama {
 
         JsonNode json;
         try {
-            json = JSON.readTree(response.body());
+            json = think && response.statusCode() == 200 ? joined(response.body()) : JSON.readTree(response.body());
         } catch (JsonProcessingException e) {
             throw new IllegalStateException("Ollama returned HTTP " + response.statusCode() + ": " + response.body());
         }
@@ -247,12 +259,54 @@ public final class Ollama {
             throw new IllegalStateException("Ollama returned HTTP " + response.statusCode() + ": " + error);
         }
         String content = json.path("message").path("content").asText("");
-        if (content.isBlank()) {
+        if (think) {
+            thoughts.get().add(json.path("message").path("thinking").asText(""));
+        }
+        // חשיבה שמילאה את כל המקום: structured מנסה שוב
+        if (content.isBlank() && !think) {
             throw new IllegalStateException("Model " + model + " returned an empty answer (done_reason: "
                     + json.path("done_reason").asText("?") + ")");
         }
         count(json);
         return content;
+    }
+
+    /** תשובה בזרם (שורת JSON לכל קטע) כתשובה אחת, כמו שהיא מגיעה בלי זרם. null כשהזרם נקטע לפני הסוף. */
+    static JsonNode joined(String body) throws JsonProcessingException {
+        StringBuilder content = new StringBuilder();
+        StringBuilder thinking = new StringBuilder();
+        for (String line : body.split("\n")) {
+            if (line.isBlank()) {
+                continue;
+            }
+            JsonNode part = JSON.readTree(line);
+            content.append(part.path("message").path("content").asText(""));
+            thinking.append(part.path("message").path("thinking").asText(""));
+            if (part.path("done").asBoolean()) {
+                ObjectNode whole = (ObjectNode) part;
+                whole.putObject("message").put("content", content.toString()).put("thinking", thinking.toString());
+                return whole;
+            }
+            if (part.has("error")) {
+                return null;
+            }
+        }
+        return null;
+    }
+
+    private static boolean complete(String body) {
+        try {
+            return joined(body) != null;
+        } catch (JsonProcessingException e) {
+            return false;
+        }
+    }
+
+    /** החשיבה של המודל בקריאות של ה-thread הזה, לפי הסדר. ריק כשמצב חשיבה כבוי. */
+    public List<String> takeThoughts() {
+        List<String> taken = thoughts.get();
+        thoughts.remove();
+        return taken;
     }
 
     private synchronized void count(JsonNode json) {
@@ -277,13 +331,16 @@ public final class Ollama {
             String problem;
             try {
                 HttpResponse<String> response = sendWatched(request);
-                if (response.statusCode() < 500) {
+                boolean broken = think && response.statusCode() == 200 && !complete(response.body());
+                if (response.statusCode() < 500 && !broken) {
                     return response;
                 }
-                problem = "HTTP " + response.statusCode() + " " + response.body().strip();
+                problem = broken ? "the answer broke off" : "HTTP " + response.statusCode() + " " + response.body().strip();
                 // 500: המודל עצמו קרס (למשל CUDA error). שאר השגיאות הן של השרת שלפניו, ולא אשמת המודל
                 if (response.statusCode() == 500) {
                     guard.crashed(response.body().strip());
+                } else if (broken) {
+                    guard.crashed(response.body().substring(Math.max(0, response.body().length() - 200)));
                 } else if (++serverErrors > SERVER_ERRORS) {
                     return response;
                 }

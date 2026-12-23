@@ -115,6 +115,29 @@ class OllamaTest {
         assertEquals("rest", messages.get(1).path("content").asText());
     }
 
+    /** מצב חשיבה: התשובה מגיעה בזרם, החשיבה נשמרת בנפרד, ותשובה שנקטעה או שהחשיבה מילאה אותה לא מתקבלת. */
+    @Test
+    void thinkingIsStreamedAndKeptApartFromTheAnswer() throws IOException {
+        String cut = "{\"message\":{\"thinking\":\"only thoughts\"},\"done\":false}\n"
+                + "{\"message\":{\"content\":\"\"},\"done\":true,\"done_reason\":\"length\"}\n";
+        String good = "{\"message\":{\"thinking\":\"first \"},\"done\":false}\n{\"message\":{\"thinking\":\"second\"},\"done\":false}\n"
+                + "{\"message\":{\"content\":\"{\\\"argu\"},\"done\":false}\n{\"message\":{\"content\":\"ments\\\":[]}\"},\"done\":false}\n"
+                + "{\"message\":{\"content\":\"\"},\"done\":true,\"eval_count\":7}\n";
+        String host = start(request -> new Object[]{200, requests.size() == 1 ? cut : good});
+        Ollama ollama = new Ollama(host, "m", true);
+
+        assertEquals(List.of(), ollama.structured("s", "u", Move.class, 0.0).arguments());
+
+        assertEquals(List.of("only thoughts", "first second"), ollama.takeThoughts());
+        assertEquals(List.of(), ollama.takeThoughts());
+        assertTrue(requests.get(0).path("stream").asBoolean());
+        assertTrue(requests.get(0).path("think").asBoolean());
+        assertTrue(ollama.usage().startsWith("2 calls"));
+        org.junit.jupiter.api.Assertions.assertNull(Ollama.joined(good.substring(0, good.indexOf("ments"))
+                .replaceAll("\n[^\n]*$", "\n")));
+        org.junit.jupiter.api.Assertions.assertNull(Ollama.joined("{\"error\":\"CUDA error\"}\n"));
+    }
+
     @Test
     void releasesTheModelWhenARunIsOver() throws IOException {
         String host = start(request -> content("{}"));

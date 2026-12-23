@@ -108,6 +108,16 @@ public final class SimulationStore {
         write(path, votes);
     }
 
+    /** מה השופט כתב לעצמו לפני הציונים: thinking/&lt;id&gt;.json, רשימה עם פריט לכל ניסיון. בלי חשיבה לא נשמר כלום. */
+    public void saveThoughts(String caseId, List<String> thoughts) throws IOException {
+        if (thoughts.stream().allMatch(String::isBlank)) {
+            return;
+        }
+        Path path = resultsDir.resolve("thinking").resolve(caseId + ".json");
+        Files.createDirectories(path.getParent());
+        write(path, thoughts);
+    }
+
     private Path structurePath(String caseId) {
         return resultsDir.resolve("structures").resolve(caseId + ".json");
     }
