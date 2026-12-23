@@ -1,0 +1,507 @@
+{
+  "caseId" : "001-114273",
+  "title" : "PETA Deutschland v. Germany",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.9955729774
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.9997793796125125
+  } ],
+  "actualOutcome" : "no_violation",
+  "predictedOutcome" : "no_violation",
+  "violationStrength" : 0.9955729774,
+  "noViolationStrength" : 0.9997793796125125,
+  "arguments" : [ {
+    "id" : "A1",
+    "side" : "applicant",
+    "text" : "The applicant association submitted, in particular, that the impugned decision was based on a wrong assessment of the facts. It was not true that the impugned posters equalised the pictures of the Holocaust and the pictures of intensive mass animal farming, they merely showed disturbing similarities of the treatment of Holocaust victims and animals.",
+    "category" : "other",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "finalStrength" : 0.3,
+    "edges" : [ {
+      "from" : "A1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Disputes factual interpretation of posters; ECtHR rarely overturns domestic factual findings, limiting weight.",
+    "factor" : "domestic_reasoning",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G1",
+    "side" : "government",
+    "text" : "The Government considered that the civil injunction was justified under Article 10 § 2 of the Convention. The German courts had struck a fair balance between the applicant association's right to freedom of expression and the personality rights of the plaintiffs in the instant proceedings, thus staying within their margin of appreciation.",
+    "category" : "other",
+    "strength" : 0.35,
+    "baseScore" : 0.35,
+    "finalStrength" : 0.35,
+    "edges" : [ {
+      "from" : "G1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "General proportionality claim without specific reasoning; overlaps with later more detailed arguments.",
+    "factor" : "necessity_overall",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A2",
+    "side" : "applicant",
+    "text" : "Even if one should assume that the representations postulated equality between the depicted humans and animals, this was not suited to debase the depicted Holocaust victims. According to the applicant association's conviction, which was increasingly shared within society, animals had to be regarded as equal fellow creatures.",
+    "category" : "content_and_form",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.4,
+    "edges" : [ {
+      "from" : "A2",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Substantive argument that equality of suffering does not debase; contestable but relevant to tone_and_form.",
+    "factor" : "tone_and_form",
+    "secondFactor" : "public_interest",
+    "concession" : false
+  }, {
+    "id" : "G2",
+    "side" : "government",
+    "text" : "The interference with the applicant association's right to freedom of expression had been in accordance with the law and necessary in a democratic society in order to protect the plaintiffs' personality rights. The legal prerequisites for a civil injunction were clearly defined by the established domestic case-law.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.45,
+    "baseScore" : 0.45,
+    "finalStrength" : 0.45,
+    "edges" : [ {
+      "from" : "G2",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Establishes legal basis and foreseeability through established case-law; relevant but general.",
+    "factor" : "legal_basis",
+    "secondFactor" : "necessity_overall",
+    "concession" : false
+  }, {
+    "id" : "A3",
+    "side" : "applicant",
+    "text" : "The poster campaign was in no way intended to debase or insult the persons represented on the posters and did not violate any of the plaintiffs' rights. It was neither trivialising the suffering, nor did it have any anti-Semitic background. The applicant association pointed out that the posters did not depict the applicants and that it was not even certain that all the persons depicted on the photographs were of Jewish Faith.",
+    "category" : "content_and_form",
+    "strength" : 0.35,
+    "baseScore" : 0.35,
+    "finalStrength" : 0.35,
+    "edges" : [ {
+      "from" : "A3",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Argues no intent to debase and that plaintiffs were not depicted; relevant but intent is not decisive.",
+    "factor" : "tone_and_form",
+    "secondFactor" : "target_status",
+    "concession" : false
+  }, {
+    "id" : "G3",
+    "side" : "government",
+    "text" : "Under these provisions, it was irrelevant if the applicant association had the intention of violating the plaintiffs' personality rights.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "finalStrength" : 0.3,
+    "edges" : [ {
+      "from" : "G3",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Correctly notes irrelevance of intent under German law; supports legal basis but is a narrow point.",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A4",
+    "side" : "applicant",
+    "text" : "Many persons of Jewish origin would not consider that such a comparison would violate their personality rights and had even made such comparisons in their own publications or had participated in the original planning of the campaign. Holocaust comparisons were not unlawful and had been widely used in public debate.",
+    "category" : "public_interest",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.4,
+    "edges" : [ {
+      "from" : "A4",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Some Jewish persons made similar comparisons; shows debate existed but does not negate plaintiffs' rights.",
+    "factor" : "public_interest",
+    "secondFactor" : "competing_interest",
+    "concession" : false
+  }, {
+    "id" : "G4",
+    "side" : "government",
+    "text" : "The civil injunction pursued the legitimate aim of protecting the plaintiffs' personality rights and was necessary in a democratic society for the protection of those rights. The domestic courts had carefully weighed the conflicting interests, thereby taking into account the importance of the right to freedom of expression in a democratic society.",
+    "category" : "other",
+    "strength" : 0.45,
+    "baseScore" : 0.45,
+    "finalStrength" : 0.45,
+    "edges" : [ {
+      "from" : "G4",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Confirms legitimate aim and careful balancing by domestic courts; overlaps with G1 and G12.",
+    "factor" : "domestic_reasoning",
+    "secondFactor" : "legitimate_aim",
+    "concession" : false
+  }, {
+    "id" : "A5",
+    "side" : "applicant",
+    "text" : "The Supreme Court of Austria, in its decision given on 12 October 2006 had rejected a request for granting a civil injunction against the publication of the impugned posters in Austria.",
+    "category" : "other",
+    "strength" : 0.25,
+    "baseScore" : 0.25,
+    "finalStrength" : 0.25,
+    "edges" : [ {
+      "from" : "A5",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Austrian comparison is persuasive but not binding; different legal context limits weight.",
+    "factor" : "domestic_reasoning",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G5",
+    "side" : "government",
+    "text" : "In contrast to the legal situation in Austria, there was no doubt under German law that the plaintiffs, in their capacity as Jews living in Germany, were entitled to rely on their own personality rights in the instant case.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.4,
+    "edges" : [ {
+      "from" : "G5",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Explains why German law differs from Austrian; supports foreseeability and margin of appreciation.",
+    "factor" : "legal_basis",
+    "secondFactor" : "domestic_reasoning",
+    "concession" : false
+  }, {
+    "id" : "A6",
+    "side" : "applicant",
+    "text" : "The applicant association did not contest that the legal prerequisites for granting a civil injunction were laid down in the law as defined in the established case-law of the German courts. However, these prerequisites had not been met in the instant case.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.25,
+    "baseScore" : 0.25,
+    "finalStrength" : 0.25,
+    "edges" : [ {
+      "from" : "A6",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Concedes legal basis exists but disputes application; general and contestable.",
+    "factor" : "legal_basis",
+    "secondFactor" : "necessity_overall",
+    "concession" : true
+  }, {
+    "id" : "G6",
+    "side" : "government",
+    "text" : "In its judgment of 18 September 1979 (no. VI ZR 140/78), which concerned the denial of the Holocaust, the Federal Court of Justice established that all persons of Jewish origin had the right to rely on their own personality rights, irrespective of the question if they had been born after the end of National Socialism and if all their ancestors were of Jewish descent.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "finalStrength" : 0.35750000000000004,
+    "edges" : [ {
+      "from" : "G6",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Specific precedent establishing broad personality rights for persons of Jewish origin; strong legal support.",
+    "factor" : "legal_basis",
+    "secondFactor" : "target_status",
+    "concession" : false
+  }, {
+    "id" : "A7",
+    "side" : "applicant",
+    "text" : "In particular, it had not been foreseeable for the applicant association that the publication of the impugned depictions would, in the domestic courts' view, violate the personality rights of the Jews living in Germany. Contrary to the Government's submissions, the question of whether the plaintiffs were concerned in this case was not clearly evaluated under German law.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "finalStrength" : 0.3,
+    "edges" : [ {
+      "from" : "A7",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Foreseeability challenge; undermined by established case-law cited by Government.",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G7",
+    "side" : "government",
+    "text" : "The Federal Constitutional Court had correctly applied these principles in the instant case.",
+    "category" : "other",
+    "strength" : 0.2,
+    "baseScore" : 0.2,
+    "finalStrength" : 0.2,
+    "edges" : [ {
+      "from" : "G7",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Bare assertion that constitutional court applied principles correctly; adds little independently.",
+    "factor" : "domestic_reasoning",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A8",
+    "side" : "applicant",
+    "text" : "The case law quoted by the Government exclusively referred to the denial of the Holocaust, and was thus not applicable in the instant case. The decisions in this respect were devoid of any legal basis and had thus to be considered as being arbitrary.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.35,
+    "baseScore" : 0.35,
+    "finalStrength" : 0.35,
+    "edges" : [ {
+      "from" : "A8",
+      "to" : "G6",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Distinguishes precedent by subject matter; legally relevant but courts applied principle broadly.",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G8",
+    "side" : "government",
+    "text" : "The Government considered that they should be granted a wide margin of appreciation allowing a generous definition of the group of affected persons. This applied, in particular, in light of Germany's history, which meant that it was hardly conceivable that a German court would reach a similar conclusion as the Austrian Supreme Court.",
+    "category" : "other",
+    "strength" : 0.65,
+    "baseScore" : 0.65,
+    "finalStrength" : 0.65,
+    "edges" : [ {
+      "from" : "G8",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Wide margin of appreciation given Germany's Holocaust history; highly relevant to proportionality.",
+    "factor" : "domestic_reasoning",
+    "secondFactor" : "competing_interest",
+    "concession" : false
+  }, {
+    "id" : "A9",
+    "side" : "applicant",
+    "text" : "The applicant association further submitted that the interference with their Convention rights had not been necessary in a democratic society.",
+    "category" : "other",
+    "strength" : 0.2,
+    "baseScore" : 0.2,
+    "finalStrength" : 0.2,
+    "edges" : [ {
+      "from" : "A9",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "General necessity claim without specific reasoning; low independent weight.",
+    "factor" : "necessity_overall",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G9",
+    "side" : "government",
+    "text" : "Given its historical responsibility, it was Germany's duty to ensure that violations of personality rights could be claimed in connection with the Holocaust. The individuals depicted on the photographs were, almost without exception, unable to do this themselves.",
+    "category" : "other",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "G9",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Germany's historical responsibility and inability of victims to defend themselves; compelling competing interest.",
+    "factor" : "competing_interest",
+    "secondFactor" : "target_status",
+    "concession" : false
+  }, {
+    "id" : "A10",
+    "side" : "applicant",
+    "text" : "The domestic courts had failed to consider that, under the Court's case-law, freedom of expression constituted one of the essential foundations of a democratic society and that a special degree of protection was afforded to expressions of opinions which were made in the course of a debate on matters of public interest.",
+    "category" : "public_interest",
+    "strength" : 0.45,
+    "baseScore" : 0.45,
+    "finalStrength" : 0.45,
+    "edges" : [ {
+      "from" : "A10",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Invokes ECtHR case-law on public-interest debate protection; relevant but general.",
+    "factor" : "public_interest",
+    "secondFactor" : "domestic_reasoning",
+    "concession" : false
+  }, {
+    "id" : "G10",
+    "side" : "government",
+    "text" : "It followed that it had to be assumed under the Convention that there was a sufficient direct connection between the applicant's poster campaign and the plaintiffs' personality rights. It was therefore irrelevant whether the individuals depicted on the photographs or their descendants would have wished the issue of the civil injunction.",
+    "category" : "other",
+    "strength" : 0.45,
+    "baseScore" : 0.45,
+    "finalStrength" : 0.45,
+    "edges" : [ {
+      "from" : "G10",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Establishes standing of plaintiffs through direct connection; supports competing interest analysis.",
+    "factor" : "competing_interest",
+    "secondFactor" : "target_status",
+    "concession" : false
+  }, {
+    "id" : "A11",
+    "side" : "applicant",
+    "text" : "The applicant association accepted that the historical background in Germany made it necessary to apply specific criteria enabling every person of Jewish origin to take steps against anti-Semitic discrimination. However, this approach was taken too far if every depiction of a person of Jewish origin was automatically considered collective insult.",
+    "category" : "status_of_person",
+    "strength" : 0.35,
+    "baseScore" : 0.35,
+    "finalStrength" : 0.35,
+    "edges" : [ {
+      "from" : "A11",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Argues collective-insult approach is excessive; contestable given German historical context.",
+    "factor" : "target_status",
+    "secondFactor" : "competing_interest",
+    "concession" : false
+  }, {
+    "id" : "G11",
+    "side" : "government",
+    "text" : "The attack on the personality rights did not consist in the depiction of specific persons in the photographs, but rather in the applicant's use of concentration camp photographs for their campaign. It was, furthermore, irrelevant if all of the persons depicted were of Jewish faith, as the Holocaust aimed to destroy all Jews living in Europe and the overwhelming majority of the victims during this period were of Jewish origin.",
+    "category" : "other",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "finalStrength" : 0.5,
+    "edges" : [ {
+      "from" : "G11",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Explains why faith of depicted persons is irrelevant; supports competing interest and legal basis.",
+    "factor" : "competing_interest",
+    "secondFactor" : "target_status",
+    "concession" : false
+  }, {
+    "id" : "A12",
+    "side" : "applicant",
+    "text" : "The applicant association considered that it was thus not even necessary to strike a balance between any competing interests. Even if such a balance was to be struck, the applicant association's right to freedom of expression had to take precedence.",
+    "category" : "other",
+    "strength" : 0.2,
+    "baseScore" : 0.2,
+    "finalStrength" : 0.2,
+    "edges" : [ {
+      "from" : "A12",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Asserts expression should prevail without specific reasoning; very general.",
+    "factor" : "necessity_overall",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G12",
+    "side" : "government",
+    "text" : "According to the Government, the domestic courts had given extensive and relevant reasons for letting the plaintiffs' personality rights prevail over the applicant's right to freedom of expression. They had, in particular, taken into account that the applicant association intended to express itself on a subject of public interest and that it did neither intend to debase the victims of the Holocaust nor to banalise their suffering.",
+    "category" : "other",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "G12",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Details how domestic courts balanced interests and gave relevant reasons; strong proportionality argument.",
+    "factor" : "domestic_reasoning",
+    "secondFactor" : "public_interest",
+    "concession" : false
+  }, {
+    "id" : "A13",
+    "side" : "applicant",
+    "text" : "The German courts had failed to weigh the competing interests, having particular regard to the fact that the applicant association pursued objectives of the highest ethical and moral standards, as was further supported by the fact that the protection of animal rights was expressly mentioned in Article 20 a of the German Basic Law.",
+    "category" : "public_interest",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.4,
+    "edges" : [ {
+      "from" : "A13",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Invokes constitutional animal protection and ethical aims; relevant but does not override dignity concerns.",
+    "factor" : "public_interest",
+    "secondFactor" : "domestic_reasoning",
+    "concession" : false
+  }, {
+    "id" : "G13",
+    "side" : "government",
+    "text" : "On the other hand, the domestic courts had taken into account the gravity of the violation of the plaintiffs' personality rights. Furthermore, it had to be considered that the sanction imposed on the applicant association had not been very severe and that the applicant association had numerous other possibilities to express their protest against mass animal farming.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "finalStrength" : 0.325,
+    "edges" : [ {
+      "from" : "G13",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Notes mild sanction and alternative expression channels; relevant to proportionality and alternatives.",
+    "factor" : "sanction",
+    "secondFactor" : "alternatives",
+    "concession" : false
+  }, {
+    "id" : "A14",
+    "side" : "applicant",
+    "text" : "Due to sensory overload through commercials and advertisements, the applicant association was dependent on gaining attention for its cause in drastic ways. It thus did not matter that the applicant association would have had other means at its disposal to express its opinion.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.35,
+    "baseScore" : 0.35,
+    "finalStrength" : 0.35,
+    "edges" : [ {
+      "from" : "A14",
+      "to" : "G13",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Argues need for drastic methods due to media saturation; contestable and weakens alternatives argument.",
+    "factor" : "alternatives",
+    "secondFactor" : "reach_and_impact",
+    "concession" : false
+  } ],
+  "pruned" : [ ]
+}

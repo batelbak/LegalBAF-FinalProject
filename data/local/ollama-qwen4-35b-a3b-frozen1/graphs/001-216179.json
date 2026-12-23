@@ -1,0 +1,221 @@
+{
+  "caseId" : "001-216179",
+  "title" : "OOO Memo v. Russia",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.97328716
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.50721284
+  } ],
+  "actualOutcome" : "violation",
+  "predictedOutcome" : "violation",
+  "violationStrength" : 0.97328716,
+  "noViolationStrength" : 0.50721284,
+  "arguments" : [ {
+    "id" : "A1",
+    "side" : "applicant",
+    "text" : "The applicant company submitted that the interference had not been “prescribed by law”.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "finalStrength" : 0.3,
+    "edges" : [ {
+      "from" : "A1",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "A1",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Bare assertion without elaboration; foreseeability of Article 152 is contestable but underdeveloped.",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G1",
+    "side" : "government",
+    "text" : "Accepting that there had been an interference with the applicant company's right to freedom of expression, the Government argued that it had been lawful, pursued the legitimate aim of protecting the reputation of others and had been proportionate to the aim pursued. They noted that the applicant company had “disseminated information damaging for representatives of public authorities through publishing it in the mass media”.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.35,
+    "baseScore" : 0.35,
+    "finalStrength" : 0.35,
+    "edges" : [ {
+      "from" : "G1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Concedes interference but bundles lawfulness, legitimate aim, and proportionality without specific reasoning.",
+    "factor" : "interference",
+    "secondFactor" : "necessity_overall",
+    "concession" : true
+  }, {
+    "id" : "A2",
+    "side" : "applicant",
+    "text" : "Article 152 of the Russian Civil Code, as it stood at the material time, spoke of the “honour and dignity” of “citizens”, that is, natural persons, and of the “business reputation” of a legal entity, and yet the Administration of the Volgograd Region, being a body of the executive, could not engage in any business activities and thus could not enjoy any “business reputation”.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.72,
+    "baseScore" : 0.72,
+    "finalStrength" : 0.72,
+    "edges" : [ {
+      "from" : "A2",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "A2",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Sharp textual argument: a regional executive body cannot logically have 'business reputation'; undermines legal basis.",
+    "factor" : "legal_basis",
+    "secondFactor" : "target_status",
+    "concession" : false
+  }, {
+    "id" : "G2",
+    "side" : "government",
+    "text" : "In particular, the Government observed that “the meaning of the article extracts implied that they contained the information that the Administration of the Volgograd Region [had] lobbied [in] the interests of the Volzhanin bus factory, and the actions of the Administration to suspend the allocation of subsidies to [the City of] Volgograd [had been] an act of revenge by the Administration of the Volgograd Region” and noted that the applicant company had not furnished any documentary proof in support of the impugned “statements of fact”.",
+    "category" : "truth_and_verification",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.7,
+    "edges" : [ {
+      "from" : "G2",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Applicant bore burden under domestic law and failed to prove truth of factual assertions; factually grounded.",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : "procedural_fairness",
+    "concession" : false
+  }, {
+    "id" : "A3",
+    "side" : "applicant",
+    "text" : "On the same grounds, the applicant company argued that it could not be said that the interference complained of had pursued the “legitimate aim” of protecting the reputation of others. They referred in that connection to the PACE report of 3 June 2005 on Honouring of obligations and commitments by the Russian Federation (doc. 10568).",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "finalStrength" : 0.3,
+    "edges" : [ {
+      "from" : "A3",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "A3",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Argues no legitimate aim for protecting reputation of executive body; PACE reference is tangential, argument thin.",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G3",
+    "side" : "government",
+    "text" : "Before the domestic courts, the applicant company had not provided “any information confirming the reliability of the source of the information used, [or] his qualifications, and [had] not file[d] any motions to examine witnesses, [or any] request for the evidence that could confirm the reliability of [the] circumstances stated in the article”.",
+    "category" : "truth_and_verification",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "G3",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Applicant failed to verify source reliability or seek evidence; supports responsible-journalism deficiency.",
+    "factor" : "good_faith",
+    "secondFactor" : "procedural_fairness",
+    "concession" : false
+  }, {
+    "id" : "A4",
+    "side" : "applicant",
+    "text" : "The applicant company submitted that the interference complained of had not corresponded to any “pressing social need”. The Convention as interpreted by the Court did not accord any special level of protection to public officials.",
+    "category" : "other",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.4,
+    "edges" : [ {
+      "from" : "A4",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "A4",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "General proportionality claim; point about public-official tolerance is relevant but underdeveloped here.",
+    "factor" : "necessity_overall",
+    "secondFactor" : "target_status",
+    "concession" : false
+  }, {
+    "id" : "G4",
+    "side" : "government",
+    "text" : "The Government insisted that the interference corresponded to a “pressing social need” and noted that the first-instance court had “held that the reference to lobbying [on behalf of] the specific legal entity and revenge on the part of [a body of the] executive authority in itself [had] damaged the business reputation of the Administration of the Volgograd Region, as it [had been] perceived by... mass internet users as its involvement in unclean and unethical behaviour – though not constituting a crime and not [being in violation of] the law – but disapproved [of] by society”.",
+    "category" : "other",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "finalStrength" : 0.5,
+    "edges" : [ {
+      "from" : "G4",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Quotes domestic court's pressing-social-need analysis; relies on domestic reasoning rather than independent ECtHR standard.",
+    "factor" : "domestic_reasoning",
+    "secondFactor" : "competing_interest",
+    "concession" : false
+  }, {
+    "id" : "A5",
+    "side" : "applicant",
+    "text" : "The domestic courts had failed to pay heed to the Supreme Court's Resolution no. 3 of 24 February 2005 requiring statements of fact to be distinguished from value judgments, even though Mr S. in the course of the interview had clearly stated that he had been expressing his personal opinion. Moreover, Mr S.'s opinion had been based on the facts, as shown before the District Court.",
+    "category" : "truth_and_verification",
+    "strength" : 0.78,
+    "baseScore" : 0.78,
+    "finalStrength" : 0.351,
+    "edges" : [ {
+      "from" : "A5",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "A5",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Strong: invokes Russian Supreme Court guidance on fact/opinion distinction; hedging language supports value-judgment character.",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : "domestic_reasoning",
+    "concession" : false
+  }, {
+    "id" : "G5",
+    "side" : "government",
+    "text" : "The Government disputed the applicant company's claim that the impugned statements had in fact been value judgments by Mr S. and concluded that “the domestic court rightfully established the affirmative nature of the information disseminated and not confirmed by the evidence”.",
+    "category" : "truth_and_verification",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "finalStrength" : 0.55,
+    "edges" : [ {
+      "from" : "G5",
+      "to" : "A5",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Direct rebuttal of A5; asserts statements were factual and unproven, but merely restates domestic court's view.",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : "domestic_reasoning",
+    "concession" : false
+  } ],
+  "pruned" : [ ]
+}

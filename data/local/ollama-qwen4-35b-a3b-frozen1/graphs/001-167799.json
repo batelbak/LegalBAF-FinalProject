@@ -1,0 +1,219 @@
+{
+  "caseId" : "001-167799",
+  "title" : "Verlagsgruppe News GmbH v. Austria",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.964
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.6965172775
+  } ],
+  "actualOutcome" : "violation",
+  "predictedOutcome" : "violation",
+  "violationStrength" : 0.964,
+  "noViolationStrength" : 0.6965172775,
+  "arguments" : [ {
+    "id" : "A1",
+    "side" : "applicant",
+    "text" : "The applicant company stated that the article at issue had dealt with the question of how losses had been incurred by the bank and what internal measures had been taken as a consequence. It had described the bank's policy of rapid growth from 1992 onwards and the links between the bank and the Land of Carinthia.",
+    "category" : "public_interest",
+    "strength" : 0.82,
+    "baseScore" : 0.82,
+    "finalStrength" : 0.82,
+    "edges" : [ {
+      "from" : "A1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Nine-page article on EUR 328m losses in 49.4%-state-owned bank; strong public-interest contribution.",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G1",
+    "side" : "government",
+    "text" : "The Government, while acknowledging the essential role played by the press as a “public watchdog”, referred to the Court's case-law that when assessing whether and to what extent any interference was necessary in a democratic society, the national authorities enjoyed a certain margin of appreciation.",
+    "category" : "other",
+    "strength" : 0.35,
+    "baseScore" : 0.35,
+    "finalStrength" : 0.35,
+    "edges" : [ {
+      "from" : "G1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "General margin-of-appreciation claim without specific factual support for why it applies here.",
+    "factor" : "domestic_reasoning",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A3",
+    "side" : "applicant",
+    "text" : "Furthermore, if it had been lawful to publish the position of the person responsible for the losses at the bank, as the Court of Appeal had found, the identity of the claimant would have become known anyway because of the key position he had occupied within the treasury department.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.45,
+    "baseScore" : 0.45,
+    "finalStrength" : 0.45,
+    "edges" : [ {
+      "from" : "A3",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "If position was publishable, identity would be deducible anyway; weakens necessity of name ban.",
+    "factor" : "alternatives",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G2",
+    "side" : "government",
+    "text" : "The national courts had applied standards that were in accordance with the principles enshrined in Article 10 and they had based their decisions on an acceptable assessment of the facts. In contrast with the article examined by the Court in Standard Verlags GmbH (cited above), the material at issue could not be qualified as a contribution to a current debate of public interest.",
+    "category" : "public_interest",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "finalStrength" : 0.09999999999999998,
+    "edges" : [ {
+      "from" : "G2",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Claims no public-interest contribution and contrasts with Standard Verlags; contestable given facts.",
+    "factor" : "public_interest",
+    "secondFactor" : "domestic_reasoning",
+    "concession" : false
+  }, {
+    "id" : "A2",
+    "side" : "applicant",
+    "text" : "As in the article that was at issue in Standard Verlags GmbH v. Austria (no. 3) (no. 34702/07, 10 January 2012), its article had revealed political and personal links and had put the events surrounding the bank, partly owned by the Land of Carinthia (“Landesbank”) in their proper context.",
+    "category" : "public_interest",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.8,
+    "edges" : [ {
+      "from" : "A2",
+      "to" : "G2",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Directly parallels Standard Verlags no. 3 where ECtHR found violation; strong factual analogy.",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G3",
+    "side" : "government",
+    "text" : "It had essentially confined itself to describing the bank's speculative losses and to related suspicions of criminal acts. The theme of the intertwining of politics and the speculative losses had only been discussed as a side issue. Even if it had been in the public interest to be informed about the events connected to the speculative losses, that had not justified disclosing the claimant's name.",
+    "category" : "status_of_person",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "finalStrength" : 0.55,
+    "edges" : [ {
+      "from" : "G3",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Even if public interest existed, does not justify naming a private individual under suspicion.",
+    "factor" : "target_status",
+    "secondFactor" : "public_interest",
+    "concession" : false
+  }, {
+    "id" : "A4",
+    "side" : "applicant",
+    "text" : "Moreover, at the time of the publication of the article at issue the identity of the claimant in the domestic proceedings had already been revealed in other publications. Describing that key position had been the only way to explain to readers how one person had been able to take decisions which had resulted in such large losses.",
+    "category" : "content_and_form",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "A4",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Name already public via other outlets; marginal additional harm from Profil article.",
+    "factor" : "reach_and_impact",
+    "secondFactor" : "public_interest",
+    "concession" : false
+  }, {
+    "id" : "G4",
+    "side" : "government",
+    "text" : "Moreover, the claimant had to be protected against a “trial by the media” as the report had been published at a very early stage in the criminal proceedings, namely only five days after the information gathered by the Financial Market Authority had arrived at the public prosecutor's office, which had been around six weeks prior to the institution of judicial investigation proceedings.",
+    "category" : "other",
+    "strength" : 0.65,
+    "baseScore" : 0.65,
+    "finalStrength" : 0.1482,
+    "edges" : [ {
+      "from" : "G4",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Presumption of innocence concern at early criminal stage; supported by domestic courts.",
+    "factor" : "competing_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A5",
+    "side" : "applicant",
+    "text" : "Moreover, the claimant's professional advancement had not been harmed because of the article as his employer had already known about the allegations. The disadvantages he had faced were due to the criminal proceedings and not the article. Furthermore, many other journals and newspapers had disclosed the claimant's name. His name therefore had been known publicly before the release of the article in question.",
+    "category" : "content_and_form",
+    "strength" : 0.62,
+    "baseScore" : 0.62,
+    "finalStrength" : 0.62,
+    "edges" : [ {
+      "from" : "A5",
+      "to" : "G4",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Name already public and employer already knew; undermines claim of harm from article.",
+    "factor" : "reach_and_impact",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G5",
+    "side" : "government",
+    "text" : "The sanction imposed on the applicant company, compensation of EUR 3,000, was extremely moderate, taking into account the legal upper limit of EUR 20,000 and the magazine's high circulation.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "finalStrength" : 0.3,
+    "edges" : [ {
+      "from" : "G5",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "EUR 3,000 is modest; weakens chilling-effect argument but does not cure interference.",
+    "factor" : "sanction",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A6",
+    "side" : "applicant",
+    "text" : "In addition, it had not been correct to speak of the criminal proceedings as being at an early stage as the Financial Market Authority had already carried out an investigation which had led to the institution of criminal proceedings.",
+    "category" : "other",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.4,
+    "edges" : [ {
+      "from" : "A6",
+      "to" : "G4",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "FMA investigation preceded publication; proceedings not as early as Government claims.",
+    "factor" : "competing_interest",
+    "secondFactor" : null,
+    "concession" : false
+  } ],
+  "pruned" : [ ]
+}

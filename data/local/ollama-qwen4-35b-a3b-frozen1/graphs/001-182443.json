@@ -1,0 +1,93 @@
+{
+  "caseId" : "001-182443",
+  "title" : "Fatih Taş v. Turkey (no. 3)",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.88
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.895
+  } ],
+  "actualOutcome" : "no_violation",
+  "predictedOutcome" : "no_violation",
+  "violationStrength" : 0.88,
+  "noViolationStrength" : 0.895,
+  "arguments" : [ {
+    "id" : "A1",
+    "side" : "applicant",
+    "text" : "The applicant submitted that his trial, which had lasted for more than seven years and which had resulted in his being convicted under section 7(2) of Law no. 3713, had amounted to an interference with his right guaranteed under Article 10 of the Convention. He also claimed that the interference in question had not been necessary in a democratic society.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "A1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Establishes interference through conviction and raises necessity; foundational but necessity claim is general.",
+    "factor" : "interference",
+    "secondFactor" : "necessity_overall",
+    "concession" : false
+  }, {
+    "id" : "G1",
+    "side" : "government",
+    "text" : "The Government submitted that the applicant could not claim to be a victim, as the proceedings against him had become time-barred. They therefore argued that there had been no interference with the applicant's freedom of expression. Alternatively, they submitted that the applicant had been prosecuted pursuant to section 7(2) of Law no. 3713, and thus the interference, if any, had been prescribed by law.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.25,
+    "baseScore" : 0.25,
+    "finalStrength" : 0.25,
+    "edges" : [ {
+      "from" : "G1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Time-bar does not erase years of proceedings and conviction; legal-basis point is weak.",
+    "factor" : "interference",
+    "secondFactor" : "legal_basis",
+    "concession" : true
+  }, {
+    "id" : "A2",
+    "side" : "applicant",
+    "text" : "In that respect, he submitted that the book in question was like an historical novel and that, read in its entirety, it did not incite violence.",
+    "category" : "content_and_form",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.4,
+    "edges" : [ {
+      "from" : "A2",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Entirety-of-work and literary-form arguments are contestable given PKK propaganda content.",
+    "factor" : "incitement",
+    "secondFactor" : "tone_and_form",
+    "concession" : false
+  }, {
+    "id" : "G2",
+    "side" : "government",
+    "text" : "They further submitted that the domestic authorities had pursued the legitimate aims of protecting public order and national security. The Government lastly submitted that the interference had been necessary in a democratic society, given that the content of the book in question had promoted hatred, hostility, the use of arms, militancy and revenge.",
+    "category" : "content_and_form",
+    "strength" : 0.72,
+    "baseScore" : 0.72,
+    "finalStrength" : 0.72,
+    "edges" : [ {
+      "from" : "G2",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "PKK glorification content and national-security context give strong proportionality argument.",
+    "factor" : "incitement",
+    "secondFactor" : "legitimate_aim",
+    "concession" : false
+  } ],
+  "pruned" : [ ]
+}

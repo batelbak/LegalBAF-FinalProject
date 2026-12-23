@@ -1,0 +1,337 @@
+{
+  "caseId" : "001-83068",
+  "title" : "Lepojić v. Serbia",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.9999662845853126
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.847
+  } ],
+  "actualOutcome" : "violation",
+  "predictedOutcome" : "violation",
+  "violationStrength" : 0.9999662845853126,
+  "noViolationStrength" : 0.847,
+  "arguments" : [ {
+    "id" : "A1",
+    "side" : "applicant",
+    "text" : "The applicant submitted that the relevant criminal and civil judgments undoubtedly constituted an interference “by a public authority” with his right to freedom of expression, as guaranteed by Article 10 of the Convention.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.9,
+    "baseScore" : 0.9,
+    "finalStrength" : 0.9,
+    "edges" : [ {
+      "from" : "A1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Interference is self-evident from criminal conviction and civil damages award; no dispute possible.",
+    "factor" : "interference",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G2",
+    "side" : "government",
+    "text" : "The Government pointed out that the Mayor was never convicted or, indeed, even charged in spite of the fact that several criminal complaints had been filed against him, that the applicant's sentence was minimal, that the Mayor had the right to have his reputation protected, both as a private person and as a public figure, and, lastly, that the outcome of the subsequent civil case was based on the applicant's prior criminal conviction.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.4,
+    "edges" : [ {
+      "from" : "G2",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Mixes sanction severity, competing interests, and prior conduct; relevant but scattered and partially contradictory.",
+    "factor" : "sanction",
+    "secondFactor" : "competing_interest",
+    "concession" : false
+  }, {
+    "id" : "A2",
+    "side" : "applicant",
+    "text" : "This interference, however, was not “in accordance with the law” because the domestic criminal courts had refused to treat all of the applicant's statements as an acceptable expression of his political opinion and the final civil court judgment had itself been based on his criminal conviction. In the alternative, however, the applicant argued that the said interference was disproportionate.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.25,
+    "baseScore" : 0.25,
+    "finalStrength" : 0.25,
+    "edges" : [ {
+      "from" : "A2",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Claim that courts misapplied political-opinion exception is vague; alternative proportionality argument is general.",
+    "factor" : "legal_basis",
+    "secondFactor" : "necessity_overall",
+    "concession" : false
+  }, {
+    "id" : "G3",
+    "side" : "government",
+    "text" : "The Government thus concluded that the interference with the applicant's freedom of expression was “prescribed by law”, “necessary in a democratic society”, and undertaken for the protection of the “reputation or rights of others”.",
+    "category" : "other",
+    "strength" : 0.15,
+    "baseScore" : 0.15,
+    "finalStrength" : 0.15,
+    "edges" : [ {
+      "from" : "G3",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Bare conclusion that all three conditions are met; no specific reasoning offered.",
+    "factor" : "necessity_overall",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A3",
+    "side" : "applicant",
+    "text" : "He thus noted that all of his statements were clearly political. First, he was and still is the President of the local branch of the Demo-Christian Party of Serbia, as well as a member of its Central Board.",
+    "category" : "other",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.40499999999999997,
+    "edges" : [ {
+      "from" : "A3",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Applicant's role as party branch president is a concrete fact supporting political-expression protection.",
+    "factor" : "speaker_role",
+    "secondFactor" : "public_interest",
+    "concession" : false
+  }, {
+    "id" : "A4",
+    "side" : "applicant",
+    "text" : "Secondly, the publication itself was an official newsletter of the local branch of the Democratic Party and its purpose was to serve and promote the activities of this party and of several other allied political parties in the upcoming presidential and municipal elections. Thirdly, despite the absence of the applicant's political function below the impugned article, it was specifically stated in other parts of the newsletter.",
+    "category" : "other",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "finalStrength" : 0.55,
+    "edges" : [ {
+      "from" : "A4",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Newsletter's electoral purpose and applicant's role elsewhere in it are specific facts supporting political context.",
+    "factor" : "speaker_role",
+    "secondFactor" : "public_interest",
+    "concession" : false
+  }, {
+    "id" : "G5",
+    "side" : "government",
+    "text" : "Even assuming, however, that the applicant's statements were political, this could not, in and of itself, excuse his insulting language, which had clearly exceeded the limits of free expression. Indeed, even if the applicant's translation of the word “sumanuto” is accepted, the Mayor was accused of particularly serious transgressions, amounting to crimes, without adequate evidence having been offered.",
+    "category" : "content_and_form",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "finalStrength" : 0.325,
+    "edges" : [ {
+      "from" : "G5",
+      "to" : "A3",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Points out insulting language and unproven criminal accusations; specific but overstated—courts found most statements legitimate.",
+    "factor" : "tone_and_form",
+    "secondFactor" : "fact_or_opinion",
+    "concession" : false
+  }, {
+    "id" : "A5",
+    "side" : "applicant",
+    "text" : "Fourthly, it was “improbable” that only one of the applicant's statements made in the same article could be deemed as falling outside of the realm of political expression.",
+    "category" : "public_interest",
+    "strength" : 0.35,
+    "baseScore" : 0.35,
+    "finalStrength" : 0.35,
+    "edges" : [ {
+      "from" : "A5",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Logical inference from the article's overall political character; relevant but somewhat speculative.",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G6",
+    "side" : "government",
+    "text" : "Finally, the Government noted that the absence of the applicant's political function in his signature below the said article raised issues in terms of his underlying motivation, that there were no reasonable grounds for the applicant to believe that his statements were true, and that, in any event, the final civil court judgment had yet to be enforced.",
+    "category" : "truth_and_verification",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.4,
+    "edges" : [ {
+      "from" : "G6",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Raises motivation, factual basis, and enforcement concerns; relevant but the signature point cuts both ways.",
+    "factor" : "good_faith",
+    "secondFactor" : "fact_or_opinion",
+    "concession" : false
+  }, {
+    "id" : "A6",
+    "side" : "applicant",
+    "text" : "The applicant recalled that the Mayor was a public official and a political figure and that, as such, he had to accept criticism and display a greater degree of tolerance. The applicant's arguments to this effect, however, were disregarded by the domestic courts which ultimately found exactly the opposite.",
+    "category" : "status_of_person",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.8,
+    "edges" : [ {
+      "from" : "A6",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Core ECtHR principle: politicians must tolerate wider criticism; domestic courts inverted this standard.",
+    "factor" : "target_status",
+    "secondFactor" : "domestic_reasoning",
+    "concession" : false
+  }, {
+    "id" : "A7",
+    "side" : "applicant",
+    "text" : "The applicant maintained that his intent was not to defame the Mayor. The word “sumanuto” was not used as an adjective, to describe the Mayor's mental State, but rather as an adverb, to explain the manner in which the Mayor had been spending the money of the local taxpayers.",
+    "category" : "content_and_form",
+    "strength" : 0.35,
+    "baseScore" : 0.35,
+    "finalStrength" : 0.35,
+    "edges" : [ {
+      "from" : "A7",
+      "to" : "G5",
+      "relation" : "attack"
+    } ],
+    "depth" : 3,
+    "rationale" : "Grammatical argument about 'sumanuto' as adverb is contestable; domestic courts read it as implying mental illness.",
+    "factor" : "tone_and_form",
+    "secondFactor" : "fact_or_opinion",
+    "concession" : false
+  }, {
+    "id" : "A8",
+    "side" : "applicant",
+    "text" : "In other words, the applicant did not claim that the Mayor was insane but that he had been spending public money insanely, in a particularly wasteful and irresponsible manner. The word “sumanuto” was thus an expression of the applicant's value judgment and, as such, not susceptible of proof.",
+    "category" : "truth_and_verification",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "finalStrength" : 0.18,
+    "edges" : [ {
+      "from" : "A8",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Recharacterising 'sumanuto' as value judgment is strained; courts found it implied mental illness.",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : "tone_and_form",
+    "concession" : false
+  }, {
+    "id" : "G1",
+    "side" : "government",
+    "text" : "The Government endorsed, at length, the conclusions as well as the reasoning of the domestic courts and emphasised that the applicant's claims were statements of fact, rather than value judgments, which were not corroborated by relevant evidence.",
+    "category" : "truth_and_verification",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.4,
+    "edges" : [ {
+      "from" : "G1",
+      "to" : "A8",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Endorses domestic courts' factual characterization; relevant but merely adopts their view without independent analysis.",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : "domestic_reasoning",
+    "concession" : false
+  }, {
+    "id" : "A9",
+    "side" : "applicant",
+    "text" : "The applicant stated that he had reasonable grounds for believing that his other statements were true. In particular, the Mayor was under an ongoing police investigation and there was no requirement under domestic law to prove the Mayor's alleged wrongdoing by means of a final criminal conviction.",
+    "category" : "truth_and_verification",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "finalStrength" : 0.55,
+    "edges" : [ {
+      "from" : "A9",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Ongoing police investigation provides concrete factual basis for applicant's belief; specific and verifiable.",
+    "factor" : "good_faith",
+    "secondFactor" : "fact_or_opinion",
+    "concession" : false
+  }, {
+    "id" : "A10",
+    "side" : "applicant",
+    "text" : "The applicant submitted that the restriction on his freedom of expression was significant. He was convicted and fined within a criminal case and ordered to pay damages in a subsequent civil suit. Indeed, what really mattered was not that his fine was suspended, but rather the fact that he had been convicted at all.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.65,
+    "baseScore" : 0.65,
+    "finalStrength" : 0.65,
+    "edges" : [ {
+      "from" : "A10",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Criminal conviction and civil damages are significant sanctions regardless of suspension; specific and well-founded.",
+    "factor" : "sanction",
+    "secondFactor" : "necessity_overall",
+    "concession" : false
+  }, {
+    "id" : "A12",
+    "side" : "applicant",
+    "text" : "The applicant argued that the domestic courts simply did not adduce sufficient reasons to justify their decisions. Indeed, their observations to the effect that politicians were entitled to more protection of their honour and dignity than ordinary people only added insult to injury.",
+    "category" : "other",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "finalStrength" : 0.75,
+    "edges" : [ {
+      "from" : "A12",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Domestic courts' reasoning that politicians deserve more protection than ordinary citizens is legally backwards under ECtHR case-law.",
+    "factor" : "domestic_reasoning",
+    "secondFactor" : "target_status",
+    "concession" : false
+  }, {
+    "id" : "A13",
+    "side" : "applicant",
+    "text" : "Finally, the applicant stated that, even assuming that the interference in question was in accordance with the law and undertaken in pursuit of a legitimate aim, namely “the protection of the reputation or rights of others”, it was clearly not necessary in a democratic society.",
+    "category" : "other",
+    "strength" : 0.2,
+    "baseScore" : 0.2,
+    "finalStrength" : 0.2,
+    "edges" : [ {
+      "from" : "A13",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "General proportionality claim without specific supporting facts; serves as catch-all conclusion.",
+    "factor" : "necessity_overall",
+    "secondFactor" : null,
+    "concession" : false
+  } ],
+  "pruned" : [ {
+    "id" : "G4",
+    "side" : "government",
+    "text" : "The Government reaffirmed their previous arguments and added that the newsletter had covered various local issues, including those which could be described as political.",
+    "duplicateOf" : "G3"
+  }, {
+    "id" : "A11",
+    "side" : "applicant",
+    "text" : "The applicant has therefore been stigmatised as a person with a criminal record and the suspended sentence itself could have been converted into an enforceable fine in accordance with the relevant criminal legislation.",
+    "duplicateOf" : "A10"
+  } ]
+}

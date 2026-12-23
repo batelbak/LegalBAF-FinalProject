@@ -1,0 +1,201 @@
+{
+  "caseId" : "001-73081",
+  "title" : "Malisiewicz-Gąsior v. Poland",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.9595
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.9963320499999999
+  } ],
+  "actualOutcome" : "violation",
+  "predictedOutcome" : "no_violation",
+  "violationStrength" : 0.9595,
+  "noViolationStrength" : 0.9963320499999999,
+  "arguments" : [ {
+    "id" : "A1",
+    "side" : "applicant",
+    "text" : "The applicant submitted that she acted in the public interest. The fact that she stood as a candidate in the parliamentary elections could not prevent her from speaking on the subject of the lawfulness of the actions of public personalities or institutions. The applicant also criticised the conclusions of the trial and appellate courts.",
+    "category" : "public_interest",
+    "strength" : 0.82,
+    "baseScore" : 0.82,
+    "finalStrength" : 0.82,
+    "edges" : [ {
+      "from" : "A1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Election candidacy does not forfeit right to criticize public figures; Ombudsman endorsed this public-interest framing.",
+    "factor" : "public_interest",
+    "secondFactor" : "speaker_role",
+    "concession" : false
+  }, {
+    "id" : "G1",
+    "side" : "government",
+    "text" : "The Government pointed out that the trial court had found that the applicant's allegations had been untrue. In particular, no criminal proceedings were pending against Mr Kern when the applicant made her statements. Moreover, the trial court considered that the prosecutors in charge of the applicant's case were independent and did not act under the influence of Mr Kern.",
+    "category" : "truth_and_verification",
+    "strength" : 0.78,
+    "baseScore" : 0.78,
+    "finalStrength" : 0.78,
+    "edges" : [ {
+      "from" : "G1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Key factual finding: statements were demonstrably false (no proceedings pending against Kern), undermining factual basis.",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A2",
+    "side" : "applicant",
+    "text" : "She argued that her statements about the abuse of power committed by Mr Kern were justified in view of her experience of the criminal proceedings initiated against her on charges of kidnapping. Moreover, taking into account the circumstances of that case, the applicant's statements were made in “a cultural and delicate manner”.",
+    "category" : "truth_and_verification",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "finalStrength" : 0.55,
+    "edges" : [ {
+      "from" : "A2",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Claims factual basis from personal experience and restrained tone, but some statements were objectively false.",
+    "factor" : "good_faith",
+    "secondFactor" : "tone_and_form",
+    "concession" : false
+  }, {
+    "id" : "G2",
+    "side" : "government",
+    "text" : "The Government further observed that:",
+    "category" : "other",
+    "strength" : 0.0,
+    "baseScore" : 0.0,
+    "finalStrength" : 0.0,
+    "edges" : [ {
+      "from" : "G2",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Empty argument with no substantive content.",
+    "factor" : "other",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G3",
+    "side" : "government",
+    "text" : "“The Skierniewice District Court as well as the Skierniewice Regional Court duly examined whether in the case there existed exonerating circumstances as indicated in Article 179 § 2 (2) of the Criminal Code of 1969 (i.e. whether the... applicant had a well-founded basis for believing that the statements she made were true and that she was defending a socially justified interest).",
+    "category" : "other",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "finalStrength" : 0.5,
+    "edges" : [ {
+      "from" : "G3",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Domestic courts properly examined exonerating circumstances under Article 179 § 2.",
+    "factor" : "domestic_reasoning",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G4",
+    "side" : "government",
+    "text" : "As was underlined by the second instance court, pursuant to the Polish law the burden of proof with reference to the above circumstances lay with the... applicant. However, the... applicant did not submit any reliable evidence to show that her defamatory allegations were true and that she had made them in defence of a justified social interest.",
+    "category" : "other",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "finalStrength" : 0.55,
+    "edges" : [ {
+      "from" : "G4",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Applicant bore burden of proof under domestic law and failed to provide reliable evidence.",
+    "factor" : "procedural_fairness",
+    "secondFactor" : "fact_or_opinion",
+    "concession" : false
+  }, {
+    "id" : "G5",
+    "side" : "government",
+    "text" : "Moreover, the context and circumstances in which the... applicant made the defamatory statements clearly proved that the... applicant's aim was exclusively to promote her own person for the purpose of the election campaign.”",
+    "category" : "prior_conduct",
+    "strength" : 0.62,
+    "baseScore" : 0.62,
+    "finalStrength" : 0.62,
+    "edges" : [ {
+      "from" : "G5",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Election-campaign context suggests private promotional aim, not genuine public-interest motivation.",
+    "factor" : "prior_conduct",
+    "secondFactor" : "good_faith",
+    "concession" : false
+  }, {
+    "id" : "G6",
+    "side" : "government",
+    "text" : "The Government submitted that the applicant's conviction and sentence were justified by a “pressing social need” and were proportionate to the legitimate aim pursued. With respect to the applicant's suspended prison sentence, the Government emphasised that it was not enforced and therefore the applicant “did not suffer any negative consequences for her failure to publish apologies to Mr Kern”.",
+    "category" : "other",
+    "strength" : 0.35,
+    "baseScore" : 0.35,
+    "finalStrength" : 0.35,
+    "edges" : [ {
+      "from" : "G6",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "General proportionality claim; note that suspended sentence was not enforced, weakening sanction argument.",
+    "factor" : "necessity_overall",
+    "secondFactor" : "sanction",
+    "concession" : false
+  }, {
+    "id" : "G7",
+    "side" : "government",
+    "text" : "The Government further pointed out that all European legal systems provided for defamation as a criminal offence. Moreover, they argued that the untrue allegations made by the applicant in the instant case were not protected by Article 10.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.25,
+    "baseScore" : 0.25,
+    "finalStrength" : 0.25,
+    "edges" : [ {
+      "from" : "G7",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Overly broad: all systems criminalize defamation, but untrue statements may still receive Article 10 protection.",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G8",
+    "side" : "government",
+    "text" : "The Government concluded that the reasons given by the Polish courts for the applicant's conviction were “relevant and sufficient” and that the application was manifestly ill-founded. Alternatively, they submitted that there was no violation of Article 10 in the present case.",
+    "category" : "other",
+    "strength" : 0.2,
+    "baseScore" : 0.2,
+    "finalStrength" : 0.2,
+    "edges" : [ {
+      "from" : "G8",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Generic conclusion that domestic reasoning was sufficient; no specific supporting analysis.",
+    "factor" : "domestic_reasoning",
+    "secondFactor" : null,
+    "concession" : false
+  } ],
+  "pruned" : [ ]
+}

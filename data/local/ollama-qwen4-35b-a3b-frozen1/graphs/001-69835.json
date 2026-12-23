@@ -1,0 +1,98 @@
+{
+  "caseId" : "001-69835",
+  "title" : "Grinberg v. Russia",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.7665
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.775
+  } ],
+  "actualOutcome" : "violation",
+  "predictedOutcome" : "no_violation",
+  "violationStrength" : 0.7665,
+  "noViolationStrength" : 0.775,
+  "arguments" : [ {
+    "id" : "A1",
+    "side" : "applicant",
+    "text" : "The applicant submitted that the article at issue had been part of an on-going political debate. He emphasised that Mr Shamanov had not challenged the facts on which the article had been based and that the contested sentence had assessed the latter's deeds rather than his personality. Furthermore, the applicant submitted that the Russian idiom in question was a typical value judgment, not susceptible of proof or refutation.",
+    "category" : "truth_and_verification",
+    "strength" : 0.82,
+    "baseScore" : 0.82,
+    "finalStrength" : 0.5329999999999999,
+    "edges" : [ {
+      "from" : "A1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Combines public-interest debate, fact/opinion distinction, and target-status limits on criticism of a politician; strong multi-factor argument.",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : "public_interest",
+    "concession" : false
+  }, {
+    "id" : "G1",
+    "side" : "government",
+    "text" : "The Government submitted that, pursuant to Article 152 of the Civil Code, it was incumbent on the applicant to show that the information had been true, and he had failed to satisfy the burden of proof. They conceded that there had been an interference with the applicant's right to freedom of expression and that the article had concerned the governor's relations with the press, a subject which could be considered a matter for political debate.",
+    "category" : "truth_and_verification",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.4,
+    "edges" : [ {
+      "from" : "G1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Burden-of-proof point is contestable under ECtHR case-law; concession on interference and public interest weakens Government's own position.",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : "procedural_fairness",
+    "concession" : true
+  }, {
+    "id" : "G2",
+    "side" : "government",
+    "text" : "However, they maintained that the contested statement had referred to Mr Shamanov's personality rather than to his political activities and that the applicant could have couched his criticism in different terms without resorting to the defamatory assertion that Mr Shamanov had “no shame and no scruples”.",
+    "category" : "content_and_form",
+    "strength" : 0.35,
+    "baseScore" : 0.35,
+    "finalStrength" : 0.35,
+    "edges" : [ {
+      "from" : "G2",
+      "to" : "A1",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Tone/form and alternative-expression point is relevant but weak: 'no shame and no scruples' is a common idiom for ethical criticism.",
+    "factor" : "tone_and_form",
+    "secondFactor" : "alternatives",
+    "concession" : false
+  }, {
+    "id" : "G3",
+    "side" : "government",
+    "text" : "The Government considered that the interference had been justified and necessary in a democratic society for the protection of the reputation and rights of others.",
+    "category" : "other",
+    "strength" : 0.25,
+    "baseScore" : 0.25,
+    "finalStrength" : 0.25,
+    "edges" : [ {
+      "from" : "G3",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Bare necessity claim invoking reputation rights; no specific reasoning on proportionality or margin of appreciation.",
+    "factor" : "necessity_overall",
+    "secondFactor" : "competing_interest",
+    "concession" : false
+  } ],
+  "pruned" : [ {
+    "id" : "A2",
+    "side" : "applicant",
+    "text" : "It was an ethical appraisal and one person's opinion about the deeds of another, universally perceived as a value judgment and not as a statement of fact.",
+    "duplicateOf" : "A1"
+  } ]
+}

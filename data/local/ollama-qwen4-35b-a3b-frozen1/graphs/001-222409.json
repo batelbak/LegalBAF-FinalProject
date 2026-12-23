@@ -1,0 +1,129 @@
+{
+  "caseId" : "001-222409",
+  "title" : "Khural and Zeynalov v. Azerbaijan (no. 2)",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.9773368
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.83125
+  } ],
+  "actualOutcome" : "violation",
+  "predictedOutcome" : "violation",
+  "violationStrength" : 0.9773368,
+  "noViolationStrength" : 0.83125,
+  "arguments" : [ {
+    "id" : "A1",
+    "side" : "applicant",
+    "text" : "The applicants submitted that there had been an unjustified and disproportionate interference with their right to freedom of expression. In particular, they argued that in publishing the articles about the management of the State Media Support Fund's financial awards, they had been fulfilling their role of public “watchdog”, reporting on issues of high public interest.",
+    "category" : "public_interest",
+    "strength" : 0.72,
+    "baseScore" : 0.72,
+    "finalStrength" : 0.72,
+    "edges" : [ {
+      "from" : "A1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Press watchdog role in reporting on public-fund award management is a core Article 10 concern; strong but general.",
+    "factor" : "public_interest",
+    "secondFactor" : "speaker_role",
+    "concession" : false
+  }, {
+    "id" : "G1",
+    "side" : "government",
+    "text" : "The Government submitted that the interference with the applicants' right to freedom of expression had been “prescribed by law”, in particular under Article 23 of the Civil Code. It had pursued a legitimate aim as it had been intended to protect V.S.'s reputation and rights. Furthermore, the interference had been “necessary in a democratic society” for the following reasons.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.25,
+    "baseScore" : 0.25,
+    "finalStrength" : 0.25,
+    "edges" : [ {
+      "from" : "G1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Concedes interference; legal basis and legitimate aim are rarely contested and not decisive here.",
+    "factor" : "legal_basis",
+    "secondFactor" : "legitimate_aim",
+    "concession" : true
+  }, {
+    "id" : "A2",
+    "side" : "applicant",
+    "text" : "In addition, V.S., whom the impugned expressions had concerned, had been a public figure and government official, and in a democratic society, therefore he should have displayed a greater degree of tolerance of criticism. Furthermore, the impugned expressions had constituted value judgments supported by a sufficient factual basis.",
+    "category" : "status_of_person",
+    "strength" : 0.62,
+    "baseScore" : 0.62,
+    "finalStrength" : 0.62,
+    "edges" : [ {
+      "from" : "A2",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Target is a government official who must tolerate wider criticism; value-judgment characterization is contestable given insulting language.",
+    "factor" : "target_status",
+    "secondFactor" : "fact_or_opinion",
+    "concession" : false
+  }, {
+    "id" : "G2",
+    "side" : "government",
+    "text" : "In the domestic proceedings, the applicants had not presented any evidence proving their allegations against V.S. They had published a personal attack on V.S. because they had been biased against him and displeased with the fact that their application for the State Media Support Fund's financial award had been rejected.",
+    "category" : "truth_and_verification",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "finalStrength" : 0.55,
+    "edges" : [ {
+      "from" : "G2",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Applicants' failure to prove factual allegations and biased motive undermine the sufficient-factual-basis defense.",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : "good_faith",
+    "concession" : false
+  }, {
+    "id" : "A3",
+    "side" : "applicant",
+    "text" : "Lastly, the applicants submitted that the penalty imposed on the first applicant for non-pecuniary damage had been unduly harsh and excessive, causing its closure, and that the obligation to issue an apology imposed on the second applicant had been contrary to his right to freedom of thought.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.82,
+    "baseScore" : 0.82,
+    "finalStrength" : 0.574,
+    "edges" : [ {
+      "from" : "A3",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Sanction caused newspaper closure—a chilling effect; highly significant under the Court's proportionality analysis.",
+    "factor" : "sanction",
+    "secondFactor" : "necessity_overall",
+    "concession" : false
+  }, {
+    "id" : "G3",
+    "side" : "government",
+    "text" : "The domestic courts, for their part, had correctly identified the expressions in question as defamatory and provided relevant and sufficient reasons for their decisions. As to the alleged harshness and excessiveness of the penalty imposed, the applicants had never raised that complaint before the domestic courts.",
+    "category" : "other",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "finalStrength" : 0.3,
+    "edges" : [ {
+      "from" : "G3",
+      "to" : "A3",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Non-exhaustion point on sanction is technically valid but weak; domestic courts gave only formulaic reasoning.",
+    "factor" : "domestic_reasoning",
+    "secondFactor" : "procedural_fairness",
+    "concession" : false
+  } ],
+  "pruned" : [ ]
+}

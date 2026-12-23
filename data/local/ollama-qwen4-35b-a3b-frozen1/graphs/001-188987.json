@@ -1,0 +1,111 @@
+{
+  "caseId" : "001-188987",
+  "title" : "Prunea v. Romania",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.8908
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.94225
+  } ],
+  "actualOutcome" : "no_violation",
+  "predictedOutcome" : "no_violation",
+  "violationStrength" : 0.8908,
+  "noViolationStrength" : 0.94225,
+  "arguments" : [ {
+    "id" : "A1",
+    "side" : "applicant",
+    "text" : "The applicant submitted that his publication of the article for which he had been found liable had pursued the aim of informing the public about M.I.-I., a public person aspiring to become a parliament deputy. He argued that the statements had not infringed any of the rights set down in the Convention, being purely a manifestation of his own right to freely impart public information.",
+    "category" : "public_interest",
+    "strength" : 0.72,
+    "baseScore" : 0.72,
+    "finalStrength" : 0.72,
+    "edges" : [ {
+      "from" : "A1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Core public-interest argument: article published during election campaign about parliamentary candidate; strong but contestable given tone.",
+    "factor" : "public_interest",
+    "secondFactor" : "target_status",
+    "concession" : false
+  }, {
+    "id" : "G1",
+    "side" : "government",
+    "text" : "The Government submitted that the interference had been provided for by law, namely Articles 998-999 of the Civil Code in force at the time; it had been legitimate, aiming at protecting the rights of others; and, finally, it had been proportionate as a fair balance had been struck between the right to reputation of a third party, M.I.-I., and the applicant's rights.",
+    "category" : "other",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "finalStrength" : 0.3,
+    "edges" : [ {
+      "from" : "G1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Generic three-part test assertion without substantive engagement with the specific facts or balancing.",
+    "factor" : "necessity_overall",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A2",
+    "side" : "applicant",
+    "text" : "He further stated that he was not challenging the proportionality of the measure, but rather the sanction itself, considering that the domestic courts had abused their powers after being influenced by the political nature of the case.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.22,
+    "baseScore" : 0.22,
+    "finalStrength" : 0.22,
+    "edges" : [ {
+      "from" : "A2",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Vague claim of judicial abuse and political influence; unsupported by specific evidence of bias.",
+    "factor" : "sanction",
+    "secondFactor" : "domestic_reasoning",
+    "concession" : false
+  }, {
+    "id" : "G2",
+    "side" : "government",
+    "text" : "In that respect, they argued that the statements had concerned facts of a serious nature, which, however, had been outside the limits of political debate. Moreover, the applicant had been unable to establish the truthfulness of what he had written, although he had been given the possibility to do so. Lastly, the sanction had not been excessive or unreasonable.",
+    "category" : "truth_and_verification",
+    "strength" : 0.78,
+    "baseScore" : 0.78,
+    "finalStrength" : 0.78,
+    "edges" : [ {
+      "from" : "G2",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Strong factual basis: applicant failed to prove truth of serious allegations; statements exceeded political criticism limits.",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : "sanction",
+    "concession" : false
+  }, {
+    "id" : "G3",
+    "side" : "government",
+    "text" : "In support of their arguments, the Government cited Mihaiu v. Romania (no. 42512/02, 4 November 2008) and Ciuvică v. Romania ((dec.), no. 29672/05, 15 January 2013).",
+    "category" : "other",
+    "strength" : 0.25,
+    "baseScore" : 0.25,
+    "finalStrength" : 0.25,
+    "edges" : [ {
+      "from" : "G3",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Case citations provide some support but are merely illustrative; weight depends on their actual holdings.",
+    "factor" : "domestic_reasoning",
+    "secondFactor" : null,
+    "concession" : false
+  } ],
+  "pruned" : [ ]
+}

@@ -1,0 +1,255 @@
+{
+  "caseId" : "001-215642",
+  "title" : "Šeks v. Croatia",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.9995224952800001
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.90073
+  } ],
+  "actualOutcome" : "no_violation",
+  "predictedOutcome" : "violation",
+  "violationStrength" : 0.9995224952800001,
+  "noViolationStrength" : 0.90073,
+  "arguments" : [ {
+    "id" : "A1",
+    "side" : "applicant",
+    "text" : "The applicant did not question the lawfulness of the interference with his right to freedom of expression. However, he could not discern which legitimate aim justifying the impugned interference had been pursued by the authorities' refusal to declassify the specific restricted documents.",
+    "category" : "other",
+    "strength" : 0.82,
+    "baseScore" : 0.82,
+    "finalStrength" : 0.82,
+    "edges" : [ {
+      "from" : "A1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Core procedural-fairness point: abstract aims cited without document-specific reasoning; echoes dissenting judges' analysis.",
+    "factor" : "procedural_fairness",
+    "secondFactor" : "domestic_reasoning",
+    "concession" : false
+  }, {
+    "id" : "G1",
+    "side" : "government",
+    "text" : "The Government maintained that the interference with the applicant's freedom of expression had had a basis in domestic law – namely section 22 of the Archival Material and Archival Institutions Act, read together with section 6 of the Data Secrecy Act. They furthermore argued that the interference had also pursued the legitimate aim of protecting the independence, integrity and security of the country.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "finalStrength" : 0.5,
+    "edges" : [ {
+      "from" : "G1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Establishes legal basis and legitimate aim; applicant concedes lawfulness, so this point is largely uncontested.",
+    "factor" : "legal_basis",
+    "secondFactor" : "legitimate_aim",
+    "concession" : false
+  }, {
+    "id" : "A2",
+    "side" : "applicant",
+    "text" : "The applicant maintained that the domestic authorities had failed to perform a proportionality analysis in his case. Not having been granted access to the documents in question, he could not have substantiated further why his interest in publishing his book would override the national security interest of maintaining classified data.",
+    "category" : "other",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "finalStrength" : 0.55,
+    "edges" : [ {
+      "from" : "A2",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Applicant cannot prove disproportionality without access; structural unfairness argument, but somewhat general.",
+    "factor" : "procedural_fairness",
+    "secondFactor" : "domestic_reasoning",
+    "concession" : false
+  }, {
+    "id" : "G2",
+    "side" : "government",
+    "text" : "The Government also stressed that all the domestic authorities had weighed the conflicting interests of the applicant in being allowed to access the requested information against the interests of the State in maintaining the highest classification level for certain documents.",
+    "category" : "other",
+    "strength" : 0.42,
+    "baseScore" : 0.42,
+    "finalStrength" : 0.11759999999999998,
+    "edges" : [ {
+      "from" : "G2",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Claims balancing occurred but does not demonstrate how; contradicted by court findings and dissenting opinion.",
+    "factor" : "domestic_reasoning",
+    "secondFactor" : "procedural_fairness",
+    "concession" : false
+  }, {
+    "id" : "A3",
+    "side" : "applicant",
+    "text" : "He further stressed that the Information Commissioner and the High Administrative Court had limited their respective subsequent reviews to verifying the lawfulness of the procedure, without assessing the substance of the argument that it was necessary to deny access to the documents which he had requested.",
+    "category" : "other",
+    "strength" : 0.78,
+    "baseScore" : 0.78,
+    "finalStrength" : 0.78,
+    "edges" : [ {
+      "from" : "A3",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Review bodies checked procedure only, not substance; key procedural gap confirmed by dissenting judges.",
+    "factor" : "procedural_fairness",
+    "secondFactor" : "domestic_reasoning",
+    "concession" : false
+  }, {
+    "id" : "G3",
+    "side" : "government",
+    "text" : "As in the case of Bédat v. Switzerland ([GC], no. 56925/08, 29 March 2016), the respondent State could not ex post facto provide proof that the disclosure of confidential information would have caused actual and tangible harm to the stated values protected by the classification of such information. Such a requirement would deprive the classification of such information of any meaning.",
+    "category" : "other",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "finalStrength" : 0.55,
+    "edges" : [ {
+      "from" : "G3",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Bédat principle supports broad national security margin; relevant but does not cure procedural deficiencies.",
+    "factor" : "competing_interest",
+    "secondFactor" : "domestic_reasoning",
+    "concession" : false
+  }, {
+    "id" : "A4",
+    "side" : "applicant",
+    "text" : "In other words, the domestic authorities simply assumed that the Office of the President of the Republic had performed a proper proportionality test.",
+    "category" : "other",
+    "strength" : 0.72,
+    "baseScore" : 0.72,
+    "finalStrength" : 0.72,
+    "edges" : [ {
+      "from" : "A4",
+      "to" : "G2",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Accurately identifies that proportionality test was assumed, not demonstrated; directly undermines G2.",
+    "factor" : "domestic_reasoning",
+    "secondFactor" : "procedural_fairness",
+    "concession" : false
+  }, {
+    "id" : "A5",
+    "side" : "applicant",
+    "text" : "The applicant was aware that the nature of the classified information did not allow the domestic authorities to give all the reasons that had led them to deny him access to the classified documents. However, in his opinion, that denial could not be justified hypothetically and by using abstract reasoning.",
+    "category" : "other",
+    "strength" : 0.68,
+    "baseScore" : 0.68,
+    "finalStrength" : 0.68,
+    "edges" : [ {
+      "from" : "A5",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Abstract and hypothetical reasoning insufficient under Article 10; applicant concedes some constraints exist.",
+    "factor" : "domestic_reasoning",
+    "secondFactor" : "procedural_fairness",
+    "concession" : true
+  }, {
+    "id" : "A6",
+    "side" : "applicant",
+    "text" : "When limiting an individual's rights, the State had to show convincingly that it had examined in detail all requested information and had weighed the conflicting interests. This could only be demonstrated if the subsequent decision clearly stated which specific aim had been pursued by restricting access to each of the documents at issue.",
+    "category" : "other",
+    "strength" : 0.65,
+    "baseScore" : 0.65,
+    "finalStrength" : 0.65,
+    "edges" : [ {
+      "from" : "A6",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Document-by-document reasoning required; strong principle but somewhat overstated for national security context.",
+    "factor" : "domestic_reasoning",
+    "secondFactor" : "procedural_fairness",
+    "concession" : false
+  }, {
+    "id" : "A7",
+    "side" : "applicant",
+    "text" : "The authorities should also explain why it was necessary to restrict access to the entire documents and not only to parts thereof.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.4,
+    "edges" : [ {
+      "from" : "A7",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Partial declassification question is reasonable but secondary to the main procedural-fairness issue.",
+    "factor" : "alternatives",
+    "secondFactor" : "domestic_reasoning",
+    "concession" : false
+  }, {
+    "id" : "A8",
+    "side" : "applicant",
+    "text" : "Lastly, the applicant submitted that one of the documents that had not been declassified by the President had already been made public in another book published in 2005. He deemed it odd that the State did not know that its classified documents had been leaked or had not investigated the issue further.",
+    "category" : "public_interest",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "finalStrength" : 0.2025,
+    "edges" : [ {
+      "from" : "A8",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "If documents already public, secrecy rationale undermined; but applicant's claim is unverified and speculative.",
+    "factor" : "public_interest",
+    "secondFactor" : "necessity_overall",
+    "concession" : false
+  }, {
+    "id" : "G4",
+    "side" : "government",
+    "text" : "As regards the applicant's statement that the classified documents had already been made public in another book in 2005, the Government stressed that the Office of the President had never declassified those records; the Government thus wondered how the applicant could have concluded that the documents that had been made public in 2005 were the same as those to which the applicant had sought access.",
+    "category" : "truth_and_verification",
+    "strength" : 0.25,
+    "baseScore" : 0.25,
+    "finalStrength" : 0.25,
+    "edges" : [ {
+      "from" : "G4",
+      "to" : "A8",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Questions factual basis of applicant's leak claim; effectively neutralises A8 but does not address core issue.",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : "other",
+    "concession" : false
+  }, {
+    "id" : "G5",
+    "side" : "government",
+    "text" : "If the applicant had information that the publication in 2005 of the above-mentioned records had been the result of unlawful conduct, he was obliged to report it to the prosecution authorities.",
+    "category" : "other",
+    "strength" : 0.1,
+    "baseScore" : 0.1,
+    "finalStrength" : 0.1,
+    "edges" : [ {
+      "from" : "G5",
+      "to" : "A8",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Suggests applicant should have reported unlawful disclosure; largely irrelevant to Article 10 analysis.",
+    "factor" : "other",
+    "secondFactor" : null,
+    "concession" : false
+  } ],
+  "pruned" : [ ]
+}

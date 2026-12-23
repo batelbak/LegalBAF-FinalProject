@@ -1,0 +1,237 @@
+{
+  "caseId" : "001-104685",
+  "title" : "Editorial Board of Pravoye Delo and Shtekel v. Ukraine",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.944
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.9426284425
+  } ],
+  "actualOutcome" : "violation",
+  "predictedOutcome" : "violation",
+  "violationStrength" : 0.944,
+  "noViolationStrength" : 0.9426284425,
+  "arguments" : [ {
+    "id" : "G1",
+    "side" : "government",
+    "text" : "The Government submitted that the interference with the applicants' right to freedom of expression had been lawful in that it had been based on the clear, accessible and foreseeable provisions of the domestic law, namely, on Article 7 of the Civil Code of 1963, section 47 of the Information Act of 2 October 1992, and sections 1, 32 and 42 of the Printed Mass Media (Press) Act of 16 November 1992, as applied by the national courts in the applicants' case.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "finalStrength" : 0.13499999999999998,
+    "edges" : [ {
+      "from" : "G1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Generic foreseeability claim; domestic law on press liability was contested and unclear in application.",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A1",
+    "side" : "applicant",
+    "text" : "The applicants argued that the domestic legislation concerning the liability of the press for defamation lacked clarity and foreseeability and that the domestic courts had disregarded the relevant legislative guarantees against punishment for unverified statements made by journalists.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "finalStrength" : 0.55,
+    "edges" : [ {
+      "from" : "A1",
+      "to" : "G1",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Specific claim that courts disregarded statutory guarantees for journalists; supported by facts of case.",
+    "factor" : "legal_basis",
+    "secondFactor" : "procedural_fairness",
+    "concession" : false
+  }, {
+    "id" : "G2",
+    "side" : "government",
+    "text" : "The Government further submitted that the interference had been aimed at protecting the honour, dignity and business reputation of a private person whose rights had been prejudiced by the publication at issue. According to them, this had been a legitimate aim within the meaning of Article 10 § 2 of the Convention, which the applicants did not deny.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.2,
+    "baseScore" : 0.2,
+    "finalStrength" : 0.2,
+    "edges" : [ {
+      "from" : "G2",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Legitimate aim under Art.10§2 is rarely contested; applicants did not deny it.",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A2",
+    "side" : "applicant",
+    "text" : "They submitted that the courts had not taken into account the fact that they had not disseminated information about G. T., that the second applicant had not given his permission for the publication of the material, that they had sufficiently distanced themselves from the publication, and that G. T. had not used the opportunity of asking the editorial board for a retraction before bringing defamation proceedings in the courts.",
+    "category" : "other",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "A2",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Multiple procedural failures: no identification, no editorial approval, no prior right of reply.",
+    "factor" : "procedural_fairness",
+    "secondFactor" : "good_faith",
+    "concession" : false
+  }, {
+    "id" : "G3",
+    "side" : "government",
+    "text" : "The Government argued that the publication had contained serious factual allegations directed against a prominent public figure who had contributed to the development of sports in Ukraine. The applicants had failed to prove those allegations.",
+    "category" : "truth_and_verification",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "finalStrength" : 0.55,
+    "edges" : [ {
+      "from" : "G3",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Serious factual allegations (murder, organised crime) require proof; applicants bore burden.",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : "target_status",
+    "concession" : false
+  }, {
+    "id" : "A4",
+    "side" : "applicant",
+    "text" : "The applicants further submitted that they had disseminated the material, which had already been published on the Internet, with a view to promoting further discussion of the important political issues raised in the material. They stated that the amount of compensation which they had been required to pay had been too high given the annual income of the newspaper, and had placed a disproportionate burden on them.",
+    "category" : "public_interest",
+    "strength" : 0.72,
+    "baseScore" : 0.72,
+    "finalStrength" : 0.72,
+    "edges" : [ {
+      "from" : "A4",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Strong public-interest debate on SBU corruption; compensation disproportionate to newspaper income.",
+    "factor" : "public_interest",
+    "secondFactor" : "sanction",
+    "concession" : false
+  }, {
+    "id" : "G4",
+    "side" : "government",
+    "text" : "The fact that they had reproduced the material obtained from a website had not been sufficient to relieve them of that obligation, as the legal status of information derived from the Internet had not been determined under the domestic law. Therefore, the Government stated that the interference had been necessary in the present case.",
+    "category" : "truth_and_verification",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.4,
+    "edges" : [ {
+      "from" : "G4",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Reprinting from unverified internet source does not automatically relieve press of liability.",
+    "factor" : "good_faith",
+    "secondFactor" : "legal_basis",
+    "concession" : false
+  }, {
+    "id" : "G5",
+    "side" : "government",
+    "text" : "They also submitted that the applicants had not actually been required to pay the compensation awarded by the courts to the claimant, as they had settled the matter at the stage of enforcement of the judgment of 7 May 2004. According to the Government, it had not been proved by the applicants that they had discontinued publishing their newspaper because of the interference at issue.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "finalStrength" : 0.15,
+    "edges" : [ {
+      "from" : "G5",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Settlement and lack of causal proof weaken claim that sanction caused closure.",
+    "factor" : "sanction",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A5",
+    "side" : "applicant",
+    "text" : "In this context, they stated that they had had to discontinue publishing Pravoye Delo.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "finalStrength" : 0.5,
+    "edges" : [ {
+      "from" : "A5",
+      "to" : "G5",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Newspaper closure is powerful evidence of disproportionate chilling effect on press.",
+    "factor" : "sanction",
+    "secondFactor" : "reach_and_impact",
+    "concession" : false
+  }, {
+    "id" : "G6",
+    "side" : "government",
+    "text" : "Relying on the Court's decision on admissibility in the case of Vitrenko and Others v. Ukraine ((dec.), no. 23510/02, 16 December 2008), the Government contended that the court's order to apologise had not been contrary to the principles embodied in Article 10 of the Convention.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.25,
+    "baseScore" : 0.25,
+    "finalStrength" : 0.15,
+    "edges" : [ {
+      "from" : "G6",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Relies on admissibility decision in Vitrenko; order to apologise was imposed by court.",
+    "factor" : "sanction",
+    "secondFactor" : "legal_basis",
+    "concession" : false
+  }, {
+    "id" : "A3",
+    "side" : "applicant",
+    "text" : "The second applicant also contended that Ukrainian law did not provide for an obligation to apologise as a sanction for defamation.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.4,
+    "edges" : [ {
+      "from" : "A3",
+      "to" : "G6",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Apology order lacked basis in domestic law, raising foreseeability concern under Art.10.",
+    "factor" : "legal_basis",
+    "secondFactor" : "sanction",
+    "concession" : false
+  }, {
+    "id" : "G7",
+    "side" : "government",
+    "text" : "On the above grounds, the Government stated that the impugned interference had not been disproportionate.",
+    "category" : "other",
+    "strength" : 0.15,
+    "baseScore" : 0.15,
+    "finalStrength" : 0.15,
+    "edges" : [ {
+      "from" : "G7",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "General proportionality assertion with no specific supporting reason.",
+    "factor" : "necessity_overall",
+    "secondFactor" : null,
+    "concession" : false
+  } ],
+  "pruned" : [ ]
+}

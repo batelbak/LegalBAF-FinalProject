@@ -1,0 +1,381 @@
+{
+  "caseId" : "001-235470",
+  "title" : "Bielau v. Austria",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.9872297425000001
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.9999941583093759
+  } ],
+  "actualOutcome" : "no_violation",
+  "predictedOutcome" : "no_violation",
+  "violationStrength" : 0.9872297425000001,
+  "noViolationStrength" : 0.9999941583093759,
+  "arguments" : [ {
+    "id" : "A1",
+    "side" : "applicant",
+    "text" : "The applicant submitted that the domestic courts had failed to recognise that the legal requirements for a disciplinary offence under section 136(1)(1) and (2) of the Medical Practitioners Act had not been met.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.25,
+    "baseScore" : 0.25,
+    "finalStrength" : 0.25,
+    "edges" : [ {
+      "from" : "A1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "General assertion that legal requirements were unmet; lacks specific factual support or legal analysis.",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G1",
+    "side" : "government",
+    "text" : "The Government admitted that the disciplinary sanction in question had constituted an interference with the applicant's right to freedom of expression which had however been justified under Article 10 § 2 of the Convention.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "finalStrength" : 0.3,
+    "edges" : [ {
+      "from" : "G1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Concedes interference but asserts justification under Art. 10 § 2; concession narrows the dispute to proportionality.",
+    "factor" : "interference",
+    "secondFactor" : "necessity_overall",
+    "concession" : true
+  }, {
+    "id" : "A2",
+    "side" : "applicant",
+    "text" : "Furthermore, these provisions, as well as section 53 of the Medical Practitioners Act, read in conjunction with paragraph 2 of the Regulation on Medical Practitioners and the Public were not applicable to the present circumstances because articles and statements posted on a doctor's website could not be regarded as advertising by a doctor. Only a measure capable of attracting new patients for treatment could be regarded as advertising.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.4,
+    "edges" : [ {
+      "from" : "A2",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Specific legal argument that website content is not 'advertising'; domestic courts found otherwise, weakening this point.",
+    "factor" : "legal_basis",
+    "secondFactor" : "speaker_role",
+    "concession" : false
+  }, {
+    "id" : "G2",
+    "side" : "government",
+    "text" : "Disciplinary sanctions under section 139(1) of the Medical Practitioners Act could only be imposed under strict conditions which, according to the case-law of the Supreme Administrative Court, had to be interpreted narrowly in view of the Convention guarantees.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.2,
+    "baseScore" : 0.2,
+    "finalStrength" : 0.2,
+    "edges" : [ {
+      "from" : "G2",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "General reference to strict conditions and narrow interpretation; does not engage with the specific facts.",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A3",
+    "side" : "applicant",
+    "text" : "There had consequently been an unconceivable (denkunmöglich) application of the law.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.1,
+    "baseScore" : 0.1,
+    "finalStrength" : 0.1,
+    "edges" : [ {
+      "from" : "A3",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Vague claim of unconceivable application of law; no specific reasoning or factual support provided.",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G3",
+    "side" : "government",
+    "text" : "The relevant provisions referred to in the applicant's case did not restrict doctors from participating in public debates on health policy issues in their professional capacity and from voicing criticism, provided that they declared this to be a minority opinion, where appropriate, and referred to information on contrasting opinions.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "finalStrength" : 0.55,
+    "edges" : [ {
+      "from" : "G3",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Shows the law permits doctors to voice minority opinions if properly framed; applicant did not do so.",
+    "factor" : "legal_basis",
+    "secondFactor" : "alternatives",
+    "concession" : false
+  }, {
+    "id" : "A4",
+    "side" : "applicant",
+    "text" : "The applicant further maintained that the right to freedom of expression also protected stressing a specific aspect related to vaccinations, namely their risks. If every doctor had to remain within the inflexible boundaries of conventional medicine in all of his or her public statements, any diversity of opinion concerning alternative medical treatment options would be lost and a significant part of the population would not consult a doctor.",
+    "category" : "public_interest",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "finalStrength" : 0.55,
+    "edges" : [ {
+      "from" : "A4",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Important public-interest argument about diversity of medical opinion; but applicant's statements went beyond criticism into denial of pathogens.",
+    "factor" : "public_interest",
+    "secondFactor" : "fact_or_opinion",
+    "concession" : false
+  }, {
+    "id" : "G4",
+    "side" : "government",
+    "text" : "The applicant's statements on the website of his medical practice were not such objective criticism, but rather the dissemination of unobjective or unfounded information which had, inter alia, been provided for advertising purposes. Using section 136(1)(1) and (2) of the Medical Practitioners Act as the legal basis for the disciplinary sanction had therefore been in line with domestic case-law.",
+    "category" : "truth_and_verification",
+    "strength" : 0.72,
+    "baseScore" : 0.72,
+    "finalStrength" : 0.72,
+    "edges" : [ {
+      "from" : "G4",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Specific factual rebuttal: statements were unobjective, unfounded, and served advertising; supported by expert opinions and domestic findings.",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : "speaker_role",
+    "concession" : false
+  }, {
+    "id" : "A5",
+    "side" : "applicant",
+    "text" : "The exercise of his right to freedom of expression therefore served the legitimate interests of the general public, namely the part of the population interested in alternative treatment options.",
+    "category" : "public_interest",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "finalStrength" : 0.3,
+    "edges" : [ {
+      "from" : "A5",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "General claim of serving public interest; does not address the specific nature and inaccuracy of the statements.",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G5",
+    "side" : "government",
+    "text" : "The Government further argued that the disciplinary sanction had pursued a legitimate aim under Article 10 § 2 of the Convention as it had been necessary for the protection of public health and in the interests of the general public so that they could be guided by objective considerations when seeking medical services.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.65,
+    "baseScore" : 0.65,
+    "finalStrength" : 0.65,
+    "edges" : [ {
+      "from" : "G5",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Legitimate aim of protecting health is clearly established under Art. 10 § 2; uncontested by applicant.",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A6",
+    "side" : "applicant",
+    "text" : "Even if the impugned statements on his website were not in line with conventional medical science, or could have been perceived as offensive, shocking or disturbing by the State or part of the population, there were a number of scientific publications supporting the content.",
+    "category" : "truth_and_verification",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "finalStrength" : 0.3,
+    "edges" : [ {
+      "from" : "A6",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Claims scientific publications support his views; but experts found statements contrary to science and reason; weak factual basis.",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : "good_faith",
+    "concession" : false
+  }, {
+    "id" : "G6",
+    "side" : "government",
+    "text" : "There was no doubt that there should be room for critical opinion on the issue of vaccination and for views other than those of conventional medicine. It was however necessary to set limits to purely one-sided and medically clearly refuted allegations for the protection of public health and the reputation of the medical profession, which ensured the trust of the general public in medical practice and expertise.",
+    "category" : "other",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.7,
+    "edges" : [ {
+      "from" : "G6",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Balanced argument: acknowledges room for criticism but sets necessary limits on one-sided, refuted claims protecting public health.",
+    "factor" : "competing_interest",
+    "secondFactor" : "necessity_overall",
+    "concession" : false
+  }, {
+    "id" : "A7",
+    "side" : "applicant",
+    "text" : "They were therefore justifiable and could not lead to disciplinary measures, at least in so far as they did not damage the reputation of the medical profession and did not breach professional duties if they had not been made in the exercise of his profession.",
+    "category" : "other",
+    "strength" : 0.35,
+    "baseScore" : 0.35,
+    "finalStrength" : 0.35,
+    "edges" : [ {
+      "from" : "A7",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Argues statements were justifiable and not made in professional capacity; contradicted by domestic courts' findings on advertising purpose.",
+    "factor" : "speaker_role",
+    "secondFactor" : "fact_or_opinion",
+    "concession" : false
+  }, {
+    "id" : "G7",
+    "side" : "government",
+    "text" : "Lastly, the Government insisted that the interference had been proportionate. First, the applicant, in his statements, had challenged, among other things, vaccinations per se.",
+    "category" : "other",
+    "strength" : 0.68,
+    "baseScore" : 0.68,
+    "finalStrength" : 0.68,
+    "edges" : [ {
+      "from" : "G7",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Key proportionality point: applicant challenged vaccinations per se, going beyond legitimate criticism to denial of vaccine efficacy.",
+    "factor" : "necessity_overall",
+    "secondFactor" : "fact_or_opinion",
+    "concession" : false
+  }, {
+    "id" : "A8",
+    "side" : "applicant",
+    "text" : "The applicant agreed that within a democratic society, it was reasonable to impose special obligations (and restrictions) on doctors and medical professionals due to their position as medical advisers. Such obligations were suitable for establishing a solid relationship of trust between doctors and their patients.",
+    "category" : "other",
+    "strength" : 0.45,
+    "baseScore" : 0.45,
+    "finalStrength" : 0.45,
+    "edges" : [ {
+      "from" : "A8",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Concedes special obligations for doctors; undermines his own position and supports the restriction's legitimacy.",
+    "factor" : "speaker_role",
+    "secondFactor" : null,
+    "concession" : true
+  }, {
+    "id" : "G8",
+    "side" : "government",
+    "text" : "The Court had however already held that there was a general consensus among the Contracting Parties, strongly supported by the specialised international bodies, that vaccination was one of the most successful and cost-effective health interventions and that each State should aim to achieve the highest possible level of vaccination among its population (reference was made to Vavřička and Others v. the Czech Republic [GC], nos. 47621/13 and 5 others, § 277, 8 April 2021).",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.8,
+    "edges" : [ {
+      "from" : "G8",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Cites Vavřička GC judgment establishing consensus on vaccination importance; provides strong legal authority for the restriction.",
+    "factor" : "legitimate_aim",
+    "secondFactor" : "domestic_reasoning",
+    "concession" : false
+  }, {
+    "id" : "A9",
+    "side" : "applicant",
+    "text" : "Restrictions of the right to freedom of expression could be proportionate to the legitimate aim of preventing other individuals from being restricted in their own right to freedom of expression. In the present case, however, there had been no such legitimate purpose, nor had the restriction of his right to freedom of expression been proportionate.",
+    "category" : "other",
+    "strength" : 0.2,
+    "baseScore" : 0.2,
+    "finalStrength" : 0.2,
+    "edges" : [ {
+      "from" : "A9",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "General proportionality denial without specific counter-arguments; contradicted by the facts of the case.",
+    "factor" : "necessity_overall",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G9",
+    "side" : "government",
+    "text" : "The interest in protecting public health clearly outweighed an individual's right to disseminate unobjective or even wrong information, as in the present case, where a doctor, in connection with his professional practice, had disseminated information which had been proven to be untrue, presented in a non-differentiating manner and liable to generally unsettle patients and the general public.",
+    "category" : "other",
+    "strength" : 0.78,
+    "baseScore" : 0.78,
+    "finalStrength" : 0.78,
+    "edges" : [ {
+      "from" : "G9",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Strong proportionality argument: public health interest outweighs dissemination of proven-untrue information by a doctor in professional context.",
+    "factor" : "competing_interest",
+    "secondFactor" : "necessity_overall",
+    "concession" : false
+  }, {
+    "id" : "G10",
+    "side" : "government",
+    "text" : "Secondly, the disciplinary sanction had not been imposed because of the applicant's statements as such, but because of their presentation on his website, which he had clearly been operating as a medical practitioner and had therefore been subject to the rules of conduct of the medical profession.",
+    "category" : "other",
+    "strength" : 0.72,
+    "baseScore" : 0.72,
+    "finalStrength" : 0.72,
+    "edges" : [ {
+      "from" : "G10",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Key point: website operated as medical practitioner's platform, subject to professional conduct rules; supported by domestic findings.",
+    "factor" : "speaker_role",
+    "secondFactor" : "reach_and_impact",
+    "concession" : false
+  }, {
+    "id" : "G11",
+    "side" : "government",
+    "text" : "Thirdly, in view of the prescribed scale of sanctions, the relatively low fine did not seem unreasonable, not least because the applicant had been granted a conditional suspension.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "G11",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Sanction was relatively low (EUR 2,000) with conditional suspension; supports proportionality of the measure.",
+    "factor" : "sanction",
+    "secondFactor" : null,
+    "concession" : false
+  } ],
+  "pruned" : [ ]
+}

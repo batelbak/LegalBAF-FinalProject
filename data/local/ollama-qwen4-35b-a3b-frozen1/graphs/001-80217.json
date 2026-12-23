@@ -1,0 +1,278 @@
+{
+  "caseId" : "001-80217",
+  "title" : "Lombardo and Others v. Malta",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.785109059171875
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.9780625000000001
+  } ],
+  "actualOutcome" : "violation",
+  "predictedOutcome" : "no_violation",
+  "violationStrength" : 0.785109059171875,
+  "noViolationStrength" : 0.9780625000000001,
+  "arguments" : [ {
+    "id" : "A1",
+    "side" : "applicant",
+    "text" : "The applicants submitted that the sanctions imposed on them to pay damages and legal costs amounted to an interference with their right to freedom of expression.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.1,
+    "baseScore" : 0.1,
+    "finalStrength" : 0.1,
+    "edges" : [ {
+      "from" : "A1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Interference is undisputed; threshold point only, not decisive on the merits.",
+    "factor" : "interference",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G2",
+    "side" : "government",
+    "text" : "Moreover, the impugned interference was prescribed by law and was necessary in a democratic society for the purpose of responding to the pressing social need of protecting the reputation of others in terms of Article 10 § 2 of the Convention.",
+    "category" : "other",
+    "strength" : 0.35,
+    "baseScore" : 0.35,
+    "finalStrength" : 0.35,
+    "edges" : [ {
+      "from" : "G2",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "General proportionality claim; lacks specific reasoning on why protection of reputation was necessary here.",
+    "factor" : "necessity_overall",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A2",
+    "side" : "applicant",
+    "text" : "According to the applicants, this interference did not fall within any of the limitations provided for by Article 10 § 2 the Convention, since the “protection of the rights of others” could not be interpreted as including the hypothetical rights of governments or their organs which – being abstract legal entities – did not have a reputation.",
+    "category" : "status_of_person",
+    "strength" : 0.15,
+    "baseScore" : 0.15,
+    "finalStrength" : 0.075,
+    "edges" : [ {
+      "from" : "A2",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "ECtHR case-law (Lingens, Castells) confirms local authorities must tolerate criticism; argument contradicts established law.",
+    "factor" : "target_status",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G1",
+    "side" : "government",
+    "text" : "The Government accepted that the requirement for the applicants to pay damages constituted an interference with their right to freedom of expression. However, as the protection of the reputation or other rights of any physical or moral person could not be excluded from the scope of Article 10 § 2, the protection of the reputation of a Local Council could legitimately form the basis of an interference with this right.",
+    "category" : "status_of_person",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "finalStrength" : 0.5,
+    "edges" : [ {
+      "from" : "G1",
+      "to" : "A2",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Correctly states that Article 10 § 2 protects reputation of legal entities including local councils.",
+    "factor" : "target_status",
+    "secondFactor" : "legal_basis",
+    "concession" : true
+  }, {
+    "id" : "A3",
+    "side" : "applicant",
+    "text" : "While accepting that defamation of a class was an acknowledged legal concept, the applicants alleged that a libel action pertained to the individual members of such class; thus, the Fgura Local Council could not sue for libel.",
+    "category" : "other",
+    "strength" : 0.1,
+    "baseScore" : 0.1,
+    "finalStrength" : 0.1,
+    "edges" : [ {
+      "from" : "A3",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Technical procedural point about class defamation; does not address Article 10 merits.",
+    "factor" : "other",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G3",
+    "side" : "government",
+    "text" : "The Government submitted that the domestic courts had been correct in their approach and had acted within the State's margin of appreciation when taking their decisions. Indeed, the Court of Magistrates and the Court of Appeal had established that the applicants had made false assertions of fact to the detriment of the Council, which went beyond the scope of a value judgment or a mere exaggeration or provocation based on true facts.",
+    "category" : "truth_and_verification",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "finalStrength" : 0.75,
+    "edges" : [ {
+      "from" : "G3",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Domestic courts established false factual assertions; false statements of fact receive less Article 10 protection.",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : "domestic_reasoning",
+    "concession" : false
+  }, {
+    "id" : "A4",
+    "side" : "applicant",
+    "text" : "In any case, the applicants submitted that the article published in “In-Nazzjon Taghna” was a legitimate criticism of the action of a local government, amounting to a value judgment which was not susceptible of proof. Recognising a “pressing social need” to protect government from criticism would give the authorities a convenient tool to diminish or eliminate freedom of expression and to negate democracy.",
+    "category" : "status_of_person",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "finalStrength" : 0.10999999999999999,
+    "edges" : [ {
+      "from" : "A4",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Important principle that government must tolerate criticism, but undermined by demonstrably false factual claims.",
+    "factor" : "target_status",
+    "secondFactor" : "public_interest",
+    "concession" : false
+  }, {
+    "id" : "G4",
+    "side" : "government",
+    "text" : "Such statements were not “fair” comments permissible under the Press Act in order to allow free and fair debate on matters of public interest, but rather the attribution of gratuitous falsehoods. Moreover, the applicants themselves had never put forward the defence of the truth of the facts stated by them, which was also a defence in libel proceedings according to the Press Act.",
+    "category" : "truth_and_verification",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.8,
+    "edges" : [ {
+      "from" : "G4",
+      "to" : "A4",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Applicants attributed false facts and never raised truth defence; fatal to fair-comment defence.",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : "good_faith",
+    "concession" : false
+  }, {
+    "id" : "A5",
+    "side" : "applicant",
+    "text" : "Moreover, the domestic courts' judgments, though referring to the Strasbourg case-law, had not appreciated the underlying principles enunciated by the European Court of Human Rights. The need for protection of freedom of expression became more important when it was the government, whether local or national, that was being criticised and not an individual.",
+    "category" : "other",
+    "strength" : 0.45,
+    "baseScore" : 0.45,
+    "finalStrength" : 0.15749999999999997,
+    "edges" : [ {
+      "from" : "A5",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Valid principle that political speech deserves high protection, but domestic courts did engage with ECtHR case-law.",
+    "factor" : "domestic_reasoning",
+    "secondFactor" : "target_status",
+    "concession" : false
+  }, {
+    "id" : "G5",
+    "side" : "government",
+    "text" : "The Government contested the applicants' arguments regarding the interpretation given by the domestic courts. The latter, making reference to the Convention and the Court's case-law and to the importance of the right to freedom of expression in a democratic society, had found nothing which justified the attribution of outright falsehoods to others even if these had been made in the context of a political debate.",
+    "category" : "other",
+    "strength" : 0.65,
+    "baseScore" : 0.65,
+    "finalStrength" : 0.65,
+    "edges" : [ {
+      "from" : "G5",
+      "to" : "A5",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Shows domestic courts properly applied Convention standards; falsehoods not protected even in political debate.",
+    "factor" : "domestic_reasoning",
+    "secondFactor" : "fact_or_opinion",
+    "concession" : false
+  }, {
+    "id" : "A6",
+    "side" : "applicant",
+    "text" : "Moreover, it was paradoxical that three of the applicants, out of seven councillors forming the Local Council at issue, had been ordered to pay damages to protect their own reputation.",
+    "category" : "other",
+    "strength" : 0.1,
+    "baseScore" : 0.1,
+    "finalStrength" : 0.1,
+    "edges" : [ {
+      "from" : "A6",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Rhetorical observation about paradox; does not constitute a legal argument under Article 10.",
+    "factor" : "other",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G6",
+    "side" : "government",
+    "text" : "The Government submitted that the proceedings in question were civil not criminal in nature and it was only the amount of damages actually payable to the other party that could be identified as a sanction. The amount of legal fees and expenses, which were also moderate, could not be considered as placing a disproportionate burden on the applicants.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.4,
+    "edges" : [ {
+      "from" : "G6",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Civil nature and moderate costs reduce chilling effect; relevant but not decisive alone.",
+    "factor" : "sanction",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A7",
+    "side" : "applicant",
+    "text" : "The applicants submitted that they had incurred losses of approximately EUR 8,000 including the damages they had been condemned to pay. However, in their view even if they had only incurred EUR 1 the principle of freedom of expression would still have been infringed.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.15,
+    "baseScore" : 0.15,
+    "finalStrength" : 0.15,
+    "edges" : [ {
+      "from" : "A7",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Principled position that any sanction violates Article 10; legally untenable as absolute claim.",
+    "factor" : "sanction",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G7",
+    "side" : "government",
+    "text" : "As these damages amounted to approximately EUR 350 for each applicant, the interference had been proportionate. Therefore, it could not be said that the judgment of the domestic courts had had a “chilling effect” on political debate.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "finalStrength" : 0.55,
+    "edges" : [ {
+      "from" : "G7",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Low per-applicant damages (~EUR 350) support proportionality and lack of chilling effect.",
+    "factor" : "sanction",
+    "secondFactor" : "reach_and_impact",
+    "concession" : false
+  } ],
+  "pruned" : [ {
+    "id" : "G8",
+    "side" : "government",
+    "text" : "Consequently, in the circumstances of this case, the decisions of the domestic courts had not been incompatible with a strict interpretation of the restrictions to which the right to freedom of expression may be subjected, or with the margin of appreciation enjoyed by national authorities in identifying the existence of a “pressing social need”.",
+    "duplicateOf" : "G2"
+  } ]
+}

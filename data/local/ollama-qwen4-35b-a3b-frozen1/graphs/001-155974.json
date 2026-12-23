@@ -1,0 +1,188 @@
+{
+  "caseId" : "001-155974",
+  "title" : "Peruzzi v. Italy",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.93217
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.9808600000000001
+  } ],
+  "actualOutcome" : "no_violation",
+  "predictedOutcome" : "no_violation",
+  "violationStrength" : 0.93217,
+  "noViolationStrength" : 0.9808600000000001,
+  "arguments" : [ {
+    "id" : "A1",
+    "side" : "applicant",
+    "text" : "The applicant submitted that he had been convicted on account of a letter in which he had set out his thoughts on the different ways of interpreting and exercising the duties of a judge. His assessments had not been interpreted in line with their real meaning and had been connected to a subject, X, who was not the actual target.",
+    "category" : "status_of_person",
+    "strength" : 0.25,
+    "baseScore" : 0.25,
+    "finalStrength" : 0.25,
+    "edges" : [ {
+      "from" : "A1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Domestic courts found letter targeted X; claim contradicted by factual record and domestic findings.",
+    "factor" : "target_status",
+    "secondFactor" : "fact_or_opinion",
+    "concession" : false
+  }, {
+    "id" : "G1",
+    "side" : "government",
+    "text" : "The Government took the view that the interference with the applicant's right to freedom of expression pursued the legitimate aims of the protection of the “reputation or rights of others” and of the “authority and impartiality of the judiciary”.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.4,
+    "edges" : [ {
+      "from" : "G1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Legitimate aims under Art. 10 §2 are self-evident here; rarely contested in such cases.",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A2",
+    "side" : "applicant",
+    "text" : "According to the applicant, there was no evidence that he intended to impugn the reputation and integrity of X. Moreover, the anomaly in the Italian justice system whereby judges were not de facto accountable for their conduct had been underlined by many European decisions, by books and by websites. It was the court system as a whole, and not X, which had been the target of the applicant's criticism.",
+    "category" : "public_interest",
+    "strength" : 0.72,
+    "baseScore" : 0.72,
+    "finalStrength" : 0.72,
+    "edges" : [ {
+      "from" : "A2",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Systemic criticism of judicial accountability is genuine public-interest debate; strong point.",
+    "factor" : "public_interest",
+    "secondFactor" : "target_status",
+    "concession" : false
+  }, {
+    "id" : "G2",
+    "side" : "government",
+    "text" : "They argued that it was also necessary in a democratic society, because the expressions used by the applicant in his circular letter had been offensive and had sought to denigrate X, who had been accused, in substance, of deliberately and knowingly taking an unfair decision, and of being arrogant, lacking in commitment and indifferent.",
+    "category" : "content_and_form",
+    "strength" : 0.78,
+    "baseScore" : 0.78,
+    "finalStrength" : 0.78,
+    "edges" : [ {
+      "from" : "G2",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Specific expressions accusing judge of deliberate errors and arrogance are factually supported.",
+    "factor" : "tone_and_form",
+    "secondFactor" : "competing_interest",
+    "concession" : false
+  }, {
+    "id" : "A3",
+    "side" : "applicant",
+    "text" : "The applicant further observed that Genoa District Court had given him a custodial sentence not prescribed by law, and that although he had no criminal record he had not been granted general mitigating circumstances (attenuanti generiche).",
+    "category" : "severity_of_sanction",
+    "strength" : 0.35,
+    "baseScore" : 0.35,
+    "finalStrength" : 0.19249999999999998,
+    "edges" : [ {
+      "from" : "A3",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Custodial sentence disproportionate for defamation; Court of Appeal reduced it, weakening point.",
+    "factor" : "sanction",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A4",
+    "side" : "applicant",
+    "text" : "The applicant alleged that he had sent his circular letter to a number of judges at Lucca District Court solely to avoid undermining the reciprocal relationships of friendship and esteem between him and those judges, and to protect himself against any distortion of the content of his letter to the CSM. He also stated that the conduct of X, who had refused any attempt to reach a friendly settlement to the dispute, had been driven by feelings of animosity towards him.",
+    "category" : "truth_and_verification",
+    "strength" : 0.2,
+    "baseScore" : 0.2,
+    "finalStrength" : 0.2,
+    "edges" : [ {
+      "from" : "A4",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Self-serving explanation for sending letter; does not address substance of criticism.",
+    "factor" : "good_faith",
+    "secondFactor" : "prior_conduct",
+    "concession" : false
+  }, {
+    "id" : "G4",
+    "side" : "government",
+    "text" : "In the Government's opinion, the applicant's attitude could not be justified in the light of the judicial disagreement which lay behind his animosity towards X. In addition, the Court of Appeal had acknowledged the existence of mitigating circumstances in the applicant's favour and reduced the amount of the sanction imposed on him at first instance.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.45,
+    "baseScore" : 0.45,
+    "finalStrength" : 0.45,
+    "edges" : [ {
+      "from" : "G4",
+      "to" : "A3",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Correctly notes Court of Appeal granted mitigating circumstances and reduced sanction.",
+    "factor" : "sanction",
+    "secondFactor" : "prior_conduct",
+    "concession" : false
+  }, {
+    "id" : "G5",
+    "side" : "government",
+    "text" : "In the light of the foregoing, the Government took the view that in sentencing the applicant, the domestic courts, which were better placed than the international court to assess the facts and the necessity of the interference, had not overstepped their margin of appreciation in such matters.",
+    "category" : "other",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "finalStrength" : 0.5,
+    "edges" : [ {
+      "from" : "G5",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "General margin-of-appreciation argument; relevant but unsubstantiated by specific reasoning.",
+    "factor" : "domestic_reasoning",
+    "secondFactor" : "necessity_overall",
+    "concession" : false
+  }, {
+    "id" : "G6",
+    "side" : "government",
+    "text" : "If there had been a violation of the Convention, it had been committed by the applicant, who had unduly impugned the reputation of X, protected as it was by Article 8.",
+    "category" : "other",
+    "strength" : 0.42,
+    "baseScore" : 0.42,
+    "finalStrength" : 0.42,
+    "edges" : [ {
+      "from" : "G6",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Reputation of judge protected under Art. 8; relevant competing interest but somewhat circular.",
+    "factor" : "competing_interest",
+    "secondFactor" : "target_status",
+    "concession" : false
+  } ],
+  "pruned" : [ {
+    "id" : "G3",
+    "side" : "government",
+    "text" : "X had thus been portrayed negatively and as a judge who showed total disregard for the fundamental ethical principles of his profession.",
+    "duplicateOf" : "G2"
+  } ]
+}

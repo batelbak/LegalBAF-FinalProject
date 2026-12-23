@@ -1,0 +1,296 @@
+{
+  "caseId" : "001-181210",
+  "title" : "Sinkova v. Ukraine",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.9758687500000001
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.9810816775
+  } ],
+  "actualOutcome" : "no_violation",
+  "predictedOutcome" : "no_violation",
+  "violationStrength" : 0.9758687500000001,
+  "noViolationStrength" : 0.9810816775,
+  "arguments" : [ {
+    "id" : "A1",
+    "side" : "applicant",
+    "text" : "The applicant submitted that she had protested against wasteful use of natural gas and had tried to attract public attention to that issue. In her opinion, the funds used for maintaining eternal flames throughout the country would better serve their purpose if used to improve the living standards of war veterans.",
+    "category" : "public_interest",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "finalStrength" : 0.55,
+    "edges" : [ {
+      "from" : "A1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Frames act as protest on public-interest topic (gas spending), but provocative form weakens weight.",
+    "factor" : "public_interest",
+    "secondFactor" : "tone_and_form",
+    "concession" : false
+  }, {
+    "id" : "G1",
+    "side" : "government",
+    "text" : "The Government accepted that there had been an interference with the applicant's right to freedom of expression, but argued that it had been in compliance with paragraph 2 of Article 10 of the Convention.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "finalStrength" : 0.3,
+    "edges" : [ {
+      "from" : "G1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Concedes interference, shifting burden to justification under Article 10 § 2.",
+    "factor" : "interference",
+    "secondFactor" : null,
+    "concession" : true
+  }, {
+    "id" : "A2",
+    "side" : "applicant",
+    "text" : "She emphasised that in no case she had meant to insult the memory of the dead or demonstrate a disrespectful attitude towards the tomb. The applicant observed that she had neither damaged the memorial nor breached public order. She also drew the Court's attention to the fact that she had not tried to conceal her actions. To the contrary, she had immediately posted the video on the Internet.",
+    "category" : "content_and_form",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "finalStrength" : 0.5,
+    "edges" : [ {
+      "from" : "A2",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "No intent to insult, no physical damage, no disorder, transparent posting—supports proportionality analysis.",
+    "factor" : "tone_and_form",
+    "secondFactor" : "good_faith",
+    "concession" : false
+  }, {
+    "id" : "G2",
+    "side" : "government",
+    "text" : "They contended that Article 297 § 2 of the Criminal Code, under which the applicant had been convicted, was worded with sufficient precision. As stated therein, desecration of a tomb could consist of different actions and the motives behind were not essential.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.18,
+    "edges" : [ {
+      "from" : "G2",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Argues legal basis was sufficiently precise; but law arguably requires intent, undermining foreseeability.",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G3",
+    "side" : "government",
+    "text" : "In the Government's opinion, there were no reasons to doubt that the applicant's actions amounted to desecration of the Tomb of the Unknown Soldier. They noted that the Eternal Flame, on which the applicant had fried eggs, was a part of the memorial comprising thirty-two tombs of soldiers who had lost their lives during the Second World War.",
+    "category" : "other",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "finalStrength" : 0.41250000000000003,
+    "edges" : [ {
+      "from" : "G3",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Factual assertion that act constituted desecration; domestic courts confirmed this finding.",
+    "factor" : "competing_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A4",
+    "side" : "applicant",
+    "text" : "The applicant next argued that there was no conclusive evidence that the Tomb of the Unknown Soldier was located exactly beneath the Eternal Flame, on which she had fried eggs.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.25,
+    "baseScore" : 0.25,
+    "finalStrength" : 0.25,
+    "edges" : [ {
+      "from" : "A4",
+      "to" : "G3",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Technical challenge to factual basis of conviction; domestic courts found evidence sufficient.",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G4",
+    "side" : "government",
+    "text" : "It was a sacred and symbolic place where every year war veterans gathered to commemorate their fallen comrades. Accordingly, the Government maintained that, regardless of her stated motives, the applicant's action had demonstrated disrespect and mockery and had been insulting for veterans and for those whose relatives had perished during the war.",
+    "category" : "other",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.49,
+    "edges" : [ {
+      "from" : "G4",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Strong competing interest: protecting dignity of veterans and war-memory at sacred site.",
+    "factor" : "competing_interest",
+    "secondFactor" : "target_status",
+    "concession" : false
+  }, {
+    "id" : "A5",
+    "side" : "applicant",
+    "text" : "Overall, the applicant considered that she had wrongly been convicted of a criminal offence which she had not committed. She argued that the interference with her right to freedom of expression could not be regarded as lawful given the lack of clarity in the definition of that offence in the Criminal Code.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.45,
+    "baseScore" : 0.45,
+    "finalStrength" : 0.45,
+    "edges" : [ {
+      "from" : "A5",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Challenges foreseeability of criminal provision; overlaps with A6 on legal clarity.",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G5",
+    "side" : "government",
+    "text" : "The Government therefore argued that the applicant's conviction had pursued a legitimate aim, namely protection of morals and others' rights.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "G5",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Legitimate aim under Article 10 § 2 (morals, rights of others) is readily established.",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A6",
+    "side" : "applicant",
+    "text" : "As regards the definition of “desecration of a tomb” under the Law “On burial and funeral business”, the applicant contended that it did attribute weight to the existence of respective criminal intentions, such as “to defile the family or public memory of the deceased or [to manifest] contempt towards the burial place, the social and religious principles and traditions in this area”.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "finalStrength" : 0.55,
+    "edges" : [ {
+      "from" : "A6",
+      "to" : "G2",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Related law requires criminal intent for desecration; conviction may lack legal basis.",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G6",
+    "side" : "government",
+    "text" : "As to whether it was necessary in a democratic society, the Government drew the Court's attention to the fact that the applicant's prison sentence had been suspended. Accordingly, the interference with her rights under Article 10 could not be regarded as disproportionate to the aim pursued.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.45,
+    "baseScore" : 0.45,
+    "finalStrength" : 0.45,
+    "edges" : [ {
+      "from" : "G6",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Suspended sentence is a mitigating factor but does not eliminate chilling effect of conviction.",
+    "factor" : "sanction",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A7",
+    "side" : "applicant",
+    "text" : "However, she maintained, no such intentions from her side had ever been established.",
+    "category" : "content_and_form",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "finalStrength" : 0.3,
+    "edges" : [ {
+      "from" : "A7",
+      "to" : "G4",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "No intent established; but domestic courts found intent from conduct, limiting force.",
+    "factor" : "tone_and_form",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A8",
+    "side" : "applicant",
+    "text" : "The applicant also submitted, in broad terms, that the judicial decisions taken in her case ran contrary to “the established jurisprudence on the subject”. She cited in that regard several domestic judgments on tomb desecration cases.",
+    "category" : "other",
+    "strength" : 0.2,
+    "baseScore" : 0.2,
+    "finalStrength" : 0.2,
+    "edges" : [ {
+      "from" : "A8",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Vague appeal to domestic jurisprudence without specific comparative analysis.",
+    "factor" : "domestic_reasoning",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A9",
+    "side" : "applicant",
+    "text" : "Furthermore, the applicant maintained that her criminal conviction had not pursued any legitimate aim. According to her, its sole purpose was to punish her for the expression of her views.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.25,
+    "baseScore" : 0.25,
+    "finalStrength" : 0.25,
+    "edges" : [ {
+      "from" : "A9",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Denies legitimate aim; but protection of morals and rights of others is clearly legitimate.",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A10",
+    "side" : "applicant",
+    "text" : "The applicant also argued that the impugned interference had not been necessary in a democratic society given that the performance had already taken place and had not led to any negative consequences for anybody.",
+    "category" : "other",
+    "strength" : 0.35,
+    "baseScore" : 0.35,
+    "finalStrength" : 0.35,
+    "edges" : [ {
+      "from" : "A10",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "No negative consequences followed; but public outrage and complaints show impact.",
+    "factor" : "necessity_overall",
+    "secondFactor" : "reach_and_impact",
+    "concession" : false
+  } ],
+  "pruned" : [ {
+    "id" : "A3",
+    "side" : "applicant",
+    "text" : "“The applicant believes that any impartial individual who would watch the abovementioned video and who would familiarise [himself] with the statement of the “St. Luke Brotherhood” would understand that the applicant performed an act that was intended to protest [against] the wasteful up-keep of the eternal flame, and was not an expression of contempt to the gravesite.”",
+    "duplicateOf" : "A1"
+  } ]
+}

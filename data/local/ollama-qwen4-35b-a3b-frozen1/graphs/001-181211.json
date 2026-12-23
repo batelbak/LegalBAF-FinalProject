@@ -1,0 +1,183 @@
+{
+  "caseId" : "001-181211",
+  "title" : "Petkevičiūtė v. Lithuania",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.929875
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.9894160000000001
+  } ],
+  "actualOutcome" : "no_violation",
+  "predictedOutcome" : "no_violation",
+  "violationStrength" : 0.929875,
+  "noViolationStrength" : 0.9894160000000001,
+  "arguments" : [ {
+    "id" : "A1",
+    "side" : "applicant",
+    "text" : "The applicant submitted that the interference with her right to freedom of expression had not been justified in law because no law required children to accept rights and obligations related to their parents' freedom of expression.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.25,
+    "baseScore" : 0.25,
+    "finalStrength" : 0.25,
+    "edges" : [ {
+      "from" : "A1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Novel succession argument about inheriting defamation liability; legally relevant but weakly grounded in Convention principles.",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G1",
+    "side" : "government",
+    "text" : "The Government argued that the interference with the applicant's right to freedom of expression had complied with Article 10 § 2 of the Convention.",
+    "category" : "other",
+    "strength" : 0.1,
+    "baseScore" : 0.1,
+    "finalStrength" : 0.1,
+    "edges" : [ {
+      "from" : "G1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "General compliance assertion without specific reasoning; essentially a conclusion, not an argument.",
+    "factor" : "necessity_overall",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A2",
+    "side" : "applicant",
+    "text" : "She also submitted that the interference had not sought a legitimate aim because V.L.-Ž. had been “a minister of the Nazi Government of Lithuania” and had therefore not been entitled to protection of his rights under Article 8 of the Convention. The applicant asked the Court to apply Article 17 of the Convention.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.15,
+    "baseScore" : 0.15,
+    "finalStrength" : 0.15,
+    "edges" : [ {
+      "from" : "A2",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Article 17 abuse-of-rights argument is misplaced here; V.L.-Ž. was not a contemporary politician and the claim is unconvincing.",
+    "factor" : "legitimate_aim",
+    "secondFactor" : "target_status",
+    "concession" : false
+  }, {
+    "id" : "G2",
+    "side" : "government",
+    "text" : "They submitted that such interference was prescribed by Articles 2.24 and 5.1 of the Civil Code and Article 48 of the Code of Civil Procedure, and it had sought the legitimate aim of protecting the reputation or rights of others, namely of V.L.-Ž. and V.L. The Government submitted that by calling V.L.-Ž. “a minister of the Nazi Government” the applicant had gone even further than her father had done in the book; in any event, allegations of V.L.-Ž.'s support of the Nazi regime had been found to have no factual basis by the courts in the domestic proceedings.",
+    "category" : "truth_and_verification",
+    "strength" : 0.65,
+    "baseScore" : 0.65,
+    "finalStrength" : 0.65,
+    "edges" : [ {
+      "from" : "G2",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Demonstrates legal basis, legitimate aim, and factual inaccuracy; multi-point argument grounded in domestic findings.",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : "legitimate_aim",
+    "concession" : false
+  }, {
+    "id" : "A3",
+    "side" : "applicant",
+    "text" : "She also submitted that the disputed statements had sought to impart information and ideas on matters of public interest and it had thus been permissible for the author to have recourse to a degree of exaggeration or even provocation. She contended that those statements had referred to V.L.-Ž., who had been a politician and therefore subject to wider limits of criticism.",
+    "category" : "public_interest",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "A3",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Public-interest debate and politician target status are strong factors under Article 10 case-law; exaggeration tolerance is contestable.",
+    "factor" : "public_interest",
+    "secondFactor" : "target_status",
+    "concession" : false
+  }, {
+    "id" : "G3",
+    "side" : "government",
+    "text" : "The Government argued that protecting individuals from erroneous and defamatory statements corresponded to a pressing social need, even with respect to public figures. They submitted that the domestic courts had thoroughly assessed the disputed statements and had not found sufficient evidence to support them.",
+    "category" : "other",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.7,
+    "edges" : [ {
+      "from" : "G3",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Pressing social need to protect reputation even of public figures; supported by thorough domestic assessment of evidence.",
+    "factor" : "competing_interest",
+    "secondFactor" : "domestic_reasoning",
+    "concession" : false
+  }, {
+    "id" : "A4",
+    "side" : "applicant",
+    "text" : "The applicant further argued that the domestic courts had incorrectly assessed the factual accuracy of the disputed statements, but in any event, they should have been read as value judgments based on her father's memories, as shown by words “as far as I know”.",
+    "category" : "truth_and_verification",
+    "strength" : 0.45,
+    "baseScore" : 0.45,
+    "finalStrength" : 0.45,
+    "edges" : [ {
+      "from" : "A4",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Value-judgment characterization is contestable given specific factual allegations; 'as far as I know' provides some support.",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : "domestic_reasoning",
+    "concession" : false
+  }, {
+    "id" : "G4",
+    "side" : "government",
+    "text" : "The Government lastly submitted that the applicant had not suffered disproportionate consequences because the domestic courts had not ordered her to retract the disputed statements or to pay damages, nor had they prohibited further publication or sales of the book – the applicant and her brothers had only been obliged to ensure that the disputed statements would no longer be disseminated.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.72,
+    "baseScore" : 0.72,
+    "finalStrength" : 0.72,
+    "edges" : [ {
+      "from" : "G4",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "No damages, no retraction, no publication ban; mild consequence strongly supports proportionality under Article 10.",
+    "factor" : "sanction",
+    "secondFactor" : "necessity_overall",
+    "concession" : false
+  }, {
+    "id" : "G5",
+    "side" : "government",
+    "text" : "The Government thus argued that the domestic courts had struck a fair balance between the applicant's rights under Article 10 and the other party's rights under Article 8 of the Convention.",
+    "category" : "other",
+    "strength" : 0.2,
+    "baseScore" : 0.2,
+    "finalStrength" : 0.2,
+    "edges" : [ {
+      "from" : "G5",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "General fair-balance assertion without specific reasoning; essentially a conclusion rather than a developed argument.",
+    "factor" : "domestic_reasoning",
+    "secondFactor" : null,
+    "concession" : false
+  } ],
+  "pruned" : [ ]
+}

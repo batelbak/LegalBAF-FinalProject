@@ -1,0 +1,170 @@
+{
+  "caseId" : "001-61105",
+  "title" : "Skałka v. Poland",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.7375
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.99959575
+  } ],
+  "actualOutcome" : "violation",
+  "predictedOutcome" : "no_violation",
+  "violationStrength" : 0.7375,
+  "noViolationStrength" : 0.99959575,
+  "arguments" : [ {
+    "id" : "A1",
+    "side" : "applicant",
+    "text" : "The applicant submitted that in his letter of 15 November 1994, which had given rise to his later criminal conviction, he had expressed strong criticism of an unidentified judge of the Katowice Regional Court. The offensive words used in the letter could not amount to an insult to the judiciary, since they had not been addressed against the official acts of the court, but against a person working at that court.",
+    "category" : "status_of_person",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "finalStrength" : 0.3,
+    "edges" : [ {
+      "from" : "A1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Applicant conflates private-capacity insult with institutional insult; courts reasonably treated judge as symbol of court.",
+    "factor" : "target_status",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G1",
+    "side" : "government",
+    "text" : "The Government submitted that, in assessing the limits of acceptable criticism towards the judiciary, regard must be had to the special role of the judiciary in society. As a guarantor of justice, a fundamental value in a State in which the rule of law is observed, the courts have to enjoy public confidence if they are to be successful in carrying out their duties.",
+    "category" : "status_of_person",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.7,
+    "edges" : [ {
+      "from" : "G1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Establishes heightened protection for judiciary's reputation, a factor the Court routinely accepts in such cases.",
+    "factor" : "target_status",
+    "secondFactor" : "competing_interest",
+    "concession" : false
+  }, {
+    "id" : "A2",
+    "side" : "applicant",
+    "text" : "Therefore the applicant should not have been convicted of the offence punishable under Article 237 of the 1969 Criminal Code, since an insult directed at a person working for a certain official institution cannot be perceived as an insult to that institution itself, and it was only insulting of institutions which was punishable under that provision.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.25,
+    "baseScore" : 0.25,
+    "finalStrength" : 0.25,
+    "edges" : [ {
+      "from" : "A2",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Narrow textual reading of Article 237; domestic courts' interpretation was reasonable and foreseeable.",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G2",
+    "side" : "government",
+    "text" : "It might therefore prove necessary to protect such confidence against destructive attacks that are essentially unfounded (see Prager and Oberschlick v. Austria, judgment of 26 April 1995, Series A no. 313, p.17, § 34).",
+    "category" : "other",
+    "strength" : 0.65,
+    "baseScore" : 0.65,
+    "finalStrength" : 0.65,
+    "edges" : [ {
+      "from" : "G2",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "ECtHR precedent supports protecting judicial confidence against unfounded attacks; directly applicable.",
+    "factor" : "competing_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G3",
+    "side" : "government",
+    "text" : "In the Government's argument, in the present case the applicant had criticised the Katowice Regional Court in an obviously insulting and abusive manner. In his letter he had not formulated any concrete request and had only suggested that his previous request had remained unanswered. That letter had been aimed at insulting an unidentified judge of the Penitentiary Division and all judges of the Katowice Regional Court.",
+    "category" : "public_interest",
+    "strength" : 0.72,
+    "baseScore" : 0.72,
+    "finalStrength" : 0.72,
+    "edges" : [ {
+      "from" : "G3",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Demonstrates absence of public-interest debate and purely abusive purpose; key to proportionality analysis.",
+    "factor" : "public_interest",
+    "secondFactor" : "tone_and_form",
+    "concession" : false
+  }, {
+    "id" : "G4",
+    "side" : "government",
+    "text" : "The applicant had referred to these judges as “irresponsible clowns”. Furthermore, he had referred to an unidentified judge of that court in a particularly insulting manner, labelling him several times “a small-time cretin” (“kretynek”), “a clown” (“błazen”), “an illiterate” (“analfabeta”), “a fool” (“dureń”), “such a limited individual” (“tego rodzaju ograniczone indywiduum”), “outstanding cretin” (“spotęgowany kretyn”).",
+    "category" : "content_and_form",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.8,
+    "edges" : [ {
+      "from" : "G4",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Concrete enumeration of insults shows language far exceeded acceptable criticism; decisive on tone.",
+    "factor" : "tone_and_form",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G5",
+    "side" : "government",
+    "text" : "The Government further emphasised that the purpose of the applicant's conviction had exclusively been to protect the Katowice Regional Court against an offensive and abusive verbal attack.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.45,
+    "baseScore" : 0.45,
+    "finalStrength" : 0.45,
+    "edges" : [ {
+      "from" : "G5",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Identifies legitimate aim under Article 10 § 2 but adds little beyond G1 and G3.",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G6",
+    "side" : "government",
+    "text" : "Moreover, in the present case the requirements of such protection did not have to be weighed against the interest of open discussion of matters of public concern since the applicant's remarks were not uttered in such a context (see Janowski v. Poland [GC], no. 25716/94, ECHR 1999-I, pp. 199-200, § 33).",
+    "category" : "public_interest",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "finalStrength" : 0.75,
+    "edges" : [ {
+      "from" : "G6",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Janowski precedent directly on point: no public-interest context means no countervailing Article 10 interest.",
+    "factor" : "public_interest",
+    "secondFactor" : "necessity_overall",
+    "concession" : false
+  } ],
+  "pruned" : [ {
+    "id" : "A3",
+    "side" : "applicant",
+    "text" : "It was further argued that expressing criticism against an unidentified employee of a court constituted an exercise of freedom of expression within the meaning of Article 10 of the Convention. The courts convicting the applicant of an offence had manifestly breached his rights in a manner incompatible with this provision.",
+    "duplicateOf" : "A1"
+  } ]
+}

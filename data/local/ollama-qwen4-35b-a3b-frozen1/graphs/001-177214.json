@@ -1,0 +1,456 @@
+{
+  "caseId" : "001-177214",
+  "title" : "Dmitriyevskiy v. Russia",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.9999991675219235
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.8778450840625001
+  } ],
+  "actualOutcome" : "violation",
+  "predictedOutcome" : "violation",
+  "violationStrength" : 0.9999991675219235,
+  "noViolationStrength" : 0.8778450840625001,
+  "arguments" : [ {
+    "id" : "A1",
+    "side" : "applicant",
+    "text" : "The applicant insisted that his publication of the articles for which he had been convicted had pursued the aim of presenting objective and undistorted information about the conflict in the Chechen Republic and imparting the opinions of both parties to that conflict. He argued that his conviction had constituted an unjustified interference with his right to freedom of expression.",
+    "category" : "public_interest",
+    "strength" : 0.82,
+    "baseScore" : 0.82,
+    "finalStrength" : 0.738,
+    "edges" : [ {
+      "from" : "A1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Core public-interest claim: publishing opposing-party views on conflict as responsible journalism.",
+    "factor" : "public_interest",
+    "secondFactor" : "speaker_role",
+    "concession" : false
+  }, {
+    "id" : "G1",
+    "side" : "government",
+    "text" : "Firstly, the Government strongly objected to the Court's reproducing “as established facts” in its official texts “various propaganda material written by a person charged in Russia with a number of serious criminal offences” and regarded it unacceptable “to use the Court's resources for incitement to hatred or enmity and the humiliation of dignity of a person or a group of persons on the grounds of sex, race, nationality, language, origin, religion and membership of a social group”.",
+    "category" : "other",
+    "strength" : 0.1,
+    "baseScore" : 0.1,
+    "finalStrength" : 0.1,
+    "edges" : [ {
+      "from" : "G1",
+      "to" : "A1",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Procedural objection to Court reproducing content; does not address Article 10 merits.",
+    "factor" : "other",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A2",
+    "side" : "applicant",
+    "text" : "In particular, the applicant stated that the alleged interference could not be said to have been “prescribed by law”. He contended that his conviction had been the result of an unforeseeable, if not abusive, application of Article 282 of the Criminal Code.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.78,
+    "baseScore" : 0.78,
+    "finalStrength" : 0.78,
+    "edges" : [ {
+      "from" : "A2",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Foreseeability of Article 282 application; key legal-basis challenge given limited case-law.",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G3",
+    "side" : "government",
+    "text" : "The Government further conceded that there had been an interference with the applicant's right to freedom of expression secured by Article 10 § 1 of the Convention. At the same time, they argued that that interference had been lawful and necessary in a democratic society.",
+    "category" : "other",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "finalStrength" : 0.55,
+    "edges" : [ {
+      "from" : "G3",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Concedes interference but asserts lawfulness and necessity; frames Government's overall position.",
+    "factor" : "necessity_overall",
+    "secondFactor" : "legal_basis",
+    "concession" : true
+  }, {
+    "id" : "A5",
+    "side" : "applicant",
+    "text" : "In particular, he would carefully check whether the material could be said to contain any statements prohibited by the relevant legislation. He had done the same with regard to the “addresses” by Akhmed Zakayev and Aslan Maskhadov. In his view, although the articles were very critical, they never incited hatred or sowed discord, or were humiliating in respect of any of the groups or individuals protected by Article 282 of the Criminal Code.",
+    "category" : "truth_and_verification",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "finalStrength" : 0.55,
+    "edges" : [ {
+      "from" : "A5",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Applicant exercised journalistic diligence; articles critical but not inciting hatred.",
+    "factor" : "good_faith",
+    "secondFactor" : "incitement",
+    "concession" : false
+  }, {
+    "id" : "G4",
+    "side" : "government",
+    "text" : "In particular, they pointed out that at two levels of domestic court the applicant had been found guilty of incitement to enmity and the humiliation of human dignity of a group of persons on the grounds of their race, ethnic origin and membership of a social group, committed through the mass media by him using his official position.",
+    "category" : "other",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.08099999999999996,
+    "edges" : [ {
+      "from" : "G4",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Relies on domestic court findings of guilt; Court not bound by domestic assessment.",
+    "factor" : "domestic_reasoning",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A6",
+    "side" : "applicant",
+    "text" : "In particular, the articles never mentioned any individuals or groups in connection with their race. In addition, although the articles mentioned two ethnic groups – the Russians and the Chechens – no individuals or groups of persons were mentioned, let alone stigmatised, in connection with their ethnic origin.",
+    "category" : "content_and_form",
+    "strength" : 0.62,
+    "baseScore" : 0.62,
+    "finalStrength" : 0.62,
+    "edges" : [ {
+      "from" : "A6",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Articles did not target individuals by race or ethnic origin; factual rebuttal of incitement.",
+    "factor" : "incitement",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G5",
+    "side" : "government",
+    "text" : "Such actions were punishable under Article 282 § 2 of the Criminal Code, which had been the basis for the applicant's criminal conviction. They further contested the applicant's argument concerning the foreseeability of the domestic law applied. They submitted that, being a chief editor of a newspaper, he ought to have been aware that he was responsible for his professional activities.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.45,
+    "baseScore" : 0.45,
+    "finalStrength" : 0.2925,
+    "edges" : [ {
+      "from" : "G5",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Law existed and applicant as editor should foresee consequences; foreseeability argument.",
+    "factor" : "legal_basis",
+    "secondFactor" : "speaker_role",
+    "concession" : false
+  }, {
+    "id" : "A4",
+    "side" : "applicant",
+    "text" : "The applicant argued that, in his capacity as chief editor of a newspaper and public activist, at the time of publication of the two articles he had been aware of the provisions of Article 282 of the Criminal Code and the generally accepted interpretation of notions in that Article including “race, “ethnicity” and “social group”, and would exercise some diligence when selecting material for publication.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.35,
+    "baseScore" : 0.35,
+    "finalStrength" : 0.35,
+    "edges" : [ {
+      "from" : "A4",
+      "to" : "G5",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Applicant acknowledges awareness of law but claims exercised diligence; weakens foreseeability attack.",
+    "factor" : "legal_basis",
+    "secondFactor" : "good_faith",
+    "concession" : true
+  }, {
+    "id" : "A7",
+    "side" : "applicant",
+    "text" : "Lastly, as regards social groups, the articles were, indeed, highly critical as regards certain individuals or groups, such as the President of Russia, special services of Russia, “Russia's invaders and their accomplices”, “Russia's propagandists”, and the like; however, those individuals or groups were never stigmatised on account of their membership, as such, of those groups, but rather were criticised for their actions.",
+    "category" : "content_and_form",
+    "strength" : 0.68,
+    "baseScore" : 0.68,
+    "finalStrength" : 0.68,
+    "edges" : [ {
+      "from" : "A7",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Criticism targeted actions not group membership; important distinction under Article 10.",
+    "factor" : "incitement",
+    "secondFactor" : "fact_or_opinion",
+    "concession" : false
+  }, {
+    "id" : "G7",
+    "side" : "government",
+    "text" : "They further insisted that, taking into account the situation obtaining at that time and, in particular, the sensitive nature of the relationship between the Russian Federation and the Chechen Republic and separatist tendencies, the interference with the applicant's right under Article 10 of the Convention had been necessary in a democratic society and pursued the legitimate aims of “protecting the rights and interests of the multinational population of Russia, maintaining public order and preventing possible unlawful actions which the publication of the impugned articles might have provoked”.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "finalStrength" : 0.16500000000000004,
+    "edges" : [ {
+      "from" : "G7",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Legitimate aims: public order, protecting ethnic groups, preventing unlawful actions in tense context.",
+    "factor" : "legitimate_aim",
+    "secondFactor" : "competing_interest",
+    "concession" : false
+  }, {
+    "id" : "A8",
+    "side" : "applicant",
+    "text" : "The applicant further pointed out that, under the relevant domestic law, the Supreme Court was empowered to give a formal interpretation of domestic legal norms. However, by the time his trial had commenced, the Supreme Court had never interpreted Article 282 of the Criminal Code. Moreover, the practice of the Russian courts on that issue appeared to have been rather limited at that time.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.65,
+    "baseScore" : 0.65,
+    "finalStrength" : 0.65,
+    "edges" : [ {
+      "from" : "A8",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "No Supreme Court interpretation of Article 282 existed; supports unforeseeability argument.",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A10",
+    "side" : "applicant",
+    "text" : "The applicant went on to argue that the courts in his case had failed to establish duly the constituent elements of the offence with which he had been charged and to provide any reasonable justification for the interference with his freedom of expression.",
+    "category" : "other",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "A10",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Courts failed to establish constituent elements; general domestic-reasoning challenge.",
+    "factor" : "domestic_reasoning",
+    "secondFactor" : "legal_basis",
+    "concession" : false
+  }, {
+    "id" : "A11",
+    "side" : "applicant",
+    "text" : "Firstly, they had not defined the groups protected by Article 282 of the Criminal Code, and, more specifically, had not established the meaning of the notions of “race”, “ethnic origin” or “social group”. They had merely referred to the expert reports of 18 February 2005, which had contained no such definitions.",
+    "category" : "other",
+    "strength" : 0.65,
+    "baseScore" : 0.65,
+    "finalStrength" : 0.65,
+    "edges" : [ {
+      "from" : "A11",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "No definitions of race, ethnic origin, social group established; specific gap in reasoning.",
+    "factor" : "domestic_reasoning",
+    "secondFactor" : "legal_basis",
+    "concession" : false
+  }, {
+    "id" : "A12",
+    "side" : "applicant",
+    "text" : "Moreover, during her cross-examination at the trial T. had refused to give any such definitions, stating that it fell outside her field of expertise. In the latter respect, the applicant referred to an audio recording of Ms T.'s cross-examination at the trial which he had submitted to the Court, stating that the official trial record, according to which Ms T. had given the necessary definitions, had been falsified.",
+    "category" : "other",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "finalStrength" : 0.55,
+    "edges" : [ {
+      "from" : "A12",
+      "to" : "G4",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Expert refused definitions; trial record allegedly falsified; procedural fairness concern.",
+    "factor" : "procedural_fairness",
+    "secondFactor" : "domestic_reasoning",
+    "concession" : false
+  }, {
+    "id" : "A14",
+    "side" : "applicant",
+    "text" : "Secondly, the courts had not determined which actions could constitute incitement to enmity and the humiliation of dignity with respect to the aforementioned groups. Lastly, they had not determined whether such actions had been carried out by the applicant and, if so, in respect of which groups or individuals. In their decisions, the courts only referred generally to “enmity” and “humiliation of human dignity” without any concretisation.",
+    "category" : "other",
+    "strength" : 0.62,
+    "baseScore" : 0.62,
+    "finalStrength" : 0.62,
+    "edges" : [ {
+      "from" : "A14",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Courts did not specify which actions constituted incitement or toward which groups.",
+    "factor" : "domestic_reasoning",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A16",
+    "side" : "applicant",
+    "text" : "The applicant also submitted that the interference in question had not pursued any legitimate aim. He argued that his conviction had been an act of deterrence to punish him for publishing the articles, which had been highly critical towards the top politicians in Russia, including the President, and their politics, and to discourage him from making use of his right to freedom of expression.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "A16",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Conviction served deterrence against political criticism, not legitimate aim; chilling effect.",
+    "factor" : "legitimate_aim",
+    "secondFactor" : "sanction",
+    "concession" : false
+  }, {
+    "id" : "A17",
+    "side" : "applicant",
+    "text" : "The applicant further contested the Government's argument that the interference with his rights had been necessary for “protecting the rights and interests of the multinational population of Russia, maintaining public order and preventing possible unlawful actions”.",
+    "category" : "other",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "finalStrength" : 0.5,
+    "edges" : [ {
+      "from" : "A17",
+      "to" : "G7",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Direct challenge to Government's necessity and legitimate-aims claims.",
+    "factor" : "necessity_overall",
+    "secondFactor" : "legitimate_aim",
+    "concession" : false
+  }, {
+    "id" : "A18",
+    "side" : "applicant",
+    "text" : "He stated in this connection that the prosecution had not found any single witness who would have considered him or herself humiliated or insulted by the articles in question on the grounds of his or her race, ethnic origin, or membership of a social group.",
+    "category" : "content_and_form",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "finalStrength" : 0.55,
+    "edges" : [ {
+      "from" : "A18",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "A18",
+      "to" : "G4",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "No witness felt humiliated; undermines incitement-to-hatred finding.",
+    "factor" : "incitement",
+    "secondFactor" : "reach_and_impact",
+    "concession" : false
+  }, {
+    "id" : "A20",
+    "side" : "applicant",
+    "text" : "The applicant also argued that the Government had not been justified in their reference to the sensitive nature of the relationship between the Russian Federation and the Chechen Republic, as they had never availed themselves of their right under Article 15 of the Convention to derogate from their obligations under the Convention.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.4,
+    "edges" : [ {
+      "from" : "A20",
+      "to" : "G7",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "No Article 15 derogation; weakens Government's public-order and security justification.",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A21",
+    "side" : "applicant",
+    "text" : "Lastly, the applicant contended that his conviction had been a grossly disproportionate measure. He stated that the protection offered by Article 10 of the Convention extended to information and ideas that sometimes shocked, offended and disturbed, and that those criticised should tolerate and accept such ideas even if they stood in conflict with their political views, activities, beliefs and so forth.",
+    "category" : "other",
+    "strength" : 0.65,
+    "baseScore" : 0.65,
+    "finalStrength" : 0.65,
+    "edges" : [ {
+      "from" : "A21",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Proportionality: Article 10 protects offensive ideas; political criticism must be tolerated.",
+    "factor" : "necessity_overall",
+    "secondFactor" : "tone_and_form",
+    "concession" : false
+  }, {
+    "id" : "A22",
+    "side" : "applicant",
+    "text" : "The applicant also pointed out that he had not written the articles in question, but was merely a journalistic commentator. He argued in that connection that freedom of expression, as such, required that care be taken to dissociate the personal views of the writer of a commentary from the ideas that were being discussed and reviewed.",
+    "category" : "other",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "finalStrength" : 0.55,
+    "edges" : [ {
+      "from" : "A22",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Applicant was publisher not author; editorial disclaimer and journalistic role reduce attribution.",
+    "factor" : "speaker_role",
+    "secondFactor" : "good_faith",
+    "concession" : false
+  } ],
+  "pruned" : [ {
+    "id" : "G2",
+    "side" : "government",
+    "text" : "They pointed out that it was precisely in this way that they had interpreted the “dissemination by the Court of the so-called 'addresses' by Akhmed Zakayev and Aslan Maskhadov which had earlier been published by the applicant in his newspaper”. The Government insisted on the exclusion of the “addresses” reproduced in the statement of facts from the material of the present case.",
+    "duplicateOf" : "G1"
+  }, {
+    "id" : "A3",
+    "side" : "applicant",
+    "text" : "In other words, a reasonable person could not have foreseen that the acts for which he had been convicted would have been classified as those “aimed at inciting enmity and humiliating the human dignity of a group of persons on the grounds of race, ethnic origin and membership of a certain social group”.",
+    "duplicateOf" : "A2"
+  }, {
+    "id" : "G6",
+    "side" : "government",
+    "text" : "Moreover, he had admitted in his observations that he had been aware of the provisions of section 51 of the Mass Media Act and those of Article 282 of the Criminal Code. Therefore, in the Government's view, the interference in question had been prescribed by law.",
+    "duplicateOf" : "G5"
+  }, {
+    "id" : "A9",
+    "side" : "applicant",
+    "text" : "Therefore, in the applicant's view, it had been essential for the domestic courts in his case to at least have regard to a doctrinal interpretation of the issue in question; however, they had not taken into account the doctrinal sources to which he had referred at the trial.",
+    "duplicateOf" : "A8"
+  }, {
+    "id" : "A13",
+    "side" : "applicant",
+    "text" : "He further argued that the courts in his case, however, had never sought the opinion of a competent expert such as, for instance, a sociologist or anthropologist, or had had recourse to any specialist scientific literature or relevant court practice.",
+    "duplicateOf" : "A11"
+  }, {
+    "id" : "A15",
+    "side" : "applicant",
+    "text" : "Therefore, in the applicant's opinion, the Russian courts had not established any link between his actions and the legal provision applied in his case, and therefore the alleged interference with his rights secured by Article 10 had not been “lawful”.",
+    "duplicateOf" : "A14"
+  }, {
+    "id" : "A19",
+    "side" : "applicant",
+    "text" : "On the contrary, all the witnesses examined at trial – both Russians and Chechens – had stated that they could not see anything in the articles insulting to their honour and dignity on any of the aforementioned grounds.",
+    "duplicateOf" : "A18"
+  } ]
+}

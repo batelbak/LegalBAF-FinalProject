@@ -1,0 +1,156 @@
+{
+  "caseId" : "001-72046",
+  "title" : "Soini and others v. Finland",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.8866175000000001
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.8779
+  } ],
+  "actualOutcome" : "violation",
+  "predictedOutcome" : "violation",
+  "violationStrength" : 0.8866175000000001,
+  "noViolationStrength" : 0.8779,
+  "arguments" : [ {
+    "id" : "A1",
+    "side" : "applicant",
+    "text" : "Three applicants Soini, Mikola and Miettinen submitted that the searches and seizures violated their freedom of expression. Instead of photocopying the pamphlets and returning the originals the police used the coercive measures to prevent these applicants from expressing themselves. Had the aim of the seizures been merely to use the materials as evidence, one copy would have been sufficient for the police.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.72,
+    "baseScore" : 0.72,
+    "finalStrength" : 0.72,
+    "edges" : [ {
+      "from" : "A1",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "A1",
+      "to" : "G1",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Disproportionate seizure of multiple originals rather than copies shows disproportionate interference with expression.",
+    "factor" : "sanction",
+    "secondFactor" : "necessity_overall",
+    "concession" : false
+  }, {
+    "id" : "G1",
+    "side" : "government",
+    "text" : "The Government agreed that there was an interference by a public authority with the exercise of the applicants' freedom of expression on account of the coercive measures taken against them. In their view the interference was prescribed by law. As the seizures mainly served the purpose of obtaining evidence the Freedom of the Press Act was not applicable.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.11200000000000004,
+    "edges" : [ {
+      "from" : "G1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Concedes interference; legal-basis point is contestable given ambiguous records and competing statutes.",
+    "factor" : "legal_basis",
+    "secondFactor" : "interference",
+    "concession" : true
+  }, {
+    "id" : "G4",
+    "side" : "government",
+    "text" : "The Government further submitted that the coercive measures served the legitimate aims of protecting the reputation of the rights of Stockmann and of preventing crime. The domestic court's assessment of the need to maintain the seizure of some of the material should be accepted.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "finalStrength" : 0.5,
+    "edges" : [ {
+      "from" : "G4",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Legitimate aims under Art. 10 § 2 are readily established; deference to domestic court is contestable.",
+    "factor" : "legitimate_aim",
+    "secondFactor" : "domestic_reasoning",
+    "concession" : false
+  }, {
+    "id" : "A3",
+    "side" : "applicant",
+    "text" : "The applicants maintain that the police did not have a legal right to seize the materials. It was also not clear whether the Coercive Measures Act or the Act on the Freedom of the Press should have been applied.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.65,
+    "baseScore" : 0.65,
+    "finalStrength" : 0.190125,
+    "edges" : [ {
+      "from" : "A3",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Vague records ('other investigation purposes') and unclear applicable law undermine foreseeability of the restriction.",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G2",
+    "side" : "government",
+    "text" : "The conditions for the search as prescribed by the Coercive Measures Act were met, given that the investigation concerned suspected public defamation which carried a maximum sentence of two years' imprisonment. It was true that the records of the coercive measures taken in the homes of Ms Soini and Ms Mikola only referred to “other investigations”.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "finalStrength" : 0.55,
+    "edges" : [ {
+      "from" : "G2",
+      "to" : "A3",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Defamation carries sufficient penalty to justify coercive measures; candidly acknowledges record deficiency.",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G3",
+    "side" : "government",
+    "text" : "This deficiency – due to the number of different offences of which a large number of persons were suspected – was corrected in the proceedings before the District Court.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.35,
+    "baseScore" : 0.35,
+    "finalStrength" : 0.35,
+    "edges" : [ {
+      "from" : "G3",
+      "to" : "A3",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Post-hoc correction before District Court does not cure the initial lack of foreseeability for the individual.",
+    "factor" : "legal_basis",
+    "secondFactor" : "procedural_fairness",
+    "concession" : false
+  }, {
+    "id" : "G5",
+    "side" : "government",
+    "text" : "In the specific circumstances the measures taken – and which did not include any conviction of public defamation – were not disproportionate to the legitimate aim pursued and the authorities and courts did not exceed their margin of appreciation.",
+    "category" : "other",
+    "strength" : 0.45,
+    "baseScore" : 0.45,
+    "finalStrength" : 0.45,
+    "edges" : [ {
+      "from" : "G5",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "No defamation conviction and reduced fines suggest proportionality, but argument is general and conclusory.",
+    "factor" : "necessity_overall",
+    "secondFactor" : "sanction",
+    "concession" : false
+  } ],
+  "pruned" : [ {
+    "id" : "A2",
+    "side" : "applicant",
+    "text" : "Instead, it seized several copies of the same materials.",
+    "duplicateOf" : "A1"
+  } ]
+}

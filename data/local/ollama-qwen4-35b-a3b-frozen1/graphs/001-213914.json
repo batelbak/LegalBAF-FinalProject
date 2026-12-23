@@ -1,0 +1,318 @@
+{
+  "caseId" : "001-213914",
+  "title" : "Standard Verlagsgesellschaft mbH v. Austria (no. 3)",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.9965504000000001
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.9965420675377865
+  } ],
+  "actualOutcome" : "violation",
+  "predictedOutcome" : "violation",
+  "violationStrength" : 0.9965504000000001,
+  "noViolationStrength" : 0.9965420675377865,
+  "arguments" : [ {
+    "id" : "A1",
+    "side" : "applicant",
+    "text" : "The applicant company argued that the user data in question constituted journalistic sources. They were thus protected by editorial confidentiality in the same way as were data of authors of readers' letters published in a newspaper.",
+    "category" : "other",
+    "strength" : 0.72,
+    "baseScore" : 0.72,
+    "finalStrength" : 0.72,
+    "edges" : [ {
+      "from" : "A1",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "A1",
+      "to" : "G3",
+      "relation" : "attack"
+    }, {
+      "from" : "A1",
+      "to" : "G2",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Core claim: forum users are journalistic sources; strong under ECtHR case-law on source protection, but contested by host/publisher distinction.",
+    "factor" : "competing_interest",
+    "secondFactor" : "speaker_role",
+    "concession" : false
+  }, {
+    "id" : "G1",
+    "side" : "government",
+    "text" : "The Government stated that in the absence of a sufficient connection between the publication of the comments and the applicant company's journalistic activities, the applicant company could not in the present case invoke its right to editorial confidentiality.",
+    "category" : "other",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "finalStrength" : 0.55,
+    "edges" : [ {
+      "from" : "G1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Directly challenges the nexus between forum comments and journalistic activity; legally relevant but contestable given the applicant's editorial role.",
+    "factor" : "competing_interest",
+    "secondFactor" : "speaker_role",
+    "concession" : false
+  }, {
+    "id" : "A2",
+    "side" : "applicant",
+    "text" : "Furthermore it complained that the domestic courts had characterised the user comments as potentially defamatory under Article 1330 of the Civil Code, arguing that, on the contrary, they in fact constituted permissible value judgments.",
+    "category" : "truth_and_verification",
+    "strength" : 0.45,
+    "baseScore" : 0.45,
+    "finalStrength" : 0.45,
+    "edges" : [ {
+      "from" : "A2",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Value-judgment characterisation is contestable; domestic courts found defamatory character, and ECtHR gives states margin on this.",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : "target_status",
+    "concession" : false
+  }, {
+    "id" : "G2",
+    "side" : "government",
+    "text" : "The fact that a host filtered comments through software on the basis of keywords and subsequently manually reviewed those comments did not mean that the host's activities were journalistic in nature, and nor did the fact that a review was conducted after the publication of such comments. The applicant company's role as a host offering a discussion forum on its website differed from its role as a publisher of articles.",
+    "category" : "other",
+    "strength" : 0.58,
+    "baseScore" : 0.58,
+    "finalStrength" : 0.1624,
+    "edges" : [ {
+      "from" : "G2",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Host/publisher distinction is a well-established concept in e-commerce law; factually grounded but the applicant contests it.",
+    "factor" : "speaker_role",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A3",
+    "side" : "applicant",
+    "text" : "Authors of posts in online discussion forums, just as authors of readers' letters, had to be able to rely on their protection by media owners, as ensured by editorial confidentiality. Otherwise, they could be deterred from assisting the press in informing the public about matters of general interest.",
+    "category" : "public_interest",
+    "strength" : 0.68,
+    "baseScore" : 0.68,
+    "finalStrength" : 0.68,
+    "edges" : [ {
+      "from" : "A3",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Chilling-effect argument for forum participants is important under Article 10; analogy to readers' letters is persuasive but not settled.",
+    "factor" : "public_interest",
+    "secondFactor" : "competing_interest",
+    "concession" : false
+  }, {
+    "id" : "G3",
+    "side" : "government",
+    "text" : "As a publisher, the applicant company had to take full responsibility for its articles. As a host, on the other hand, it enjoyed the exemption from liability enshrined in section 16 of the E-Commerce Act. To counterbalance that privilege, the applicant company, as a host, had a duty to disclose certain data to persons who made credible an overriding legal interest.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.62,
+    "baseScore" : 0.62,
+    "finalStrength" : 0.17360000000000003,
+    "edges" : [ {
+      "from" : "G3",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Legal trade-off between host immunity and disclosure duty is coherent and grounded in E-Commerce Act; logically compelling.",
+    "factor" : "legal_basis",
+    "secondFactor" : "competing_interest",
+    "concession" : false
+  }, {
+    "id" : "A6",
+    "side" : "applicant",
+    "text" : "Owing to the difficult legal situation, operators of online discussion forums might limit or even shut down those forums for good. Thus, not only the author of the comment, but also the applicant company and the public had a legitimate interest in protecting the identity of people who posted such comments.",
+    "category" : "other",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "finalStrength" : 0.5,
+    "edges" : [ {
+      "from" : "A6",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Practical consequence of forum shutdowns is a systemic concern under Article 10; relevant but somewhat speculative.",
+    "factor" : "necessity_overall",
+    "secondFactor" : "reach_and_impact",
+    "concession" : false
+  }, {
+    "id" : "G4",
+    "side" : "government",
+    "text" : "The aim of that duty was to enable persons whose rights had been violated (as a result of unlawful activity or information originating from a user unknown to them) to prosecute the offender. The applicant company could not at the same time invoke both the exemption of liability granted to hosts and the safeguards afforded to publishers with regard to their sources.",
+    "category" : "other",
+    "strength" : 0.65,
+    "baseScore" : 0.65,
+    "finalStrength" : 0.65,
+    "edges" : [ {
+      "from" : "G4",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Logical inconsistency argument (cannot claim both host immunity and publisher protection) is persuasive and directly targets the applicant's position.",
+    "factor" : "competing_interest",
+    "secondFactor" : "legal_basis",
+    "concession" : false
+  }, {
+    "id" : "G5",
+    "side" : "government",
+    "text" : "Moreover, the Supreme Court's decision had not restricted the applicant company's right to receive and impart information. The Supreme Court had not required the applicant company to delete the comments nor to pay compensation, and nor had it taken a final decision on the lawfulness of those comments.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "finalStrength" : 0.55,
+    "edges" : [ {
+      "from" : "G5",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Argues no interference occurred; potentially decisive if accepted, but ECtHR often finds interference broadly construed.",
+    "factor" : "interference",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G6",
+    "side" : "government",
+    "text" : "Even assuming that there had been an interference with the applicant company's rights under Article 10, that interference had been prescribed by law and had been proportionate. The legal framework applied by the Supreme Court had struck a fair balance between opposing points of view and interests in respect of the question of fundamental rights and had fallen within the wide margin of appreciation afforded by the Court in this field.",
+    "category" : "other",
+    "strength" : 0.48,
+    "baseScore" : 0.48,
+    "finalStrength" : 0.48,
+    "edges" : [ {
+      "from" : "G6",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "General proportionality and margin-of-appreciation claim; relevant but lacks specific factual support for why the balance was struck correctly.",
+    "factor" : "necessity_overall",
+    "secondFactor" : "domestic_reasoning",
+    "concession" : false
+  }, {
+    "id" : "A9",
+    "side" : "applicant",
+    "text" : "Lastly, the Supreme Court had not considered the particular circumstances of users' comments, such as whether the person affected by the post in question was a public figure or whether a comment had been posted in the course of a political discussion. It had not carried out an appropriate balancing test as required by the Court's case-law.",
+    "category" : "other",
+    "strength" : 0.72,
+    "baseScore" : 0.72,
+    "finalStrength" : 0.72,
+    "edges" : [ {
+      "from" : "A9",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Failure to consider target status and political context is a specific, well-grounded criticism of domestic reasoning under Article 10 case-law.",
+    "factor" : "domestic_reasoning",
+    "secondFactor" : "target_status",
+    "concession" : false
+  }, {
+    "id" : "G7",
+    "side" : "government",
+    "text" : "As a positive obligation under Article 8 of the Convention, the State had to provide instruments enabling an individual to effectively combat defamation and personal violations by other private persons.",
+    "category" : "other",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "finalStrength" : 0.5,
+    "edges" : [ {
+      "from" : "G7",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Positive obligations under Article 8 to protect reputation provide a legitimate aim; relevant but somewhat general.",
+    "factor" : "competing_interest",
+    "secondFactor" : "legitimate_aim",
+    "concession" : false
+  }, {
+    "id" : "G8",
+    "side" : "government",
+    "text" : "Experience had shown that users' anonymity on the Internet was often abused to defame individuals or to disseminate hatred. Such behaviour did not contribute to a meaningful public debate. It was rather a hindrance to it. Users' anonymity contributed considerably to an “online disinhibition effect” which could deter other users who valued respectful communication.",
+    "category" : "other",
+    "strength" : 0.45,
+    "baseScore" : 0.45,
+    "finalStrength" : 0.279,
+    "edges" : [ {
+      "from" : "G8",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Online disinhibition effect is a recognised phenomenon supporting disclosure; relevant but somewhat generalised.",
+    "factor" : "competing_interest",
+    "secondFactor" : "incitement",
+    "concession" : false
+  }, {
+    "id" : "A4",
+    "side" : "applicant",
+    "text" : "At the very least, users would adjust their behaviour by limiting their exercise of the right to open discussion in a way that would be at odds with the kind of free culture of discussion protected by Article 10. The applicant company's media operations had earned an excellent reputation for offering critical and reflective media coverage.",
+    "category" : "content_and_form",
+    "strength" : 0.38,
+    "baseScore" : 0.38,
+    "finalStrength" : 0.38,
+    "edges" : [ {
+      "from" : "A4",
+      "to" : "G8",
+      "relation" : "attack"
+    }, {
+      "from" : "A4",
+      "to" : "G9",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Chilling-effect counter-argument is relevant but somewhat speculative; reputation claim is unsupported by evidence.",
+    "factor" : "reach_and_impact",
+    "secondFactor" : "public_interest",
+    "concession" : false
+  }, {
+    "id" : "G9",
+    "side" : "government",
+    "text" : "It had to be ensured that the legitimate interest in anonymity did not eventually reduce the pluralism of opinions and thus restrict freedom of expression.",
+    "category" : "other",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.248,
+    "edges" : [ {
+      "from" : "G9",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Paradoxical argument that anonymity can reduce pluralism; logically possible but somewhat counter-intuitive and general.",
+    "factor" : "competing_interest",
+    "secondFactor" : "public_interest",
+    "concession" : false
+  } ],
+  "pruned" : [ {
+    "id" : "A7",
+    "side" : "applicant",
+    "text" : "The domestic courts had forced the applicant company into the “corset” of a host with regard to user comments, without taking into consideration its obligation as a media company to exercise due diligence when disclosing sensitive data.",
+    "duplicateOf" : "A1"
+  }, {
+    "id" : "A8",
+    "side" : "applicant",
+    "text" : "The Supreme Court's view notwithstanding, the forum operated by the applicant company had been developed through significant investment and deployment of personnel, and had to be considered as one where some kind of action or review would be undertaken by specially trained employees, and where the right to editorial confidentiality was therefore legitimate.",
+    "duplicateOf" : "A1"
+  }, {
+    "id" : "A5",
+    "side" : "applicant",
+    "text" : "That reputation would without a doubt be negatively affected by an absence of statements on its platform caused by a “chilling effect”.",
+    "duplicateOf" : "A4"
+  } ]
+}

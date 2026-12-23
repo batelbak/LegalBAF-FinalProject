@@ -1,0 +1,368 @@
+{
+  "caseId" : "001-194205",
+  "title" : "Novaya Gazeta and Milashina v. Russia",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.9987526
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.9917347133896192
+  } ],
+  "actualOutcome" : "violation",
+  "predictedOutcome" : "violation",
+  "violationStrength" : 0.9987526,
+  "noViolationStrength" : 0.9917347133896192,
+  "arguments" : [ {
+    "id" : "A1",
+    "side" : "applicant",
+    "text" : "The applicants maintained their complaint. They emphasised that the interference had concerned both of them and agreed with the Government's assessment that it had been lawful and had pursued a legitimate aim of protecting the reputation of others. However, they strongly disagreed with the Government's position that there had been a “pressing social need” for the interference in the interests of State security in the field of information.",
+    "category" : "other",
+    "strength" : 0.25,
+    "baseScore" : 0.25,
+    "finalStrength" : 0.25,
+    "edges" : [ {
+      "from" : "A1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Concedes lawfulness and legitimate aim; only contests pressing social need for State-security aim, which is secondary here.",
+    "factor" : "necessity_overall",
+    "secondFactor" : "public_interest",
+    "concession" : true
+  }, {
+    "id" : "G1",
+    "side" : "government",
+    "text" : "The Government accepted that there had been an interference with the applicants' right to freedom of expression. However, they insisted that the interference in question had been lawful, necessary in a democratic society and proportionate to the legitimate aim of protecting V.K.'s reputation.",
+    "category" : "other",
+    "strength" : 0.2,
+    "baseScore" : 0.2,
+    "finalStrength" : 0.2,
+    "edges" : [ {
+      "from" : "G1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "General proportionality claim without specific supporting facts; merely asserts necessity in a democratic society.",
+    "factor" : "necessity_overall",
+    "secondFactor" : null,
+    "concession" : true
+  }, {
+    "id" : "A2",
+    "side" : "applicant",
+    "text" : "The second applicant's statements regarding V.K. “distorting the facts” and pursuing “the aim of helping the naval officers in charge of the rescue operation avoid criminal responsibility” had had a sufficient factual basis.",
+    "category" : "truth_and_verification",
+    "strength" : 0.72,
+    "baseScore" : 0.72,
+    "finalStrength" : 0.72,
+    "edges" : [ {
+      "from" : "A2",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Central factual-basis argument: identifies specific statements and asserts they rested on sufficient factual basis.",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G2",
+    "side" : "government",
+    "text" : "The impugned statements had suggested that V.K. had been biased and had sought to obtain a specific result when performing the expert examination, and that he had failed to withdraw from the Kursk investigation, in breach of the Criminal Procedure Code. Accordingly, they had tarnished V.K.'s reputation and, consequently, the good name of the whole command of the Russian Navy.",
+    "category" : "status_of_person",
+    "strength" : 0.45,
+    "baseScore" : 0.45,
+    "finalStrength" : 0.45,
+    "edges" : [ {
+      "from" : "G2",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Frames statements as factual accusations of legal breach tarnishing reputation; extends harm to Navy command.",
+    "factor" : "target_status",
+    "secondFactor" : "competing_interest",
+    "concession" : false
+  }, {
+    "id" : "A3",
+    "side" : "applicant",
+    "text" : "The material supporting the statements had included, in particular: the decision of the Chief Military Prosecutor's Office of 22 July 2002, contradictory forensic expert examination reports (older reports stating that it was impossible to establish the crew members' time of death, and one report signed by a group of experts, including V.K., stating that the crew members had “died no later than four and a half to eight hours after the second seismic event”), and reports by third party experts stating that it was impossible to establish the crew members' exact time of death.",
+    "category" : "truth_and_verification",
+    "strength" : 0.78,
+    "baseScore" : 0.78,
+    "finalStrength" : 0.78,
+    "edges" : [ {
+      "from" : "A3",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Enumerates specific documentary sources (prosecutor decision, contradictory expert reports) supporting the statements.",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : "good_faith",
+    "concession" : false
+  }, {
+    "id" : "G3",
+    "side" : "government",
+    "text" : "The domestic courts had meticulously analysed all the evidence in the case file. The allegations regarding numerous breaches of law in the course of the expert examination performed by V.K. had been unfounded. The material from the Kursk investigation presented by the applicants had not directly pointed at the unlawfulness of V.K.'s actions in the course of the expert examination.",
+    "category" : "other",
+    "strength" : 0.35,
+    "baseScore" : 0.35,
+    "finalStrength" : 0.35,
+    "edges" : [ {
+      "from" : "G3",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Defers to domestic courts' factual assessment; asserts material did not prove V.K.'s unlawfulness.",
+    "factor" : "domestic_reasoning",
+    "secondFactor" : "procedural_fairness",
+    "concession" : false
+  }, {
+    "id" : "A4",
+    "side" : "applicant",
+    "text" : "The standard of proof to be observed by the second applicant, as a journalist, had been much lower than that used in a criminal court. She had expressed her views in an inoffensive manner, with a view to promoting the ongoing debate regarding the Kursk catastrophe.",
+    "category" : "other",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.7,
+    "edges" : [ {
+      "from" : "A4",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Key point: journalists need not meet criminal standard of proof; inoffensive tone; promotes public-interest debate.",
+    "factor" : "speaker_role",
+    "secondFactor" : "public_interest",
+    "concession" : false
+  }, {
+    "id" : "G4",
+    "side" : "government",
+    "text" : "The domestic courts had drawn a distinction between statements of fact and value judgments. They had correctly regarded the impugned statements as “a personal opinion of the journalist” that had not been “confirmed by evidence collected in the case” and had thus lacked a sufficient factual basis.",
+    "category" : "truth_and_verification",
+    "strength" : 0.25,
+    "baseScore" : 0.25,
+    "finalStrength" : 0.25,
+    "edges" : [ {
+      "from" : "G4",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Mischaracterises domestic courts' reasoning; courts actually refused to treat statements as opinion, not that opinion lacked basis.",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : "domestic_reasoning",
+    "concession" : false
+  }, {
+    "id" : "A5",
+    "side" : "applicant",
+    "text" : "The domestic courts had failed to distinguish between statements of fact and value judgments, and had expressly stated “[f]reedom of expression may not be invoked as a justification for an attack on the dignity or good name of others”. Also, they had failed to establish convincingly the existence of a “pressing social need” to protect V.K.'s reputation at the cost of restricting the applicants' right to freedom of expression.",
+    "category" : "other",
+    "strength" : 0.82,
+    "baseScore" : 0.82,
+    "finalStrength" : 0.82,
+    "edges" : [ {
+      "from" : "A5",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Identifies critical flaw: domestic courts conflated fact and opinion and applied blanket restriction on freedom of expression.",
+    "factor" : "domestic_reasoning",
+    "secondFactor" : "fact_or_opinion",
+    "concession" : false
+  }, {
+    "id" : "G5",
+    "side" : "government",
+    "text" : "The Government further argued that there had been a “pressing social need” for the interference, as the impugned statements had attracted a great deal of public interest at the time they had been published. Criticism of the investigation into the Kursk catastrophe and suggestions that the State authorities had allegedly attempted to conceal the facts surrounding it had, in the Government's view, engendered distrust in the authorities.",
+    "category" : "other",
+    "strength" : 0.22,
+    "baseScore" : 0.22,
+    "finalStrength" : 0.22,
+    "edges" : [ {
+      "from" : "G5",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Argues public distrust in authorities creates pressing social need; conflates criticism of authorities with need to restrict.",
+    "factor" : "necessity_overall",
+    "secondFactor" : "target_status",
+    "concession" : false
+  }, {
+    "id" : "G6",
+    "side" : "government",
+    "text" : "Therefore, to an extent, the impugned statements had touched upon matters of State security in the field of information.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.12,
+    "baseScore" : 0.12,
+    "finalStrength" : 0.12,
+    "edges" : [ {
+      "from" : "G6",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "State-security aim is inapposite; article concerned public debate on naval disaster, not classified information.",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G7",
+    "side" : "government",
+    "text" : "The second applicant could have expressed her opinion on the matter of public interest without resorting to unfounded accusations against V.K.",
+    "category" : "content_and_form",
+    "strength" : 0.28,
+    "baseScore" : 0.28,
+    "finalStrength" : 0.28,
+    "edges" : [ {
+      "from" : "G7",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Suggests less provocative expression possible; ignores press's broad latitude in matters of public interest.",
+    "factor" : "tone_and_form",
+    "secondFactor" : "alternatives",
+    "concession" : false
+  }, {
+    "id" : "G8",
+    "side" : "government",
+    "text" : "The sanctions imposed by the domestic courts had not been “serious” and had been compatible with the proportionality principle. The retraction order had been necessary to ensure the balance between V.K.'s right to reputation and the applicants' freedom of expression.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "finalStrength" : 0.3,
+    "edges" : [ {
+      "from" : "G8",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Sanctions were modest in amount; retraction order arguably disproportionate as a compelled correction of opinion.",
+    "factor" : "sanction",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G9",
+    "side" : "government",
+    "text" : "The allegations that V.K. had been directly or indirectly biased as an expert, in breach of the impartiality requirement of the Criminal Procedure Code, had been proved unfounded by the domestic courts. There had been no domestic judgment condemning V.K.'s professional activities. Therefore, the second applicant had disseminated untruthful information that had tarnished a civil servant's reputation.",
+    "category" : "other",
+    "strength" : 0.25,
+    "baseScore" : 0.25,
+    "finalStrength" : 0.25,
+    "edges" : [ {
+      "from" : "G9",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Relies on domestic courts' findings of untruthfulness; ECtHR not bound by domestic factual assessments.",
+    "factor" : "procedural_fairness",
+    "secondFactor" : "domestic_reasoning",
+    "concession" : false
+  }, {
+    "id" : "G10",
+    "side" : "government",
+    "text" : "Civil servants deserved protection from offensive, abusive and defamatory statements. An allegation that a civil servant had breached the Criminal Procedure Code should be considered an insult and “excluded from the sphere of protection under Article 10 of the Convention.”",
+    "category" : "status_of_person",
+    "strength" : 0.2,
+    "baseScore" : 0.2,
+    "finalStrength" : 0.2,
+    "edges" : [ {
+      "from" : "G10",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Overstates protection owed to civil servants; ECtHR case-law affords press wide latitude in criticising officials.",
+    "factor" : "target_status",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G11",
+    "side" : "government",
+    "text" : "In their additional observations, the Government submitted that the impugned article had contained statements of fact, as confirmed by the second applicant, who had claimed that she had used material from other expert examinations when writing it.",
+    "category" : "truth_and_verification",
+    "strength" : 0.22,
+    "baseScore" : 0.22,
+    "finalStrength" : 0.22,
+    "edges" : [ {
+      "from" : "G11",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Applicant's own characterisation of statements as fact-based does not determine ECtHR classification under Article 10.",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G12",
+    "side" : "government",
+    "text" : "The second applicant had not shown any restraint when expressing her opinions, as the article had contained insulting remarks regarding the chief forensic expert of the Russian Ministry of Defence.",
+    "category" : "content_and_form",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "finalStrength" : 0.3,
+    "edges" : [ {
+      "from" : "G12",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Article used strong language ('bizarre wording', 'distortion') but within context of heated public-interest debate.",
+    "factor" : "tone_and_form",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G13",
+    "side" : "government",
+    "text" : "The City Court had correctly established that the impugned article had contained statements of fact, not value judgments, and thus it had assessed the impugned statements in compliance with the Court's jurisprudence. Moreover, it was for the national authorities to assess whether there had been a “pressing social need” for an interference.",
+    "category" : "other",
+    "strength" : 0.2,
+    "baseScore" : 0.2,
+    "finalStrength" : 0.2,
+    "edges" : [ {
+      "from" : "G13",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Defers to domestic courts on fact/opinion classification and margin of appreciation; contradicted by court's reasoning.",
+    "factor" : "domestic_reasoning",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G14",
+    "side" : "government",
+    "text" : "Lastly, the Government emphasised that the applicants had failed to prove the truthfulness of the impugned statements before the domestic courts. The findings in V.K.'s expert report had been confirmed by the judgments of the District Court of 6 December 2004 and the City Court of 19 July 2005. Accordingly, in the Government's view, the Court could not act as a “fourth-instance tribunal” and reassess the domestic courts' findings.",
+    "category" : "other",
+    "strength" : 0.15,
+    "baseScore" : 0.15,
+    "finalStrength" : 0.15,
+    "edges" : [ {
+      "from" : "G14",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Fourth-instance argument carries little weight; ECtHR reviews Convention compliance, not domestic factual findings.",
+    "factor" : "domestic_reasoning",
+    "secondFactor" : null,
+    "concession" : false
+  } ],
+  "pruned" : [ {
+    "id" : "A6",
+    "side" : "applicant",
+    "text" : "The applicants concluded by stating that the impugned article had represented fair comment on a matter of public interest, and had not amounted to a gratuitous attack on V.K.'s reputation.",
+    "duplicateOf" : "A2"
+  } ]
+}

@@ -1,0 +1,255 @@
+{
+  "caseId" : "001-203178",
+  "title" : "OOO Flavus and Others v. Russia",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.9999999056965599
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.8748750000000001
+  } ],
+  "actualOutcome" : "violation",
+  "predictedOutcome" : "violation",
+  "violationStrength" : 0.9999999056965599,
+  "noViolationStrength" : 0.8748750000000001,
+  "arguments" : [ {
+    "id" : "A1",
+    "side" : "applicant",
+    "text" : "The applicants submitted that their online media targeted primarily a Russian audience. The measures preventing users in Russia from accessing their websites had amounted to a de facto ban on media activity, even though the media registration certificate issued to grani.ru had not been formally revoked. The Russian authorities' demands on the applicants had been unforeseeable and inconsistent.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.72,
+    "baseScore" : 0.72,
+    "finalStrength" : 0.72,
+    "edges" : [ {
+      "from" : "A1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "De facto ban on media activity and unforeseeable demands go to interference and foreseeability of the restriction.",
+    "factor" : "interference",
+    "secondFactor" : "legal_basis",
+    "concession" : false
+  }, {
+    "id" : "G1",
+    "side" : "government",
+    "text" : "The Government submitted that calls for mass disorder, extremist activities or unauthorised mass gatherings constituted illegal content which should be prohibited from dissemination on the Internet. The Russian courts had established that the applicants' websites had contained such calls and upheld the Prosecutor General's decision to restrict access to the illegal content.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.45,
+    "baseScore" : 0.45,
+    "finalStrength" : 0.45,
+    "edges" : [ {
+      "from" : "G1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Asserts legitimate aim of preventing illegal content; relies on domestic courts but does not address proportionality of blanket blocking.",
+    "factor" : "legitimate_aim",
+    "secondFactor" : "incitement",
+    "concession" : false
+  }, {
+    "id" : "A2",
+    "side" : "applicant",
+    "text" : "The Prosecutor General had requested the blocking of entire websites on account of calls for participation in unauthorised mass gatherings. A copy of the Prosecutor General's request had not been communicated to the applicants. Roskomnadzor's initial notifications had not specified which content had been deemed problematic.",
+    "category" : "other",
+    "strength" : 0.82,
+    "baseScore" : 0.82,
+    "finalStrength" : 0.82,
+    "edges" : [ {
+      "from" : "A2",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Entire websites blocked without specifying offending content; no copy of request provided—core procedural fairness failure.",
+    "factor" : "procedural_fairness",
+    "secondFactor" : "legal_basis",
+    "concession" : false
+  }, {
+    "id" : "G2",
+    "side" : "government",
+    "text" : "The applicants, in the capacity of website owners, had been legally required to take down the illegal content upon receiving notification from the Russian telecoms regulator, Roskomnadzor, but they had failed to act upon it. The second applicant, who owned www.kasparov.ru, had informed Roskomnadzor that the offending content had been removed.",
+    "category" : "other",
+    "strength" : 0.35,
+    "baseScore" : 0.35,
+    "finalStrength" : 0.35,
+    "edges" : [ {
+      "from" : "G2",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Applicants failed to act on notification; Kasparov removed content but access not restored—partially concedes obligation existed.",
+    "factor" : "procedural_fairness",
+    "secondFactor" : "necessity_overall",
+    "concession" : true
+  }, {
+    "id" : "A3",
+    "side" : "applicant",
+    "text" : "In subsequent proceedings, Roskomnadzor had advanced the argument that the websites featured calls for engaging in extremist activities. Since the applicants had not been notified about specific material that contained prohibited information, they had not been able to remove such content and avoid the blocking measure.",
+    "category" : "other",
+    "strength" : 0.78,
+    "baseScore" : 0.78,
+    "finalStrength" : 0.78,
+    "edges" : [ {
+      "from" : "A3",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Shifting grounds (mass disorder vs extremism) and lack of specific notification prevented applicants from self-correcting.",
+    "factor" : "procedural_fairness",
+    "secondFactor" : "legal_basis",
+    "concession" : false
+  }, {
+    "id" : "G3",
+    "side" : "government",
+    "text" : "However, upon verification, it had been established that the website had still contained information which had called for blocking access to that site. The Government concluded that the measures which had prevented users from accessing the applicants' websites had been necessary and proportionate.",
+    "category" : "other",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "finalStrength" : 0.3,
+    "edges" : [ {
+      "from" : "G3",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Content remained after verification; general necessity claim without addressing proportionality of blanket blocking.",
+    "factor" : "necessity_overall",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A4",
+    "side" : "applicant",
+    "text" : "Contradictory and ever-changing demands by the authorities had not allowed website owners to foresee whether the publication of a particular article would lead to a blocking measure and whether the authorities would block only that article or the entire website.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "finalStrength" : 0.75,
+    "edges" : [ {
+      "from" : "A4",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Contradictory demands undermine foreseeability of the law; website owners cannot predict scope of blocking measure.",
+    "factor" : "legal_basis",
+    "secondFactor" : "procedural_fairness",
+    "concession" : false
+  }, {
+    "id" : "A5",
+    "side" : "applicant",
+    "text" : "The Russian law did not provide owners of online media with any procedural safeguards capable of protecting them against arbitrary interference. There was no prior review of the blocking measure by a judge or other independent decision-making body. The decision was made by officers of the Prosecutor General's office without any input from media experts.",
+    "category" : "other",
+    "strength" : 0.88,
+    "baseScore" : 0.88,
+    "finalStrength" : 0.88,
+    "edges" : [ {
+      "from" : "A5",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "No prior judicial review, no independent body, no media expertise—structural procedural deficiency in the blocking mechanism.",
+    "factor" : "procedural_fairness",
+    "secondFactor" : "legal_basis",
+    "concession" : false
+  }, {
+    "id" : "A6",
+    "side" : "applicant",
+    "text" : "The law did not provide for a judicial review of that decision prior to its implementation, or an assessment of its necessity and proportionality. In practice, it afforded unrestricted discretion to the Prosecutor General in blocking matters, which was contrary to the rule of law in a democratic society.",
+    "category" : "other",
+    "strength" : 0.9,
+    "baseScore" : 0.9,
+    "finalStrength" : 0.9,
+    "edges" : [ {
+      "from" : "A6",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Unrestricted prosecutorial discretion without judicial review or proportionality assessment—key rule-of-law deficiency.",
+    "factor" : "procedural_fairness",
+    "secondFactor" : "legal_basis",
+    "concession" : false
+  }, {
+    "id" : "A7",
+    "side" : "applicant",
+    "text" : "The applicants claimed that the true objective which the Russian authorities had pursued by blocking access to their websites had been to prevent dissemination of independent viewpoints on important social and political events, and actions by the opposition and civic movement.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "finalStrength" : 0.55,
+    "edges" : [ {
+      "from" : "A7",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Alleges hidden aim of suppressing opposition; relevant to legitimate aim but unsupported by documentary evidence.",
+    "factor" : "legitimate_aim",
+    "secondFactor" : "public_interest",
+    "concession" : false
+  }, {
+    "id" : "A8",
+    "side" : "applicant",
+    "text" : "Even assuming that the authorities had genuinely pursued a legitimate aim of safeguarding public order and the websites had contained illegal content, no attempts had been made to achieve a balance between the applicants' right to impart information and the need to maintain public order.",
+    "category" : "other",
+    "strength" : 0.72,
+    "baseScore" : 0.72,
+    "finalStrength" : 0.72,
+    "edges" : [ {
+      "from" : "A8",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "No balancing exercise conducted even if aim legitimate; goes to core proportionality analysis under Article 10 § 2.",
+    "factor" : "necessity_overall",
+    "secondFactor" : "domestic_reasoning",
+    "concession" : false
+  }, {
+    "id" : "A9",
+    "side" : "applicant",
+    "text" : "Throughout the many years of their existence, the applicants' websites had published tens of thousands of articles on social and political issues, and those archives had become inaccessible overnight to users in Russia (the applicants referred to the Court's position on the importance of Internet archives in Times Newspapers Ltd v. the United Kingdom (nos. 1 and 2), nos. 3002/03 and 23676/03, § 45, ECHR 2009).",
+    "category" : "severity_of_sanction",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.7,
+    "edges" : [ {
+      "from" : "A9",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Loss of vast archives overnight illustrates disproportionate impact; cites Court precedent on Internet archives.",
+    "factor" : "sanction",
+    "secondFactor" : "reach_and_impact",
+    "concession" : false
+  }, {
+    "id" : "A10",
+    "side" : "applicant",
+    "text" : "Blocking access to websites of popular online media, including their vast archives, in order to ban a few articles – or one image in the case of www.kasparov.ru – was clearly disproportionate. It had a considerable chilling effect on journalists and civil activists who used online media to voice critical opinions in a public discussion about the state of affairs in Russia.",
+    "category" : "other",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "finalStrength" : 0.85,
+    "edges" : [ {
+      "from" : "A10",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Disproportionate blanket blocking of entire sites for few articles; chilling effect on press freedom—central proportionality point.",
+    "factor" : "necessity_overall",
+    "secondFactor" : "sanction",
+    "concession" : false
+  } ],
+  "pruned" : [ ]
+}

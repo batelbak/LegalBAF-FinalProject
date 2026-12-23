@@ -1,0 +1,183 @@
+{
+  "caseId" : "001-96179",
+  "title" : "Gavrilovici v. Moldova",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.9997795
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.8200000000000001
+  } ],
+  "actualOutcome" : "violation",
+  "predictedOutcome" : "violation",
+  "violationStrength" : 0.9997795,
+  "noViolationStrength" : 0.8200000000000001,
+  "arguments" : [ {
+    "id" : "A1",
+    "side" : "applicant",
+    "text" : "The applicant alleged that his right to freedom of expression had been breached as a result of the administrative sanction applied to him. He contended that there had been an interference with his rights guaranteed under Article 10 of the Convention, but conceded that it had been “prescribed by law”.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "finalStrength" : 0.5,
+    "edges" : [ {
+      "from" : "A1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Establishes interference threshold; concession on legal basis is minor given obvious domestic-law basis.",
+    "factor" : "interference",
+    "secondFactor" : "legal_basis",
+    "concession" : true
+  }, {
+    "id" : "G1",
+    "side" : "government",
+    "text" : "The Government submitted that the applicant had used his freedom of expression “irresponsibly” by insulting I.M. Calling someone a “fascist” and attacking someone's honour and reputation by means of groundless insults had no place in a democratic society.",
+    "category" : "content_and_form",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "finalStrength" : 0.55,
+    "edges" : [ {
+      "from" : "G1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Insults without factual basis receive less protection; calling someone 'fascist' gratuitously weakens applicant's position.",
+    "factor" : "tone_and_form",
+    "secondFactor" : "fact_or_opinion",
+    "concession" : false
+  }, {
+    "id" : "A2",
+    "side" : "applicant",
+    "text" : "He doubted that the real aim of the sanction had been to protect the reputation of I.M. rather than to punish him for making many complaints against the region's leadership.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "A2",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "37 complaints against I.M. and prior prosecution suggest retaliatory motive, undermining legitimate-aim claim.",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G2",
+    "side" : "government",
+    "text" : "Moreover, the sanction applied to the applicant was not the most serious measure, since the law allowed for up to fifteen days' imprisonment. Imprisonment itself was not incompatible with observance of Article 10 and the applicant's expressions had certainly been serious enough to warrant a serious response.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.2,
+    "baseScore" : 0.2,
+    "finalStrength" : 0.2,
+    "edges" : [ {
+      "from" : "G2",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Relativistic comparison to maximum penalty is weak; five days' detention for words is severe regardless.",
+    "factor" : "sanction",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A3",
+    "side" : "applicant",
+    "text" : "The interference was not “necessary in a democratic society”, since it was a form of revenge by I.M., who had previously prosecuted the applicant, for the latter's criticism of him. The applicant attempted to prove that he had not insulted I.M. by asking for witnesses to be heard and for the audio record of the hearing to be examined, but to no avail.",
+    "category" : "other",
+    "strength" : 0.65,
+    "baseScore" : 0.65,
+    "finalStrength" : 0.65,
+    "edges" : [ {
+      "from" : "A3",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Combines revenge motive with denial of procedural safeguards; both relevant to necessity assessment.",
+    "factor" : "procedural_fairness",
+    "secondFactor" : "legitimate_aim",
+    "concession" : false
+  }, {
+    "id" : "A4",
+    "side" : "applicant",
+    "text" : "One of the three witnesses relied on by the police in fact denied that the applicant had insulted I.M. Moreover, the applicant was sanctioned for calling I.M. a “fascist” and for using “other insulting words”. During the hearing, which lasted some five minutes, neither of the two courts which examined his case even tried to verify his version of the events, or at least to establish exactly which “other insulting words” he had used.",
+    "category" : "other",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.8,
+    "edges" : [ {
+      "from" : "A4",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Contradictory witness evidence and five-minute hearing show courts failed to verify facts or balance interests.",
+    "factor" : "procedural_fairness",
+    "secondFactor" : "domestic_reasoning",
+    "concession" : false
+  }, {
+    "id" : "A5",
+    "side" : "applicant",
+    "text" : "Moreover, it was unclear why the three witnesses had given written explanations to the police concerning the incident on 10 and 22 December 2004, given that a complaint was not lodged with the police by I.M. until 28 December 2004.",
+    "category" : "other",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.4,
+    "edges" : [ {
+      "from" : "A5",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Pre-complaint witness statements suggest manufactured evidence; supports procedural unfairness but is circumstantial.",
+    "factor" : "procedural_fairness",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A6",
+    "side" : "applicant",
+    "text" : "At the hearing of 4 November 2004 a heated exchange took place and the applicant's reaction was in response to I.M.'s provocative words. While for ten months his wife and son had not received much needed help, they were again accused of abuse during the meeting. Hence, even if the applicant had overreacted this was natural in the light of the context in which he had spoken.",
+    "category" : "prior_conduct",
+    "strength" : 0.65,
+    "baseScore" : 0.65,
+    "finalStrength" : 0.65,
+    "edges" : [ {
+      "from" : "A6",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Provocation context is recognised mitigating factor under Article 10 case-law; factual support is strong.",
+    "factor" : "prior_conduct",
+    "secondFactor" : "tone_and_form",
+    "concession" : false
+  }, {
+    "id" : "A7",
+    "side" : "applicant",
+    "text" : "Finally, the five days' detention applied by the court constituted a clearly disproportionate sanction, given that the law also provided for a fine as an alternative. The domestic courts never attempted to apply Article 10 principles and were not concerned with issues such as proportionality.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "finalStrength" : 0.85,
+    "edges" : [ {
+      "from" : "A7",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Five days' detention for words with fine available is disproportionate; courts ignored Article 10 proportionality.",
+    "factor" : "sanction",
+    "secondFactor" : "domestic_reasoning",
+    "concession" : false
+  } ],
+  "pruned" : [ ]
+}

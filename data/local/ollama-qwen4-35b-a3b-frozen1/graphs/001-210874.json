@@ -1,0 +1,170 @@
+{
+  "caseId" : "001-210874",
+  "title" : "Norman v. the United Kingdom",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.815725
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.99307
+  } ],
+  "actualOutcome" : "no_violation",
+  "predictedOutcome" : "no_violation",
+  "violationStrength" : 0.815725,
+  "noViolationStrength" : 0.99307,
+  "arguments" : [ {
+    "id" : "A1",
+    "side" : "applicant",
+    "text" : "The applicant argued that the decisions to prosecute him and to refuse his applications for abuse of process and no case to answer violated his Article 10 rights, given the circumstances of the disclosure of his name to the police. He contended that the offence was vague and his prosecution on the basis of his actions had not been foreseeable at the time he carried them out.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "finalStrength" : 0.3,
+    "edges" : [ {
+      "from" : "A1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Vagueness claim contradicted by Court of Appeal's detailed analysis of offence elements; procedural complaints weak.",
+    "factor" : "legal_basis",
+    "secondFactor" : "procedural_fairness",
+    "concession" : false
+  }, {
+    "id" : "G1",
+    "side" : "government",
+    "text" : "The Government submitted that any interference because of the applicant's prosecution or his conviction had been justified under Article 10 § 2. The criminal offence of misconduct in public office was accessible and foreseeable, and thus “prescribed by law” for the reasons advanced in respect of the Article 7 complaint.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.72,
+    "baseScore" : 0.72,
+    "finalStrength" : 0.72,
+    "edges" : [ {
+      "from" : "G1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Offence elements clearly defined in R v Chapman; Court of Appeal confirmed foreseeability.",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : true
+  }, {
+    "id" : "A2",
+    "side" : "applicant",
+    "text" : "He also argued that there had been a clear public interest in the information he had provided, and that disclosure of the information had not been harmful. He claimed that he had taken steps to raise his public interest concerns at the prison on numerous occasions, but that no action had been taken, causing him to finally resort to providing information to a journalist to highlight these important issues.",
+    "category" : "public_interest",
+    "strength" : 0.35,
+    "baseScore" : 0.35,
+    "finalStrength" : 0.1225,
+    "edges" : [ {
+      "from" : "A2",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Judge found public interest was not sole motive; applicant had official channels available.",
+    "factor" : "public_interest",
+    "secondFactor" : "alternatives",
+    "concession" : false
+  }, {
+    "id" : "G2",
+    "side" : "government",
+    "text" : "Any interference was also necessary in a democratic society in the interests of public safety, for the prevention of disorder or crime, for the protection of health or morals, for the protection of the reputation or rights of others and for preventing the disclosure of information received in confidence.",
+    "category" : "other",
+    "strength" : 0.25,
+    "baseScore" : 0.25,
+    "finalStrength" : 0.25,
+    "edges" : [ {
+      "from" : "G2",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Boilerplate recitation of Article 10 § 2 aims without specific factual application.",
+    "factor" : "necessity_overall",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A3",
+    "side" : "applicant",
+    "text" : "He disputed that the information had been received by him in confidence or that its disclosure had been harmful. He underlined the “chilling effect” that the prosecution and conviction had had on freedom of expression. His treatment would leave sources concerned that, without more, their identities could be disclosed to the police by journalists and discourage them from contacting the media.",
+    "category" : "content_and_form",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.4,
+    "edges" : [ {
+      "from" : "A3",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Chilling effect on journalistic sources is a recognized concern but speculative here.",
+    "factor" : "reach_and_impact",
+    "secondFactor" : "competing_interest",
+    "concession" : false
+  }, {
+    "id" : "G3",
+    "side" : "government",
+    "text" : "The Government pointed out that the applicant had committed a serious offence and that the information he had provided had been principally received in confidence, consisting to a large extent of private information about prisoners and staff obtained in the course of his duties. Its disclosure had had a harmful impact on staff and prisoners and a negative effect on safety, security and order within the prison.",
+    "category" : "other",
+    "strength" : 0.78,
+    "baseScore" : 0.78,
+    "finalStrength" : 0.78,
+    "edges" : [ {
+      "from" : "G3",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Concrete evidence of harm to staff, prisoners, security; information was confidential.",
+    "factor" : "competing_interest",
+    "secondFactor" : "reach_and_impact",
+    "concession" : false
+  }, {
+    "id" : "G5",
+    "side" : "government",
+    "text" : "The public interest in free speech had been carefully considered at each stage of the process: the MoU had allowed MGN to withhold the information on public interests grounds, the decision to prosecute had been reviewed by the CPS in the light of emerging clarifications from the Court of Appeal as to the public interest defence available, and public interest was a defence to the charge itself which would have resulted in the applicant's acquittal had it been made out.",
+    "category" : "other",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.7,
+    "edges" : [ {
+      "from" : "G5",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Demonstrates multi-stage proportionality review; public interest defence was available and tested.",
+    "factor" : "domestic_reasoning",
+    "secondFactor" : "procedural_fairness",
+    "concession" : false
+  }, {
+    "id" : "G6",
+    "side" : "government",
+    "text" : "The applicant had been prosecuted and convicted precisely because his conduct did not fall within this defence: the jury's verdict represented a finding of fact that the applicant's conduct had not been in the public interest.",
+    "category" : "other",
+    "strength" : 0.65,
+    "baseScore" : 0.65,
+    "finalStrength" : 0.65,
+    "edges" : [ {
+      "from" : "G6",
+      "to" : "A2",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Jury verdict conclusively establishes lack of public interest; directly rebuts A2.",
+    "factor" : "domestic_reasoning",
+    "secondFactor" : null,
+    "concession" : false
+  } ],
+  "pruned" : [ {
+    "id" : "G4",
+    "side" : "government",
+    "text" : "It had also been in flagrant breach of duty.",
+    "duplicateOf" : "G3"
+  } ]
+}
