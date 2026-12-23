@@ -1,0 +1,200 @@
+{
+  "caseId" : "001-163822",
+  "title" : "Soares v. Portugal",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.8655202
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.98609908874192
+  } ],
+  "actualOutcome" : null,
+  "predictedOutcome" : "no_violation",
+  "violationStrength" : 0.8655202,
+  "noViolationStrength" : 0.98609908874192,
+  "arguments" : [ {
+    "id" : "A1",
+    "side" : "applicant",
+    "text" : "The applicant submitted that his right to freedom of expression had been breached in that he had been convicted for denouncing an alleged misuse of public money within the National Republican Guard.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "finalStrength" : 0.3,
+    "edges" : [ {
+      "from" : "A1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "General framing of the complaint; no specific legal factor developed beyond restating the grievance.",
+    "factor" : "interference",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G2",
+    "side" : "government",
+    "text" : "They considered that the allegations reported by the applicant could have been an issue of public interest given that the alleged misuse of public money was at stake.",
+    "category" : "public_interest",
+    "strength" : 0.55,
+    "baseScore" : 0.0,
+    "finalStrength" : 0.0,
+    "edges" : [ {
+      "from" : "G2",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Government concedes public-interest character of the disclosure, which ultimately supports the applicant's position.",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : true
+  }, {
+    "id" : "G3",
+    "side" : "government",
+    "text" : "However, the applicant's allegations were based on a rumour which was none the less investigated by three different entities and not proved.",
+    "category" : "truth_and_verification",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.512304,
+    "edges" : [ {
+      "from" : "G3",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Allegations were unproven rumours; lack of sufficient factual basis undermines the applicant's defence.",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : "good_faith",
+    "concession" : false
+  }, {
+    "id" : "A2",
+    "side" : "applicant",
+    "text" : "He maintained that he had acted in good faith in disclosing the suspicion of alleged misuse of money, as the veracity of the rumour could only be proved by means of an investigation. The only reason for his disclosure was to have the alleged facts investigated.",
+    "category" : "truth_and_verification",
+    "strength" : 0.72,
+    "baseScore" : 0.72,
+    "finalStrength" : 0.14615999999999996,
+    "edges" : [ {
+      "from" : "A2",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "A2",
+      "to" : "G3",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Whistle-blower acted in good faith by seeking investigation; verifiability of claims is inherent in the disclosure.",
+    "factor" : "good_faith",
+    "secondFactor" : "public_interest",
+    "concession" : false
+  }, {
+    "id" : "G1",
+    "side" : "government",
+    "text" : "Referring to the case of Heinisch v. Germany (no. 28274/08, ECHR 2011), the Government contended that the protection of the workplace afforded by Article 10 of the Convention could be guaranteed only when a disclosure of information was made in good faith and favoured the internal channels of disclosure.",
+    "category" : "truth_and_verification",
+    "strength" : 0.65,
+    "baseScore" : 0.65,
+    "finalStrength" : 0.65,
+    "edges" : [ {
+      "from" : "G1",
+      "to" : "NV",
+      "relation" : "support"
+    }, {
+      "from" : "G1",
+      "to" : "A2",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Heinisch criteria: good faith and internal channels are conditions for protection; directly challenges A2.",
+    "factor" : "good_faith",
+    "secondFactor" : "speaker_role",
+    "concession" : false
+  }, {
+    "id" : "G4",
+    "side" : "government",
+    "text" : "The Government submitted that the duty of loyalty was particularly binding on servicemen in the National Republican Guard, who were subject to special duties arising from the disciplinary regulations to which they were bound.",
+    "category" : "other",
+    "strength" : 0.62,
+    "baseScore" : 0.62,
+    "finalStrength" : 0.62,
+    "edges" : [ {
+      "from" : "G4",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Military personnel owe special duties of loyalty and discipline, narrowing their Article 10 protection.",
+    "factor" : "speaker_role",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G5",
+    "side" : "government",
+    "text" : "The applicant was subject to a chain of command and should have disclosed the allegations to his hierarchical superiors – namely, the commander of his territorial post or the commander of the territorial unit; there were internal channels of disclosure which, where used, had been proven effective.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.58,
+    "baseScore" : 0.58,
+    "finalStrength" : 0.26099999999999995,
+    "edges" : [ {
+      "from" : "G5",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Applicant bypassed chain of command; failure to use available internal channels weakens his position.",
+    "factor" : "alternatives",
+    "secondFactor" : "speaker_role",
+    "concession" : false
+  }, {
+    "id" : "A3",
+    "side" : "applicant",
+    "text" : "The applicant acknowledged that he could have used the existing channels within the internal hierarchy [of the National Republican Guard] to make the disclosure. However, he contended that the disclosure was made by email to an authority which had competence within the Ministry of Home Affairs to investigate the alleged facts. As such, he had complied with the chain of command. He concluded that demanding that the disclosure of information be made only within the hierarchy of the General Republican Guard would limit freedom of expression.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "finalStrength" : 0.55,
+    "edges" : [ {
+      "from" : "A3",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "A3",
+      "to" : "G5",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Applicant did contact a competent supervisory authority; requiring only internal hierarchy channels would unduly restrict expression.",
+    "factor" : "alternatives",
+    "secondFactor" : "public_interest",
+    "concession" : false
+  }, {
+    "id" : "G6",
+    "side" : "government",
+    "text" : "Lastly, the Government submitted that past events – the fact that the applicant had allegedly been fined by Commander M.C. and that there was a poor relationship between Commander M.C. and the servicemen working at the Arganil territorial post – could lead to suspicion that the applicant may have felt some animosity towards Commander M.C.",
+    "category" : "prior_conduct",
+    "strength" : 0.42,
+    "baseScore" : 0.42,
+    "finalStrength" : 0.42,
+    "edges" : [ {
+      "from" : "G6",
+      "to" : "NV",
+      "relation" : "support"
+    }, {
+      "from" : "G6",
+      "to" : "A2",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Prior friction and a fine imposed by the same commander suggest possible animosity, undermining good faith.",
+    "factor" : "prior_conduct",
+    "secondFactor" : "good_faith",
+    "concession" : false
+  } ],
+  "pruned" : [ ],
+  "closeCall" : false
+}

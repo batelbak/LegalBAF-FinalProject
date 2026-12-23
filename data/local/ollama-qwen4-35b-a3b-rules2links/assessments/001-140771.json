@@ -1,0 +1,144 @@
+[ {
+  "argument" : {
+    "id" : "A1",
+    "side" : "applicant",
+    "text" : "The applicant reaffirmed her complaint."
+  },
+  "category" : "OTHER",
+  "strength" : 0.05,
+  "rationale" : "Mere reaffirmation without substantive legal content; adds nothing beyond restating the complaint.",
+  "duplicateOf" : null,
+  "factor" : "necessity_overall",
+  "secondFactor" : null,
+  "concession" : false
+}, {
+  "argument" : {
+    "id" : "G1",
+    "side" : "government",
+    "text" : "The Government admitted that the applicant's freedom of expression had been restricted."
+  },
+  "category" : "LAWFULNESS_AND_AIM",
+  "strength" : 0.1,
+  "rationale" : "Concedes interference occurred; does not support NV but narrows the dispute to proportionality.",
+  "duplicateOf" : null,
+  "factor" : "interference",
+  "secondFactor" : null,
+  "concession" : true
+}, {
+  "argument" : {
+    "id" : "G2",
+    "side" : "government",
+    "text" : "This restriction, however, had been in accordance with the applicable domestic law and had pursued the legitimate aim of protecting the reputation of others."
+  },
+  "category" : "LAWFULNESS_AND_AIM",
+  "strength" : 0.5,
+  "rationale" : "Establishes legal basis and legitimate aim under Art.10§2, but these are necessary, not sufficient, conditions.",
+  "duplicateOf" : null,
+  "factor" : "legitimate_aim",
+  "secondFactor" : "legal_basis",
+  "concession" : false
+}, {
+  "argument" : {
+    "id" : "G3",
+    "side" : "government",
+    "text" : "The competent civil courts had also properly assessed the facts and adequately applied the relevant domestic legislation."
+  },
+  "category" : "OTHER",
+  "strength" : 0.3,
+  "rationale" : "Generic assertion of proper domestic assessment; no specific reasoning offered to support it.",
+  "duplicateOf" : null,
+  "factor" : "domestic_reasoning",
+  "secondFactor" : null,
+  "concession" : false
+}, {
+  "argument" : {
+    "id" : "G4",
+    "side" : "government",
+    "text" : "The applicant's allegation to the effect that her lawyer, Mr NB, had deliberately failed to represent her properly in a pending civil case, had been a statement of fact in support of which no credible evidence had ever been offered."
+  },
+  "category" : "TRUTH_AND_VERIFICATION",
+  "strength" : 0.72,
+  "rationale" : "Central point: statement was a factual allegation with no sufficient factual basis, weakening Art.10 protection.",
+  "duplicateOf" : null,
+  "factor" : "fact_or_opinion",
+  "secondFactor" : null,
+  "concession" : false
+}, {
+  "argument" : {
+    "id" : "A3",
+    "side" : "applicant",
+    "text" : "In any event, the fact remained that Mr NB had failed to adequately represent the applicant throughout the proceedings in question."
+  },
+  "category" : "TRUTH_AND_VERIFICATION",
+  "strength" : 0.35,
+  "rationale" : "Applicant asserts factual basis existed, but provides no evidence; courts found allegations lacked basis.",
+  "duplicateOf" : null,
+  "factor" : "fact_or_opinion",
+  "secondFactor" : null,
+  "concession" : false
+}, {
+  "argument" : {
+    "id" : "G5",
+    "side" : "government",
+    "text" : "This statement had likewise not been given in any constructive social context, but merely as an expression of the applicant's personal dissatisfaction."
+  },
+  "category" : "PUBLIC_INTEREST",
+  "strength" : 0.55,
+  "rationale" : "Expression was personal grievance, not contributing to public-interest debate; reduces Art.10 protection.",
+  "duplicateOf" : null,
+  "factor" : "public_interest",
+  "secondFactor" : null,
+  "concession" : false
+}, {
+  "argument" : {
+    "id" : "A2",
+    "side" : "applicant",
+    "text" : "She added that the newspaper article was the journalist's responsibility and that she had provided Ms SN with the relevant information but had never seen the piece before its publication."
+  },
+  "category" : "OTHER",
+  "strength" : 0.25,
+  "rationale" : "Shifts responsibility to journalist; does not address whether her own contribution was protected expression.",
+  "duplicateOf" : null,
+  "factor" : "speaker_role",
+  "secondFactor" : "good_faith",
+  "concession" : false
+}, {
+  "argument" : {
+    "id" : "G6",
+    "side" : "government",
+    "text" : "Further, Mr NB, being a practising lawyer, could not have remained passive in the face of such serious allegations undermining his very livelihood."
+  },
+  "category" : "STATUS_OF_PERSON",
+  "strength" : 0.3,
+  "rationale" : "Lawyer's professional reputation is a competing interest, but this is a general observation, not a decisive factor.",
+  "duplicateOf" : null,
+  "factor" : "target_status",
+  "secondFactor" : null,
+  "concession" : false
+}, {
+  "argument" : {
+    "id" : "G7",
+    "side" : "government",
+    "text" : "Finally, the Government argued that neither the sum which had been awarded to Mr NB by the civil courts, consistent with damages awarded in other similar cases, nor the manner of its subsequent enforcement could be deemed disproportionate. While, admittedly, the applicant's pension had been low this could not have absolved her from paying for the profound damage caused to Mr NB. In any event, approximately one third of the total principal sum due to be paid by the applicant consisted of the costs incurred by Mr NB in the course of the civil and enforcement proceedings."
+  },
+  "category" : "SEVERITY_OF_SANCTION",
+  "strength" : 0.4,
+  "rationale" : "Argues sanction proportionate and consistent with comparable cases; partially undermined by pension facts.",
+  "duplicateOf" : null,
+  "factor" : "sanction",
+  "secondFactor" : "necessity_overall",
+  "concession" : false
+}, {
+  "argument" : {
+    "id" : "A4",
+    "side" : "applicant",
+    "text" : "The civil judgments rendered against the applicant amounted therefore to, at best, a disproportionate interference with her freedom of expression, particularly bearing in mind the pension-related deductions imposed in the course of the enforcement proceedings and considering her dire financial and medical situation."
+  },
+  "category" : "SEVERITY_OF_SANCTION",
+  "strength" : 0.78,
+  "rationale" : "Two-thirds pension deduction leaves ~EUR 60/month for a seriously ill person; strong chilling-effect argument.",
+  "duplicateOf" : null,
+  "factor" : "sanction",
+  "secondFactor" : "necessity_overall",
+  "concession" : false
+} ]
