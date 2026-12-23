@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QBAF Graph</title>
+<style>
+  :root {
+    --bg: #f7f7f5; --panel: #ffffff; --text: #1d1d1f; --muted: #6b6b70; --line: #e2e2e0;
+    --violation: #b03a2e; --no-violation: #1f6f8b;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #161618; --panel: #1f1f22; --text: #ececee; --muted: #9a9aa0; --line: #333338;
+            --violation: #e06c5f; --no-violation: #5fb3d1; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Arial, sans-serif; }
+  main { max-width: 1200px; margin: 0 auto; padding: 24px 16px 48px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  .sub { color: var(--muted); margin: 0 0 20px; }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; margin-bottom: 16px; }
+  .verdict { display: flex; flex-wrap: wrap; gap: 24px; align-items: center; }
+  .verdict .item b { display: block; font-size: 13px; color: var(--muted); font-weight: 500; }
+  .verdict .item span { font-size: 18px; font-weight: 600; }
+  .ok { color: #2e8b57; } .bad { color: #c0392b; }
+  .bars { flex: 1 1 320px; }
+  .bar { display: flex; align-items: center; gap: 8px; margin: 4px 0; }
+  .bar .label { width: 120px; font-size: 13px; }
+  .bar .track { flex: 1; height: 14px; background: var(--line); border-radius: 7px; overflow: hidden; }
+  .bar .fill { height: 100%; border-radius: 7px; }
+  .bar .num { width: 52px; font-variant-numeric: tabular-nums; font-size: 13px; text-align: left; }
+  svg { width: 100%; height: auto; display: block; direction: ltr; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; margin-top: 8px; }
+  .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-left: 6px; vertical-align: -1px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: right; padding: 8px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 500; font-size: 13px; }
+  td.en { direction: ltr; text-align: left; }
+  tr.selected { background: color-mix(in srgb, var(--no-violation) 14%, transparent); }
+  .chip { display: inline-block; padding: 1px 8px; border-radius: 10px; color: #fff; font-size: 12px; white-space: nowrap; }
+  .table-wrap { overflow-x: auto; }
+  .node { cursor: pointer; }
+</style>
+</head>
+<body>
+<main>
+  <h1 id="title"></h1>
+  <p class="sub">גרף QBAF (Baroni, Rago &amp; Toni 2019) עם שני קודקודי החלטה: V — הפרה, NV — אין הפרה. כל טיעון תוקף (−, מקווקו) או תומך (+, רציף) בהחלטה ו/או בטיעונים אחרים — טיעון אחד יכול לענות לכמה קודקודים.
+    השופט קובע ציון בסיס τ לכל טיעון; העוצמה הסופית σ מחושבת בסמנטיקה הדרגתית (ברירת מחדל DF-QuAD). שתי ההחלטות מתחילות ב-0.5, ומנצחת ההחלטה שה-σ שלה גבוה יותר.</p>
+
+  <section class="panel verdict">
+    <div class="item"><b>הכרעת המערכת</b><span id="predicted"></span></div>
+    <div class="item"><b>הכרעת בית הדין</b><span id="actual"></span></div>
+    <div class="item"><b>התאמה</b><span id="match"></span></div>
+    <div class="bars" id="bars"></div>
+  </section>
+
+  <section class="panel">
+    <svg id="graph" role="img" aria-label="QBAF graph"></svg>
+    <div class="legend" id="legend"></div>
+  </section>
+
+  <section class="panel table-wrap">
+    <table>
+      <thead><tr><th>#</th><th>צד</th><th>יחס</th><th>קטגוריה</th><th>τ</th><th>σ</th><th>טיעון</th><th>נימוק השופט</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </section>
+</main>
+<script>
+const DATA = {
+  "caseId" : "001-235470",
+  "title" : "Bielau v. Austria",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.97312
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.9999951616
+  } ],
+  "actualOutcome" : "no_violation",
+  "predictedOutcome" : "no_violation",
+  "violationStrength" : 0.97312,
+  "noViolationStrength" : 0.9999951616,
+  "arguments" : [ {
+    "id" : "A1",
+    "side" : "applicant",
+    "text" : "The applicant submitted that the domestic courts had failed to recognise that the legal requirements for a disciplinary offence under section 136(1)(1) and (2) of the Medical Practitioners Act had not been met.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.2,
+    "baseScore" : 0.2,
+    "finalStrength" : 0.2,
+    "edges" : [ {
+      "from" : "A1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "General claim of legal error without specific legal analysis, weak under ECHR standards.",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G1",
+    "side" : "government",
+    "text" : "The Government admitted that the disciplinary sanction in question had constituted an interference with the applicant's right to freedom of expression which had however been justified under Article 10 § 2 of the Convention.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "finalStrength" : 0.5,
+    "edges" : [ {
+      "from" : "G1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Standard admission of interference, necessary for the analysis but legally neutral.",
+    "factor" : "interference",
+    "secondFactor" : null,
+    "concession" : true
+  }, {
+    "id" : "A2",
+    "side" : "applicant",
+    "text" : "Furthermore, these provisions, as well as section 53 of the Medical Practitioners Act, read in conjunction with paragraph 2 of the Regulation on Medical Practitioners and the Public were not applicable to the present circumstances because articles and statements posted on a doctor's website could not be regarded as advertising by a doctor. Only a measure capable of attracting new patients for treatment could be regarded as advertising.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.4,
+    "edges" : [ {
+      "from" : "A2",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Contestable interpretation of 'advertising' vs 'professional duty', but contradicted by the website's nature.",
+    "factor" : "legal_basis",
+    "secondFactor" : "speaker_role",
+    "concession" : false
+  }, {
+    "id" : "G2",
+    "side" : "government",
+    "text" : "Disciplinary sanctions under section 139(1) of the Medical Practitioners Act could only be imposed under strict conditions which, according to the case-law of the Supreme Administrative Court, had to be interpreted narrowly in view of the Convention guarantees.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "finalStrength" : 0.3,
+    "edges" : [ {
+      "from" : "G2",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Asserts strict legal interpretation, but does not directly rebut the applicant's specific legal argument.",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G3",
+    "side" : "government",
+    "text" : "The relevant provisions referred to in the applicant's case did not restrict doctors from participating in public debates on health policy issues in their professional capacity and from voicing criticism, provided that they declared this to be a minority opinion, where appropriate, and referred to information on contrasting opinions.",
+    "category" : "truth_and_verification",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "G3",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Highlights the applicant's failure to meet the condition of presenting a balanced view.",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : "good_faith",
+    "concession" : false
+  }, {
+    "id" : "A4",
+    "side" : "applicant",
+    "text" : "The applicant further maintained that the right to freedom of expression also protected stressing a specific aspect related to vaccinations, namely their risks. If every doctor had to remain within the inflexible boundaries of conventional medicine in all of his or her public statements, any diversity of opinion concerning alternative medical treatment options would be lost and a significant part of the population would not consult a doctor.",
+    "category" : "public_interest",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "A4",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Strong argument for pluralism in medical debate, but weakened by the specific content of the statements.",
+    "factor" : "public_interest",
+    "secondFactor" : "speaker_role",
+    "concession" : false
+  }, {
+    "id" : "G4",
+    "side" : "government",
+    "text" : "The applicant's statements on the website of his medical practice were not such objective criticism, but rather the dissemination of unobjective or unfounded information which had, inter alia, been provided for advertising purposes. Using section 136(1)(1) and (2) of the Medical Practitioners Act as the legal basis for the disciplinary sanction had therefore been in line with domestic case-law.",
+    "category" : "truth_and_verification",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.7,
+    "edges" : [ {
+      "from" : "G4",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Directly rebuts A4 by characterizing the statements as unobjective and for advertising purposes.",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : "speaker_role",
+    "concession" : false
+  }, {
+    "id" : "G5",
+    "side" : "government",
+    "text" : "The Government further argued that the disciplinary sanction had pursued a legitimate aim under Article 10 § 2 of the Convention as it had been necessary for the protection of public health and in the interests of the general public so that they could be guided by objective considerations when seeking medical services.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "G5",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Standard legitimate aim argument, well-supported by the context of public health.",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A6",
+    "side" : "applicant",
+    "text" : "Even if the impugned statements on his website were not in line with conventional medical science, or could have been perceived as offensive, shocking or disturbing by the State or part of the population, there were a number of scientific publications supporting the content.",
+    "category" : "truth_and_verification",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "finalStrength" : 0.3,
+    "edges" : [ {
+      "from" : "A6",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Claim of scientific support is weak given the consensus against the applicant's views.",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : "good_faith",
+    "concession" : false
+  }, {
+    "id" : "G6",
+    "side" : "government",
+    "text" : "There was no doubt that there should be room for critical opinion on the issue of vaccination and for views other than those of conventional medicine. It was however necessary to set limits to purely one-sided and medically clearly refuted allegations for the protection of public health and the reputation of the medical profession, which ensured the trust of the general public in medical practice and expertise.",
+    "category" : "other",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.7,
+    "edges" : [ {
+      "from" : "G6",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Balances the right to opinion with the need for objective medical information.",
+    "factor" : "competing_interest",
+    "secondFactor" : "public_interest",
+    "concession" : false
+  }, {
+    "id" : "G7",
+    "side" : "government",
+    "text" : "Lastly, the Government insisted that the interference had been proportionate. First, the applicant, in his statements, had challenged, among other things, vaccinations per se.",
+    "category" : "content_and_form",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "G7",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Points to the severity of the applicant's challenge to vaccination itself.",
+    "factor" : "reach_and_impact",
+    "secondFactor" : "tone_and_form",
+    "concession" : false
+  }, {
+    "id" : "A8",
+    "side" : "applicant",
+    "text" : "The applicant agreed that within a democratic society, it was reasonable to impose special obligations (and restrictions) on doctors and medical professionals due to their position as medical advisers. Such obligations were suitable for establishing a solid relationship of trust between doctors and their patients.",
+    "category" : "other",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "finalStrength" : 0.5,
+    "edges" : [ {
+      "from" : "A8",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Concession that doctors have special duties, which supports the Government's position.",
+    "factor" : "speaker_role",
+    "secondFactor" : null,
+    "concession" : true
+  }, {
+    "id" : "G8",
+    "side" : "government",
+    "text" : "The Court had however already held that there was a general consensus among the Contracting Parties, strongly supported by the specialised international bodies, that vaccination was one of the most successful and cost-effective health interventions and that each State should aim to achieve the highest possible level of vaccination among its population (reference was made to Vavřička and Others v. the Czech Republic [GC], nos. 47621/13 and 5 others, § 277, 8 April 2021).",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.8,
+    "edges" : [ {
+      "from" : "G8",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Cites strong international consensus on vaccination, supporting the legitimate aim.",
+    "factor" : "legitimate_aim",
+    "secondFactor" : "public_interest",
+    "concession" : false
+  }, {
+    "id" : "A9",
+    "side" : "applicant",
+    "text" : "Restrictions of the right to freedom of expression could be proportionate to the legitimate aim of preventing other individuals from being restricted in their own right to freedom of expression. In the present case, however, there had been no such legitimate purpose, nor had the restriction of his right to freedom of expression been proportionate.",
+    "category" : "other",
+    "strength" : 0.2,
+    "baseScore" : 0.2,
+    "finalStrength" : 0.2,
+    "edges" : [ {
+      "from" : "A9",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "General claim of disproportionality, lacking specific legal argument.",
+    "factor" : "necessity_overall",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G9",
+    "side" : "government",
+    "text" : "The interest in protecting public health clearly outweighed an individual's right to disseminate unobjective or even wrong information, as in the present case, where a doctor, in connection with his professional practice, had disseminated information which had been proven to be untrue, presented in a non-differentiating manner and liable to generally unsettle patients and the general public.",
+    "category" : "other",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.8,
+    "edges" : [ {
+      "from" : "G9",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Strong argument that public health outweighs the right to disseminate unobjective information.",
+    "factor" : "competing_interest",
+    "secondFactor" : "public_interest",
+    "concession" : false
+  }, {
+    "id" : "G10",
+    "side" : "government",
+    "text" : "Secondly, the disciplinary sanction had not been imposed because of the applicant's statements as such, but because of their presentation on his website, which he had clearly been operating as a medical practitioner and had therefore been subject to the rules of conduct of the medical profession.",
+    "category" : "other",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.7,
+    "edges" : [ {
+      "from" : "G10",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Reinforces the speaker role argument, emphasizing the professional context.",
+    "factor" : "speaker_role",
+    "secondFactor" : "legal_basis",
+    "concession" : false
+  }, {
+    "id" : "G11",
+    "side" : "government",
+    "text" : "Thirdly, in view of the prescribed scale of sanctions, the relatively low fine did not seem unreasonable, not least because the applicant had been granted a conditional suspension.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "G11",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Points to the low sanction, supporting proportionality.",
+    "factor" : "sanction",
+    "secondFactor" : null,
+    "concession" : false
+  } ],
+  "pruned" : [ {
+    "id" : "A3",
+    "side" : "applicant",
+    "text" : "There had consequently been an unconceivable (denkunmöglich) application of the law.",
+    "duplicateOf" : "A1"
+  }, {
+    "id" : "A5",
+    "side" : "applicant",
+    "text" : "The exercise of his right to freedom of expression therefore served the legitimate interests of the general public, namely the part of the population interested in alternative treatment options.",
+    "duplicateOf" : "A4"
+  }, {
+    "id" : "A7",
+    "side" : "applicant",
+    "text" : "They were therefore justifiable and could not lead to disciplinary measures, at least in so far as they did not damage the reputation of the medical profession and did not breach professional duties if they had not been made in the exercise of his profession.",
+    "duplicateOf" : "A2"
+  } ]
+};
+
+const COLORS = {
+  public_interest: "#2f7fc1", status_of_person: "#8e5bb5", prior_conduct: "#c2408a",
+  truth_and_verification: "#1a9a7f", content_and_form: "#d3732a", severity_of_sanction: "#b8962e",
+  lawfulness_and_aim: "#6b7785", other: "#9aa1a8"
+};
+const LABELS = { violation: "הפרה", no_violation: "אין הפרה" };
+const css = getComputedStyle(document.documentElement);
+const decisionColor = d => css.getPropertyValue(d === "violation" ? "--violation" : "--no-violation").trim();
+
+document.getElementById("title").textContent = DATA.title + " (" + DATA.caseId + ")";
+document.getElementById("predicted").textContent = LABELS[DATA.predictedOutcome] || DATA.predictedOutcome;
+document.getElementById("actual").textContent = LABELS[DATA.actualOutcome] || "לא נרשמה";
+const match = document.getElementById("match");
+// תיקי ציון המודל (data/model-score) נשמרים בלי הכרעת בית הדין
+if (DATA.actualOutcome) {
+  match.textContent = DATA.predictedOutcome === DATA.actualOutcome ? "✓ נכון" : "✗ לא נכון";
+  match.className = DATA.predictedOutcome === DATA.actualOutcome ? "ok" : "bad";
+}
+
+const DECISIONS = ["V", "NV"];
+const isDecision = id => DECISIONS.includes(id);
+const strengthOfDecision = { V: DATA.violationStrength, NV: DATA.noViolationStrength };
+const outcomeOf = { V: "violation", NV: "no_violation" };
+const textOf = Object.fromEntries((DATA.decisions || []).map(d => [d.id, d.text]));
+const bar = id => {
+  const s = strengthOfDecision[id];
+  return `<div class="bar"><span class="label">σ(${id}) ${LABELS[outcomeOf[id]]}</span>
+     <span class="track"><span class="fill" style="display:block;width:${s * 100}%;background:${decisionColor(outcomeOf[id])}"></span></span>
+     <span class="num">${s.toFixed(3)}</span></div>`;
+};
+document.getElementById("bars").innerHTML = bar("V") + bar("NV");
+
+// שכבות לפי המרחק הקצר מקודקוד החלטה. טיעון יכול לענות לכמה קודקודים: היעד הקרוב ביותר להחלטה קובע את מקומו
+const EDGES = DATA.arguments.flatMap(a => a.edges);
+const depth = { V: 0, NV: 0 }, parent = {};
+for (let changed = true; changed;) {
+  changed = false;
+  for (const e of EDGES) {
+    if (depth[e.to] == null) continue;
+    if (depth[e.from] == null || depth[e.to] + 1 < depth[e.from]) { depth[e.from] = depth[e.to] + 1; parent[e.from] = e.to; changed = true; }
+  }
+}
+const children = { ROOT: ["V", "NV"], V: [], NV: [] };
+DATA.arguments.forEach(a => { children[a.id] = []; });
+DATA.arguments.forEach(a => children[parent[a.id] ?? (a.side === "applicant" ? "V" : "NV")].push(a.id));
+let leaf = 0;
+const col = {};
+const place = id => {
+  if (!children[id].length) return (col[id] = leaf++);
+  const cs = children[id].map(place);
+  return (col[id] = (cs[0] + cs[cs.length - 1]) / 2);
+};
+place("ROOT");
+const maxDepth = Math.max(1, ...Object.values(depth));
+const W = Math.max(1000, leaf * 64 + 80), gapX = (W - 80) / Math.max(1, leaf), gapY = 110, R = 20;
+const height = 90 + maxDepth * gapY + 50;
+const pos = id => ({ x: 40 + gapX * (col[id] + 0.5), y: 50 + (depth[id] ?? 1) * gapY });
+const svg = document.getElementById("graph");
+svg.setAttribute("viewBox", `0 0 ${W} ${height}`);
+const NS = "http://www.w3.org/2000/svg";
+const el = (tag, attrs, parentNode = svg) => {
+  const e = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  parentNode.appendChild(e);
+  return e;
+};
+const ATTACK = "#B5532A", SUPPORT = "#2E7D4F";
+const defs = el("defs", {});
+for (const [id, color] of [["attack", ATTACK], ["support", SUPPORT]]) {
+  const m = el("marker", { id: "arrow-" + id, viewBox: "0 0 10 10", refX: 8.5, refY: 5, markerWidth: 8, markerHeight: 8,
+                           markerUnits: "userSpaceOnUse", orient: "auto-start-reverse" }, defs);
+  el("path", { d: "M 0 1 L 9 5 L 0 9 z", fill: color }, m);
+}
+const strengthOf = Object.fromEntries(DATA.arguments.map(a => [a.id, a.finalStrength]));
+const BOX_W = 200, BOX_H = 60;
+const anchor = (t, from, toDecision) => {
+  if (toDecision) return { x: Math.max(t.x - BOX_W / 2 + 14, Math.min(t.x + BOX_W / 2 - 14, from.x)), y: t.y + BOX_H / 2 };
+  const dx = from.x - t.x, dy = from.y - t.y, d = Math.hypot(dx, dy) || 1;
+  return { x: t.x + (dx / d) * (R + 3), y: t.y + (dy / d) * (R + 3) };
+};
+
+for (const e of EDGES) {
+  const p = pos(e.from), t = pos(e.to);
+  const attack = e.relation === "attack";
+  const end = anchor(t, p, isDecision(e.to));
+  let d, mx, my;
+  if (parent[e.from] === e.to) {
+    const sy = p.y - R, cy = (sy + end.y) / 2;
+    d = `M ${p.x} ${sy} C ${p.x} ${cy}, ${end.x} ${cy}, ${end.x} ${end.y}`;
+    mx = (p.x + end.x) / 2; my = cy;
+  } else {
+    const start = anchor(p, t, false);
+    const dx = end.x - start.x, dy = end.y - start.y, len = Math.hypot(dx, dy) || 1, bend = Math.min(60, len * 0.22);
+    const cx = (start.x + end.x) / 2 - (dy / len) * bend, cy = (start.y + end.y) / 2 + (dx / len) * bend;
+    d = `M ${start.x} ${start.y} Q ${cx} ${cy}, ${end.x} ${end.y}`;
+    mx = 0.25 * start.x + 0.5 * cx + 0.25 * end.x; my = 0.25 * start.y + 0.5 * cy + 0.25 * end.y;
+  }
+  el("path", { d, fill: "none", stroke: attack ? ATTACK : SUPPORT, "stroke-width": 1.2 + strengthOf[e.from] * 5,
+               "stroke-dasharray": attack ? "7 4" : "none", "stroke-opacity": parent[e.from] === e.to ? 0.85 : 0.6,
+               "marker-end": `url(#arrow-${attack ? "attack" : "support"})` });
+  el("text", { x: mx, y: my + 5, "text-anchor": "middle", "font-size": 16, "font-weight": 700,
+               fill: attack ? ATTACK : SUPPORT }).textContent = attack ? "−" : "+";
+}
+
+// שני קודקודי ההחלטה. ההחלטה המנצחת מודגשת במסגרת עבה; השנייה שקופה למחצה
+for (const id of DECISIONS) {
+  const cp = pos(id), s = strengthOfDecision[id], wins = DATA.predictedOutcome === outcomeOf[id];
+  const g = el("g", { opacity: wins || DATA.predictedOutcome === "undecided" ? 1 : 0.55 });
+  el("rect", { x: cp.x - BOX_W / 2, y: cp.y - BOX_H / 2, width: BOX_W, height: BOX_H, rx: 10,
+               fill: decisionColor(outcomeOf[id]), stroke: wins ? css.getPropertyValue("--text").trim() : "none",
+               "stroke-width": wins ? 3 : 0 }, g);
+  el("text", { x: cp.x, y: cp.y - 4, "text-anchor": "middle", fill: "#fff", "font-size": 15, "font-weight": 600 }, g)
+    .textContent = `${id} · ${LABELS[outcomeOf[id]]}`;
+  el("text", { x: cp.x, y: cp.y + 18, "text-anchor": "middle", fill: "#fff", "font-size": 14 }, g)
+    .textContent = `σ = ${s.toFixed(3)}${wins ? " ✓" : ""}`;
+  el("title", {}, g).textContent = `${textOf[id] || ""}\nτ = 0.50 (ניטרלי) · σ = ${s.toFixed(3)}`;
+}
+
+const edgesText = a => a.edges.map(e => `${e.relation === "attack" ? "תוקף את" : "תומך ב-"}${e.relation === "attack" ? " " : ""}${e.to}`).join(", ");
+for (const a of DATA.arguments) {
+  const p = pos(a.id);
+  const g = el("g", { class: "node", "data-id": a.id });
+  el("circle", { cx: p.x, cy: p.y, r: R, fill: COLORS[a.category] || "#9aa1a8",
+                 stroke: decisionColor(a.side === "applicant" ? "violation" : "no_violation"), "stroke-width": 3 }, g);
+  el("text", { x: p.x, y: p.y + 5, "text-anchor": "middle", fill: "#fff", "font-size": 13, "font-weight": 600 }, g).textContent = a.id;
+  el("text", { x: p.x + R + 5, y: p.y + 4, fill: css.getPropertyValue("--muted").trim(), "font-size": 11 }, g)
+    .textContent = a.finalStrength.toFixed(2);
+  el("title", {}, g).textContent = `${a.id} · ${a.edges.map(e => e.relation + "s " + e.to).join(", ")} · ${a.category} · τ ${a.baseScore.toFixed(2)} · σ ${a.finalStrength.toFixed(2)}\n${a.text}`;
+  g.addEventListener("click", () => select(a.id));
+}
+
+document.getElementById("legend").innerHTML =
+  `<span><i style="background:${SUPPORT}"></i>+ תמיכה</span><span><i style="background:${ATTACK}"></i>− התקפה</span>` +
+  Object.entries(COLORS).map(([k, color]) => `<span><i style="background:${color}"></i>${k}</span>`).join("");
+
+const rows = document.getElementById("rows");
+rows.innerHTML = DATA.arguments.map(a =>
+  `<tr id="row-${a.id}"><td><b>${a.id}</b></td><td>${a.side === "applicant" ? "המבקש" : "הממשלה"}</td>
+     <td>${edgesText(a)}</td>
+     <td><span class="chip" style="background:${COLORS[a.category] || "#9aa1a8"}">${a.category}</span></td>
+     <td>${a.baseScore.toFixed(2)}</td><td>${a.finalStrength.toFixed(2)}</td><td class="en"></td><td class="en"></td></tr>`).join("") +
+  (DATA.pruned || []).map(p =>
+  `<tr id="row-${p.id}" style="opacity:0.55"><td><b>${p.id}</b></td><td>${p.side === "applicant" ? "המבקש" : "הממשלה"}</td>
+     <td colspan="4">מוזג אל ${p.duplicateOf} (חוזר על אותה טענה, לא נספר פעמיים)</td><td class="en"></td><td class="en"></td></tr>`).join("");
+DATA.arguments.forEach(a => {
+  const cells = document.querySelectorAll(`#row-${a.id} td.en`);
+  cells[0].textContent = a.text;
+  cells[1].textContent = a.rationale || "";
+});
+(DATA.pruned || []).forEach(p => { document.querySelectorAll(`#row-${p.id} td.en`)[0].textContent = p.text; });
+
+function select(id) {
+  document.querySelectorAll("tr.selected").forEach(r => r.classList.remove("selected"));
+  const row = document.getElementById("row-" + id);
+  row.classList.add("selected");
+  row.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+</script>
+</body>
+</html>

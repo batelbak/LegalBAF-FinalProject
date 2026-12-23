@@ -1,0 +1,273 @@
+{
+  "caseId" : "001-174996",
+  "title" : "Halldorsson v. Iceland",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.999704755
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.880375
+  } ],
+  "actualOutcome" : "no_violation",
+  "predictedOutcome" : "violation",
+  "violationStrength" : 0.999704755,
+  "noViolationStrength" : 0.880375,
+  "arguments" : [ {
+    "id" : "A1",
+    "side" : "applicant",
+    "text" : "The applicant maintained that Article 8 of the Convention was not at issue in the case because the statements had not affected A's reputation to a sufficient degree. The statements were not defamatory or innuendoes against A. There was nothing presented in the news item to the effect that A had been guilty of a financial crime or other actions punishable by law.",
+    "category" : "truth_and_verification",
+    "strength" : 0.1,
+    "baseScore" : 0.1,
+    "finalStrength" : 0.1,
+    "edges" : [ {
+      "from" : "A1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Contradicted by the Supreme Court's finding that the statements implied criminal conduct, making the claim of no defamation weak.",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G1",
+    "side" : "government",
+    "text" : "In the Government's opinion, the impugned restriction on the applicant's exercise of freedom of expression had corresponded to a pressing social need and had been justified by relevant and sufficient reasons, namely A's reputation and honour. The measures taken had been proportionate to the legitimate aimed pursued.",
+    "category" : "other",
+    "strength" : 0.2,
+    "baseScore" : 0.2,
+    "finalStrength" : 0.2,
+    "edges" : [ {
+      "from" : "G1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "General assertion of proportionality without specific legal analysis, typical of weak government arguments in ECHR cases.",
+    "factor" : "necessity_overall",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A2",
+    "side" : "applicant",
+    "text" : "The applicant stated that the news item concerned reports of loan facilities and international financial transfers that had taken place before the financial crisis and it had contributed to an ongoing and pressing social debate on the circumstances in Iceland leading up to the crisis in 2008.",
+    "category" : "public_interest",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "finalStrength" : 0.595,
+    "edges" : [ {
+      "from" : "A2",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Strongly supported by the context of the 2008 financial crisis, a major public interest issue in Iceland.",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G2",
+    "side" : "government",
+    "text" : "Furthermore, the Supreme Court, in its assessment, had applied the standards that were in conformity with the principles embodied in Articles 8 and 10 of the Convention as interpreted in the Court's case-law.",
+    "category" : "other",
+    "strength" : 0.25,
+    "baseScore" : 0.25,
+    "finalStrength" : 0.25,
+    "edges" : [ {
+      "from" : "G2",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Vague claim of conformity with Convention standards, lacking specific reasoning to support the domestic court's decision.",
+    "factor" : "domestic_reasoning",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A3",
+    "side" : "applicant",
+    "text" : "The media had been covering these events and the individuals involved, including A, who had been widely known as an important figure in the Icelandic business sector prior to the financial crisis.",
+    "category" : "status_of_person",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "A3",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Supports the public interest argument by highlighting A's prominence, but is less decisive than the specific context of the crisis.",
+    "factor" : "target_status",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G3",
+    "side" : "government",
+    "text" : "The Government maintained that the statements, including the impugned words, had been statements of fact which the applicant had failed to present in a balanced manner. The statements had been untrue and insinuated criminal behaviour on the part of A. The applicant had lacked evidence to support the statements, and his attempt to contact A to verify the information before the broadcast had been vague at best.",
+    "category" : "truth_and_verification",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "finalStrength" : 0.275,
+    "edges" : [ {
+      "from" : "G3",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Challenges the factual basis and good faith, but the applicant's reliance on sources is a standard journalistic defense.",
+    "factor" : "good_faith",
+    "secondFactor" : "fact_or_opinion",
+    "concession" : false
+  }, {
+    "id" : "A4",
+    "side" : "applicant",
+    "text" : "A had been in the spotlight, a part of a public debate in Iceland for a long time, both in relation to his various business dealings and court proceedings, and therefore he had to sustain closer scrutiny of his acts than a private individual or an ordinary professional. In the applicant's view the interests of A could not outweigh his freedom of expression when imparting information on important matters of legitimate public concern.",
+    "category" : "status_of_person",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.8,
+    "edges" : [ {
+      "from" : "A4",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Strong argument that a prominent businessman must accept greater scrutiny, especially regarding financial misconduct.",
+    "factor" : "target_status",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G4",
+    "side" : "government",
+    "text" : "He had failed to abide by the journalistic duties identified by the Court to prepare the material in good faith. In the Government's opinion, the applicant should be required to verify statements made by his or her sources, and thus exercise care in the gathering, use and presentation of material.",
+    "category" : "truth_and_verification",
+    "strength" : 0.45,
+    "baseScore" : 0.45,
+    "finalStrength" : 0.45,
+    "edges" : [ {
+      "from" : "G4",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Asserts failure in journalistic duties, but the applicant's reliance on sources is a recognized right.",
+    "factor" : "good_faith",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A5",
+    "side" : "applicant",
+    "text" : "The applicant claimed that he had acted in good faith when preparing the news item, relying on sufficiently accurate evidence, verbal and written information from more than one source, which he considered highly reliable. The Supreme Court had expected him to present documents in the case which proved the legitimacy of the statements beyond doubt.",
+    "category" : "truth_and_verification",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.7,
+    "edges" : [ {
+      "from" : "A5",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Asserts good faith and reliance on sources, a key defense for journalists under Article 10.",
+    "factor" : "good_faith",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G5",
+    "side" : "government",
+    "text" : "The Government claimed that, even though the aftermath of the financial crisis in Iceland in 2008 was an important social matter relevant to public debate, the impugned statements had not contributed to public debate on social issues.",
+    "category" : "public_interest",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "finalStrength" : 0.3,
+    "edges" : [ {
+      "from" : "G5",
+      "to" : "A2",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Weak attempt to disconnect the specific news item from the broader public debate on the financial crisis.",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A6",
+    "side" : "applicant",
+    "text" : "The burden of proof imposed on him by the Supreme Court had not been legitimate or possible to meet as he had the right to protect his sources and to keep them, and the documentation behind news items, confidential.",
+    "category" : "other",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "finalStrength" : 0.85,
+    "edges" : [ {
+      "from" : "A6",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Strong argument that the burden of proof was impossible to meet due to the right to protect sources.",
+    "factor" : "procedural_fairness",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A7",
+    "side" : "applicant",
+    "text" : "In addition he had tried to contact A, via telephone and email, when preparing the news piece. After the broadcast A had released a press statement which was included in the corresponding news article online later the same day. The applicant had therefore acted in good faith to provide accurate and reliable information in accordance with the ethics of journalism.",
+    "category" : "truth_and_verification",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "finalStrength" : 0.44999999999999996,
+    "edges" : [ {
+      "from" : "A7",
+      "to" : "G3",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Demonstrates responsible journalism by attempting to contact the subject and including their response.",
+    "factor" : "good_faith",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G6",
+    "side" : "government",
+    "text" : "As regards the applicant's claim about A's press statement being published with the news article online, the Government maintained that this argument had not been a part of the applicant's initial complaint and did not appear to have been raised before the domestic courts. That indicated that the applicant had not been responsible for publishing the statement, or even aware of it.",
+    "category" : "other",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.4,
+    "edges" : [ {
+      "from" : "G6",
+      "to" : "A7",
+      "relation" : "attack"
+    } ],
+    "depth" : 3,
+    "rationale" : "Procedural objection that the argument was not raised domestically, which may limit its weight in the ECHR.",
+    "factor" : "procedural_fairness",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A8",
+    "side" : "applicant",
+    "text" : "The broadcast had been put forth in an objective manner and the style had not been provocative or exaggerated.",
+    "category" : "content_and_form",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "finalStrength" : 0.55,
+    "edges" : [ {
+      "from" : "A8",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Asserts objective tone, which supports the argument that the expression was not excessive or provocative.",
+    "factor" : "tone_and_form",
+    "secondFactor" : null,
+    "concession" : false
+  } ],
+  "pruned" : [ ]
+}

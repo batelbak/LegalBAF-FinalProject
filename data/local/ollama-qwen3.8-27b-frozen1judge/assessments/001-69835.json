@@ -1,0 +1,66 @@
+[ {
+  "argument" : {
+    "id" : "A1",
+    "side" : "applicant",
+    "text" : "The applicant submitted that the article at issue had been part of an on-going political debate. He emphasised that Mr Shamanov had not challenged the facts on which the article had been based and that the contested sentence had assessed the latter's deeds rather than his personality. Furthermore, the applicant submitted that the Russian idiom in question was a typical value judgment, not susceptible of proof or refutation."
+  },
+  "category" : "TRUTH_AND_VERIFICATION",
+  "strength" : 0.9,
+  "rationale" : "Strongly supported by facts; correctly identifies the core legal distinction (opinion vs fact) and public interest context.",
+  "duplicateOf" : null,
+  "factor" : "fact_or_opinion",
+  "secondFactor" : "public_interest",
+  "concession" : false
+}, {
+  "argument" : {
+    "id" : "G1",
+    "side" : "government",
+    "text" : "The Government submitted that, pursuant to Article 152 of the Civil Code, it was incumbent on the applicant to show that the information had been true, and he had failed to satisfy the burden of proof. They conceded that there had been an interference with the applicant's right to freedom of expression and that the article had concerned the governor's relations with the press, a subject which could be considered a matter for political debate."
+  },
+  "category" : "OTHER",
+  "strength" : 0.4,
+  "rationale" : "Concedes key facts (interference, public debate) but relies on a procedural burden of proof argument which is weak for value judgments.",
+  "duplicateOf" : null,
+  "factor" : "procedural_fairness",
+  "secondFactor" : "fact_or_opinion",
+  "concession" : true
+}, {
+  "argument" : {
+    "id" : "A2",
+    "side" : "applicant",
+    "text" : "It was an ethical appraisal and one person's opinion about the deeds of another, universally perceived as a value judgment and not as a statement of fact."
+  },
+  "category" : "TRUTH_AND_VERIFICATION",
+  "strength" : 0.85,
+  "rationale" : "Restates the core legal point of A1 regarding the nature of the statement as a value judgment.",
+  "duplicateOf" : "A1",
+  "factor" : "fact_or_opinion",
+  "secondFactor" : null,
+  "concession" : false
+}, {
+  "argument" : {
+    "id" : "G2",
+    "side" : "government",
+    "text" : "However, they maintained that the contested statement had referred to Mr Shamanov's personality rather than to his political activities and that the applicant could have couched his criticism in different terms without resorting to the defamatory assertion that Mr Shamanov had “no shame and no scruples”."
+  },
+  "category" : "CONTENT_AND_FORM",
+  "strength" : 0.2,
+  "rationale" : "Weak argument; attempts to recharacterize a clear value judgment as a fact and ignores the context of political debate.",
+  "duplicateOf" : null,
+  "factor" : "tone_and_form",
+  "secondFactor" : "fact_or_opinion",
+  "concession" : false
+}, {
+  "argument" : {
+    "id" : "G3",
+    "side" : "government",
+    "text" : "The Government considered that the interference had been justified and necessary in a democratic society for the protection of the reputation and rights of others."
+  },
+  "category" : "LAWFULNESS_AND_AIM",
+  "strength" : 0.3,
+  "rationale" : "Generic assertion of legitimate aim without specific justification or balancing, typical of weak government submissions in such cases.",
+  "duplicateOf" : null,
+  "factor" : "legitimate_aim",
+  "secondFactor" : "necessity_overall",
+  "concession" : false
+} ]

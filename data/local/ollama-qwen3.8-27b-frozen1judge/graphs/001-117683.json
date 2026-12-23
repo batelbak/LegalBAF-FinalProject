@@ -1,0 +1,111 @@
+{
+  "caseId" : "001-117683",
+  "title" : "Novaya Gazeta and Borodyanskiy v. Russia",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.703
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.685
+  } ],
+  "actualOutcome" : "no_violation",
+  "predictedOutcome" : "violation",
+  "violationStrength" : 0.703,
+  "noViolationStrength" : 0.685,
+  "arguments" : [ {
+    "id" : "A1",
+    "side" : "applicant",
+    "text" : "The applicants submitted that the libel proceedings, the order to publish a rectification, and the award of non-pecuniary damages amounted to an interference with their freedom of expression.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.1,
+    "baseScore" : 0.1,
+    "finalStrength" : 0.1,
+    "edges" : [ {
+      "from" : "A1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Standard procedural step; the existence of interference is undisputed and legally required for the analysis.",
+    "factor" : "interference",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G1",
+    "side" : "government",
+    "text" : "The Government did not dispute that the libel proceedings and the sanctions imposed on the applicants constituted an interference with their freedom of expression. They argued that the interference was necessitated by a pressing social need, namely the protection of the reputation and rights of others, and that the sanction imposed was proportionate.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.1,
+    "baseScore" : 0.1,
+    "finalStrength" : 0.1,
+    "edges" : [ {
+      "from" : "G1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Concedes the interference, which is a necessary legal premise for the applicant's claim.",
+    "factor" : "interference",
+    "secondFactor" : "legitimate_aim",
+    "concession" : true
+  }, {
+    "id" : "A2",
+    "side" : "applicant",
+    "text" : "They maintained that the second applicant's statements about Mr P. and his “benevolence” towards certain business interests were expressions of his opinion and a value judgment, and did not suggest any breach of professional or ethical conduct on the part of Mr P. Since value judgments are not susceptible to proof, the domestic courts had erred in requiring the applicants to present evidence supporting the statements.",
+    "category" : "truth_and_verification",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "finalStrength" : 0.33999999999999997,
+    "edges" : [ {
+      "from" : "A2",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Core legal argument: value judgments are not susceptible to proof, a key principle in Article 10 case law.",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G2",
+    "side" : "government",
+    "text" : "The domestic courts had complied with the requirements of Article 10 of the Convention, considered the distinction between statements of fact and value judgments, and concluded that the statements of the second applicant were devoid of any factual basis.",
+    "category" : "truth_and_verification",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "finalStrength" : 0.3,
+    "edges" : [ {
+      "from" : "G2",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Weak rebuttal; the domestic courts' classification is the very point in dispute and is not decisive without further analysis.",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G3",
+    "side" : "government",
+    "text" : "Referring to the Court's judgments in the cases of Krasulya v. Russia (no. 12365/03, 22 February 2007), and Kudeshkina v. Russia (no. 29492/05, 26 February 2009), the Government contended that even if the paragraphs in question were expressing a value judgment the second applicant lacked “good faith” in the exercise of his journalistic duties by failing to rely on any facts.",
+    "category" : "truth_and_verification",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "G3",
+      "to" : "A2",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Relevant counter-argument: even value judgments require a sufficient factual basis (good faith) to be protected.",
+    "factor" : "good_faith",
+    "secondFactor" : null,
+    "concession" : false
+  } ],
+  "pruned" : [ ]
+}

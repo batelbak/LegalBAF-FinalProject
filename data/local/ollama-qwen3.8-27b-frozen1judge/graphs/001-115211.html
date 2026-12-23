@@ -1,0 +1,654 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QBAF Graph</title>
+<style>
+  :root {
+    --bg: #f7f7f5; --panel: #ffffff; --text: #1d1d1f; --muted: #6b6b70; --line: #e2e2e0;
+    --violation: #b03a2e; --no-violation: #1f6f8b;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #161618; --panel: #1f1f22; --text: #ececee; --muted: #9a9aa0; --line: #333338;
+            --violation: #e06c5f; --no-violation: #5fb3d1; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Arial, sans-serif; }
+  main { max-width: 1200px; margin: 0 auto; padding: 24px 16px 48px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  .sub { color: var(--muted); margin: 0 0 20px; }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; margin-bottom: 16px; }
+  .verdict { display: flex; flex-wrap: wrap; gap: 24px; align-items: center; }
+  .verdict .item b { display: block; font-size: 13px; color: var(--muted); font-weight: 500; }
+  .verdict .item span { font-size: 18px; font-weight: 600; }
+  .ok { color: #2e8b57; } .bad { color: #c0392b; }
+  .bars { flex: 1 1 320px; }
+  .bar { display: flex; align-items: center; gap: 8px; margin: 4px 0; }
+  .bar .label { width: 120px; font-size: 13px; }
+  .bar .track { flex: 1; height: 14px; background: var(--line); border-radius: 7px; overflow: hidden; }
+  .bar .fill { height: 100%; border-radius: 7px; }
+  .bar .num { width: 52px; font-variant-numeric: tabular-nums; font-size: 13px; text-align: left; }
+  svg { width: 100%; height: auto; display: block; direction: ltr; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; margin-top: 8px; }
+  .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-left: 6px; vertical-align: -1px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: right; padding: 8px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 500; font-size: 13px; }
+  td.en { direction: ltr; text-align: left; }
+  tr.selected { background: color-mix(in srgb, var(--no-violation) 14%, transparent); }
+  .chip { display: inline-block; padding: 1px 8px; border-radius: 10px; color: #fff; font-size: 12px; white-space: nowrap; }
+  .table-wrap { overflow-x: auto; }
+  .node { cursor: pointer; }
+</style>
+</head>
+<body>
+<main>
+  <h1 id="title"></h1>
+  <p class="sub">גרף QBAF (Baroni, Rago &amp; Toni 2019) עם שני קודקודי החלטה: V — הפרה, NV — אין הפרה. כל טיעון תוקף (−, מקווקו) או תומך (+, רציף) בהחלטה ו/או בטיעונים אחרים — טיעון אחד יכול לענות לכמה קודקודים.
+    השופט קובע ציון בסיס τ לכל טיעון; העוצמה הסופית σ מחושבת בסמנטיקה הדרגתית (ברירת מחדל DF-QuAD). שתי ההחלטות מתחילות ב-0.5, ומנצחת ההחלטה שה-σ שלה גבוה יותר.</p>
+
+  <section class="panel verdict">
+    <div class="item"><b>הכרעת המערכת</b><span id="predicted"></span></div>
+    <div class="item"><b>הכרעת בית הדין</b><span id="actual"></span></div>
+    <div class="item"><b>התאמה</b><span id="match"></span></div>
+    <div class="bars" id="bars"></div>
+  </section>
+
+  <section class="panel">
+    <svg id="graph" role="img" aria-label="QBAF graph"></svg>
+    <div class="legend" id="legend"></div>
+  </section>
+
+  <section class="panel table-wrap">
+    <table>
+      <thead><tr><th>#</th><th>צד</th><th>יחס</th><th>קטגוריה</th><th>τ</th><th>σ</th><th>טיעון</th><th>נימוק השופט</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </section>
+</main>
+<script>
+const DATA = {
+  "caseId" : "001-115211",
+  "title" : "Nenkova-Lalova v. Bulgaria",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.9992632738384001
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.8196352
+  } ],
+  "actualOutcome" : "no_violation",
+  "predictedOutcome" : "violation",
+  "violationStrength" : 0.9992632738384001,
+  "noViolationStrength" : 0.8196352,
+  "arguments" : [ {
+    "id" : "A1",
+    "side" : "applicant",
+    "text" : "The applicant submitted that her dismissal had been the result of the airing in her show of the results of journalistic investigations that revealed unpleasant facts about the then ruling political party. There had been a direct causal link between her show and the ensuing disciplinary measures against her. Those measures had infringed her freedom of expression.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "finalStrength" : 0.714,
+    "edges" : [ {
+      "from" : "A1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Establishes the causal link between the journalistic content and the dismissal, constituting an interference.",
+    "factor" : "interference",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G1",
+    "side" : "government",
+    "text" : "The Government submitted that the case concerned an employment dispute and the applicant's dismissal for breaching employment discipline, and that there had therefore been no interference with her freedom of expression. They pointed out in that connection that the Court had many times said that it was not its task to act as a court of appeal from the national courts or to re-examine the merits of cases before those courts.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.2,
+    "baseScore" : 0.2,
+    "finalStrength" : 0.02400000000000002,
+    "edges" : [ {
+      "from" : "G1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Incorrectly characterizes the dismissal as a pure employment matter, ignoring the content-based motive.",
+    "factor" : "interference",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A2",
+    "side" : "applicant",
+    "text" : "She had had the right to select the persons who were to take part in the show, and had not breached the technical rules or the weekly schedule, because she had obtained the agreement of the editor in charge, who had approved the show's script, topics and participants.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.4,
+    "edges" : [ {
+      "from" : "A2",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Claims procedural compliance with internal rules, but contradicted by the board's rejection of the participant.",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G4",
+    "side" : "government",
+    "text" : "The interference had therefore been prescribed by law and had sought to protect the reputation and rights of others.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "finalStrength" : 0.12,
+    "edges" : [ {
+      "from" : "G4",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Vague assertion of legitimate aim and legal basis without specific justification for the sanction.",
+    "factor" : "legitimate_aim",
+    "secondFactor" : "legal_basis",
+    "concession" : false
+  }, {
+    "id" : "A3",
+    "side" : "applicant",
+    "text" : "Her disciplinary dismissal had had nothing to do with the breaches set out in the order of the BNR director general, and the ensuing dispute had been an employment one only ostensibly, while in reality having a deeply political subtext. That assessment had been shared by the entire journalistic guild, and had been reflected in declarations made by the Union of Bulgarian Journalists and other organisations.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "A3",
+      "to" : "G1",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Highlights the political context and professional consensus that the dismissal was a gagging measure.",
+    "factor" : "interference",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G5",
+    "side" : "government",
+    "text" : "The interference had also been necessary in a democratic society. It was clear that the applicant had committed a disciplinary offence. The sanction had been proportionate to the gravity of that offence. The applicant had had a domestic remedy allowing her to challenge her dismissal in court, and had availed herself of that opportunity.",
+    "category" : "other",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "finalStrength" : 0.3,
+    "edges" : [ {
+      "from" : "G5",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "General claim of proportionality and necessity, unsupported by specific balancing of interests.",
+    "factor" : "necessity_overall",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A4",
+    "side" : "applicant",
+    "text" : "Even the Supreme Court of Cassation had, by saying in its judgment in the applicant's case that Article 10 of the Convention allowed limitations on the exercise of freedom of expression, acknowledged that the applicant's dismissal had related to the exercise of her freedom of expression.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.7,
+    "edges" : [ {
+      "from" : "A4",
+      "to" : "G1",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Uses the domestic court's own reasoning to confirm the case falls within Article 10 scope.",
+    "factor" : "interference",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G7",
+    "side" : "government",
+    "text" : "The editorial board's resolution of 5 October 1998 had prohibited only the intended participation of Ms V.N. in the show, for reasons which could be deduced from the ensuing explanations of Mr I.R. and Ms M.P. to the BNR director general, as well as from the position taken by the NRTC. The BNR was a national media which had a large number of listeners, traditions and authority, and no real competitors in the sphere of political journalism on radio.",
+    "category" : "other",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.4,
+    "edges" : [ {
+      "from" : "G7",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Attempts to justify the restriction by the broadcaster's status, but fails to address the specific sanction.",
+    "factor" : "competing_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G9",
+    "side" : "government",
+    "text" : "All of that showed that the conflict between the applicant and the BNR management was rather the result of differences of principle, and did not concern the journalistic investigations conducted by Ms V.N. and the three other journalists. The applicant had in effect allowed Ms V.N. to take over her show, thus circumventing the editorial board's resolution.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.16000000000000003,
+    "edges" : [ {
+      "from" : "G9",
+      "to" : "A1",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Argues the dismissal was for procedural breach, not content, but ignores the board's lack of authority.",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A6",
+    "side" : "applicant",
+    "text" : "The applicant went on to argue that her dismissal had not been prescribed by law. The disciplinary proceedings against her had not complied with the Labour Code 1986 – a fact established by the first-instance court – because she had not been properly asked to give explanations for her conduct and because the persons who had taken part in the proceedings had not been duly constituted disciplinary authorities.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.324,
+    "edges" : [ {
+      "from" : "A6",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Points to procedural flaws in the disciplinary process, supporting the lack of legal basis.",
+    "factor" : "legal_basis",
+    "secondFactor" : "procedural_fairness",
+    "concession" : false
+  }, {
+    "id" : "G2",
+    "side" : "government",
+    "text" : "It could not therefore re-examine points touching upon the lawfulness of the order for the applicant's dismissal.",
+    "category" : "other",
+    "strength" : 0.1,
+    "baseScore" : 0.1,
+    "finalStrength" : 0.1,
+    "edges" : [ {
+      "from" : "G2",
+      "to" : "A6",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Irrelevant procedural objection that does not address the substantive Article 10 issues.",
+    "factor" : "other",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A7",
+    "side" : "applicant",
+    "text" : "The alleged breaches of discipline to which the Government alluded in their observations had not been laid down in any statute or internal rule of the BNR; they had been breaches of non-existent rules issued by bodies that by law did not exist. As evident from the minutes of its meeting of 5 October 1998, the editorial board had not formally resolved to bar Ms V.N. from taking part in the applicant's show.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.8,
+    "edges" : [ {
+      "from" : "A7",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Strongly argues the rules were not clear or foreseeable, as the board lacked legal standing.",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G3",
+    "side" : "government",
+    "text" : "In the alternative, the Government submitted that any interference with the applicant's right to freedom of expression had been prescribed by law – Article 330 § 2 (5) of the Labour Code 1986 – and based on clear and foreseeable rules. The applicant had been aware of the BNR management's decision, but had deliberately chosen to disregard it. She must have known that such conduct could have attracted serious sanctions.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.4,
+    "edges" : [ {
+      "from" : "G3",
+      "to" : "A6",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Claims foreseeability based on Labour Code, but ignores the specific internal rule deficiencies.",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A8",
+    "side" : "applicant",
+    "text" : "However, even if it had done so, its resolution would have amounted to censorship and would have been invalid. The NRTC had found that the BNR's internal rules had not clearly set out the powers of its collective bodies, and those rules did not identify clearly the roles of the various persons who were to take part in radio shows. There had therefore been no clear legal basis for holding the applicant liable.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "finalStrength" : 0.27,
+    "edges" : [ {
+      "from" : "A8",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Asserts the internal rules were unclear and amounted to censorship, undermining the legal basis.",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G8",
+    "side" : "government",
+    "text" : "Such a media had to abide by certain internal rules enforced by its management, and decisions as to the content of its shows could not be taken single-handedly. Contrary to what she was alleging, the applicant had been acquainted with the editorial board's resolution that Ms V.N. should not take part in her show, which had apparently been adopted after a vote.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.4,
+    "edges" : [ {
+      "from" : "G8",
+      "to" : "A8",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Defends the internal rules as necessary for order, but fails to prove their clarity and legality.",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A9",
+    "side" : "applicant",
+    "text" : "The applicant also challenged the Government's assertion that the measures taken against her had sought to protect the reputation and rights of others. It was unclear who those others were and what form of protection they needed. Her entire show had been devoted to informing the public about abuses committed by persons close to the then ruling political party.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "A9",
+      "to" : "G4",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Challenges the legitimate aim, noting the show was about public interest, not private rights.",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G10",
+    "side" : "government",
+    "text" : "That resolution could not be regarded as a form of censorship because it had not proscribed the discussion of any topics or changes to the substantive content of the show. It had merely barred Ms V.N. – not the applicant or the other journalists who had taken part in the journalistic investigations discussed during the show – to be put on air.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.4,
+    "edges" : [ {
+      "from" : "G10",
+      "to" : "A8",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Argues the restriction was not censorship of content, but a personnel decision, which is weak.",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A10",
+    "side" : "applicant",
+    "text" : "The public was entitled to know about the sale of municipal plots at reduced prices, abuses and the diversion of funds in the customs, and the strange restitutions of prime properties. The Government's assertion was just evidence of the State's wish to interfere with the free dissemination of information of current public interest.",
+    "category" : "public_interest",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.42,
+    "edges" : [ {
+      "from" : "A10",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Emphasizes the high public interest in the topics discussed, strengthening the Article 10 protection.",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G6",
+    "side" : "government",
+    "text" : "It was also important to point out that the BNR management had not voiced disagreement with the topics intended to be included in the applicant's show, had not tried to ban the airing of any material – such as those concerning alleged corruption and the customs –, and had not sought to impose any changes to the show's script with a view to censoring it. The show had not been taken off the air.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.4,
+    "edges" : [ {
+      "from" : "G6",
+      "to" : "A10",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Argues the content was not banned, only the participant, which minimizes the interference.",
+    "factor" : "interference",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A11",
+    "side" : "applicant",
+    "text" : "The applicant had not encroached on any of the interests protected under Article 10 § 2 of the Convention, and there had therefore been no need to take any measures against her.",
+    "category" : "other",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "finalStrength" : 0.5,
+    "edges" : [ {
+      "from" : "A11",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "General claim that no protected interest was harmed, supporting the lack of necessity.",
+    "factor" : "necessity_overall",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A12",
+    "side" : "applicant",
+    "text" : "Lastly, the applicant submitted that the measures taken against her had not been necessary in a democratic society. Contrary to what the Government suggested, there had been no formal resolution of the editorial board – which was anyway not a duly constituted body – as to who should or should not take part in her show, and no vote had been taken on that issue, as was evident from the minutes of the board's meeting.",
+    "category" : "other",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.7,
+    "edges" : [ {
+      "from" : "A12",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Reiterates the lack of a formal resolution, undermining the necessity and legal basis of the sanction.",
+    "factor" : "necessity_overall",
+    "secondFactor" : "legal_basis",
+    "concession" : false
+  }, {
+    "id" : "A13",
+    "side" : "applicant",
+    "text" : "An expert report obtained by the first-instance court showed that the applicant had remained the show's host.",
+    "category" : "truth_and_verification",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "A13",
+      "to" : "G9",
+      "relation" : "attack"
+    } ],
+    "depth" : 3,
+    "rationale" : "Provides factual evidence that the applicant remained the host, countering the 'takeover' claim.",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : null,
+    "concession" : false
+  } ],
+  "pruned" : [ {
+    "id" : "A5",
+    "side" : "applicant",
+    "text" : "That dismissal had been a direct result of the exercise of the applicant's profession as a journalist and of the disclosure of unpleasant facts about the then ruling political party.",
+    "duplicateOf" : "A1"
+  } ]
+};
+
+const COLORS = {
+  public_interest: "#2f7fc1", status_of_person: "#8e5bb5", prior_conduct: "#c2408a",
+  truth_and_verification: "#1a9a7f", content_and_form: "#d3732a", severity_of_sanction: "#b8962e",
+  lawfulness_and_aim: "#6b7785", other: "#9aa1a8"
+};
+const LABELS = { violation: "הפרה", no_violation: "אין הפרה" };
+const css = getComputedStyle(document.documentElement);
+const decisionColor = d => css.getPropertyValue(d === "violation" ? "--violation" : "--no-violation").trim();
+
+document.getElementById("title").textContent = DATA.title + " (" + DATA.caseId + ")";
+document.getElementById("predicted").textContent = LABELS[DATA.predictedOutcome] || DATA.predictedOutcome;
+document.getElementById("actual").textContent = LABELS[DATA.actualOutcome] || "לא נרשמה";
+const match = document.getElementById("match");
+// תיקי ציון המודל (data/model-score) נשמרים בלי הכרעת בית הדין
+if (DATA.actualOutcome) {
+  match.textContent = DATA.predictedOutcome === DATA.actualOutcome ? "✓ נכון" : "✗ לא נכון";
+  match.className = DATA.predictedOutcome === DATA.actualOutcome ? "ok" : "bad";
+}
+
+const DECISIONS = ["V", "NV"];
+const isDecision = id => DECISIONS.includes(id);
+const strengthOfDecision = { V: DATA.violationStrength, NV: DATA.noViolationStrength };
+const outcomeOf = { V: "violation", NV: "no_violation" };
+const textOf = Object.fromEntries((DATA.decisions || []).map(d => [d.id, d.text]));
+const bar = id => {
+  const s = strengthOfDecision[id];
+  return `<div class="bar"><span class="label">σ(${id}) ${LABELS[outcomeOf[id]]}</span>
+     <span class="track"><span class="fill" style="display:block;width:${s * 100}%;background:${decisionColor(outcomeOf[id])}"></span></span>
+     <span class="num">${s.toFixed(3)}</span></div>`;
+};
+document.getElementById("bars").innerHTML = bar("V") + bar("NV");
+
+// שכבות לפי המרחק הקצר מקודקוד החלטה. טיעון יכול לענות לכמה קודקודים: היעד הקרוב ביותר להחלטה קובע את מקומו
+const EDGES = DATA.arguments.flatMap(a => a.edges);
+const depth = { V: 0, NV: 0 }, parent = {};
+for (let changed = true; changed;) {
+  changed = false;
+  for (const e of EDGES) {
+    if (depth[e.to] == null) continue;
+    if (depth[e.from] == null || depth[e.to] + 1 < depth[e.from]) { depth[e.from] = depth[e.to] + 1; parent[e.from] = e.to; changed = true; }
+  }
+}
+const children = { ROOT: ["V", "NV"], V: [], NV: [] };
+DATA.arguments.forEach(a => { children[a.id] = []; });
+DATA.arguments.forEach(a => children[parent[a.id] ?? (a.side === "applicant" ? "V" : "NV")].push(a.id));
+let leaf = 0;
+const col = {};
+const place = id => {
+  if (!children[id].length) return (col[id] = leaf++);
+  const cs = children[id].map(place);
+  return (col[id] = (cs[0] + cs[cs.length - 1]) / 2);
+};
+place("ROOT");
+const maxDepth = Math.max(1, ...Object.values(depth));
+const W = Math.max(1000, leaf * 64 + 80), gapX = (W - 80) / Math.max(1, leaf), gapY = 110, R = 20;
+const height = 90 + maxDepth * gapY + 50;
+const pos = id => ({ x: 40 + gapX * (col[id] + 0.5), y: 50 + (depth[id] ?? 1) * gapY });
+const svg = document.getElementById("graph");
+svg.setAttribute("viewBox", `0 0 ${W} ${height}`);
+const NS = "http://www.w3.org/2000/svg";
+const el = (tag, attrs, parentNode = svg) => {
+  const e = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  parentNode.appendChild(e);
+  return e;
+};
+const ATTACK = "#B5532A", SUPPORT = "#2E7D4F";
+const defs = el("defs", {});
+for (const [id, color] of [["attack", ATTACK], ["support", SUPPORT]]) {
+  const m = el("marker", { id: "arrow-" + id, viewBox: "0 0 10 10", refX: 8.5, refY: 5, markerWidth: 8, markerHeight: 8,
+                           markerUnits: "userSpaceOnUse", orient: "auto-start-reverse" }, defs);
+  el("path", { d: "M 0 1 L 9 5 L 0 9 z", fill: color }, m);
+}
+const strengthOf = Object.fromEntries(DATA.arguments.map(a => [a.id, a.finalStrength]));
+const BOX_W = 200, BOX_H = 60;
+const anchor = (t, from, toDecision) => {
+  if (toDecision) return { x: Math.max(t.x - BOX_W / 2 + 14, Math.min(t.x + BOX_W / 2 - 14, from.x)), y: t.y + BOX_H / 2 };
+  const dx = from.x - t.x, dy = from.y - t.y, d = Math.hypot(dx, dy) || 1;
+  return { x: t.x + (dx / d) * (R + 3), y: t.y + (dy / d) * (R + 3) };
+};
+
+for (const e of EDGES) {
+  const p = pos(e.from), t = pos(e.to);
+  const attack = e.relation === "attack";
+  const end = anchor(t, p, isDecision(e.to));
+  let d, mx, my;
+  if (parent[e.from] === e.to) {
+    const sy = p.y - R, cy = (sy + end.y) / 2;
+    d = `M ${p.x} ${sy} C ${p.x} ${cy}, ${end.x} ${cy}, ${end.x} ${end.y}`;
+    mx = (p.x + end.x) / 2; my = cy;
+  } else {
+    const start = anchor(p, t, false);
+    const dx = end.x - start.x, dy = end.y - start.y, len = Math.hypot(dx, dy) || 1, bend = Math.min(60, len * 0.22);
+    const cx = (start.x + end.x) / 2 - (dy / len) * bend, cy = (start.y + end.y) / 2 + (dx / len) * bend;
+    d = `M ${start.x} ${start.y} Q ${cx} ${cy}, ${end.x} ${end.y}`;
+    mx = 0.25 * start.x + 0.5 * cx + 0.25 * end.x; my = 0.25 * start.y + 0.5 * cy + 0.25 * end.y;
+  }
+  el("path", { d, fill: "none", stroke: attack ? ATTACK : SUPPORT, "stroke-width": 1.2 + strengthOf[e.from] * 5,
+               "stroke-dasharray": attack ? "7 4" : "none", "stroke-opacity": parent[e.from] === e.to ? 0.85 : 0.6,
+               "marker-end": `url(#arrow-${attack ? "attack" : "support"})` });
+  el("text", { x: mx, y: my + 5, "text-anchor": "middle", "font-size": 16, "font-weight": 700,
+               fill: attack ? ATTACK : SUPPORT }).textContent = attack ? "−" : "+";
+}
+
+// שני קודקודי ההחלטה. ההחלטה המנצחת מודגשת במסגרת עבה; השנייה שקופה למחצה
+for (const id of DECISIONS) {
+  const cp = pos(id), s = strengthOfDecision[id], wins = DATA.predictedOutcome === outcomeOf[id];
+  const g = el("g", { opacity: wins || DATA.predictedOutcome === "undecided" ? 1 : 0.55 });
+  el("rect", { x: cp.x - BOX_W / 2, y: cp.y - BOX_H / 2, width: BOX_W, height: BOX_H, rx: 10,
+               fill: decisionColor(outcomeOf[id]), stroke: wins ? css.getPropertyValue("--text").trim() : "none",
+               "stroke-width": wins ? 3 : 0 }, g);
+  el("text", { x: cp.x, y: cp.y - 4, "text-anchor": "middle", fill: "#fff", "font-size": 15, "font-weight": 600 }, g)
+    .textContent = `${id} · ${LABELS[outcomeOf[id]]}`;
+  el("text", { x: cp.x, y: cp.y + 18, "text-anchor": "middle", fill: "#fff", "font-size": 14 }, g)
+    .textContent = `σ = ${s.toFixed(3)}${wins ? " ✓" : ""}`;
+  el("title", {}, g).textContent = `${textOf[id] || ""}\nτ = 0.50 (ניטרלי) · σ = ${s.toFixed(3)}`;
+}
+
+const edgesText = a => a.edges.map(e => `${e.relation === "attack" ? "תוקף את" : "תומך ב-"}${e.relation === "attack" ? " " : ""}${e.to}`).join(", ");
+for (const a of DATA.arguments) {
+  const p = pos(a.id);
+  const g = el("g", { class: "node", "data-id": a.id });
+  el("circle", { cx: p.x, cy: p.y, r: R, fill: COLORS[a.category] || "#9aa1a8",
+                 stroke: decisionColor(a.side === "applicant" ? "violation" : "no_violation"), "stroke-width": 3 }, g);
+  el("text", { x: p.x, y: p.y + 5, "text-anchor": "middle", fill: "#fff", "font-size": 13, "font-weight": 600 }, g).textContent = a.id;
+  el("text", { x: p.x + R + 5, y: p.y + 4, fill: css.getPropertyValue("--muted").trim(), "font-size": 11 }, g)
+    .textContent = a.finalStrength.toFixed(2);
+  el("title", {}, g).textContent = `${a.id} · ${a.edges.map(e => e.relation + "s " + e.to).join(", ")} · ${a.category} · τ ${a.baseScore.toFixed(2)} · σ ${a.finalStrength.toFixed(2)}\n${a.text}`;
+  g.addEventListener("click", () => select(a.id));
+}
+
+document.getElementById("legend").innerHTML =
+  `<span><i style="background:${SUPPORT}"></i>+ תמיכה</span><span><i style="background:${ATTACK}"></i>− התקפה</span>` +
+  Object.entries(COLORS).map(([k, color]) => `<span><i style="background:${color}"></i>${k}</span>`).join("");
+
+const rows = document.getElementById("rows");
+rows.innerHTML = DATA.arguments.map(a =>
+  `<tr id="row-${a.id}"><td><b>${a.id}</b></td><td>${a.side === "applicant" ? "המבקש" : "הממשלה"}</td>
+     <td>${edgesText(a)}</td>
+     <td><span class="chip" style="background:${COLORS[a.category] || "#9aa1a8"}">${a.category}</span></td>
+     <td>${a.baseScore.toFixed(2)}</td><td>${a.finalStrength.toFixed(2)}</td><td class="en"></td><td class="en"></td></tr>`).join("") +
+  (DATA.pruned || []).map(p =>
+  `<tr id="row-${p.id}" style="opacity:0.55"><td><b>${p.id}</b></td><td>${p.side === "applicant" ? "המבקש" : "הממשלה"}</td>
+     <td colspan="4">מוזג אל ${p.duplicateOf} (חוזר על אותה טענה, לא נספר פעמיים)</td><td class="en"></td><td class="en"></td></tr>`).join("");
+DATA.arguments.forEach(a => {
+  const cells = document.querySelectorAll(`#row-${a.id} td.en`);
+  cells[0].textContent = a.text;
+  cells[1].textContent = a.rationale || "";
+});
+(DATA.pruned || []).forEach(p => { document.querySelectorAll(`#row-${p.id} td.en`)[0].textContent = p.text; });
+
+function select(id) {
+  document.querySelectorAll("tr.selected").forEach(r => r.classList.remove("selected"));
+  const row = document.getElementById("row-" + id);
+  row.classList.add("selected");
+  row.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+</script>
+</body>
+</html>

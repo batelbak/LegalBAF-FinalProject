@@ -1,0 +1,219 @@
+{
+  "caseId" : "001-78561",
+  "title" : "Verlagsgruppe News GmbH v. Austria",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.9875602187500001
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.92125
+  } ],
+  "actualOutcome" : "violation",
+  "predictedOutcome" : "violation",
+  "violationStrength" : 0.9875602187500001,
+  "noViolationStrength" : 0.92125,
+  "arguments" : [ {
+    "id" : "A1",
+    "side" : "applicant",
+    "text" : "The applicant company argued that the open letter of Mr Heller fell under the protection of Article 10 of the Convention. It was part of a debate in the media concerning cultural and educational policy which included fundamental political aspects, included true statements of fact and value-judgments based on a factual basis and addressed, inter alia, Mr Westenthaler as leading politician of the FPÖ party.",
+    "category" : "public_interest",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "finalStrength" : 0.85,
+    "edges" : [ {
+      "from" : "A1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Establishes the context of political debate and the high threshold for criticism of politicians.",
+    "factor" : "public_interest",
+    "secondFactor" : "target_status",
+    "concession" : false
+  }, {
+    "id" : "G1",
+    "side" : "government",
+    "text" : "The Government argued that according to the “quotation case-law” of the Austrian courts, the publication of a statement which satisfies the definition of an offence may lead to sanctions against the medium concerned unless there is any objective reason, such as e.g. the protection by a basic right, justifying such statement.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "finalStrength" : 0.3,
+    "edges" : [ {
+      "from" : "G1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Describes the domestic legal framework but does not justify the specific interference under Convention standards.",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A2",
+    "side" : "applicant",
+    "text" : "Consequently, the quotation of parts of this letter also enjoyed the protection of Article 10. In addition, the applicant company did not make the objectionable statements itself but restricted itself to a careful quotation. As criminal proceedings against Mr Heller were at that time pending, this information was of public interest. The structure and wording of the article at issue were neutral.",
+    "category" : "truth_and_verification",
+    "strength" : 0.45,
+    "baseScore" : 0.45,
+    "finalStrength" : 0.135,
+    "edges" : [ {
+      "from" : "A2",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Claims neutral reporting and public interest, but the facts show editorial bias and emphasis.",
+    "factor" : "good_faith",
+    "secondFactor" : "public_interest",
+    "concession" : false
+  }, {
+    "id" : "G2",
+    "side" : "government",
+    "text" : "In the present case, having carefully weighed the freedom of expression against the protection of the reputation of others, the second instance court set out comprehensively the arguments in favour of the application of section 33 of the Media Act. It rightly considered that the statement “spiritually depraved” amounted to an offence and violated the concerned person's right to reputation.",
+    "category" : "other",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.4,
+    "edges" : [ {
+      "from" : "G2",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Asserts the domestic court balanced interests, but the Court often finds such balancing insufficient for press freedom.",
+    "factor" : "domestic_reasoning",
+    "secondFactor" : "competing_interest",
+    "concession" : false
+  }, {
+    "id" : "A3",
+    "side" : "applicant",
+    "text" : "Reporting about pending court proceedings could only be informative if also the subject of these proceedings was mentioned. The domestic courts had interpreted the article at issue and the applicant company's possibility of justifying the quotation of the impugned statements narrowly and in breach with Article 10 of the Convention.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "A3",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Highlights the necessity of quoting the subject to report on the proceedings effectively.",
+    "factor" : "alternatives",
+    "secondFactor" : "public_interest",
+    "concession" : false
+  }, {
+    "id" : "G4",
+    "side" : "government",
+    "text" : "The Government referred in this regard to the Court of Appeal's findings as regards the structure and style of the article and, furthermore, to the article's subtitle which wording between the lines in their opinion called the rejection of the reproach of being “spiritually depraved” into question.",
+    "category" : "content_and_form",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.7,
+    "edges" : [ {
+      "from" : "G4",
+      "to" : "A2",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Points to specific editorial choices (bold text, subtitles) that indicate endorsement rather than neutral reporting.",
+    "factor" : "tone_and_form",
+    "secondFactor" : "good_faith",
+    "concession" : false
+  }, {
+    "id" : "A4",
+    "side" : "applicant",
+    "text" : "The mere fact that a statement had to be considered as an offence within the meaning of the relevant legislation did not imply that a report about such a statement amounted ipso iure to an offence against a person's honour. The wording of section 33 of the Media Act was not in conformity with the requirements of Article 10 of the Convention as it did not provide for protection of a correct quotation.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "finalStrength" : 0.26249999999999996,
+    "edges" : [ {
+      "from" : "A4",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Argues the law lacks a specific exception for neutral quotation, a key structural flaw in the restriction.",
+    "factor" : "legal_basis",
+    "secondFactor" : "alternatives",
+    "concession" : false
+  }, {
+    "id" : "G3",
+    "side" : "government",
+    "text" : "Referring to case-law of the Court of Appeal, the Government asserted that the correct quotation of an insult of one person by another person was protected by Article 10 of the Convention and did not justify forfeiture. In the present case, however, the applicant company had not reported about the pending defamation proceedings in a neutral way but had identified itself with the content of the quoted statements.",
+    "category" : "truth_and_verification",
+    "strength" : 0.65,
+    "baseScore" : 0.65,
+    "finalStrength" : 0.65,
+    "edges" : [ {
+      "from" : "G3",
+      "to" : "A4",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Rebuts the neutral quotation claim by citing the article's editorial stance and emphasis.",
+    "factor" : "good_faith",
+    "secondFactor" : "tone_and_form",
+    "concession" : false
+  }, {
+    "id" : "A5",
+    "side" : "applicant",
+    "text" : "The measure at issue constituted a punishment which nature remained unchanged irrespective of the severity of its consequences. It had suffered material damage from the order of forfeiture.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.35,
+    "baseScore" : 0.35,
+    "finalStrength" : 0.35,
+    "edges" : [ {
+      "from" : "A5",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Focuses on the punitive nature of the sanction, which is relevant but secondary to the justification of the interference.",
+    "factor" : "sanction",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G5",
+    "side" : "government",
+    "text" : "A victim's right would be almost completely void without an adequate protection against abuse of quotations, if a medium was free to publish and add to defamation by third persons. The applicant company had not been deprived of the possibility to inform the public about the fact that criminal proceedings against Mr Heller were pending. Finally, the forfeiture was principally a safeguarding measure containing elements of minor punishment.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "finalStrength" : 0.5,
+    "edges" : [ {
+      "from" : "G5",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Argues the measure was a safeguard and that other means of expression remained available.",
+    "factor" : "alternatives",
+    "secondFactor" : "competing_interest",
+    "concession" : false
+  }, {
+    "id" : "G6",
+    "side" : "government",
+    "text" : "It appeared proportionate as most of the issues of the weekly magazine had, in any way, already been published. The applicant company had not sufficiently substantiated the alleged damage resulting from the forfeiture.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.25,
+    "baseScore" : 0.25,
+    "finalStrength" : 0.25,
+    "edges" : [ {
+      "from" : "G6",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Claims proportionality based on prior publication, but this does not negate the chilling effect of forfeiture.",
+    "factor" : "sanction",
+    "secondFactor" : "reach_and_impact",
+    "concession" : false
+  } ],
+  "pruned" : [ ]
+}

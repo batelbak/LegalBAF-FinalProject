@@ -1,0 +1,224 @@
+{
+  "caseId" : "001-234267",
+  "title" : "Friedrich and Others v. Poland",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.999896875
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.9333100000000001
+  } ],
+  "actualOutcome" : "violation",
+  "predictedOutcome" : "violation",
+  "violationStrength" : 0.999896875,
+  "noViolationStrength" : 0.9333100000000001,
+  "arguments" : [ {
+    "id" : "A1",
+    "side" : "applicant",
+    "text" : "All the applicants argued that they had been participating in a peaceful protest and addressing an important social issue (climate protection and the transition to renewable energy), and that the deployment of armed officers and their lengthy detention had, firstly, interrupted their protest, and secondly, been aimed at intimidating them and discouraging them from protesting in the future.",
+    "category" : "public_interest",
+    "strength" : 0.9,
+    "baseScore" : 0.9,
+    "finalStrength" : 0.9,
+    "edges" : [ {
+      "from" : "A1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Core Article 10 argument: peaceful protest on a major public issue (climate) was interrupted and chilled by State force.",
+    "factor" : "public_interest",
+    "secondFactor" : "reach_and_impact",
+    "concession" : false
+  }, {
+    "id" : "G1",
+    "side" : "government",
+    "text" : "The Government argued that the actions taken by the Border Guard officers had not constituted an interference with the applicants' right to express their views. The Government argued that the applicants had in fact achieved their goal of protesting against the coal economy in Poland by painting and displaying their message and by recording and livestreaming the protest on the Internet.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.1,
+    "baseScore" : 0.1,
+    "finalStrength" : 0.1,
+    "edges" : [ {
+      "from" : "G1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Weak denial of interference; the physical detention and arrest objectively restricted the applicants' freedom of expression.",
+    "factor" : "interference",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A2",
+    "side" : "applicant",
+    "text" : "The applicants claimed that the restrictions on their protest had reflected the Government's policy and systematic practice, which had started in 2016, of limiting the role of civil society. To this end, they submitted a report drawn up by the Helsinki Foundation for Human Rights on the situation of civil-society organisations in Poland.",
+    "category" : "content_and_form",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "finalStrength" : 0.5,
+    "edges" : [ {
+      "from" : "A2",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Contextual argument about systemic civil society restrictions; relevant to the chilling effect but less direct than the specific incident.",
+    "factor" : "reach_and_impact",
+    "secondFactor" : "other",
+    "concession" : false
+  }, {
+    "id" : "G2",
+    "side" : "government",
+    "text" : "The Government also argued that the intervention of the State authorities had been intentionally provoked and had been an intended part of the protest. It was difficult to imagine any subsequent course that the protest could have taken, given that the blocking of the coal cargo ship would inevitably have had to come to an end, sooner or later.",
+    "category" : "prior_conduct",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.4,
+    "edges" : [ {
+      "from" : "G2",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Argues the protest was self-limiting and provoked; weakens the claim that the State's action was the primary cause of the restriction.",
+    "factor" : "prior_conduct",
+    "secondFactor" : "alternatives",
+    "concession" : false
+  }, {
+    "id" : "A3",
+    "side" : "applicant",
+    "text" : "That report concludes that members of non-governmental organisations working in the field of fundamental rights in Poland have been under attack (both physical and through smear campaigns), have encountered increasing difficulties in obtaining public funds, and have experienced the shrinking of the possibility for dialogue with the authorities.",
+    "category" : "content_and_form",
+    "strength" : 0.45,
+    "baseScore" : 0.45,
+    "finalStrength" : 0.45,
+    "edges" : [ {
+      "from" : "A3",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Supports A2 with specific evidence of a hostile environment for NGOs, reinforcing the chilling effect argument.",
+    "factor" : "reach_and_impact",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A4",
+    "side" : "applicant",
+    "text" : "In addition, the seventeenth and eighteenth applicants, who at the time in question were journalists trying to obtain footage and to report on the protest, argued that the unduly long time that it had taken the authorities to check their identities and to inspect their RHIB had constituted abuse of the law for the sole purpose of depriving them of the right to report on the anti-coal protest.",
+    "category" : "other",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "finalStrength" : 0.85,
+    "edges" : [ {
+      "from" : "A4",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Strong argument regarding the specific role of journalists (seventeenth and eighteenth applicants) and the abuse of identity checks to suppress reporting.",
+    "factor" : "speaker_role",
+    "secondFactor" : "procedural_fairness",
+    "concession" : false
+  }, {
+    "id" : "G4",
+    "side" : "government",
+    "text" : "In respect of Article 11, the Government also argued that the demonstration organised by the applicants had not constituted an assembly, because firstly, the seaport had not been a publicly accessible area and secondly, the crew and the passengers of a ship could not, by nature, be defined as an “assembly” within the meaning of Article 11 of the Convention.",
+    "category" : "other",
+    "strength" : 0.05,
+    "baseScore" : 0.05,
+    "finalStrength" : 0.05,
+    "edges" : [ {
+      "from" : "G4",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Irrelevant to the Article 10 complaint; argues about the definition of an assembly under Article 11, which is not the primary issue here.",
+    "factor" : "other",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A5",
+    "side" : "applicant",
+    "text" : "In their view, the authorities (who had been informed of the applicants' profession and their reporting role in respect of the protest) should not have stopped them performing their journalistic duties and should not have arrested them, as they had not posed any threat to public order or safety.",
+    "category" : "other",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "finalStrength" : 0.75,
+    "edges" : [ {
+      "from" : "A5",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Reinforces A4 by emphasizing the lack of threat posed by the journalists and the State's failure to respect their professional duties.",
+    "factor" : "speaker_role",
+    "secondFactor" : "competing_interest",
+    "concession" : false
+  }, {
+    "id" : "G5",
+    "side" : "government",
+    "text" : "The Government also argued that the authorities' intervention had been lawful and that it had pursued a legitimate aim and had been proportionate. They stressed that the protest had been disruptive in that the Rainbow Warrior had prevented all ships from entering or exiting the seaport – including those carrying coal. The applicants' manoeuvres had also endangered the safety of vessels and installations in the seaport.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "G5",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Standard legitimate aim argument (public safety/order); relevant but must be weighed against the proportionality of the response to a peaceful protest.",
+    "factor" : "legitimate_aim",
+    "secondFactor" : "competing_interest",
+    "concession" : false
+  }, {
+    "id" : "A6",
+    "side" : "applicant",
+    "text" : "Their detention for eight hours had prevented them from disseminating information to the public and had had a chilling effect on other journalists – especially given that the measure had been unrecorded.",
+    "category" : "content_and_form",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.8,
+    "edges" : [ {
+      "from" : "A6",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Highlights the specific harm to the press (chilling effect) and the lack of procedural safeguards (unrecorded detention), strengthening the violation claim.",
+    "factor" : "reach_and_impact",
+    "secondFactor" : "procedural_fairness",
+    "concession" : false
+  }, {
+    "id" : "G6",
+    "side" : "government",
+    "text" : "In the Government's view, the disruption of maritime traffic had not constituted a collateral effect of the applicants' protest, but rather an intentional action taken to pressurise the Government into accepting the applicants' demands for the use of coal to be abandoned.",
+    "category" : "content_and_form",
+    "strength" : 0.35,
+    "baseScore" : 0.35,
+    "finalStrength" : 0.35,
+    "edges" : [ {
+      "from" : "G6",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Argues the protest was coercive rather than expressive; weakens the Article 10 protection but is contestable given the peaceful nature of the act.",
+    "factor" : "tone_and_form",
+    "secondFactor" : "incitement",
+    "concession" : false
+  } ],
+  "pruned" : [ {
+    "id" : "G3",
+    "side" : "government",
+    "text" : "The Government stressed that the main purpose of the applicants' protest – which had been to draw attention of the public to the need to abandon coal-based energy – had been achieved through the initial blocking of the unloading of the coal and the painting of the above-mentioned slogan on the cargo ship.",
+    "duplicateOf" : "G1"
+  } ]
+}

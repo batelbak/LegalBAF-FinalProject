@@ -1,0 +1,739 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QBAF Graph</title>
+<style>
+  :root {
+    --bg: #f7f7f5; --panel: #ffffff; --text: #1d1d1f; --muted: #6b6b70; --line: #e2e2e0;
+    --violation: #b03a2e; --no-violation: #1f6f8b;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #161618; --panel: #1f1f22; --text: #ececee; --muted: #9a9aa0; --line: #333338;
+            --violation: #e06c5f; --no-violation: #5fb3d1; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Arial, sans-serif; }
+  main { max-width: 1200px; margin: 0 auto; padding: 24px 16px 48px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  .sub { color: var(--muted); margin: 0 0 20px; }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; margin-bottom: 16px; }
+  .verdict { display: flex; flex-wrap: wrap; gap: 24px; align-items: center; }
+  .verdict .item b { display: block; font-size: 13px; color: var(--muted); font-weight: 500; }
+  .verdict .item span { font-size: 18px; font-weight: 600; }
+  .ok { color: #2e8b57; } .bad { color: #c0392b; }
+  .bars { flex: 1 1 320px; }
+  .bar { display: flex; align-items: center; gap: 8px; margin: 4px 0; }
+  .bar .label { width: 120px; font-size: 13px; }
+  .bar .track { flex: 1; height: 14px; background: var(--line); border-radius: 7px; overflow: hidden; }
+  .bar .fill { height: 100%; border-radius: 7px; }
+  .bar .num { width: 52px; font-variant-numeric: tabular-nums; font-size: 13px; text-align: left; }
+  svg { width: 100%; height: auto; display: block; direction: ltr; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; margin-top: 8px; }
+  .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-left: 6px; vertical-align: -1px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: right; padding: 8px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 500; font-size: 13px; }
+  td.en { direction: ltr; text-align: left; }
+  tr.selected { background: color-mix(in srgb, var(--no-violation) 14%, transparent); }
+  .chip { display: inline-block; padding: 1px 8px; border-radius: 10px; color: #fff; font-size: 12px; white-space: nowrap; }
+  .table-wrap { overflow-x: auto; }
+  .node { cursor: pointer; }
+</style>
+</head>
+<body>
+<main>
+  <h1 id="title"></h1>
+  <p class="sub">גרף QBAF (Baroni, Rago &amp; Toni 2019) עם שני קודקודי החלטה: V — הפרה, NV — אין הפרה. כל טיעון תוקף (−, מקווקו) או תומך (+, רציף) בהחלטה ו/או בטיעונים אחרים — טיעון אחד יכול לענות לכמה קודקודים.
+    השופט קובע ציון בסיס τ לכל טיעון; העוצמה הסופית σ מחושבת בסמנטיקה הדרגתית (ברירת מחדל DF-QuAD). שתי ההחלטות מתחילות ב-0.5, ומנצחת ההחלטה שה-σ שלה גבוה יותר.</p>
+
+  <section class="panel verdict">
+    <div class="item"><b>הכרעת המערכת</b><span id="predicted"></span></div>
+    <div class="item"><b>הכרעת בית הדין</b><span id="actual"></span></div>
+    <div class="item"><b>התאמה</b><span id="match"></span></div>
+    <div class="bars" id="bars"></div>
+  </section>
+
+  <section class="panel">
+    <svg id="graph" role="img" aria-label="QBAF graph"></svg>
+    <div class="legend" id="legend"></div>
+  </section>
+
+  <section class="panel table-wrap">
+    <table>
+      <thead><tr><th>#</th><th>צד</th><th>יחס</th><th>קטגוריה</th><th>τ</th><th>σ</th><th>טיעון</th><th>נימוק השופט</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </section>
+</main>
+<script>
+const DATA = {
+  "caseId" : "001-114273",
+  "title" : "PETA Deutschland v. Germany",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.9920179441
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.9999998245701999
+  } ],
+  "actualOutcome" : "no_violation",
+  "predictedOutcome" : "no_violation",
+  "violationStrength" : 0.9920179441,
+  "noViolationStrength" : 0.9999998245701999,
+  "arguments" : [ {
+    "id" : "A1",
+    "side" : "applicant",
+    "text" : "The applicant association submitted, in particular, that the impugned decision was based on a wrong assessment of the facts. It was not true that the impugned posters equalised the pictures of the Holocaust and the pictures of intensive mass animal farming, they merely showed disturbing similarities of the treatment of Holocaust victims and animals.",
+    "category" : "truth_and_verification",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "finalStrength" : 0.3,
+    "edges" : [ {
+      "from" : "A1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Contestable factual interpretation; the visual juxtaposition strongly implies equality, making this a weak argument.",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G1",
+    "side" : "government",
+    "text" : "The Government considered that the civil injunction was justified under Article 10 § 2 of the Convention. The German courts had struck a fair balance between the applicant association's right to freedom of expression and the personality rights of the plaintiffs in the instant proceedings, thus staying within their margin of appreciation.",
+    "category" : "other",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "finalStrength" : 0.85,
+    "edges" : [ {
+      "from" : "G1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Core argument relying on the margin of appreciation and the domestic courts' balancing of interests.",
+    "factor" : "domestic_reasoning",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A2",
+    "side" : "applicant",
+    "text" : "Even if one should assume that the representations postulated equality between the depicted humans and animals, this was not suited to debase the depicted Holocaust victims. According to the applicant association's conviction, which was increasingly shared within society, animals had to be regarded as equal fellow creatures.",
+    "category" : "content_and_form",
+    "strength" : 0.25,
+    "baseScore" : 0.25,
+    "finalStrength" : 0.25,
+    "edges" : [ {
+      "from" : "A2",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Subjective moral conviction does not override the objective legal assessment of dignity and context.",
+    "factor" : "tone_and_form",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G2",
+    "side" : "government",
+    "text" : "The interference with the applicant association's right to freedom of expression had been in accordance with the law and necessary in a democratic society in order to protect the plaintiffs' personality rights. The legal prerequisites for a civil injunction were clearly defined by the established domestic case-law.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.7,
+    "edges" : [ {
+      "from" : "G2",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Establishes the legal basis and foreseeability, a prerequisite for any restriction under Article 10.",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A3",
+    "side" : "applicant",
+    "text" : "The poster campaign was in no way intended to debase or insult the persons represented on the posters and did not violate any of the plaintiffs' rights. It was neither trivialising the suffering, nor did it have any anti-Semitic background. The applicant association pointed out that the posters did not depict the applicants and that it was not even certain that all the persons depicted on the photographs were of Jewish Faith.",
+    "category" : "content_and_form",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.4,
+    "edges" : [ {
+      "from" : "A3",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Lack of intent to insult is relevant but does not negate the objective impact on dignity.",
+    "factor" : "tone_and_form",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G3",
+    "side" : "government",
+    "text" : "Under these provisions, it was irrelevant if the applicant association had the intention of violating the plaintiffs' personality rights.",
+    "category" : "content_and_form",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "G3",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Correctly notes that objective impact matters more than subjective intent in personality rights cases.",
+    "factor" : "tone_and_form",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A4",
+    "side" : "applicant",
+    "text" : "Many persons of Jewish origin would not consider that such a comparison would violate their personality rights and had even made such comparisons in their own publications or had participated in the original planning of the campaign. Holocaust comparisons were not unlawful and had been widely used in public debate.",
+    "category" : "public_interest",
+    "strength" : 0.2,
+    "baseScore" : 0.2,
+    "finalStrength" : 0.2,
+    "edges" : [ {
+      "from" : "A4",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Generalized claims about public opinion are weak against specific legal protections for Holocaust victims.",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G4",
+    "side" : "government",
+    "text" : "The civil injunction pursued the legitimate aim of protecting the plaintiffs' personality rights and was necessary in a democratic society for the protection of those rights. The domestic courts had carefully weighed the conflicting interests, thereby taking into account the importance of the right to freedom of expression in a democratic society.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "finalStrength" : 0.75,
+    "edges" : [ {
+      "from" : "G4",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Reiterates the legitimate aim and the careful balancing by domestic courts, reinforcing the margin of appreciation.",
+    "factor" : "legitimate_aim",
+    "secondFactor" : "domestic_reasoning",
+    "concession" : false
+  }, {
+    "id" : "A5",
+    "side" : "applicant",
+    "text" : "The Supreme Court of Austria, in its decision given on 12 October 2006 had rejected a request for granting a civil injunction against the publication of the impugned posters in Austria.",
+    "category" : "other",
+    "strength" : 0.15,
+    "baseScore" : 0.15,
+    "finalStrength" : 0.15,
+    "edges" : [ {
+      "from" : "A5",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Foreign case law is not binding and does not override the specific context of German history and law.",
+    "factor" : "other",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G5",
+    "side" : "government",
+    "text" : "In contrast to the legal situation in Austria, there was no doubt under German law that the plaintiffs, in their capacity as Jews living in Germany, were entitled to rely on their own personality rights in the instant case.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.65,
+    "baseScore" : 0.65,
+    "finalStrength" : 0.65,
+    "edges" : [ {
+      "from" : "G5",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Clarifies the standing of the plaintiffs under German law, countering the applicant's jurisdictional arguments.",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A6",
+    "side" : "applicant",
+    "text" : "The applicant association did not contest that the legal prerequisites for granting a civil injunction were laid down in the law as defined in the established case-law of the German courts. However, these prerequisites had not been met in the instant case.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "finalStrength" : 0.3,
+    "edges" : [ {
+      "from" : "A6",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Concedes the legal framework exists but disputes its application, a standard but weak procedural argument.",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : true
+  }, {
+    "id" : "G6",
+    "side" : "government",
+    "text" : "In its judgment of 18 September 1979 (no. VI ZR 140/78), which concerned the denial of the Holocaust, the Federal Court of Justice established that all persons of Jewish origin had the right to rely on their own personality rights, irrespective of the question if they had been born after the end of National Socialism and if all their ancestors were of Jewish descent.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.49,
+    "edges" : [ {
+      "from" : "G6",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Cites specific precedent establishing the right of Jewish persons to claim personality rights in this context.",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A7",
+    "side" : "applicant",
+    "text" : "In particular, it had not been foreseeable for the applicant association that the publication of the impugned depictions would, in the domestic courts' view, violate the personality rights of the Jews living in Germany. Contrary to the Government's submissions, the question of whether the plaintiffs were concerned in this case was not clearly evaluated under German law.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.35,
+    "baseScore" : 0.35,
+    "finalStrength" : 0.35,
+    "edges" : [ {
+      "from" : "A7",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Claims lack of foreseeability, but the legal principles regarding Holocaust victims are well-established in Germany.",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G7",
+    "side" : "government",
+    "text" : "The Federal Constitutional Court had correctly applied these principles in the instant case.",
+    "category" : "other",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "G7",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Points to the Federal Constitutional Court's approval, indicating the domestic reasoning was robust.",
+    "factor" : "domestic_reasoning",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A8",
+    "side" : "applicant",
+    "text" : "The case law quoted by the Government exclusively referred to the denial of the Holocaust, and was thus not applicable in the instant case. The decisions in this respect were devoid of any legal basis and had thus to be considered as being arbitrary.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "finalStrength" : 0.3,
+    "edges" : [ {
+      "from" : "A8",
+      "to" : "G6",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Attempts to distinguish the precedent, but the underlying principle of protecting Holocaust memory is broad.",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G8",
+    "side" : "government",
+    "text" : "The Government considered that they should be granted a wide margin of appreciation allowing a generous definition of the group of affected persons. This applied, in particular, in light of Germany's history, which meant that it was hardly conceivable that a German court would reach a similar conclusion as the Austrian Supreme Court.",
+    "category" : "other",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.8,
+    "edges" : [ {
+      "from" : "G8",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Invokes the margin of appreciation based on Germany's specific historical responsibility, a strong contextual factor.",
+    "factor" : "domestic_reasoning",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A9",
+    "side" : "applicant",
+    "text" : "The applicant association further submitted that the interference with their Convention rights had not been necessary in a democratic society.",
+    "category" : "other",
+    "strength" : 0.2,
+    "baseScore" : 0.2,
+    "finalStrength" : 0.2,
+    "edges" : [ {
+      "from" : "A9",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "A general assertion of necessity without specific legal reasoning, making it weak.",
+    "factor" : "necessity_overall",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G9",
+    "side" : "government",
+    "text" : "Given its historical responsibility, it was Germany's duty to ensure that violations of personality rights could be claimed in connection with the Holocaust. The individuals depicted on the photographs were, almost without exception, unable to do this themselves.",
+    "category" : "other",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "finalStrength" : 0.75,
+    "edges" : [ {
+      "from" : "G9",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Highlights the state's duty to protect the dignity of Holocaust victims, a compelling moral and legal argument.",
+    "factor" : "competing_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A10",
+    "side" : "applicant",
+    "text" : "The domestic courts had failed to consider that, under the Court's case-law, freedom of expression constituted one of the essential foundations of a democratic society and that a special degree of protection was afforded to expressions of opinions which were made in the course of a debate on matters of public interest.",
+    "category" : "public_interest",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.4,
+    "edges" : [ {
+      "from" : "A10",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Cites general principles of freedom of expression, but fails to address the specific gravity of the content.",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G10",
+    "side" : "government",
+    "text" : "It followed that it had to be assumed under the Convention that there was a sufficient direct connection between the applicant's poster campaign and the plaintiffs' personality rights. It was therefore irrelevant whether the individuals depicted on the photographs or their descendants would have wished the issue of the civil injunction.",
+    "category" : "other",
+    "strength" : 0.65,
+    "baseScore" : 0.65,
+    "finalStrength" : 0.65,
+    "edges" : [ {
+      "from" : "G10",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Establishes the direct link between the campaign and the plaintiffs' rights, countering the 'no standing' argument.",
+    "factor" : "competing_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A11",
+    "side" : "applicant",
+    "text" : "The applicant association accepted that the historical background in Germany made it necessary to apply specific criteria enabling every person of Jewish origin to take steps against anti-Semitic discrimination. However, this approach was taken too far if every depiction of a person of Jewish origin was automatically considered collective insult.",
+    "category" : "other",
+    "strength" : 0.35,
+    "baseScore" : 0.35,
+    "finalStrength" : 0.35,
+    "edges" : [ {
+      "from" : "A11",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Concedes the need for protection but argues against automatic collective insult, a nuanced but weak point.",
+    "factor" : "competing_interest",
+    "secondFactor" : null,
+    "concession" : true
+  }, {
+    "id" : "G11",
+    "side" : "government",
+    "text" : "The attack on the personality rights did not consist in the depiction of specific persons in the photographs, but rather in the applicant's use of concentration camp photographs for their campaign. It was, furthermore, irrelevant if all of the persons depicted were of Jewish faith, as the Holocaust aimed to destroy all Jews living in Europe and the overwhelming majority of the victims during this period were of Jewish origin.",
+    "category" : "content_and_form",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "G11",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Clarifies that the violation lies in the use of the images, not just the depiction, strengthening the legal basis.",
+    "factor" : "tone_and_form",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A12",
+    "side" : "applicant",
+    "text" : "The applicant association considered that it was thus not even necessary to strike a balance between any competing interests. Even if such a balance was to be struck, the applicant association's right to freedom of expression had to take precedence.",
+    "category" : "other",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "finalStrength" : 0.3,
+    "edges" : [ {
+      "from" : "A12",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Asserts that freedom of expression should prevail, but ignores the specific context of Holocaust imagery.",
+    "factor" : "competing_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G12",
+    "side" : "government",
+    "text" : "According to the Government, the domestic courts had given extensive and relevant reasons for letting the plaintiffs' personality rights prevail over the applicant's right to freedom of expression. They had, in particular, taken into account that the applicant association intended to express itself on a subject of public interest and that it did neither intend to debase the victims of the Holocaust nor to banalise their suffering.",
+    "category" : "other",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.7,
+    "edges" : [ {
+      "from" : "G12",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Emphasizes that domestic courts considered the public interest and lack of intent to debase, showing thorough balancing.",
+    "factor" : "domestic_reasoning",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A13",
+    "side" : "applicant",
+    "text" : "The German courts had failed to weigh the competing interests, having particular regard to the fact that the applicant association pursued objectives of the highest ethical and moral standards, as was further supported by the fact that the protection of animal rights was expressly mentioned in Article 20 a of the German Basic Law.",
+    "category" : "other",
+    "strength" : 0.25,
+    "baseScore" : 0.25,
+    "finalStrength" : 0.25,
+    "edges" : [ {
+      "from" : "A13",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Argues that the courts failed to weigh the ethical standards of animal rights, a subjective and weak point.",
+    "factor" : "competing_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G13",
+    "side" : "government",
+    "text" : "On the other hand, the domestic courts had taken into account the gravity of the violation of the plaintiffs' personality rights. Furthermore, it had to be considered that the sanction imposed on the applicant association had not been very severe and that the applicant association had numerous other possibilities to express their protest against mass animal farming.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.48,
+    "edges" : [ {
+      "from" : "G13",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Notes the mild sanction and availability of alternatives, supporting the proportionality of the restriction.",
+    "factor" : "sanction",
+    "secondFactor" : "alternatives",
+    "concession" : false
+  }, {
+    "id" : "A14",
+    "side" : "applicant",
+    "text" : "Due to sensory overload through commercials and advertisements, the applicant association was dependent on gaining attention for its cause in drastic ways. It thus did not matter that the applicant association would have had other means at its disposal to express its opinion.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.2,
+    "baseScore" : 0.2,
+    "finalStrength" : 0.2,
+    "edges" : [ {
+      "from" : "A14",
+      "to" : "G13",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Claims that drastic measures are necessary for attention, but this does not justify violating dignity.",
+    "factor" : "alternatives",
+    "secondFactor" : null,
+    "concession" : false
+  } ],
+  "pruned" : [ ]
+};
+
+const COLORS = {
+  public_interest: "#2f7fc1", status_of_person: "#8e5bb5", prior_conduct: "#c2408a",
+  truth_and_verification: "#1a9a7f", content_and_form: "#d3732a", severity_of_sanction: "#b8962e",
+  lawfulness_and_aim: "#6b7785", other: "#9aa1a8"
+};
+const LABELS = { violation: "הפרה", no_violation: "אין הפרה" };
+const css = getComputedStyle(document.documentElement);
+const decisionColor = d => css.getPropertyValue(d === "violation" ? "--violation" : "--no-violation").trim();
+
+document.getElementById("title").textContent = DATA.title + " (" + DATA.caseId + ")";
+document.getElementById("predicted").textContent = LABELS[DATA.predictedOutcome] || DATA.predictedOutcome;
+document.getElementById("actual").textContent = LABELS[DATA.actualOutcome] || "לא נרשמה";
+const match = document.getElementById("match");
+// תיקי ציון המודל (data/model-score) נשמרים בלי הכרעת בית הדין
+if (DATA.actualOutcome) {
+  match.textContent = DATA.predictedOutcome === DATA.actualOutcome ? "✓ נכון" : "✗ לא נכון";
+  match.className = DATA.predictedOutcome === DATA.actualOutcome ? "ok" : "bad";
+}
+
+const DECISIONS = ["V", "NV"];
+const isDecision = id => DECISIONS.includes(id);
+const strengthOfDecision = { V: DATA.violationStrength, NV: DATA.noViolationStrength };
+const outcomeOf = { V: "violation", NV: "no_violation" };
+const textOf = Object.fromEntries((DATA.decisions || []).map(d => [d.id, d.text]));
+const bar = id => {
+  const s = strengthOfDecision[id];
+  return `<div class="bar"><span class="label">σ(${id}) ${LABELS[outcomeOf[id]]}</span>
+     <span class="track"><span class="fill" style="display:block;width:${s * 100}%;background:${decisionColor(outcomeOf[id])}"></span></span>
+     <span class="num">${s.toFixed(3)}</span></div>`;
+};
+document.getElementById("bars").innerHTML = bar("V") + bar("NV");
+
+// שכבות לפי המרחק הקצר מקודקוד החלטה. טיעון יכול לענות לכמה קודקודים: היעד הקרוב ביותר להחלטה קובע את מקומו
+const EDGES = DATA.arguments.flatMap(a => a.edges);
+const depth = { V: 0, NV: 0 }, parent = {};
+for (let changed = true; changed;) {
+  changed = false;
+  for (const e of EDGES) {
+    if (depth[e.to] == null) continue;
+    if (depth[e.from] == null || depth[e.to] + 1 < depth[e.from]) { depth[e.from] = depth[e.to] + 1; parent[e.from] = e.to; changed = true; }
+  }
+}
+const children = { ROOT: ["V", "NV"], V: [], NV: [] };
+DATA.arguments.forEach(a => { children[a.id] = []; });
+DATA.arguments.forEach(a => children[parent[a.id] ?? (a.side === "applicant" ? "V" : "NV")].push(a.id));
+let leaf = 0;
+const col = {};
+const place = id => {
+  if (!children[id].length) return (col[id] = leaf++);
+  const cs = children[id].map(place);
+  return (col[id] = (cs[0] + cs[cs.length - 1]) / 2);
+};
+place("ROOT");
+const maxDepth = Math.max(1, ...Object.values(depth));
+const W = Math.max(1000, leaf * 64 + 80), gapX = (W - 80) / Math.max(1, leaf), gapY = 110, R = 20;
+const height = 90 + maxDepth * gapY + 50;
+const pos = id => ({ x: 40 + gapX * (col[id] + 0.5), y: 50 + (depth[id] ?? 1) * gapY });
+const svg = document.getElementById("graph");
+svg.setAttribute("viewBox", `0 0 ${W} ${height}`);
+const NS = "http://www.w3.org/2000/svg";
+const el = (tag, attrs, parentNode = svg) => {
+  const e = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  parentNode.appendChild(e);
+  return e;
+};
+const ATTACK = "#B5532A", SUPPORT = "#2E7D4F";
+const defs = el("defs", {});
+for (const [id, color] of [["attack", ATTACK], ["support", SUPPORT]]) {
+  const m = el("marker", { id: "arrow-" + id, viewBox: "0 0 10 10", refX: 8.5, refY: 5, markerWidth: 8, markerHeight: 8,
+                           markerUnits: "userSpaceOnUse", orient: "auto-start-reverse" }, defs);
+  el("path", { d: "M 0 1 L 9 5 L 0 9 z", fill: color }, m);
+}
+const strengthOf = Object.fromEntries(DATA.arguments.map(a => [a.id, a.finalStrength]));
+const BOX_W = 200, BOX_H = 60;
+const anchor = (t, from, toDecision) => {
+  if (toDecision) return { x: Math.max(t.x - BOX_W / 2 + 14, Math.min(t.x + BOX_W / 2 - 14, from.x)), y: t.y + BOX_H / 2 };
+  const dx = from.x - t.x, dy = from.y - t.y, d = Math.hypot(dx, dy) || 1;
+  return { x: t.x + (dx / d) * (R + 3), y: t.y + (dy / d) * (R + 3) };
+};
+
+for (const e of EDGES) {
+  const p = pos(e.from), t = pos(e.to);
+  const attack = e.relation === "attack";
+  const end = anchor(t, p, isDecision(e.to));
+  let d, mx, my;
+  if (parent[e.from] === e.to) {
+    const sy = p.y - R, cy = (sy + end.y) / 2;
+    d = `M ${p.x} ${sy} C ${p.x} ${cy}, ${end.x} ${cy}, ${end.x} ${end.y}`;
+    mx = (p.x + end.x) / 2; my = cy;
+  } else {
+    const start = anchor(p, t, false);
+    const dx = end.x - start.x, dy = end.y - start.y, len = Math.hypot(dx, dy) || 1, bend = Math.min(60, len * 0.22);
+    const cx = (start.x + end.x) / 2 - (dy / len) * bend, cy = (start.y + end.y) / 2 + (dx / len) * bend;
+    d = `M ${start.x} ${start.y} Q ${cx} ${cy}, ${end.x} ${end.y}`;
+    mx = 0.25 * start.x + 0.5 * cx + 0.25 * end.x; my = 0.25 * start.y + 0.5 * cy + 0.25 * end.y;
+  }
+  el("path", { d, fill: "none", stroke: attack ? ATTACK : SUPPORT, "stroke-width": 1.2 + strengthOf[e.from] * 5,
+               "stroke-dasharray": attack ? "7 4" : "none", "stroke-opacity": parent[e.from] === e.to ? 0.85 : 0.6,
+               "marker-end": `url(#arrow-${attack ? "attack" : "support"})` });
+  el("text", { x: mx, y: my + 5, "text-anchor": "middle", "font-size": 16, "font-weight": 700,
+               fill: attack ? ATTACK : SUPPORT }).textContent = attack ? "−" : "+";
+}
+
+// שני קודקודי ההחלטה. ההחלטה המנצחת מודגשת במסגרת עבה; השנייה שקופה למחצה
+for (const id of DECISIONS) {
+  const cp = pos(id), s = strengthOfDecision[id], wins = DATA.predictedOutcome === outcomeOf[id];
+  const g = el("g", { opacity: wins || DATA.predictedOutcome === "undecided" ? 1 : 0.55 });
+  el("rect", { x: cp.x - BOX_W / 2, y: cp.y - BOX_H / 2, width: BOX_W, height: BOX_H, rx: 10,
+               fill: decisionColor(outcomeOf[id]), stroke: wins ? css.getPropertyValue("--text").trim() : "none",
+               "stroke-width": wins ? 3 : 0 }, g);
+  el("text", { x: cp.x, y: cp.y - 4, "text-anchor": "middle", fill: "#fff", "font-size": 15, "font-weight": 600 }, g)
+    .textContent = `${id} · ${LABELS[outcomeOf[id]]}`;
+  el("text", { x: cp.x, y: cp.y + 18, "text-anchor": "middle", fill: "#fff", "font-size": 14 }, g)
+    .textContent = `σ = ${s.toFixed(3)}${wins ? " ✓" : ""}`;
+  el("title", {}, g).textContent = `${textOf[id] || ""}\nτ = 0.50 (ניטרלי) · σ = ${s.toFixed(3)}`;
+}
+
+const edgesText = a => a.edges.map(e => `${e.relation === "attack" ? "תוקף את" : "תומך ב-"}${e.relation === "attack" ? " " : ""}${e.to}`).join(", ");
+for (const a of DATA.arguments) {
+  const p = pos(a.id);
+  const g = el("g", { class: "node", "data-id": a.id });
+  el("circle", { cx: p.x, cy: p.y, r: R, fill: COLORS[a.category] || "#9aa1a8",
+                 stroke: decisionColor(a.side === "applicant" ? "violation" : "no_violation"), "stroke-width": 3 }, g);
+  el("text", { x: p.x, y: p.y + 5, "text-anchor": "middle", fill: "#fff", "font-size": 13, "font-weight": 600 }, g).textContent = a.id;
+  el("text", { x: p.x + R + 5, y: p.y + 4, fill: css.getPropertyValue("--muted").trim(), "font-size": 11 }, g)
+    .textContent = a.finalStrength.toFixed(2);
+  el("title", {}, g).textContent = `${a.id} · ${a.edges.map(e => e.relation + "s " + e.to).join(", ")} · ${a.category} · τ ${a.baseScore.toFixed(2)} · σ ${a.finalStrength.toFixed(2)}\n${a.text}`;
+  g.addEventListener("click", () => select(a.id));
+}
+
+document.getElementById("legend").innerHTML =
+  `<span><i style="background:${SUPPORT}"></i>+ תמיכה</span><span><i style="background:${ATTACK}"></i>− התקפה</span>` +
+  Object.entries(COLORS).map(([k, color]) => `<span><i style="background:${color}"></i>${k}</span>`).join("");
+
+const rows = document.getElementById("rows");
+rows.innerHTML = DATA.arguments.map(a =>
+  `<tr id="row-${a.id}"><td><b>${a.id}</b></td><td>${a.side === "applicant" ? "המבקש" : "הממשלה"}</td>
+     <td>${edgesText(a)}</td>
+     <td><span class="chip" style="background:${COLORS[a.category] || "#9aa1a8"}">${a.category}</span></td>
+     <td>${a.baseScore.toFixed(2)}</td><td>${a.finalStrength.toFixed(2)}</td><td class="en"></td><td class="en"></td></tr>`).join("") +
+  (DATA.pruned || []).map(p =>
+  `<tr id="row-${p.id}" style="opacity:0.55"><td><b>${p.id}</b></td><td>${p.side === "applicant" ? "המבקש" : "הממשלה"}</td>
+     <td colspan="4">מוזג אל ${p.duplicateOf} (חוזר על אותה טענה, לא נספר פעמיים)</td><td class="en"></td><td class="en"></td></tr>`).join("");
+DATA.arguments.forEach(a => {
+  const cells = document.querySelectorAll(`#row-${a.id} td.en`);
+  cells[0].textContent = a.text;
+  cells[1].textContent = a.rationale || "";
+});
+(DATA.pruned || []).forEach(p => { document.querySelectorAll(`#row-${p.id} td.en`)[0].textContent = p.text; });
+
+function select(id) {
+  document.querySelectorAll("tr.selected").forEach(r => r.classList.remove("selected"));
+  const row = document.getElementById("row-" + id);
+  row.classList.add("selected");
+  row.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+</script>
+</body>
+</html>

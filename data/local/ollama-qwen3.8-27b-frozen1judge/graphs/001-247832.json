@@ -1,0 +1,219 @@
+{
+  "caseId" : "001-247832",
+  "title" : "SIC - Sociedade Independente de Comunicação, S.A v. Portugal (no. 2)",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.9475
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.999622
+  } ],
+  "actualOutcome" : "no_violation",
+  "predictedOutcome" : "no_violation",
+  "violationStrength" : 0.9475,
+  "noViolationStrength" : 0.999622,
+  "arguments" : [ {
+    "id" : "A1",
+    "side" : "applicant",
+    "text" : "The applicant company submitted that the Supreme Court's judgment of 16 June 2020 constituted a disproportionate interference with its right to freedom of expression, and specifically its freedoms of satire, parody and content programming. It maintained that the interference lacked a lawful basis, as M.G. and M.C. had given their tacit consent to the recording of their image under Articles 79 (1) and 217 of the Civil Code.",
+    "category" : "other",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "finalStrength" : 0.3,
+    "edges" : [ {
+      "from" : "A1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "General claim of disproportion and legal error, lacking specific legal analysis.",
+    "factor" : "necessity_overall",
+    "secondFactor" : "legal_basis",
+    "concession" : false
+  }, {
+    "id" : "G1",
+    "side" : "government",
+    "text" : "The Government acknowledged that the compensation imposed on the applicant company constituted an interference with its right to freedom of expression, namely its right to broadcast cultural and artistic content.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.1,
+    "baseScore" : 0.1,
+    "finalStrength" : 0.1,
+    "edges" : [ {
+      "from" : "G1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Standard admission of interference, a necessary procedural step but not a substantive argument.",
+    "factor" : "interference",
+    "secondFactor" : null,
+    "concession" : true
+  }, {
+    "id" : "A2",
+    "side" : "applicant",
+    "text" : "It further argued that the notion of consent as defined by the Personal Data Protection Law - and applied by the Supreme Court - did not apply in the present case, as that regime had been created to establish a lawful basis for the treatment of personal data and not to protect personality rights such as the right to one's image.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.4,
+    "edges" : [ {
+      "from" : "A2",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Technical legal argument about the scope of data protection law vs civil rights.",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G2",
+    "side" : "government",
+    "text" : "Nevertheless, it maintained that it had had a basis in both civil and constitutional law - namely Article 79 (1) of the Civil Code and Article 26 (1) of the Constitution - and had pursued the legitimate aim of protecting the rights of M.G. and M.C. to their image and to respect for their private life.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.7,
+    "edges" : [ {
+      "from" : "G2",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Identifies clear legal basis and legitimate aim, satisfying the first two Article 10 criteria.",
+    "factor" : "legal_basis",
+    "secondFactor" : "legitimate_aim",
+    "concession" : false
+  }, {
+    "id" : "A3",
+    "side" : "applicant",
+    "text" : "Furthermore, the applicant company contended that the interference did not pursue the legitimate aim of “the protection of the reputation or rights of others” as two-thirds of the compensation it had been ordered to pay was punitive damages, which had had a purely repressive purpose with no basis in domestic law.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "finalStrength" : 0.5,
+    "edges" : [ {
+      "from" : "A3",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Challenges the legitimate aim by arguing punitive damages are repressive, not protective.",
+    "factor" : "legitimate_aim",
+    "secondFactor" : "sanction",
+    "concession" : false
+  }, {
+    "id" : "G3",
+    "side" : "government",
+    "text" : "The Government further contended that, when assessed against the criteria laid down in Von Hannover v. Germany (no. 2) ([GC], nos. 40660/08 and 60641/08, §§ 108-113, ECHR 2012), the interference had clearly been necessary. They began by asserting that the television series was in the nature of entertainment content, primarily intended to attract viewers. It argued that therefore no debate of general interest was involved.",
+    "category" : "public_interest",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "G3",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Argues lack of public interest, weakening the applicant's Article 10 protection.",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A4",
+    "side" : "applicant",
+    "text" : "It also submitted that the interference in question was not necessary in a democratic society since the Supreme Court had failed to identify what element of the right to freedom of expression was involved, to adequately assess all the relevant competing interests or to consider the potential chilling effect of its decision. It also argued that the sanction imposed had been excessive.",
+    "category" : "other",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "finalStrength" : 0.5,
+    "edges" : [ {
+      "from" : "A4",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Claims domestic courts failed to balance interests and consider chilling effects.",
+    "factor" : "domestic_reasoning",
+    "secondFactor" : "sanction",
+    "concession" : false
+  }, {
+    "id" : "G4",
+    "side" : "government",
+    "text" : "The Government also observed that M.G. and M.C. were private individuals who had not been known to the public before these events. Given their prior conduct and the specific circumstances of the case, it could not reasonably be concluded that they had tacitly consented to the editing and subsequent broadcasting of their image for promotional purposes, portraying them in an exceptional and unpredictable situation.",
+    "category" : "status_of_person",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.8,
+    "edges" : [ {
+      "from" : "G4",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Strong argument that private individuals did not consent to promotional use of their image.",
+    "factor" : "target_status",
+    "secondFactor" : "prior_conduct",
+    "concession" : false
+  }, {
+    "id" : "G5",
+    "side" : "government",
+    "text" : "Lastly, the Government underlined the way the recording had been edited, taking the events out of context and ridiculing M.G. and M.C., and emphasised that the broadcast had led to serious and grave consequences for their private lives.",
+    "category" : "content_and_form",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "finalStrength" : 0.75,
+    "edges" : [ {
+      "from" : "G5",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Highlights the harmful impact of editing and broadcasting private individuals' distress.",
+    "factor" : "reach_and_impact",
+    "secondFactor" : "competing_interest",
+    "concession" : false
+  }, {
+    "id" : "G6",
+    "side" : "government",
+    "text" : "The Government pointed out that the applicant company had been contacted by M.G. and M.C., but had failed to take any steps to address their concerns. They argued that its conduct had been reprehensible, and that the use of M.G. and M.C.'s images solely for comedic and commercial purposes, and without their consent, could not qualify for protection under the right to freedom of expression.",
+    "category" : "truth_and_verification",
+    "strength" : 0.65,
+    "baseScore" : 0.65,
+    "finalStrength" : 0.65,
+    "edges" : [ {
+      "from" : "G6",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Argues applicant's refusal to remove content shows bad faith and lack of consent.",
+    "factor" : "good_faith",
+    "secondFactor" : "prior_conduct",
+    "concession" : false
+  }, {
+    "id" : "G7",
+    "side" : "government",
+    "text" : "The Government therefore concluded that the sanction imposed had been proportionate to the legitimate aim of protecting M.G. and M.C.'s right to their private life.",
+    "category" : "other",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "G7",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Concluding proportionality argument, supported by the specific facts of the case.",
+    "factor" : "necessity_overall",
+    "secondFactor" : null,
+    "concession" : false
+  } ],
+  "pruned" : [ ]
+}

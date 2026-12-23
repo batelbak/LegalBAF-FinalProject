@@ -1,0 +1,219 @@
+{
+  "caseId" : "001-153803",
+  "title" : "Armellini and Others v. Austria",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.892
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.9942759999999999
+  } ],
+  "actualOutcome" : "no_violation",
+  "predictedOutcome" : "no_violation",
+  "violationStrength" : 0.892,
+  "noViolationStrength" : 0.9942759999999999,
+  "arguments" : [ {
+    "id" : "A1",
+    "side" : "applicant",
+    "text" : "The applicants submitted that the subject matter of the articles published in the applicant company's newspaper concerned issues of particular public interest, namely fraud connected with manipulated football games.",
+    "category" : "public_interest",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "A1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Establishes the core public interest in reporting on match-fixing, a key factor in Article 10 analysis.",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G1",
+    "side" : "government",
+    "text" : "The Government submitted that the articles at issue concerned a matter of public interest which also extended to the identity of A.T., D.G. and A.I., who had to be considered as public figures, since they played for an Austrian football club in the First League at the time.",
+    "category" : "status_of_person",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "finalStrength" : 0.5,
+    "edges" : [ {
+      "from" : "G1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Concedes public interest but asserts the players are public figures, limiting the protection of their reputation.",
+    "factor" : "target_status",
+    "secondFactor" : "public_interest",
+    "concession" : true
+  }, {
+    "id" : "A2",
+    "side" : "applicant",
+    "text" : "In order to report correctly on this issue the applicants had also to reveal the identity of the private plaintiffs in the defamation proceedings who were public figures because, at the time of the events, A.T., D.G. and A.I. were football players for an Austrian football club in the First League. Therefore the public had a right to be informed of these events.",
+    "category" : "status_of_person",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.4,
+    "edges" : [ {
+      "from" : "A2",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Argues that naming the players was necessary for the public interest, though their status as private individuals weakens this.",
+    "factor" : "target_status",
+    "secondFactor" : "public_interest",
+    "concession" : false
+  }, {
+    "id" : "G2",
+    "side" : "government",
+    "text" : "As regards the contents of the article or articles published, the Regional Court carefully examined the meaning of the incriminated passages of the text in the context of the article as a whole and arrived at the conclusion that the text did not limit itself to voicing the suspicion that D.G., A.I. and A.T. had manipulated football matches, but presented these accusations as facts.",
+    "category" : "truth_and_verification",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.3640000000000001,
+    "edges" : [ {
+      "from" : "G2",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Asserts the article presented allegations as facts rather than suspicions, a decisive distinction in defamation cases.",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A3",
+    "side" : "applicant",
+    "text" : "They further submitted that the article of 19 February 2005 merely reported on a suspicion that A.T., D.G. and A.I. had manipulated football matches. Accordingly the headline on the first page stated “Terrible suspicion against football players confirmed” and under the picture it was stated that “The investigators are at the heels of this trio: they may have manipulated matches for the betting mafia”.",
+    "category" : "truth_and_verification",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "finalStrength" : 0.3,
+    "edges" : [ {
+      "from" : "A3",
+      "to" : "G2",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Attempts to show the text used language of suspicion, but the visual layout and headlines undermined this claim.",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : "tone_and_form",
+    "concession" : false
+  }, {
+    "id" : "G3",
+    "side" : "government",
+    "text" : "The Government pointed out that, at the trial, the applicants had claimed that their statements were essentially true and that, in any event, they had acted with the required journalistic diligence and therefore had good reason to believe that their statements were true. However, the Regional Court found that the applicants had failed to prove the truth because they had not acted with sufficient journalistic diligence.",
+    "category" : "truth_and_verification",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "G3",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Highlights the failure to prove truth or act with diligence, which is a critical requirement for journalistic protection.",
+    "factor" : "good_faith",
+    "secondFactor" : "fact_or_opinion",
+    "concession" : false
+  }, {
+    "id" : "A4",
+    "side" : "applicant",
+    "text" : "In the article on page 29 of the issue, the headlines raised the question of whether the team had been betrayed and sold for EUR 60,000. The sub-headline stated that there was new evidence in the betting scandal. This article also included the statements made by A.T., D.G. and A.I. that they had nothing to do with the bet rigging.",
+    "category" : "truth_and_verification",
+    "strength" : 0.35,
+    "baseScore" : 0.35,
+    "finalStrength" : 0.35,
+    "edges" : [ {
+      "from" : "A4",
+      "to" : "G2",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Points to the inclusion of the players' denial, but this does not cure the lack of verification or the factual presentation.",
+    "factor" : "good_faith",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G4",
+    "side" : "government",
+    "text" : "In particular, they had not given D.G., A.I. and A.T. a fair opportunity to comment on the charges raised because they had failed to confront them with the most relevant charge, namely that they had received the sum of EUR 60,000 for manipulating one particular match of the Casino SW Bregenz football club. This was not an irrelevant detail, but as highlighted by the headline on the front page and in the article itself, was a central element.",
+    "category" : "truth_and_verification",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "finalStrength" : 0.85,
+    "edges" : [ {
+      "from" : "G4",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Specifically identifies the failure to allow the players to respond to the central charge of bribery, a major procedural flaw.",
+    "factor" : "good_faith",
+    "secondFactor" : "procedural_fairness",
+    "concession" : false
+  }, {
+    "id" : "A5",
+    "side" : "applicant",
+    "text" : "In the applicants' view, all requirements of journalistic diligence had in every way been fulfilled. It was a fact that the police had investigated the betting scandal and K.E., a free-lance journalist working for the applicant company's newspaper, had obtained information from two informants whom he considered trustworthy and this information corresponded to the results of the police investigations.",
+    "category" : "truth_and_verification",
+    "strength" : 0.2,
+    "baseScore" : 0.2,
+    "finalStrength" : 0.2,
+    "edges" : [ {
+      "from" : "A5",
+      "to" : "G3",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Claims diligence was met, but the reliance on anonymous sources without verification contradicts the court's findings.",
+    "factor" : "good_faith",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G5",
+    "side" : "government",
+    "text" : "Moreover, the sanction imposed on the applicants was not disproportionate. The first and second applicants were sentenced to a moderate fine, suspended on probation, and the applicant company was ordered to make compensation payments under Article 6 of the Media Act in an amount which could not be considered excessive.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.4,
+    "edges" : [ {
+      "from" : "G5",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Argues the sanctions were moderate, but the criminal conviction and damages still constitute a significant interference.",
+    "factor" : "sanction",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A6",
+    "side" : "applicant",
+    "text" : "The applicants therefore reported correctly on an existing suspicion against A.T., D.G. and A.I. and the conviction of the first and second applicants for defamation and the order to pay damages were in breach of Article 10 of the Convention.",
+    "category" : "other",
+    "strength" : 0.1,
+    "baseScore" : 0.1,
+    "finalStrength" : 0.1,
+    "edges" : [ {
+      "from" : "A6",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "A general conclusion that the conviction violated Article 10, lacking specific legal reasoning beyond the previous points.",
+    "factor" : "necessity_overall",
+    "secondFactor" : null,
+    "concession" : false
+  } ],
+  "pruned" : [ ]
+}

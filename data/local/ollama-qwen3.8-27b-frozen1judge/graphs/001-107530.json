@@ -1,0 +1,345 @@
+{
+  "caseId" : "001-107530",
+  "title" : "John Anthony Mizzi v. Malta",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.9685000000000001
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.9999759754225
+  } ],
+  "actualOutcome" : "violation",
+  "predictedOutcome" : "no_violation",
+  "violationStrength" : 0.9685000000000001,
+  "noViolationStrength" : 0.9999759754225,
+  "arguments" : [ {
+    "id" : "A1",
+    "side" : "applicant",
+    "text" : "The applicant argued that Maltese law, namely section 28 of the Press Act concerning civil actions, did not allow relatives of a deceased person to institute proceedings, unlike in criminal proceedings. This notwithstanding, the domestic courts had allowed this action.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.1,
+    "baseScore" : 0.1,
+    "finalStrength" : 0.1,
+    "edges" : [ {
+      "from" : "A1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "The domestic courts explicitly rejected this plea, making it legally irrelevant to the final outcome.",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G1",
+    "side" : "government",
+    "text" : "The Government acknowledged that the order to pay damages had constituted an interference with the applicant's Article 10 rights.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "finalStrength" : 0.5,
+    "edges" : [ {
+      "from" : "G1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Standard procedural admission required to establish the prima facie case for Article 10 analysis.",
+    "factor" : "interference",
+    "secondFactor" : null,
+    "concession" : true
+  }, {
+    "id" : "A4",
+    "side" : "applicant",
+    "text" : "The applicant submitted that the letter had not been directed at Dr Boffa at all but had meant to show the impracticality of a yacht marina in the area nowadays. The only reference to Dr Boffa had been to him as Prime Minister, more than fifty years ago, at a time when construction in the area had boomed, as also proved before the domestic courts.",
+    "category" : "truth_and_verification",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "finalStrength" : 0.75,
+    "edges" : [ {
+      "from" : "A4",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Core defense that the statement referred to official acts, not personal corruption, which is central to the defamation claim.",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : "target_status",
+    "concession" : false
+  }, {
+    "id" : "G2",
+    "side" : "government",
+    "text" : "However, they contended that the interference was provided for by law. Section 28 of the Press Act and Articles 255 and 256 of the Criminal Code made it foreseeable that a person who committed libel against a deceased person was liable to a civil action under the Press Act.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "G2",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "The existence of a statutory basis for the action is undisputed and legally sufficient.",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A5",
+    "side" : "applicant",
+    "text" : "Indeed, it made no sense to extrapolate one innocuous sentence which had nothing to do with the aim of the article as a whole, impute to it a meaning which was not at all evident, and find that that was libellous. This was even more so given that the Prime Minister was in any case a public figure.",
+    "category" : "status_of_person",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "A5",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Relies on the public figure doctrine, but the specific allegation of personal corruption weakens this protection.",
+    "factor" : "target_status",
+    "secondFactor" : "public_interest",
+    "concession" : false
+  }, {
+    "id" : "G3",
+    "side" : "government",
+    "text" : "Moreover, the interference had pursued a legitimate aim, namely the protection of the reputation and rights of others, and had been necessary in a democratic society.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.4,
+    "edges" : [ {
+      "from" : "G3",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Protection of reputation is a recognized legitimate aim, but the argument is generic and lacks specific justification.",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A7",
+    "side" : "applicant",
+    "text" : "Lastly, the applicant considered that the sum he had had to pay in damages had not been insignificant and in any case the interference had definitely not been necessary in a democratic society. Indeed the reasons adduced by the domestic courts had been feeble and could not justify such interference.",
+    "category" : "other",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "finalStrength" : 0.3,
+    "edges" : [ {
+      "from" : "A7",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "A general assertion of disproportionality without specific legal reasoning or reference to the low damages amount.",
+    "factor" : "necessity_overall",
+    "secondFactor" : "sanction",
+    "concession" : false
+  }, {
+    "id" : "G4",
+    "side" : "government",
+    "text" : "Making reference to the Court's case-law, the Government recognised the importance of the role of journalists in imparting information and ideas, but stressed that they were subject to duties and responsibilities in respect of the manner in which they performed their functions and as to what they chose to publish.",
+    "category" : "other",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "finalStrength" : 0.5,
+    "edges" : [ {
+      "from" : "G4",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Standard principle of journalist responsibility, but it is a general statement rather than a specific application to the facts.",
+    "factor" : "speaker_role",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G5",
+    "side" : "government",
+    "text" : "In the present case, the applicant had chosen to publish words, which, according to the Government, an ordinary intelligent reader would have understood to mean that Sir Paul Boffa, when Prime Minister, had arranged for building permits to be issued in Xemxija to further his own personal interest in building in that area and thus casting a shadow of corruption on Dr Boffa's immediate family, who were ordinary private citizens.",
+    "category" : "truth_and_verification",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "finalStrength" : 0.51,
+    "edges" : [ {
+      "from" : "G5",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "The 'ordinary reader' interpretation of the phrase as implying personal corruption is the pivotal factual finding supporting the defamation claim.",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : "tone_and_form",
+    "concession" : false
+  }, {
+    "id" : "A3",
+    "side" : "applicant",
+    "text" : "Thus, the implication that Dr Boffa had wanted to build there “personally” was a point that the domestic courts had added of their own accord.",
+    "category" : "truth_and_verification",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.4,
+    "edges" : [ {
+      "from" : "A3",
+      "to" : "G5",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Directly challenges the core factual finding of the domestic courts, but is contradicted by the consistent interpretation of four courts.",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G6",
+    "side" : "government",
+    "text" : "The applicant chose to publish this information despite the lack of evidence substantiating its veracity. Moreover, the article had been published in a leading, respectable newspaper where readers would have taken for granted that what had been published was the truth. Furthermore, no correction or rectification had been published by the applicant.",
+    "category" : "truth_and_verification",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.5599999999999999,
+    "edges" : [ {
+      "from" : "G6",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Lack of factual basis and failure to correct are strong indicators of irresponsible journalism under Article 10 case-law.",
+    "factor" : "good_faith",
+    "secondFactor" : "fact_or_opinion",
+    "concession" : false
+  }, {
+    "id" : "A6",
+    "side" : "applicant",
+    "text" : "The applicant alleged that he had offered to make a correction in the newspaper explaining that no such meaning had been intended; however, Joseph Boffa had only been prepared to accept an apology for the defamation suffered, an allegation the applicant had refused to accept.",
+    "category" : "truth_and_verification",
+    "strength" : 0.2,
+    "baseScore" : 0.2,
+    "finalStrength" : 0.2,
+    "edges" : [ {
+      "from" : "A6",
+      "to" : "G6",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "The refusal to accept an apology is a weak defense against the finding of defamation and lack of good faith.",
+    "factor" : "good_faith",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G7",
+    "side" : "government",
+    "text" : "The Government noted that while the applicant insisted that a different meaning was attributable to the phrase at issue, four separate domestic courts had rejected his arguments. Indeed, the meaning given to it by the applicant was untenable since until the 1960s the area was only viewed as a location for summer residences and it was only much later that it started hosting ordinary residences.",
+    "category" : "other",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "finalStrength" : 0.75,
+    "edges" : [ {
+      "from" : "G7",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "The consistent rejection of the applicant's interpretation by four domestic courts carries significant weight in the margin of appreciation.",
+    "factor" : "domestic_reasoning",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G8",
+    "side" : "government",
+    "text" : "While at the relevant post-war time it had been earmarked as a building site, the only application for development had in fact been that by an oil company for construction of tanks and storage purposes.",
+    "category" : "truth_and_verification",
+    "strength" : 0.65,
+    "baseScore" : 0.65,
+    "finalStrength" : 0.65,
+    "edges" : [ {
+      "from" : "G8",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Specific factual evidence that no personal building permits were issued undermines the applicant's claim of truth or official context.",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G9",
+    "side" : "government",
+    "text" : "The Government considered that the impugned phrase was a straightforward statement of fact that could only have the meaning given to it by the domestic courts, particularly bearing in mind that the predominantly Maltese-speaking public would assimilate phrases in English and mentally translate them into their mother tongue, Maltese.",
+    "category" : "truth_and_verification",
+    "strength" : 0.45,
+    "baseScore" : 0.45,
+    "finalStrength" : 0.2925,
+    "edges" : [ {
+      "from" : "G9",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "The linguistic argument about translation is speculative and less persuasive than the direct factual interpretation of the phrase.",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : "tone_and_form",
+    "concession" : false
+  }, {
+    "id" : "A2",
+    "side" : "applicant",
+    "text" : "The applicant submitted that the domestic courts had utterly twisted his words written in plain English, maybe because they had translated them literally into Maltese, although the phrase would have had exactly the same meaning in both languages. However, his statement, in English, had been clear and it had not included the word “for himself”. In consequence, this meaning could not be presumed.",
+    "category" : "truth_and_verification",
+    "strength" : 0.35,
+    "baseScore" : 0.35,
+    "finalStrength" : 0.35,
+    "edges" : [ {
+      "from" : "A2",
+      "to" : "G9",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "The argument that the English text is clear is weak given the consistent domestic interpretation and the ambiguity of 'wanted to build there'.",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G10",
+    "side" : "government",
+    "text" : "Lastly, they considered that since the case concerned an interpretation of what the ordinary reader in Malta would have understood, it was not for the Court to re-evaluate the matter, the domestic judge being in a better position to perform such an assessment.",
+    "category" : "other",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.7,
+    "edges" : [ {
+      "from" : "G10",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "The Court generally defers to domestic courts on the interpretation of local language and context, supporting the no violation outcome.",
+    "factor" : "domestic_reasoning",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G11",
+    "side" : "government",
+    "text" : "Bearing in mind the low amount of damages awarded to the injured party and the context, namely private civil proceedings, the Government considered that the interference had been justified.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.8,
+    "edges" : [ {
+      "from" : "G11",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "The low amount of damages (700 EUR) is a strong factor in finding the sanction proportionate and not a chilling effect.",
+    "factor" : "sanction",
+    "secondFactor" : null,
+    "concession" : false
+  } ],
+  "pruned" : [ ]
+}

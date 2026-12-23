@@ -1,0 +1,164 @@
+{
+  "caseId" : "001-226196",
+  "title" : "Index.hu Zrt v. Hungary",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.9985
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.37864999999999993
+  } ],
+  "actualOutcome" : "violation",
+  "predictedOutcome" : "violation",
+  "violationStrength" : 0.9985,
+  "noViolationStrength" : 0.37864999999999993,
+  "arguments" : [ {
+    "id" : "A1",
+    "side" : "applicant",
+    "text" : "The applicant company submitted that J.A., as a former President of Hungary and a member of the ruling party, was a public figure and a legitimate target of criticism. The publication in question had concerned matters of public interest, namely a media campaign and the conduct of the President during his military service, and had thus enjoyed the protection afforded to political speech.",
+    "category" : "public_interest",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "finalStrength" : 0.85,
+    "edges" : [ {
+      "from" : "A1",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "A1",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Strong public interest and political context, though the specific military anecdote is borderline.",
+    "factor" : "public_interest",
+    "secondFactor" : "target_status",
+    "concession" : false
+  }, {
+    "id" : "G1",
+    "side" : "government",
+    "text" : "The Government contended that the domestic courts had provided relevant and sufficient reasons to justify the interference with the applicant company's right to freedom of expression.",
+    "category" : "other",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "finalStrength" : 0.3,
+    "edges" : [ {
+      "from" : "G1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Generic assertion of domestic reasoning without addressing the specific legal errors.",
+    "factor" : "domestic_reasoning",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A2",
+    "side" : "applicant",
+    "text" : "The applicant company also maintained that it had acted in line with journalistic ethical standards as it had contacted the President's office for comment and had published the President's reaction to the article in its entirety. Moreover, the article had given a factual presentation of all the relevant circumstances, as well as of the political and societal background to the case, and had expressed doubts as to the veracity of the story.",
+    "category" : "truth_and_verification",
+    "strength" : 0.9,
+    "baseScore" : 0.9,
+    "finalStrength" : 0.9,
+    "edges" : [ {
+      "from" : "A2",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "A2",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Demonstrates responsible journalism and good faith, key to Article 10 protection.",
+    "factor" : "good_faith",
+    "secondFactor" : "speaker_role",
+    "concession" : false
+  }, {
+    "id" : "G2",
+    "side" : "government",
+    "text" : "They argued that the statements in question had not concerned a matter of public interest because they had not related to the public performance or conduct of the President. The publication of the statements had simply constituted the dissemination of false information and an infringement of the personality rights of a public figure.",
+    "category" : "public_interest",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.4,
+    "edges" : [ {
+      "from" : "G2",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Weakly distinguishes public interest; the context was clearly political and public.",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A3",
+    "side" : "applicant",
+    "text" : "The applicant company also argued that the rule of objective liability, that is, holding media outlets liable for statements clearly emanating from third parties, as applied to its case, was contrary to the Court's case-law under Article 10.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.8,
+    "edges" : [ {
+      "from" : "A3",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "A3",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Challenges the objective liability standard, which is often incompatible with press freedom.",
+    "factor" : "legal_basis",
+    "secondFactor" : "speaker_role",
+    "concession" : false
+  }, {
+    "id" : "G3",
+    "side" : "government",
+    "text" : "The Government submitted that a person using offensive and hurtful statements to humiliate others was not exercising his or her right to freedom of expression.",
+    "category" : "content_and_form",
+    "strength" : 0.1,
+    "baseScore" : 0.1,
+    "finalStrength" : 0.1,
+    "edges" : [ {
+      "from" : "G3",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Irrelevant; the statement was a factual allegation, not an insult or humiliation.",
+    "factor" : "tone_and_form",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G4",
+    "side" : "government",
+    "text" : "Similarly, the assertion of a fact capable of constituting defamation did not enjoy the protection of freedom of expression if the speaker was either aware of the falsity of his or her statements or was not aware of it owing to his or her failure to exercise the diligence required by his or her profession.",
+    "category" : "truth_and_verification",
+    "strength" : 0.35,
+    "baseScore" : 0.35,
+    "finalStrength" : 0.35,
+    "edges" : [ {
+      "from" : "G4",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Misapplies the diligence standard; the applicant acted responsibly and checked sources.",
+    "factor" : "good_faith",
+    "secondFactor" : null,
+    "concession" : false
+  } ],
+  "pruned" : [ {
+    "id" : "G5",
+    "side" : "government",
+    "text" : "Under domestic law, a person spreading false statements had to be held objectively liable. The applicant company could have relied on its right to freedom of expression only if it had been unaware of the falsity of the information. In any event, the applicant company had published the statement in question without verifying its truthfulness with the Office of the President prior to publication.",
+    "duplicateOf" : "G4"
+  } ]
+}

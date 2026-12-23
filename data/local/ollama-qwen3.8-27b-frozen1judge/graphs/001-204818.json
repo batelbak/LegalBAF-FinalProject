@@ -1,0 +1,147 @@
+{
+  "caseId" : "001-204818",
+  "title" : "Gelevski v. North Macedonia",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.9812500000000001
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.8737199999999999
+  } ],
+  "actualOutcome" : "violation",
+  "predictedOutcome" : "violation",
+  "violationStrength" : 0.9812500000000001,
+  "noViolationStrength" : 0.8737199999999999,
+  "arguments" : [ {
+    "id" : "A1",
+    "side" : "applicant",
+    "text" : "The applicant submitted that the only statement of fact contained in the article had pertained to the anti-demonstration protesters who had arrived at the main square in Skopje from Gostivar to disrupt the students' protest. In the remaining parts of the article he had articulated his opinion, reflecting his dissatisfaction with the policies of the political party in power at the time.",
+    "category" : "truth_and_verification",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "finalStrength" : 0.85,
+    "edges" : [ {
+      "from" : "A1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Distinguishing opinion from fact is central to Article 10 protection.",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G1",
+    "side" : "government",
+    "text" : "The Government conceded that there had been an interference with the applicant's freedom of expression. However, the interference had been lawful and had served a legitimate aim, namely the protection of reputation of others.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "finalStrength" : 0.3,
+    "edges" : [ {
+      "from" : "G1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Concession of interference and legitimate aim is standard but weak on its own.",
+    "factor" : "legitimate_aim",
+    "secondFactor" : "interference",
+    "concession" : true
+  }, {
+    "id" : "A2",
+    "side" : "applicant",
+    "text" : "The aim of the article had been to stir public debate on the issues of public assembly and freedom of expression in the respondent State, which was evident from him citing the relevant Articles of the Constitution. He claimed that the plaintiff had never argued that he had not been a supporter of the government's policies, which was sufficient proof that his value judgments had had a sufficient factual basis.",
+    "category" : "public_interest",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "finalStrength" : 0.75,
+    "edges" : [ {
+      "from" : "A2",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Context of public debate on constitutional rights strengthens the protection of expression.",
+    "factor" : "public_interest",
+    "secondFactor" : "fact_or_opinion",
+    "concession" : false
+  }, {
+    "id" : "G2",
+    "side" : "government",
+    "text" : "In the particular circumstances of the case, the interference had been necessary in a democratic society. This was so since the applicant's article, which had contained both factual statements and value judgments, had been written in bad faith, and had not been factually supported.",
+    "category" : "truth_and_verification",
+    "strength" : 0.45,
+    "baseScore" : 0.45,
+    "finalStrength" : 0.45,
+    "edges" : [ {
+      "from" : "G2",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Claim of bad faith and lack of factual basis is a standard but contestable defense.",
+    "factor" : "good_faith",
+    "secondFactor" : "fact_or_opinion",
+    "concession" : false
+  }, {
+    "id" : "G3",
+    "side" : "government",
+    "text" : "They invited the Court not to accept as evidence the columns written by the plaintiff as they had neither been submitted in evidence nor taken into consideration by the domestic courts. The applicant's article had not contributed to a public debate, and there had been no risk of imprisonment since the applicant had paid the fine imposed.",
+    "category" : "other",
+    "strength" : 0.2,
+    "baseScore" : 0.2,
+    "finalStrength" : 0.2,
+    "edges" : [ {
+      "from" : "G3",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Argument about evidence admissibility and lack of public debate is weak and procedural.",
+    "factor" : "procedural_fairness",
+    "secondFactor" : "public_interest",
+    "concession" : false
+  }, {
+    "id" : "G4",
+    "side" : "government",
+    "text" : "Lastly, they stated that the article had contained statements that could be interpreted as a call to violence, making reference here to the passage “the bear of violence will dance in front of the doors of the inciters, such as D.P.L....”",
+    "category" : "content_and_form",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.18,
+    "edges" : [ {
+      "from" : "G4",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Claim of incitement to violence is a strong factor if proven, but context matters.",
+    "factor" : "incitement",
+    "secondFactor" : "tone_and_form",
+    "concession" : false
+  }, {
+    "id" : "A3",
+    "side" : "applicant",
+    "text" : "The applicant did not deny that he had used provocative language in his article, but taken in the context of a lively public debate, as had been the case in the instant case, this had not been sufficient reason for his conviction. As to the Government's argument that he had called for violence in the article, he stated that he had simply expressed his disgust at the violence that had occurred, stating that violence could lead to more violence.",
+    "category" : "content_and_form",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.7,
+    "edges" : [ {
+      "from" : "A3",
+      "to" : "G4",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Contextualizing provocative language as expression of disgust rather than incitement is crucial.",
+    "factor" : "incitement",
+    "secondFactor" : "tone_and_form",
+    "concession" : false
+  } ],
+  "pruned" : [ ]
+}

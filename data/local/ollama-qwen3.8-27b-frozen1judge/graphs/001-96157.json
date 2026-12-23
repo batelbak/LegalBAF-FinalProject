@@ -1,0 +1,336 @@
+{
+  "caseId" : "001-96157",
+  "title" : "Financial Times Ltd and Others v. the United Kingdom",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.998194400194375
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.996625
+  } ],
+  "actualOutcome" : "violation",
+  "predictedOutcome" : "violation",
+  "violationStrength" : 0.998194400194375,
+  "noViolationStrength" : 0.996625,
+  "arguments" : [ {
+    "id" : "A1",
+    "side" : "applicant",
+    "text" : "The applicants argued that as a consequence of the order of the domestic court, their journalistic sources might be identified. They contended that this violated their right to freedom of expression.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.8,
+    "edges" : [ {
+      "from" : "A1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Establishes the core interference with Article 10 rights, a prerequisite for the complaint.",
+    "factor" : "interference",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G1",
+    "side" : "government",
+    "text" : "The Government contested the applicants' submissions, observing that Article 10 did not require the protection of journalistic sources in all circumstances but allowed for that protection to be circumscribed where the conditions set out in Article 10 § 2 were met.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "finalStrength" : 0.75,
+    "edges" : [ {
+      "from" : "G1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Correctly frames the legal test: protection is not absolute and subject to Article 10(2) conditions.",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : true
+  }, {
+    "id" : "A2",
+    "side" : "applicant",
+    "text" : "The applicants alleged in particular that (i) the “interests of justice” test in section 10 of the 1981 Act did not construe sufficiently narrowly the exceptions permitted by Article 10 § 2; (ii) it was wrong in principle to make an order for delivery up of documents which had the certain effect of interfering with freedom of expression when, as in this case, the seriousness of the harm done to, and the wrong suffered by, the claimant could not be determined; (iii) it was wrong in principle to make an order for delivery up of documents where the pursuit of evidence by other means had not been exhausted and/or evidence as to the adequacy of investigations was not satisfactory; and (iv) the domestic courts were wrong to treat the purposes of X as being relevant and justiciable.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "finalStrength" : 0.175,
+    "edges" : [ {
+      "from" : "A2",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Challenges the legal basis and necessity, but mixes multiple points and is partially rebutted by facts.",
+    "factor" : "legal_basis",
+    "secondFactor" : "alternatives",
+    "concession" : false
+  }, {
+    "id" : "G2",
+    "side" : "government",
+    "text" : "The Government argued that section 10 of the 1981 Act, as applied in the applicants' case, was compatible with Article 10 of the Convention. They further argued that the domestic courts were entitled to make the findings they did on the basis of the evidence and to take those findings into account in making the delivery up order.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "G2",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Asserts compatibility with Convention law, relying on the domestic court's application of the statute.",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A3",
+    "side" : "applicant",
+    "text" : "The applicants pointed to the chilling effect that disclosure of journalistic sources had on the freedom of expression of the press in a democracy. In this regard, there was no difference between an order for disclosure of a source's identity and an order for disclosure of documents which might identify a source.",
+    "category" : "other",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.7,
+    "edges" : [ {
+      "from" : "A3",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Highlights the high value of source protection, a key factor in balancing under Article 10.",
+    "factor" : "competing_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G4",
+    "side" : "government",
+    "text" : "Finally, the Government argued that the applicants' contention regarding the adequacy of Interbrew's investigation into the leak was an attempt to appeal against the Court of Appeal's judgment, which had rationally concluded that as much as possible had been done to track down the source of the leak.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.65,
+    "baseScore" : 0.65,
+    "finalStrength" : 0.65,
+    "edges" : [ {
+      "from" : "G4",
+      "to" : "A2",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Rebuts the claim that alternatives were not exhausted, citing the Court of Appeal's finding.",
+    "factor" : "alternatives",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A4",
+    "side" : "applicant",
+    "text" : "The applicants argued that the courts had failed to properly balance Interbrew's interest in finding X against the vital public interest in protecting the applicants' journalistic source. They concluded that in the present case, the order for delivery up was not “necessary in a democratic society”.",
+    "category" : "other",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.4,
+    "edges" : [ {
+      "from" : "A4",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "General claim of imbalance; weak because the domestic court provided specific reasoning on the balance.",
+    "factor" : "necessity_overall",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G5",
+    "side" : "government",
+    "text" : "The Government pointed out that the order did not require the applicants to identify X directly. They highlighted the public interest in finding the perpetrator of what might have been serious criminal conduct and the risk of future harm to Interbrew. They concluded that the order was both necessary and proportionate and that the Court should respect the domestic court's margin of appreciation in this regard.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "finalStrength" : 0.85,
+    "edges" : [ {
+      "from" : "G5",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Strongly supports the legitimate aim and necessity, citing the public interest in preventing market manipulation.",
+    "factor" : "legitimate_aim",
+    "secondFactor" : "necessity_overall",
+    "concession" : false
+  }, {
+    "id" : "A5",
+    "side" : "applicant",
+    "text" : "The applicants also contended that the procedure employed for requiring them to deliver up the leaked documents contained insufficient procedural safeguards to constitute a fair hearing.",
+    "category" : "other",
+    "strength" : 0.45,
+    "baseScore" : 0.45,
+    "finalStrength" : 0.315,
+    "edges" : [ {
+      "from" : "A5",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Raises procedural fairness concerns, but is a general assertion without specific detail in this context.",
+    "factor" : "procedural_fairness",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G7",
+    "side" : "government",
+    "text" : "The Government contended that the proceedings were fair given that, inter alia, the questions as to whether the domestic courts were justified in concluding that X's purpose was to harm Interbrew and whether the leaked document contained untrue material were immaterial to whether the applicants had a fair trial; and the applicants were not being asked to name X.",
+    "category" : "other",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "finalStrength" : 0.55,
+    "edges" : [ {
+      "from" : "G7",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Rebuts procedural unfairness by arguing the specific findings were not central to the fairness of the trial.",
+    "factor" : "procedural_fairness",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A6",
+    "side" : "applicant",
+    "text" : "In particular, the applicants alleged that they did not enjoy equality of arms in the legal proceedings because the court made important findings of fact upon which it later relied in carrying out the balancing test required under Article 10 § 2 without evidence being properly tested in court.",
+    "category" : "other",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.3,
+    "edges" : [ {
+      "from" : "A6",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Specifically challenges equality of arms regarding untested factual findings, a strong procedural point.",
+    "factor" : "procedural_fairness",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G8",
+    "side" : "government",
+    "text" : "The Government further argued that the applicants had available to them further procedural remedies which they chose not to use. In the circumstances, the Government concluded that the applicants had received a fair trial.",
+    "category" : "other",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "finalStrength" : 0.3,
+    "edges" : [ {
+      "from" : "G8",
+      "to" : "A5",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Weak rebuttal; availability of other remedies does not cure the specific procedural defect alleged.",
+    "factor" : "procedural_fairness",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A7",
+    "side" : "applicant",
+    "text" : "The applicants refer in particular to the following: (i) the High Court accepted the assertion by Interbrew that the leaked document had been falsified, an assertion which the applicants were not able to challenge because they did not have access to all of Interbrew's documentation; (ii) the courts took Interbrew's claim that it had conducted an adequate investigation into the leak and that the investigation had proved insufficient at face value, again in circumstances in which the applicants were unable to challenge the assertion or cross-examine relevant witnesses; and (iii) the courts found X's purpose to have been harmful without full evidence being heard.",
+    "category" : "other",
+    "strength" : 0.65,
+    "baseScore" : 0.65,
+    "finalStrength" : 0.19500000000000006,
+    "edges" : [ {
+      "from" : "A7",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Detailed argument on lack of adversarial testing of key facts, supporting the procedural fairness claim.",
+    "factor" : "procedural_fairness",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G3",
+    "side" : "government",
+    "text" : "As to the harm suffered by Interbrew, the Government pointed to the drop in its share price and the rise in SAB's share price. The Government also considered that the court was justified in reaching its conclusion as to X's purpose given, inter alia, the anonymity, the lack of any attempt by X to justify the leak and the absence of any evidence to contradict Interbrew's assertion that the leaked documents had been manipulated.",
+    "category" : "truth_and_verification",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.7,
+    "edges" : [ {
+      "from" : "G3",
+      "to" : "A7",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Rebuts the challenge to factual findings by pointing to objective evidence of harm and X's conduct.",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A8",
+    "side" : "applicant",
+    "text" : "The applicants pointed to the fact that all of the evidence adduced by Interbrew was in the form of witness statements – four by Interbrew's solicitors and one by Interbrew's Executive Vice-President and Advisor to the Chairman – containing second-hand or third-hand hearsay evidence. The statements referred to information or belief, rather than knowledge.",
+    "category" : "other",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "finalStrength" : 0.55,
+    "edges" : [ {
+      "from" : "A8",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Supports the procedural argument by highlighting the hearsay nature of the evidence relied upon.",
+    "factor" : "procedural_fairness",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A10",
+    "side" : "applicant",
+    "text" : "The applicants finally highlighted that failure to comply with the delivery up order could lead to penal sanctions being imposed upon them for contempt of court. They argued that in the circumstances, a greater level of equality of arms than would be required in ordinary civil proceedings ought to apply.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.3,
+    "edges" : [ {
+      "from" : "A10",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Argues for a higher standard of fairness due to the severity of potential sanctions (contempt).",
+    "factor" : "sanction",
+    "secondFactor" : "procedural_fairness",
+    "concession" : false
+  }, {
+    "id" : "G6",
+    "side" : "government",
+    "text" : "The Government accepted that the applicants were entitled to enjoy equality of arms in Norwich Pharmacal proceedings. However, they argued that contracting States have greater latitude in civil cases and that in such cases, it is important to assess the overall fairness of the proceedings.",
+    "category" : "other",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "finalStrength" : 0.5,
+    "edges" : [ {
+      "from" : "G6",
+      "to" : "A10",
+      "relation" : "attack"
+    }, {
+      "from" : "G6",
+      "to" : "A6",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Rebuts the need for heightened fairness by citing the margin of appreciation in civil proceedings.",
+    "factor" : "domestic_reasoning",
+    "secondFactor" : null,
+    "concession" : false
+  } ],
+  "pruned" : [ {
+    "id" : "A9",
+    "side" : "applicant",
+    "text" : "The applicants alleged that inconsistencies and omissions in the witness statements could not be properly explored in court. The applicants concluded that the absence of procedural safeguards meant that the court did not determine the necessity and proportionality of the disclosure order in a properly adversarial procedure.",
+    "duplicateOf" : "A7"
+  } ]
+}

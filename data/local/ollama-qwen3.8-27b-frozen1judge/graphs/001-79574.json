@@ -1,0 +1,93 @@
+{
+  "caseId" : "001-79574",
+  "title" : "Krasulya v. Russia",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.9924999999999999
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.79
+  } ],
+  "actualOutcome" : "violation",
+  "predictedOutcome" : "violation",
+  "violationStrength" : 0.9924999999999999,
+  "noViolationStrength" : 0.79,
+  "arguments" : [ {
+    "id" : "A1",
+    "side" : "applicant",
+    "text" : "The applicant responded that the criminal proceedings in relation to his publication had been disproportionate to the purported aim of the protection of honour and reputation and, in any event, they had not been “necessary in a democratic society”. The subject of the publication had been a professional politician and the limits of acceptable criticism were wider as regards politicians than those in the case of a private individual.",
+    "category" : "status_of_person",
+    "strength" : 0.9,
+    "baseScore" : 0.9,
+    "finalStrength" : 0.9,
+    "edges" : [ {
+      "from" : "A1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Core Article 10 principle: politicians must accept wider criticism; criminal sanction for editorial opinion is disproportionate.",
+    "factor" : "target_status",
+    "secondFactor" : "sanction",
+    "concession" : false
+  }, {
+    "id" : "G1",
+    "side" : "government",
+    "text" : "The Government submitted that the applicant had been convicted of deliberately imparting false information damaging another person's dignity, honour and reputation, because he had been the editor-in-chief and co-founder of the newspaper in which the article had been published.",
+    "category" : "other",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.4,
+    "edges" : [ {
+      "from" : "G1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Editorial responsibility is a standard duty, but does not justify criminal conviction for opinion without factual basis.",
+    "factor" : "speaker_role",
+    "secondFactor" : "good_faith",
+    "concession" : false
+  }, {
+    "id" : "A2",
+    "side" : "applicant",
+    "text" : "He had exercised his journalistic freedom, which covered possible recourse to a degree of exaggeration, or even provocation.",
+    "category" : "truth_and_verification",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "finalStrength" : 0.85,
+    "edges" : [ {
+      "from" : "A2",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Journalistic freedom allows exaggeration and value judgments, which are not subject to proof of truth.",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : "tone_and_form",
+    "concession" : false
+  }, {
+    "id" : "G2",
+    "side" : "government",
+    "text" : "The applicant had failed in his duty, established under section 49 of the Russian law on the mass-media, to verify the veracity of the imparted information or to obtain consent from the person concerned.",
+    "category" : "truth_and_verification",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "finalStrength" : 0.3,
+    "edges" : [ {
+      "from" : "G2",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Duty to verify applies to facts, not opinions; the article contained value judgments, not verifiable facts.",
+    "factor" : "good_faith",
+    "secondFactor" : "fact_or_opinion",
+    "concession" : false
+  } ],
+  "pruned" : [ ]
+}

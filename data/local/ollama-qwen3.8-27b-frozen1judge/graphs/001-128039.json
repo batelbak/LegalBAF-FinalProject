@@ -1,0 +1,350 @@
+{
+  "caseId" : "001-128039",
+  "title" : "Jokšas v. Lithuania",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.996922
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.96387328
+  } ],
+  "actualOutcome" : "no_violation",
+  "predictedOutcome" : "violation",
+  "violationStrength" : 0.996922,
+  "noViolationStrength" : 0.96387328,
+  "arguments" : [ {
+    "id" : "A1",
+    "side" : "applicant",
+    "text" : "The applicant complained of a violation of his right to freedom of speech. He maintained that as a serviceman he had been responsible for many years for giving legal advice to the Commander of the Armed Forces on the question of statutory penalties. His opinion on the statutory penalties the army imposed on soldiers often did not correspond to that of others at the Ministry of Defence.",
+    "category" : "other",
+    "strength" : 0.1,
+    "baseScore" : 0.1,
+    "finalStrength" : 0.1,
+    "edges" : [ {
+      "from" : "A1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "General background context, not a specific legal argument on the merits of the interference.",
+    "factor" : "speaker_role",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G1",
+    "side" : "government",
+    "text" : "The Government maintained at the outset that there had been no interference with the applicant's right to freedom of expression, because he had not experienced any negative effects in relation to the publication in Kauno Diena. They noted that the majority of cases examined by the Court under Article 10 of the Convention had involved either final criminal convictions or civil decisions against a person.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.2,
+    "baseScore" : 0.2,
+    "finalStrength" : 0.2,
+    "edges" : [ {
+      "from" : "G1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Denies interference based on lack of immediate sanction, ignoring the subsequent dismissal.",
+    "factor" : "interference",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A2",
+    "side" : "applicant",
+    "text" : "The applicant stated that he had made many proposals with the aim of improving, inter alia, servicemen's procedural rights when the new Army Disciplinary Statute was being drafted. As his superiors and the State President had failed to take his proposals into account, the applicant had contacted the Kauno Diena daily and expressed his ideas to the press. The internal inquiry into his communication with the daily had been started the same day.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "A2",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Establishes the causal link between the expression and the immediate state reaction (inquiry).",
+    "factor" : "interference",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G3",
+    "side" : "government",
+    "text" : "Even if the Court assumed that the mere opening of an internal inquiry could be seen as interference, the Government considered that it was authorised by, inter alia, Article 36 of LMS which establishes certain restrictions associated with military service, including public expression of disagreement with policies being implemented by the Government of a democratically elected State.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "finalStrength" : 0.3,
+    "edges" : [ {
+      "from" : "G3",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Cites general military restrictions, but fails to address the specific dismissal or the inquiry's outcome.",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A3",
+    "side" : "applicant",
+    "text" : "Even though that inquiry had later been discontinued by the authorities' acknowledgement that the applicant had not violated military discipline, the appeal to Kauno Diena and to the State President had had direct consequences for the applicant. He was dismissed from professional military service before the expiry of his contract.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.4,
+    "edges" : [ {
+      "from" : "A3",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Core argument linking the expression to the severe consequence (dismissal) despite the inquiry's closure.",
+    "factor" : "interference",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G2",
+    "side" : "government",
+    "text" : "In the instant case, however, the internal inquiry into the applicant's actions regarding the publication, although opened on the very same day as that of the publication, 1 March 2006, was discontinued on 22 March 2006 on the ground that the acts committed by him did not constitute a disciplinary violation of the Statute of Military Discipline because he had acted within the bounds of his right to impart information, in accordance with Article 21 § 3 of LMS. A mere internal inquiry into the applicant's actions, which in itself did not create any consequences for the applicant, therefore could not be considered as constituting an interference with the right to freedom of expression.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "finalStrength" : 0.5,
+    "edges" : [ {
+      "from" : "G2",
+      "to" : "A3",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Weakens the interference claim by highlighting the inquiry's termination and lack of disciplinary penalty.",
+    "factor" : "interference",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A4",
+    "side" : "applicant",
+    "text" : "Most importantly, in order to avoid accusations of interference with freedom of expression, the authorities at the Ministry of Defence chose to dismiss him not on the ground that he had appealed to the media, but formally, on the basis of Article 38 § 1 (7) of LMS, thus leaving no official trace of injustice.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "finalStrength" : 0.75,
+    "edges" : [ {
+      "from" : "A4",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Argues the formal legal basis was a pretext to hide the real motive (expression), a strong point for the Court.",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G4",
+    "side" : "government",
+    "text" : "The opening of the internal inquiry into the applicant's acts pursued a legitimate aim “in the interests of national security” and “for the prevention of disorder”.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.2,
+    "baseScore" : 0.2,
+    "finalStrength" : 0.2,
+    "edges" : [ {
+      "from" : "G4",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Generic assertion of legitimate aim without specific justification for the dismissal.",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A5",
+    "side" : "applicant",
+    "text" : "If that provision had been applied to others in the same manner, several hundred soldiers would have been dismissed from service, however none of them except the applicant had suffered the same consequences. The example of four soldiers (R.L., V.S., J.Š. and M.I.) he relied on during the administrative court proceedings confirmed that there were more soldiers who should have been dismissed from the army, but that this was not done.",
+    "category" : "other",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.24,
+    "edges" : [ {
+      "from" : "A5",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Discrimination argument based on unequal treatment of similar servicemen, supporting the pretext claim.",
+    "factor" : "domestic_reasoning",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G5",
+    "side" : "government",
+    "text" : "Lastly, the inquiry was “necessary” and proportionate, given that the applicant's criticism of the new Statute of Military Discipline had been expressed publicly and not internally (see E.S. v. Germany (dec.), no. 23576/94, 29 November 1995; and Grigoriades v. Greece, 25 November 1997, § 47, Reports of Judgments and Decisions 1997-VII).",
+    "category" : "other",
+    "strength" : 0.2,
+    "baseScore" : 0.2,
+    "finalStrength" : 0.2,
+    "edges" : [ {
+      "from" : "G5",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Relies on outdated or weak case law to justify the inquiry, not the dismissal.",
+    "factor" : "necessity_overall",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A7",
+    "side" : "applicant",
+    "text" : "The applicant then asserted that the interference with his right to express his opinions had no basis in Lithuanian law. Nor was it justified by any of the grounds listed in Article 10 § 2 of the Convention, because his publicly expressed criticism over the staff reform had not disclosed any classified information or posed a threat to the State's security.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "finalStrength" : 0.5,
+    "edges" : [ {
+      "from" : "A7",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Challenges the legal basis and legitimate aim, noting no security threat was posed.",
+    "factor" : "legal_basis",
+    "secondFactor" : "legitimate_aim",
+    "concession" : false
+  }, {
+    "id" : "A8",
+    "side" : "applicant",
+    "text" : "The applicant's dismissal from professional military service was nothing other than revenge for his public appeal in the media.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.7,
+    "edges" : [ {
+      "from" : "A8",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Directly asserts the motive was revenge for expression, a strong factual claim for the Court.",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G7",
+    "side" : "government",
+    "text" : "The Government categorically rejected any such considerations, because the applicant had been discharged in accordance with the domestic law for having reached retirement age, and not because of the criticism he had expressed in the article in Kauno Diena.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.4,
+    "edges" : [ {
+      "from" : "G7",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Defends the dismissal as lawful based on age, but ignores the timing and context.",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G8",
+    "side" : "government",
+    "text" : "The Government also pointed out that in the domestic proceedings concerning his discharge the applicant had raised his allegation of discrimination only very briefly, while in essence disputing the interpretation and application of Article 38 § 1 (7) of LMS. However, having regard to the interpretation of that provision by the administrative courts in the applicant's case as well as in other relevant case-law, the applicant was discharged from the military in accordance with the domestic law, and there was no ground to allege any possible discrimination in any regard.",
+    "category" : "other",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "finalStrength" : 0.3,
+    "edges" : [ {
+      "from" : "G8",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Argues the applicant failed to prove discrimination, relying on the formal legal basis.",
+    "factor" : "domestic_reasoning",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G9",
+    "side" : "government",
+    "text" : "The Government further questioned the applicant's argument that four other servicemen (R.L., V.S., J.Š. and M.I.) had had to be discharged from the military because of their age but had nevertheless continued to serve. On this point the Government referred to the domestic law and facts relating to the service history of those four officers.",
+    "category" : "other",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "G9",
+      "to" : "A5",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Rebuts the discrimination claim by explaining the legal differences in the other servicemen's cases.",
+    "factor" : "domestic_reasoning",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G10",
+    "side" : "government",
+    "text" : "In this connection the Government also saw it as relevant to provide the Court with two examples which in their view were analogous to the applicant's case, where the servicemen were discharged from professional military service on the ground of their age, despite the fact that they still had valid military service contracts.",
+    "category" : "other",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.2,
+    "edges" : [ {
+      "from" : "G10",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Provides examples of similar dismissals to show consistency, but the facts show those were specialists.",
+    "factor" : "domestic_reasoning",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A6",
+    "side" : "applicant",
+    "text" : "Lastly, he also challenged as misleading the two examples provided by the Government.",
+    "category" : "other",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "finalStrength" : 0.5,
+    "edges" : [ {
+      "from" : "A6",
+      "to" : "G10",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Challenges the Government's examples as misleading, supporting the discrimination claim.",
+    "factor" : "domestic_reasoning",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G11",
+    "side" : "government",
+    "text" : "Finally, the administrative courts had been consistent in interpreting Article 38 § 1 (7) of LMS as having the effect that once a serviceman reached the age of retirement this was an imperative ground to terminate his military service. Above all, that interpretation also remained consistent in the applicant's case.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.4,
+    "edges" : [ {
+      "from" : "G11",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Relies on the consistency of domestic court interpretation, a standard defense but weak against motive claims.",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  } ],
+  "pruned" : [ {
+    "id" : "G6",
+    "side" : "government",
+    "text" : "The Government also considered that, even if the Court did see the applicant's discharge from the military as an interference with the exercise of his right to freedom of expression, that presumption would be incorrect.",
+    "duplicateOf" : "G1"
+  } ]
+}

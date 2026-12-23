@@ -1,0 +1,228 @@
+{
+  "caseId" : "001-102804",
+  "title" : "Hoffer and Annen v. Germany",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.9443752000000001
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.9730000000000001
+  } ],
+  "actualOutcome" : "no_violation",
+  "predictedOutcome" : "no_violation",
+  "violationStrength" : 0.9443752000000001,
+  "noViolationStrength" : 0.9730000000000001,
+  "arguments" : [ {
+    "id" : "A1",
+    "side" : "applicant",
+    "text" : "According to the applicants, the domestic courts had erroneously assumed that Dr F. had not given them any reason to single him out.",
+    "category" : "prior_conduct",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.12,
+    "edges" : [ {
+      "from" : "A1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Asserts a factual error regarding the doctor's public profile, which is central to the balancing test.",
+    "factor" : "prior_conduct",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G1",
+    "side" : "government",
+    "text" : "The Government submitted that the interference with the applicants' right to freedom of expression was justified under paragraph 2 of Article 10 of the Convention as being necessary in a democratic society.",
+    "category" : "other",
+    "strength" : 0.1,
+    "baseScore" : 0.1,
+    "finalStrength" : 0.1,
+    "edges" : [ {
+      "from" : "G1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "A generic assertion of necessity without specific legal reasoning or reference to the facts.",
+    "factor" : "necessity_overall",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A2",
+    "side" : "applicant",
+    "text" : "In 1996, Dr F., together with other physicians, lodged a constitutional complaint in which he complained about certain restrictions imposed on the performance of abortions by the Bavarian Pregnant Women's Aid Amendment Act. The proceedings and the judgment given by the Federal Constitutional Court in the physicians' favour on 27 October 1998 drew a considerable amount of public attention.",
+    "category" : "prior_conduct",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.14,
+    "edges" : [ {
+      "from" : "A2",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Provides specific evidence that the target participated in public debate, increasing the tolerance for criticism.",
+    "factor" : "prior_conduct",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G2",
+    "side" : "government",
+    "text" : "Taking into account all circumstances of the case, the domestic courts had interpreted that the statement “Then: Holocaust / today: Babycaust” directly referred to Dr F. The domestic courts had duly weighed up the applicants' right to freedom of expression and Dr F.'s personality rights.",
+    "category" : "other",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "G2",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Asserts the domestic courts performed the required balancing of conflicting rights, a key procedural requirement.",
+    "factor" : "domestic_reasoning",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A3",
+    "side" : "applicant",
+    "text" : "The fact that the performance of abortions after obligatory counselling was, under German law, not subject to criminal liability was exactly the reason why such a hefty debate arose as to whether and to what extent abortions were or were not permissible.",
+    "category" : "public_interest",
+    "strength" : 0.65,
+    "baseScore" : 0.65,
+    "finalStrength" : 0.65,
+    "edges" : [ {
+      "from" : "A3",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Establishes that the subject matter (abortion law) is a matter of significant public interest.",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G3",
+    "side" : "government",
+    "text" : "The impugned statement, by putting the abortions performed by the applicant on the same level as the Holocaust, constituted a particularly serious interference with the doctor's personality rights and the sanctions imposed were relatively low.",
+    "category" : "content_and_form",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "finalStrength" : 0.75,
+    "edges" : [ {
+      "from" : "G3",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Highlights the severity of the insult (Holocaust comparison) and the low sanction, supporting proportionality.",
+    "factor" : "tone_and_form",
+    "secondFactor" : "sanction",
+    "concession" : false
+  }, {
+    "id" : "A4",
+    "side" : "applicant",
+    "text" : "The applicants further submitted that the Federal Constitutional Court, by decision of 25 October 2005, had changed its case-law and let, in case of doubt, personality rights prevail over the right to freedom of expression. Had the Federal Constitutional Court adjudicated the applicants' case at an earlier date, they would have profited from the more liberal standards applied before.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.4,
+    "edges" : [ {
+      "from" : "A4",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Argues that the legal standard applied was not foreseeable, challenging the rule of law aspect.",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G4",
+    "side" : "government",
+    "text" : "The fact that Dr F. had, in 1996, lodged a constitutional complaint could not be held against him as, in a State governed by the Rule of Law, the fact that a citizen made use of the legal possibilities which were offered to protect his rights could not result in a diminished protection of personality rights.",
+    "category" : "prior_conduct",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.8,
+    "edges" : [ {
+      "from" : "G4",
+      "to" : "A1",
+      "relation" : "attack"
+    }, {
+      "from" : "G4",
+      "to" : "A2",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Rebuts the claim that using legal remedies diminishes personality rights, a strong principle of rule of law.",
+    "factor" : "prior_conduct",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G5",
+    "side" : "government",
+    "text" : "October 2005 had not changed that court's case-law regarding criminal convictions for ambiguous statements, as it exclusively referred to the civil obligation to desist from making such statements in the future.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "finalStrength" : 0.4,
+    "edges" : [ {
+      "from" : "G5",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Clarifies the scope of the cited case law, distinguishing civil from criminal contexts.",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A6",
+    "side" : "applicant",
+    "text" : "The applicants' conviction was not necessary in a democratic society. There was no German law which prohibited linking criticism to a particular person. This case had to be seen against the background of the broad social debate on the laws ruling abortions, which must not be compromised one-sidedly by the Government for the purpose of preserving other concepts and notions.",
+    "category" : "other",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "finalStrength" : 0.3,
+    "edges" : [ {
+      "from" : "A6",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "A general claim of necessity and public interest, lacking specific legal grounding compared to other arguments.",
+    "factor" : "necessity_overall",
+    "secondFactor" : "public_interest",
+    "concession" : false
+  }, {
+    "id" : "A7",
+    "side" : "applicant",
+    "text" : "The Government could not rely on the Court's decision on the second applicant's previous complaint (compare Annen v. Germany (dec.), no. 2373/07 and 2396/07, 30 March 2010), as the instant case concerned criminal convictions which weighed more heavily than the convictions to desist which formed the subject matter of the aforementioned proceedings.",
+    "category" : "other",
+    "strength" : 0.2,
+    "baseScore" : 0.2,
+    "finalStrength" : 0.2,
+    "edges" : [ {
+      "from" : "A7",
+      "to" : "G5",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Distinguishes the current criminal case from previous civil decisions, a procedural point of limited weight.",
+    "factor" : "other",
+    "secondFactor" : null,
+    "concession" : false
+  } ],
+  "pruned" : [ {
+    "id" : "A5",
+    "side" : "applicant",
+    "text" : "The change of the Federal Constitutional Court's case-law had not been foreseeable for them.",
+    "duplicateOf" : "A4"
+  } ]
+}

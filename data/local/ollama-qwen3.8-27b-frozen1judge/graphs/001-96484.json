@@ -1,0 +1,111 @@
+{
+  "caseId" : "001-96484",
+  "title" : "Makarenko v. Russia",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.9580000000000001
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.9774999999999999
+  } ],
+  "actualOutcome" : "no_violation",
+  "predictedOutcome" : "no_violation",
+  "violationStrength" : 0.9580000000000001,
+  "noViolationStrength" : 0.9774999999999999,
+  "arguments" : [ {
+    "id" : "A1",
+    "side" : "applicant",
+    "text" : "The applicant submitted that he had made public statements about Mr M., accusing him of attempted murder, as he had had every reason to believe that Mr M. had taken part in the preparation of that criminal offence. Mr M. had run against the applicant in the elections for the Smolensk Regional Governor.",
+    "category" : "public_interest",
+    "strength" : 0.65,
+    "baseScore" : 0.65,
+    "finalStrength" : 0.65,
+    "edges" : [ {
+      "from" : "A1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Context of political election and personal threat supports public interest and necessity of expression.",
+    "factor" : "public_interest",
+    "secondFactor" : "prior_conduct",
+    "concession" : false
+  }, {
+    "id" : "G1",
+    "side" : "government",
+    "text" : "The Government submitted that the applicant had deliberately disseminated false information about Mr M., accusing him of attempted murder, a particularly serious offence. Furthermore, according to the Government, during a press conference on 28 May 2002 the applicant had confirmed that that information had been false.",
+    "category" : "truth_and_verification",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "finalStrength" : 0.85,
+    "edges" : [ {
+      "from" : "G1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Strong factual basis for finding the statement false and damaging to reputation.",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : "good_faith",
+    "concession" : false
+  }, {
+    "id" : "A2",
+    "side" : "applicant",
+    "text" : "Mr M. had threatened the applicant's life in response to the latter's public statements concerning Mr M.'s participation in an organised criminal group. Furthermore, the applicant submitted that he had expressed a personal opinion about Mr M.'s part in the attempted murder and therefore should not be expected to have verified whether his statement was true or false.",
+    "category" : "truth_and_verification",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.4,
+    "edges" : [ {
+      "from" : "A2",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Claim of opinion status is weak given the specific factual accusation of murder.",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : "prior_conduct",
+    "concession" : false
+  }, {
+    "id" : "G2",
+    "side" : "government",
+    "text" : "The applicant had been convicted of libel in compliance with Article 129 of the Russian Criminal Code, which prescribed a maximum penalty of three years' imprisonment.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.7,
+    "edges" : [ {
+      "from" : "G2",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Legal basis and proportionality of the sanction are central to the Article 10 analysis.",
+    "factor" : "legal_basis",
+    "secondFactor" : "sanction",
+    "concession" : false
+  }, {
+    "id" : "A3",
+    "side" : "applicant",
+    "text" : "In conclusion, the applicant, accepting that the interference with his freedom of expression pursued the “legitimate aim” of protecting the reputation and rights of Mr M., stressed that his statements had been a “value judgment” and it had been impossible to prove the truth of that opinion. He stressed that the application of a criminal-law sanction to him had been an unjustified and disproportionate measure.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "A3",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Concession of legitimate aim and argument for disproportionality of criminal sanction.",
+    "factor" : "sanction",
+    "secondFactor" : "legitimate_aim",
+    "concession" : true
+  } ],
+  "pruned" : [ ]
+}

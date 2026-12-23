@@ -1,0 +1,111 @@
+{
+  "caseId" : "001-188987",
+  "title" : "Prunea v. Romania",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.9325
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.915
+  } ],
+  "actualOutcome" : "no_violation",
+  "predictedOutcome" : "violation",
+  "violationStrength" : 0.9325,
+  "noViolationStrength" : 0.915,
+  "arguments" : [ {
+    "id" : "A1",
+    "side" : "applicant",
+    "text" : "The applicant submitted that his publication of the article for which he had been found liable had pursued the aim of informing the public about M.I.-I., a public person aspiring to become a parliament deputy. He argued that the statements had not infringed any of the rights set down in the Convention, being purely a manifestation of his own right to freely impart public information.",
+    "category" : "public_interest",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "finalStrength" : 0.85,
+    "edges" : [ {
+      "from" : "A1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Core Article 10 argument: public interest in election campaign and status of candidate as public figure.",
+    "factor" : "public_interest",
+    "secondFactor" : "target_status",
+    "concession" : false
+  }, {
+    "id" : "G1",
+    "side" : "government",
+    "text" : "The Government submitted that the interference had been provided for by law, namely Articles 998-999 of the Civil Code in force at the time; it had been legitimate, aiming at protecting the rights of others; and, finally, it had been proportionate as a fair balance had been struck between the right to reputation of a third party, M.I.-I., and the applicant's rights.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.2,
+    "baseScore" : 0.2,
+    "finalStrength" : 0.2,
+    "edges" : [ {
+      "from" : "G1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Generic assertion of legal basis and proportionality without specific analysis of the facts.",
+    "factor" : "legal_basis",
+    "secondFactor" : "necessity_overall",
+    "concession" : false
+  }, {
+    "id" : "A2",
+    "side" : "applicant",
+    "text" : "He further stated that he was not challenging the proportionality of the measure, but rather the sanction itself, considering that the domestic courts had abused their powers after being influenced by the political nature of the case.",
+    "category" : "other",
+    "strength" : 0.1,
+    "baseScore" : 0.1,
+    "finalStrength" : 0.1,
+    "edges" : [ {
+      "from" : "A2",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Allegation of judicial bias is unsubstantiated and contradicts the applicant's own admission of the sanction's existence.",
+    "factor" : "procedural_fairness",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G2",
+    "side" : "government",
+    "text" : "In that respect, they argued that the statements had concerned facts of a serious nature, which, however, had been outside the limits of political debate. Moreover, the applicant had been unable to establish the truthfulness of what he had written, although he had been given the possibility to do so. Lastly, the sanction had not been excessive or unreasonable.",
+    "category" : "truth_and_verification",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "finalStrength" : 0.75,
+    "edges" : [ {
+      "from" : "G2",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Strong argument that the statements were unproven facts of a private commercial nature, limiting the scope of political debate.",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : "good_faith",
+    "concession" : false
+  }, {
+    "id" : "G3",
+    "side" : "government",
+    "text" : "In support of their arguments, the Government cited Mihaiu v. Romania (no. 42512/02, 4 November 2008) and Ciuvică v. Romania ((dec.), no. 29672/05, 15 January 2013).",
+    "category" : "other",
+    "strength" : 0.15,
+    "baseScore" : 0.15,
+    "finalStrength" : 0.15,
+    "edges" : [ {
+      "from" : "G3",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Citation of case law is a supporting tool, not an independent legal argument on the merits.",
+    "factor" : "other",
+    "secondFactor" : null,
+    "concession" : false
+  } ],
+  "pruned" : [ ]
+}

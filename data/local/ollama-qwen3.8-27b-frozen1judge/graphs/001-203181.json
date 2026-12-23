@@ -1,0 +1,183 @@
+{
+  "caseId" : "001-203181",
+  "title" : "Bulgakov v. Russia",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.99976
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.55675
+  } ],
+  "actualOutcome" : "violation",
+  "predictedOutcome" : "violation",
+  "violationStrength" : 0.99976,
+  "noViolationStrength" : 0.55675,
+  "arguments" : [ {
+    "id" : "A1",
+    "side" : "applicant",
+    "text" : "The applicant explained that the formula which had been used in the blocking decision in the present case – blocking access to the website's IP address at the level of the ISP – harked back to the Supreme Court's judgment of 10 May 2011.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "A1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Contextualizes the legal origin of the blocking formula, supporting the claim of systemic legal defect.",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G1",
+    "side" : "government",
+    "text" : "The Government submitted that pursuant to the Kirovskiy District Court's judgment, access to the applicant's website had been blocked by an ISP. The judgment had not been submitted to the telecoms regulator, Roskomnadzor, for implementation, and Roskomnadzor had not deployed any blocking measures against the applicant's website.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.1,
+    "baseScore" : 0.1,
+    "finalStrength" : 0.015,
+    "edges" : [ {
+      "from" : "G1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Factually incorrect; the ISP did block the site, and the Court's jurisdiction is not negated by Roskomnadzor's inaction.",
+    "factor" : "interference",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A2",
+    "side" : "applicant",
+    "text" : "From that time, the Russian courts had used the formula in a large number of cases to block access to the IP addresses of entire websites, even where the prohibited material was located on just one or two pages of the websites. That formula flouted the distinction between the website as a whole and a particular page of a website, in disregard of the definitions in section 2 of the Information Act.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.8,
+    "edges" : [ {
+      "from" : "A2",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Demonstrates a systemic pattern of judicial practice that ignores statutory definitions, undermining legal certainty.",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G2",
+    "side" : "government",
+    "text" : "Once the extremist content had been taken down, no measures to restrict access to the applicant's website had been implemented.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.1,
+    "baseScore" : 0.1,
+    "finalStrength" : 0.1,
+    "edges" : [ {
+      "from" : "G2",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Irrelevant to the violation; the interference occurred and persisted despite the removal of content.",
+    "factor" : "interference",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A3",
+    "side" : "applicant",
+    "text" : "On textual reading, the courts ordered the blocking of access to particular webpages which contained extremist material. As the scope of the order was ostensibly limited to illicit content, they were not bound to consider whether it affected the accessibility of the website's legitimate content.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.85,
+    "edges" : [ {
+      "from" : "A3",
+      "to" : "G1",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Highlights the logical flaw in the courts' reasoning: limiting the order to pages while using a tool that blocks the whole site.",
+    "factor" : "legal_basis",
+    "secondFactor" : "procedural_fairness",
+    "concession" : false
+  }, {
+    "id" : "A4",
+    "side" : "applicant",
+    "text" : "However, the court-mandated technical means of implementing a blocking order – blocking access to the website's IP address – inevitably resulted in blocking access to the entire website, because only websites had IP addresses whereas their individual webpages did not.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.9,
+    "baseScore" : 0.9,
+    "finalStrength" : 0.9,
+    "edges" : [ {
+      "from" : "A4",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Establishes the technical inevitability that IP-based blocking affects the entire website, proving the lack of proportionality and legal precision.",
+    "factor" : "legal_basis",
+    "secondFactor" : "alternatives",
+    "concession" : false
+  }, {
+    "id" : "A5",
+    "side" : "applicant",
+    "text" : "To the applicant's knowledge, there had been only one instance in which the courts had correctly acknowledged that blocking access to one page by way of the website's IP address would have the collateral effect of blocking the whole website. Incidentally, that judgment had been upheld by the same Rostov Regional Court which, two months later, had reached the opposite conclusion in the applicant's case.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "A5",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Points to judicial inconsistency and lack of coherent legal standards, reinforcing the 'quality of law' argument.",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A6",
+    "side" : "applicant",
+    "text" : "The applicant concluded that the judicial practice, which had developed following the Supreme Court's decision and of which his case was but one example, failed to meet the “quality of law” requirement. It disregarded the distinction between a “website” and a “webpage” and allowed courts to block access to an entire website on the grounds that one of its pages contained problematic content.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "finalStrength" : 0.85,
+    "edges" : [ {
+      "from" : "A6",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Synthesizes the argument that the practice fails the 'quality of law' requirement due to disregard for statutory distinctions.",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A7",
+    "side" : "applicant",
+    "text" : "It also removed the need for considering how that form of blocking affected legitimate content. For the applicant, that manner of proceedings was tantamount to holding that “access to hearing room 5 should be restricted by blocking the main entrance to the courthouse”.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "finalStrength" : 0.5,
+    "edges" : [ {
+      "from" : "A7",
+      "to" : "A3",
+      "relation" : "support"
+    } ],
+    "depth" : 3,
+    "rationale" : "Uses an analogy to illustrate the absurdity of the measure, but is less legally precise than the technical arguments.",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  } ],
+  "pruned" : [ ]
+}

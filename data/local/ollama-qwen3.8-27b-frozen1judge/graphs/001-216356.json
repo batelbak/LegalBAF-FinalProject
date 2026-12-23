@@ -1,0 +1,192 @@
+{
+  "caseId" : "001-216356",
+  "title" : "Zayidov v. Azerbaijan (no. 2)",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.9868288374999998
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.55
+  } ],
+  "actualOutcome" : "violation",
+  "predictedOutcome" : "violation",
+  "violationStrength" : 0.9868288374999998,
+  "noViolationStrength" : 0.55,
+  "arguments" : [ {
+    "id" : "A1",
+    "side" : "applicant",
+    "text" : "The applicant submitted that his absence from all of the court hearings was in breach of the principle of adversarial proceedings and equality of arms. Several reasoned requests by the defence to ensure the applicant's presence at the first-instance and appellate hearings had been rejected by the courts without providing any reasons.",
+    "category" : "other",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "finalStrength" : 0.765,
+    "edges" : [ {
+      "from" : "A1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Unreasoned refusal to allow the applicant to attend hearings violates equality of arms and adversarial principles.",
+    "factor" : "procedural_fairness",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G1",
+    "side" : "government",
+    "text" : "The Government submitted that the applicant had been represented by two lawyers at the hearings held by the first-instance and appellate courts. The matter under the courts' examination was civil in nature, and given the circumstances of the case the applicant's representation by two lawyers had secured the effective, proper and satisfactory presentation of his case.",
+    "category" : "other",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.09999999999999998,
+    "edges" : [ {
+      "from" : "G1",
+      "to" : "NV",
+      "relation" : "support"
+    }, {
+      "from" : "G1",
+      "to" : "A1",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Legal representation is generally sufficient in civil proceedings, but fails to address the specific need for the applicant's testimony.",
+    "factor" : "procedural_fairness",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A2",
+    "side" : "applicant",
+    "text" : "Although the applicant had been represented by his lawyers before the first-instance and appellate courts, his own testimony was indispensable in order to clarify the content of the manuscript and to address the “false accusations” in this respect by the defendant authorities, which were central issues under the courts' examination.",
+    "category" : "other",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "finalStrength" : 0.75,
+    "edges" : [ {
+      "from" : "A2",
+      "to" : "G1",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "The applicant's unique knowledge of the manuscript's content made his personal testimony indispensable for a fair trial.",
+    "factor" : "procedural_fairness",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A3",
+    "side" : "applicant",
+    "text" : "He would also have been able to testify in person concerning his submission that, contrary to the statements in the documents submitted by the defendant authorities, he had never been informed of any records and decisions concerning the seizure and destruction of the manuscript and he and his lawyers had become aware of their existence only when their copies had been produced during the court hearing of 27 August 2008.",
+    "category" : "other",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.7,
+    "edges" : [ {
+      "from" : "A3",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "The applicant's testimony was crucial to refute the authorities' claims regarding the seizure records and notification.",
+    "factor" : "procedural_fairness",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A4",
+    "side" : "applicant",
+    "text" : "Moreover, the applicant noted that the Supreme Court had held its hearing in the absence of both the applicant and his lawyers. He submitted that, contrary to the statements in the decision of the Supreme Court about his lawyers having been duly summoned to the hearing, his lawyers had not received any summons and had not been aware of the time and place of the hearing.",
+    "category" : "other",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.3640000000000001,
+    "edges" : [ {
+      "from" : "A4",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Holding a hearing without the applicant or his lawyers, allegedly without proper summons, is a severe procedural defect.",
+    "factor" : "procedural_fairness",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G3",
+    "side" : "government",
+    "text" : "As to the absence of the applicant's lawyers from the Supreme Court hearing, the Government submitted, without providing copies of any relevant supporting documents (such as summonses) contained in the Supreme Court's file, that both parties had been notified of the hearing in advance but had not appeared. In such circumstances, in accordance with the rules of civil procedure the court could proceed to examine the case in the parties' absence.",
+    "category" : "other",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "finalStrength" : 0.3,
+    "edges" : [ {
+      "from" : "G3",
+      "to" : "A4",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Claim of proper notification is weak without evidence, and civil procedure rules do not override Convention rights.",
+    "factor" : "procedural_fairness",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A5",
+    "side" : "applicant",
+    "text" : "The applicant also submitted that the unreasoned rejections of his requests to call witnesses, namely his cellmates and the head of the detention facility, had further undermined his ability to argue his case effectively. Lastly, he argued that, in general, as well as due to the above shortcomings, his substantive arguments had not been adequately assessed and the domestic courts' decisions were not adequately reasoned.",
+    "category" : "other",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "finalStrength" : 0.4125,
+    "edges" : [ {
+      "from" : "A5",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Unreasoned refusal to call key witnesses and inadequate reasoning on substantive arguments undermine the fairness of the proceedings.",
+    "factor" : "procedural_fairness",
+    "secondFactor" : "domestic_reasoning",
+    "concession" : false
+  }, {
+    "id" : "G4",
+    "side" : "government",
+    "text" : "Moreover, the Government argued in this connection that, as a court of cassation, the Supreme Court had competence to deal only with questions of law. In such circumstances, the claimant party's absence at the hearing did not put them at a disadvantage vis-à-vis the other party.",
+    "category" : "other",
+    "strength" : 0.35,
+    "baseScore" : 0.35,
+    "finalStrength" : 0.35,
+    "edges" : [ {
+      "from" : "G4",
+      "to" : "A4",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "The cassation court's role is limited to legal review, but this does not excuse the lack of procedural fairness if facts were contested.",
+    "factor" : "procedural_fairness",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G5",
+    "side" : "government",
+    "text" : "Lastly, the Government argued that the applicant had been afforded an adequate opportunity to adduce evidence in support of his position, and all evidence presented by him had been thoroughly examined by the courts. The applicant had been able to obtain the attendance of several witnesses, including his wife, A.A. and several officials of the detention facility, and his lawyers had been able to question them.",
+    "category" : "other",
+    "strength" : 0.45,
+    "baseScore" : 0.45,
+    "finalStrength" : 0.45,
+    "edges" : [ {
+      "from" : "G5",
+      "to" : "A5",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "The applicant did have some procedural opportunities, but this does not cure the specific failures regarding his presence and key witnesses.",
+    "factor" : "procedural_fairness",
+    "secondFactor" : null,
+    "concession" : false
+  } ],
+  "pruned" : [ {
+    "id" : "G2",
+    "side" : "government",
+    "text" : "The applicant's presence at those hearings had therefore not been strictly necessary.",
+    "duplicateOf" : "G1"
+  } ]
+}

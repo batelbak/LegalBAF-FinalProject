@@ -18,6 +18,7 @@ These are the runs to fit and test formulas on: 100 test cases (`data/hudoc-samp
 | `ollama-gpt-oss-20b-frozen1judge` | gpt-oss:20b | 17052f91a42e | Judge only, on `ollama-qwen4-35b-a3b-frozen1` | commit f25c7f2, links copied | 140 | 23 Dec 2026 | 16 min, 4 at a time | 0 |
 | `ollama-qwen3-4b-instruct-frozen1judge` | Qwen3:4b-instruct | 0edcdef34593 | Judge only, on `ollama-qwen4-35b-a3b-frozen1` | commit f25c7f2, links copied | 140 | 23 Dec 2026 | 14 min, 4 at a time | 0 |
 | `ollama-mistral-latest-frozen1judge` | mistral:latest | 6577803aa9a0 | Judge only, on `ollama-qwen4-35b-a3b-frozen1` | commit f25c7f2, links copied | 140 | 23 Dec 2026 | 18 min, 4 at a time | 0 |
+| `ollama-qwen3.8-27b-frozen1judge` | qwen3.8:27b | aaee06c39dcf | Judge only, on `ollama-qwen4-35b-a3b-frozen1` | commit f25c7f2, links copied | 140 | 23 Dec 2026 | 262 min, 4, at a time | 0 |
 
 ## Small runs from choosing the prompts and the model
 

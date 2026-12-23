@@ -1,0 +1,228 @@
+{
+  "caseId" : "001-174404",
+  "title" : "Arnarson v. Iceland",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.999216875
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.76795
+  } ],
+  "actualOutcome" : "no_violation",
+  "predictedOutcome" : "violation",
+  "violationStrength" : 0.999216875,
+  "noViolationStrength" : 0.76795,
+  "arguments" : [ {
+    "id" : "A1",
+    "side" : "applicant",
+    "text" : "The applicant maintained that the subject matter of the article, how an organisation like the LIU chooses to divert its funds to promote and safeguard its interests, was an issue of public concern; this had not been disputed in the case. The applicant further maintained that A was a public person due to his occupation and was often in the public eye advocating on behalf of the LIU, the largest lobbying organisation in Iceland.",
+    "category" : "public_interest",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "finalStrength" : 0.5525,
+    "edges" : [ {
+      "from" : "A1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Strong public interest and target status arguments, though the specific statement's necessity is contested.",
+    "factor" : "public_interest",
+    "secondFactor" : "target_status",
+    "concession" : false
+  }, {
+    "id" : "G1",
+    "side" : "government",
+    "text" : "In the Government's opinion, the impugned restrictions on the applicant's exercise of freedom of expression had corresponded to a pressing social need and had been justified by relevant and sufficient reasons, namely the protection of A's reputation and rights. The measures taken had been proportionate to the legitimate aim pursued.",
+    "category" : "other",
+    "strength" : 0.2,
+    "baseScore" : 0.2,
+    "finalStrength" : 0.2,
+    "edges" : [ {
+      "from" : "G1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Generic assertion of proportionality without specific legal analysis or engagement with facts.",
+    "factor" : "necessity_overall",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A2",
+    "side" : "applicant",
+    "text" : "The applicant argued that his comments had not been statements of fact, but value judgments which had contained several important reservations. The District Court had not taken these into account or evaluated the article as a whole. His statement had not implied dishonesty by A or insinuated criminal behaviour in any way, nor could it have been perceived to do so.",
+    "category" : "truth_and_verification",
+    "strength" : 0.9,
+    "baseScore" : 0.9,
+    "finalStrength" : 0.9,
+    "edges" : [ {
+      "from" : "A2",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "A2",
+      "to" : "G3",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Crucial distinction between fact and opinion; applicant explicitly hedged the statement, weakening the defamation claim.",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : "good_faith",
+    "concession" : false
+  }, {
+    "id" : "G2",
+    "side" : "government",
+    "text" : "The Government maintained that the District Court, in its judgment, had applied standards that were in conformity with the principles embodied in Articles 8 and 10 of the Convention, as interpreted in the Court's case law.",
+    "category" : "other",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "finalStrength" : 0.3,
+    "edges" : [ {
+      "from" : "G2",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Vague claim of conformity with Convention standards without demonstrating how the domestic court achieved this.",
+    "factor" : "domestic_reasoning",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A3",
+    "side" : "applicant",
+    "text" : "Furthermore, the District Court made no attempt to explain its conclusion that the impugned statement could be perceived by the ordinary reader as an allegation that A had committed criminal acts. In this respect, the applicant referred to the case of Erla Hlynsdόttir v. Iceland, no. 43380/10, 10 July 2012).",
+    "category" : "other",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "finalStrength" : 0.75,
+    "edges" : [ {
+      "from" : "A3",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Highlights failure of domestic court to provide sufficient reasons for interpreting a hedged statement as a criminal accusation.",
+    "factor" : "domestic_reasoning",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G3",
+    "side" : "government",
+    "text" : "The Government claimed that the statement published by the applicant had been deemed to constitute facts, and therefore the Icelandic courts had enjoyed a greater margin of appreciation in restricting the applicant's freedom of expression. The applicant had not been able to confirm his statement and had therefore made several reservations in the article.",
+    "category" : "truth_and_verification",
+    "strength" : 0.25,
+    "baseScore" : 0.25,
+    "finalStrength" : 0.024999999999999994,
+    "edges" : [ {
+      "from" : "G3",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Contradicted by the applicant's explicit reservations; treating hedged speech as pure fact is legally weak.",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A4",
+    "side" : "applicant",
+    "text" : "The applicant submitted that the District Court had not relied on the standards applied by the Court. He had published his remarks in good faith and based on an article published a year before in the newspaper DV. He had no reason to believe that the information was untrue. The requirement of proof beyond doubt for the statement had left him faced with an unreasonable and impossible task.",
+    "category" : "truth_and_verification",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.8,
+    "edges" : [ {
+      "from" : "A4",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Strong argument on responsible journalism and the impossibility of proving unconfirmed rumors, citing prior media reports.",
+    "factor" : "good_faith",
+    "secondFactor" : "procedural_fairness",
+    "concession" : false
+  }, {
+    "id" : "G4",
+    "side" : "government",
+    "text" : "Nevertheless, he had chosen to publish it, which in the Government's opinion indicated that he had not acted in good faith.",
+    "category" : "truth_and_verification",
+    "strength" : 0.15,
+    "baseScore" : 0.15,
+    "finalStrength" : 0.15,
+    "edges" : [ {
+      "from" : "G4",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Weak inference; publishing a hedged statement based on prior reporting does not negate good faith.",
+    "factor" : "good_faith",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G5",
+    "side" : "government",
+    "text" : "The Government agreed with the applicant that the management of the fisheries system was a matter of public interest and subject to ongoing public debate in Iceland. However, the disputed statement concerning A had not been a necessary contribution to this debate.",
+    "category" : "public_interest",
+    "strength" : 0.35,
+    "baseScore" : 0.35,
+    "finalStrength" : 0.35,
+    "edges" : [ {
+      "from" : "G5",
+      "to" : "A1",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Attempts to sever the specific statement from the public debate, but the context of lobbying funds is inherently public.",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : true
+  }, {
+    "id" : "A6",
+    "side" : "applicant",
+    "text" : "The applicant claimed that the compensation and costs he had been ordered to pay had been substantial compared to his monthly income at the time, and therefore not proportionate to the aim pursued.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "finalStrength" : 0.3,
+    "edges" : [ {
+      "from" : "A6",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Proportionality of the sanction is a relevant factor, though the amount is relatively low in absolute terms.",
+    "factor" : "sanction",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G6",
+    "side" : "government",
+    "text" : "The Government argued that the compensation and costs that the applicant was ordered to pay amounted to civil liability. The amount had not been particularly onerous for the applicant and was fully consistent with the recognised practice of the Icelandic courts. Furthermore, the applicant had not submitted any documentation to show he had paid the full amount.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.4,
+    "edges" : [ {
+      "from" : "G6",
+      "to" : "A6",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Defends the sanction's proportionality by citing domestic practice and questioning the applicant's evidence of hardship.",
+    "factor" : "sanction",
+    "secondFactor" : null,
+    "concession" : false
+  } ],
+  "pruned" : [ {
+    "id" : "A5",
+    "side" : "applicant",
+    "text" : "The presentation of the remarks had been fair and the manner of publication could in no way be interpreted as accusing A of a criminal offence.",
+    "duplicateOf" : "A2"
+  } ]
+}

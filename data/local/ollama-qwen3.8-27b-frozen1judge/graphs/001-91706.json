@@ -1,0 +1,255 @@
+{
+  "caseId" : "001-91706",
+  "title" : "Times Newspapers Ltd (nos. 1 and 2) v. the United Kingdom",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.636
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.9982376790624999
+  } ],
+  "actualOutcome" : "no_violation",
+  "predictedOutcome" : "no_violation",
+  "violationStrength" : 0.636,
+  "noViolationStrength" : 0.9982376790624999,
+  "arguments" : [ {
+    "id" : "A1",
+    "side" : "applicant",
+    "text" : "The applicant contended that the Internet publication rule restricted its ability to maintain a publicly accessible Internet archive. It pointed to the “chilling effect” that the rule had upon freedom of expression, which it said was aggravated by the fact that it had not actively sought to disseminate the information contained in its Internet archive. The applicant submitted that Article 10 required the adoption of a single-publication rule.",
+    "category" : "content_and_form",
+    "strength" : 0.45,
+    "baseScore" : 0.45,
+    "finalStrength" : 0.08999999999999997,
+    "edges" : [ {
+      "from" : "A1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "General chilling effect claim lacks specific evidence of actual deterrence in this case.",
+    "factor" : "reach_and_impact",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G1",
+    "side" : "government",
+    "text" : "The Government relied on the conclusions in the domestic proceedings that the journalists had not demonstrated the requisite standard of responsibility in respect of the two articles. They further relied on the fact that no qualification was added to the articles on the applicant's website until 23 December 2000, over twelve months after the original libel proceedings were initiated.",
+    "category" : "truth_and_verification",
+    "strength" : 0.65,
+    "baseScore" : 0.65,
+    "finalStrength" : 0.48750000000000004,
+    "edges" : [ {
+      "from" : "G1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Relies on domestic findings of irresponsibility and delay in adding warnings, supporting proportionality.",
+    "factor" : "good_faith",
+    "secondFactor" : "alternatives",
+    "concession" : false
+  }, {
+    "id" : "A3",
+    "side" : "applicant",
+    "text" : "The applicant argued that since the defence of qualified privilege was a complete defence to the libel claim, it was under no obligation to publish a qualification in respect of the relevant articles until the litigation had been resolved.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.25,
+    "baseScore" : 0.25,
+    "finalStrength" : 0.25,
+    "edges" : [ {
+      "from" : "A3",
+      "to" : "G1",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Weak legal argument; qualified privilege is a defense, not a license to ignore warnings.",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G2",
+    "side" : "government",
+    "text" : "Although the Government accepted that maintaining archives had a social utility, they considered that this was not an aspect of the exercise of freedom of expression which was of central or weighty importance, archive material being “stale news”. In the present case, the Government argued that there was no evidence that the applicant had been prevented or deterred from maintaining its online archive.",
+    "category" : "public_interest",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.42,
+    "edges" : [ {
+      "from" : "G2",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Correctly identifies that archive maintenance is less central than contemporary news dissemination.",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A2",
+    "side" : "applicant",
+    "text" : "The applicant contested the finding of the Court of Appeal that the maintenance of archives constituted an insignificant aspect of freedom of expression. The applicant pointed to the importance of the integrity and availability of historical records to an open and democratic society.",
+    "category" : "public_interest",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.4,
+    "edges" : [ {
+      "from" : "A2",
+      "to" : "G2",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Abstract appeal to historical records is less persuasive than the specific context of libel.",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G3",
+    "side" : "government",
+    "text" : "Furthermore, the steps required of the applicant to remove the sting from its archive material were not onerous.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "finalStrength" : 0.34125000000000005,
+    "edges" : [ {
+      "from" : "G3",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Highlights the availability of a simple, less restrictive alternative (adding a notice).",
+    "factor" : "alternatives",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A4",
+    "side" : "applicant",
+    "text" : "It pointed out that the Code of Practice of the Press Complaints Commission obliged newspapers to post a notice or qualification where a publication had been the subject of a judgment or settlement in favour of the complainant. Any other approach would require a large number of articles to be qualified.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.35,
+    "baseScore" : 0.35,
+    "finalStrength" : 0.35,
+    "edges" : [ {
+      "from" : "A4",
+      "to" : "G3",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Cites industry code, but the specific legal duty to warn in litigation is stronger.",
+    "factor" : "alternatives",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G4",
+    "side" : "government",
+    "text" : "As regards the applicant's claim of ceaseless liability, the Government observed that no question of ceaseless liability arose in the present case. The Government pointed out that the second action was contemporaneous with the first action and did not raise stale allegations many years after the event.",
+    "category" : "content_and_form",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.8,
+    "edges" : [ {
+      "from" : "G4",
+      "to" : "A1",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Effectively neutralizes the 'ceaseless liability' argument by showing the actions were contemporaneous.",
+    "factor" : "reach_and_impact",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A5",
+    "side" : "applicant",
+    "text" : "Attempts to limit qualification to those articles which were potentially libellous would be difficult: because the libellous nature of a publication may change over time, the applicant would be required to keep the entirety of its Internet archive under review. The applicant pointed out that approximately five hundred items were uploaded onto its Internet archive every day.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "finalStrength" : 0.3,
+    "edges" : [ {
+      "from" : "A5",
+      "to" : "G3",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Practical difficulty argument is weak against the specific legal obligation to warn known defamatory content.",
+    "factor" : "alternatives",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G5",
+    "side" : "government",
+    "text" : "In any case, even under a single-publication rule, (i) the continued publication of articles which the applicant knew to be defamatory, which were not qualified in any way and which were not defended as true would constitute a separate actionable tort under English law; and (ii) if accompanied by a statutory discretion along the lines of section 32A of the Limitation Act 1980, the court may well have exercised that discretion to allow G.L. to bring the second action, having regard to the circumstances.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "finalStrength" : 0.85,
+    "edges" : [ {
+      "from" : "G5",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Strongly argues that the restriction was not disproportionate as other legal avenues remained open.",
+    "factor" : "alternatives",
+    "secondFactor" : "legal_basis",
+    "concession" : false
+  }, {
+    "id" : "A6",
+    "side" : "applicant",
+    "text" : "The applicant argued that it was open to the Court to consider the general principle which arose, notwithstanding the specific facts of the case. Although the applicant accepted that G.L.'s rights were also engaged, it considered that a single-publication rule would not constitute an excessive restriction on the right of effective access to the court.",
+    "category" : "other",
+    "strength" : 0.2,
+    "baseScore" : 0.2,
+    "finalStrength" : 0.2,
+    "edges" : [ {
+      "from" : "A6",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Procedural argument about the Court's jurisdiction is less relevant to the substantive proportionality balance.",
+    "factor" : "other",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G6",
+    "side" : "government",
+    "text" : "The Government highlighted that the present case also engaged the Article 8 and Article 6 rights of G.L. In the choice between the single-publication rule and the Internet publication rule, these competing interests should be balanced.",
+    "category" : "other",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.7,
+    "edges" : [ {
+      "from" : "G6",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Correctly frames the issue as a balance between Article 10 and Article 8/6 rights.",
+    "factor" : "competing_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G7",
+    "side" : "government",
+    "text" : "They pointed to the fact that there was no consistency of approach to this issue in other jurisdictions and concluded that, on the facts of this case, the application of the Internet publication rule was a permissible and proportionate restriction on the applicant's right to freedom of expression and did not violate Article 10 of the Convention.",
+    "category" : "other",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "G7",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "General conclusion of proportionality supported by the lack of consensus and specific facts.",
+    "factor" : "necessity_overall",
+    "secondFactor" : null,
+    "concession" : false
+  } ],
+  "pruned" : [ ]
+}

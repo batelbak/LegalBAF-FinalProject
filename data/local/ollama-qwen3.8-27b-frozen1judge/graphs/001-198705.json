@@ -1,0 +1,242 @@
+{
+  "caseId" : "001-198705",
+  "title" : "Tagiyev and Huseynov v. Azerbaijan",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.99985825
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.8962600000000001
+  } ],
+  "actualOutcome" : "violation",
+  "predictedOutcome" : "violation",
+  "violationStrength" : 0.99985825,
+  "noViolationStrength" : 0.8962600000000001,
+  "arguments" : [ {
+    "id" : "A1",
+    "side" : "applicant",
+    "text" : "The applicants maintained their complaint, submitting that their criminal conviction for the publication of the article “Europe and us” had amounted to an unjustified interference with their right to freedom of expression.",
+    "category" : "other",
+    "strength" : 0.1,
+    "baseScore" : 0.1,
+    "finalStrength" : 0.1,
+    "edges" : [ {
+      "from" : "A1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "General framing of the complaint, lacking specific legal analysis or factual support.",
+    "factor" : "necessity_overall",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G1",
+    "side" : "government",
+    "text" : "The Government agreed that the applicants' criminal conviction had constituted an interference with their right to freedom of expression. That interference had been prescribed by Article 283 of the Criminal Code, and had pursued the legitimate aims of “the protection of the rights of others” and “the prevention of disorder”.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.2,
+    "baseScore" : 0.2,
+    "finalStrength" : 0.2,
+    "edges" : [ {
+      "from" : "G1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Concession of interference and legal basis, which is a necessary but insufficient step for the Government.",
+    "factor" : "interference",
+    "secondFactor" : "legal_basis",
+    "concession" : true
+  }, {
+    "id" : "A2",
+    "side" : "applicant",
+    "text" : "They argued that their criminal conviction for inciting religious hatred and hostility had not been justified by the domestic courts which simply relied on a forensic report concluding that there were elements capable of leading to incitement to religious hatred and hostility.",
+    "category" : "other",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "finalStrength" : 0.85,
+    "edges" : [ {
+      "from" : "A2",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Highlights the domestic courts' failure to provide independent reasoning, a key requirement for Article 10 compliance.",
+    "factor" : "domestic_reasoning",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G2",
+    "side" : "government",
+    "text" : "The Government submitted that the applicants' criminal conviction had met a pressing social need, as the impugned article had contained an abusive attack on religion, in particular Islam, and had offended and insulted religious feelings. There had been a strong public reaction to that article.",
+    "category" : "content_and_form",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.4,
+    "edges" : [ {
+      "from" : "G2",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Asserts the content was abusive, but fails to distinguish it from protected value judgments or criticism.",
+    "factor" : "incitement",
+    "secondFactor" : "tone_and_form",
+    "concession" : false
+  }, {
+    "id" : "A3",
+    "side" : "applicant",
+    "text" : "In that connection, the applicants noted that the article in question could not be characterised as incitement to religious hatred and hostility and it had only sought to make a comparison between Islam and Christianity in the context of European and Eastern humanist values and human rights concepts.",
+    "category" : "truth_and_verification",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "finalStrength" : 0.75,
+    "edges" : [ {
+      "from" : "A3",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Characterizes the text as comparative analysis rather than incitement, which is central to the Article 10 assessment.",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : "incitement",
+    "concession" : false
+  }, {
+    "id" : "G3",
+    "side" : "government",
+    "text" : "Various religious entities, such as the Juma Mosque Religious Community, the Azerbaijan Islamic Party and the Caucasian Muslims Office, had made public statements condemning the article and several public rallies had been held in the suburbs of Baku.",
+    "category" : "content_and_form",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "finalStrength" : 0.3,
+    "edges" : [ {
+      "from" : "G3",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Cites public reaction as evidence of harm, but the Court often views such reactions as a consequence, not a justification.",
+    "factor" : "reach_and_impact",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A4",
+    "side" : "applicant",
+    "text" : "Relying on the Court's case-law, the applicants submitted that a number of elements should have been taken into account in the assessment of the impugned article. In particular, the article had not targeted any religious group or its believers and there was no intent to incite hatred and hostility between various religious groups.",
+    "category" : "content_and_form",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.8,
+    "edges" : [ {
+      "from" : "A4",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Argues lack of intent to incite hatred, which is a decisive factor in distinguishing protected speech from criminal incitement.",
+    "factor" : "incitement",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G4",
+    "side" : "government",
+    "text" : "Relying on the Court's case-law, the Government submitted that the national authorities enjoyed a certain margin of appreciation in assessing the existence and extent of the necessity for such an interference and that in the case of “morals” it was not possible to discern throughout Europe a uniform conception of the significance of religion in society.",
+    "category" : "other",
+    "strength" : 0.35,
+    "baseScore" : 0.35,
+    "finalStrength" : 0.35,
+    "edges" : [ {
+      "from" : "G4",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Invokes margin of appreciation, but this is limited where the State fails to provide relevant and sufficient reasons.",
+    "factor" : "domestic_reasoning",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A5",
+    "side" : "applicant",
+    "text" : "The applicants further pointed out that the context should also be taken into account in the assessment of the case by the Court, as there was neither before nor after the publication of the impugned article any hostility among the religious groups in Azerbaijan, a country with a high degree of religious tolerance and peace.",
+    "category" : "content_and_form",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "A5",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Contextualizes the speech within a tolerant society, weakening the claim of a pressing social need for restriction.",
+    "factor" : "reach_and_impact",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A6",
+    "side" : "applicant",
+    "text" : "Moreover, the author of the article was a writer without any political affiliation and did not have any authority or influence on any social or religious group in the country. The article had been published in a newspaper which had a circulation of around 800 copies, with a very limited impact on society.",
+    "category" : "content_and_form",
+    "strength" : 0.65,
+    "baseScore" : 0.65,
+    "finalStrength" : 0.65,
+    "edges" : [ {
+      "from" : "A6",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Points to the limited reach and influence of the speaker and medium, reducing the potential for harm.",
+    "factor" : "reach_and_impact",
+    "secondFactor" : "speaker_role",
+    "concession" : false
+  }, {
+    "id" : "G6",
+    "side" : "government",
+    "text" : "Furthermore, the Government drew attention to the fact that the applicants had been dispensed from serving the remainder of their sentence in December 2007 by a presidential decree.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.05,
+    "baseScore" : 0.05,
+    "finalStrength" : 0.05,
+    "edges" : [ {
+      "from" : "G6",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "The pardon is irrelevant to the legality of the conviction and does not cure the procedural or substantive flaws.",
+    "factor" : "sanction",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A7",
+    "side" : "applicant",
+    "text" : "Lastly, the applicants drew attention to the severity of the sanctions imposed by the domestic authorities, arguing that they had been totally disproportionate.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.7,
+    "edges" : [ {
+      "from" : "A7",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Highlights the disproportionate severity of the criminal sanction, which is a strong indicator of a violation.",
+    "factor" : "sanction",
+    "secondFactor" : null,
+    "concession" : false
+  } ],
+  "pruned" : [ {
+    "id" : "G5",
+    "side" : "government",
+    "text" : "Taking into account the margin of appreciation left to the Contracting States in such circumstances, the Government considered that the domestic courts had been entitled to interfere with the exercise of the applicants' right in the present case. Moreover, the domestic courts had struck the right balance between the rights protected under Articles 9 and 10 of the Convention.",
+    "duplicateOf" : "G4"
+  } ]
+}

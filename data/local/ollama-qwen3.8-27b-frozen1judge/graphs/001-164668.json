@@ -1,0 +1,292 @@
+{
+  "caseId" : "001-164668",
+  "title" : "Marinova and Others v. Bulgaria",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.9999915625
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.957332375
+  } ],
+  "actualOutcome" : "violation",
+  "predictedOutcome" : "violation",
+  "violationStrength" : 0.9999915625,
+  "noViolationStrength" : 0.957332375,
+  "arguments" : [ {
+    "id" : "A1",
+    "side" : "applicant",
+    "text" : "Mrs Marinova submitted that her conviction of defamation had not been sufficiently foreseeable in view of the lack of clarity in the Bulgarian courts' case-law as to what could amount to “dissemination” within the meaning of Article 147 § 1 of the Criminal Code, in particular when it came to complaints to the authorities, made in the exercise of the right to make such complaints under Article 45 of the Constitution.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "finalStrength" : 0.85,
+    "edges" : [ {
+      "from" : "A1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Lack of foreseeability regarding the definition of dissemination in complaints is a strong legal basis argument.",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G1",
+    "side" : "government",
+    "text" : "The Government submitted that the interferences with the applicants' right to freedom of expression had been based on clear legal provisions and had sought to protect the reputation and rights of others. These interferences had moreover been proportionate, in particular because of the need to protect public officials against unjustified attacks.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "finalStrength" : 0.3,
+    "edges" : [ {
+      "from" : "G1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "General assertion of legal basis and legitimate aim without specific analysis is weak.",
+    "factor" : "legal_basis",
+    "secondFactor" : "legitimate_aim",
+    "concession" : false
+  }, {
+    "id" : "A2",
+    "side" : "applicant",
+    "text" : "By Article 108 § 2 of the Code of Administrative Procedure 2006, no-one could be prosecuted for making allegations against public officials.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.8,
+    "edges" : [ {
+      "from" : "A2",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Citing a specific statutory provision prohibiting prosecution for complaints is a strong legal basis point.",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G2",
+    "side" : "government",
+    "text" : "In the case of Mrs Marinova, the complaints against the teacher had to be seen in the context of the long-running acrimony between the two. The investigation of those complaints, addressed to three different authorities, had caused considerable damage to the teacher's reputation, especially among her colleagues.",
+    "category" : "prior_conduct",
+    "strength" : 0.45,
+    "baseScore" : 0.45,
+    "finalStrength" : 0.225,
+    "edges" : [ {
+      "from" : "G2",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Context of prior conflict and reputational damage is relevant but secondary to the core legal issues.",
+    "factor" : "prior_conduct",
+    "secondFactor" : "competing_interest",
+    "concession" : false
+  }, {
+    "id" : "A3",
+    "side" : "applicant",
+    "text" : "The conviction had not been proportionate either, since the allegations against the teacher, which had not directly accused her of an offence, had been made by Mrs Marinova personally rather than by a lawyer acting on her behalf, had been addressed to the authorities rather than the media, and had been phrased in neutral terms.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "finalStrength" : 0.75,
+    "edges" : [ {
+      "from" : "A3",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Arguing that the form and audience of the complaint make criminal sanction disproportionate is strong.",
+    "factor" : "sanction",
+    "secondFactor" : "reach_and_impact",
+    "concession" : false
+  }, {
+    "id" : "G3",
+    "side" : "government",
+    "text" : "Tervel, where the events had taken place, was a town with a population of less than seven thousand people that only had one school – that in which the teacher was employed. The teacher had had more than twenty-five years of service in that school, and Mrs Marinova's allegations had seriously damaged her standing there.",
+    "category" : "content_and_form",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.2,
+    "edges" : [ {
+      "from" : "G3",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Small town context supports the claim of significant reputational harm, but is less decisive than legal clarity.",
+    "factor" : "reach_and_impact",
+    "secondFactor" : "competing_interest",
+    "concession" : false
+  }, {
+    "id" : "A4",
+    "side" : "applicant",
+    "text" : "The Government's assertion of a long-running acrimony between Mrs Marinova and the teacher was not supported by enough evidence. Neither was their claim that the allegations against the teacher had become known to the whole town of Tervel.",
+    "category" : "truth_and_verification",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "finalStrength" : 0.5,
+    "edges" : [ {
+      "from" : "A4",
+      "to" : "G3",
+      "relation" : "attack"
+    }, {
+      "from" : "A4",
+      "to" : "G2",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Challenging the factual basis of the government's context arguments is a moderate rebuttal.",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G4",
+    "side" : "government",
+    "text" : "As evident from the findings of the criminal courts in the case against Mrs Marinova, she had been fully aware of that, and of the lack of any basis for her allegations, but had nevertheless chosen to make them and thus discredit the teacher. Even so, Mrs Marinova had been given the minimum administrative fine possible and ordered to pay the teacher a relatively low amount of damages.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.35,
+    "baseScore" : 0.35,
+    "finalStrength" : 0.35,
+    "edges" : [ {
+      "from" : "G4",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Claiming the sanction was minimal is a weak argument against a finding of violation.",
+    "factor" : "sanction",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A5",
+    "side" : "applicant",
+    "text" : "Mr Zlatanov submitted that he had not insulted the officer or abused him verbally. He had simply exercised his right to defend himself and his right to freedom of expression. His statements had been made in writing and before a limited number of people. He expressed doubts about the accuracy of the results of the blood tests carried out on the officer.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.7,
+    "edges" : [ {
+      "from" : "A5",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Asserting the right to self-defense and limited audience is a strong argument for proportionality.",
+    "factor" : "sanction",
+    "secondFactor" : "reach_and_impact",
+    "concession" : false
+  }, {
+    "id" : "G5",
+    "side" : "government",
+    "text" : "In the case of Mr Zlatanov, the allegations that the police officer had acted rudely and had been drunk while on duty could have led to his dismissal. The inquiry into those allegations, which had included submitting the officer to blood tests, had shown them to be entirely baseless. The courts hearing the case against Mr Zlatanov had found that he had made the allegations deliberately in an attempt to escape liability for a road traffic offence.",
+    "category" : "truth_and_verification",
+    "strength" : 0.45,
+    "baseScore" : 0.45,
+    "finalStrength" : 0.45,
+    "edges" : [ {
+      "from" : "G5",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Claiming the allegations were baseless and malicious is relevant but does not override the right to complain.",
+    "factor" : "good_faith",
+    "secondFactor" : "competing_interest",
+    "concession" : false
+  }, {
+    "id" : "A7",
+    "side" : "applicant",
+    "text" : "Mr Findulov submitted that he had been extremely upset by the solicitation of a bribe by the officer, and even more so by the officer's retaining his documents pending the payment of that bribe. His complaints had been made entirely in reaction to that, and had amounted to an exercise of his right under Article 45 of the Constitution.",
+    "category" : "public_interest",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.8,
+    "edges" : [ {
+      "from" : "A7",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Asserting the right to complain about corruption is a strong argument for public interest and legitimate aim.",
+    "factor" : "public_interest",
+    "secondFactor" : "legitimate_aim",
+    "concession" : false
+  }, {
+    "id" : "G7",
+    "side" : "government",
+    "text" : "In the case of Mr Findulov, his allegation that the police officer had solicited a bribe had become known to a very wide circle of people, not just the officer's superiors or the authorities competent to investigate him. The allegation was very serious and could have led to grave consequences for the officer, including a criminal sanction and the loss of his job – something Mr Findulov could not have been unaware of.",
+    "category" : "content_and_form",
+    "strength" : 0.45,
+    "baseScore" : 0.45,
+    "finalStrength" : 0.45,
+    "edges" : [ {
+      "from" : "G7",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Claiming the allegation was serious and widely known is relevant but does not override the right to complain.",
+    "factor" : "reach_and_impact",
+    "secondFactor" : "competing_interest",
+    "concession" : false
+  }, {
+    "id" : "A8",
+    "side" : "applicant",
+    "text" : "Such complaints were intended to safeguard not only the personal interest of those who made them, but also the public interest in good administration. Retaliating against such complaints by way of criminal law measures was pernicious for the possibility for citizens in a democratic society to scrutinise the authorities.",
+    "category" : "public_interest",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "finalStrength" : 0.85,
+    "edges" : [ {
+      "from" : "A8",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Arguing that criminal sanctions chill public scrutiny is a strong argument for public interest and necessity.",
+    "factor" : "public_interest",
+    "secondFactor" : "necessity_overall",
+    "concession" : false
+  }, {
+    "id" : "A9",
+    "side" : "applicant",
+    "text" : "These measures had been entirely disproportionate in his case, in particular because he had not made his allegations publicly but only before the competent authorities.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "finalStrength" : 0.75,
+    "edges" : [ {
+      "from" : "A9",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Arguing that the lack of public dissemination makes the sanction disproportionate is a strong point.",
+    "factor" : "sanction",
+    "secondFactor" : "reach_and_impact",
+    "concession" : false
+  } ],
+  "pruned" : [ {
+    "id" : "A6",
+    "side" : "applicant",
+    "text" : "Since under Bulgarian law the offence of defamation could not be committed by negligence and since under the prevailing case-law of the Bulgarian courts allegations made in complaints to the authorities did not amount to “dissemination” within the meaning of Article 147 § 1 of the Criminal Code, he could not have expected that he would incur liability for making his statements.",
+    "duplicateOf" : "A1"
+  }, {
+    "id" : "G6",
+    "side" : "government",
+    "text" : "In spite of that, he had been given the minimum administrative fine possible and ordered to pay the officer a reasonable amount of damages.",
+    "duplicateOf" : "G4"
+  }, {
+    "id" : "G8",
+    "side" : "government",
+    "text" : "Even so, he had been given the minimum criminal fine possible – it had not been open to the courts to waive his criminal liability, which was a one-off possibility, because he had already profited from such a waiver – and ordered to pay the officer a reasonable amount of damages.",
+    "duplicateOf" : "G4"
+  } ]
+}
