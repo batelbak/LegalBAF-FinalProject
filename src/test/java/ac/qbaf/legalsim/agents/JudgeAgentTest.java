@@ -266,14 +266,28 @@ class JudgeAgentTest {
         // המודל רואה מזהים מעורבבים, S1 עד S4, ולא A1/G1 שמפתים אותו לקשר לפי מספר
         assertTrue(java.util.regex.Pattern.compile("S\\d \\(applicant\\): a2").matcher(seen[0]).find());
         assertFalse(seen[0].contains("G1"));
+    }
 
-        // A1 ו-G1 עונים זה לזה: לפי הסדר הבסיסי A1 → G1 נשאר, G1 → A1 היה סוגר מעגל ולכן G1 עובר ל-NV
-        Map<String, List<String>> structure = Map.of("A1", List.of("G1"), "G1", List.of("A1"),
-                "A2", List.of("G1", "A1"), "G2", List.of("NV"));
-        Map<String, List<String>> acyclic = RecordedHearing.acyclic(order, structure);
-        assertEquals(List.of("G1"), acyclic.get("A1"));
-        assertEquals(List.of("NV"), acyclic.get("G1"));
-        assertEquals(List.of("G1", "A1"), acyclic.get("A2"));
+    /** הסדר ברשימה לא מכריע מי ענה למי, ולכן אף צד לא מרוויח ממנו. */
+    @Test
+    void argumentsThatAnswerEachOtherBothLoseTheLink() {
+        List<PartyAgent.Submission> order = List.of(
+                new PartyAgent.Submission("A1", "applicant", "a1"), new PartyAgent.Submission("G1", "government", "g1"),
+                new PartyAgent.Submission("A2", "applicant", "a2"), new PartyAgent.Submission("G2", "government", "g2"));
+        Map<String, List<String>> structure = Map.of("A1", List.of("V", "G1"), "G1", List.of("A1"),
+                "A2", List.of("G1"), "G2", List.of("NV", "A2"));
+        Map<String, List<String>> expected = Map.of("A1", List.of("V"), "G1", List.of("NV"),
+                "A2", List.of("G1"), "G2", List.of("NV", "A2"));
+        assertEquals(expected, RecordedHearing.acyclic(order, structure));
+        assertEquals(expected, RecordedHearing.acyclic(
+                List.of(order.get(3), order.get(2), order.get(1), order.get(0)), structure));
+        // מבנה בלי מעגל נשאר כמו שהוא
+        assertEquals(expected, RecordedHearing.acyclic(order, expected));
+
+        // מעגל של ארבע: A1 → G1 → A2 → G2 → A1. כל הקישורים שעליו מושמטים
+        assertEquals(Map.of("A1", List.of("V"), "G1", List.of("NV"), "A2", List.of("V"), "G2", List.of("NV")),
+                RecordedHearing.acyclic(order, Map.of("A1", List.of("G1"), "G1", List.of("A2"),
+                        "A2", List.of("G2"), "G2", List.of("A1"))));
     }
 
     /** המודל עונה עם המזהים המעורבבים, והתוצאה חוזרת למזהים הרגילים. */

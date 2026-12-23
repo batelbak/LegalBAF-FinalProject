@@ -86,16 +86,19 @@ public final class RealGraphRun {
 
         Map<String, List<String>> structure = store.structure(id);
         if (structure == null) {
-            System.out.println(id + "  linking the submissions into a graph...");
             List<Submission> order = RecordedHearing.order(legalCase);
-            List<Map<String, List<String>>> votes = new java.util.ArrayList<>();
-            for (int shuffle = 0; shuffle < LINK_VOTES; shuffle++) {
-                Map<String, List<String>> vote = new LinkedHashMap<>();
-                vote.putAll(prosecutor.linkSubmissions(legalCase.facts(), order, shuffle));
-                vote.putAll(defense.linkSubmissions(legalCase.facts(), order, shuffle));
-                votes.add(vote);
+            List<Map<String, List<String>>> votes = store.linkVotes(id);
+            if (votes == null) {
+                System.out.println(id + "  linking the submissions into a graph...");
+                votes = new java.util.ArrayList<>();
+                for (int shuffle = 0; shuffle < LINK_VOTES; shuffle++) {
+                    Map<String, List<String>> vote = new LinkedHashMap<>();
+                    vote.putAll(prosecutor.linkSubmissions(legalCase.facts(), order, shuffle));
+                    vote.putAll(defense.linkSubmissions(legalCase.facts(), order, shuffle));
+                    votes.add(vote);
+                }
+                store.saveLinkVotes(id, votes);
             }
-            store.saveLinkVotes(id, votes);
             structure = RecordedHearing.acyclic(order, PartyAgent.majority(order, votes));
             store.saveStructure(id, structure);
         }

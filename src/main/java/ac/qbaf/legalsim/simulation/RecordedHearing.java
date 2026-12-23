@@ -25,6 +25,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
+import java.util.function.BiPredicate;
 
 /**
  * מצב א' כדיון שאפשר להציג: הטענות האמיתיות מפסק הדין, לסירוגין (A1, G1, A2, G2...), סבב אחרי סבב.
@@ -103,9 +104,10 @@ public final class RecordedHearing {
     }
 
     /**
-     * המבנה בלי מעגלים. בפסק הדין כל צד הגיש את הטענות שלו כמכלול, ולכן טענה יכולה לענות לכל טענה של הצד
-     * השני, גם כזאת שמופיעה אחריה בסדר — וכך שתי טענות יכולות לענות זו לזו. הקשתות נבדקות לפי הסדר הבסיסי;
-     * קשת שהייתה סוגרת מעגל מושמטת, וטענה שלא נשארה לה אף קשת עוברת להחלטה שהצד שלה מבקש.
+     * המבנה בלי מעגלים. בפסק הדין כל צד הגיש את הטענות שלו כמכלול, ולכן שתי טענות יכולות לענות זו לזו. אין
+     * דרך לדעת מי מהן התגובה, והסדר ברשימה מקרי: כשהוא הכריע, הממשלה איבדה 30 קישורים והמבקש 8 ב-12 תיקים.
+     * לכן <b>שני</b> הקישורים מושמטים, ואחריהם כל קישור שנשאר על מעגל ארוך יותר. התוצאה לא תלויה בסדר או בצד,
+     * ומבנה שאין בו מעגל לא משתנה. טענה שלא נשארה לה אף קשת עוברת להחלטה שהצד שלה מבקש.
      * מבנה ישן (מהגרסה עם טענה מרכזית אחת) שבו היעד הוא "C" מומר להחלטה שהצד של הטענה מבקש.
      * structure == null: null.
      */
@@ -115,20 +117,25 @@ public final class RecordedHearing {
         }
         Set<String> ids = new LinkedHashSet<>();
         base.forEach(s -> ids.add(s.id()));
-        Map<String, List<String>> accepted = new LinkedHashMap<>();
+        Map<String, List<String>> links = new LinkedHashMap<>();
         for (Submission s : base) {
-            List<String> kept = new ArrayList<>();
-            for (String raw : structure.getOrDefault(s.id(), List.of())) {
-                String target = LEGACY_CLAIM.equals(raw) ? QbafGraph.decisionOf(s.side()) : raw;
-                boolean valid = QbafGraph.isDecision(target)
-                        || (ids.contains(target) && !target.equals(s.id()) && !reaches(accepted, target, s.id()));
-                if (valid && !kept.contains(target)) {
-                    kept.add(target);
-                }
-            }
-            accepted.put(s.id(), kept.isEmpty() ? List.of(QbafGraph.decisionOf(s.side())) : List.copyOf(kept));
+            links.put(s.id(), structure.getOrDefault(s.id(), List.of()).stream()
+                    .map(raw -> LEGACY_CLAIM.equals(raw) ? QbafGraph.decisionOf(s.side()) : raw)
+                    .filter(target -> QbafGraph.isDecision(target) || (ids.contains(target) && !target.equals(s.id())))
+                    .distinct().toList());
+        }
+        Map<String, List<String>> oneWay = without(links, (from, to) -> links.getOrDefault(to, List.of()).contains(from));
+        Map<String, List<String>> accepted = without(oneWay, (from, to) -> reaches(oneWay, to, from));
+        for (Submission s : base) {
+            accepted.computeIfPresent(s.id(), (id, kept) -> kept.isEmpty() ? List.of(QbafGraph.decisionOf(s.side())) : kept);
         }
         return accepted;
+    }
+
+    private static Map<String, List<String>> without(Map<String, List<String>> links, BiPredicate<String, String> dropped) {
+        Map<String, List<String>> kept = new LinkedHashMap<>();
+        links.forEach((from, targets) -> kept.put(from, targets.stream().filter(to -> !dropped.test(from, to)).toList()));
+        return kept;
     }
 
     /**

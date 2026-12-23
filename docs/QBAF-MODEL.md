@@ -35,7 +35,7 @@ QuAD requires only that the relation is **acyclic**. It is not restricted to a t
 
 | Invariant | How |
 |---|---|
-| No cycles | An edge is refused if its target already reaches its source (`canAddEdge`) |
+| No cycles | An edge is refused if its target already reaches its source (`canAddEdge`). Real submissions are not in any order of reply, so there both links go when two arguments answer each other, and so does any link on a longer cycle (`RecordedHearing.acyclic`). Neither side gains from its place in the list |
 | Every argument reaches a decision | Every argument keeps at least one outgoing edge |
 | At most one edge between two nodes | An argument cannot both attack and support the same target |
 | V and NV answer nothing, and their τ is fixed | `addEdge` and `score` refuse |

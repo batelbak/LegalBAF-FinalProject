@@ -102,7 +102,17 @@ public final class SimulationStore {
         write(path, structure);
     }
 
-    /** הקישורים מכל ערבוב, לפני הרוב: link-votes/&lt;id&gt;.json. לניתוח בלבד. */
+    /** הקישורים השמורים מכל ערבוב, או null. מהם אפשר לבנות את המבנה מחדש בלי לקרוא למודל. */
+    public List<Map<String, List<String>>> linkVotes(String caseId) throws IOException {
+        Path path = resultsDir.resolve("link-votes").resolve(caseId + ".json");
+        if (!Files.exists(path)) {
+            return null;
+        }
+        return JSON.readValue(path.toFile(), new TypeReference<List<Map<String, List<String>>>>() {
+        });
+    }
+
+    /** הקישורים מכל ערבוב, לפני הרוב: link-votes/&lt;id&gt;.json. */
     public void saveLinkVotes(String caseId, List<Map<String, List<String>>> votes) throws IOException {
         Path path = resultsDir.resolve("link-votes").resolve(caseId + ".json");
         Files.createDirectories(path.getParent());
