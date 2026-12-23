@@ -1,0 +1,309 @@
+{
+  "caseId" : "001-59588",
+  "title" : "Feldek v. Slovakia",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.99999988975
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.988305625
+  } ],
+  "actualOutcome" : "violation",
+  "predictedOutcome" : "violation",
+  "violationStrength" : 0.99999988975,
+  "noViolationStrength" : 0.988305625,
+  "arguments" : [ {
+    "id" : "A1",
+    "side" : "applicant",
+    "text" : "The applicant maintained that the interference had not been “necessary in the democratic society” because the domestic courts had failed to respect the principle of proportionality between the restriction of freedom of expression and the objective set out in Article 10 § 2 of the Convention.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.65,
+    "baseScore" : 0.65,
+    "finalStrength" : 0.65,
+    "edges" : [ {
+      "from" : "A1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Proportionality in democratic society requires balancing expression and reputation.",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G1",
+    "side" : "government",
+    "text" : "The Government argued that the interference was proportionate to the legitimate aim pursued and that the reasons adduced by the domestic courts were sufficient and relevant. In their view, labelling a politician as a person with a fascist past could have a serious impact on the reputation of the person concerned.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.7,
+    "edges" : [ {
+      "from" : "G1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Reputation impact justifies restriction under public interest.",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A2",
+    "side" : "applicant",
+    "text" : "In particular, he had been sanctioned for criticism of a member of the government in respect of whom the limits of acceptable criticism should be wider than in respect of a private individual.",
+    "category" : "status_of_person",
+    "strength" : 0.65,
+    "baseScore" : 0.65,
+    "finalStrength" : 0.65,
+    "edges" : [ {
+      "from" : "A2",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Political figures must accept criticism; public figures are not immune to scrutiny.",
+    "factor" : "target_status",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G2",
+    "side" : "government",
+    "text" : "They submitted that the applicant had made his statement shortly after the parliamentary election of 1992 and after Mr Slobodník had become the Minister for Culture and Education. According to the Government, the applicant had learned all about Mr Slobodník's past long before the election from the latter's book.",
+    "category" : "prior_conduct",
+    "strength" : 0.45,
+    "baseScore" : 0.45,
+    "finalStrength" : 0.45,
+    "edges" : [ {
+      "from" : "G2",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Applicant had access to prior media and book content.",
+    "factor" : "prior_conduct",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A3",
+    "side" : "applicant",
+    "text" : "He further argued that a free political debate is the core concept of a democratic society, that the discussions about political issues deserve a greater protection than non-political discussions and that, consequently, the State has very narrow margins for restricting such expression.",
+    "category" : "public_interest",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "finalStrength" : 0.85,
+    "edges" : [ {
+      "from" : "A3",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Political debate is central to democratic society.",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G3",
+    "side" : "government",
+    "text" : "Apart from the statement about Mr Slobodník's alleged fascist past, the applicant had not mentioned any other relevant facts, such as that Mr Slobodník had been 17 years old in 1945, the reasons for his participation in the terrorist training course, his exclusion from the course, his later conviction and eight-year incarceration in Soviet camps, and finally the decision of 1960 of the Supreme Court of the USSR by which Mr Slobodník's conviction had been quashed on the ground that he had committed no offence.",
+    "category" : "truth_and_verification",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "finalStrength" : 0.3,
+    "edges" : [ {
+      "from" : "G3",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Lack of factual basis undermines value judgment claim.",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A4",
+    "side" : "applicant",
+    "text" : "The applicant submitted, with reference to the Court's case-law, that the freedom of expression was applicable also to information or ideas that offend, shock or disturb and that journalistic freedom also covered possible recourse to a degree of exaggeration, or even provocation.",
+    "category" : "truth_and_verification",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "finalStrength" : 0.75,
+    "edges" : [ {
+      "from" : "A4",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Offensive expression protected under freedom of expression.",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G4",
+    "side" : "government",
+    "text" : "In addition, the comparison of Mr Slobodník's conduct and fascist history had not been based on precise or correct facts, nor had it corresponded to a bona fide evaluation of the relevant facts.",
+    "category" : "truth_and_verification",
+    "strength" : 0.25,
+    "baseScore" : 0.25,
+    "finalStrength" : 0.25,
+    "edges" : [ {
+      "from" : "G4",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "No precise or correct facts support the claim of fascism.",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A5",
+    "side" : "applicant",
+    "text" : "His statement about the past of Mr Slobodník was a value judgment which he had formulated after he had learned, through the media and from the book written by Mr Slobodník, that the latter had been a member of the Hlinka Youth and had participated in a terrorist training course in Sekule. The applicant deemed it necessary to express his opinion to the public, who have the right to be informed about the past of a public figure.",
+    "category" : "truth_and_verification",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.8,
+    "edges" : [ {
+      "from" : "A5",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Value judgment based on widely known facts justifies public expression.",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G5",
+    "side" : "government",
+    "text" : "The Government recalled that the national courts had not required the applicant to publish an apology, that they had given the plaintiff the possibility of having the declaration of the defamatory character of the applicant's statement published in five newspapers at the cost of the applicant who had, therefore, only been required to endure the exercise of the plaintiff's right in this respect.",
+    "category" : "other",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.4,
+    "edges" : [ {
+      "from" : "G5",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "No apology required; plaintiff had fair opportunity to respond.",
+    "factor" : "procedural_fairness",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A6",
+    "side" : "applicant",
+    "text" : "He did not act in bad faith, making the statement on the basis of widely known facts which, as he believed, justified using the term “fascist past”.",
+    "category" : "truth_and_verification",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.7,
+    "edges" : [ {
+      "from" : "A6",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Statement based on widely known facts, not malicious.",
+    "factor" : "good_faith",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G6",
+    "side" : "government",
+    "text" : "Finally, the Government pointed out that the case attracted the attention of the public at large in Slovakia and underlined that the Court's decision on the merits of the present application would be important for the Slovakian courts when deciding on similar issues.",
+    "category" : "public_interest",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "finalStrength" : 0.55,
+    "edges" : [ {
+      "from" : "G6",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Case has broad public significance for judicial precedent.",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A7",
+    "side" : "applicant",
+    "text" : "In the applicant's view, the Supreme Court's opinion according to which his statement could have been considered a value judgment only if he had simultaneously referred to the facts on which it had been based was too restrictive and erroneous. He contended that the burden of proof imposed on him in conformity with the domestic practice had been in violation of his right to freedom of expression.",
+    "category" : "truth_and_verification",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.8,
+    "edges" : [ {
+      "from" : "A7",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Supreme Court's restriction on value judgments is too narrow.",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A8",
+    "side" : "applicant",
+    "text" : "In this regard he argued, in particular, that (i) the Supreme Court had denied him the means of proving the truthfulness of his allegations by distorting what constituted a fascist past or, in the alternative, had unlawfully denied him a reasonable margin of error for making statements about a member of the government which were not devoid of foundation or good faith, and (ii) he had been required to prove the truthfulness of his opinion expressed in the statement even though statements of opinion are not susceptible of proof.",
+    "category" : "truth_and_verification",
+    "strength" : 0.9,
+    "baseScore" : 0.9,
+    "finalStrength" : 0.9,
+    "edges" : [ {
+      "from" : "A8",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Burden of proof on opinion is unjustified and violates Article 10.",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A9",
+    "side" : "applicant",
+    "text" : "Finally, the applicant underlined that his statement had been made in the context of a free political debate and that it involved a matter of public interest, namely the assessment of a politician's past. The statement pursued a legitimate objective, namely to show that, if there was even a shadow of suspicion, the person concerned should not hold any public position.",
+    "category" : "public_interest",
+    "strength" : 0.9,
+    "baseScore" : 0.9,
+    "finalStrength" : 0.9,
+    "edges" : [ {
+      "from" : "A9",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Assessment of politician's past is a matter of public interest.",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A10",
+    "side" : "applicant",
+    "text" : "It also concerned, in a broader context, the history of Slovakia during the Second World War, which is still a topical issue in Slovakia. The applicant concluded that his right to freedom of expression had been violated.",
+    "category" : "public_interest",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "A10",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Historical context of WWII remains topical in Slovakia.",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  } ],
+  "pruned" : [ ]
+}

@@ -1,0 +1,435 @@
+{
+  "caseId" : "001-115211",
+  "title" : "Nenkova-Lalova v. Bulgaria",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.9999853898034052
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.875430859375
+  } ],
+  "actualOutcome" : "no_violation",
+  "predictedOutcome" : "violation",
+  "violationStrength" : 0.9999853898034052,
+  "noViolationStrength" : 0.875430859375,
+  "arguments" : [ {
+    "id" : "A1",
+    "side" : "applicant",
+    "text" : "The applicant submitted that her dismissal had been the result of the airing in her show of the results of journalistic investigations that revealed unpleasant facts about the then ruling political party. There had been a direct causal link between her show and the ensuing disciplinary measures against her. Those measures had infringed her freedom of expression.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.95,
+    "baseScore" : 0.95,
+    "finalStrength" : 0.8644999999999999,
+    "edges" : [ {
+      "from" : "A1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Direct causal link between show and dismissal",
+    "factor" : "interference",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G1",
+    "side" : "government",
+    "text" : "The Government submitted that the case concerned an employment dispute and the applicant's dismissal for breaching employment discipline, and that there had therefore been no interference with her freedom of expression. They pointed out in that connection that the Court had many times said that it was not its task to act as a court of appeal from the national courts or to re-examine the merits of cases before those courts.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.35,
+    "baseScore" : 0.35,
+    "finalStrength" : 0.015750000000000042,
+    "edges" : [ {
+      "from" : "G1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Case is an employment dispute, not a freedom of expression issue",
+    "factor" : "interference",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A2",
+    "side" : "applicant",
+    "text" : "She had had the right to select the persons who were to take part in the show, and had not breached the technical rules or the weekly schedule, because she had obtained the agreement of the editor in charge, who had approved the show's script, topics and participants.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.45,
+    "baseScore" : 0.45,
+    "finalStrength" : 0.45,
+    "edges" : [ {
+      "from" : "A2",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Host had right to select participants with editor's approval",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G4",
+    "side" : "government",
+    "text" : "The interference had therefore been prescribed by law and had sought to protect the reputation and rights of others.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.25,
+    "baseScore" : 0.25,
+    "finalStrength" : 0.0625,
+    "edges" : [ {
+      "from" : "G4",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Interference aimed at protecting others' reputation",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A3",
+    "side" : "applicant",
+    "text" : "Her disciplinary dismissal had had nothing to do with the breaches set out in the order of the BNR director general, and the ensuing dispute had been an employment one only ostensibly, while in reality having a deeply political subtext. That assessment had been shared by the entire journalistic guild, and had been reflected in declarations made by the Union of Bulgarian Journalists and other organisations.",
+    "category" : "public_interest",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.7,
+    "edges" : [ {
+      "from" : "A3",
+      "to" : "G1",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Dismissal had political subtext, shared by journalistic community",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G5",
+    "side" : "government",
+    "text" : "The interference had also been necessary in a democratic society. It was clear that the applicant had committed a disciplinary offence. The sanction had been proportionate to the gravity of that offence. The applicant had had a domestic remedy allowing her to challenge her dismissal in court, and had availed herself of that opportunity.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "finalStrength" : 0.55,
+    "edges" : [ {
+      "from" : "G5",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Interference necessary in democratic society",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A4",
+    "side" : "applicant",
+    "text" : "Even the Supreme Court of Cassation had, by saying in its judgment in the applicant's case that Article 10 of the Convention allowed limitations on the exercise of freedom of expression, acknowledged that the applicant's dismissal had related to the exercise of her freedom of expression.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "finalStrength" : 0.85,
+    "edges" : [ {
+      "from" : "A4",
+      "to" : "G1",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Supreme Court acknowledged dismissal related to freedom of expression",
+    "factor" : "interference",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G7",
+    "side" : "government",
+    "text" : "The editorial board's resolution of 5 October 1998 had prohibited only the intended participation of Ms V.N. in the show, for reasons which could be deduced from the ensuing explanations of Mr I.R. and Ms M.P. to the BNR director general, as well as from the position taken by the NRTC. The BNR was a national media which had a large number of listeners, traditions and authority, and no real competitors in the sphere of political journalism on radio.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.4,
+    "edges" : [ {
+      "from" : "G7",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Editorial board resolution barred Ms V.N. participation",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A5",
+    "side" : "applicant",
+    "text" : "That dismissal had been a direct result of the exercise of the applicant's profession as a journalist and of the disclosure of unpleasant facts about the then ruling political party.",
+    "category" : "public_interest",
+    "strength" : 0.9,
+    "baseScore" : 0.9,
+    "finalStrength" : 0.9,
+    "edges" : [ {
+      "from" : "A5",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Disclosure of corruption and misuse of power",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G9",
+    "side" : "government",
+    "text" : "All of that showed that the conflict between the applicant and the BNR management was rather the result of differences of principle, and did not concern the journalistic investigations conducted by Ms V.N. and the three other journalists. The applicant had in effect allowed Ms V.N. to take over her show, thus circumventing the editorial board's resolution.",
+    "category" : "other",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "finalStrength" : 0.09,
+    "edges" : [ {
+      "from" : "G9",
+      "to" : "A1",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Applicant allowed Ms V.N. to take over show, circumventing resolution",
+    "factor" : "speaker_role",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A6",
+    "side" : "applicant",
+    "text" : "The applicant went on to argue that her dismissal had not been prescribed by law. The disciplinary proceedings against her had not complied with the Labour Code 1986 – a fact established by the first-instance court – because she had not been properly asked to give explanations for her conduct and because the persons who had taken part in the proceedings had not been duly constituted disciplinary authorities.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.272,
+    "edges" : [ {
+      "from" : "A6",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Disciplinary proceedings violated Labour Code 1986",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G2",
+    "side" : "government",
+    "text" : "It could not therefore re-examine points touching upon the lawfulness of the order for the applicant's dismissal.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.15,
+    "baseScore" : 0.15,
+    "finalStrength" : 0.15,
+    "edges" : [ {
+      "from" : "G2",
+      "to" : "A6",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Cannot re-examine lawfulness of dismissal order",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A7",
+    "side" : "applicant",
+    "text" : "The alleged breaches of discipline to which the Government alluded in their observations had not been laid down in any statute or internal rule of the BNR; they had been breaches of non-existent rules issued by bodies that by law did not exist. As evident from the minutes of its meeting of 5 October 1998, the editorial board had not formally resolved to bar Ms V.N. from taking part in the applicant's show.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "finalStrength" : 0.85,
+    "edges" : [ {
+      "from" : "A7",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "No formal resolution by editorial board; body not duly constituted",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G3",
+    "side" : "government",
+    "text" : "In the alternative, the Government submitted that any interference with the applicant's right to freedom of expression had been prescribed by law – Article 330 § 2 (5) of the Labour Code 1986 – and based on clear and foreseeable rules. The applicant had been aware of the BNR management's decision, but had deliberately chosen to disregard it. She must have known that such conduct could have attracted serious sanctions.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "G3",
+      "to" : "A6",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Interference prescribed by Article 330 § 2(5) of Labour Code",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A8",
+    "side" : "applicant",
+    "text" : "However, even if it had done so, its resolution would have amounted to censorship and would have been invalid. The NRTC had found that the BNR's internal rules had not clearly set out the powers of its collective bodies, and those rules did not identify clearly the roles of the various persons who were to take part in radio shows. There had therefore been no clear legal basis for holding the applicant liable.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.9,
+    "baseScore" : 0.9,
+    "finalStrength" : 0.20475,
+    "edges" : [ {
+      "from" : "A8",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "No clear legal basis; rules lacked clarity and foreseeability",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G8",
+    "side" : "government",
+    "text" : "Such a media had to abide by certain internal rules enforced by its management, and decisions as to the content of its shows could not be taken single-handedly. Contrary to what she was alleging, the applicant had been acquainted with the editorial board's resolution that Ms V.N. should not take part in her show, which had apparently been adopted after a vote.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.35,
+    "baseScore" : 0.35,
+    "finalStrength" : 0.35,
+    "edges" : [ {
+      "from" : "G8",
+      "to" : "A8",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Applicant was aware of editorial board's resolution and vote",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A9",
+    "side" : "applicant",
+    "text" : "The applicant also challenged the Government's assertion that the measures taken against her had sought to protect the reputation and rights of others. It was unclear who those others were and what form of protection they needed. Her entire show had been devoted to informing the public about abuses committed by persons close to the then ruling political party.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "finalStrength" : 0.75,
+    "edges" : [ {
+      "from" : "A9",
+      "to" : "G4",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "No clear protection of others' rights; show was public information",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G10",
+    "side" : "government",
+    "text" : "That resolution could not be regarded as a form of censorship because it had not proscribed the discussion of any topics or changes to the substantive content of the show. It had merely barred Ms V.N. – not the applicant or the other journalists who had taken part in the journalistic investigations discussed during the show – to be put on air.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.65,
+    "baseScore" : 0.65,
+    "finalStrength" : 0.65,
+    "edges" : [ {
+      "from" : "G10",
+      "to" : "A8",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Bar only on participant, not on content or topics",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A10",
+    "side" : "applicant",
+    "text" : "The public was entitled to know about the sale of municipal plots at reduced prices, abuses and the diversion of funds in the customs, and the strange restitutions of prime properties. The Government's assertion was just evidence of the State's wish to interfere with the free dissemination of information of current public interest.",
+    "category" : "public_interest",
+    "strength" : 0.95,
+    "baseScore" : 0.95,
+    "finalStrength" : 0.57,
+    "edges" : [ {
+      "from" : "A10",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Public interest in corruption and misuse of power",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G6",
+    "side" : "government",
+    "text" : "It was also important to point out that the BNR management had not voiced disagreement with the topics intended to be included in the applicant's show, had not tried to ban the airing of any material – such as those concerning alleged corruption and the customs –, and had not sought to impose any changes to the show's script with a view to censoring it. The show had not been taken off the air.",
+    "category" : "public_interest",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.4,
+    "edges" : [ {
+      "from" : "G6",
+      "to" : "A10",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "No censorship of topics or script; show aired as planned",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A11",
+    "side" : "applicant",
+    "text" : "The applicant had not encroached on any of the interests protected under Article 10 § 2 of the Convention, and there had therefore been no need to take any measures against her.",
+    "category" : "other",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "finalStrength" : 0.3,
+    "edges" : [ {
+      "from" : "A11",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "No encroachment on protected interests under Article 10 § 2",
+    "factor" : "competing_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A12",
+    "side" : "applicant",
+    "text" : "Lastly, the applicant submitted that the measures taken against her had not been necessary in a democratic society. Contrary to what the Government suggested, there had been no formal resolution of the editorial board – which was anyway not a duly constituted body – as to who should or should not take part in her show, and no vote had been taken on that issue, as was evident from the minutes of the board's meeting.",
+    "category" : "other",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "finalStrength" : 0.85,
+    "edges" : [ {
+      "from" : "A12",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "No formal resolution or vote; editorial board not validly constituted",
+    "factor" : "necessity_overall",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A13",
+    "side" : "applicant",
+    "text" : "An expert report obtained by the first-instance court showed that the applicant had remained the show's host.",
+    "category" : "other",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.7,
+    "edges" : [ {
+      "from" : "A13",
+      "to" : "G9",
+      "relation" : "attack"
+    } ],
+    "depth" : 3,
+    "rationale" : "Expert report confirms applicant remained host",
+    "factor" : "speaker_role",
+    "secondFactor" : null,
+    "concession" : false
+  } ],
+  "pruned" : [ ]
+}

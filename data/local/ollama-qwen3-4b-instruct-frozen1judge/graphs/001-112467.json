@@ -1,0 +1,515 @@
+{
+  "caseId" : "001-112467",
+  "title" : "Łopuch v. Poland",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.999996992734375
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.9929970467019513
+  } ],
+  "actualOutcome" : "no_violation",
+  "predictedOutcome" : "violation",
+  "violationStrength" : 0.999996992734375,
+  "noViolationStrength" : 0.9929970467019513,
+  "arguments" : [ {
+    "id" : "A1",
+    "side" : "applicant",
+    "text" : "The applicant argued that the interference complained of was not prescribed by law. Investigation in defamation cases was normally instituted by way of a private prosecution. The investigation in the applicant's case had been instituted ex officio, but the prosecutor had failed to provide reasons for which he had considered that the public interest required an investigation of the case.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "finalStrength" : 0.85,
+    "edges" : [ {
+      "from" : "A1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Absence of legal basis for ex officio investigation",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G1",
+    "side" : "government",
+    "text" : "The Government argued that the interference with the applicant's right to freedom of expression was prescribed by law, as it had its legal basis in Article 212 § 1 of the Criminal Code as it stood at the relevant time.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.65,
+    "baseScore" : 0.65,
+    "finalStrength" : 0.65,
+    "edges" : [ {
+      "from" : "G1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Criminal code provision exists and is accessible",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A2",
+    "side" : "applicant",
+    "text" : "The applicant further averred that the interference did not pursue a legitimate aim.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.9,
+    "baseScore" : 0.9,
+    "finalStrength" : 0.9,
+    "edges" : [ {
+      "from" : "A2",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "No legitimate aim in protecting judicial reputation",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G2",
+    "side" : "government",
+    "text" : "They were further of the view that it pursued a legitimate aim of protection of the reputation or rights of others and maintaining the authority and impartiality of the judiciary. The applicant had made totally unfounded allegations concerning the President of the Szczecin District Court. Her allegations could not be considered reasonable criticism, but rather were a defamation unsupported by any evidence.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "finalStrength" : 0.16500000000000004,
+    "edges" : [ {
+      "from" : "G2",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Protection of judicial authority is a legitimate aim",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A3",
+    "side" : "applicant",
+    "text" : "The applicant submitted that the penalty imposed on her was manifestly disproportionate. The phrases she had used had obviously been critical, but she had had no intention of insulting anyone. The phrases relied on by the Government had been quoted out of context. They had not exceeded what could be regarded as admissible criticism. The applicant was a linguist and her language was literary and full of suggestive metaphors.",
+    "category" : "other",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.48,
+    "edges" : [ {
+      "from" : "A3",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Penalty disproportionate to expression",
+    "factor" : "procedural_fairness",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G3",
+    "side" : "government",
+    "text" : "As to the proportionality of the interference, the Government averred that prior to her submissions concerned in the present case the applicant had on numerous occasions sent insulting letters to the court and various public authorities.",
+    "category" : "other",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.4,
+    "edges" : [ {
+      "from" : "G3",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Prior conduct justifies severity",
+    "factor" : "procedural_fairness",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A4",
+    "side" : "applicant",
+    "text" : "It should be obvious that when saying that the judge had “passed an informal death sentence on her and her family” she had not meant that the judge intended to assassinate her. She had not used any vulgar expressions and had not insinuated that the judges were intellectually not up to their judicial tasks.",
+    "category" : "content_and_form",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.7,
+    "edges" : [ {
+      "from" : "A4",
+      "to" : "G2",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "No vulgar or insulting language used",
+    "factor" : "tone_and_form",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G4",
+    "side" : "government",
+    "text" : "In his testimony to the Gorzów Wielkopolski District Court the President of the Szczecin District Court had stated that he had replied to those letters, addressed the applicant's grievances and warned her that she was using inappropriate and offensive terms. He had also requested the applicant to abstain from insulting judges and courts in her letters. It was only the letter of 7 July 2007 which had prompted him to react.",
+    "category" : "status_of_person",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "finalStrength" : 0.2,
+    "edges" : [ {
+      "from" : "G4",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Judge's conduct was addressed in formal correspondence",
+    "factor" : "target_status",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A5",
+    "side" : "applicant",
+    "text" : "The applicant further referred to the Government's argument that the President of the Szczecin District Court had not thought it fit to institute a criminal investigation in response to the applicant's numerous allegedly insulting letters. This, in the applicant's view, supported the view that there was no pressing social need for criminal proceedings to be instituted against her in the first place.",
+    "category" : "public_interest",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "A5",
+      "to" : "G4",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "No pressing public interest in criminal investigation",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G5",
+    "side" : "government",
+    "text" : "Furthermore, the applicant had made her allegations in the context of a pending civil case. Her pleadings had to be included in the case file and were accessible to the parties to the case.",
+    "category" : "public_interest",
+    "strength" : 0.35,
+    "baseScore" : 0.35,
+    "finalStrength" : 0.35,
+    "edges" : [ {
+      "from" : "G5",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Allegations made in civil proceedings accessible to public",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A9",
+    "side" : "applicant",
+    "text" : "In so far as the Government relied on the fact that details of the proceedings had been made public by an article published by the local press, the applicant stated that the applicant had not been responsible for that publication. She had not contacted any journalists in connection with her case and she should not be penalised by the fact that such access had been made possible by an unidentified third party.",
+    "category" : "content_and_form",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "finalStrength" : 0.4125,
+    "edges" : [ {
+      "from" : "A9",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "No direct responsibility for public dissemination",
+    "factor" : "reach_and_impact",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G6",
+    "side" : "government",
+    "text" : "In addition, parts of her pleadings had been published in the article published by the newspaper. They had thereby become available to the public and were capable of seriously undermining the authority of the judge concerned and of the judiciary as a whole.",
+    "category" : "content_and_form",
+    "strength" : 0.45,
+    "baseScore" : 0.45,
+    "finalStrength" : 0.45,
+    "edges" : [ {
+      "from" : "G6",
+      "to" : "A9",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Pleadings published in media, public exposure",
+    "factor" : "reach_and_impact",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A10",
+    "side" : "applicant",
+    "text" : "The applicant was also of the view that in the assessment of the proportionality of the interference it had to be taken into consideration that in the civil proceedings she had been acting as her elderly mother's non-professional representative and that she had been trying to protect her mother's legal interests.",
+    "category" : "other",
+    "strength" : 0.65,
+    "baseScore" : 0.65,
+    "finalStrength" : 0.65,
+    "edges" : [ {
+      "from" : "A10",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Protecting vulnerable elderly mother's interests",
+    "factor" : "competing_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G7",
+    "side" : "government",
+    "text" : "With regard to the question whether the domestic courts had given “relevant and sufficient” reasons for their judgments, the Government maintained that such reasons had been provided. The courts had found that the applicant's allegations could clearly lower J.S. in the estimation of the public and undermine public confidence in his capacity to hold his position.",
+    "category" : "other",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "finalStrength" : 0.03299999999999992,
+    "edges" : [ {
+      "from" : "G7",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Courts provided sufficient reasons for judgment",
+    "factor" : "domestic_reasoning",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A6",
+    "side" : "applicant",
+    "text" : "The applicant was of the view that the courts had failed to give sufficient and relevant reasons for their judgments. The mere facts that they had been of the view that the impugned document had lowered Judge J.S. in the estimation of the public, and referred in this respect to the provisions of Article 212 of the Criminal Code, could not be deemed sufficient.",
+    "category" : "other",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.7,
+    "edges" : [ {
+      "from" : "A6",
+      "to" : "G7",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "No detailed analysis of specific circumstances",
+    "factor" : "domestic_reasoning",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G8",
+    "side" : "government",
+    "text" : "The courts had also stressed that the applicant's submissions were of a public character, as it had been formulated as official pleadings to the court. The files of the proceedings had been accessible to all parties to these proceedings. The impugned content could also become known to the public present in the courtroom if it was read out.",
+    "category" : "public_interest",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.12000000000000005,
+    "edges" : [ {
+      "from" : "G8",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Pleadings were public documents in court file",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A7",
+    "side" : "applicant",
+    "text" : "They had failed to indicate why and how this could have happened as a result of that document. They had limited themselves to repeating the terms of the legislation, but had not applied them to the specific circumstances of the case.",
+    "category" : "other",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.8,
+    "edges" : [ {
+      "from" : "A7",
+      "to" : "G7",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "No explanation of how content undermined reputation",
+    "factor" : "domestic_reasoning",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G9",
+    "side" : "government",
+    "text" : "The Government emphasised that the penalty imposed on the applicant had been very lenient. The courts had neither imposed a prison sentence on the applicant nor a penalty of restriction of liberty. They had had decided that she should pay the fine amounting to 70 daily fines of PLN 10, the lowest daily rate at that time. The highest daily fine rate had at that time been PLN 2,000.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.294,
+    "edges" : [ {
+      "from" : "G9",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Fine is minimal, no imprisonment",
+    "factor" : "sanction",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A8",
+    "side" : "applicant",
+    "text" : "The applicant further stressed that the applicant's pleadings were not of a public character, because access to court files was restricted. In principle, only parties to the proceedings had access to the file.",
+    "category" : "public_interest",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.7,
+    "edges" : [ {
+      "from" : "A8",
+      "to" : "G8",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Access to files is restricted to parties only",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G10",
+    "side" : "government",
+    "text" : "The fine to be paid by the applicant had therefore been very close to the minimum which could be imposed.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "finalStrength" : 0.2695,
+    "edges" : [ {
+      "from" : "G10",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Fine is near minimum allowed",
+    "factor" : "sanction",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A11",
+    "side" : "applicant",
+    "text" : "The penalty imposed on the applicant could not be regarded as proportionate. The assessment of the severity of that penalty must be done with regard to the fact that the fine imposed on her had been changed into community service for twenty hours per month for a seven-month period. This cannot but be seen as a harsh penal measure.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "finalStrength" : 0.51,
+    "edges" : [ {
+      "from" : "A11",
+      "to" : "G9",
+      "relation" : "attack"
+    }, {
+      "from" : "A11",
+      "to" : "G10",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Community service is harsh and disproportionate",
+    "factor" : "sanction",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G11",
+    "side" : "government",
+    "text" : "The Government contrasted the present case with the case of Skałka v. Poland, no. 43425/98, 27 May 2003, where for proffering insults against a non-identified judge the court had imposed on the applicant a sentence of eight months' imprisonment. In the present case not only was the sentence far more lenient, but also the allegations made by the applicant had been more serious, and had been directed against a specific judge.",
+    "category" : "other",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.4,
+    "edges" : [ {
+      "from" : "G11",
+      "to" : "A3",
+      "relation" : "attack"
+    }, {
+      "from" : "G11",
+      "to" : "A11",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Case less serious than Skałka, less severe allegations",
+    "factor" : "necessity_overall",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A12",
+    "side" : "applicant",
+    "text" : "In addition, as a result of the criminal sentence imposed on her and the entry in the National Criminal Register resulting from it, the applicant had been deprived of the opportunity to participate in professional life. She had thereby been rendered ineligible for any employment organised by public institutions, and could not work as a teacher.",
+    "category" : "other",
+    "strength" : 0.9,
+    "baseScore" : 0.9,
+    "finalStrength" : 0.9,
+    "edges" : [ {
+      "from" : "A12",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Loss of professional opportunities severely restricts life",
+    "factor" : "competing_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G12",
+    "side" : "government",
+    "text" : "The Government reiterated that in its case-law the Court attached considerable weight to the protection of the judiciary. In certain cases it found that even if the judge's conduct had been open to criticism, disparaging statements made by the applicants had exceeded what could be considered acceptable. Furthermore, in a number of cases it had found that offensive language against the Court itself amounted to an abuse of the right of petition.",
+    "category" : "status_of_person",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "finalStrength" : 0.5,
+    "edges" : [ {
+      "from" : "G12",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Judicial authority protected under case law",
+    "factor" : "target_status",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A13",
+    "side" : "applicant",
+    "text" : "Considering her profession of art historian and linguist and the fact that she could only be employed by cultural or educational institutions, this amounted to a serious restriction on her rights and life prospects. This entry was to remain on her register for a very long period, of five years.",
+    "category" : "other",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "finalStrength" : 0.85,
+    "edges" : [ {
+      "from" : "A13",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Art historian excluded from education sector",
+    "factor" : "competing_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G13",
+    "side" : "government",
+    "text" : "The Government concluded that there had been no violation of the applicant's right to freedom of expression.",
+    "category" : "other",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "finalStrength" : 0.3,
+    "edges" : [ {
+      "from" : "G13",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "No violation concluded by domestic courts",
+    "factor" : "other",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A14",
+    "side" : "applicant",
+    "text" : "The applicant finally argued that Polish law offered many legal avenues for victims of alleged defamation to defend their rights and reputation in civil proceedings. Hence, the continued existence of Article 212 of the Criminal Code and its application to the applicant's case were in breach of the proportionality requirement.",
+    "category" : "other",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "finalStrength" : 0.75,
+    "edges" : [ {
+      "from" : "A14",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Civil remedies exist, criminal action disproportionate",
+    "factor" : "procedural_fairness",
+    "secondFactor" : null,
+    "concession" : false
+  } ],
+  "pruned" : [ ]
+}

@@ -1,0 +1,291 @@
+{
+  "caseId" : "001-219102",
+  "title" : "Rabczewska v. Poland",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.994375
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.99985493872
+  } ],
+  "actualOutcome" : "violation",
+  "predictedOutcome" : "no_violation",
+  "violationStrength" : 0.994375,
+  "noViolationStrength" : 0.99985493872,
+  "arguments" : [ {
+    "id" : "A1",
+    "side" : "applicant",
+    "text" : "The applicant submitted that her conviction and sentence had been an unjustified infringement of her right to freedom of expression. She pointed out that she had been prosecuted upon a bill of indictment lodged by the public prosecutor. This meant that the prosecutor had considered that the public interest had been involved and necessitated her prosecution.",
+    "category" : "public_interest",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "finalStrength" : 0.75,
+    "edges" : [ {
+      "from" : "A1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Prosecution implies public interest involvement",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G1",
+    "side" : "government",
+    "text" : "The Government submitted that there had been no violation of Article 10 of the Convention, as the interference with the applicant's rights had been in accordance with standards as set in the case-law of the Court. In particular, the interference had been prescribed by Article 196 of the Criminal Code.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.4,
+    "edges" : [ {
+      "from" : "G1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Criminal code provision exists and is accessible",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A3",
+    "side" : "applicant",
+    "text" : "She pointed out that the interference in her case had not been proportionate to the legitimate aims pursued and should not have taken place in a democratic society. In particular, the necessity to protect the religious feelings of others invoked by the Government should not be safeguarded at all costs. The applicant considered that the criminal law should not have been employed to protect subjective religious feelings.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "finalStrength" : 0.85,
+    "edges" : [ {
+      "from" : "A3",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Criminal law shouldn't protect subjective religious feelings",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G2",
+    "side" : "government",
+    "text" : "The applicant could easily have known that her statement could lead to prosecution as 90% of the population in Poland was Catholic and religion played a crucial role in the concept of identity to the majority of Poles as part of their culture.",
+    "category" : "status_of_person",
+    "strength" : 0.35,
+    "baseScore" : 0.35,
+    "finalStrength" : 0.35,
+    "edges" : [ {
+      "from" : "G2",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Religious identity is central to Polish culture",
+    "factor" : "target_status",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A4",
+    "side" : "applicant",
+    "text" : "The provision which penalised such expression with a penalty of up to two years' imprisonment fell short of the Convention standards.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "A4",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Fine of 5,000 zlotys is disproportionate under Convention",
+    "factor" : "sanction",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G3",
+    "side" : "government",
+    "text" : "As for the aim pursued by the interference, the Government maintained that it had been the protection of the “rights of others” and their religious feelings. The Government observed that freedom of expression and the right to respect for religious beliefs, enshrined in Articles 10 and 9 of the Convention respectively, should enjoy equal protection.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.8,
+    "edges" : [ {
+      "from" : "G3",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Protection of religious feelings is a legitimate aim",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A5",
+    "side" : "applicant",
+    "text" : "The applicant's statements had not been addressed against the Catholic religion or its worshipers. Her opinions had not been intended to violate public order, disturb the peace or insult or offend the religious feelings of others. They did not amount to hate speech. The applicant had expressed her private views on the matter and the form of expression had been adapted to her audience – fans of her music.",
+    "category" : "content_and_form",
+    "strength" : 0.25,
+    "baseScore" : 0.25,
+    "finalStrength" : 0.25,
+    "edges" : [ {
+      "from" : "A5",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Statements were not hate speech or offensive to believers",
+    "factor" : "tone_and_form",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G4",
+    "side" : "government",
+    "text" : "The Government considered that the applicant's statements had been meant to shock and had been aimed at gaining broader popularity. They should not be considered as artistic expression and had not contributed to a broader social or cultural debate. Moreover, the proceedings against her had been initiated at the request of two individuals, and not by the authorities of their own motion.",
+    "category" : "public_interest",
+    "strength" : 0.2,
+    "baseScore" : 0.2,
+    "finalStrength" : 0.03999999999999998,
+    "edges" : [ {
+      "from" : "G4",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "No public debate or cultural contribution",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A6",
+    "side" : "applicant",
+    "text" : "Finally, there had been nothing in her statements that could qualify as hate speech or otherwise antagonistic to believers.",
+    "category" : "content_and_form",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.8,
+    "edges" : [ {
+      "from" : "A6",
+      "to" : "G4",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "No hate speech or antagonism to believers",
+    "factor" : "tone_and_form",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G5",
+    "side" : "government",
+    "text" : "The Government reiterated that the overwhelming majority of Poles were Catholic and the Roman Catholic religion played a crucial role in the concept of national identity. Catholics and other religious people had a right not to be insulted on the grounds of their beliefs.",
+    "category" : "status_of_person",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.7,
+    "edges" : [ {
+      "from" : "G5",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Catholicism is central to Polish national identity",
+    "factor" : "target_status",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G6",
+    "side" : "government",
+    "text" : "The interference had been justified by the concern to restore the balance between the competing interests at stake – the rights to impart ideas and the protection of the religious feelings and beliefs of others.",
+    "category" : "other",
+    "strength" : 0.65,
+    "baseScore" : 0.65,
+    "finalStrength" : 0.65,
+    "edges" : [ {
+      "from" : "G6",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Balance between expression and religious feelings was achieved",
+    "factor" : "competing_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G7",
+    "side" : "government",
+    "text" : "The Government submitted that the domestic courts had carried out a thorough and diligent analysis of the necessity of the impugned measure and had given relevant and sufficient reasons for it. The courts had heard three experts and other witnesses and had carefully balanced the conflicting interests before coming to the conclusion that the religious sensibilities of others had been insulted publicly by the applicant.",
+    "category" : "other",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "finalStrength" : 0.85,
+    "edges" : [ {
+      "from" : "G7",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Courts balanced interests with sufficient reasoning",
+    "factor" : "domestic_reasoning",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G8",
+    "side" : "government",
+    "text" : "The impugned interference had therefore been proportionate to the legitimate aim.",
+    "category" : "other",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.7,
+    "edges" : [ {
+      "from" : "G8",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Interference was proportionate to aim",
+    "factor" : "procedural_fairness",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G9",
+    "side" : "government",
+    "text" : "With respect to the sanction imposed, the Government considered that it had been the mildest possible under the domestic law and the amount of the fine had been adapted to the applicant's financial means.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.18,
+    "edges" : [ {
+      "from" : "G9",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Fine is mild and adapted to financial means",
+    "factor" : "sanction",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A2",
+    "side" : "applicant",
+    "text" : "The applicant further considered that the sanction imposed on her – a criminal conviction and a fine fifty times the minimum provided by law – had been severe.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.7,
+    "edges" : [ {
+      "from" : "A2",
+      "to" : "G9",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Fine is severe relative to nature of expression",
+    "factor" : "sanction",
+    "secondFactor" : null,
+    "concession" : false
+  } ],
+  "pruned" : [ ]
+}

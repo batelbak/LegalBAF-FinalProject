@@ -1,0 +1,219 @@
+{
+  "caseId" : "001-95810",
+  "title" : "Flux v. Moldova (No. 7)",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.99916345
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.9409375000000001
+  } ],
+  "actualOutcome" : "violation",
+  "predictedOutcome" : "violation",
+  "violationStrength" : 0.99916345,
+  "noViolationStrength" : 0.9409375000000001,
+  "arguments" : [ {
+    "id" : "A1",
+    "side" : "applicant",
+    "text" : "The applicant newspaper complained of a violation of its right to freedom of expression. It considered that there had been an interference with its right, but conceded that it had been in accordance with the law and pursued the legitimate aim of protecting the rights of others.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.35,
+    "baseScore" : 0.35,
+    "finalStrength" : 0.35,
+    "edges" : [ {
+      "from" : "A1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Acknowledges interference but justifies it as lawful and aimed at protecting reputation",
+    "factor" : "interference",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G1",
+    "side" : "government",
+    "text" : "The Government conceded that there had been interference with the applicant newspaper's freedom of expression but submitted that it had been provided for by law (Article 16 of the Civil Code), had pursued the legitimate aim of protecting the reputation of others and had been “necessary in a democratic society”.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.65,
+    "baseScore" : 0.65,
+    "finalStrength" : 0.65,
+    "edges" : [ {
+      "from" : "G1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "States that the restriction serves legitimate aim of protecting reputation",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A2",
+    "side" : "applicant",
+    "text" : "The applicant newspaper relied on the Court's case-law concerning the special protection to be afforded to the press, and the wider limits of acceptable criticism to which politicians knowingly submit themselves. It also noted the public-interest nature of the matter discussed in the impugned article, justifying a higher level of Article 10 protection.",
+    "category" : "public_interest",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "finalStrength" : 0.85,
+    "edges" : [ {
+      "from" : "A2",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Cites press protection and public interest in political accountability",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G2",
+    "side" : "government",
+    "text" : "The authorities enjoyed a certain margin of appreciation in adopting their decisions and the courts had adopted reasoned decisions in which they had taken account of the two competing values - freedom of expression and protection of reputation - and had found that there had been a “pressing social need” to impose the fine on the applicant newspaper. The interference had thus been proportionate to the legitimate aim pursued.",
+    "category" : "other",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "finalStrength" : 0.55,
+    "edges" : [ {
+      "from" : "G2",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Claims courts balanced values and found pressing social need",
+    "factor" : "procedural_fairness",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A3",
+    "side" : "applicant",
+    "text" : "The applicant newspaper had acted in accordance with the rules governing journalists' ethics since it had published the material in good faith and had not focused on V.S. in order to victimise him specifically. Moreover, the applicant newspaper's source was credible, as evidenced by the fact that one of the four persons mentioned in the article (C.G.) still lives in one of the four apartments.",
+    "category" : "truth_and_verification",
+    "strength" : 0.45,
+    "baseScore" : 0.45,
+    "finalStrength" : 0.45,
+    "edges" : [ {
+      "from" : "A3",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Asserts journalistic ethics and credible source",
+    "factor" : "good_faith",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G4",
+    "side" : "government",
+    "text" : "Finally, considering the applicant newspaper's financial status and the fact that it was a national publication, the fine which it had to pay was not excessive.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.25,
+    "baseScore" : 0.25,
+    "finalStrength" : 0.25,
+    "edges" : [ {
+      "from" : "G4",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Argues fine is not excessive given publication status",
+    "factor" : "sanction",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A4",
+    "side" : "applicant",
+    "text" : "A reasonable investigation into the matter had been carried out before the publication of the article, and this was not denied by anyone during the court proceedings. The applicant newspaper's own attempts to verify the information, as well as those of two different Members of Parliament, had been unsuccessful. This meant that using other avenues, such as lodging a request under the Law on access to information, was unlikely to succeed.",
+    "category" : "truth_and_verification",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.48,
+    "edges" : [ {
+      "from" : "A4",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Asserts due diligence and failed attempts to verify",
+    "factor" : "good_faith",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G3",
+    "side" : "government",
+    "text" : "In addition, while the applicant newspaper claimed that it had unsuccessfully tried to contact V.S., it had failed to lodge a request under the Law on access to information.",
+    "category" : "truth_and_verification",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.2,
+    "edges" : [ {
+      "from" : "G3",
+      "to" : "A4",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Charges failure to file access request undermines good faith",
+    "factor" : "good_faith",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A5",
+    "side" : "applicant",
+    "text" : "Such a measure would in any event take too long, in view of the perishable nature of the information concerned.",
+    "category" : "truth_and_verification",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "finalStrength" : 0.5,
+    "edges" : [ {
+      "from" : "A5",
+      "to" : "G3",
+      "relation" : "attack"
+    } ],
+    "depth" : 3,
+    "rationale" : "Argues access request would be too late due to perishable facts",
+    "factor" : "good_faith",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A6",
+    "side" : "applicant",
+    "text" : "The applicant newspaper also considered that the wording of its article had been accurate and moderate. No information about the private life of V.S. had been discussed, and the information about allegations of his use of public funds had not been presented to the reader as an established fact. Moreover, the press was allowed a certain degree of exaggeration.",
+    "category" : "truth_and_verification",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.7,
+    "edges" : [ {
+      "from" : "A6",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Claims wording was moderate and not presented as fact",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A7",
+    "side" : "applicant",
+    "text" : "The domestic courts had not analysed any of the above-mentioned elements in their judgments. They apparently simply insisted on the strict application of Article 16 § 2 of the Civil Code: that the applicant newspaper had to prove the truth of what they had published. The law was thus so inflexible as to leave the courts no choice but to adopt judgments contrary to Article 10 of the Convention.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.8,
+    "edges" : [ {
+      "from" : "A7",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Charges law is inflexible and violates Article 10",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  } ],
+  "pruned" : [ ]
+}

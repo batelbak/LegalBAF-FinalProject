@@ -1,0 +1,111 @@
+{
+  "caseId" : "001-188987",
+  "title" : "Prunea v. Romania",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.97
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.9628749999999999
+  } ],
+  "actualOutcome" : "no_violation",
+  "predictedOutcome" : "violation",
+  "violationStrength" : 0.97,
+  "noViolationStrength" : 0.9628749999999999,
+  "arguments" : [ {
+    "id" : "A1",
+    "side" : "applicant",
+    "text" : "The applicant submitted that his publication of the article for which he had been found liable had pursued the aim of informing the public about M.I.-I., a public person aspiring to become a parliament deputy. He argued that the statements had not infringed any of the rights set down in the Convention, being purely a manifestation of his own right to freely impart public information.",
+    "category" : "public_interest",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "finalStrength" : 0.85,
+    "edges" : [ {
+      "from" : "A1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Publication during election campaign informs public on potential parliamentarian",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G1",
+    "side" : "government",
+    "text" : "The Government submitted that the interference had been provided for by law, namely Articles 998-999 of the Civil Code in force at the time; it had been legitimate, aiming at protecting the rights of others; and, finally, it had been proportionate as a fair balance had been struck between the right to reputation of a third party, M.I.-I., and the applicant's rights.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.7,
+    "edges" : [ {
+      "from" : "G1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Law exists and applies to defamation of private individuals",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A2",
+    "side" : "applicant",
+    "text" : "He further stated that he was not challenging the proportionality of the measure, but rather the sanction itself, considering that the domestic courts had abused their powers after being influenced by the political nature of the case.",
+    "category" : "other",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "A2",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Domestic courts lacked fair opportunity to assess political bias",
+    "factor" : "procedural_fairness",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G2",
+    "side" : "government",
+    "text" : "In that respect, they argued that the statements had concerned facts of a serious nature, which, however, had been outside the limits of political debate. Moreover, the applicant had been unable to establish the truthfulness of what he had written, although he had been given the possibility to do so. Lastly, the sanction had not been excessive or unreasonable.",
+    "category" : "truth_and_verification",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "finalStrength" : 0.55,
+    "edges" : [ {
+      "from" : "G2",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Statements lacked factual basis and exceeded political debate limits",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G3",
+    "side" : "government",
+    "text" : "In support of their arguments, the Government cited Mihaiu v. Romania (no. 42512/02, 4 November 2008) and Ciuvică v. Romania ((dec.), no. 29672/05, 15 January 2013).",
+    "category" : "other",
+    "strength" : 0.45,
+    "baseScore" : 0.45,
+    "finalStrength" : 0.45,
+    "edges" : [ {
+      "from" : "G3",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Cited cases support proportionality and limits on public criticism",
+    "factor" : "domestic_reasoning",
+    "secondFactor" : null,
+    "concession" : false
+  } ],
+  "pruned" : [ ]
+}

@@ -1,0 +1,579 @@
+{
+  "caseId" : "001-118040",
+  "title" : "Reznik v. Russia",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.9999999987695312
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.9934497710379984
+  } ],
+  "actualOutcome" : "violation",
+  "predictedOutcome" : "violation",
+  "violationStrength" : 0.9999999987695312,
+  "noViolationStrength" : 0.9934497710379984,
+  "arguments" : [ {
+    "id" : "A1",
+    "side" : "applicant",
+    "text" : "The applicant disagreed with the Government's submission that the impugned statement was to have been seen as a factual allegation rather than an expression of his subjective opinion. He pointed out, firstly, that it had been made in the context of an open debate between himself and a State official on a matter of intense public interest.",
+    "category" : "public_interest",
+    "strength" : 0.95,
+    "baseScore" : 0.95,
+    "finalStrength" : 0.95,
+    "edges" : [ {
+      "from" : "A1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Statement in public debate on serious legal misconduct",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G1",
+    "side" : "government",
+    "text" : "The Government advanced a number of reasons for considering the applicant's statement as a factual allegation rather than a value judgment. It was significant, in their view, that he had taken part in the talk show in his official capacity as the President of the Moscow Bar. The audience had viewed him as a well-informed person who was competent to assess alleged breaches of the rights of lawyers and to take appropriate action.",
+    "category" : "other",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.12000000000000005,
+    "edges" : [ {
+      "from" : "G1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Official role as Bar President may imply responsibility for factual accuracy",
+    "factor" : "speaker_role",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A2",
+    "side" : "applicant",
+    "text" : "The presenter had not introduced him in his official capacity as the President of the Moscow Bar and his part in the discussion had been that of a lawyer and human rights defender, and a long-standing member of the Moscow Helsinki Group.",
+    "category" : "other",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.7,
+    "edges" : [ {
+      "from" : "A2",
+      "to" : "G1",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Presenter did not frame him as official, emphasized personal role",
+    "factor" : "speaker_role",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G2",
+    "side" : "government",
+    "text" : "Taking into account that “the Russian public traditionally regarded the authorities and their representatives with mistrust”, the audience would have been more inclined to believe the words of a well-known lawyer than those of the acting head of a department of the Ministry of Justice.",
+    "category" : "public_interest",
+    "strength" : 0.35,
+    "baseScore" : 0.35,
+    "finalStrength" : 0.35,
+    "edges" : [ {
+      "from" : "G2",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Public distrust of authorities may bias perception of official statements",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A9",
+    "side" : "applicant",
+    "text" : "The statement about men touching the female lawyer's body rested on a sufficient factual basis. Ms A. had confirmed before the District Court that the warders had snatched the materials from her while she was holding them against her chest. Mr B.'s report of 11 November 2003 had also mentioned that an inspection had been carried out of A.'s “belongings and clothing”, and that she had resisted the removal of the materials.",
+    "category" : "truth_and_verification",
+    "strength" : 0.95,
+    "baseScore" : 0.95,
+    "finalStrength" : 0.95,
+    "edges" : [ {
+      "from" : "A9",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Direct factual testimony from Ms A. and official report confirms physical contact",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G3",
+    "side" : "government",
+    "text" : "The applicant could not be held accountable for his statements to the standard of a journalist because he was seen as an official disseminating verifying information.",
+    "category" : "truth_and_verification",
+    "strength" : 0.25,
+    "baseScore" : 0.25,
+    "finalStrength" : 0.25,
+    "edges" : [ {
+      "from" : "G3",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "No standard of journalistic verification applies to official statements",
+    "factor" : "good_faith",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A10",
+    "side" : "applicant",
+    "text" : "That could only be construed as an indication of close physical contact between the male warders and Ms A.",
+    "category" : "truth_and_verification",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "finalStrength" : 0.85,
+    "edges" : [ {
+      "from" : "A10",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Physical resistance implies bodily contact between male warders and female lawyer",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G4",
+    "side" : "government",
+    "text" : "Turning to the content of the applicant's statement, the Government submitted that the opening sentence concerning an inquiry into Ms A.'s case had created the impression that the applicant had been about to report on the findings of the inquiry. Accordingly, the following sentences could only be interpreted as an outline of the findings, that is, the established facts and the characterisation given to them in law.",
+    "category" : "truth_and_verification",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "finalStrength" : 0.3,
+    "edges" : [ {
+      "from" : "G4",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Opening sentence misleads into factual report on inquiry findings",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A11",
+    "side" : "applicant",
+    "text" : "The applicant pointed out that there was a close proximity between the words “search” and “inspection” in everyday use. He had not been talking for the benefit of his learned colleagues, but rather to a television audience, employing language that was accessible and understandable for ordinary viewers.",
+    "category" : "truth_and_verification",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "finalStrength" : 0.75,
+    "edges" : [ {
+      "from" : "A11",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Common language use blurs legal distinction between search and inspection",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G5",
+    "side" : "government",
+    "text" : "They could not have been a mere personal opinion on the part of the applicant. The applicant had presented the situation of Ms A. as a specific example of a breach of law committed by the authorities.",
+    "category" : "truth_and_verification",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "G5",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Statement presented as factual breach of law, not personal opinion",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A13",
+    "side" : "applicant",
+    "text" : "He also cited a number of publications in the printed media relating to the same incident that had used the words “search/searched”, but which had not prompted a defamation claim on the part of the remand prison or its warders.",
+    "category" : "public_interest",
+    "strength" : 0.65,
+    "baseScore" : 0.65,
+    "finalStrength" : 0.65,
+    "edges" : [ {
+      "from" : "A13",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Media precedent shows public acceptance of 'search' terminology",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G6",
+    "side" : "government",
+    "text" : "The Government believed that the factual nature of the applicant's statement was not diminished on account of the fact that he had not identified the prison warders by name or mentioned the remand prison, because the talk show had been preceded by a story about remand prison IZ-99/1 of Moscow, in which the prison building and postal address had been shown.",
+    "category" : "status_of_person",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "finalStrength" : 0.03299999999999992,
+    "edges" : [ {
+      "from" : "G6",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Footage of prison building enables identification of specific officers",
+    "factor" : "target_status",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A4",
+    "side" : "applicant",
+    "text" : "He could not be held responsible for the fact that the show had been preceded by some footage featuring the remand centre building: he had not made or approved any programming decision and he could not have known what kind of footage would be broadcast just before his intervention.",
+    "category" : "other",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.7,
+    "edges" : [ {
+      "from" : "A4",
+      "to" : "G6",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "No responsibility for programming content or pre-broadcast footage",
+    "factor" : "procedural_fairness",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G7",
+    "side" : "government",
+    "text" : "The names of the prison warders had been public knowledge because they had been previously mentioned in the other media.",
+    "category" : "status_of_person",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "finalStrength" : 0.07500000000000001,
+    "edges" : [ {
+      "from" : "G7",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Names were public knowledge through media coverage",
+    "factor" : "target_status",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A5",
+    "side" : "applicant",
+    "text" : "Besides, the number of the remand centre had not been given and the footage only included a shot of the street sign, rendering the remand prison unidentifiable in the eyes of the wider television audience, who had no idea how many remand prisons there were in Moscow and in which streets they were located.",
+    "category" : "status_of_person",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.8,
+    "edges" : [ {
+      "from" : "A5",
+      "to" : "G6",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Street sign alone does not identify prison; audience lacks context",
+    "factor" : "target_status",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G8",
+    "side" : "government",
+    "text" : "In the Government's submission, for the defamation claim to be granted, it was sufficient that at least one television viewer – including lawyers, prison employees, and parents and friends of the plaintiffs – could make a connection between the applicant's allegation of unlawful action on the part of prison warders on the one hand, and Mr F. and Mr B. on the other.",
+    "category" : "content_and_form",
+    "strength" : 0.2,
+    "baseScore" : 0.2,
+    "finalStrength" : 0.03,
+    "edges" : [ {
+      "from" : "G8",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Minimal audience connection between statement and individuals",
+    "factor" : "reach_and_impact",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A3",
+    "side" : "applicant",
+    "text" : "In the applicant's view, the thrust of his criticism had not been directed at the remand prison or its warders, for he had used the impersonal word “men” in describing the incident.",
+    "category" : "status_of_person",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "finalStrength" : 0.85,
+    "edges" : [ {
+      "from" : "A3",
+      "to" : "G8",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Use of 'men' avoids direct targeting of specific individuals",
+    "factor" : "target_status",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G9",
+    "side" : "government",
+    "text" : "The detailed description of the situation that the applicant had given had made their identification “simple and evident”. Moreover, the way in which the applicant had described the incident and whether or not the word “rummaged” had been damaging for the plaintiffs' reputation were irrelevant. The plaintiffs had incurred damage on account of the applicant's allegation of a breach of the law, irrespective of the words in which he had couched it.",
+    "category" : "other",
+    "strength" : 0.45,
+    "baseScore" : 0.45,
+    "finalStrength" : 0.45,
+    "edges" : [ {
+      "from" : "G9",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Damage from legal breach, not just wording, is sufficient",
+    "factor" : "competing_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A6",
+    "side" : "applicant",
+    "text" : "The applicant also added that at the time of the broadcast, the names of Mr B. and Mr F. had not once been mentioned in the press and had been unknown to the audience.",
+    "category" : "status_of_person",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "finalStrength" : 0.75,
+    "edges" : [ {
+      "from" : "A6",
+      "to" : "G7",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Names not in press at time of broadcast; unknown to public",
+    "factor" : "target_status",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G10",
+    "side" : "government",
+    "text" : "The Government maintained that the applicant's allegation that Ms A. had been searched by male warders was untrue. The report of 11 November 2003 had indicated that the inspection had been carried out by two men (F. and B.) and one woman (L-va), and that Ms A. had been subjected to an “inspection” rather than to a “search”.",
+    "category" : "truth_and_verification",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.01800000000000007,
+    "edges" : [ {
+      "from" : "G10",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Report states inspection, not search; no female warder present",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A7",
+    "side" : "applicant",
+    "text" : "The applicant asserted that, contrary to the Government's submission, no female warder had taken part in Ms A.'s inspection or been present during that procedure. The personal inspection report had been signed by Major L-vich, a deputy assistant prison governor, and the same Major L-vich had been examined in the witness stand before the District Court.",
+    "category" : "truth_and_verification",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "finalStrength" : 0.85,
+    "edges" : [ {
+      "from" : "A7",
+      "to" : "G10",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Personal report signed by male officer; no female presence confirmed",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G11",
+    "side" : "government",
+    "text" : "An “inspection” could be carried out also by men if the prohibited items were surrendered voluntarily or if the inspection only concerned the belongings rather than the persona of the offender. The Government alleged that the applicant had craftily confused the terms “search” and “inspection”, claiming that there had been no grounds to carry out a search.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.35,
+    "baseScore" : 0.35,
+    "finalStrength" : 0.07,
+    "edges" : [ {
+      "from" : "G11",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Legal distinction between search and inspection is not clearly defined",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A8",
+    "side" : "applicant",
+    "text" : "The participation of a female warder had not been mentioned by any employees of the remand prison or by any authority of the many that had carried out inquiries into the incident, including the prosecutor's office, the courts, the Ministry of Justice and the qualifications panel of the Moscow Bar.",
+    "category" : "truth_and_verification",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.7,
+    "edges" : [ {
+      "from" : "A8",
+      "to" : "G10",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "No official or inquiry confirms female warder presence",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G12",
+    "side" : "government",
+    "text" : "Indeed, there had been no grounds for a search and Ms A. had not been searched, but an inspection had been required on the basis of section 34 of the Pre-Trial Detention Act because Ms A. had been suspected of passing prohibited material from Mr Khodorkovskiy. That written material had been found and seized from her.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "finalStrength" : 0.3,
+    "edges" : [ {
+      "from" : "G12",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Inspection under law justified; no breach of law occurred",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A12",
+    "side" : "applicant",
+    "text" : "For lay people, the nuances of the legal meaning of the terms “search” and “inspection” were indistinguishable and could as well be used as synonyms. The applicant observed that even the Russian laws did not give a precise definition of those terms by which they could be distinguished.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.8,
+    "edges" : [ {
+      "from" : "A12",
+      "to" : "G11",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Legal terms are not clearly defined; laypeople use them interchangeably",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G13",
+    "side" : "government",
+    "text" : "Finally, the Government emphasised that the applicant – an experienced lawyer who should know the difference between a “search” and an “inspection” – had made his allegation on a television channel that broadcasts not only to Russia but also to European countries.",
+    "category" : "other",
+    "strength" : 0.45,
+    "baseScore" : 0.45,
+    "finalStrength" : 0.45,
+    "edges" : [ {
+      "from" : "G13",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Experienced lawyer should know distinction; public audience may not",
+    "factor" : "speaker_role",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A14",
+    "side" : "applicant",
+    "text" : "In sum, the applicant considered that he had presented his balanced subjective view on the incident involving Ms A., which had rested on the findings of an inquiry by the Moscow Bar. The inquiry had concluded that the inspection of Ms A. had been carried out in breach of the applicable laws.",
+    "category" : "public_interest",
+    "strength" : 0.9,
+    "baseScore" : 0.9,
+    "finalStrength" : 0.9,
+    "edges" : [ {
+      "from" : "A14",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Inquiry by Bar found unlawful procedure; balanced view presented",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G14",
+    "side" : "government",
+    "text" : "His statements had amounted to a negative assessment of Mr F.'s and Mr B.'s performance of their professional duties and had groundlessly tarnished the professional reputation of the remand prison. The interference had therefore been necessary to protect civil servants from unfounded verbal attacks (here they referred to Lešník v. Slovakia, no. 35640/97, § 53, ECHR 2003-IV).",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.35,
+    "baseScore" : 0.35,
+    "finalStrength" : 0.35,
+    "edges" : [ {
+      "from" : "G14",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Interference to protect civil servants from unfounded attacks",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A15",
+    "side" : "applicant",
+    "text" : "The inquiry had disproved the allegation that Ms A. had been carrying a note from Mr Khodorkovskiy, which allegation the prison employees had invoked as a ground for examining her belongings and clothing. Irrespective of whether the procedure was to be described as a “search” or an “inspection”, in either case it was unlawful for male warders to examine a female lawyer.",
+    "category" : "truth_and_verification",
+    "strength" : 0.9,
+    "baseScore" : 0.9,
+    "finalStrength" : 0.9,
+    "edges" : [ {
+      "from" : "A15",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Inquiry disproves note allegation; procedure unlawful regardless of label",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A16",
+    "side" : "applicant",
+    "text" : "The applicant had thus related, comprehensively and in good faith, the facts as he knew them, without resorting to any exaggeration or exceeding the acceptable limits of freedom of speech.",
+    "category" : "truth_and_verification",
+    "strength" : 0.95,
+    "baseScore" : 0.95,
+    "finalStrength" : 0.95,
+    "edges" : [ {
+      "from" : "A16",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Statement based on known facts, no exaggeration or distortion",
+    "factor" : "good_faith",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A17",
+    "side" : "applicant",
+    "text" : "The interference had not been necessary in a democratic society and the judgment of the Moscow City Court had had a “chilling effect” not just on the applicant but also on other legal professionals, averting them from contributing to debates on current issues of public interest.",
+    "category" : "other",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "finalStrength" : 0.85,
+    "edges" : [ {
+      "from" : "A17",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Interference had chilling effect on legal professionals' speech",
+    "factor" : "necessity_overall",
+    "secondFactor" : null,
+    "concession" : false
+  } ],
+  "pruned" : [ ]
+}

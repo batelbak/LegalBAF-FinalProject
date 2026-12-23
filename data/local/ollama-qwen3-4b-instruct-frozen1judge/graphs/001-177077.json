@@ -1,0 +1,205 @@
+{
+  "caseId" : "001-177077",
+  "title" : "Axel Springer SE and RTL Television GmbH v. Germany",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.9375
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.987729192
+  } ],
+  "actualOutcome" : "no_violation",
+  "predictedOutcome" : "no_violation",
+  "violationStrength" : 0.9375,
+  "noViolationStrength" : 0.987729192,
+  "arguments" : [ {
+    "id" : "G1",
+    "side" : "government",
+    "text" : "The Government stated that the presiding judge's order had been based on section 176 of the Courts Act. It had been the presiding judge's duty to issue instructions to maintain order at the court hearing, which also included ensuring the personality rights of S. and other parties involved.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "finalStrength" : 0.5525,
+    "edges" : [ {
+      "from" : "G1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "The order was grounded in section 176 of the Courts Act, which authorises judges to maintain order and protect personal rights.",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A1",
+    "side" : "applicant",
+    "text" : "The applicant companies argued that the court order had had no legal basis in section 176 of the Courts Act.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.35,
+    "baseScore" : 0.35,
+    "finalStrength" : 0.35,
+    "edges" : [ {
+      "from" : "A1",
+      "to" : "G1",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "The applicant challenges the legal basis of the order, but the Courts Act does provide a clear basis for such restrictions.",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G2",
+    "side" : "government",
+    "text" : "Article 10 of the Convention had not been violated as the presiding judge had maintained a fair balance between the interests affected. He had taken account to a sufficient degree of the public interest in being informed and had been entitled to give precedence to the interests of S. in view of the circumstances of the case.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.9,
+    "baseScore" : 0.9,
+    "finalStrength" : 0.9,
+    "edges" : [ {
+      "from" : "G2",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "The judge balanced public interest and personality rights, satisfying Article 10 § 2’s legitimate aim requirement.",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A2",
+    "side" : "applicant",
+    "text" : "According to the applicant companies, the domestic courts had failed in the present case to recognise the importance of the public interest in being informed and to balance the interests in question properly. The very unusual circumstances of the crime at issue had attracted an enormous amount of public interest, which had not been limited to mere curiosity but had also involved issues such as the role of the parents of S. in the family conflict.",
+    "category" : "public_interest",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "finalStrength" : 0.75,
+    "edges" : [ {
+      "from" : "A2",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "The crime was unusual and involved family dynamics, generating significant public interest beyond mere curiosity.",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G3",
+    "side" : "government",
+    "text" : "It had been obvious that the reports on the proceedings against S. had focused primarily on satisfying public demand for sensationalist stories about the gruesome details of the crime. The restriction on publishing images of S. had been justified. S. had been utterly unknown to the public.",
+    "category" : "public_interest",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.12000000000000005,
+    "edges" : [ {
+      "from" : "G3",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "The reports were sensationalist, and S. was unknown, so public interest was limited.",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A5",
+    "side" : "applicant",
+    "text" : "The applicant companies highlighted that Article 10 of the Convention not only protected the substance of information and ideas, but also the form in which it was conveyed.",
+    "category" : "other",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "finalStrength" : 0.5,
+    "edges" : [ {
+      "from" : "A5",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Article 10 protects form as well as content; form of images is part of expression.",
+    "factor" : "other",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G4",
+    "side" : "government",
+    "text" : "He had merited an increased degree of protection against reporting as he suffered from a psychiatric disorder, as established by a psychiatric report in October 2010.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.18,
+    "edges" : [ {
+      "from" : "G4",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "A psychiatric disorder may justify special protection under Article 10 § 2.",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A4",
+    "side" : "applicant",
+    "text" : "With regard to the presiding judge's assumption that S. had needed particular protection, it had to be noted that the judge had nonetheless not taken any protective procedural measures, such as closing the proceedings to the public. Since the court had ordered that pictures of S. had to conceal his identity by technical means, the judicial ban had gone considerably beyond the requirements needed for the protection of the presumption of innocence.",
+    "category" : "other",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.7,
+    "edges" : [ {
+      "from" : "A4",
+      "to" : "G4",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "The ban exceeded necessary measures; no procedural closure was ordered, undermining proportionality.",
+    "factor" : "competing_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G5",
+    "side" : "government",
+    "text" : "The Government emphasised that the pictures taken in the courtroom had shown S. in handcuffs, next to police officers or his defence lawyer. Disseminating pictures of that kind, where he could be identified, would have increased the pressure on him. His interests could not be given less weight in view of his confession on the first day of the hearing, bearing in mind the importance of the presumption of being innocent until proven guilty.",
+    "category" : "public_interest",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.2400000000000001,
+    "edges" : [ {
+      "from" : "G5",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Images showing S. in handcuffs could pressure him, especially with a confession; presumption of innocence is central.",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A3",
+    "side" : "applicant",
+    "text" : "The domestic courts had ignored the fact that S. had become known to the public by virtue of the crime he had committed. As to the presumption of innocence, the domestic courts had not paid enough attention to the fact that S. had not only made a confession on the first day of the hearing but also previously during the investigation.",
+    "category" : "public_interest",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.7,
+    "edges" : [ {
+      "from" : "A3",
+      "to" : "G5",
+      "relation" : "attack"
+    }, {
+      "from" : "A3",
+      "to" : "G3",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "S. became known through the crime; public interest is not limited to curiosity.",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  } ],
+  "pruned" : [ ]
+}

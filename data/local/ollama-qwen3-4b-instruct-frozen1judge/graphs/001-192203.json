@@ -1,0 +1,147 @@
+{
+  "caseId" : "001-192203",
+  "title" : "Navalnyy v. Russia (No. 2)",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.9999250000000001
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.975625
+  } ],
+  "actualOutcome" : "violation",
+  "predictedOutcome" : "violation",
+  "violationStrength" : 0.9999250000000001,
+  "noViolationStrength" : 0.975625,
+  "arguments" : [ {
+    "id" : "A1",
+    "side" : "applicant",
+    "text" : "The applicant alleged that the restrictions on his freedom of expression imposed as a condition of his house arrest had been unlawful. He pointed out, in particular, that Article 107 § 7 of the Code of Criminal Procedure set out an exhaustive list of possible restrictions during house arrest, which did not include a ban on public comments.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.95,
+    "baseScore" : 0.95,
+    "finalStrength" : 0.95,
+    "edges" : [ {
+      "from" : "A1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Article 107 § 7 is exhaustive; ban on public comments not listed.",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G1",
+    "side" : "government",
+    "text" : "The Government argued that the applicant's freedom of expression had not been restricted during the period of his house arrest because he had still been able to exercise that right through his representatives and family members. They referred to a newspaper article written by the applicant, published in the New York Times on 20 March 2014, and to entries made on his behalf on various Internet media websites while he was under house arrest.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.35,
+    "baseScore" : 0.35,
+    "finalStrength" : 0.35,
+    "edges" : [ {
+      "from" : "G1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Public comments via representatives and family were possible; no actual restriction.",
+    "factor" : "interference",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A2",
+    "side" : "applicant",
+    "text" : "He argued that the ban on commenting on the particular criminal case had been excessive and contrary to the public interest, given the high profile of those proceedings. Moreover, the Investigation Committee had made numerous comments about the case in the media.",
+    "category" : "public_interest",
+    "strength" : 0.9,
+    "baseScore" : 0.9,
+    "finalStrength" : 0.9,
+    "edges" : [ {
+      "from" : "A2",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "High-profile case; media coverage; public debate on corruption.",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G2",
+    "side" : "government",
+    "text" : "The Government submitted that the restrictions imposed on the applicant had been aimed at preventing him from commenting on the criminal case in the media. They explained that the ban on contacts with anyone other than close family members, counsel, investigators and the supervisory authority had ensured that the applicant had not been able, in particular, to give public comments on the pending criminal proceedings.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "finalStrength" : 0.75,
+    "edges" : [ {
+      "from" : "G2",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Preventing influence on witnesses and absconding is legitimate aim.",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A3",
+    "side" : "applicant",
+    "text" : "According to the applicant, the restriction had seriously impeded his public and professional activities, in particular his participation in the political debate, and had been imposed without any justification.",
+    "category" : "public_interest",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "finalStrength" : 0.85,
+    "edges" : [ {
+      "from" : "A3",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Restriction impeded political debate; applicant is a prominent activist.",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G3",
+    "side" : "government",
+    "text" : "That had been necessary for the proper conduct of the proceedings, namely to prevent the applicant from absconding and influencing witnesses and victims.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.7,
+    "edges" : [ {
+      "from" : "G3",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Preventing absconding and witness influence is a legitimate aim.",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A4",
+    "side" : "applicant",
+    "text" : "The applicant also alleged that the restriction on his use of the Internet had been a disproportionate measure because it had severely limited his access to information without pursuing any legitimate interest.",
+    "category" : "other",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.8,
+    "edges" : [ {
+      "from" : "A4",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Internet access restriction lacked legitimate interest; disproportionate.",
+    "factor" : "necessity_overall",
+    "secondFactor" : null,
+    "concession" : false
+  } ],
+  "pruned" : [ ]
+}

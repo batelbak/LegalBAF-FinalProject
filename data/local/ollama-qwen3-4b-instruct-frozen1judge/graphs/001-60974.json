@@ -1,0 +1,93 @@
+{
+  "caseId" : "001-60974",
+  "title" : "Lešník v. Slovakia",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.9812500000000001
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.895
+  } ],
+  "actualOutcome" : "no_violation",
+  "predictedOutcome" : "violation",
+  "violationStrength" : 0.9812500000000001,
+  "noViolationStrength" : 0.895,
+  "arguments" : [ {
+    "id" : "A1",
+    "side" : "applicant",
+    "text" : "The applicant submitted that the interference had not been necessary in a democratic society. He pointed out, in particular, that his statements were value judgments which were not susceptible of proof; that their aim had not been to offend the public official concerned but to criticise the latter's actions which he considered unlawful; and that he had neither published his letters nor disseminated them to a wider audience.",
+    "category" : "content_and_form",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "finalStrength" : 0.75,
+    "edges" : [ {
+      "from" : "A1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Value judgments not provable; criticism of actions, not personal offense",
+    "factor" : "tone_and_form",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G1",
+    "side" : "government",
+    "text" : "The Government contended that in his letters the applicant had alleged that the public prosecutor had misused his authority and acted unlawfully. However, those allegations, which had not been made in the context of a debate on matters of public interest, had turned out to be unsubstantiated.",
+    "category" : "public_interest",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.4,
+    "edges" : [ {
+      "from" : "G1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Allegations not in public debate; unsubstantiated",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A2",
+    "side" : "applicant",
+    "text" : "Lastly, the applicant argued that the interference had been disproportionate as a prison sentence had been imposed on him and his trading licence had been revoked following his conviction.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "finalStrength" : 0.85,
+    "edges" : [ {
+      "from" : "A2",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Prison sentence and licence revocation are severe penalties",
+    "factor" : "sanction",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G2",
+    "side" : "government",
+    "text" : "The interference complained of had therefore been justified by a pressing social need, namely to protect a public official against insults capable of affecting his rights and reputation. Lastly, the Government maintained that the reasons relied on by the domestic courts were relevant and sufficient, and that the interference had been proportionate to the legitimate aim pursued.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.65,
+    "baseScore" : 0.65,
+    "finalStrength" : 0.65,
+    "edges" : [ {
+      "from" : "G2",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Protection of official reputation is a pressing social need",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  } ],
+  "pruned" : [ ]
+}

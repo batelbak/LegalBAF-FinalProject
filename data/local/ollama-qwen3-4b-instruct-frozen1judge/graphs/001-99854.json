@@ -1,0 +1,381 @@
+{
+  "caseId" : "001-99854",
+  "title" : "Gazeta Ukraina-Tsentr v. Ukraine",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.999997225314625
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.9999915625
+  } ],
+  "actualOutcome" : "violation",
+  "predictedOutcome" : "violation",
+  "violationStrength" : 0.999997225314625,
+  "noViolationStrength" : 0.9999915625,
+  "arguments" : [ {
+    "id" : "A1",
+    "side" : "applicant",
+    "text" : "The applicant company noted that there had been a legal basis for the interference. However, it considered that the domestic courts had failed to properly examine the fact that it was the UNIAN which had disseminated the information.",
+    "category" : "truth_and_verification",
+    "strength" : 0.45,
+    "baseScore" : 0.45,
+    "finalStrength" : 0.45,
+    "edges" : [ {
+      "from" : "A1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Failure to examine UNIAN's role undermines journalistic responsibility.",
+    "factor" : "good_faith",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G1",
+    "side" : "government",
+    "text" : "The Government maintained that the interference with the applicant company's freedom of expression had been in accordance with law, as it had been based on the clear and foreseeable provisions of the Constitution, the Civil Code, the Printed Media (Press) Act, and the News Agencies Act.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.9,
+    "baseScore" : 0.9,
+    "finalStrength" : 0.9,
+    "edges" : [ {
+      "from" : "G1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Cites clear, accessible laws; meets Article 10 §2 requirements.",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A2",
+    "side" : "applicant",
+    "text" : "The domestic courts had essentially relied on the fact that there had been no formal written agreement between the UNIAN and the applicant company and therefore the fact of disseminating news to the applicant company could not be proven. In its opinion, such an approach by the domestic courts had not been based on the law.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "A2",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Challenges legal validity of court's reliance on lack of written agreement.",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G2",
+    "side" : "government",
+    "text" : "The Government noted that the contested article was published by the applicant company during the mayoral elections in which Mr Y. was one of the main candidates. Therefore, there had been an important public interest in holding fair elections.",
+    "category" : "public_interest",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "finalStrength" : 0.85,
+    "edges" : [ {
+      "from" : "G2",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Election debates are of vital public interest under Article 10.",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A3",
+    "side" : "applicant",
+    "text" : "The applicant company also criticised the domestic law for not ensuring that the media was exempted from liability for disseminating statements made by third parties who, while acting unofficially, nevertheless reported socially important information. It also noted that section 42 of the Printed Media (Press) Act requires that statements made by third parties must be quoted verbatim.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "finalStrength" : 0.55,
+    "edges" : [ {
+      "from" : "A3",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Calls for media exemption in public debate; lacks statutory support.",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G3",
+    "side" : "government",
+    "text" : "Furthermore, the domestic courts had been protecting the rights and reputation of Mr Y. which was not only a permissible ground for interference under the second paragraph of Article 10 of the Convention but also protected one of the rights guaranteed by Article 8.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "finalStrength" : 0.75,
+    "edges" : [ {
+      "from" : "G3",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Protection of reputation is a legitimate aim under Article 10 §2.",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A4",
+    "side" : "applicant",
+    "text" : "Accurate but not literally quoted statements would not provide exemption from liability. They concluded that the shortcomings of the domestic legislation together with the failure of the domestic courts to apply the standards of the Court had led to a situation in which it had been punished financially for the accurate reiteration of a statement made about a politician by a third party in the context of public debate.",
+    "category" : "truth_and_verification",
+    "strength" : 0.65,
+    "baseScore" : 0.65,
+    "finalStrength" : 0.65,
+    "edges" : [ {
+      "from" : "A4",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Accurate but not verbatim statements do not exempt from liability.",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G4",
+    "side" : "government",
+    "text" : "The Government stressed the great impact of information during the electoral process and noted that the applicant company had disseminated information, obtained from unknown sources, accusing Mr Y. of ordering murder.",
+    "category" : "public_interest",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.7,
+    "edges" : [ {
+      "from" : "G4",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Accusations of murder during elections pose serious public concern.",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A5",
+    "side" : "applicant",
+    "text" : "The applicant company noted that the domestic courts had recognised the fact that Mr M. had publicly accused Mr Y. of ordering him to be murdered for USD 5,000 and that that information had been disseminated even prior to the applicant company's impugned publication.",
+    "category" : "truth_and_verification",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.8,
+    "edges" : [ {
+      "from" : "A5",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Domestic courts acknowledged prior public dissemination of accusation.",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G5",
+    "side" : "government",
+    "text" : "They noted that the applicant company had failed to prove at the domestic level that it had paid a subscription to receive news from the UNIAN. Furthermore, it did not follow the exact wording of the statement by Mr M. Therefore, it could not be exempted from liability under section 42 of the Printed Media (Press) Act.",
+    "category" : "truth_and_verification",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "finalStrength" : 0.5,
+    "edges" : [ {
+      "from" : "G5",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Failure to prove subscription or verbatim quoting undermines credibility.",
+    "factor" : "good_faith",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A6",
+    "side" : "applicant",
+    "text" : "In such circumstances it was not important that the representative of the applicant company had not been present at the press conference and that the source of information had not been mentioned.",
+    "category" : "other",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.7,
+    "edges" : [ {
+      "from" : "A6",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Journalist's absence does not negate public reporting duty.",
+    "factor" : "speaker_role",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G6",
+    "side" : "government",
+    "text" : "The Government also noted that the applicant company had stated the amount of the alleged order for Mr M. to be murdered, which had not been mentioned in the information disseminated by the UNIAN. In their opinion, such level of detail clearly brought the information disseminated by the applicant company into the category of an accusation of a serious crime based on concrete facts, while no criminal investigations had been conducted against Mr Y. at the time of publication.",
+    "category" : "truth_and_verification",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "finalStrength" : 0.85,
+    "edges" : [ {
+      "from" : "G6",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Mention of USD 5,000 constitutes factual detail beyond public statement.",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A7",
+    "side" : "applicant",
+    "text" : "Furthermore, the mentioning of the amount in its publication had not affected the nature of the accusation made by Mr M. The applicant company stressed that it had not accused Mr Y. of carrying out any illegal activities but had only disseminated information of significant public interest which it had received from a third party within the context of the election debates.",
+    "category" : "public_interest",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.8,
+    "edges" : [ {
+      "from" : "A7",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Accusation in election context is part of public debate.",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G7",
+    "side" : "government",
+    "text" : "They concluded that the interference was necessary for the protection of the reputation and rights of others as stipulated in the second paragraph of Article 10.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.8,
+    "edges" : [ {
+      "from" : "G7",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Interference justified by protection of reputation under Article 10 §2.",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A8",
+    "side" : "applicant",
+    "text" : "With reference to the case of Gongadze v. Ukraine (no. 34056/02, ECHR 2005-XI), it also noted that Mr M. was a journalist and that it was dangerous for journalists to criticise politicians in Ukraine. It considered that its punishment for the accurate reiteration of information that had already been made public was inappropriate and disproportionate to the aim of protecting the reputation of Mr Y.",
+    "category" : "other",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "finalStrength" : 0.75,
+    "edges" : [ {
+      "from" : "A8",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Gongadze case shows disproportionate punishment in media criticism.",
+    "factor" : "necessity_overall",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A9",
+    "side" : "applicant",
+    "text" : "The applicant company noted that the domestic courts had not differentiated between Mr M., who had made an accusation against Mr Y., and the applicant company, which had merely reported the accusation without adding any comments. However, the domestic courts had asked them to prove the truthfulness of the accusation made by a third person.",
+    "category" : "other",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "A9",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Courts failed to distinguish between speaker and reporter roles.",
+    "factor" : "procedural_fairness",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A10",
+    "side" : "applicant",
+    "text" : "It also noted that the domestic courts had considered the plaintiff as academician and judge and completely disregarded the fact that he had acted as a politician in the mayoral elections. The publication had nothing to do with the private life of the plaintiff or his academic and judicial activities and was part of a political debate on elections which presupposed wider limits of criticism.",
+    "category" : "status_of_person",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "finalStrength" : 0.85,
+    "edges" : [ {
+      "from" : "A10",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Politician in election context must accept public criticism.",
+    "factor" : "target_status",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A11",
+    "side" : "applicant",
+    "text" : "The applicant company further noted that the compensation it had been ordered to pay for defamation was one of the biggest of its kind in the judicial practice of Ukraine and had forced it to reduce its staff and circulation.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.11024999999999985,
+    "edges" : [ {
+      "from" : "A11",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Large compensation harms media sustainability and freedom.",
+    "factor" : "sanction",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G8",
+    "side" : "government",
+    "text" : "As to the proportionality of the interference, the Government considered that the amount of damages awarded against the applicant company by the first-instance court - UAH 100,000, had been excessive and disproportionate, but this lack of proportionality had been corrected by the appellate court which had reduced the amount to UAH 50,000 taking into account the fact that the applicant company was a regional newspaper.",
+    "category" : "other",
+    "strength" : 0.65,
+    "baseScore" : 0.65,
+    "finalStrength" : 0.65,
+    "edges" : [ {
+      "from" : "G8",
+      "to" : "A11",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "First-instance award excessive; appellate correction shows proportionality.",
+    "factor" : "necessity_overall",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G9",
+    "side" : "government",
+    "text" : "The latter amount appeared reasonable to the Government, because this sum had not led to the bankruptcy of the applicant company and it had continued its activities afterwards.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "finalStrength" : 0.55,
+    "edges" : [ {
+      "from" : "G9",
+      "to" : "A11",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Final award not bankrupting; company remains operational.",
+    "factor" : "sanction",
+    "secondFactor" : null,
+    "concession" : false
+  } ],
+  "pruned" : [ ]
+}

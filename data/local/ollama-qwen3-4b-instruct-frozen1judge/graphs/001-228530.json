@@ -1,0 +1,183 @@
+{
+  "caseId" : "001-228530",
+  "title" : "Bild GmbH & Co. KG v. Germany",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.9915625
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.9957615000000001
+  } ],
+  "actualOutcome" : "violation",
+  "predictedOutcome" : "no_violation",
+  "violationStrength" : 0.9915625,
+  "noViolationStrength" : 0.9957615000000001,
+  "arguments" : [ {
+    "id" : "G1",
+    "side" : "government",
+    "text" : "The Government argued that disclosing P.'s identity had not been necessary in order to attain the relevant journalistic goals. Using the unpixelated footage had not lent additional credibility to the applicant company's coverage of the police intervention or provided any relevant additional information to the public.",
+    "category" : "public_interest",
+    "strength" : 0.45,
+    "baseScore" : 0.45,
+    "finalStrength" : 0.135,
+    "edges" : [ {
+      "from" : "G1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Journalistic goals not met by revealing identity",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A1",
+    "side" : "applicant",
+    "text" : "The applicant company rejected the domestic courts' argument that showing P.'s likeness had not been necessary in order to inform the public. It argued that the way in which the CCTV footage had been published concerned an editorial choice which fell to itself.",
+    "category" : "other",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.7,
+    "edges" : [ {
+      "from" : "A1",
+      "to" : "G1",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Editorial choice belongs to media, not individual",
+    "factor" : "speaker_role",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G2",
+    "side" : "government",
+    "text" : "Furthermore, the domestic courts had correctly pointed out that the first video the applicant company had published had provided the public with an incomplete version of events at the nightclub.",
+    "category" : "public_interest",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "G2",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Incomplete coverage undermines public interest",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A2",
+    "side" : "applicant",
+    "text" : "It further criticised the Court of Appeal's position that critical coverage of the police intervention required pixelating P.'s face owing to the negative impact it might have on his reputation, whereas positive coverage meant that the video-footage only depicted an everyday occurrence and could only be published with P.'s consent.",
+    "category" : "other",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "finalStrength" : 0.85,
+    "edges" : [ {
+      "from" : "A2",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Negative portrayal risks reputational harm to officer",
+    "factor" : "competing_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G3",
+    "side" : "government",
+    "text" : "The Government further confirmed the Court of Appeal's legal standpoint that, owing to the nature of the video material, publication of the CCTV footage without P.'s face being pixelated would violate his personality rights regardless of the accompanying coverage.",
+    "category" : "other",
+    "strength" : 0.9,
+    "baseScore" : 0.9,
+    "finalStrength" : 0.9,
+    "edges" : [ {
+      "from" : "G3",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Personality rights override press freedom in police footage",
+    "factor" : "competing_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A3",
+    "side" : "applicant",
+    "text" : "In the applicant company's view, this meant that any publication showing photographs of police officers in the performance of their duties risked being subject to a ban. The courts had thus in a general manner given precedence to the police officers' personality rights over the right to freedom of expression of the press and the public's right to be informed.",
+    "category" : "other",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "finalStrength" : 0.75,
+    "edges" : [ {
+      "from" : "A3",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "General ban on police footage violates press freedom",
+    "factor" : "competing_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G4",
+    "side" : "government",
+    "text" : "It found that P. could not be expected to constantly monitor whether the applicant company had republished the video material and then initiate a new set of court proceedings if the coverage was slightly different.",
+    "category" : "truth_and_verification",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "finalStrength" : 0.3,
+    "edges" : [ {
+      "from" : "G4",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "No duty to monitor republished content",
+    "factor" : "good_faith",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A4",
+    "side" : "applicant",
+    "text" : "Lastly, the applicant company stressed that while P. had been identifiable on the basis of the CCTV footage, his identity had never been divulged to the public.",
+    "category" : "status_of_person",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "finalStrength" : 0.55,
+    "edges" : [ {
+      "from" : "A4",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Identity not publicly revealed despite being identifiable",
+    "factor" : "target_status",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G5",
+    "side" : "government",
+    "text" : "Lastly, with regard to the severity of the sanction, the Government emphasised that the domestic courts' decisions had not resulted in a general prohibition on publishing the CCTV footage, but had only ordered that publication without P.'s face being blurred should cease.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.65,
+    "baseScore" : 0.65,
+    "finalStrength" : 0.65,
+    "edges" : [ {
+      "from" : "G5",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Limited restriction, not a general ban",
+    "factor" : "sanction",
+    "secondFactor" : null,
+    "concession" : false
+  } ],
+  "pruned" : [ ]
+}

@@ -1,0 +1,331 @@
+{
+  "caseId" : "001-164668",
+  "title" : "Marinova and Others v. Bulgaria",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.999999859375
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.9825690865000001
+  } ],
+  "actualOutcome" : "violation",
+  "predictedOutcome" : "violation",
+  "violationStrength" : 0.999999859375,
+  "noViolationStrength" : 0.9825690865000001,
+  "arguments" : [ {
+    "id" : "A1",
+    "side" : "applicant",
+    "text" : "Mrs Marinova submitted that her conviction of defamation had not been sufficiently foreseeable in view of the lack of clarity in the Bulgarian courts' case-law as to what could amount to “dissemination” within the meaning of Article 147 § 1 of the Criminal Code, in particular when it came to complaints to the authorities, made in the exercise of the right to make such complaints under Article 45 of the Constitution.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "finalStrength" : 0.85,
+    "edges" : [ {
+      "from" : "A1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Lack of clarity in case-law on 'dissemination' in complaints undermines foreseeability.",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G1",
+    "side" : "government",
+    "text" : "The Government submitted that the interferences with the applicants' right to freedom of expression had been based on clear legal provisions and had sought to protect the reputation and rights of others. These interferences had moreover been proportionate, in particular because of the need to protect public officials against unjustified attacks.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.45,
+    "baseScore" : 0.45,
+    "finalStrength" : 0.45,
+    "edges" : [ {
+      "from" : "G1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Legal provisions are clear, but foreseeability of defamation in complaints is contested.",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A2",
+    "side" : "applicant",
+    "text" : "By Article 108 § 2 of the Code of Administrative Procedure 2006, no-one could be prosecuted for making allegations against public officials.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.9,
+    "baseScore" : 0.9,
+    "finalStrength" : 0.9,
+    "edges" : [ {
+      "from" : "A2",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Article 108 § 2 provides immunity from prosecution for complaints — a direct legal protection.",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G2",
+    "side" : "government",
+    "text" : "In the case of Mrs Marinova, the complaints against the teacher had to be seen in the context of the long-running acrimony between the two. The investigation of those complaints, addressed to three different authorities, had caused considerable damage to the teacher's reputation, especially among her colleagues.",
+    "category" : "public_interest",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "finalStrength" : 0.06,
+    "edges" : [ {
+      "from" : "G2",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Claims of reputational damage to teacher are not proven or public.",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A3",
+    "side" : "applicant",
+    "text" : "The conviction had not been proportionate either, since the allegations against the teacher, which had not directly accused her of an offence, had been made by Mrs Marinova personally rather than by a lawyer acting on her behalf, had been addressed to the authorities rather than the media, and had been phrased in neutral terms.",
+    "category" : "other",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "finalStrength" : 0.75,
+    "edges" : [ {
+      "from" : "A3",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Personal, non-public, neutral statements should not trigger criminal liability.",
+    "factor" : "procedural_fairness",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G3",
+    "side" : "government",
+    "text" : "Tervel, where the events had taken place, was a town with a population of less than seven thousand people that only had one school – that in which the teacher was employed. The teacher had had more than twenty-five years of service in that school, and Mrs Marinova's allegations had seriously damaged her standing there.",
+    "category" : "public_interest",
+    "strength" : 0.25,
+    "baseScore" : 0.25,
+    "finalStrength" : 0.04999999999999999,
+    "edges" : [ {
+      "from" : "G3",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Limited town size and teacher's long service do not justify criminal sanction.",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A4",
+    "side" : "applicant",
+    "text" : "The Government's assertion of a long-running acrimony between Mrs Marinova and the teacher was not supported by enough evidence. Neither was their claim that the allegations against the teacher had become known to the whole town of Tervel.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.8,
+    "edges" : [ {
+      "from" : "A4",
+      "to" : "G3",
+      "relation" : "attack"
+    }, {
+      "from" : "A4",
+      "to" : "G2",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "No evidence of long-standing acrimony or public dissemination undermines claim.",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G4",
+    "side" : "government",
+    "text" : "As evident from the findings of the criminal courts in the case against Mrs Marinova, she had been fully aware of that, and of the lack of any basis for her allegations, but had nevertheless chosen to make them and thus discredit the teacher. Even so, Mrs Marinova had been given the minimum administrative fine possible and ordered to pay the teacher a relatively low amount of damages.",
+    "category" : "truth_and_verification",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.4,
+    "edges" : [ {
+      "from" : "G4",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Court found awareness of falsity and intent to discredit — undermines good faith.",
+    "factor" : "good_faith",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A5",
+    "side" : "applicant",
+    "text" : "Mr Zlatanov submitted that he had not insulted the officer or abused him verbally. He had simply exercised his right to defend himself and his right to freedom of expression. His statements had been made in writing and before a limited number of people. He expressed doubts about the accuracy of the results of the blood tests carried out on the officer.",
+    "category" : "truth_and_verification",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.8,
+    "edges" : [ {
+      "from" : "A5",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Doubts about blood tests are factual, not personal abuse — expression is protected.",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G5",
+    "side" : "government",
+    "text" : "In the case of Mr Zlatanov, the allegations that the police officer had acted rudely and had been drunk while on duty could have led to his dismissal. The inquiry into those allegations, which had included submitting the officer to blood tests, had shown them to be entirely baseless. The courts hearing the case against Mr Zlatanov had found that he had made the allegations deliberately in an attempt to escape liability for a road traffic offence.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.35,
+    "baseScore" : 0.35,
+    "finalStrength" : 0.35,
+    "edges" : [ {
+      "from" : "G5",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Allegations were baseless; inquiry found no misconduct — no legitimate aim.",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A6",
+    "side" : "applicant",
+    "text" : "Since under Bulgarian law the offence of defamation could not be committed by negligence and since under the prevailing case-law of the Bulgarian courts allegations made in complaints to the authorities did not amount to “dissemination” within the meaning of Article 147 § 1 of the Criminal Code, he could not have expected that he would incur liability for making his statements.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.9,
+    "baseScore" : 0.9,
+    "finalStrength" : 0.9,
+    "edges" : [ {
+      "from" : "A6",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Defamation requires intent; case-law says complaints don’t constitute dissemination.",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G6",
+    "side" : "government",
+    "text" : "In spite of that, he had been given the minimum administrative fine possible and ordered to pay the officer a reasonable amount of damages.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "finalStrength" : 0.3,
+    "edges" : [ {
+      "from" : "G6",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Minimum fine and low damages show proportionality — weakens claim of disproportion.",
+    "factor" : "sanction",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A7",
+    "side" : "applicant",
+    "text" : "Mr Findulov submitted that he had been extremely upset by the solicitation of a bribe by the officer, and even more so by the officer's retaining his documents pending the payment of that bribe. His complaints had been made entirely in reaction to that, and had amounted to an exercise of his right under Article 45 of the Constitution.",
+    "category" : "public_interest",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "finalStrength" : 0.75,
+    "edges" : [ {
+      "from" : "A7",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Complaints in reaction to a serious incident serve public interest in accountability.",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G7",
+    "side" : "government",
+    "text" : "In the case of Mr Findulov, his allegation that the police officer had solicited a bribe had become known to a very wide circle of people, not just the officer's superiors or the authorities competent to investigate him. The allegation was very serious and could have led to grave consequences for the officer, including a criminal sanction and the loss of his job – something Mr Findulov could not have been unaware of.",
+    "category" : "content_and_form",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "G7",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Bribe allegation spread widely — serious risk to officer's career and reputation.",
+    "factor" : "reach_and_impact",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A8",
+    "side" : "applicant",
+    "text" : "Such complaints were intended to safeguard not only the personal interest of those who made them, but also the public interest in good administration. Retaliating against such complaints by way of criminal law measures was pernicious for the possibility for citizens in a democratic society to scrutinise the authorities.",
+    "category" : "public_interest",
+    "strength" : 0.9,
+    "baseScore" : 0.9,
+    "finalStrength" : 0.9,
+    "edges" : [ {
+      "from" : "A8",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Complaints enable public scrutiny — essential for democratic accountability.",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G8",
+    "side" : "government",
+    "text" : "Even so, he had been given the minimum criminal fine possible – it had not been open to the courts to waive his criminal liability, which was a one-off possibility, because he had already profited from such a waiver – and ordered to pay the officer a reasonable amount of damages.",
+    "category" : "other",
+    "strength" : 0.35,
+    "baseScore" : 0.35,
+    "finalStrength" : 0.35,
+    "edges" : [ {
+      "from" : "G8",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Minimum fine and no waiver of liability show proportionality — not disproportionate.",
+    "factor" : "necessity_overall",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A9",
+    "side" : "applicant",
+    "text" : "These measures had been entirely disproportionate in his case, in particular because he had not made his allegations publicly but only before the competent authorities.",
+    "category" : "content_and_form",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "finalStrength" : 0.85,
+    "edges" : [ {
+      "from" : "A9",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "No public dissemination — minimal reach and impact on reputation.",
+    "factor" : "reach_and_impact",
+    "secondFactor" : null,
+    "concession" : false
+  } ],
+  "pruned" : [ ]
+}

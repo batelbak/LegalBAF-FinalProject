@@ -1,0 +1,165 @@
+{
+  "caseId" : "001-102322",
+  "title" : "Aleksey Ovchinnikov v. Russia",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.9997450000000001
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.7115625
+  } ],
+  "actualOutcome" : "no_violation",
+  "predictedOutcome" : "violation",
+  "violationStrength" : 0.9997450000000001,
+  "noViolationStrength" : 0.7115625,
+  "arguments" : [ {
+    "id" : "A1",
+    "side" : "applicant",
+    "text" : "The applicant submitted that the domestic courts had held him liable for the allegation that the claimants had interfered with the investigation into the incident at the Stroitel summer camp. However, the articles published by him had not contained any such allegation. The articles had indeed mentioned that some interference with the investigation might be possible. That statement had been a supposition rather than a statement of fact.",
+    "category" : "truth_and_verification",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "finalStrength" : 0.85,
+    "edges" : [ {
+      "from" : "A1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "The statement was a supposition, not a fact.",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G1",
+    "side" : "government",
+    "text" : "The Government submitted that the interference with the applicant's right to freedom of expression had been “prescribed by law”, notably Article 152 of the Civil Code, and had pursued the legitimate aim of protecting the reputation and rights of others. It had also been “necessary in a democratic society”, given that the applicant had published false information about the claimants.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.35,
+    "baseScore" : 0.35,
+    "finalStrength" : 0.35,
+    "edges" : [ {
+      "from" : "G1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Law exists but is not sufficient to justify restriction.",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A3",
+    "side" : "applicant",
+    "text" : "Further, as regards liability for dissemination of information about a person's private life, the applicant argued that the domestic courts had not applied section 49(5) of the Mass Media Act, which provided that in cases where the publication of information about a person's private life served the public interest, it was not necessary to obtain the prior consent of the individual concerned.",
+    "category" : "public_interest",
+    "strength" : 0.9,
+    "baseScore" : 0.9,
+    "finalStrength" : 0.9,
+    "edges" : [ {
+      "from" : "A3",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Public interest overrides private life disclosure.",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G2",
+    "side" : "government",
+    "text" : "The courts had drawn a distinction between value judgments and statements of fact and had held the applicant liable only in respect of the statements of fact that he had been unable to prove. The applicant had also been held liable for disseminating information about the claimants' private lives without their explicit consent. The applicant had been ordered to pay a purely symbolic amount of compensation to the claimants.",
+    "category" : "other",
+    "strength" : 0.45,
+    "baseScore" : 0.45,
+    "finalStrength" : 0.11249999999999999,
+    "edges" : [ {
+      "from" : "G2",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Private life protection outweighs public interest.",
+    "factor" : "competing_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A2",
+    "side" : "applicant",
+    "text" : "It had not been amenable to proof. The perpetrators of the possible interference with the investigation had not been identified in the articles. The claimants had therefore had no reason to allege that the statement had been directed against them.",
+    "category" : "truth_and_verification",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "finalStrength" : 0.75,
+    "edges" : [ {
+      "from" : "A2",
+      "to" : "G2",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "No proof of interference; statement not directed at claimants.",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A4",
+    "side" : "applicant",
+    "text" : "Moreover, the applicant had not in fact disclosed any confidential information about the claimants' private lives. By the time he had published his articles, the information about the incident at the Stroitel summer camp and the names of those involved had already entered the public domain through publication in other newspapers.",
+    "category" : "public_interest",
+    "strength" : 0.95,
+    "baseScore" : 0.95,
+    "finalStrength" : 0.95,
+    "edges" : [ {
+      "from" : "A4",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Information was already public; no breach of confidentiality.",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A5",
+    "side" : "applicant",
+    "text" : "Finally, the applicant submitted that the order to publish a retraction containing an apology had had no basis in domestic law. He argued that only a voluntary apology might be acceptable under the Convention. It was clearly excessive to compel someone to make an apology, thereby forcing him to express an opinion that did not correspond to his personal convictions.",
+    "category" : "content_and_form",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.32000000000000006,
+    "edges" : [ {
+      "from" : "A5",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Apology is not a personal expression; retraction is sufficient.",
+    "factor" : "tone_and_form",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G3",
+    "side" : "government",
+    "text" : "The courts had not required that the applicant extend a personal apology to the claimants; rather, in accordance with section 43 of the Mass Media Act, they had ordered that the applicant and his newspaper publish a retraction drafted by the claimants.",
+    "category" : "other",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "G3",
+      "to" : "A5",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Retraction is legally valid; no personal apology required.",
+    "factor" : "procedural_fairness",
+    "secondFactor" : null,
+    "concession" : false
+  } ],
+  "pruned" : [ ]
+}
