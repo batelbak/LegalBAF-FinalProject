@@ -1,0 +1,318 @@
+{
+  "caseId" : "001-191360",
+  "title" : "Sallusti v. Italy",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.5970462204719078
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.9952153903774452
+  } ],
+  "actualOutcome" : null,
+  "predictedOutcome" : "no_violation",
+  "violationStrength" : 0.5970462204719078,
+  "noViolationStrength" : 0.9952153903774452,
+  "arguments" : [ {
+    "id" : "A1",
+    "side" : "applicant",
+    "text" : "The applicant challenged his conviction for defamation.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.05,
+    "baseScore" : 0.05,
+    "finalStrength" : 0.05,
+    "edges" : [ {
+      "from" : "A1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Merely states the complaint exists; no substantive legal factor engaged.",
+    "factor" : "interference",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G1",
+    "side" : "government",
+    "text" : "The Government argued that the articles at issue were clearly defamatory since, in addition to reporting false information, they had been mainly intended to “obscure and undermine the reputation of those involved in the facts of the case”.",
+    "category" : "truth_and_verification",
+    "strength" : 0.72,
+    "baseScore" : 0.72,
+    "finalStrength" : 0.72,
+    "edges" : [ {
+      "from" : "G1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Articles contained demonstrably false information; strong factual basis for protecting reputation.",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : "competing_interest",
+    "concession" : false
+  }, {
+    "id" : "A3",
+    "side" : "applicant",
+    "text" : "In the applicant's view, the conviction of the editor-in-chief of a newspaper had had the negative effect of impeding the publication of news in the public interest.",
+    "category" : "public_interest",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "finalStrength" : 0.02177999999999991,
+    "edges" : [ {
+      "from" : "A3",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Abortion of a minor was a matter of public interest; chilling effect on press recognized.",
+    "factor" : "public_interest",
+    "secondFactor" : "speaker_role",
+    "concession" : false
+  }, {
+    "id" : "G2",
+    "side" : "government",
+    "text" : "The Government further argued that the right to freedom of expression and to impart information invoked by the applicant had violated the right to protection of one's reputation in that the applicant had not only undermined G.C.'s reputation but first and foremost had violated the right to privacy of a thirteen-year old girl who “in a dramatic time in her adolescence had sought the [intervention of a] judge”, as well as of all those involved.",
+    "category" : "other",
+    "strength" : 0.78,
+    "baseScore" : 0.78,
+    "finalStrength" : 0.78,
+    "edges" : [ {
+      "from" : "G2",
+      "to" : "V",
+      "relation" : "attack"
+    }, {
+      "from" : "G2",
+      "to" : "NV",
+      "relation" : "support"
+    }, {
+      "from" : "G2",
+      "to" : "A3",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Victim was a vulnerable thirteen-year-old; privacy interest weighs heavily against publication.",
+    "factor" : "competing_interest",
+    "secondFactor" : "target_status",
+    "concession" : false
+  }, {
+    "id" : "A8",
+    "side" : "applicant",
+    "text" : "The applicant also claimed he had suffered health problems as a result of his conviction.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.12,
+    "baseScore" : 0.12,
+    "finalStrength" : 0.12,
+    "edges" : [ {
+      "from" : "A8",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Health consequences are peripheral to the core Article 10 proportionality analysis.",
+    "factor" : "sanction",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G3",
+    "side" : "government",
+    "text" : "Turning to the applicant's liability, the Government, after pointing out that as editor-in-chief he bore full responsibility for the content of the article published under the pseudonym, reiterated the reasons put forward by the domestic courts, in particular the Court of Cassation, in imposing the custodial sentence on the applicant.",
+    "category" : "other",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.10851910617600002,
+    "edges" : [ {
+      "from" : "G3",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Editor-in-chief bears responsibility for all published content; domestic courts gave reasons.",
+    "factor" : "speaker_role",
+    "secondFactor" : "domestic_reasoning",
+    "concession" : false
+  }, {
+    "id" : "A2",
+    "side" : "applicant",
+    "text" : "He submitted that he had only been convicted because of the Public Prosecutor's failure to conduct an appropriate investigation in order to find the writer of the anonymous article.",
+    "category" : "other",
+    "strength" : 0.42,
+    "baseScore" : 0.42,
+    "finalStrength" : 0.42,
+    "edges" : [ {
+      "from" : "A2",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "A2",
+      "to" : "G3",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Prosecutorial failure to identify real author undermines fairness of conviction.",
+    "factor" : "procedural_fairness",
+    "secondFactor" : "good_faith",
+    "concession" : false
+  }, {
+    "id" : "G4",
+    "side" : "government",
+    "text" : "In conclusion, the Government, relying on what the Court had previously stated in Fatullayev v. Azerbaijan, (no. 40984/07, § 95, 22 April 2010), affirmed that the applicant could not invoke the safeguards afforded by Article 10 to journalists since he had not acted in good faith and, even worse, had provided unreliable and false information.",
+    "category" : "truth_and_verification",
+    "strength" : 0.82,
+    "baseScore" : 0.82,
+    "finalStrength" : 0.82,
+    "edges" : [ {
+      "from" : "G4",
+      "to" : "A3",
+      "relation" : "attack"
+    }, {
+      "from" : "G4",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Bad faith and knowingly false information strip journalist of Article 10 protection.",
+    "factor" : "good_faith",
+    "secondFactor" : "fact_or_opinion",
+    "concession" : false
+  }, {
+    "id" : "A4",
+    "side" : "applicant",
+    "text" : "The applicant further submitted that “[on] the day the article was published [he] was absent and didn't know anything about the article contested”.",
+    "category" : "truth_and_verification",
+    "strength" : 0.22,
+    "baseScore" : 0.22,
+    "finalStrength" : 0.22,
+    "edges" : [ {
+      "from" : "A4",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "A4",
+      "to" : "G3",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Absence on publication day supports lack of good faith rather than undermining it.",
+    "factor" : "good_faith",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A6",
+    "side" : "applicant",
+    "text" : "At the outset, he submitted that the domestic courts had not adopted a homogeneous approach with respect to the type of sanction to be imposed: in particular, the first-instance court had not found the detention “necessary”, finding the imposition of a financial sanction appropriate and sufficient; secondly, the applicant argued that the lack of subjective responsibility, the offence having been committed by another person, could not justify the “cruelty” of the sanction.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.62,
+    "baseScore" : 0.62,
+    "finalStrength" : 0.6002096,
+    "edges" : [ {
+      "from" : "A6",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "A6",
+      "to" : "G3",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Inconsistent domestic approach and custodial sentence for non-person highlights disproportionality.",
+    "factor" : "sanction",
+    "secondFactor" : "domestic_reasoning",
+    "concession" : false
+  }, {
+    "id" : "G5",
+    "side" : "government",
+    "text" : "In the light of the foregoing observations, in the Government's view, the imposition of detention had been proportionate.",
+    "category" : "other",
+    "strength" : 0.25,
+    "baseScore" : 0.25,
+    "finalStrength" : 0.031920000000000004,
+    "edges" : [ {
+      "from" : "G5",
+      "to" : "V",
+      "relation" : "attack"
+    }, {
+      "from" : "G5",
+      "to" : "A6",
+      "relation" : "attack"
+    }, {
+      "from" : "G5",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "General assertion of proportionality without specific reasoning; weak standalone argument.",
+    "factor" : "necessity_overall",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A5",
+    "side" : "applicant",
+    "text" : "Turning to the proportionality between the offence committed and the sanction imposed, the applicant observed the following.",
+    "category" : "other",
+    "strength" : 0.05,
+    "baseScore" : 0.05,
+    "finalStrength" : 0.05,
+    "edges" : [ {
+      "from" : "A5",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "A5",
+      "to" : "G5",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Empty framing statement; no substantive legal point advanced.",
+    "factor" : "necessity_overall",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A7",
+    "side" : "applicant",
+    "text" : "The applicant further submitted that the sanction imposed had seriously damaged his career. The proceedings instituted against him had led to him being suspended from his profession as a journalist for three months. Furthermore, he had been forced to resign from the position of editor-in-chief of another newspaper, Il Giornale, and, overall, his professional capacity had inevitably been affected.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.68,
+    "baseScore" : 0.68,
+    "finalStrength" : 0.68,
+    "edges" : [ {
+      "from" : "A7",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "A7",
+      "to" : "G5",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Concrete career damage demonstrates chilling effect and disproportionate sanction.",
+    "factor" : "sanction",
+    "secondFactor" : "alternatives",
+    "concession" : false
+  }, {
+    "id" : "A9",
+    "side" : "applicant",
+    "text" : "Lastly, the applicant reiterated the reasons put forward by the President of the Italian Republic, who had taken the decision to commute his penalty into a fine.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.58,
+    "baseScore" : 0.58,
+    "finalStrength" : 0.58,
+    "edges" : [ {
+      "from" : "A9",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "A9",
+      "to" : "G5",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "President's commutation implicitly endorsed ECtHR criticism of custodial sentences for journalists.",
+    "factor" : "sanction",
+    "secondFactor" : "domestic_reasoning",
+    "concession" : false
+  } ],
+  "pruned" : [ ],
+  "closeCall" : false
+}

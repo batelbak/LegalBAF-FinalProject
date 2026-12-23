@@ -1,0 +1,164 @@
+{
+  "caseId" : "001-251025",
+  "title" : "Kunstelj v. Slovenia",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.700257856
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.9397386240000001
+  } ],
+  "actualOutcome" : null,
+  "predictedOutcome" : "no_violation",
+  "violationStrength" : 0.700257856,
+  "noViolationStrength" : 0.9397386240000001,
+  "arguments" : [ {
+    "id" : "A1",
+    "side" : "applicant",
+    "text" : "The applicant argued that the interference with his right to freedom of expression had not been necessary in a democratic society.",
+    "category" : "other",
+    "strength" : 0.2,
+    "baseScore" : 0.2,
+    "finalStrength" : 0.06272,
+    "edges" : [ {
+      "from" : "A1",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "A1",
+      "to" : "NV",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "General necessity claim without specific supporting facts; the applicant's conduct (unprovoked insults, defiance of orders) undermines it.",
+    "factor" : "necessity_overall",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G1",
+    "side" : "government",
+    "text" : "The Government acknowledged that the prison sentence against the applicant had constituted an interference with his right to freedom of expression.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.1,
+    "baseScore" : 0.0,
+    "finalStrength" : 0.0,
+    "edges" : [ {
+      "from" : "G1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Concedes interference; merely a procedural admission that does not independently support no-violation.",
+    "factor" : "interference",
+    "secondFactor" : null,
+    "concession" : true
+  }, {
+    "id" : "G2",
+    "side" : "government",
+    "text" : "They pointed out that the interference had been based on Articles 158 and 159 of the Criminal Code and had pursued the legitimate aim of protecting the reputation or rights of others.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "finalStrength" : 0.55,
+    "edges" : [ {
+      "from" : "G2",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Establishes legal basis and legitimate aim under Art. 10 § 2; uncontested and straightforwardly satisfied.",
+    "factor" : "legitimate_aim",
+    "secondFactor" : "legal_basis",
+    "concession" : false
+  }, {
+    "id" : "G3",
+    "side" : "government",
+    "text" : "As to the necessity of that interference, the Government argued that the domestic courts had carefully weighed the two conflicting rights, namely the applicant's right to freedom of expression and V.V. and Š.P.'s right to the protection of their reputation. As regards the factors considered by the domestic courts in carrying out their balancing exercise, the Government emphasised that the domestic courts had taken into account various factors that had contributed to the conclusion that the only appropriate sanction in the applicant's case was the imposition of a prison sentence. In particular, the applicant had repeatedly published unprovoked, offensive blog posts over a long period of time, inventing fictitious events and witnesses while targeting V.V. and Š.P. with escalating threats, including violence. Despite court injunctions and fines, he had openly refused to stop, continued his insults even during hearings and shown no self-criticism.",
+    "category" : "other",
+    "strength" : 0.88,
+    "baseScore" : 0.88,
+    "finalStrength" : 0.6864,
+    "edges" : [ {
+      "from" : "G3",
+      "to" : "NV",
+      "relation" : "support"
+    }, {
+      "from" : "G3",
+      "to" : "A1",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Comprehensive factual showing: unprovoked, escalating, untruthful attacks; defiance of all sanctions; domestic courts balanced carefully.",
+    "factor" : "domestic_reasoning",
+    "secondFactor" : "tone_and_form",
+    "concession" : false
+  }, {
+    "id" : "A3",
+    "side" : "applicant",
+    "text" : "He further argued that his posts did not fall within the category of hate speech or incitement to violence.",
+    "category" : "content_and_form",
+    "strength" : 0.22,
+    "baseScore" : 0.22,
+    "finalStrength" : 0.22,
+    "edges" : [ {
+      "from" : "A3",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "A3",
+      "to" : "G3",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Narrowly denies hate speech/incitement but does not address the broader proportionality or the severity of insults.",
+    "factor" : "incitement",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G4",
+    "side" : "government",
+    "text" : "Moreover, the present case did not involve political speech or a debate of broader public importance, and since V.V. and Š.P. were private individuals, they were entitled to stronger protection of their privacy than public figures.",
+    "category" : "status_of_person",
+    "strength" : 0.72,
+    "baseScore" : 0.72,
+    "finalStrength" : 0.5904,
+    "edges" : [ {
+      "from" : "G4",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "No public-interest debate; targets are private individuals entitled to strong protection—key Art. 10 factors.",
+    "factor" : "target_status",
+    "secondFactor" : "public_interest",
+    "concession" : false
+  }, {
+    "id" : "A2",
+    "side" : "applicant",
+    "text" : "He pointed out that, as a journalist with a blog documenting his thoughts and observations on his past experiences, current events and general topics of interest to his readership, he was protected under Article 10 of the Convention.",
+    "category" : "other",
+    "strength" : 0.18,
+    "baseScore" : 0.18,
+    "finalStrength" : 0.18,
+    "edges" : [ {
+      "from" : "A2",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "A2",
+      "to" : "G4",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Self-styled journalist claim contradicted by domestic courts; content was abusive, not journalistic.",
+    "factor" : "speaker_role",
+    "secondFactor" : null,
+    "concession" : false
+  } ],
+  "pruned" : [ ],
+  "closeCall" : false
+}

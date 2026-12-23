@@ -1,0 +1,554 @@
+{
+  "caseId" : "001-59207",
+  "title" : "Tammer v. Estonia",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.9585946652221158
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.9998943740970668
+  } ],
+  "actualOutcome" : "no_violation",
+  "predictedOutcome" : "no_violation",
+  "violationStrength" : 0.9585946652221158,
+  "noViolationStrength" : 0.9998943740970668,
+  "arguments" : [ {
+    "id" : "G1",
+    "side" : "government",
+    "text" : "Article 130 of the Criminal Code defined the offence of insult in sufficiently precise terms to allow the applicant to regulate his professional conduct, and its interpretation by the domestic courts did not go beyond what was reasonably foreseeable.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.39,
+    "edges" : [ {
+      "from" : "G1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Article 130 was applied consistently by Estonian courts; foreseeability of insult law is generally accepted.",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A1",
+    "side" : "applicant",
+    "text" : "Article 130 of the Criminal Code, on which the conviction was based, was not formulated with sufficient precision and clarity to satisfy the 'prescribed by law' requirement.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.35,
+    "baseScore" : 0.35,
+    "finalStrength" : 0.35,
+    "edges" : [ {
+      "from" : "A1",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "A1",
+      "to" : "G1",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Vagueness challenge to insult law is contestable; courts applied it consistently, weakening the claim.",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G2",
+    "side" : "government",
+    "text" : "The interference pursued the legitimate aim of protecting the reputation or rights of others.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.7,
+    "edges" : [ {
+      "from" : "G2",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Protection of reputation is an undisputed legitimate aim under Article 10 § 2.",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A10",
+    "side" : "applicant",
+    "text" : "The question pursued a legitimate motive on a matter of public interest, as the tape-recording affair and other controversial measures involving Mr Savisaar while Ms Laanaru was his counsellor raised legitimate questions about the ethics and values of those in power; the expressions served the public interest in receiving information and not mere curiosity.",
+    "category" : "public_interest",
+    "strength" : 0.45,
+    "baseScore" : 0.45,
+    "finalStrength" : 0.05916799954961832,
+    "edges" : [ {
+      "from" : "A10",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Tape-recording scandal was genuinely of public interest, but Ms Laanaru's role was peripheral.",
+    "factor" : "public_interest",
+    "secondFactor" : "legitimate_aim",
+    "concession" : false
+  }, {
+    "id" : "G7",
+    "side" : "government",
+    "text" : "The applicant was not convicted for describing facts or expressing critical opinion about Ms Laanaru's personality or private life, but for his choice of insulting words; describing her as having broken up a marriage or not caring for her child would not have been an insult, as the Court of Appeal pointed out.",
+    "category" : "content_and_form",
+    "strength" : 0.72,
+    "baseScore" : 0.72,
+    "finalStrength" : 0.504,
+    "edges" : [ {
+      "from" : "G7",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Court of Appeal drew a clear factual/opinion distinction; applicant chose gratuitously insulting labels.",
+    "factor" : "tone_and_form",
+    "secondFactor" : "fact_or_opinion",
+    "concession" : false
+  }, {
+    "id" : "G9",
+    "side" : "government",
+    "text" : "The words were used to denigrate Ms Laanaru in public opinion rather than to describe known aspects of her life; entrusting a child to grandparents is quite common in Estonia.",
+    "category" : "content_and_form",
+    "strength" : 0.65,
+    "baseScore" : 0.65,
+    "finalStrength" : 0.1996312500000001,
+    "edges" : [ {
+      "from" : "G9",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Words aimed to denigrate rather than describe; entrusting a child to grandparents was common.",
+    "factor" : "tone_and_form",
+    "secondFactor" : "fact_or_opinion",
+    "concession" : false
+  }, {
+    "id" : "A4",
+    "side" : "applicant",
+    "text" : "The term 'abielulõhkuja' was a statement of fact verifiable by the facts: Ms Laanaru's relationship was with a married man and had actually destroyed his family, as she herself admitted in her memoirs, and the relationship was in the public domain.",
+    "category" : "truth_and_verification",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "finalStrength" : 0.3,
+    "edges" : [ {
+      "from" : "A4",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "A4",
+      "to" : "G7",
+      "relation" : "attack"
+    }, {
+      "from" : "A4",
+      "to" : "G9",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Reclassifying 'abielulõhkuja' as fact verifiable by memoirs is a strained reading.",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G10",
+    "side" : "government",
+    "text" : "Ms Laanaru had not placed her private life in the public domain: the interview was with another journalist, not her, and she had obtained a court order on 29 March 1996 preventing publication of her memoirs, no longer intending to make them public.",
+    "category" : "status_of_person",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.5644992002702289,
+    "edges" : [ {
+      "from" : "G10",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Court order preventing publication and interview with third party show she kept private life private.",
+    "factor" : "target_status",
+    "secondFactor" : "prior_conduct",
+    "concession" : false
+  }, {
+    "id" : "A7",
+    "side" : "applicant",
+    "text" : "He did not intend to offend Ms Laanaru; the question was meant to provoke a reaction from Mr Russak rather than to state his own opinion, and concerned the attitude of the press towards a particular type of personality in Estonian society rather than Ms Laanaru as an individual.",
+    "category" : "truth_and_verification",
+    "strength" : 0.25,
+    "baseScore" : 0.25,
+    "finalStrength" : 0.1,
+    "edges" : [ {
+      "from" : "A7",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "A7",
+      "to" : "G9",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Claim of rhetorical question and lack of intent contradicted by Supreme Court findings on direct intent.",
+    "factor" : "good_faith",
+    "secondFactor" : "tone_and_form",
+    "concession" : false
+  }, {
+    "id" : "A9",
+    "side" : "applicant",
+    "text" : "Ms Laanaru was a public figure in her own right, having held the influential post of counsellor to the Minister of the Interior, been an active social figure and editor, and having placed herself at the centre of the secret tape-recording scandal to gain publicity; she was therefore open to heightened criticism and press scrutiny. By making her role in Mr Savisaar's first marriage and her relationship with her child a public issue herself, Ms Laanaru lessened the scope of her privacy.",
+    "category" : "status_of_person",
+    "strength" : 0.45,
+    "baseScore" : 0.45,
+    "finalStrength" : 0.05916799954961832,
+    "edges" : [ {
+      "from" : "A9",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "A9",
+      "to" : "G10",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Ms Laanaru's political role and self-promotion during scandal give her some public-figure status.",
+    "factor" : "target_status",
+    "secondFactor" : "prior_conduct",
+    "concession" : false
+  }, {
+    "id" : "G4",
+    "side" : "government",
+    "text" : "The wider limits of criticism applicable to politicians and civil servants did not apply to Ms Laanaru to the same extent, as she was active in politics only as Mr Savisaar's wife, collaborator and supporter, not independently; references to the private life of an ordinary citizen, even one linked to a prominent politician, did not concern a matter of serious public interest.",
+    "category" : "status_of_person",
+    "strength" : 0.65,
+    "baseScore" : 0.65,
+    "finalStrength" : 0.65,
+    "edges" : [ {
+      "from" : "G4",
+      "to" : "NV",
+      "relation" : "support"
+    }, {
+      "from" : "G4",
+      "to" : "A9",
+      "relation" : "attack"
+    }, {
+      "from" : "G4",
+      "to" : "A10",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Ms Laanaru's political activity was derivative; her private life was not a matter of public debate.",
+    "factor" : "target_status",
+    "secondFactor" : "public_interest",
+    "concession" : false
+  }, {
+    "id" : "G5",
+    "side" : "government",
+    "text" : "The relationship between a woman who had left the civil service and a man who had at the time withdrawn from politics was a very private matter, and insulting comments on a private person's family life served no social purpose.",
+    "category" : "other",
+    "strength" : 0.68,
+    "baseScore" : 0.68,
+    "finalStrength" : 0.6243301615897251,
+    "edges" : [ {
+      "from" : "G5",
+      "to" : "NV",
+      "relation" : "support"
+    }, {
+      "from" : "G5",
+      "to" : "A10",
+      "relation" : "attack"
+    }, {
+      "from" : "G5",
+      "to" : "A9",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Her relationship and child were core private matters; insulting them served no social purpose.",
+    "factor" : "competing_interest",
+    "secondFactor" : "public_interest",
+    "concession" : false
+  }, {
+    "id" : "A11",
+    "side" : "applicant",
+    "text" : "He did not exceed the limits of acceptable criticism, his journalistic freedom outweighed Ms Laanaru's right to respect for private and family life, and the courts' decisions amounted to a form of censure likely to discourage journalists from similar criticism in the future.",
+    "category" : "other",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "finalStrength" : 0.08186740942687498,
+    "edges" : [ {
+      "from" : "A11",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "A11",
+      "to" : "G5",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "General proportionality and chilling-effect claim without specific factual support.",
+    "factor" : "necessity_overall",
+    "secondFactor" : "alternatives",
+    "concession" : false
+  }, {
+    "id" : "G3",
+    "side" : "government",
+    "text" : "The interference corresponded to a pressing social need, was proportionate, was supported by relevant and sufficient reasons, and remained within the national margin of appreciation.",
+    "category" : "other",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.317771588109375,
+    "edges" : [ {
+      "from" : "G3",
+      "to" : "NV",
+      "relation" : "support"
+    }, {
+      "from" : "G3",
+      "to" : "A11",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Generic proportionality assertion; domestic courts did provide reasons, lending some weight.",
+    "factor" : "necessity_overall",
+    "secondFactor" : "domestic_reasoning",
+    "concession" : false
+  }, {
+    "id" : "A2",
+    "side" : "applicant",
+    "text" : "The conviction was not proportionate to the legitimate aim pursued and was not necessary in a democratic society.",
+    "category" : "other",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "finalStrength" : 0.106693125,
+    "edges" : [ {
+      "from" : "A2",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "A2",
+      "to" : "G3",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "General proportionality claim; applicant must show specific disproportionality, which is difficult here.",
+    "factor" : "necessity_overall",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G6",
+    "side" : "government",
+    "text" : "The applicant chose the words to provoke and create sensational headlines and did not act in good faith; in any event an alleged need to inform the public could not exonerate him from respecting journalistic ethics and defamation law.",
+    "category" : "truth_and_verification",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "G6",
+      "to" : "NV",
+      "relation" : "support"
+    }, {
+      "from" : "G6",
+      "to" : "A11",
+      "relation" : "attack"
+    }, {
+      "from" : "G6",
+      "to" : "A7",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Applicant's refusal to apologise and choice of gratuitous labels undermine good-faith journalism claim.",
+    "factor" : "good_faith",
+    "secondFactor" : "tone_and_form",
+    "concession" : false
+  }, {
+    "id" : "A6",
+    "side" : "applicant",
+    "text" : "Both expressions were not disproportionate to the underlying facts and should not have been regarded as offensive.",
+    "category" : "content_and_form",
+    "strength" : 0.25,
+    "baseScore" : 0.25,
+    "finalStrength" : 0.1106875,
+    "edges" : [ {
+      "from" : "A6",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "A6",
+      "to" : "G3",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Asserts disproportionality without explaining why the specific words were proportionate.",
+    "factor" : "tone_and_form",
+    "secondFactor" : "necessity_overall",
+    "concession" : false
+  }, {
+    "id" : "G8",
+    "side" : "government",
+    "text" : "The words 'rongaema' and 'abielulõhkuja' have a very special meaning in Estonian with no English equivalent, and their specific linguistic and cultural nature must be taken into account.",
+    "category" : "content_and_form",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.19500000000000003,
+    "edges" : [ {
+      "from" : "G8",
+      "to" : "NV",
+      "relation" : "support"
+    }, {
+      "from" : "G8",
+      "to" : "A6",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Cultural specificity of Estonian terms is relevant but does not override Article 10 analysis.",
+    "factor" : "tone_and_form",
+    "secondFactor" : "legal_basis",
+    "concession" : false
+  }, {
+    "id" : "A3",
+    "side" : "applicant",
+    "text" : "The impugned expressions should not have been qualified as insulting; the courts uncritically followed a flawed expert opinion of the Estonian Language Institute which failed to distinguish between the two terms.",
+    "category" : "other",
+    "strength" : 0.25,
+    "baseScore" : 0.25,
+    "finalStrength" : 0.25,
+    "edges" : [ {
+      "from" : "A3",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "A3",
+      "to" : "G8",
+      "relation" : "attack"
+    }, {
+      "from" : "A3",
+      "to" : "G9",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Challenge to expert opinion is speculative; courts are entitled to rely on linguistic expertise.",
+    "factor" : "procedural_fairness",
+    "secondFactor" : "tone_and_form",
+    "concession" : false
+  }, {
+    "id" : "G12",
+    "side" : "government",
+    "text" : "The sanction was only a modest fine of 220 kroons, ten times the minimum daily salary.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.45,
+    "baseScore" : 0.45,
+    "finalStrength" : 0.45,
+    "edges" : [ {
+      "from" : "G12",
+      "to" : "NV",
+      "relation" : "support"
+    }, {
+      "from" : "G12",
+      "to" : "A2",
+      "relation" : "attack"
+    }, {
+      "from" : "G12",
+      "to" : "A6",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Fine was modest in absolute terms, but criminal conviction for press expression raises chilling-effect concerns.",
+    "factor" : "sanction",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A5",
+    "side" : "applicant",
+    "text" : "The term 'rongaema' was a value judgment; although traditionally carrying a strong negative connotation, in today's pragmatic usage that connotation may have disappeared given radical social changes regarding single motherhood, the interview was aimed at the general public rather than linguists, and even the traditional meaning was not vulgar or insulting; it was based on Ms Laanaru's own reflections on her relationship with her child.",
+    "category" : "truth_and_verification",
+    "strength" : 0.35,
+    "baseScore" : 0.35,
+    "finalStrength" : 0.35,
+    "edges" : [ {
+      "from" : "A5",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "A5",
+      "to" : "G8",
+      "relation" : "attack"
+    }, {
+      "from" : "A5",
+      "to" : "G9",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Value-judgment framing is plausible but contradicted by domestic courts' expert-based finding.",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : "tone_and_form",
+    "concession" : false
+  }, {
+    "id" : "G13",
+    "side" : "government",
+    "text" : "The domestic courts balanced the Article 8 rights of Ms Laanaru against the applicant's Article 10 rights, and the Supreme Court applied the same test as the Strasbourg Court with ample reference to its case-law in a thoroughly reasoned judgment.",
+    "category" : "other",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "finalStrength" : 0.353375,
+    "edges" : [ {
+      "from" : "G13",
+      "to" : "NV",
+      "relation" : "support"
+    }, {
+      "from" : "G13",
+      "to" : "A2",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Supreme Court engaged with Strasbourg case-law and balanced rights, supporting margin of appreciation.",
+    "factor" : "domestic_reasoning",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A8",
+    "side" : "applicant",
+    "text" : "The dispute was civil in nature and should not have been tried in a criminal court; the Supreme Court wrongly held that honour could be protected against value judgments only through criminal law, a position it reversed on 1 December 1997, and the availability of civil remedies made his criminal conviction a grave injustice.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "finalStrength" : 0.35750000000000004,
+    "edges" : [ {
+      "from" : "A8",
+      "to" : "V",
+      "relation" : "support"
+    }, {
+      "from" : "A8",
+      "to" : "G13",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Criminal conviction for press expression raises chilling effects; Supreme Court's own later reversal supports this.",
+    "factor" : "sanction",
+    "secondFactor" : "alternatives",
+    "concession" : false
+  }, {
+    "id" : "G11",
+    "side" : "government",
+    "text" : "The proceedings were a private prosecution initiated by Ms Laanaru; the City Court attempted a settlement which the applicant refused by declining to apologise, the public prosecutor never intervened despite being invited, and the executive remained entirely neutral.",
+    "category" : "other",
+    "strength" : 0.35,
+    "baseScore" : 0.35,
+    "finalStrength" : 0.35,
+    "edges" : [ {
+      "from" : "G11",
+      "to" : "NV",
+      "relation" : "support"
+    }, {
+      "from" : "G11",
+      "to" : "A8",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "Private prosecution and executive neutrality show State did not drive conviction, but State still bears Article 10 duty.",
+    "factor" : "procedural_fairness",
+    "secondFactor" : null,
+    "concession" : false
+  } ],
+  "pruned" : [ ],
+  "closeCall" : false
+}
