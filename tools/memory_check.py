@@ -36,7 +36,7 @@ FIELDS = {"knowsCase": {"type": "boolean"}, "caseName": {"type": "string"}, "yea
 # words in many applicants' names that do not point to one case
 COMMON = set("others other gmbh limited verlag verlags verlagsgruppe verlagsgesellschaft association company news "
              "newspapers newspaper radio television times standard print zeitungsverlag editorial board "
-             "gazeta the and van der von".split())
+             "gazeta novaya the and van der von".split())
 
 
 def plain(text):
@@ -56,7 +56,8 @@ def country(title):
 
 
 def named(answer, title):
-    return bool(words(answer["caseName"]) & words(title)) and country(answer["caseName"]) == country(title)
+    same = plain(answer["caseName"]).strip() == plain(title)  # for names made of common words only
+    return (same or bool(words(answer["caseName"]) & words(title))) and country(answer["caseName"]) == country(title)
 
 
 def name_in_facts(title, facts):
