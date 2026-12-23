@@ -52,6 +52,7 @@ def main():
     args = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     args.add_argument("graphs", type=pathlib.Path, nargs="+", help="folders of saved graphs, the reference first")
     args.add_argument("--splits", type=int, default=20, help="how many ways to split the folds; the first one counts")
+    args.add_argument("--only-new", action="store_true", help="do not fit the first run again, only compare with it")
     args = args.parse_args()
     test = accuracy_score.load_truth()
     extra = accuracy_score.load_truth(fit_weights.ROOT / "data/hudoc-train/cases.csv")
@@ -59,6 +60,10 @@ def main():
     for folder in args.graphs:
         graphs = legal_graph.load(folder)
         data = fit_boosts.Data(graphs, test, extra)
+        now = {i: legal_graph.decide(graphs[i])["df-quad"] for i in data.test}
+        if reference is None and args.only_new:
+            reference = now
+            continue
         arguments = [a for g in graphs.values() for a in g["arguments"]]
         print(f"\n=== {folder.parent.name}: {len(graphs)} cases, {len(arguments)} arguments, "
               f"{sum(bool(a.get('secondFactor')) for a in arguments)} second factors, "
@@ -66,7 +71,6 @@ def main():
               f"{len(data.outcomes) - len(data.test) - len(data.extra)} cases missing")
         print("scores given:", " ".join(f"{s:.1f}:{n}" for s, n in sorted(collections.Counter(
             round(a["baseScore"], 1) for a in arguments).items())))
-        now = {i: legal_graph.decide(graphs[i])["df-quad"] for i in data.test}
         with multiprocessing.Pool() as pool:
             runs = pool.map(functools.partial(fit_boosts.cross_validate, data), range(args.splits), chunksize=1)
         boosted, learned = runs[0]
