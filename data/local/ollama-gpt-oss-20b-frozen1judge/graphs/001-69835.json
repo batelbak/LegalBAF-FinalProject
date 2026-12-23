@@ -1,0 +1,111 @@
+{
+  "caseId" : "001-69835",
+  "title" : "Grinberg v. Russia",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.952
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.9199999999999999
+  } ],
+  "actualOutcome" : "violation",
+  "predictedOutcome" : "violation",
+  "violationStrength" : 0.952,
+  "noViolationStrength" : 0.9199999999999999,
+  "arguments" : [ {
+    "id" : "A1",
+    "side" : "applicant",
+    "text" : "The applicant submitted that the article at issue had been part of an on-going political debate. He emphasised that Mr Shamanov had not challenged the facts on which the article had been based and that the contested sentence had assessed the latter's deeds rather than his personality. Furthermore, the applicant submitted that the Russian idiom in question was a typical value judgment, not susceptible of proof or refutation.",
+    "category" : "public_interest",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "finalStrength" : 0.85,
+    "edges" : [ {
+      "from" : "A1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Article 10 protects political debate; value‑judgment is opinion",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G1",
+    "side" : "government",
+    "text" : "The Government submitted that, pursuant to Article 152 of the Civil Code, it was incumbent on the applicant to show that the information had been true, and he had failed to satisfy the burden of proof. They conceded that there had been an interference with the applicant's right to freedom of expression and that the article had concerned the governor's relations with the press, a subject which could be considered a matter for political debate.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "G1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Burden of proof under Art 152 Civil Code; interference acknowledged",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : true
+  }, {
+    "id" : "A2",
+    "side" : "applicant",
+    "text" : "It was an ethical appraisal and one person's opinion about the deeds of another, universally perceived as a value judgment and not as a statement of fact.",
+    "category" : "truth_and_verification",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.36,
+    "edges" : [ {
+      "from" : "A2",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Statement is a value‑judgment, not a factual claim",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G2",
+    "side" : "government",
+    "text" : "However, they maintained that the contested statement had referred to Mr Shamanov's personality rather than to his political activities and that the applicant could have couched his criticism in different terms without resorting to the defamatory assertion that Mr Shamanov had “no shame and no scruples”.",
+    "category" : "truth_and_verification",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "finalStrength" : 0.55,
+    "edges" : [ {
+      "from" : "G2",
+      "to" : "A2",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Claim refers to personality, not political activity",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G3",
+    "side" : "government",
+    "text" : "The Government considered that the interference had been justified and necessary in a democratic society for the protection of the reputation and rights of others.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "G3",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Interference justified to protect reputation under legitimate aim",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  } ],
+  "pruned" : [ ]
+}

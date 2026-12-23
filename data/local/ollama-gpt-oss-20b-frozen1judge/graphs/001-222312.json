@@ -1,0 +1,205 @@
+{
+  "caseId" : "001-222312",
+  "title" : "Axel Springer SE v. Germany",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.95761255
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.6699999999999999
+  } ],
+  "actualOutcome" : "no_violation",
+  "predictedOutcome" : "violation",
+  "violationStrength" : 0.95761255,
+  "noViolationStrength" : 0.6699999999999999,
+  "arguments" : [ {
+    "id" : "G1",
+    "side" : "government",
+    "text" : "With regard to the content of the article, the Government agreed with the domestic court's view that the impugned article contained the covert assertion that K. had been involved in the disappearance of SED party assets. The reservation in the article that no evidence of criminal activities existed had merely pointed to a lack of proof but had done nothing to offset the allegation.",
+    "category" : "truth_and_verification",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "finalStrength" : 0.33999999999999997,
+    "edges" : [ {
+      "from" : "G1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Article implied K. involved in asset disappearance",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A1",
+    "side" : "applicant",
+    "text" : "The applicant company maintained that the article had in fact not associated K. with the disappearance of SED party assets and had contained no hidden allegations in this regard. Rather, it had clearly stated that there was no evidence for K.'s involvement in any criminal activities.",
+    "category" : "truth_and_verification",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "A1",
+      "to" : "G1",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Company claims no hidden allegation",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A2",
+    "side" : "applicant",
+    "text" : "The assessment that “... the name K. stands... for a particularly unsavoury chapter in the party's history: the handling of billions in SED assets after the peaceful revolution in the GDR” did not contain a factual allegation but rather a value judgment to the effect that K. was a financial beneficiary of the SED dictatorship. A rectification should thus have been excluded.",
+    "category" : "truth_and_verification",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "finalStrength" : 0.3,
+    "edges" : [ {
+      "from" : "A2",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Value judgment, not factual claim",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A3",
+    "side" : "applicant",
+    "text" : "Furthermore, the applicant company argued that K.'s conduct prior to the publication of the impugned article had not been properly taken into account. It would have been a simple task for K. to answer the applicant company's question regarding the duration of her time as chair of the “Association of Friends of the ND” since this information did not incriminate her in any way but was not publicly available.",
+    "category" : "prior_conduct",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.4,
+    "edges" : [ {
+      "from" : "A3",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Prior conduct of K. not considered",
+    "factor" : "prior_conduct",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A4",
+    "side" : "applicant",
+    "text" : "However, since she had chosen to withhold this information from the applicant company, she could not have legitimately requested a rectification in this regard.",
+    "category" : "prior_conduct",
+    "strength" : 0.35,
+    "baseScore" : 0.35,
+    "finalStrength" : 0.21,
+    "edges" : [ {
+      "from" : "A4",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "K. withheld info, question of legitimacy",
+    "factor" : "prior_conduct",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G2",
+    "side" : "government",
+    "text" : "Furthermore, the Government submitted that K.'s refusal to answer a journalist's questions could not have cast doubt on the legitimacy of K.'s interest in subsequently lodging a request for a rectification. A different interpretation of the law would essentially result in the press having a right to information that it could level against any private individual.",
+    "category" : "prior_conduct",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.4,
+    "edges" : [ {
+      "from" : "G2",
+      "to" : "A4",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Refusal to answer does not negate interest",
+    "factor" : "prior_conduct",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A5",
+    "side" : "applicant",
+    "text" : "Lastly, the sanction imposed on the applicant company by the court order had to be considered to have been even more severe than the order to publish the rectification itself, since the applicant company had been ordered to publish the rectification with an incorrect date.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "finalStrength" : 0.3,
+    "edges" : [ {
+      "from" : "A5",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Sanction severity due to incorrect date",
+    "factor" : "sanction",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A6",
+    "side" : "applicant",
+    "text" : "The court-ordered rectification had still carried the date of K.'s original request to the applicant company (11 October 2013), despite the fact that the text had undergone several modifications and the final version had only been submitted to the applicant company on 12 December 2013.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.45,
+    "baseScore" : 0.45,
+    "finalStrength" : 0.27,
+    "edges" : [ {
+      "from" : "A6",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Date discrepancy in rectification",
+    "factor" : "sanction",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G3",
+    "side" : "government",
+    "text" : "The Government lastly asserted that such a discrepancy between the date of the rectification and its publication was not unusual and would not have caught the average reader's attention.",
+    "category" : "other",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.4,
+    "edges" : [ {
+      "from" : "G3",
+      "to" : "A5",
+      "relation" : "attack"
+    }, {
+      "from" : "G3",
+      "to" : "A6",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Date discrepancy not material to readers",
+    "factor" : "procedural_fairness",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A7",
+    "side" : "applicant",
+    "text" : "This discrepancy had endangered the applicant company's reputation since its readers had been led to conclude that the applicant company had deliberately delayed the publication of the rectification.",
+    "category" : "other",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "finalStrength" : 0.5,
+    "edges" : [ {
+      "from" : "A7",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Reputation harmed by perceived delay",
+    "factor" : "competing_interest",
+    "secondFactor" : null,
+    "concession" : false
+  } ],
+  "pruned" : [ ]
+}

@@ -1,0 +1,147 @@
+{
+  "caseId" : "001-147276",
+  "title" : "Matúz v. Hungary",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.955
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.9958
+  } ],
+  "actualOutcome" : "violation",
+  "predictedOutcome" : "no_violation",
+  "violationStrength" : 0.955,
+  "noViolationStrength" : 0.9958,
+  "arguments" : [ {
+    "id" : "A1",
+    "side" : "applicant",
+    "text" : "The applicant submitted that his right to freedom of expression had been breached in that he had been dismissed from employment because of a publication. As a journalist and chairman of the trade union at the public television broadcaster he had had the right and obligation to inform the public about alleged censorship at the television company.",
+    "category" : "other",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "finalStrength" : 0.55,
+    "edges" : [ {
+      "from" : "A1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Speaker‑role: journalist/union chair claims right to inform",
+    "factor" : "speaker_role",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G1",
+    "side" : "government",
+    "text" : "The Government submitted that the applicant, as an employee at the State television company, had been bound by a labour contract and in particular by a duty of confidentiality. The fact that he was the chairman of a trade union had not exempted him from complying with the obligations flowing from the employment contract.",
+    "category" : "other",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.8,
+    "edges" : [ {
+      "from" : "G1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Competing‑interest: confidentiality duty overrides union role",
+    "factor" : "competing_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A2",
+    "side" : "applicant",
+    "text" : "He emphasised that the statements in his book had never been refuted and that he had acted in good faith, in compliance with the ethics of his profession.",
+    "category" : "truth_and_verification",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "A2",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Good‑faith: statements unrefuted, ethical journalism",
+    "factor" : "good_faith",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G2",
+    "side" : "government",
+    "text" : "By publishing the impugned book without prior authorisation and revealing confidential information, he had breached his duties, leading to his summary – and justified – dismissal.",
+    "category" : "other",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "finalStrength" : 0.85,
+    "edges" : [ {
+      "from" : "G2",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Competing‑interest: breach of confidentiality justifies dismissal",
+    "factor" : "competing_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A3",
+    "side" : "applicant",
+    "text" : "He further submitted that no consideration had been given to his rights under the Convention by the domestic courts reviewing his dismissal. He pointed to the fact that the domestic courts had formally accepted that freedom of expression might be lawfully limited in labour relations, regardless of the nature and the circumstances of the case.",
+    "category" : "other",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "finalStrength" : 0.5,
+    "edges" : [ {
+      "from" : "A3",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Domestic‑reasoning: courts ignored Convention rights",
+    "factor" : "domestic_reasoning",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G3",
+    "side" : "government",
+    "text" : "The Government further argued that the applicant had published the statements and correspondence of persons identified by name. Any disclosure of such personal data would have required prior authorisation of the persons concerned, which the applicant had failed to obtain.",
+    "category" : "other",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "G3",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Competing‑interest: personal data disclosure without consent",
+    "factor" : "competing_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G4",
+    "side" : "government",
+    "text" : "The Government also contended that there had been no interference with the applicant's freedom of expression, since his book about the presumed censorship at the State television had actually been published and its content had become accessible to anyone. The applicant contested this view.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "finalStrength" : 0.3,
+    "edges" : [ {
+      "from" : "G4",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Interference: no restriction because book published",
+    "factor" : "interference",
+    "secondFactor" : null,
+    "concession" : false
+  } ],
+  "pruned" : [ ]
+}

@@ -1,0 +1,165 @@
+{
+  "caseId" : "001-177695",
+  "title" : "Verlagsgruppe Droemer Knaur GmbH & Co. KG v. Germany",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.97525
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.99055
+  } ],
+  "actualOutcome" : "no_violation",
+  "predictedOutcome" : "no_violation",
+  "violationStrength" : 0.97525,
+  "noViolationStrength" : 0.99055,
+  "arguments" : [ {
+    "id" : "A1",
+    "side" : "applicant",
+    "text" : "The applicant company argued that awarding S.P. EUR 10,000 in damages had not been necessary in a democratic society, as the author and thereby the applicant company itself had based the passage at issue on official reports and had thus fulfilled their journalistic duties and responsibilities. In particular, it submitted that the part of the book at issue conveyed that there had been a suspicion that S.P. was a member of the 'Ndrangheta.",
+    "category" : "other",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "finalStrength" : 0.55,
+    "edges" : [ {
+      "from" : "A1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Damages not necessary because source reliable",
+    "factor" : "necessity_overall",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G1",
+    "side" : "government",
+    "text" : "The Government argued that the domestic courts, in particular the Court of Appeal, had balanced the conflicting rights in compliance with the criteria established by the Court's case-law. The Court of Appeal had remained within the margin of appreciation afforded by the Court to member States and there were no strong reasons to substitute the assessment made by the domestic courts.",
+    "category" : "other",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.7,
+    "edges" : [ {
+      "from" : "G1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Domestic courts balanced rights within margin of appreciation",
+    "factor" : "domestic_reasoning",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A2",
+    "side" : "applicant",
+    "text" : "There had been sufficient reliable sources for that suspicion, including official reports of the Federal Office of Criminal Investigation, which had been identified as a source in the book. Since the report had come from an official and reliable source, the author was justified in refraining from further corroborating the information.",
+    "category" : "truth_and_verification",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "A2",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Official reports reliable, no further corroboration needed",
+    "factor" : "good_faith",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G2",
+    "side" : "government",
+    "text" : "The Government emphasised parts of the Court of Appeal's reasoning and argued that a violation had been found not because the author and the applicant company had relied on an internal official report without any further research, but because they had gone beyond the suspicion mentioned in the report and insinuated that it was highly likely that S.P. was a member of the 'Ndrangheta.",
+    "category" : "truth_and_verification",
+    "strength" : 0.65,
+    "baseScore" : 0.65,
+    "finalStrength" : 0.65,
+    "edges" : [ {
+      "from" : "G2",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Violation because they went beyond suspicion",
+    "factor" : "good_faith",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A3",
+    "side" : "applicant",
+    "text" : "The Court of Appeal had also neglected to take into account the fact that the author had researched the mafia for several years and interviewed a multitude of prosecutors, criminal investigators and other insiders, as well as the fact that the court had refused to hear the witnesses put forward by the applicant company.",
+    "category" : "prior_conduct",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "finalStrength" : 0.5,
+    "edges" : [ {
+      "from" : "A3",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Author had extensive research and witnesses",
+    "factor" : "prior_conduct",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G3",
+    "side" : "government",
+    "text" : "In addition, they had neither directly quoted the internal report by the Federal Office of Criminal Investigation nor clearly identified which information stemmed from the report. Moreover, the book contained false and misleading information corroborating the suspicion. The applicant company had failed to publish any information exonerating S.P. and lessening the degree of suspicion, as conveyed by the book.",
+    "category" : "truth_and_verification",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "G3",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "False info, no direct quote of report",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A4",
+    "side" : "applicant",
+    "text" : "In addition, the applicant company had not been required to give S.P. an opportunity to be heard, as he had already denied his alleged membership when interviewed for a television report in 1997. The mere fact that S.P. had erroneously been described as a Calabrian had not constituted such a grave violation of his personality right as to justify the damages awarded to him.",
+    "category" : "prior_conduct",
+    "strength" : 0.45,
+    "baseScore" : 0.45,
+    "finalStrength" : 0.45,
+    "edges" : [ {
+      "from" : "A4",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Prior denial reduces need for hearing",
+    "factor" : "prior_conduct",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G4",
+    "side" : "government",
+    "text" : "Having taken all those aspects into account, the Court of Appeal legitimately awarded S.P. damages. The amount of EUR 10,000 had been appropriate, as the violation of S.P.'s personality right was serious and there had been no other effective alternatives, such as a printed retraction, to counter the misleading information published in a non-fiction book.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.55,
+    "baseScore" : 0.55,
+    "finalStrength" : 0.55,
+    "edges" : [ {
+      "from" : "G4",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "No effective alternative to damages",
+    "factor" : "alternatives",
+    "secondFactor" : null,
+    "concession" : false
+  } ],
+  "pruned" : [ ]
+}

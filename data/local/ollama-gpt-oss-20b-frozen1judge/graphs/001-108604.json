@@ -1,0 +1,291 @@
+{
+  "caseId" : "001-108604",
+  "title" : "Lahtonen v. Finland",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.9960625000000001
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.9995062913125
+  } ],
+  "actualOutcome" : "violation",
+  "predictedOutcome" : "no_violation",
+  "violationStrength" : 0.9960625000000001,
+  "noViolationStrength" : 0.9995062913125,
+  "arguments" : [ {
+    "id" : "A1",
+    "side" : "applicant",
+    "text" : "The applicant maintained that there had been an interference with his freedom of expression and that the conditions in Article 10 § 2 of the Convention had not been fulfilled.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "finalStrength" : 0.85,
+    "edges" : [ {
+      "from" : "A1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Interference not justified under Article 10 § 2",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G1",
+    "side" : "government",
+    "text" : "The Government agreed that there had been an interference with the applicant's freedom of expression but maintained that this interference was prescribed by law, namely by Chapter 24, section 8, of the Penal Code, and pursued the legitimate aim of protecting the reputation or rights of others, namely J.'s privacy.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.8,
+    "edges" : [ {
+      "from" : "G1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Restriction prescribed by law for privacy",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A2",
+    "side" : "applicant",
+    "text" : "The article could not violate Chapter 24, section 8, of the Penal Code as it only included public information obtained from the District Court's registry and from J.'s legal representative who had disclosed J.'s degree of responsibility and request to undergo psychiatric examination. There was very little case-law on the publication of a defendant's name.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "finalStrength" : 0.5625,
+    "edges" : [ {
+      "from" : "A2",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Information was public, no violation",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G2",
+    "side" : "government",
+    "text" : "As to the necessity, the Government pointed out that the applicant was only convicted for having published J.'s name and his psychological condition, all this information being public. However, the fact that information was public did not mean that it could be published. The domestic courts found that J. was a senior police officer whose duties involved the exercise of public power. However, the crimes had taken place during his free time.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.49,
+    "edges" : [ {
+      "from" : "G2",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Necessity questioned, senior officer status",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A3",
+    "side" : "applicant",
+    "text" : "The Supreme Court had found in one of its precedent cases that the publication of a convicted criminal's name in a magazine did not violate his or her privacy but this matter needed to be assessed on a case by case basis. The applicant claimed that normally such information did not enjoy any protection but was considered to be public. There were no exceptions concerning police officers.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.7,
+    "edges" : [ {
+      "from" : "A3",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Supreme Court precedent on public info",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G3",
+    "side" : "government",
+    "text" : "On the other hand, the local interest in the case had been so exceptional that it had been reasonable to write about the acts committed by J. and about his state of mind. The applicant had been aware of the fact that J. had been mentally ill at the time of the publication. The domestic courts found that the publication of J.'s name did not strengthen the applicant's journalistic message nor was it well-founded in any other way.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.65,
+    "baseScore" : 0.65,
+    "finalStrength" : 0.65,
+    "edges" : [ {
+      "from" : "G3",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Local interest exceptional, no strengthening of message",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A4",
+    "side" : "applicant",
+    "text" : "It only became known in spring 2010 that J. had in fact resigned from his post in 2004.",
+    "category" : "prior_conduct",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "finalStrength" : 0.3,
+    "edges" : [ {
+      "from" : "A4",
+      "to" : "G2",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Resignation fact changes context",
+    "factor" : "prior_conduct",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G4",
+    "side" : "government",
+    "text" : "His name was mentioned about 50 times and was thus not a mistake. J.'s name had not been disclosed in any other publication. The fact that J. had given interviews to the press did not change the outcome of the present case as he had not been able to evaluate the repercussions of his actions due to his mental illness.",
+    "category" : "prior_conduct",
+    "strength" : 0.25,
+    "baseScore" : 0.25,
+    "finalStrength" : 0.25,
+    "edges" : [ {
+      "from" : "G4",
+      "to" : "A2",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Frequency of mention not a mistake",
+    "factor" : "prior_conduct",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A6",
+    "side" : "applicant",
+    "text" : "If that were the intention, the Council would refrain from giving a decision. In the present case, J.'s counsel had assured the Council that J. did not envisage initiating any criminal proceedings against the applicant, which in the end was not the case.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "A6",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Council would not decide if intent present",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G5",
+    "side" : "government",
+    "text" : "In the Government's view the circumstances of the present case were not a matter of public interest. The domestic courts and the Council for the Mass Media reached the same conclusion. The applicant had thus not shown any adequate ground for publication of the information. The published information consisted of facts only, but the information given was very detailed. This information fell thus within the scope of protection of J.'s private life.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.45499999999999996,
+    "edges" : [ {
+      "from" : "G5",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Not public interest, detailed private info",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A5",
+    "side" : "applicant",
+    "text" : "As to the necessity, the applicant pointed out that there had probably never been any other comparable criminal case in which a police officer had been the defendant. The Council for the Mass Media never stated in its decision that there was no public interest involved. In any event, according to the Council's own statement in 2002, the self-regulation proceedings before it could not be used as a basis for charges or conviction.",
+    "category" : "prior_conduct",
+    "strength" : 0.35,
+    "baseScore" : 0.35,
+    "finalStrength" : 0.35,
+    "edges" : [ {
+      "from" : "A5",
+      "to" : "G5",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "No comparable case, council did not deny interest",
+    "factor" : "prior_conduct",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G6",
+    "side" : "government",
+    "text" : "Moreover, the publication of this private information took place before J. was convicted. The published article reached about 100 readers in J.'s home town and about 25,000 readers in the whole country. The potential damage to J.'s reputation was thus not limited.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.65,
+    "baseScore" : 0.65,
+    "finalStrength" : 0.65,
+    "edges" : [ {
+      "from" : "G6",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Publication before conviction, wide reach",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G7",
+    "side" : "government",
+    "text" : "As to the sanctions imposed on the applicant, the issue of civil liability of the applicant was still pending before the Court of Appeal and the issue of proportionality of this sanction could thus not yet be assessed. In the Government's view the proportionality should only be assessed in respect of the applicant's conviction.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.42,
+    "edges" : [ {
+      "from" : "G7",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Sanctions pending, proportionality not yet assessed",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A7",
+    "side" : "applicant",
+    "text" : "The applicant agreed with the Government that the proportionality of the sanction imposed on him should not yet be assessed because the issue of his civil liability was still pending before the Court of Appeal.",
+    "category" : "prior_conduct",
+    "strength" : 0.3,
+    "baseScore" : 0.3,
+    "finalStrength" : 0.3,
+    "edges" : [ {
+      "from" : "A7",
+      "to" : "G7",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Agreed on pending civil liability",
+    "factor" : "prior_conduct",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G8",
+    "side" : "government",
+    "text" : "The interference with the applicant's right to freedom of expression was thus proportionate to the legitimate aim pursued.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "finalStrength" : 0.75,
+    "edges" : [ {
+      "from" : "G8",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Interference proportionate to legitimate aim",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  } ],
+  "pruned" : [ ]
+}

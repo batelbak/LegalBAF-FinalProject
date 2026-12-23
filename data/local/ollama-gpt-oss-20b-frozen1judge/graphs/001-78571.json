@@ -1,0 +1,219 @@
+{
+  "caseId" : "001-78571",
+  "title" : "Verlagsgruppe News GmbH v. Austria",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.9999324999999999
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.995136
+  } ],
+  "actualOutcome" : "violation",
+  "predictedOutcome" : "violation",
+  "violationStrength" : 0.9999324999999999,
+  "noViolationStrength" : 0.995136,
+  "arguments" : [ {
+    "id" : "A1",
+    "side" : "applicant",
+    "text" : "The applicant contested the necessity of the interference. It asserted that the scope of the preliminary injunction as formulated by the Supreme Court went beyond what was necessary to protect Mr G.'s rights. The lower instances had only prohibited the publication of Mr G.'s picture in the context of the tax evasion proceedings against him if accompanied by any text violating the presumption of innocence.",
+    "category" : "other",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "finalStrength" : 0.85,
+    "edges" : [ {
+      "from" : "A1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Supreme Court’s injunction exceeded what was necessary to protect Mr G’s rights",
+    "factor" : "necessity_overall",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G1",
+    "side" : "government",
+    "text" : "The Government's submissions also concentrated on the necessity of the interference. They pointed out that Austrian law required a weighing of the interest of the person concerned in the protection of his or her picture and the public interest in its dissemination. The courts had duly carried out this balancing of interests.",
+    "category" : "other",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.8,
+    "edges" : [ {
+      "from" : "G1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Courts balanced interests as required by law",
+    "factor" : "necessity_overall",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A2",
+    "side" : "applicant",
+    "text" : "In contrast, the Supreme Court considered that the duty to respect the fiscal secret excluded any public interest in receiving the information at issue. Consequently, it had failed to weigh the conflicting interests. Moreover, the Supreme Court considered it irrelevant whether or not the applicant had obtained the information without inciting tax officials to breach the fiscal secret.",
+    "category" : "other",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.8,
+    "edges" : [ {
+      "from" : "A2",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Fiscal secret excludes public interest in the information",
+    "factor" : "competing_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G2",
+    "side" : "government",
+    "text" : "In the Government's view, the present case had to be distinguished from News Verlags GmbH & Co. KG v. Austria (no. 31457/96, ECHR 2000-I). In that case the person whose picture had been published had entered the public scene by voicing extremist political views. His picture was published in the context of the trial against him relating to a serious, politically motivated crime, namely participation in a series of letter bomb attacks.",
+    "category" : "status_of_person",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "G2",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Case differs from extremist‑political context of News Verlags",
+    "factor" : "target_status",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A4",
+    "side" : "applicant",
+    "text" : "Further, the applicant maintained that the claimant was a public figure. He was one of the leading business magnates in Austria. Domestic and international media had reported repeatedly on the success of the claimant's enterprise and the pistol carrying his name. Thus, his name and person had become known to the public at large.",
+    "category" : "status_of_person",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "finalStrength" : 0.85,
+    "edges" : [ {
+      "from" : "A4",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Mr G is a public figure known to the public",
+    "factor" : "target_status",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G3",
+    "side" : "government",
+    "text" : "In contrast, the claimant in the present case was the managing director of a renowned enterprise who was known in business circles but was not a public figure. The offence he was suspected of, namely tax evasion was classified as a lesser indictable offence and the applicant had obtained the information about these proceedings by a breach of the fiscal secret.",
+    "category" : "status_of_person",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "G3",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Mr G not a public figure, only business circles",
+    "factor" : "target_status",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A5",
+    "side" : "applicant",
+    "text" : "As the G.-pistol was widely used by police forces, for instance in Austria, Germany and the United States, the claimant had contacts with politicians and police authorities. Moreover, he entertained close links with the Austrian Freedom Party. It followed that the report about the criminal proceedings for tax evasion against him was of public interest.",
+    "category" : "public_interest",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.8,
+    "edges" : [ {
+      "from" : "A5",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Links to police and politics make the case public interest",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G4",
+    "side" : "government",
+    "text" : "In contrast to Fressoz and Roire (cited above) the information at issue was not accessible to the public.",
+    "category" : "public_interest",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.24,
+    "edges" : [ {
+      "from" : "G4",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Information not publicly accessible",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A3",
+    "side" : "applicant",
+    "text" : "Such an interpretation was contrary to the Court's approach in Fressoz and Roire v. France [GC], no. 29183/95, ECHR 1999-I.",
+    "category" : "public_interest",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "A3",
+      "to" : "G4",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "Fressoz and Roire case supports broader public interest",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G5",
+    "side" : "government",
+    "text" : "Finally, the Government contended that the interference was also proportionate as the applicant was only prohibited from publishing Mr G.'s picture in the context of reports on the proceedings for tax evasion against him. It was not prevented from reporting about the proceedings themselves. Nor was it prohibited from publishing Mr G's picture in the context of reporting on the attempted murder aimed at him.",
+    "category" : "other",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "G5",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Interference limited to picture in tax‑evasion context",
+    "factor" : "necessity_overall",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A6",
+    "side" : "applicant",
+    "text" : "In short, the prohibition to publish his picture in the context of the tax evasion proceedings against him, irrespective of the accompanying text, was disproportionate.",
+    "category" : "other",
+    "strength" : 0.85,
+    "baseScore" : 0.85,
+    "finalStrength" : 0.85,
+    "edges" : [ {
+      "from" : "A6",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Prohibition is disproportionate to the interests involved",
+    "factor" : "necessity_overall",
+    "secondFactor" : null,
+    "concession" : false
+  } ],
+  "pruned" : [ ]
+}
