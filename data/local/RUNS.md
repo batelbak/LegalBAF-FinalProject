@@ -20,6 +20,12 @@ These are the runs to fit and test formulas on: 100 test cases (`data/hudoc-samp
 | `ollama-mistral-latest-frozen1judge` | mistral:latest | 6577803aa9a0 | Judge only, on `ollama-qwen4-35b-a3b-frozen1` | commit f25c7f2, links copied | 140 | 23 Dec 2026 | 18 min, 4 at a time | 0 |
 | `ollama-qwen3.8-27b-frozen1judge` | qwen3.8:27b | aaee06c39dcf | Judge only, on `ollama-qwen4-35b-a3b-frozen1` | commit f25c7f2, links copied | 140 | 23 Dec 2026 | 262 min, 4 at a time, then 2 or 1 | 0 |
 
+## Checks on the 140 cases, without a graph
+
+| Folder | Model | Version | What it answers | Date | Duration | Failed |
+|---|---|---|---|---|---|---|
+| `ollama-qwen4-35b-a3b-memory` | qwen4:35b-a3b | 2590105c1e3f | Which case is this, and how did it end? Facts only | 23 Dec 2026 | 27 min, 4 at a time | 0 |
+
 ## Small runs from choosing the prompts and the model
 
 On the 10 `tune` cases of the model score (`data/model-score`). Too few cases to fit anything on, and not part of the accuracy test.
