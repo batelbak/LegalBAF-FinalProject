@@ -1,0 +1,219 @@
+{
+  "caseId" : "001-160088",
+  "title" : "Siredzhuk v. Ukraine",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.744
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.9926200000000001
+  } ],
+  "actualOutcome" : "no_violation",
+  "predictedOutcome" : "no_violation",
+  "violationStrength" : 0.744,
+  "noViolationStrength" : 0.9926200000000001,
+  "arguments" : [ {
+    "id" : "A1",
+    "side" : "applicant",
+    "text" : "The applicant submitted that there was no pressing social need for restricting his expression in the present case. Comparing his case to that of Lingens v. Austria (8 July 1986, Series A no. 103), he submitted that his publication constituted a legitimate “value judgment” concerning misconduct of a public official based on information which had already been common public knowledge.",
+    "category" : "truth_and_verification",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "finalStrength" : 0.75,
+    "edges" : [ {
+      "from" : "A1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "value_judgment",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G1",
+    "side" : "government",
+    "text" : "The Government submitted that the finding against the applicant in the defamation proceedings constituted a legitimate restriction of his rights guaranteed by Article 10 of the Convention. In particular, it pursued a legitimate aim, namely the protection of M.L.'s reputation, and had been based on provisions of the domestic law which were accessible and foreseeable.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.7,
+    "edges" : [ {
+      "from" : "G1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "legal_basis",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A3",
+    "side" : "applicant",
+    "text" : "The applicant further submitted that the interference was also disproportionate. In particular, he had been made to pay a sum which had no connection to the damage purportedly suffered by the plaintiff or to the applicant's personal role in the dissemination of the disputed text and which had been onerous on his family budget.",
+    "category" : "other",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "A3",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "sanction",
+    "factor" : "necessity_overall",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G2",
+    "side" : "government",
+    "text" : "They submitted that the interference was also “necessary in a democratic society” and proportionate to the aim pursued. In particular, the domestic case-law at the material time had been well-equipped to differentiate between value judgments and statements of fact. The applicant in the present case had been held liable not for expressing a value judgment, but for having made false factual allegations accusing M.L. of serious misconduct.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.7,
+    "edges" : [ {
+      "from" : "G2",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "legal_basis",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A4",
+    "side" : "applicant",
+    "text" : "Furthermore, the vagueness of the language used in the judgment ordering the statements to be retracted had prevented him from executing the order and had resulted in M.L. publishing an erratum sheet at his own instigation, in which he had accused the applicant of lying and undermined his credibility as an academic researcher.",
+    "category" : "content_and_form",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "finalStrength" : 0.5,
+    "edges" : [ {
+      "from" : "A4",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "incitement",
+    "factor" : "tone_and_form",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G3",
+    "side" : "government",
+    "text" : "He himself had treated those allegations as factual in both the domestic and the Convention proceedings in his case, and had sought to have documentary and other evidence examined in support of his position. The domestic courts had thoroughly examined the evidence presented by both parties and had dismissed the applicant's arguments as speculative and unsubstantiated in their reasoned judgments.",
+    "category" : "truth_and_verification",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.18,
+    "edges" : [ {
+      "from" : "G3",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "good_faith",
+    "factor" : "good_faith",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A2",
+    "side" : "applicant",
+    "text" : "The judicial authorities had failed to recognise his text as an expression of a “value judgment” and had disregarded the evidence presented by him in support of the truthfulness of the underlying factual allegations.",
+    "category" : "truth_and_verification",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.7,
+    "edges" : [ {
+      "from" : "A2",
+      "to" : "G3",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "fact_or_opinion",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G4",
+    "side" : "government",
+    "text" : "The applicant had enjoyed the benefits of a fair procedure. His arguments had been examined by independent and impartial courts at three levels of jurisdiction. The judicial authorities had enabled him to present evidence in support of his position and had stated relevant and sufficient reasons for their findings.",
+    "category" : "other",
+    "strength" : 0.8,
+    "baseScore" : 0.8,
+    "finalStrength" : 0.8,
+    "edges" : [ {
+      "from" : "G4",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "procedural_fairness",
+    "factor" : "procedural_fairness",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A5",
+    "side" : "applicant",
+    "text" : "Lastly, the overall manner in which the State authorities had approached the applicant's case had been unlawful, corrupt, unfair and humiliating. In particular, the District Administration had failed to execute the court judgment of 5 October 2000 and had been distributing copies of the book as it saw fit, with pages cut out, while the proceedings had been pending.",
+    "category" : "content_and_form",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.4,
+    "edges" : [ {
+      "from" : "A5",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "incitement",
+    "factor" : "incitement",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G5",
+    "side" : "government",
+    "text" : "Lastly, in so far as the applicant complained that the District Administration had acted unlawfully, in particular, by failing to return the books to the publisher or distributing them contrary to his volition, he had not duly raised these complaints before the domestic authorities.",
+    "category" : "other",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "finalStrength" : 0.5,
+    "edges" : [ {
+      "from" : "G5",
+      "to" : "V",
+      "relation" : "attack"
+    } ],
+    "depth" : 1,
+    "rationale" : "domestic_reasoning",
+    "factor" : "domestic_reasoning",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A6",
+    "side" : "applicant",
+    "text" : "The conduct of the authorities had a chilling effect on the applicant's research, as it kept him in a state of continuous uncertainty as to the fate of his publication and had resulted in a situation where the much-awaited research, of which he was a co-author, had not achieved the publicity and social acclaim it deserved.",
+    "category" : "public_interest",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "A6",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "public_interest",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  } ],
+  "pruned" : [ ]
+}

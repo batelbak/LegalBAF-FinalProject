@@ -1,0 +1,219 @@
+{
+  "caseId" : "001-78561",
+  "title" : "Verlagsgruppe News GmbH v. Austria",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.992224
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.9892
+  } ],
+  "actualOutcome" : "violation",
+  "predictedOutcome" : "violation",
+  "violationStrength" : 0.992224,
+  "noViolationStrength" : 0.9892,
+  "arguments" : [ {
+    "id" : "A1",
+    "side" : "applicant",
+    "text" : "The applicant company argued that the open letter of Mr Heller fell under the protection of Article 10 of the Convention. It was part of a debate in the media concerning cultural and educational policy which included fundamental political aspects, included true statements of fact and value-judgments based on a factual basis and addressed, inter alia, Mr Westenthaler as leading politician of the FPÖ party.",
+    "category" : "public_interest",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "finalStrength" : 0.75,
+    "edges" : [ {
+      "from" : "A1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "political debate, fundamental political aspects, true statements of fact, value-judgments based on a factual basis, addressing a leading politician",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G1",
+    "side" : "government",
+    "text" : "The Government argued that according to the “quotation case-law” of the Austrian courts, the publication of a statement which satisfies the definition of an offence may lead to sanctions against the medium concerned unless there is any objective reason, such as e.g. the protection by a basic right, justifying such statement.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.7,
+    "edges" : [ {
+      "from" : "G1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "quotation of an offence, no objective reason justifying the statement",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A2",
+    "side" : "applicant",
+    "text" : "Consequently, the quotation of parts of this letter also enjoyed the protection of Article 10. In addition, the applicant company did not make the objectionable statements itself but restricted itself to a careful quotation. As criminal proceedings against Mr Heller were at that time pending, this information was of public interest. The structure and wording of the article at issue were neutral.",
+    "category" : "truth_and_verification",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.27999999999999997,
+    "edges" : [ {
+      "from" : "A2",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "quotation of parts of the letter, neutral structure and wording, reporting about pending court proceedings",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G2",
+    "side" : "government",
+    "text" : "In the present case, having carefully weighed the freedom of expression against the protection of the reputation of others, the second instance court set out comprehensively the arguments in favour of the application of section 33 of the Media Act. It rightly considered that the statement “spiritually depraved” amounted to an offence and violated the concerned person's right to reputation.",
+    "category" : "other",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.7,
+    "edges" : [ {
+      "from" : "G2",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "weighing freedom of expression against the protection of reputation, offence and violation of right to reputation",
+    "factor" : "competing_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A3",
+    "side" : "applicant",
+    "text" : "Reporting about pending court proceedings could only be informative if also the subject of these proceedings was mentioned. The domestic courts had interpreted the article at issue and the applicant company's possibility of justifying the quotation of the impugned statements narrowly and in breach with Article 10 of the Convention.",
+    "category" : "public_interest",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.7,
+    "edges" : [ {
+      "from" : "A3",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "reporting about pending court proceedings, narrow interpretation of the article and the possibility of justifying the quotation",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G4",
+    "side" : "government",
+    "text" : "The Government referred in this regard to the Court of Appeal's findings as regards the structure and style of the article and, furthermore, to the article's subtitle which wording between the lines in their opinion called the rejection of the reproach of being “spiritually depraved” into question.",
+    "category" : "content_and_form",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "G4",
+      "to" : "A2",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "structure and style of the article, subtitle calling the rejection of the reproach into question",
+    "factor" : "tone_and_form",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A4",
+    "side" : "applicant",
+    "text" : "The mere fact that a statement had to be considered as an offence within the meaning of the relevant legislation did not imply that a report about such a statement amounted ipso iure to an offence against a person's honour. The wording of section 33 of the Media Act was not in conformity with the requirements of Article 10 of the Convention as it did not provide for protection of a correct quotation.",
+    "category" : "truth_and_verification",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.27999999999999997,
+    "edges" : [ {
+      "from" : "A4",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "mere fact that a statement is an offence does not imply that a report about such a statement is an offence",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G3",
+    "side" : "government",
+    "text" : "Referring to case-law of the Court of Appeal, the Government asserted that the correct quotation of an insult of one person by another person was protected by Article 10 of the Convention and did not justify forfeiture. In the present case, however, the applicant company had not reported about the pending defamation proceedings in a neutral way but had identified itself with the content of the quoted statements.",
+    "category" : "truth_and_verification",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "G3",
+      "to" : "A4",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "correct quotation of an insult, not reporting about pending defamation proceedings in a neutral way",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A5",
+    "side" : "applicant",
+    "text" : "The measure at issue constituted a punishment which nature remained unchanged irrespective of the severity of its consequences. It had suffered material damage from the order of forfeiture.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "A5",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "measure constitutes a punishment, material damage from the order of forfeiture",
+    "factor" : "sanction",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G5",
+    "side" : "government",
+    "text" : "A victim's right would be almost completely void without an adequate protection against abuse of quotations, if a medium was free to publish and add to defamation by third persons. The applicant company had not been deprived of the possibility to inform the public about the fact that criminal proceedings against Mr Heller were pending. Finally, the forfeiture was principally a safeguarding measure containing elements of minor punishment.",
+    "category" : "other",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "G5",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "victim's right, protection against abuse of quotations, possibility to inform the public about the fact that criminal proceedings are pending",
+    "factor" : "competing_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G6",
+    "side" : "government",
+    "text" : "It appeared proportionate as most of the issues of the weekly magazine had, in any way, already been published. The applicant company had not sufficiently substantiated the alleged damage resulting from the forfeiture.",
+    "category" : "other",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.4,
+    "edges" : [ {
+      "from" : "G6",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "proportionate as most of the issues of the weekly magazine had already been published, insufficiently substantiated alleged damage",
+    "factor" : "necessity_overall",
+    "secondFactor" : null,
+    "concession" : false
+  } ],
+  "pruned" : [ ]
+}

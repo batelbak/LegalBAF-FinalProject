@@ -1,0 +1,183 @@
+{
+  "caseId" : "001-224964",
+  "title" : "Pricope v. Romania",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.98875
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.98488
+  } ],
+  "actualOutcome" : "violation",
+  "predictedOutcome" : "violation",
+  "violationStrength" : 0.98875,
+  "noViolationStrength" : 0.98488,
+  "arguments" : [ {
+    "id" : "A1",
+    "side" : "applicant",
+    "text" : "The applicant reiterated that the articles in question had concerned matters of public interest and had referred exclusively to P.V.'s actions, attitudes and behaviour as a public figure. As for the factual basis of his statements, he pointed out that he had taken the information from the national press.",
+    "category" : "public_interest",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "finalStrength" : 0.75,
+    "edges" : [ {
+      "from" : "A1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "public_interest",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G1",
+    "side" : "government",
+    "text" : "The Government admitted that the final decision of 8 February 2017 had constituted interference with the applicant's right to freedom of expression but argued that that interference had been prescribed by law, had pursued the legitimate aim of protecting the reputation of P.V., and had been justified for the purposes of Article 10 of the Convention.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.7,
+    "edges" : [ {
+      "from" : "G1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "interference, legitimate_aim",
+    "factor" : "interference",
+    "secondFactor" : "legitimate_aim",
+    "concession" : true
+  }, {
+    "id" : "A2",
+    "side" : "applicant",
+    "text" : "Moreover, several criminal investigations had been started into the activity of the companies which had allegedly contributed to the bankruptcy of the A. factory, including a company belonging to P.V., but they had all become time-barred.",
+    "category" : "public_interest",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.7,
+    "edges" : [ {
+      "from" : "A2",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "public_interest",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G2",
+    "side" : "government",
+    "text" : "They pointed out that the domestic courts had examined the articles written by the applicant and, after weighing all the interests involved, had found that the applicant's statement had lacked a factual basis and that he had breached the limits of acceptable criticism.",
+    "category" : "truth_and_verification",
+    "strength" : 0.7,
+    "baseScore" : 0.7,
+    "finalStrength" : 0.7,
+    "edges" : [ {
+      "from" : "G2",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "fact_or_opinion, good_faith",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : "good_faith",
+    "concession" : false
+  }, {
+    "id" : "A3",
+    "side" : "applicant",
+    "text" : "He contended that he had not breached the limit of acceptable criticism and that the expressions used had been meant to attract the readers' attention. In any event, P.V. should have been more tolerant of criticism, as he was a journalist himself.",
+    "category" : "status_of_person",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "finalStrength" : 0.5,
+    "edges" : [ {
+      "from" : "A3",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "target_status",
+    "factor" : "target_status",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G3",
+    "side" : "government",
+    "text" : "While admitting that the discussions pertained to a matter of public interest, they reiterated that freedom of expression was not unlimited and argued that the applicant should have been more rigorous in his journalistic research before publishing the offending information. His good faith had not been proved, as he had not verified the information allegedly taken from the national media.",
+    "category" : "truth_and_verification",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "G3",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "fact_or_opinion, good_faith",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : "good_faith",
+    "concession" : false
+  }, {
+    "id" : "A5",
+    "side" : "applicant",
+    "text" : "The applicant lastly pointed out that in its final decision of 8 February 2017, the Court of Appeal had denied him protection for the sole reason that he was not a “professional journalist” although such a status was not required by domestic law.",
+    "category" : "other",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.4,
+    "edges" : [ {
+      "from" : "A5",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "speaker_role",
+    "factor" : "speaker_role",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G4",
+    "side" : "government",
+    "text" : "Lastly, the Government asserted that the damages the applicant and the company S.P. had been ordered to pay had not been excessive and had been the result of a careful examination of the whole factual context by the domestic courts.",
+    "category" : "severity_of_sanction",
+    "strength" : 0.4,
+    "baseScore" : 0.4,
+    "finalStrength" : 0.16000000000000003,
+    "edges" : [ {
+      "from" : "G4",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "sanction",
+    "factor" : "sanction",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A4",
+    "side" : "applicant",
+    "text" : "He further argued that the sanction imposed on him had had a chilling effect and affected his reputation and dignity. Moreover, he submitted that the courts had failed to justify and explain how they had reached the amount he had been ordered to pay.",
+    "category" : "content_and_form",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "A4",
+      "to" : "G4",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "reach_and_impact, procedural_fairness",
+    "factor" : "reach_and_impact",
+    "secondFactor" : "procedural_fairness",
+    "concession" : false
+  } ],
+  "pruned" : [ ]
+}

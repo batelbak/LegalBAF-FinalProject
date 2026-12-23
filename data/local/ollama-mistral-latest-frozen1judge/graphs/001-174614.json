@@ -1,0 +1,291 @@
+{
+  "caseId" : "001-174614",
+  "title" : "Ghiulfer Predescu v. Romania",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.9999752044677734
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.994921875
+  } ],
+  "actualOutcome" : "violation",
+  "predictedOutcome" : "violation",
+  "violationStrength" : 0.9999752044677734,
+  "noViolationStrength" : 0.994921875,
+  "arguments" : [ {
+    "id" : "A1",
+    "side" : "applicant",
+    "text" : "The applicant submitted that although the interference with her right to freedom of expression had a legal basis, it did not have a legitimate aim and was not necessary in a democratic society.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "finalStrength" : 0.75,
+    "edges" : [ {
+      "from" : "A1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "lack of legitimate aim",
+    "factor" : "legitimate_aim",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G1",
+    "side" : "government",
+    "text" : "The Government accepted that the decision complained of by the applicant constituted an interference with her rights guaranteed by Article 10 of the Convention. Nevertheless, they argued that the interference was prescribed by law, namely by Articles 998-1000 of the Civil Code in force at the time. Furthermore, the interference aimed at the protection of the reputation of a third party, and was thus legitimate.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "finalStrength" : 0.75,
+    "edges" : [ {
+      "from" : "G1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "prescribed by law",
+    "factor" : "legal_basis",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A2",
+    "side" : "applicant",
+    "text" : "The applicant claimed that in expressing her opinion on the activities of R.M., the mayor of Constanţa, she had not been trying to harm his reputation, but simply to draw the public's attention to the manner in which he had been discharging his duties in respect of local public order.",
+    "category" : "public_interest",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "finalStrength" : 0.75,
+    "edges" : [ {
+      "from" : "A2",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "public interest",
+    "factor" : "public_interest",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G2",
+    "side" : "government",
+    "text" : "The Government further argued that the measure complained of had been necessary in a democratic society. Invoking the margin of appreciation that the domestic courts are allowed to have in the assessment of disputes between private parties, the Government contended that the applicant's defamatory statements had referred to the private life and private actions of R.M., and not to his actions as a politician.",
+    "category" : "status_of_person",
+    "strength" : 0.35,
+    "baseScore" : 0.35,
+    "finalStrength" : 0.35,
+    "edges" : [ {
+      "from" : "G2",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "private life",
+    "factor" : "target_status",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A3",
+    "side" : "applicant",
+    "text" : "The domestic courts had held that R.M. had participated in the televised debate in his dual capacity as a businessman and as a representative of public authority. From that perspective, the applicant considered that the limits of acceptable criticism were wider, and could include a certain element of exaggeration.",
+    "category" : "other",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "finalStrength" : 0.75,
+    "edges" : [ {
+      "from" : "A3",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "speaker_role",
+    "factor" : "speaker_role",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G4",
+    "side" : "government",
+    "text" : "The Government considered that the applicant had failed to prove her good faith in disseminating information that was not exact and had overstepped the acceptable limits of exaggeration and provocation. Furthermore, her allegations implying that R.M. was close to members of mafia-type criminal organisations had not been spontaneous.",
+    "category" : "truth_and_verification",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "finalStrength" : 0.5,
+    "edges" : [ {
+      "from" : "G4",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "fact_or_opinion",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A4",
+    "side" : "applicant",
+    "text" : "The applicant further claimed that her assertions had been made in good faith and were supported by a sufficient factual basis – namely several articles or information that had appeared in the press, which were in their turn supported by proof; that evidence had been available in the domestic case file, but had been disregarded by the domestic courts without any reasoning to justify it.",
+    "category" : "truth_and_verification",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "finalStrength" : 0.1875,
+    "edges" : [ {
+      "from" : "A4",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "good_faith",
+    "factor" : "good_faith",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G3",
+    "side" : "government",
+    "text" : "Furthermore, the veracity of the statements, which were quite serious, had never been proved, even though the courts had given the applicant the opportunity to do so.",
+    "category" : "truth_and_verification",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "finalStrength" : 0.5,
+    "edges" : [ {
+      "from" : "G3",
+      "to" : "A4",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "fact_or_opinion",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A5",
+    "side" : "applicant",
+    "text" : "Furthermore, during the televised debate, R.M. had been given the opportunity to refute the applicant's statements; however, he had preferred to take an aggressive attitude vis-à-vis the applicant. Those aspects had been completely ignored by the domestic courts in their assessment of the case.",
+    "category" : "content_and_form",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "finalStrength" : 0.75,
+    "edges" : [ {
+      "from" : "A5",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "tone_and_form",
+    "factor" : "tone_and_form",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G5",
+    "side" : "government",
+    "text" : "On the contrary, they had been deliberate and well-weighed, as proved by the fact that she had relied on several press articles that had been written in the same manner on that topic.",
+    "category" : "prior_conduct",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "finalStrength" : 0.5,
+    "edges" : [ {
+      "from" : "G5",
+      "to" : "A4",
+      "relation" : "attack"
+    } ],
+    "depth" : 2,
+    "rationale" : "prior_conduct",
+    "factor" : "prior_conduct",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A6",
+    "side" : "applicant",
+    "text" : "Lastly, the applicant claimed that the severity of the sanction imposed on her had been excessive.",
+    "category" : "other",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "finalStrength" : 0.75,
+    "edges" : [ {
+      "from" : "A6",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "necessity_overall",
+    "factor" : "necessity_overall",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G6",
+    "side" : "government",
+    "text" : "In view of the lack of a factual basis and of good faith on the part of the applicant, the Government considered that the measure taken by the authorities was proportionate. Moreover, the amount granted as compensation was only a quarter of the total amount claimed by the third party as just satisfaction.",
+    "category" : "truth_and_verification",
+    "strength" : 0.5,
+    "baseScore" : 0.5,
+    "finalStrength" : 0.5,
+    "edges" : [ {
+      "from" : "G6",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "fact_or_opinion",
+    "factor" : "fact_or_opinion",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A7",
+    "side" : "applicant",
+    "text" : "The amount she had had to pay R.M. constituted the equivalent, at the time, of around 116 minimum monthly salaries, or thirty-seven medium monthly salaries. She submitted that in order to pay the whole amount to R.M., she had had to take out a bank loan, which would come to an end in December 2018, while part of the money had been given to her by fellow journalists in the form of financial aid.",
+    "category" : "content_and_form",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "finalStrength" : 0.75,
+    "edges" : [ {
+      "from" : "A7",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "reach_and_impact",
+    "factor" : "reach_and_impact",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G7",
+    "side" : "government",
+    "text" : "The Government concluded that the domestic courts had performed a satisfactory balancing exercise between the applicant's right to freedom of expression on the one hand and the third party's right to the protection of his reputation, on the other hand, and that their assessment of the facts and the evidence in the case were detailed and in full compliance with the requirements of the Convention.",
+    "category" : "other",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "finalStrength" : 0.75,
+    "edges" : [ {
+      "from" : "G7",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "domestic_reasoning",
+    "factor" : "domestic_reasoning",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A8",
+    "side" : "applicant",
+    "text" : "From this perspective, the applicant argued that the sanction imposed on her had had a direct dissuasive effect concerning the dissemination of information of legitimate public concern.",
+    "category" : "content_and_form",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "finalStrength" : 0.75,
+    "edges" : [ {
+      "from" : "A8",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "incitement",
+    "factor" : "incitement",
+    "secondFactor" : null,
+    "concession" : false
+  } ],
+  "pruned" : [ ]
+}

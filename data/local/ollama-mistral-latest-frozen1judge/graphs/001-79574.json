@@ -1,0 +1,93 @@
+{
+  "caseId" : "001-79574",
+  "title" : "Krasulya v. Russia",
+  "decisions" : [ {
+    "id" : "V",
+    "text" : "There has been a violation of Article 10 of the Convention.",
+    "outcome" : "violation",
+    "strength" : 0.9500000000000001
+  }, {
+    "id" : "NV",
+    "text" : "There has been no violation of Article 10 of the Convention.",
+    "outcome" : "no_violation",
+    "strength" : 0.9500000000000001
+  } ],
+  "actualOutcome" : "violation",
+  "predictedOutcome" : "undecided",
+  "violationStrength" : 0.9500000000000001,
+  "noViolationStrength" : 0.9500000000000001,
+  "arguments" : [ {
+    "id" : "A1",
+    "side" : "applicant",
+    "text" : "The applicant responded that the criminal proceedings in relation to his publication had been disproportionate to the purported aim of the protection of honour and reputation and, in any event, they had not been “necessary in a democratic society”. The subject of the publication had been a professional politician and the limits of acceptable criticism were wider as regards politicians than those in the case of a private individual.",
+    "category" : "status_of_person",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "finalStrength" : 0.75,
+    "edges" : [ {
+      "from" : "A1",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Wider limits of acceptable criticism for politicians",
+    "factor" : "target_status",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G1",
+    "side" : "government",
+    "text" : "The Government submitted that the applicant had been convicted of deliberately imparting false information damaging another person's dignity, honour and reputation, because he had been the editor-in-chief and co-founder of the newspaper in which the article had been published.",
+    "category" : "lawfulness_and_aim",
+    "strength" : 0.75,
+    "baseScore" : 0.75,
+    "finalStrength" : 0.75,
+    "edges" : [ {
+      "from" : "G1",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Conviction for imparting false information",
+    "factor" : "interference",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "A2",
+    "side" : "applicant",
+    "text" : "He had exercised his journalistic freedom, which covered possible recourse to a degree of exaggeration, or even provocation.",
+    "category" : "other",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "A2",
+      "to" : "V",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Journalistic freedom includes exaggeration and provocation",
+    "factor" : "speaker_role",
+    "secondFactor" : null,
+    "concession" : false
+  }, {
+    "id" : "G2",
+    "side" : "government",
+    "text" : "The applicant had failed in his duty, established under section 49 of the Russian law on the mass-media, to verify the veracity of the imparted information or to obtain consent from the person concerned.",
+    "category" : "truth_and_verification",
+    "strength" : 0.6,
+    "baseScore" : 0.6,
+    "finalStrength" : 0.6,
+    "edges" : [ {
+      "from" : "G2",
+      "to" : "NV",
+      "relation" : "support"
+    } ],
+    "depth" : 1,
+    "rationale" : "Failure to verify the veracity of the imparted information",
+    "factor" : "good_faith",
+    "secondFactor" : null,
+    "concession" : false
+  } ],
+  "pruned" : [ ]
+}
