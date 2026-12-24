@@ -177,7 +177,8 @@ def interval(items, statistic, n=1000):
 
 
 def strengths(arguments, base):
-    """DF-QuAD on a saved graph, as in DfQuadSemantics.java. Returns V minus NV."""
+    """DF-QuAD on a saved graph, as in DfQuadSemantics.java. Returns the score from -1 to 1: V minus NV,
+    or 2V - 1 when the graph has the single root V."""
     incoming = {}
     for a in arguments:
         for e in a["edges"]:
@@ -193,7 +194,7 @@ def strengths(arguments, base):
             memo[x] = b - b * (va - vs) if va >= vs else b + (1 - b) * (vs - va)
         return memo[x]
 
-    return strength("V") - strength("NV")
+    return strength("V") - (strength("NV") if "NV" in incoming else 1 - strength("V"))
 
 
 def report(path):

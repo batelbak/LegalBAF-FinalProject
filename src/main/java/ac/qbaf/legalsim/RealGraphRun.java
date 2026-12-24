@@ -27,7 +27,7 @@ import java.util.Map;
  * מצב א': הטענות האמיתיות מפסק הדין, בלי סימולציה, כגרף QBAF.
  * <ol>
  *   <li>נקודות: המשפטים של כל צד מקובצים לנקודות משפטיות, קודקוד אחד לנקודה (נשמר ב-points).</li>
- *   <li>מבנה: כל סוכן קובע לכל טענה של הצד שלו על מה היא עונה — V / NV ו/או טענות אחרות (נשמר ב-structures).</li>
+ *   <li>מבנה: כל סוכן קובע לכל טענה של הצד שלו על מה היא עונה — השורש V ו/או טענות אחרות (נשמר ב-structures).</li>
  *   <li>הסוכנים מכניסים את הטענות לגרף לסירוגין, עם קשתות התקפה ותמיכה לפי המבנה.</li>
  *   <li>השופט קובע ציון בסיס לכל טענה ומסמן כפילויות (נשמר ב-assessments). כפילויות ממוזגות,
  *   וההכרעה מחושבת בסמנטיקה שנבחרה (ברירת מחדל DF-QuAD).</li>
@@ -99,13 +99,18 @@ public final class RealGraphRun {
                 }
                 store.saveLinkVotes(id, votes);
             }
-            structure = RecordedHearing.acyclic(order, PartyAgent.majority(order, votes));
+            structure = RecordedHearing.newStructure(order, PartyAgent.majority(order, votes));
             store.saveStructure(id, structure);
         }
         QbafGraph graph = RecordedHearing.graph(legalCase, structure);
 
         List<ScoredArgument> scored = store.recordedAssessment(id);
         if (scored == null) {
+            if (RecordedHearing.twoRoots(structure)) {
+                // השופט קורא עכשיו גרף עם שורש אחד. ניקוד של מבנה ישן היה מערבב שתי שיטות באותה ריצה
+                throw new IllegalStateException(id + ": structures/ was saved with two roots (V and NV). To score "
+                        + "these links with one root, copy link-votes/ into the new run instead of structures/");
+            }
             System.out.println(id + "  the judge is scoring " + graph.partyArguments().size() + " arguments...");
             Llm.takeThoughts();
             scored = judge.assess(legalCase.facts(), JudgeAgent.argumentsIn(graph), graph);
@@ -120,14 +125,13 @@ public final class RealGraphRun {
         Path html = GraphReport.write(results.resolve("graphs"),
                 GraphReport.build(legalCase, scored, weighed, ruling));
         long between = weighed.edges().stream().filter(e -> !QbafGraph.isDecision(e.to())).count();
-        System.out.printf("%s  predicted=%s%s  actual=%s  sigma(V)=%.3f  sigma(NV)=%.3f  (%d arguments, %d edges between arguments, %d merged as duplicates)%n  %s%n",
-                id, ruling.leading(), ruling.closeCall() ? " (too close to call)" : "", legalCase.outcome(), ruling.violationStrength(),
-                ruling.noViolationStrength(),
+        System.out.printf("%s  predicted=%s%s  actual=%s  score=%+.3f  (%d arguments, %d edges between arguments, %d merged as duplicates)%n  %s%n",
+                id, ruling.leading(), ruling.closeCall() ? " (too close to call)" : "", legalCase.outcome(), ruling.score(),
                 weighed.partyArguments().size(), between, built.pruned().size(), html.toAbsolutePath());
         Map<String, Map<Integer, Integer>> layers = new java.util.TreeMap<>();
         weighed.partyArguments().forEach(a -> layers.computeIfAbsent(a.side(), s -> new java.util.TreeMap<>())
                 .merge(weighed.depth(a.id()), 1, Integer::sum));
-        System.out.println("  arguments per layer (1 = answers a decision directly): " + layers);
+        System.out.println("  arguments per layer (1 = answers the claim directly): " + layers);
     }
 
     private RealGraphRun() {

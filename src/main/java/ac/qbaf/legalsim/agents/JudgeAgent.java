@@ -19,7 +19,7 @@ import java.util.stream.Collectors;
  * סוכן השופט: לא מגיב במהלך הדיון ולא מכניס טיעונים לגרף. את זה עושים סוכני התביעה וההגנה.
  * השופט קורא את הטיעונים שבגרף, מסווג כל טיעון לקטגוריה וקובע את ציון הבסיס שלו τ ∈ [0,1] —
  * ההערכה של הטיעון כשלעצמו, לפני היחסים שלו עם טיעונים אחרים (IJAR 2019, הערה להגדרה 1).
- * ההכרעה מחושבת מהגרף בסמנטיקה הדרגתית (DF-QuAD): מנצחת ההחלטה (V או NV) שהעוצמה הסופית שלה גבוהה יותר.
+ * ההכרעה מחושבת מהגרף בסמנטיקה הדרגתית (DF-QuAD): הציון של התיק הוא 2·σ(V) − 1, והסימן שלו הוא ההכרעה.
  */
 public class JudgeAgent extends Agent {
     /** טיעון של צד, כפי שהוא מוצג לשופט. */
@@ -109,9 +109,9 @@ public class JudgeAgent extends Agent {
             You are a judge of the European Court of Human Rights examining an Article 10 \
             (freedom of expression) complaint. You receive the \
             facts and the arguments of the applicant (who claims a violation) and of the Government \
-            (who claims no violation). The arguments form a graph whose roots are two decision nodes, V \
-            (violation) and NV (no violation): each argument supports or attacks a decision and/or other \
-            arguments, as shown. You do not decide the case here: the decision is \
+            (who claims no violation). The arguments form a graph whose root is one claim, V (there has \
+            been a violation): each argument supports or attacks the claim and/or other arguments, as shown. \
+            Two arguments that contradict each other attack each other. You do not decide the case here: the decision is \
             computed from the graph, so a strong rebuttal weakens the argument it attacks automatically. \
             For every argument:
 
@@ -316,7 +316,7 @@ public class JudgeAgent extends Agent {
         }
     }
 
-    /** ההכרעה על הגרף בסמנטיקה שנבחרה (ברירת מחדל DF-QuAD): σ לכל קודקוד, σ(V), σ(NV), ומי מוביל. */
+    /** ההכרעה על הגרף בסמנטיקה שנבחרה (ברירת מחדל DF-QuAD): σ לכל קודקוד, העוצמות של שתי ההכרעות, ומי מוביל. */
     public QbafSemantics.Ruling decide(QbafGraph graph) {
         return semantics.rule(graph);
     }

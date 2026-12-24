@@ -201,7 +201,7 @@ public class CaseService {
             structure = new java.util.LinkedHashMap<>();
             structure.putAll(new ProsecutorAgent().linkSubmissions(legalCase.facts(), order));
             structure.putAll(new DefenseAgent().linkSubmissions(legalCase.facts(), order));
-            structure = RecordedHearing.acyclic(order, structure);
+            structure = RecordedHearing.newStructure(order, structure);
             simulations.saveStructure(legalCase.id(), structure);
         }
         QbafGraph graph = RecordedHearing.graph(legalCase, structure);

@@ -21,7 +21,7 @@ Every step saves to `data\local\ollama-gemma4-31b\` and is skipped on the next r
 
 ## Which model
 
-Verdicts that matched the real judgment, over the 5 sample cases. The simulations were measured on 20 December 2026 with the earlier single-claim graph; they have not been repeated since the graph moved to two decisions (V and NV), and their old files were removed. The real-submission verdicts were recomputed on the new graph and did not change.
+Verdicts that matched the real judgment, over the 5 sample cases. The simulations were measured on 20 December 2026 with the earlier single-claim graph; they have not been repeated since then, and their old files were removed. The real-submission verdicts were recomputed on the new graph and did not change.
 
 | Model | Real submissions | Simulation |
 |---|---|---|
@@ -42,13 +42,13 @@ If you start the Java classes yourself rather than through the script, set `OLLA
 
 The website has an **engine** selector next to the hearing mode:
 - **Model**: the real agents and judge. This needs the faculty server (VPN), a local Ollama, or a Claude key.
-- **Demo data (no model)**: placeholder arguments marked `[DEMO]`, with random links and random judge scores. Everything downstream is the real code: the attack/support tree, the DF-QuAD strengths, σ(V) and σ(NV), and the verdict rule. Use it to see the visuals and the mechanics. It is **not an analysis**. Demo results are never saved.
+- **Demo data (no model)**: placeholder arguments marked `[DEMO]`, with random links and random judge scores. Everything downstream is the real code: the attack/support tree, the DF-QuAD strengths and the verdict rule. Use it to see the visuals and the mechanics. It is **not an analysis**. Demo results are never saved.
 
 When the model isn't running, the page selects Demo automatically and the header says "(not running)". To see only the website, run `run-local.cmd -SkipJudge -SkipSimulation`, or start the server any other way.
 
 ## Choosing the semantics
 
-The verdict is computed with **DF-QuAD** by default. To use one of the other two semantics from the paper, set the environment variable `LEGALSIM_SEMANTICS` to `quad` or `euler` before starting. Every verdict also shows σ(V) and σ(NV) under all three, so you can see whether a case depends on the choice. See `docs/QBAF-MODEL.md`.
+The verdict is computed with **DF-QuAD** by default. To use one of the other two semantics from the paper, set the environment variable `LEGALSIM_SEMANTICS` to `quad` or `euler` before starting. Every verdict also shows the strengths of violation and no violation under all three, so you can see whether a case depends on the choice. See `docs/QBAF-MODEL.md`.
 
 ## Why the judge pass exists
 

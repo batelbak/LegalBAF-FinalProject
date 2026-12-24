@@ -82,17 +82,20 @@ class QbafGraphTest {
         add(g, "P1", "applicant", QbafGraph.VIOLATION, Relation.SUPPORT);
         add(g, "D1", "government", "P1", Relation.ATTACK);
 
-        assertFalse(g.canAddEdge("P1", "D1"), "D1 already depends on P1: a cycle");
+        assertTrue(g.canAddEdge("P1", "D1"), "arguments that contradict each other attack each other");
+        add(g, "P2", "applicant", "P1", Relation.SUPPORT);
+        assertFalse(g.canAddEdge("P1", "P2"), "a circle of support");
+        assertFalse(g.canAddEdge("P2", QbafGraph.VIOLATION), "P2 reaches the root through P1");
         assertFalse(g.canAddEdge("P1", "P1"));
         assertFalse(g.canAddEdge(QbafGraph.VIOLATION, "P1"), "the claim answers nothing");
         assertFalse(g.canAddEdge("P1", "X9"));
         assertTrue(g.canAddEdge("D1", QbafGraph.VIOLATION));
         g.addEdge("D1", QbafGraph.VIOLATION, Relation.ATTACK);
         assertFalse(g.canAddEdge("D1", QbafGraph.VIOLATION), "at most one edge between two nodes");
-        assertThrows(IllegalArgumentException.class, () -> g.addEdge("P1", "D1", Relation.ATTACK));
-        assertThrows(IllegalArgumentException.class, () -> g.addArgument("P2", "p2", "applicant", Map.of()));
+        assertThrows(IllegalArgumentException.class, () -> g.addEdge("P1", "P2", Relation.SUPPORT));
+        assertThrows(IllegalArgumentException.class, () -> g.addArgument("P3", "p3", "applicant", Map.of()));
         assertThrows(IllegalArgumentException.class,
-                () -> g.addArgument("P2", "p2", "applicant", Map.of("X9", Relation.ATTACK)));
+                () -> g.addArgument("P3", "p3", "applicant", Map.of("X9", Relation.ATTACK)));
         assertTrue(g.reaches("D1", QbafGraph.VIOLATION));
         assertFalse(g.reaches(QbafGraph.VIOLATION, "D1"));
     }
@@ -121,16 +124,16 @@ class QbafGraphTest {
     }
 
     @Test
-    void mergeDropsEdgesThatWouldCloseACycle() {
+    void mergingAReplyIntoTheArgumentItDefendsLeavesAMutualAttack() {
         QbafGraph g = graph();
         add(g, "P1", "applicant", QbafGraph.VIOLATION, Relation.SUPPORT);
         add(g, "D1", "government", "P1", Relation.ATTACK);
-        // P2 חוזר על P1 כתשובה ל-D1. P1 לא יכול לתקוף את מי שתוקף אותו, ולכן הקשת מושמטת
+        // P2 חוזר על P1 כתשובה ל-D1, ולכן P1 תוקף עכשיו את מי שתוקף אותו
         add(g, "P2", "applicant", "D1", Relation.ATTACK);
 
-        assertEquals(List.of(), g.merge("P2", "P1").orElseThrow());
+        assertEquals(List.of(new Edge("P1", "D1", Relation.ATTACK)), g.merge("P2", "P1").orElseThrow());
         assertFalse(g.contains("P2"));
-        assertEquals(List.of(), g.attackers("D1"));
+        assertEquals(List.of("P1"), g.attackers("D1"));
     }
 
     @Test
@@ -146,13 +149,6 @@ class QbafGraphTest {
         assertTrue(g.merge("P2", "X9").isEmpty());
         assertTrue(g.merge("P2", QbafGraph.VIOLATION).isEmpty());
         assertTrue(g.contains("P2"));
-
-        // D2 עונה רק ל-P2, ו-P1 כבר תוקף את D2: אחרי מיזוג D2 היה נשאר בלי קשת (D2→P1 סוגר מעגל). נדחה
-        add(g, "D2", "government", "P2", Relation.ATTACK);
-        g.addEdge("P1", "D2", Relation.ATTACK);
-        assertTrue(g.merge("P2", "P1").isEmpty());
-        assertTrue(g.contains("P2"));
-        assertEquals(List.of(new Edge("D2", "P2", Relation.ATTACK)), g.edgesFrom("D2"));
     }
 
     @Test
@@ -166,7 +162,7 @@ class QbafGraphTest {
 
         QbafGraph scored = g.scoredSubgraph();
 
-        assertEquals(List.of("V", "NV", "P1", "P2"), scored.arguments().stream().map(QbafGraph.Argument::id).toList());
+        assertEquals(List.of("V", "P1", "P2"), scored.arguments().stream().map(QbafGraph.Argument::id).toList());
         assertEquals(List.of(new Edge("P1", "V", Relation.SUPPORT)), scored.edges());
         // D1 עוד לא נשקל, ולכן לא משפיע: σ(P1) = τ(P1)
         assertEquals(0.6, new DfQuadSemantics().strengths(scored).get("P1"), DELTA);

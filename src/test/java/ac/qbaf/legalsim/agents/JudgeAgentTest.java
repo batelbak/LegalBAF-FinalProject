@@ -67,13 +67,13 @@ class JudgeAgentTest {
         QbafGraph graph = presentedGraph();
         DefenseAgent defense = new DefenseAgent(m -> null);
 
-        // טיעון ממשלתי אחד: תוקף את V ואת A2, ומחזק את NV ואת G1. הסוכן בוחר את ההחלטות, היחס נגזר מהצד
-        List<Edge> edges = defense.present(graph, "G2", "one point, four targets", List.of("V", "NV", "A2", "G1"));
+        // טיעון ממשלתי אחד: תוקף את V ואת A2, ומחזק את G1. הסוכן בוחר את היעדים, היחס נגזר מהצד
+        List<Edge> edges = defense.present(graph, "G2", "one point, three targets", List.of("V", "A2", "G1"));
 
-        assertEquals(List.of(new Edge("G2", "V", Relation.ATTACK), new Edge("G2", "NV", Relation.SUPPORT),
+        assertEquals(List.of(new Edge("G2", "V", Relation.ATTACK),
                 new Edge("G2", "A2", Relation.ATTACK), new Edge("G2", "G1", Relation.SUPPORT)), edges);
         assertTrue(PartyAgent.describe(graph)
-                .contains("G2 (government) attacks V, supports NV, attacks A2, supports G1: "));
+                .contains("G2 (government) attacks V, attacks A2, supports G1: "));
     }
 
     @Test
@@ -83,11 +83,11 @@ class JudgeAgentTest {
         DefenseAgent defense = new DefenseAgent(m -> null);
         defense.present(graph, "G2", "the fine was modest", "A2");
 
-        // A1 מכוון גם נגד G2. נגד G1 אי אפשר (G1 תוקף את A1: מעגל), ואל V כבר יש קשת
+        // A1 עונה ל-G1 שתוקף אותו וגם ל-G2. אל V כבר יש קשת
         List<Edge> added = prosecutor.reuse(graph, "A1", List.of("G1", "V", "G2"));
 
-        assertEquals(List.of(new Edge("A1", "G2", Relation.ATTACK)), added);
-        assertEquals(2, graph.edgesFrom("A1").size());
+        assertEquals(List.of(new Edge("A1", "G1", Relation.ATTACK), new Edge("A1", "G2", Relation.ATTACK)), added);
+        assertEquals(3, graph.edgesFrom("A1").size());
         assertThrows(IllegalArgumentException.class, () -> prosecutor.reuse(graph, "G1", List.of("V")));
     }
 
@@ -97,21 +97,21 @@ class JudgeAgentTest {
         new DefenseAgent(m -> null).present(graph, "G2", "the fine was modest", "A2");
         ProsecutorAgent prosecutor = new ProsecutorAgent(m -> new Move(Arrays.asList(
                 new Draft("new point", List.of("G2", "G2", "X9")),          // יעד כפול ויעד לא קיים מסוננים
-                new Draft("no valid target", List.of("X9")),                 // בלי יעד תקין: ההחלטה של הצד (V)
+                new Draft("no valid target", List.of("X9")),                 // בלי יעד תקין: השורש
                 new Draft("", List.of("V")),                                 // בלי טקסט: נזרק
-                new Draft("ignored", List.of("G2", "G1"), "A1"),             // שימוש חוזר: G1 סוגר מעגל, G2 תקין
-                new Draft("not mine", List.of("V"), "G1"),                   // טיעון של הצד השני: נחשב טיעון חדש
+                new Draft("ignored", List.of("G2", "G1"), "A1"),             // שימוש חוזר: גם נגד G1 שתוקף את A1
+                new Draft("not mine", List.of("G2", "NV", "V"), "G1"),       // של הצד השני: טיעון חדש. NV הוא השורש V
                 null,
-                new Draft("pointless reuse", List.of("V"), "A1"))));         // כבר קיימת קשת: נזרק
+                new Draft("pointless reuse", List.of("V"), "A1"))));         // הקשת אל V כבר קיימת: נזרק
 
         List<Draft> drafts = prosecutor.argue("facts", graph, 2, 10);
 
         assertEquals(4, drafts.size());
         assertEquals(new Draft("new point", List.of("G2"), null), drafts.get(0));
         assertEquals(List.of("V"), drafts.get(1).targets());
-        assertEquals(new Draft("public figures must accept criticism", List.of("G2"), "A1"), drafts.get(2));
+        assertEquals(new Draft("public figures must accept criticism", List.of("G2", "G1"), "A1"), drafts.get(2));
         assertTrue(drafts.get(2).isReuse());
-        assertEquals(new Draft("not mine", List.of("V"), null), drafts.get(3));
+        assertEquals(new Draft("not mine", List.of("V", "G2"), null), drafts.get(3));
         assertEquals(2, prosecutor.argue("facts", graph, 2, 2).size());
     }
 
@@ -128,8 +128,8 @@ class JudgeAgentTest {
 
         assertTrue(seen[0].contains("G1 (government) attacks A1: the words were insulting"));
         assertTrue(seen[0].contains("A1 (applicant) supports V:"));
-        assertTrue(seen[0].contains("V (decision):"));
-        assertTrue(seen[0].contains("NV (decision):"));
+        assertTrue(seen[0].contains("V (claim):"));
+        assertFalse(seen[0].contains("NV"));
     }
 
     @Test
@@ -188,7 +188,7 @@ class JudgeAgentTest {
     @Test
     void anAdmissionCountsAsZeroAndKeepsTheJudgesScore() {
         QbafGraph graph = LegalCase.emptyGraph();
-        new DefenseAgent(m -> null).present(graph, "G1", "we accept that there was an interference", "NV");
+        new DefenseAgent(m -> null).present(graph, "G1", "we accept that there was an interference", "V");
         JudgeAgent judge = fakeJudge(List.of(new ArgumentScore("G1", "r", "interference", "", true, 0.7, "")));
 
         List<ScoredArgument> scored = judge.assess(CASE.facts(), JudgeAgent.argumentsIn(graph), graph);
@@ -197,14 +197,14 @@ class JudgeAgentTest {
         assertEquals(0.7, scored.get(0).strength());
         assertEquals(0.0, graph.argument("G1").baseScore());
         Ruling ruling = judge.decide(graph);
-        assertEquals(0.5, ruling.noViolationStrength());
+        assertEquals(0.5, ruling.violationStrength());
         assertTrue(ruling.closeCall());
     }
 
     @Test
     void bothKindsOfHearingGiveTheAgentsTheSameLinkRules() {
         ProsecutorAgent agent = new ProsecutorAgent(m -> null, m -> null);
-        String rules = agent.systemPrompt().substring(agent.systemPrompt().indexOf("- target the decision"),
+        String rules = agent.systemPrompt().substring(agent.systemPrompt().indexOf("- It supports an argument"),
                 agent.systemPrompt().indexOf("You receive only"));
         assertTrue(agent.linkingPrompt().contains(rules.strip()));
     }
@@ -260,7 +260,7 @@ class JudgeAgentTest {
         Map<String, List<String>> defenseLinks = defense.linkSubmissions(CASE.facts(), order);
         Map<String, List<String>> prosecutionLinks = prosecutor.linkSubmissions(CASE.facts(), order);
 
-        assertEquals(Map.of("G1", List.of("A2", "V"), "G2", List.of("NV", "V")), defenseLinks);
+        assertEquals(Map.of("G1", List.of("V", "A2"), "G2", List.of("V")), defenseLinks);
         // A2 עונה ל-G1 ול-A1, אבל לא לעצמו
         assertEquals(Map.of("A1", List.of("V"), "A2", List.of("G1", "A1")), prosecutionLinks);
         // המודל רואה מזהים מעורבבים, S1 עד S4, ולא A1/G1 שמפתים אותו לקשר לפי מספר
@@ -268,26 +268,42 @@ class JudgeAgentTest {
         assertFalse(seen[0].contains("G1"));
     }
 
-    /** הסדר ברשימה לא מכריע מי ענה למי, ולכן אף צד לא מרוויח ממנו. */
-    @Test
-    void argumentsThatAnswerEachOtherBothLoseTheLink() {
-        List<PartyAgent.Submission> order = List.of(
-                new PartyAgent.Submission("A1", "applicant", "a1"), new PartyAgent.Submission("G1", "government", "g1"),
-                new PartyAgent.Submission("A2", "applicant", "a2"), new PartyAgent.Submission("G2", "government", "g2"));
-        Map<String, List<String>> structure = Map.of("A1", List.of("V", "G1"), "G1", List.of("A1"),
-                "A2", List.of("G1"), "G2", List.of("NV", "A2"));
-        Map<String, List<String>> expected = Map.of("A1", List.of("V"), "G1", List.of("NV"),
-                "A2", List.of("G1"), "G2", List.of("NV", "A2"));
-        assertEquals(expected, RecordedHearing.acyclic(order, structure));
-        assertEquals(expected, RecordedHearing.acyclic(
-                List.of(order.get(3), order.get(2), order.get(1), order.get(0)), structure));
-        // מבנה בלי מעגל נשאר כמו שהוא
-        assertEquals(expected, RecordedHearing.acyclic(order, expected));
+    private static final List<PartyAgent.Submission> FOUR = List.of(
+            new PartyAgent.Submission("A1", "applicant", "a1"), new PartyAgent.Submission("G1", "government", "g1"),
+            new PartyAgent.Submission("A2", "applicant", "a2"), new PartyAgent.Submission("G2", "government", "g2"));
 
-        // מעגל של ארבע: A1 → G1 → A2 → G2 → A1. כל הקישורים שעליו מושמטים
-        assertEquals(Map.of("A1", List.of("V"), "G1", List.of("NV"), "A2", List.of("V"), "G2", List.of("NV")),
-                RecordedHearing.acyclic(order, Map.of("A1", List.of("G1"), "G1", List.of("A2"),
-                        "A2", List.of("G2"), "G2", List.of("A1"))));
+    /** כללי הגרף לא תלויים בסדר ברשימה, ולכן אף צד לא מרוויח ממנו. */
+    private static void rules(Map<String, List<String>> links, Map<String, List<String>> expected) {
+        assertEquals(expected, RecordedHearing.newStructure(FOUR, links));
+        assertEquals(expected, RecordedHearing.newStructure(
+                List.of(FOUR.get(3), FOUR.get(2), FOUR.get(1), FOUR.get(0)), links));
+        assertEquals(expected, RecordedHearing.read(FOUR, expected), "the rules leave their own result as it is");
+    }
+
+    @Test
+    void argumentsThatContradictEachOtherKeepBothLinks() {
+        Map<String, List<String>> links = Map.of("A1", List.of("V", "G1"), "G1", List.of("V", "A1"),
+                "A2", List.of("G1"), "G2", List.of("V", "A2"));
+        rules(links, links);
+    }
+
+    @Test
+    void aReasonReachesTheRootOnlyThroughTheArgumentItSupports() {
+        rules(Map.of("A1", List.of("V"), "G1", List.of("V"), "A2", List.of("V", "A1", "G1"), "G2", List.of("NV")),
+                Map.of("A1", List.of("V"), "G1", List.of("V"), "A2", List.of("A1", "G1"), "G2", List.of("V")));
+    }
+
+    @Test
+    void argumentsCannotSupportThemselvesInACircle() {
+        rules(Map.of("A1", List.of("A2", "V"), "A2", List.of("A1", "G1"), "G1", List.of("V"), "G2", List.of("V")),
+                Map.of("A1", List.of("V"), "A2", List.of("G1"), "G1", List.of("V"), "G2", List.of("V")));
+    }
+
+    @Test
+    void aGroupThatAnswersOnlyItselfIsConnectedToTheRoot() {
+        // A1 ו-G1 סותרים זה את זה, A2 הוא נימוק ל-A1 ו-G2 עונה ל-A2: רק A1 ו-G1 מתחברים לשורש
+        rules(Map.of("A1", List.of("G1"), "G1", List.of("A1"), "A2", List.of("A1"), "G2", List.of("A2")),
+                Map.of("A1", List.of("V", "G1"), "G1", List.of("V", "A1"), "A2", List.of("A1"), "G2", List.of("A2")));
     }
 
     /** המודל עונה עם המזהים המעורבבים, והתוצאה חוזרת למזהים הרגילים. */
@@ -300,7 +316,7 @@ class JudgeAgentTest {
                 new Link(label(message, "g1"), List.of(label(message, "a2"))),
                 new Link(label(message, "g2"), List.of("NV")))));
 
-        assertEquals(Map.of("G1", List.of("A2"), "G2", List.of("NV")), defense.linkSubmissions(CASE.facts(), order));
+        assertEquals(Map.of("G1", List.of("A2"), "G2", List.of("V")), defense.linkSubmissions(CASE.facts(), order));
     }
 
     private static String label(String message, String text) {
@@ -320,11 +336,11 @@ class JudgeAgentTest {
                 Map.of("A1", List.of("V"), "G1", List.of("A1"), "A2", List.of("G2"), "G2", List.of("NV")),
                 Map.of("A1", List.of("NV"), "G1", List.of("NV"), "A2", List.of("V"), "G2", List.of("NV"))));
 
-        assertEquals(Map.of("A1", List.of("V"), "G1", List.of("A1"), "A2", List.of("V"), "G2", List.of("NV")), links);
+        assertEquals(Map.of("A1", List.of("V"), "G1", List.of("A1"), "A2", List.of("V"), "G2", List.of("V")), links);
     }
 
     @Test
-    void aLinkToEveryEarlierNodeIsAskedAgainThenFallsBackToTheSidesDecision() {
+    void aLinkToEveryEarlierNodeIsAskedAgainThenFallsBackToTheClaim() {
         // המודל מעתיק את כל הרשימה המותרת ל-G2 (V, A1, G1, A2, A3): נשאל שוב, ובפעם השנייה עונה נכון
         List<String> messages = new java.util.ArrayList<>();
         DefenseAgent defense = new DefenseAgent(m -> null, message -> {
@@ -345,14 +361,14 @@ class JudgeAgentTest {
         assertEquals(2, messages.size());
         assertTrue(messages.get(1).contains("Your previous answer gave " + label(messages.get(1), "g2") + " more than"));
 
-        // אם גם התשובה השנייה מעתיקה את הרשימה, הטענה נשארת נקודה עיקרית אל ההחלטה של הממשלה (NV)
+        // אם גם התשובה השנייה מעתיקה את הרשימה, הטענה נשארת נקודה עיקרית נגד השורש
         DefenseAgent stubborn = new DefenseAgent(m -> null,
                 message -> new Links(List.of(new Link("G2", List.of("A1", "G1", "A2", "A3")))));
-        assertEquals(List.of("NV"), stubborn.linkSubmissions(CASE.facts(), order).get("G2"));
+        assertEquals(List.of("V"), stubborn.linkSubmissions(CASE.facts(), order).get("G2"));
     }
 
     @Test
-    void aSideWithNoMainPointIsAskedAgainThenKeepsItsFirstSubmissionAtItsDecision() {
+    void aSideWithNoMainPointIsAskedAgainThenKeepsItsFirstSubmissionAtTheClaim() {
         List<PartyAgent.Submission> order = List.of(
                 new PartyAgent.Submission("A1", "applicant", "a1"), new PartyAgent.Submission("G1", "government", "g1"),
                 new PartyAgent.Submission("A2", "applicant", "a2"), new PartyAgent.Submission("G2", "government", "g2"));
@@ -366,9 +382,9 @@ class JudgeAgentTest {
         });
 
         assertEquals(Map.of("A1", List.of("G1"), "A2", List.of("V")), prosecutor.linkSubmissions(CASE.facts(), order));
-        assertTrue(messages.get(1).contains("no submission targets a decision"));
+        assertTrue(messages.get(1).contains("no submission targets V"));
 
-        // אם גם בפעם השנייה אף טענה לא עונה להחלטה, הטענה הראשונה של הצד עונה גם להחלטה של הצד (V)
+        // אם גם בפעם השנייה אף טענה לא עונה לשורש, הטענה הראשונה של הצד עונה גם לו
         ProsecutorAgent stubborn = new ProsecutorAgent(m -> null,
                 message -> new Links(List.of(new Link("A1", List.of("G1")), new Link("A2", List.of("G2")))));
         assertEquals(Map.of("A1", List.of("V", "G1"), "A2", List.of("G2")), stubborn.linkSubmissions(CASE.facts(), order));

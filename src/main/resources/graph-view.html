@@ -46,8 +46,8 @@
 <body>
 <main>
   <h1 id="title"></h1>
-  <p class="sub">גרף QBAF (Baroni, Rago &amp; Toni 2019) עם שני קודקודי החלטה: V — הפרה, NV — אין הפרה. כל טיעון תוקף (−, מקווקו) או תומך (+, רציף) בהחלטה ו/או בטיעונים אחרים — טיעון אחד יכול לענות לכמה קודקודים.
-    השופט קובע ציון בסיס τ לכל טיעון; העוצמה הסופית σ מחושבת בסמנטיקה הדרגתית (ברירת מחדל DF-QuAD). שתי ההחלטות מתחילות ב-0.5, ומנצחת ההחלטה שה-σ שלה גבוה יותר.</p>
+  <p class="sub">גרף QBAF (Baroni, Rago &amp; Toni 2019) <span id="root"></span>. כל טיעון תוקף (−, מקווקו) או תומך (+, רציף) בשורש ו/או בטיעונים אחרים — טיעון אחד יכול לענות לכמה קודקודים.
+    השופט קובע ציון בסיס τ לכל טיעון; העוצמה הסופית σ מחושבת בסמנטיקה הדרגתית (ברירת מחדל DF-QuAD). <span id="scale"></span></p>
 
   <section class="panel verdict">
     <div class="item"><b>הכרעת המערכת</b><span id="predicted"></span></div>
@@ -91,18 +91,45 @@ if (DATA.actualOutcome) {
   match.className = DATA.predictedOutcome === DATA.actualOutcome ? "ok" : "bad";
 }
 
-const DECISIONS = ["V", "NV"];
+// שורש אחד: V. ריצות שנשמרו לפני כן מוצגות עם שני השורשים V ו-NV, כמו שנשמרו
+const DECISIONS = (DATA.decisions || [{ id: "V" }, { id: "NV" }]).map(d => d.id);
+const oneRoot = DECISIONS.length === 1;
 const isDecision = id => DECISIONS.includes(id);
 const strengthOfDecision = { V: DATA.violationStrength, NV: DATA.noViolationStrength };
 const outcomeOf = { V: "violation", NV: "no_violation" };
 const textOf = Object.fromEntries((DATA.decisions || []).map(d => [d.id, d.text]));
+const SCORE = DATA.violationStrength - DATA.noViolationStrength;
+const signed = x => Math.abs(x) < 5e-4 ? "0.000" : (x > 0 ? "+" : "−") + Math.abs(x).toFixed(3);
+const decisionValue = id => oneRoot ? signed(SCORE) : "σ = " + strengthOfDecision[id].toFixed(3);
+document.getElementById("root").textContent = oneRoot ? "עם טענה אחת בשורש: V — יש הפרה של סעיף 10"
+  : "עם שני קודקודי החלטה: V — הפרה, NV — אין הפרה";
+document.getElementById("scale").textContent = oneRoot
+  ? "הציון של השורש נע בין \u200e−1\u200e (אין הפרה) ל-1 (הפרה), ו-0 הוא איזון. טיעוני המבקש תומכים בו וטיעוני הממשלה תוקפים אותו."
+  : "שתי ההחלטות מתחילות ב-0.5, ומנצחת ההחלטה שה-σ שלה גבוה יותר.";
+const together = relation => 1 - DATA.arguments.filter(a => a.edges.some(e => e.to === "V" && e.relation === relation))
+  .reduce((rest, a) => rest * (1 - a.finalStrength), 1);
+const scoreBar = () => {
+  const color = decisionColor(SCORE < 0 ? "no_violation" : "violation"), width = Math.abs(SCORE) * 50;
+  const applicant = together("support"), government = together("attack");
+  // נכון ב-DF-QuAD. בסמנטיקה אחרת ההפרש לא שווה לציון, ואז השורה לא מוצגת
+  const sum = Math.abs(applicant - government - SCORE) < 1e-6
+    ? `<div class="bar"><span>טיעוני המבקש יחד <bdi>${applicant.toFixed(3)}</bdi>, פחות טיעוני הממשלה יחד <bdi>${government.toFixed(3)}</bdi></span></div>` : "";
+  return `<div class="bar"><span class="label">ציון</span>
+     <span class="track" dir="ltr" style="position:relative">
+       <span class="fill" style="position:absolute;top:0;left:${SCORE < 0 ? 50 - width : 50}%;width:${width}%;background:${color}"></span>
+       <span style="position:absolute;top:0;bottom:0;left:50%;width:1px;background:var(--text)"></span></span>
+     <span class="num"><bdi dir="ltr">${signed(SCORE)}</bdi></span></div>
+     <div class="bar"><span class="label"></span>
+     <span dir="ltr" style="flex:1;display:flex;font-size:12px;color:var(--muted)"><span style="flex:1">−1 <bdi>אין הפרה</bdi></span><span>0</span><span style="flex:1;text-align:right"><bdi>הפרה</bdi> 1</span></span>
+     <span class="num"></span></div>${sum}`;
+};
 const bar = id => {
   const s = strengthOfDecision[id];
   return `<div class="bar"><span class="label">σ(${id}) ${LABELS[outcomeOf[id]]}</span>
      <span class="track"><span class="fill" style="display:block;width:${s * 100}%;background:${decisionColor(outcomeOf[id])}"></span></span>
      <span class="num">${s.toFixed(3)}</span></div>`;
 };
-document.getElementById("bars").innerHTML = bar("V") + bar("NV");
+document.getElementById("bars").innerHTML = oneRoot ? scoreBar() : bar("V") + bar("NV");
 
 // שכבות לפי המרחק הקצר מקודקוד החלטה. טיעון יכול לענות לכמה קודקודים: היעד הקרוב ביותר להחלטה קובע את מקומו
 const EDGES = DATA.arguments.flatMap(a => a.edges);
@@ -114,9 +141,12 @@ for (let changed = true; changed;) {
     if (depth[e.from] == null || depth[e.to] + 1 < depth[e.from]) { depth[e.from] = depth[e.to] + 1; parent[e.from] = e.to; changed = true; }
   }
 }
-const children = { ROOT: ["V", "NV"], V: [], NV: [] };
+const children = { ROOT: DECISIONS, V: [], NV: [] };
 DATA.arguments.forEach(a => { children[a.id] = []; });
-DATA.arguments.forEach(a => children[parent[a.id] ?? (a.side === "applicant" ? "V" : "NV")].push(a.id));
+DATA.arguments.forEach(a => children[parent[a.id] ?? (oneRoot || a.side === "applicant" ? "V" : "NV")].push(a.id));
+// עם שורש אחד: טיעוני המבקש משמאל וטיעוני הממשלה מימין
+const isGovernment = Object.fromEntries(DATA.arguments.map(a => [a.id, a.side !== "applicant"]));
+if (oneRoot) children.V.sort((a, b) => isGovernment[a] - isGovernment[b]);
 let leaf = 0;
 const col = {};
 const place = id => {
@@ -176,18 +206,19 @@ for (const e of EDGES) {
                fill: attack ? ATTACK : SUPPORT }).textContent = attack ? "−" : "+";
 }
 
-// שני קודקודי ההחלטה. ההחלטה המנצחת מודגשת במסגרת עבה; השנייה שקופה למחצה
+// השורש, בצבע של ההכרעה. בריצות ישנות שני שורשים: המנצח מודגש במסגרת עבה והשני שקוף למחצה
 for (const id of DECISIONS) {
-  const cp = pos(id), s = strengthOfDecision[id], wins = DATA.predictedOutcome === outcomeOf[id];
-  const g = el("g", { opacity: wins || DATA.predictedOutcome === "undecided" ? 1 : 0.55 });
+  const cp = pos(id), wins = !oneRoot && DATA.predictedOutcome === outcomeOf[id];
+  const outcome = oneRoot && SCORE < 0 ? "no_violation" : outcomeOf[id];
+  const g = el("g", { opacity: oneRoot || wins || DATA.predictedOutcome === "undecided" ? 1 : 0.55 });
   el("rect", { x: cp.x - BOX_W / 2, y: cp.y - BOX_H / 2, width: BOX_W, height: BOX_H, rx: 10,
-               fill: decisionColor(outcomeOf[id]), stroke: wins ? css.getPropertyValue("--text").trim() : "none",
+               fill: decisionColor(outcome), stroke: wins ? css.getPropertyValue("--text").trim() : "none",
                "stroke-width": wins ? 3 : 0 }, g);
   el("text", { x: cp.x, y: cp.y - 4, "text-anchor": "middle", fill: "#fff", "font-size": 15, "font-weight": 600 }, g)
     .textContent = `${id} · ${LABELS[outcomeOf[id]]}`;
   el("text", { x: cp.x, y: cp.y + 18, "text-anchor": "middle", fill: "#fff", "font-size": 14 }, g)
-    .textContent = `σ = ${s.toFixed(3)}${wins ? " ✓" : ""}`;
-  el("title", {}, g).textContent = `${textOf[id] || ""}\nτ = 0.50 (ניטרלי) · σ = ${s.toFixed(3)}`;
+    .textContent = `${decisionValue(id)}${wins ? " ✓" : ""}`;
+  el("title", {}, g).textContent = `${textOf[id] || ""}\n${oneRoot ? "ציון" : "τ = 0.50 (ניטרלי) ·"} ${decisionValue(id)}`;
 }
 
 const edgesText = a => a.edges.map(e => `${e.relation === "attack" ? "תוקף את" : "תומך ב-"}${e.relation === "attack" ? " " : ""}${e.to}`).join(", ");

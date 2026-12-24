@@ -11,9 +11,11 @@ import ac.qbaf.legalsim.agents.ProsecutorAgent;
 import ac.qbaf.legalsim.data.LegalCase;
 import ac.qbaf.legalsim.qbaf.QbafGraph;
 import ac.qbaf.legalsim.qbaf.QbafGraph.Edge;
+import ac.qbaf.legalsim.qbaf.QbafSemantics;
 import ac.qbaf.legalsim.qbaf.QbafSemantics.Alternative;
 import ac.qbaf.legalsim.qbaf.QbafSemantics.Ruling;
 import ac.qbaf.legalsim.report.GraphReport;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import ac.qbaf.legalsim.simulation.RecordedHearing.Linked;
 import ac.qbaf.legalsim.simulation.RecordedHearing.Presented;
 import ac.qbaf.legalsim.simulation.RecordedHearing.Pruned;
@@ -29,7 +31,7 @@ import java.util.Optional;
 
 /**
  * סימולציה אדברסרית: סוכני התביעה וההגנה מנסחים טיעונים בעצמם מתוך העובדות בלבד, בסבבים,
- * ובונים יחד גרף QBAF שבשורשו שני קודקודי ההחלטה V (הפרה) ו-NV (אין הפרה).
+ * ובונים יחד גרף QBAF שבשורשו טענה אחת, V (יש הפרה).
  * <p>
  * בכל סבב התביעה פועלת ואז ההגנה, שרואה את מה שהתביעה הוסיפה. כל פריט במהלך הוא אחד משניים:
  * <ul>
@@ -38,7 +40,7 @@ import java.util.Optional;
  * </ul>
  * בסוף כל סבב השופט מעריך רק את הטיעונים החדשים (ההערכות הקודמות נשמרות). טיעון שהוא קובע שחוזר בדיוק על
  * טיעון קודם של אותו צד ממוזג אליו ולא נספר פעמיים; לכל טיעון אחר נקבע ציון בסיס. אחרי כל צעד ההכרעה
- * מחושבת על הטיעונים שכבר נשקלו (QbafGraph.scoredSubgraph), וכך מתקבל ציר זמן של σ(V) ו-σ(NV).
+ * מחושבת על הטיעונים שכבר נשקלו (QbafGraph.scoredSubgraph), וכך מתקבל ציר זמן של הציון.
  * <p>
  * האירועים באותו פורמט של RecordedHearing, כך שהפרונטאנד מנגן את שניהם באותה דרך.
  */
@@ -61,6 +63,11 @@ public class TrialSimulation {
                          Map<String, Double> strengths,
                          String predicted, String actual, String semantics, Map<String, Alternative> alternatives,
                          SimulationComparison.Comparison comparison, GraphReport.Report graph) {
+        /** הציון מ-−1 עד 1 (QbafSemantics.score). נשמר בקובץ, ומחושב מחדש בקריאה. */
+        @JsonProperty(access = JsonProperty.Access.READ_ONLY)
+        public double score() {
+            return QbafSemantics.score(violationStrength, noViolationStrength);
+        }
     }
 
     private final ProsecutorAgent prosecutor;

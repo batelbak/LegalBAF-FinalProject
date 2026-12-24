@@ -99,7 +99,7 @@ class OllamaTest {
         assertEquals("object", item.path("type").asText());
         assertTrue(item.path("properties").path("text").path("description").asText().contains("self-contained"));
         assertEquals("array", item.path("properties").path("targets").path("type").asText());
-        assertTrue(item.path("properties").path("targets").path("description").asText().contains("no violation"));
+        assertTrue(item.path("properties").path("targets").path("description").asText().contains("a violation"));
         assertEquals(List.of("text", "targets", "reuse"), JSON.convertValue(item.path("required"), List.class));
     }
 

@@ -57,7 +57,7 @@ class DemoEngineTest {
 
         List<Presented> presented = events.stream().filter(e -> e instanceof Presented).map(e -> (Presented) e).toList();
         assertEquals(9, presented.size());
-        assertEquals("a1", presented.get(0).text());
+        assertTrue(presented.stream().anyMatch(p -> "a1".equals(p.text())));
         assertTrue(presented.stream().anyMatch(p -> p.edges().stream().anyMatch(e -> !"V".equals(e.to()))),
                 "expected some rebuttals");
         events.stream().filter(e -> e instanceof Weighed)

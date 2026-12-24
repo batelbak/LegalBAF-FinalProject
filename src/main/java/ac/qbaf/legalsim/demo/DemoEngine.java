@@ -119,14 +119,11 @@ public final class DemoEngine {
                 } else if (!own.isEmpty() && roll < 0.75) {
                     targets.add(own.get(random.nextInt(own.size())));
                 } else {
-                    // נקודה עיקרית: בעד ההחלטה של הצד, לפעמים גם נגד ההחלטה של הצד השני
-                    targets.add(QbafGraph.decisionOf(side));
-                    if (random.nextDouble() < 0.25) {
-                        targets.add(otherDecision(side));
-                    }
+                    // נקודה עיקרית: בעד הטענה שבשורש או נגדה
+                    targets.add(QbafGraph.VIOLATION);
                 }
                 if (targets.stream().noneMatch(QbafGraph::isDecision) && random.nextDouble() < 0.15) {
-                    targets.add(QbafGraph.decisionOf(side));
+                    targets.add(QbafGraph.VIOLATION);
                 }
                 drafts.add(new Draft(MARK + " Placeholder " + who + " argument responding to "
                         + String.join(" and ", targets) + ". No model was run, so this text carries no legal content.",
@@ -134,10 +131,6 @@ public final class DemoEngine {
             }
             return new Move(drafts);
         };
-    }
-
-    private static String otherDecision(String side) {
-        return QbafGraph.VIOLATION.equals(QbafGraph.decisionOf(side)) ? QbafGraph.NO_VIOLATION : QbafGraph.VIOLATION;
     }
 
     /** אחד משלושת הטיעונים האחרונים ברשימה. */
@@ -148,22 +141,23 @@ public final class DemoEngine {
 
     /**
      * קישור מזויף של טענות אמיתיות: בערך מחצית עונות לטענה קודמת של הצד השני (לפעמים לשתיים), השאר הן נקודות
-     * עיקריות אל ההחלטה של הצד (ולפעמים גם נגד ההחלטה של הצד השני).
+     * עיקריות אל השורש.
      */
     private Function<String, Links> linker() {
         return message -> {
             String allowedPart = message.substring(Math.max(0, message.indexOf("Your submissions and the ids")));
+            Map<String, String> sides = new LinkedHashMap<>();
+            Matcher s = GRAPH_LINE.matcher(section(message, "<submissions>", "</submissions>"));
+            while (s.find()) {
+                sides.put(s.group(1), s.group(2));
+            }
             List<Link> links = new ArrayList<>();
             Matcher m = ALLOWED_LINE.matcher(allowedPart);
             while (m.find()) {
                 String id = m.group(1);
-                List<String> options = new ArrayList<>();
-                for (String option : m.group(2).split(",\\s*")) {
-                    // רק טענות של הצד השני (אות ראשונה שונה) — כך מתקבלות התקפות
-                    if (!QbafGraph.isDecision(option) && option.charAt(0) != id.charAt(0)) {
-                        options.add(option);
-                    }
-                }
+                // רק טענות של הצד השני — כך מתקבלות התקפות
+                List<String> options = sides.keySet().stream()
+                        .filter(other -> !sides.get(other).equals(sides.get(id))).toList();
                 Set<String> targets = new LinkedHashSet<>();
                 if (!options.isEmpty() && random.nextDouble() < 0.5) {
                     targets.add(recent(options));
@@ -171,11 +165,7 @@ public final class DemoEngine {
                         targets.add(recent(options));
                     }
                 } else {
-                    String side = id.startsWith("A") ? "applicant" : "government";
-                    targets.add(QbafGraph.decisionOf(side));
-                    if (random.nextDouble() < 0.25) {
-                        targets.add(otherDecision(side));
-                    }
+                    targets.add(QbafGraph.VIOLATION);
                 }
                 links.add(new Link(id, List.copyOf(targets)));
             }

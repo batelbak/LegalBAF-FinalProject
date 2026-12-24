@@ -238,8 +238,8 @@ class TrialSimulationTest {
         SimulationComparison.Comparison c = result.comparison();
         assertFalse(c.simulatedMatchesActual());
         assertEquals(LegalCase.VIOLATION, c.recorded().predicted());
-        assertEquals(0.25, c.recorded().margin(), 1e-9);
-        assertEquals(0.40312 - 0.5, c.simulated().margin(), 1e-9);
+        assertEquals(0.5, c.recorded().margin(), 1e-9);
+        assertEquals(2 * (0.40312 - 0.5), c.simulated().margin(), 1e-9);
         assertFalse(c.simulatedMatchesRecorded());
         assertEquals(3, c.simulated().attacks());
         assertEquals(3, c.simulated().supports());
@@ -265,7 +265,7 @@ class TrialSimulationTest {
     }
 
     @Test
-    void unknownTargetFallsBackToTheSidesDecision() {
+    void unknownTargetFallsBackToTheClaim() {
         DefenseAgent defense = new DefenseAgent(m -> new Move(List.of(new Draft("def", "P99"))));
         ProsecutorAgent prosecutor = new ProsecutorAgent(m -> new Move(List.of(new Draft("pros", "V"))));
         JudgeAgent judge = new JudgeAgent(m -> new Assessment(List.of(
@@ -273,8 +273,9 @@ class TrialSimulationTest {
 
         Result result = new TrialSimulation(prosecutor, defense, judge).run(CASE, 1);
 
-        // בלי יעד תקין, טיעון של ההגנה עובר ל-NV (ההחלטה שההגנה מבקשת) ותומך בו
-        assertEquals(List.of(new Edge("D1", "NV", Relation.SUPPORT)), result.transcript().get(1).edges());
+        // בלי יעד תקין, טיעון של ההגנה תוקף את השורש V
+        assertEquals(List.of(new Edge("D1", "V", Relation.ATTACK)),
+                result.transcript().get(1).edges());
     }
 
     @Test

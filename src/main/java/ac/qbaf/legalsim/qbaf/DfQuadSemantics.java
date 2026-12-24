@@ -1,9 +1,6 @@
 package ac.qbaf.legalsim.qbaf;
 
-import java.util.HashMap;
-import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Map;
 
 /**
  * DF-QuAD (Rago, Toni, Aurisicchio &amp; Baroni, KR 2016), כפי שמוגדר ב-IJAR 2019, סעיף 5.8, משוואות 27–34:
@@ -19,7 +16,7 @@ import java.util.Map;
  * </pre>
  * לפי Proposition 37 הסמנטיקה מאוזנת (balanced) ומונוטונית: כשהתוקפים והתומכים שקולים σ = τ,
  * ותוקף חזק יותר / תומך חלש יותר לעולם לא מעלים את העוצמה. f' לא תלוי בסדר, כך שהתוצאה לא תלויה
- * בסדר שבו נטענו הטיעונים. הגרף חסר מעגלים, ולכן מחשבים מהעלים אל השורש.
+ * בסדר שבו נטענו הטיעונים.
  */
 public class DfQuadSemantics implements GradualSemantics {
 
@@ -34,35 +31,14 @@ public class DfQuadSemantics implements GradualSemantics {
     }
 
     @Override
-    public Map<String, Double> strengths(QbafGraph graph) {
-        Map<String, Double> memo = new HashMap<>();
-        Map<String, Double> result = new LinkedHashMap<>();
-        for (QbafGraph.Argument argument : graph.arguments()) {
-            result.put(argument.id(), strength(graph, argument.id(), memo));
-        }
-        return result;
+    public double strength(double tau, List<Double> attackers, List<Double> supporters) {
+        return combine(tau, aggregate(attackers), aggregate(supporters));
     }
 
-    private double strength(QbafGraph graph, String id, Map<String, Double> memo) {
-        Double known = memo.get(id);
-        if (known != null) {
-            return known;
-        }
-        QbafGraph.Argument argument = graph.argument(id);
-        if (argument.baseScore() == null) {
-            throw new IllegalStateException("The judge has not scored " + id);
-        }
-        double va = aggregate(graph.attackers(id), graph, memo);
-        double vs = aggregate(graph.supporters(id), graph, memo);
-        double value = combine(argument.baseScore(), va, vs);
-        memo.put(id, value);
-        return value;
-    }
-
-    private double aggregate(List<String> ids, QbafGraph graph, Map<String, Double> memo) {
+    private static double aggregate(List<Double> strengths) {
         double total = 0.0;
-        for (String id : ids) {
-            total = total + strength(graph, id, memo) - total * strength(graph, id, memo);
+        for (double v : strengths) {
+            total = total + v - total * v;
         }
         return total;
     }

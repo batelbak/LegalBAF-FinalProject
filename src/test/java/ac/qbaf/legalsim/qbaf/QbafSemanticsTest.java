@@ -219,9 +219,109 @@ class QbafSemanticsTest {
         assertThrows(IllegalArgumentException.class, () -> g.score("P1", ArgumentCategory.OTHER, 1.2));
     }
 
+    /** שורש אחד: המבקש תומך, הממשלה תוקפת, והציון הוא 2σ(V) − 1. */
     @Test
-    void theVerdictIsTheDecisionWithTheHigherFinalStrength() {
-        QbafGraph g = graph();
+    void theScoreOfTheRootDecides() {
+        QbafGraph g = LegalCase.emptyGraph();
+        assertEquals(List.of(QbafGraph.VIOLATION), g.decisions().stream().map(QbafGraph.Argument::id).toList());
+        assertEquals(QbafSemantics.UNDECIDED, new QbafSemantics().rule(g).leading());
+        assertEquals(0, new QbafSemantics().rule(g).score(), DELTA);
+
+        // P1 = 0.6 בעד ו-D1 = 0.8 נגד: הציון 0.6 − 0.8 = −0.2
+        add(g, "P1", "applicant", QbafGraph.VIOLATION, Relation.SUPPORT, 0.6);
+        add(g, "D1", "government", QbafGraph.VIOLATION, Relation.ATTACK, 0.8);
+        Ruling ruling = new QbafSemantics().rule(g);
+        assertEquals(-0.2, ruling.score(), DELTA);
+        assertEquals(0.4, ruling.violationStrength(), DELTA);
+        assertEquals(0.6, ruling.noViolationStrength(), DELTA);
+        assertEquals(LegalCase.NO_VIOLATION, ruling.leading());
+        QbafSemantics.alternatives(g).values().forEach(a -> assertEquals(LegalCase.NO_VIOLATION, a.leading()));
+    }
+
+    /** שורש אחד נותן בדיוק את הציון של שני שורשים שכל טיעון עיקרי עונה לשניהם, גם עם קשתות בין הטיעונים. */
+    @Test
+    void oneRootGivesTheSameScoreAsTwoRootsThatEveryMainPointAnswers() {
+        java.util.Random random = new java.util.Random(7);
+        for (int run = 0; run < 200; run++) {
+            QbafGraph one = LegalCase.emptyGraph();
+            QbafGraph two = LegalCase.emptyTwoRootGraph();
+            for (int i = 0; i < 12; i++) {
+                boolean applicant = random.nextBoolean();
+                String id = "X" + i;
+                String side = applicant ? "applicant" : "government";
+                Map<String, Relation> targets = new java.util.LinkedHashMap<>();
+                for (QbafGraph.Argument earlier : one.partyArguments()) {
+                    if (random.nextDouble() < 0.2) {
+                        targets.put(earlier.id(), earlier.side().equals(side) ? Relation.SUPPORT : Relation.ATTACK);
+                    }
+                }
+                Map<String, Relation> both = new java.util.LinkedHashMap<>(targets);
+                if (targets.isEmpty() || random.nextBoolean()) {
+                    targets.put(QbafGraph.VIOLATION, applicant ? Relation.SUPPORT : Relation.ATTACK);
+                    both.putAll(targets);
+                    both.put(QbafGraph.NO_VIOLATION, applicant ? Relation.ATTACK : Relation.SUPPORT);
+                }
+                double score = random.nextDouble();
+                one.addArgument(id, id, side, targets);
+                one.score(id, ArgumentCategory.OTHER, score);
+                two.addArgument(id, id, side, both);
+                two.score(id, ArgumentCategory.OTHER, score);
+            }
+            Ruling a = new QbafSemantics(new DfQuadSemantics()).rule(one);
+            Ruling b = new QbafSemantics(new DfQuadSemantics()).rule(two);
+            assertEquals(b.score(), a.score(), DELTA);
+            assertEquals(b.leading(), a.leading());
+        }
+    }
+
+    /** שני טיעונים שתוקפים זה את זה: העוצמות מקיימות את אותה נוסחה, והסדר לא משנה. */
+    @Test
+    void argumentsThatAttackEachOtherAreSolvedByTheSameFormula() {
+        QbafGraph g = LegalCase.emptyGraph();
+        add(g, "P1", "applicant", QbafGraph.VIOLATION, Relation.SUPPORT, 0.8);
+        add(g, "D1", "government", QbafGraph.VIOLATION, Relation.ATTACK, 0.5);
+        g.addEdge("P1", "D1", Relation.ATTACK);
+        g.addEdge("D1", "P1", Relation.ATTACK);
+        // p = 0.8(1 − d), d = 0.5(1 − p) → p = 0.4/0.6 = 2/3, d = 1/6
+        Ruling ruling = new QbafSemantics(new DfQuadSemantics()).rule(g);
+        assertEquals(2.0 / 3, ruling.strengths().get("P1"), DELTA);
+        assertEquals(1.0 / 6, ruling.strengths().get("D1"), DELTA);
+        assertEquals(0.5, ruling.score(), DELTA);
+    }
+
+    /** גרפים אקראיים עם הרבה סתירות הדדיות: תמיד יש תשובה, והיא מקיימת את הנוסחה בכל קודקוד. */
+    @Test
+    void everySemanticsSettlesOnGraphsWithMutualAttacks() {
+        java.util.Random random = new java.util.Random(11);
+        for (int run = 0; run < 150; run++) {
+            QbafGraph g = LegalCase.emptyGraph();
+            int size = 4 + random.nextInt(20);
+            for (int i = 0; i < size; i++) {
+                boolean applicant = random.nextBoolean();
+                add(g, "X" + i, applicant ? "applicant" : "government", QbafGraph.VIOLATION,
+                        applicant ? Relation.SUPPORT : Relation.ATTACK, random.nextInt(21) / 20.0);
+            }
+            for (int k = 0; k < 2 * size; k++) {
+                String from = "X" + random.nextInt(size);
+                String to = "X" + random.nextInt(size);
+                if (!g.argument(from).side().equals(g.argument(to).side()) && g.canAddEdge(from, to)) {
+                    g.addEdge(from, to, Relation.ATTACK);
+                }
+            }
+            for (GradualSemantics s : QbafSemantics.all()) {
+                Map<String, Double> sigma = s.strengths(g);
+                for (QbafGraph.Argument a : g.arguments()) {
+                    assertEquals(s.strength(a.baseScore(), g.attackers(a.id()).stream().map(sigma::get).toList(),
+                            g.supporters(a.id()).stream().map(sigma::get).toList()), sigma.get(a.id()), 1e-9, s.name());
+                }
+            }
+        }
+    }
+
+    /** ריצות ישנות עם שני שורשים: ההחלטה שהעוצמה הסופית שלה גבוהה יותר. */
+    @Test
+    void aSavedTwoRootGraphIsDecidedByTheHigherFinalStrength() {
+        QbafGraph g = LegalCase.emptyTwoRootGraph();
         assertEquals(List.of(QbafGraph.VIOLATION, QbafGraph.NO_VIOLATION),
                 g.decisions().stream().map(QbafGraph.Argument::id).toList());
         // בלי טיעונים שתי ההחלטות ב-0.5: תיקו
@@ -237,7 +337,7 @@ class QbafSemanticsTest {
         assertEquals(0.5 - 0.5 * 0.2, ruling.violationStrength(), DELTA);
         assertEquals(0.5 + 0.5 * 0.8, ruling.noViolationStrength(), DELTA);
         assertEquals(LegalCase.NO_VIOLATION, ruling.leading());
-        assertEquals(ruling.violationStrength() - ruling.noViolationStrength(), ruling.margin(), DELTA);
+        assertEquals(ruling.violationStrength() - ruling.noViolationStrength(), ruling.score(), DELTA);
 
         // P2 של המבקש תוקף את NV (0.9) ומחליש אותו: תוקפים 0.9 מול תומכים 0.8 → σ(NV) = 0.5 − 0.5·0.1 = 0.45
         add(g, "P2", "applicant", QbafGraph.NO_VIOLATION, Relation.ATTACK, 0.9);
@@ -249,7 +349,7 @@ class QbafSemanticsTest {
 
     @Test
     void decisionNodesHaveNoOutgoingEdgesAndCannotBeMerged() {
-        QbafGraph g = graph();
+        QbafGraph g = LegalCase.emptyTwoRootGraph();
         add(g, "P1", "applicant", QbafGraph.VIOLATION, Relation.SUPPORT, 0.5);
         assertTrue(!g.canAddEdge(QbafGraph.VIOLATION, QbafGraph.NO_VIOLATION));
         assertTrue(!g.canAddEdge(QbafGraph.NO_VIOLATION, "P1"));

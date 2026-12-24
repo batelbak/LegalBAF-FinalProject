@@ -46,7 +46,7 @@ public final class InteractiveHearing {
     /** הערך של agent באירוע present כשהטיעון הוא של המשתמש. */
     public static final String USER = "user";
 
-    /** נקודת מפנה: אחרי הטיעון הזה ההכרעה המובילה התהפכה מ-from אל to. margin: σ(V) − σ(NV) אחריו. */
+    /** נקודת מפנה: אחרי הטיעון הזה ההכרעה המובילה התהפכה מ-from אל to. margin: הציון אחריו. */
     public record TippingPoint(int round, String argumentId, String from, String to, double margin) {
     }
 
@@ -207,7 +207,7 @@ public final class InteractiveHearing {
         if (!QbafSemantics.UNDECIDED.equals(ruling.leading())) {
             if (s.lastLead != null && !s.lastLead.equals(ruling.leading())) {
                 s.tippingPoints.add(new TippingPoint(s.round, argumentId, s.lastLead, ruling.leading(),
-                        ruling.margin()));
+                        ruling.score()));
             }
             s.lastLead = ruling.leading();
         }

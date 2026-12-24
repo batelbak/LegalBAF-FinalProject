@@ -30,18 +30,23 @@ public record LegalCase(
     public static final String VIOLATION = "violation";
     public static final String NO_VIOLATION = "no_violation";
 
-    /** הטקסט של קודקוד ההחלטה V. */
+    /** הטקסט של השורש V. */
     public static final String VIOLATION_TEXT =
             "There has been a violation of Article 10 of the Convention.";
-    /** הטקסט של קודקוד ההחלטה NV. */
+    /** הטקסט של השורש השני NV, בריצות שנשמרו עם שני שורשים. */
     public static final String NO_VIOLATION_TEXT =
             "There has been no violation of Article 10 of the Convention.";
 
     /**
-     * גרף שיש בו רק את שני קודקודי ההחלטה V ו-NV, עם ציון בסיס ניטרלי. את הטיעונים מכניסים הסוכנים:
-     * כל טיעון תוקף או תומך בהחלטה או בטיעון קודם.
+     * גרף שיש בו רק את השורש, הטענה שיש הפרה, עם ציון בסיס ניטרלי. את הטיעונים מכניסים הסוכנים:
+     * כל טיעון תוקף או תומך בשורש ו/או בטיעונים אחרים.
      */
     public static QbafGraph emptyGraph() {
+        return new QbafGraph(VIOLATION_TEXT);
+    }
+
+    /** גרף ריק עם שני השורשים V ו-NV, לקריאת ריצות שנשמרו לפני המעבר לשורש אחד. */
+    public static QbafGraph emptyTwoRootGraph() {
         return new QbafGraph(VIOLATION_TEXT, NO_VIOLATION_TEXT);
     }
 }

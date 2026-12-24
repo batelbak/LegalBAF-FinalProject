@@ -71,17 +71,17 @@ public final class SimulationRun {
     }
 
     private static void print(Result r) {
-        System.out.printf("  predicted=%s%s  actual=%s  sigma(V)=%.3f  sigma(NV)=%.3f%n", r.predicted(),
+        System.out.printf("  predicted=%s%s  actual=%s  score=%+.3f%n", r.predicted(),
                 QbafSemantics.isCloseCall(r.violationStrength(), r.noViolationStrength()) ? " (too close to call)" : "",
-                r.actual(),
-                r.violationStrength(), r.noViolationStrength());
+                r.actual(), r.score());
         for (RoundState s : r.timeline()) {
-            System.out.printf("  after round %d: %d arguments, leading=%s, sigma(V)=%.3f, sigma(NV)=%.3f%n",
-                    s.round(), s.arguments(), s.leading(), s.violationStrength(), s.noViolationStrength());
+            System.out.printf("  after round %d: %d arguments, leading=%s, score=%+.3f%n",
+                    s.round(), s.arguments(), s.leading(),
+                    QbafSemantics.score(s.violationStrength(), s.noViolationStrength()));
         }
         Comparison c = r.comparison();
         if (c.recorded() != null) {
-            System.out.printf("  real submissions: predicted=%s  margin %.2f  (simulation margin %.2f)%n",
+            System.out.printf("  real submissions: predicted=%s  score %+.2f  (simulation score %+.2f)%n",
                     c.recorded().predicted(), c.recorded().margin(), c.simulated().margin());
         }
         System.out.printf("  leader changed in rounds %s, settled from round %s%n",

@@ -3,7 +3,9 @@ package ac.qbaf.legalsim.report;
 import ac.qbaf.legalsim.agents.JudgeAgent.ScoredArgument;
 import ac.qbaf.legalsim.data.LegalCase;
 import ac.qbaf.legalsim.qbaf.QbafGraph;
+import ac.qbaf.legalsim.qbaf.QbafSemantics;
 import ac.qbaf.legalsim.qbaf.QbafSemantics.Ruling;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.SerializationFeature;
 
@@ -20,7 +22,7 @@ import java.util.Map;
 public final class GraphReport {
     /**
      * טיעון בגרף. strength: הציון שהשופט נתן; baseScore: τ; finalStrength: σ אחרי DF-QuAD.
-     * edges: הקשתות היוצאות (attack / support) אל V / NV ו/או אל טיעונים אחרים. depth: המרחק הקצר ביותר
+     * edges: הקשתות היוצאות (attack / support) אל השורש V ו/או אל טיעונים אחרים. depth: המרחק הקצר ביותר
      * מקודקוד החלטה. factor, secondFactor, concession: ראו ScoredArgument.
      */
     public record ArgumentView(String id, String side, String text, String category, double strength,
@@ -33,17 +35,22 @@ public final class GraphReport {
     public record PrunedView(String id, String side, String text, String duplicateOf) {
     }
 
-    /** קודקוד החלטה: V או NV, עם הטקסט שלו ו-σ. */
+    /** שורש: V, ובריצות ישנות גם NV, עם הטקסט שלו ו-σ. */
     public record DecisionView(String id, String text, String outcome, double strength) {
     }
 
     /**
-     * violationStrength: σ(V). noViolationStrength: σ(NV). ההכרעה היא ההחלטה שהעוצמה שלה גבוהה יותר.
-     * closeCall: הפער ביניהן קטן מ-QbafSemantics.CLOSE_CALL.
+     * violationStrength: σ(V). noViolationStrength: 1 − σ(V), ובריצות ישנות σ(NV). ההכרעה היא זו שהעוצמה שלה גבוהה יותר.
+     * closeCall: הציון קרוב ל-0 יותר מ-QbafSemantics.CLOSE_CALL.
      */
     public record Report(String caseId, String title, List<DecisionView> decisions, String actualOutcome,
                          String predictedOutcome, double violationStrength, double noViolationStrength,
                          List<ArgumentView> arguments, List<PrunedView> pruned, boolean closeCall) {
+        /** הציון מ-−1 עד 1 (QbafSemantics.score). נשמר בקובץ, ומחושב מחדש בקריאה. */
+        @JsonProperty(access = JsonProperty.Access.READ_ONLY)
+        public double score() {
+            return QbafSemantics.score(violationStrength, noViolationStrength);
+        }
     }
 
     private static final ObjectMapper JSON = new ObjectMapper().enable(SerializationFeature.INDENT_OUTPUT);

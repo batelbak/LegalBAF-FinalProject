@@ -49,16 +49,29 @@ def strengths(arguments, formula):
     for a in arguments:
         for e in a["edges"]:
             incoming.setdefault(e["to"], {"support": [], "attack": []})[e["relation"]].append(a["id"])
-    known = {}
+    known, waiting = dict(base), list(base)
 
-    def strength(node):
-        if node not in known:
-            links = incoming.get(node, {"support": [], "attack": []})
-            known[node] = formula(base[node], [strength(i) for i in links["support"]],
-                                  [strength(i) for i in links["attack"]])
-        return known[node]
+    def move(node):
+        links = incoming.get(node, {"support": [], "attack": []})
+        return formula(base[node], [known[i] for i in links["support"]], [known[i] for i in links["attack"]])
 
-    return {node: strength(node) for node in base}
+    # From the leaves up. What is left has arguments that attack each other: every one starts at its base score and
+    # they move together towards the formula until nothing changes, as in GradualSemantics.java.
+    while waiting:
+        ready = [n for n in waiting if not any(i in waiting for ids in incoming.get(n, {}).values() for i in ids)]
+        if not ready:
+            break
+        for node in ready:
+            known[node] = move(node)
+        waiting = [n for n in waiting if n not in ready]
+    change = 1 if waiting else 0
+    for _ in range(100_000):
+        if change < 1e-13:
+            return known
+        steps = {n: 0.5 * (move(n) - known[n]) for n in waiting}
+        change = max(map(abs, steps.values()))
+        known.update({n: known[n] + step for n, step in steps.items()})
+    raise ValueError("the strengths did not settle")
 
 
 def verdict(v, nv):

@@ -35,7 +35,7 @@ public enum Language {
 
     public String forParty() {
         return "The language of this hearing is " + label + ". Write the text of every argument in clear, formal legal "
-                + label + ", whatever language the facts or earlier arguments are in. Keep ids such as V, NV, A1 and G1 "
+                + label + ", whatever language the facts or earlier arguments are in. Keep ids such as V, A1 and G1 "
                 + "exactly as given.";
     }
 
