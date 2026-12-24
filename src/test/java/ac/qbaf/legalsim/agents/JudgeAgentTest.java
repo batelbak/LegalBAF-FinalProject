@@ -306,6 +306,72 @@ class JudgeAgentTest {
                 Map.of("A1", List.of("V", "G1"), "G1", List.of("V", "A1"), "A2", List.of("A1"), "G2", List.of("A2")));
     }
 
+    @Test
+    void theOutlineOfASidePlacesReasonsUnderTheirHeading() {
+        String[] seen = new String[1];
+        PartyAgent agent = new PartyAgent(m -> null,
+                message -> new Links(List.of(new Link(label(message, "a1"), List.of("V")),
+                        new Link(label(message, "a2"), List.of("V", label(message, "g1"))))),
+                message -> {
+                    seen[0] = message;
+                    String a1 = message.contains("S1: a1") ? "S1" : message.contains("S2: a1") ? "S2" : message.contains("S3: a1") ? "S3" : "S4";
+                    String a2 = message.contains("S1: a2") ? "S1" : message.contains("S2: a2") ? "S2" : message.contains("S3: a2") ? "S3" : "S4";
+                    return new PartyAgent.Outline(List.of(new PartyAgent.Place(a1, "r", ""), new PartyAgent.Place(a2, "r", a1)));
+                }) {
+            @Override
+            public String side() {
+                return "applicant";
+            }
+
+            @Override
+            public String decision() {
+                return LegalCase.VIOLATION;
+            }
+
+            @Override
+            public String role() {
+                return "prosecutor";
+            }
+
+            @Override
+            protected String idPrefix() {
+                return "A";
+            }
+
+            @Override
+            protected String simulatedIdPrefix() {
+                return "P";
+            }
+
+            @Override
+            protected List<String> submissionsOf(LegalCase legalCase) {
+                return legalCase.applicantSubmissions();
+            }
+
+            @Override
+            protected String brief() {
+                return "";
+            }
+        };
+        Map<String, List<String>> links = agent.linkSubmissions("facts", FOUR);
+        assertEquals(Map.of("A1", List.of("V"), "A2", List.of("V", "G1", "A1")), links);
+        assertFalse(seen[0].contains("g1"), "the outline shows one side only");
+        assertEquals(List.of("G1", "A1"), RecordedHearing.newStructure(FOUR, links).get("A2"));
+    }
+
+    /** הרוב אומר שהטענה היא נימוק, אבל לא לאותה טענה: היא הולכת אל הכותרת הרחבה יותר, ובלי כזאת אין קישור. */
+    @Test
+    void splitVotesOnTheHeadingGoToTheWiderOne() {
+        List<PartyAgent.Submission> order = List.of(
+                new PartyAgent.Submission("A1", "applicant", "a1"), new PartyAgent.Submission("A2", "applicant", "a2"),
+                new PartyAgent.Submission("A3", "applicant", "a3"), new PartyAgent.Submission("A4", "applicant", "a4"));
+        Map<String, List<String>> links = PartyAgent.majority(order, List.of(
+                Map.of("A1", List.of("V"), "A2", List.of("V"), "A3", List.of("A1"), "A4", List.of("A1")),
+                Map.of("A1", List.of("V"), "A2", List.of("V"), "A3", List.of("A2"), "A4", List.of("A1")),
+                Map.of("A1", List.of("V"), "A2", List.of("A1"), "A3", List.of("V"), "A4", List.of("V"))));
+        assertEquals(Map.of("A1", List.of("V"), "A2", List.of("V"), "A3", List.of("A1"), "A4", List.of("A1")), links);
+    }
+
     /** המודל עונה עם המזהים המעורבבים, והתוצאה חוזרת למזהים הרגילים. */
     @Test
     void shuffledIdsAreTranslatedBack() {

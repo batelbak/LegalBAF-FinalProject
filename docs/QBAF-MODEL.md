@@ -48,7 +48,7 @@ The agent chooses **whether** an argument speaks to the claim. If a model answer
 
 Until December 2026 the graphs of real cases were almost flat. Reading four cases by hand showed two causes. The agents were asked one question, "which nodes does this respond to?", and never once linked an argument to another one of its own side that it was a reason for. And when two arguments answered each other, the code dropped both links, because the graph had to be acyclic. Now:
 
-- **Three questions instead of one** (`PartyAgent.Link`): which argument of your own side is this a reason for, which arguments of the other side does it answer, and is it a main point.
+- **Two separate questions.** First, for each submission: which arguments of the other side does it answer, and does it stand on its own (`PartyAgent.Link`)? Then, with only the side's own submissions in view: arrange them as an outline, with reasons under the conclusion they help to prove (`PartyAgent.Outline`). Asked together, the model placed no reasons at all in most answers and nearly every one in a few. If most of the three votes call a submission a reason but name different headings, it goes under the one named most often, then the wider one (`PartyAgent.majority`).
 - **Arguments that contradict each other** attack each other, and both edges stay. This is the symmetric "rebuttal" of argumentation theory. An argument that only weakens another one, without the reverse, gives one edge ("undercutting").
 - **Support never runs in a circle.** An argument can't make itself stronger.
 

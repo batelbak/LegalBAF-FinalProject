@@ -10,7 +10,8 @@ Four rows come from the two runs:
   3  old links, one root   the old run, with every link to V or NV read as one link to V
   4  new links, one root   the new run as it was saved
 
-The cases are the first ids of data/hudoc-sample/ids.txt, which holds no outcomes.
+The cases are the first ids of data/hudoc-sample/ids.txt, which holds no outcomes. With --shape-only --ids, any other
+cases: then the real outcomes are never read, and only the shape is printed.
 """
 import argparse
 import json
@@ -65,18 +66,25 @@ def verdict(value):
 
 
 def depths(arguments):
-    """Argument -> links on its shortest way to a root."""
-    depth, layer = {}, set(ROOTS)
-    while layer:
-        layer = {a["id"] for a in arguments if a["id"] not in depth and any(e["to"] in layer for e in a["edges"])}
-        depth |= {i: max(depth.values(), default=0) + 1 for i in layer}
-    return depth
+    """Argument -> layer: under the root if it answers the root, else under the argument it is a reason for, else under
+    the nearest one it attacks. The same as in graph-view.html."""
+    side = {a["id"]: a["side"] for a in arguments}
+    depth, changed = dict.fromkeys(ROOTS, 0), True
+    while changed:
+        changed = False
+        for a in arguments:
+            own = [e for e in a["edges"] if side.get(e["to"]) == a["side"]]
+            above = [depth[e["to"]] for e in ([] if answers_root(a) else own or a["edges"]) if e["to"] in depth]
+            layer = 1 if answers_root(a) else min(above) + 1 if above else None
+            if layer and depth.get(a["id"]) != layer:
+                depth[a["id"]], changed = layer, True
+    return {i: d for i, d in depth.items() if i not in ROOTS}
 
 
 def row(graphs, truth):
-    """The numbers of one version. graphs: case id -> arguments."""
+    """The numbers of one version. graphs: case id -> arguments. truth is empty when only the shape is wanted."""
     scores = {i: score(g) for i, g in graphs.items()}
-    hits = {o: [verdict(scores[i]) == o for i in graphs if truth[i] == o] for o in accuracy_score.OUTCOMES}
+    hits = {o: [verdict(scores[i]) == o for i in graphs if truth.get(i) == o] for o in accuracy_score.OUTCOMES}
     arguments = [a for g in graphs.values() for a in g]
     depth = [d for g in graphs.values() for d in depths(g).values()]
     side = {(i, a["id"]): a["side"] for i, g in graphs.items() for a in g}
@@ -90,7 +98,7 @@ def row(graphs, truth):
         "links per argument": len(links) / len(arguments),
         "supports": sum(links), "attacks": len(links) - sum(links),
         "deeper than 1": sum(d > 1 for d in depth) / len(arguments),
-        "deepest": max(depth),
+        "deepest": statistics.mean(max(depths(g).values()) for g in graphs.values()),
         "flat changes": sum(verdict(scores[i]) != verdict(score(flat(g))) for i, g in graphs.items()),
         "verdicts": {i: verdict(s) for i, s in scores.items()},
     }
@@ -119,24 +127,29 @@ def main():
     args = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     args.add_argument("old", type=pathlib.Path)
     args.add_argument("new", type=pathlib.Path, nargs="?", help="leave out to print only rows 1 and 3")
+    args.add_argument("--ids", nargs="+", help="these cases instead of the first ones; needs --shape-only")
+    args.add_argument("--shape-only", action="store_true", help="don't read the real outcomes")
     args.add_argument("--first", type=int, default=40, help="how many ids of data/hudoc-sample/ids.txt")
     args = args.parse_args()
-    ids = (ROOT / "data/hudoc-sample/ids.txt").read_text(encoding="utf-8").split()[:args.first]
+    if args.ids and not args.shape_only:
+        raise SystemExit("--ids needs --shape-only: the outcomes are only for the fixed table cases")
+    ids = args.ids or (ROOT / "data/hudoc-sample/ids.txt").read_text(encoding="utf-8").split()[:args.first]
     old, new = load(args.old, ids), load(args.new, ids) if args.new else {}
     missing = [i for i in ids if i not in old or (args.new and i not in new)]
     if missing:
         raise SystemExit(f"{len(missing)} of {len(ids)} cases are missing: {' '.join(missing)}")
-    truth = {i: o for i, o in accuracy_score.load_truth().items() if i in ids}
+    truth = {} if args.shape_only else {i: o for i, o in accuracy_score.load_truth().items() if i in ids}
     table = rows(old, new, truth)
-    print(f"{len(ids)} cases. Always 'violation': "
+    print(f"{len(ids)} cases." if args.shape_only else f"{len(ids)} cases. Always 'violation': "
           + ", ".join(f"{sum(t == o for t in truth.values()) if o == 'violation' else 0}/"
                       f"{sum(t == o for t in truth.values())} {o}" for o in accuracy_score.OUTCOMES) + ", balanced 50.0")
     for name, r in table.items():
-        print(f"\n{name}\n  right: " + ", ".join(f"{h}/{n} {o}" for o, (h, n) in r["hits"].items())
-              + f"; balanced {r['balanced']:.1f}; too close to call {r['close']}; median distance from 0 {r['median score']:.3f}")
+        right = "" if args.shape_only else "right: " + ", ".join(
+            f"{h}/{n} {o}" for o, (h, n) in r["hits"].items()) + f"; balanced {r['balanced']:.1f}; "
+        print(f"\n{name}\n  {right}too close to call {r['close']}; median distance from 0 {r['median score']:.3f}")
         print(f"  arguments that answer another argument {r['answer another argument']:.0%}; links between arguments "
               f"{r['links per argument']:.2f} per argument ({r['attacks']} attacks, {r['supports']} supports)")
-        print(f"  not directly at the root {r['deeper than 1']:.0%}; deepest {r['deepest']}; verdicts that change when "
+        print(f"  not directly at the root {r['deeper than 1']:.0%}; deepest layer {r['deepest']:.1f} on average; verdicts that change when "
               f"every argument goes straight to the root {r['flat changes']}")
         changed = sum(r["verdicts"][i] != table["1 no change"]["verdicts"][i] for i in ids)
         print(f"  verdicts that differ from row 1: {changed}")

@@ -87,29 +87,25 @@ public abstract class PartyAgent extends Agent {
     public static final int MAX_LINK_TARGETS = 3;
 
     /**
-     * על מה עונה טענה אמיתית. שלוש שאלות נפרדות, כי בשאלה אחת על "יעדים" המודל לא מצא אף תמיכה בין טענות של אותו
-     * צד: במה היא נימוק, למי מהצד השני היא עונה, והאם היא נקודה עיקרית. reason קודם, כדי שהמודל ינמק לפני שהוא בוחר.
+     * על מי מהצד השני עונה טענה אמיתית, והאם היא עומדת בפני עצמה. במה היא נימוק בתוך הצד שלה היא שאלה נפרדת (Outline).
+     * reason קודם, כדי שהמודל ינמק לפני שהוא בוחר.
      */
     public record Link(
             @JsonPropertyDescription("The id of one of your submissions, exactly as given")
             String argumentId,
             @JsonPropertyDescription("One or two short sentences, written before the other answers: what question the "
-                    + "submission is about, which submission of your own side it is a reason for, if any, and which "
-                    + "submissions of the other side take the opposite position on that question")
+                    + "submission is about, and which submissions of the other side take the opposite position on it")
             String reason,
-            @JsonPropertyDescription("The id of the ONE submission of YOUR OWN side that this one is a reason, "
-                    + "example, fact or detail for. An empty string if there is none")
-            String supports,
             @JsonPropertyDescription("The ids of the submissions of the OTHER side that this one contradicts or "
                     + "weakens, at most three. An empty list if there are none")
             List<String> answers,
-            @JsonPropertyDescription("true if this submission is a main point: it speaks to the claim V itself, and "
-                    + "not only through another submission")
+            @JsonPropertyDescription("true if this submission would still be a reason for your side's position had the "
+                    + "other side said nothing. false if it makes sense solely as a reply")
             boolean mainPoint) {
 
         /** יעדים ברשימה אחת: V הוא נקודה עיקרית, וכל השאר קודקודים אחרים. */
         public Link(String argumentId, List<String> targets) {
-            this(argumentId, null, "", targets.stream().filter(t -> !QbafGraph.isDecision(t)).toList(),
+            this(argumentId, null, targets.stream().filter(t -> !QbafGraph.isDecision(t)).toList(),
                     targets.stream().anyMatch(QbafGraph::isDecision));
         }
 
@@ -119,12 +115,29 @@ public abstract class PartyAgent extends Agent {
             if (mainPoint) {
                 all.add(QbafGraph.VIOLATION);
             }
-            all.add(supports);
             if (answers != null) {
                 all.addAll(answers);
             }
             return all.stream().filter(t -> t != null && !t.isBlank()).map(String::strip).distinct().toList();
         }
+    }
+
+    /**
+     * המקום של טענה בין הטענות של הצד שלה: נקודה ראשית, או נימוק לטענה אחרת. זאת שאלה נפרדת, בלי הצד השני:
+     * כשהיא נשאלה יחד עם "למי הטענה עונה", ברוב התשובות המודל לא מצא אף נימוק, ובאחרות מצא כמעט בכולן.
+     */
+    public record Place(
+            @JsonPropertyDescription("The id of one of the submissions, exactly as given")
+            String argumentId,
+            @JsonPropertyDescription("One short sentence, written before under: which conclusion the submission helps "
+                    + "to prove, and whether another submission states that conclusion")
+            String reason,
+            @JsonPropertyDescription("The id of the submission that states that conclusion. An empty string if this "
+                    + "submission is a heading itself")
+            String under) {
+    }
+
+    public record Outline(List<Place> places) {
     }
 
     public record Links(List<Link> links) {
@@ -136,10 +149,12 @@ public abstract class PartyAgent extends Agent {
 
     private final Function<String, Move> llm;
     private final Function<String, Links> linker;
+    private final Function<String, Outline> outliner;
 
     protected PartyAgent() {
         this.llm = message -> Llm.structured(systemPrompt(), message, Move.class, Llm.CREATIVE);
         this.linker = message -> Llm.structured(linkingPrompt(), message, Links.class, Llm.PRECISE);
+        this.outliner = message -> Llm.structured(outlinePrompt(), message, Outline.class, Llm.PRECISE);
     }
 
     /** llm מזויף לטסטים. בלי linker, linkSubmissions מקשר הכול ישירות אל השורש. */
@@ -148,8 +163,15 @@ public abstract class PartyAgent extends Agent {
     }
 
     protected PartyAgent(Function<String, Move> llm, Function<String, Links> linker) {
+        this(llm, linker, null);
+    }
+
+    /** בלי outliner, אף טענה לא מסומנת כנימוק לטענה אחרת של הצד. */
+    protected PartyAgent(Function<String, Move> llm, Function<String, Links> linker,
+                         Function<String, Outline> outliner) {
         this.llm = llm;
         this.linker = linker;
+        this.outliner = outliner;
     }
 
     /** הצד בפסק הדין: applicant / government. */
@@ -313,22 +335,43 @@ public abstract class PartyAgent extends Agent {
                 """ + targetRules() + """
 
                 Each side's submissions were written as a whole, so a submission may answer any submission of \
-                the other side and be a reason for any submission of its own side, wherever they appear in the \
-                list. For each of YOUR submissions answer three separate questions. The answer to one does not \
-                limit the others:
-                1. supports: is it a reason, example, fact or detail for a more general submission of YOUR OWN \
-                side? For example, "the fine was the maximum allowed" is a reason for "the penalty was \
-                disproportionate". If so, give that submission's id. If several fit, give the most specific one. \
-                Never give a submission that is itself a reason for this one.
-                2. answers: which submissions of the OTHER side take the opposite position on the same question, \
-                or lose force if this one is right? Give at most three, the most direct first.
-                3. mainPoint: does it speak to V itself? A submission that is a reason for another one is not a \
-                main point. Neither is one that makes sense solely as a reply (for example "dictionaries do not \
-                list these words as insults", replying to "the words were insulting").
-                Sharing a topic with another submission is not enough for a link: the one must make the other \
-                stronger or weaker. When no other submission fits, the submission is a main point and has no \
-                other links. At least one of your submissions is a main point. Only the ids listed may be used. \
-                In reason, go through the three questions before answering them.""";
+                the other side, wherever it appears in the list. How your own submissions support each other is \
+                asked separately. For each of YOUR submissions answer two separate questions. The answer to one \
+                does not limit the other:
+                1. answers: which submissions of the OTHER side take the opposite position on the same question, \
+                or lose force if this one is right? Go through the other side's submissions one by one. Give at \
+                most three, the most direct first.
+                2. mainPoint: would it still be a reason for your side's position even if the other side had said \
+                nothing? Only a submission that makes sense solely as a reply (for example "dictionaries do not \
+                list these words as insults", replying to "the words were insulting") gets false. A reason for another \
+                of your own submissions gets true.
+                Sharing a topic with another submission is not enough for a link: if one is right, the other must \
+                be weaker. At least one of your submissions is a main point. Only the ids listed may be used. \
+                In reason, go through both questions before answering them.""";
+    }
+
+    /** הסידור של הטענות של צד אחד: מה נקודה ראשית ומה נימוק. בלי הצד השני ובלי העובדות, כדי שזאת תהיה השאלה היחידה. */
+    String outlinePrompt() {
+        return brief() + """
+
+                The written submissions of YOUR side are given, in no particular order. Arrange them as an \
+                outline, the way counsel would structure a pleading: headings, and under each heading the \
+                submissions that help to prove it.
+                - A heading states a conclusion, such as "the interference was not necessary" or "the penalty was \
+                disproportionate".
+                - A submission goes under another one when you could say "the other is right, because of this one": \
+                it gives a reason, example, fact or detail for it. For example, "the fine was the maximum allowed" \
+                goes under "the penalty was disproportionate", and "the article was based on official records" goes \
+                under "the applicant acted in good faith".
+                - An outline may have several levels: a submission that is under a heading may have its own reasons \
+                under it. Give the most specific submission that fits.
+                - A submission is a heading itself when no other submission states the conclusion it helps to prove. \
+                Two submissions on separate questions, such as whether there was a legal basis and whether the \
+                penalty was fair, don't go under each other.
+                - A submission that concedes a point to the other side is a heading, with nothing under it.
+                - Two submissions are never under each other: the more general one is above.
+                Give every submission exactly once, with the one submission it is under, or an empty string for a \
+                heading.""";
     }
 
     /** תיאור הגרף לסוכנים ולשופט: כל קודקוד עם הצד שלו וכל הקשתות שלו. */
@@ -506,24 +549,83 @@ public abstract class PartyAgent extends Agent {
                 result.put(allowed.keySet().iterator().next(), first);
             }
         }
+        List<Submission> own = shuffled.stream().filter(submission -> submission.side().equals(side())).toList();
+        underOwn(own, labels).forEach((id, heading) -> result.merge(id, List.of(heading), PartyAgent::join));
         return result;
+    }
+
+    private static List<String> join(List<String> a, List<String> b) {
+        List<String> all = new ArrayList<>(a);
+        all.addAll(b);
+        return List.copyOf(all);
+    }
+
+    /** טענה → הטענה של אותו צד שהיא נימוק לה. labels: המזהה שהמודל רואה. נקודות ראשיות לא מופיעות. */
+    private Map<String, String> underOwn(List<Submission> own, Map<String, String> labels) {
+        Map<String, String> under = new LinkedHashMap<>();
+        if (outliner == null || own.size() < 2) {
+            return under;
+        }
+        Map<String, String> ids = new HashMap<>();
+        StringBuilder message = new StringBuilder("<submissions>\n");
+        for (Submission s : own) {
+            ids.put(labels.get(s.id()), s.id());
+            message.append(labels.get(s.id())).append(": ").append(s.text()).append('\n');
+        }
+        Outline outline = outliner.apply(message.append("</submissions>").toString());
+        if (outline == null || outline.places() == null) {
+            return under;
+        }
+        for (Place place : outline.places()) {
+            String id = place == null || place.argumentId() == null ? null : ids.get(place.argumentId().strip());
+            String heading = id == null || place.under() == null ? null : ids.get(place.under().strip());
+            if (heading != null && !heading.equals(id)) {
+                under.putIfAbsent(id, heading);
+            }
+        }
+        return under;
     }
 
     /**
      * הקישורים שרוב הערבובים מסכימים עליהם. קישור בודד תלוי הרבה בסדר שבו המודל רואה את הטענות, ולכן קישור
      * שמופיע רק במיעוט הערבובים נחשב רעש. טענה שאין לה אף יעד שהרוב מסכים עליו עונה לשורש.
+     * <p>
+     * נימוק בתוך הצד: אם ברוב הערבובים הטענה היא נימוק למשהו, היא הולכת אל הטענה שנבחרה הכי הרבה פעמים. בתיקו
+     * נבחרת זאת שיותר טענות אחרות הן נימוקים לה, כלומר הכללית יותר, ואם גם זה שווה אין קישור.
      */
     public static Map<String, List<String>> majority(List<Submission> order, List<Map<String, List<String>>> votes) {
+        Map<String, String> side = new HashMap<>();
+        order.forEach(s -> side.put(s.id(), s.side()));
+        Map<String, Map<String, Integer>> own = new HashMap<>();
+        Map<String, Integer> reasonsUnder = new HashMap<>();
         Map<String, List<String>> result = new LinkedHashMap<>();
         for (Submission s : order) {
             Map<String, Integer> count = new LinkedHashMap<>();
             for (Map<String, List<String>> vote : votes) {
-                QbafGraph.oneRoot(vote.getOrDefault(s.id(), List.of())).forEach(t -> count.merge(t, 1, Integer::sum));
+                QbafGraph.oneRoot(vote.getOrDefault(s.id(), List.of())).forEach(t -> {
+                    if (s.side().equals(side.get(t))) {
+                        own.computeIfAbsent(s.id(), id -> new LinkedHashMap<>()).merge(t, 1, Integer::sum);
+                        reasonsUnder.merge(t, 1, Integer::sum);
+                    } else {
+                        count.merge(t, 1, Integer::sum);
+                    }
+                });
             }
-            List<String> agreed = count.entrySet().stream().filter(e -> e.getValue() * 2 > votes.size())
-                    .map(Map.Entry::getKey).toList();
-            result.put(s.id(), agreed.isEmpty() ? List.of(QbafGraph.VIOLATION) : agreed);
+            result.put(s.id(), count.entrySet().stream().filter(e -> e.getValue() * 2 > votes.size())
+                    .map(Map.Entry::getKey).toList());
         }
+        own.forEach((id, headings) -> {
+            if (headings.values().stream().mapToInt(Integer::intValue).sum() * 2 > votes.size()) {
+                int most = java.util.Collections.max(headings.values());
+                List<String> best = headings.keySet().stream().filter(t -> headings.get(t) == most).toList();
+                int widest = best.stream().mapToInt(reasonsUnder::get).max().orElseThrow();
+                List<String> general = best.stream().filter(t -> reasonsUnder.get(t) == widest).toList();
+                if (general.size() == 1) {
+                    result.merge(id, general, PartyAgent::join);
+                }
+            }
+        });
+        result.replaceAll((id, targets) -> targets.isEmpty() ? List.of(QbafGraph.VIOLATION) : targets);
         return result;
     }
 
@@ -547,7 +649,7 @@ public abstract class PartyAgent extends Agent {
         labels.forEach((id, label) -> ids.put(label, id));
         Function<String, String> original = s -> s == null ? null : ids.getOrDefault(s.strip(), s);
         return new Links(links.links().stream().map(link -> link == null ? null
-                : new Link(original.apply(link.argumentId()), link.reason(), original.apply(link.supports()),
+                : new Link(original.apply(link.argumentId()), link.reason(),
                 link.answers() == null ? null : link.answers().stream().map(original).toList(),
                 link.mainPoint())).toList());
     }
@@ -576,7 +678,14 @@ public abstract class PartyAgent extends Agent {
                     + " arguments as targets, which is not a real link. Give only the "
                     + "one or two arguments it directly answers, if any."), allowed, result);
         }
-        return result.getOrDefault(id, fallback);
+        List<Submission> own = new ArrayList<>(graph.partyArguments().stream().filter(a -> side().equals(a.side()))
+                .map(a -> new Submission(a.id(), a.side(), a.text())).toList());
+        own.add(new Submission(id, side(), text));
+        Map<String, String> sameIds = new HashMap<>();
+        own.forEach(s -> sameIds.put(s.id(), s.id()));
+        String heading = underOwn(own, sameIds).get(id);
+        List<String> links = result.getOrDefault(id, fallback);
+        return heading == null ? links : join(links.stream().filter(t -> !QbafGraph.isDecision(t)).toList(), List.of(heading));
     }
 
     private static boolean speaksToTheClaim(Map<String, List<String>> links) {
