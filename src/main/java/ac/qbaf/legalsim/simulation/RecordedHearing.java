@@ -13,7 +13,6 @@ import ac.qbaf.legalsim.qbaf.QbafGraph.Edge;
 import ac.qbaf.legalsim.qbaf.QbafSemantics;
 import ac.qbaf.legalsim.qbaf.QbafSemantics.Alternative;
 import ac.qbaf.legalsim.qbaf.QbafSemantics.Ruling;
-import com.fasterxml.jackson.annotation.JsonProperty;
 
 import java.util.ArrayDeque;
 import java.util.ArrayList;
@@ -34,7 +33,7 @@ import java.util.function.Predicate;
  * <p>
  * כל טענה נכנסת לגרף על ידי הסוכן של הצד שלה, עם קשת אל כל קודקוד שהיא עונה לו. המבנה
  * (structure: מזהה → יעדים) נקבע מראש על ידי הסוכנים (PartyAgent.linkSubmissions) ונשמר; בלי מבנה כל טענה
- * מצביעה ישירות על השורש. מבנה שנשמר עם שני שורשים (V ו-NV) נבנה כמו שנשמר (twoRoots). אחרי כל טענה השופט מחיל את ההערכה השמורה שלו: טענה שהוא סימן ככפילות של טענה קודמת
+ * מצביעה ישירות על השורש. מבנה שנשמר לפי הכללים הישנים נבנה כמו שנשמר (hasOldRules). אחרי כל טענה השופט מחיל את ההערכה השמורה שלו: טענה שהוא סימן ככפילות של טענה קודמת
  * ממוזגת אליה, ולכל טענה אחרת נקבע ציון הבסיס. ההכרעה מחושבת מחדש על הגרף אחרי כל צעד.
  * <p>
  * האירועים כאן משותפים גם לסימולציה (TrialSimulation), כך שהפרונטאנד מנגן את שניהם באותה דרך.
@@ -77,15 +76,11 @@ public final class RecordedHearing {
     /**
      * סוף הדיון: ההכרעה מול פסק הדין האמיתי. semantics: הסמנטיקה שלפיה הוכרע.
      * alternatives: σ(V), σ(NV) וההכרעה תחת כל אחת מהסמנטיקות שבמאמר. closeCall: הציון קרוב ל-0 יותר מ-CLOSE_CALL.
+     * score: הציון מ-−1 עד 1.
      */
     public record Verdict(String type, double violationStrength, double noViolationStrength,
                           Map<String, Double> strengths, String predicted, String actual, String semantics,
-                          Map<String, Alternative> alternatives, boolean closeCall) {
-        /** הציון מ-−1 עד 1 (QbafSemantics.score). נשמר בקובץ, ומחושב מחדש בקריאה. */
-        @JsonProperty(access = JsonProperty.Access.READ_ONLY)
-        public double score() {
-            return QbafSemantics.score(violationStrength, noViolationStrength);
-        }
+                          Map<String, Alternative> alternatives, boolean closeCall, double score) {
     }
 
     /** תוצאת הבנייה: הגרף הסופי (עם ציונים), האירועים, והטענות שמוזגו (כפיל → מקור). */
@@ -111,18 +106,21 @@ public final class RecordedHearing {
     }
 
     /**
-     * המבנה כמו שהגרף משתמש בו. מבנה של שורש אחד עובר את כללי הגרף (graphRules), ומבנה שנשמר עם שני שורשים
+     * המבנה כמו שהגרף משתמש בו. מבנה חדש עובר את כללי הגרף (graphRules), ומבנה שנשמר לפי הכללים הישנים
      * נקרא לפי הכלל של אז (oldRules), כדי שריצה שמורה תיראה בדיוק כמו שהייתה. structure == null: null.
      */
     public static Map<String, List<String>> read(List<Submission> base, Map<String, List<String>> structure) {
-        return structure == null ? null : twoRoots(structure) ? oldRules(base, structure) : graphRules(base, structure);
+        return structure == null ? null : hasOldRules(structure) ? oldRules(base, structure) : graphRules(base, structure);
     }
 
-    /** המבנה של ריצה חדשה, מתוך הקישורים שהסוכנים נתנו: שורש אחד (QbafGraph.oneRoot) לפי כללי הגרף. */
+    /**
+     * המבנה של ריצה חדשה, מתוך הקישורים שהסוכנים נתנו, לפי כללי הגרף. V במבנה אומר "נקודה עיקרית", לשני הצדדים
+     * (QbafGraph.oneRoot). הסוכן מכוון אותה לשורש של הצד שלו (PartyAgent.present), ולכן אותו מבנה מתאים לשורש אחד ולשניים.
+     */
     public static Map<String, List<String>> newStructure(List<Submission> base, Map<String, List<String>> links) {
-        Map<String, List<String>> oneRoot = new LinkedHashMap<>(links);
-        oneRoot.replaceAll((id, targets) -> QbafGraph.oneRoot(targets));
-        return graphRules(base, oneRoot);
+        Map<String, List<String>> all = new LinkedHashMap<>(links);
+        all.replaceAll((id, targets) -> QbafGraph.oneRoot(targets));
+        return graphRules(base, all);
     }
 
     /**
@@ -165,7 +163,7 @@ public final class RecordedHearing {
     }
 
     /**
-     * הכלל של הריצות עם שני שורשים: הקישורים נבדקים לפי הסדר, וקישור שסוגר מעגל מושמט. כך הטענה הראשונה ברשימה
+     * הכלל של הריצות הישנות: הקישורים נבדקים לפי הסדר, וקישור שסוגר מעגל מושמט. כך הטענה הראשונה ברשימה
      * ניצחה, ולכן הכלל לא משמש ריצות חדשות. היעד "C" מהגרסה הראשונה מומר לשורש של הצד.
      */
     private static Map<String, List<String>> oldRules(List<Submission> base, Map<String, List<String>> structure) {
@@ -188,17 +186,12 @@ public final class RecordedHearing {
     }
 
     /**
-     * האם המבנה נשמר לפני המעבר לשורש אחד: יש בו יעד NV, או היעד "C" מהגרסה הראשונה, או שאין מבנה בכלל
-     * (הריצות הראשונות). בריצה חדשה תמיד יש מבנה, ובו רק V. מבנה ישן שבמקרה לא היה בו NV נקרא עם שורש אחד,
-     * וההכרעה זהה: NV בלי קשתות נשאר 0.5.
+     * האם המבנה נשמר לפי הכללים הישנים: יש בו יעד NV, או היעד "C" מהגרסה הראשונה, או שאין מבנה בכלל
+     * (הריצות הראשונות). בריצה חדשה תמיד יש מבנה, ונקודה עיקרית של כל צד כתובה בו כ-V.
      */
-    public static boolean twoRoots(Map<String, List<String>> structure) {
+    public static boolean hasOldRules(Map<String, List<String>> structure) {
         return structure == null || structure.values().stream().flatMap(List::stream)
                 .anyMatch(target -> QbafGraph.NO_VIOLATION.equals(target) || LEGACY_CLAIM.equals(target));
-    }
-
-    private static String root(String side, boolean twoRoots) {
-        return twoRoots ? QbafGraph.decisionOf(side) : QbafGraph.VIOLATION;
     }
 
     private static Map<String, List<String>> without(Map<String, List<String>> links, BiPredicate<String, String> dropped) {
@@ -268,7 +261,7 @@ public final class RecordedHearing {
     public static QbafGraph graph(LegalCase legalCase, Map<String, List<String>> raw) {
         List<Submission> base = order(legalCase);
         Map<String, List<String>> structure = read(base, raw);
-        QbafGraph graph = (twoRoots(raw) ? LegalCase.emptyTwoRootGraph() : LegalCase.emptyGraph());
+        QbafGraph graph = hasOldRules(raw) ? LegalCase.emptySavedGraph() : LegalCase.emptyGraph();
         ProsecutorAgent prosecutor = new ProsecutorAgent(m -> null);
         DefenseAgent defense = new DefenseAgent(m -> null);
         for (Submission s : order(legalCase, structure)) {
@@ -292,7 +285,7 @@ public final class RecordedHearing {
         Map<String, ScoredArgument> byId = new HashMap<>();
         assessment.forEach(s -> byId.put(s.argument().id(), s));
 
-        QbafGraph graph = (twoRoots(raw) ? LegalCase.emptyTwoRootGraph() : LegalCase.emptyGraph());
+        QbafGraph graph = hasOldRules(raw) ? LegalCase.emptySavedGraph() : LegalCase.emptyGraph();
         List<Object> events = new ArrayList<>();
         Map<String, String> pruned = new LinkedHashMap<>();
         int round = 0;
@@ -378,12 +371,11 @@ public final class RecordedHearing {
         Ruling ruling = judge.decide(graph);
         return new Verdict("verdict", ruling.violationStrength(), ruling.noViolationStrength(), ruling.strengths(),
                 ruling.leading(), legalCase.outcome(), judge.semanticsName(), QbafSemantics.alternatives(graph),
-                ruling.closeCall());
+                ruling.closeCall(), ruling.score());
     }
 
     /**
-     * היעדים מהמבנה שכבר נמצאים בגרף (יעד שמוזג מוחלף במקור שלו); בלי אף יעד תקין: השורש (בגרף ישן, זה
-     * של הצד שלה).
+     * היעדים מהמבנה שכבר נמצאים בגרף (יעד שמוזג מוחלף במקור שלו); בלי אף יעד תקין: השורש של הצד שלה.
      */
     private static List<String> targets(QbafGraph graph, Map<String, List<String>> structure, Submission s,
                                         Map<String, String> pruned) {
@@ -398,7 +390,7 @@ public final class RecordedHearing {
             }
         }
         if (targets.isEmpty()) {
-            targets.add(root(s.side(), graph.contains(QbafGraph.NO_VIOLATION)));
+            targets.add(graph.root(s.side()));
         }
         return List.copyOf(targets);
     }

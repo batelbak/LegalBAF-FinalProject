@@ -7,7 +7,7 @@ import java.util.function.Function;
 
 /**
  * סוכן ההגנה: חורים בראיות וטיעוני נגד.
- * בתיקי סעיף 10 הנאשם הוא המדינה, ולכן ההגנה היא צד הממשלה: היא תוקפת את השורש V (הטענה שיש הפרה), ותוקפת את טיעוני המבקש.
+ * בתיקי סעיף 10 הנאשם הוא המדינה, ולכן ההגנה היא צד הממשלה: היא תומכת בשורש NV (אין הפרה), ותוקפת את טיעוני המבקש.
  */
 public class DefenseAgent extends PartyAgent {
     public static final String SIDE = "government";

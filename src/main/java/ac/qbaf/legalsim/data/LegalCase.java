@@ -33,20 +33,33 @@ public record LegalCase(
     /** הטקסט של השורש V. */
     public static final String VIOLATION_TEXT =
             "There has been a violation of Article 10 of the Convention.";
-    /** הטקסט של השורש השני NV, בריצות שנשמרו עם שני שורשים. */
+    /** הטקסט של השורש NV. */
     public static final String NO_VIOLATION_TEXT =
             "There has been no violation of Article 10 of the Convention.";
 
-    /**
-     * גרף שיש בו רק את השורש, הטענה שיש הפרה, עם ציון בסיס ניטרלי. את הטיעונים מכניסים הסוכנים:
-     * כל טיעון תוקף או תומך בשורש ו/או בטיעונים אחרים.
-     */
-    public static QbafGraph emptyGraph() {
-        return new QbafGraph(VIOLATION_TEXT);
+    /** משתנה הסביבה שקובע כמה שורשים יש בגרף: 2 (ברירת המחדל) או 1. */
+    public static final String ROOTS_ENV = "LEGALSIM_ROOTS";
+
+    /** האם גרף חדש נבנה עם שני שורשים, V ו-NV. */
+    public static boolean twoRoots() {
+        return !"1".equals(System.getenv(ROOTS_ENV));
     }
 
-    /** גרף ריק עם שני השורשים V ו-NV, לקריאת ריצות שנשמרו לפני המעבר לשורש אחד. */
-    public static QbafGraph emptyTwoRootGraph() {
-        return new QbafGraph(VIOLATION_TEXT, NO_VIOLATION_TEXT);
+    /**
+     * גרף שיש בו רק את השורשים, עם ציון בסיס ניטרלי. את הטיעונים מכניסים הסוכנים: כל טיעון עונה לשורש של הצד שלו
+     * ו/או לטיעונים אחרים.
+     */
+    public static QbafGraph emptyGraph() {
+        return emptyGraph(twoRoots());
+    }
+
+    /** twoRoots: שני שורשים, V ו-NV, או רק V. */
+    public static QbafGraph emptyGraph(boolean twoRoots) {
+        return twoRoots ? new QbafGraph(VIOLATION_TEXT, NO_VIOLATION_TEXT) : new QbafGraph(VIOLATION_TEXT);
+    }
+
+    /** גרף ריק לקריאת ריצות שנשמרו לפי כללי הקישור הישנים (RecordedHearing.oldRules). */
+    public static QbafGraph emptySavedGraph() {
+        return QbafGraph.saved(VIOLATION_TEXT, NO_VIOLATION_TEXT);
     }
 }

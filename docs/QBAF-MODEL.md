@@ -11,7 +11,7 @@ A QBAF is a quadruple ⟨X, R⁻, R⁺, τ⟩:
 
 | Paper | Code (`qbaf/QbafGraph.java`) |
 |---|---|
-| X, the arguments | `arguments()`: the root V plus every argument the agents enter |
+| X, the arguments | `arguments()`: the roots V and NV plus every argument the agents enter |
 | R⁻, attack | an `Edge` with `Relation.ATTACK` |
 | R⁺, support | an `Edge` with `Relation.SUPPORT` |
 | τ, the base score in [0,1] | `Argument.baseScore`, set **only** by the judge (`score`) |
@@ -23,26 +23,29 @@ A QBAF is a quadruple ⟨X, R⁻, R⁺, τ⟩:
 
 QuAD is not restricted to a tree: in QuAD Figure 3, P1 supports both A1 and A2, and C1 attacks both A2 and P1. The code follows that definition, with one extension: QuAD requires an **acyclic** relation, and here two arguments may attack each other (see "Arguments that contradict each other").
 
-- **One argument can answer several nodes.** Each argument has one or more outgoing edges, to the root and/or to other arguments.
+- **One argument can answer several nodes.** Each argument has one or more outgoing edges, to a root and/or to other arguments.
 - **One node can receive many attackers and supporters.**
-- **There is one root, the claim V**: "There has been a violation of Article 10."
-  - The applicant argues for it and the Government against it. "No violation" is its negation, not a second claim.
-  - τ(V) = 0.5, which QuAD §4.3 identifies as the right base score "when there is no a-priori attitude".
-  - Only the arguments move it. Its final strength decides the case (see "The verdict").
+- **There are two roots**: V, "There has been a violation of Article 10", and NV, "There has been no violation of Article 10."
+  - A main point of the applicant supports V, and a main point of the Government supports NV. An argument answers only the root of its own side, so it counts once and both sides are treated the same.
+  - τ(V) = τ(NV) = 0.5, which QuAD §4.3 identifies as the right base score "when there is no a-priori attitude".
+  - Only the arguments move them. The stronger root decides the case (see "The verdict").
 
 `QbafGraph` enforces these invariants, whatever the agents ask for:
 
 | Invariant | How |
 |---|---|
 | No circle of support | An edge to an argument of the same side is refused if that argument already supports the source, directly or through others (`canAddEdge`) |
-| A reason reaches the root through what it supports | An argument that supports an argument of its own side doesn't also answer the root. It would count twice |
-| Every argument reaches the root | A group of arguments that only answer each other is connected to the root, through every member that isn't a reason for another one |
+| An argument answers only its own side's root | An edge to the other side's root is refused |
+| A reason reaches the root through what it supports | An argument that supports an argument of its own side doesn't also answer its root. It would count twice |
+| Every argument reaches a root | A group of arguments that only answer each other is connected to its side's root, through every member that isn't a reason for another one |
 | At most one edge between two nodes | An argument cannot both attack and support the same target |
-| The root answers nothing, and its τ is fixed | `addEdge` and `score` refuse |
+| A root answers nothing, and its τ is fixed | `addEdge` and `score` refuse |
 
-The agent chooses **whether** an argument speaks to the claim. If a model answers "NV", the code reads it as V, once (`QbafGraph.oneRoot`).
+The agent chooses **whether** an argument is a main point. In `structures/` a main point of either side is written as V, and the code links it to the root of its own side (`QbafGraph.ownRoot`), whichever root the model named.
 
-**Runs saved with two roots.** Earlier versions had a second root, NV ("there has been no violation"). An argument linked to both roots counted twice, and one linked to a single root counted once. Those runs are read as they were saved (`RecordedHearing.twoRoots`). One root is not a loss compared with two: if every argument that speaks to the decisions is linked to both, then under DF-QuAD σ(V) + σ(NV) = 1 and the score and the verdict are exactly those of one root (tested in `QbafSemanticsTest`).
+**One root as a setting.** With `LEGALSIM_ROOTS=1` the graph has the single root V: the applicant's main points support it and the Government's attack it, and the agents and the judge read the graph in those words. With the same links and base scores, the verdict and the score are exactly the same as with two roots (tested in `QbafSemanticsTest`). The same `structures/` fit both settings.
+
+**Older runs.** Before December 24, 2026 an argument could be linked to both roots, and then counted twice. Those runs are read as they were saved (`RecordedHearing.hasOldRules`).
 
 ### The rules for links
 
@@ -56,15 +59,14 @@ The rules are in `RecordedHearing.graphRules`. None of them depends on the order
 
 With mutual attacks there is no leaf to start from. `GradualSemantics` then looks for strengths that satisfy the **same formula** at every node at once: every argument starts at its base score, and all move together towards the formula in small steps until nothing changes. This follows the idea of continuous semantics for cyclic graphs (Potyka, KR 2018 and AAMAS 2019). On an acyclic graph the result is exactly the usual one. For P and D that attack each other, p = τp(1 − d) and d = τd(1 − p). There is no general proof here that DF-QuAD always settles; `QbafSemanticsTest` checks random graphs with many mutual attacks, and the code stops with an error if one doesn't.
 
-**What support can and can't change.** Under DF-QuAD a claim with base score b and supporters sᵢ has strength 1 − (1 − b)Π(1 − sᵢ) when nobody attacks it. That is what the root would get if the claim and its reasons were all linked to it directly. So placing reasons under a claim changes the score only when the claim is attacked. The depth then shows what the attack hits, and which reasons defend it.
+**What support can and can't change.** Under DF-QuAD a claim with base score b and supporters sᵢ has strength 1 − (1 − b)Π(1 − sᵢ) when nobody attacks it. That is what its root would get if the claim and its reasons were all linked to it directly. So placing reasons under a claim changes the score only when the claim is attacked. The depth then shows what the attack hits, and which reasons defend it.
 
 The relation of each edge follows from the sides (`PartyAgent.relationTo`):
-- an applicant's argument → V: support;
-- a Government argument → V: attack;
+- an argument → its own side's root: support (with one root, a Government argument attacks V);
 - an argument → the other side's argument: attack;
 - an argument → its own side's argument: support.
 
-Real submissions and simulated arguments follow the same rules, and the agents read them in the same words (`PartyAgent.targetRules`). A submission may target the root and other submissions together. An answer that names more than three other submissions is treated as a copied list and asked again; no simulated argument so far named more than three at once.
+Real submissions and simulated arguments follow the same rules, and the agents read them in the same words (`PartyAgent.targetRules`). A submission may target its root and other submissions together. An answer that names more than three other submissions is treated as a copied list and asked again; no simulated argument so far named more than three at once.
 
 So one argument can attack one node and support another (for example, attack D2 and support V). That is allowed in a QBAF, where R⁻ and R⁺ are independent relations. It is more general than strict QuAD, where each argument is either a pro or a con for everything it points at.
 
@@ -147,18 +149,17 @@ IJAR §4 reduces its 11 group properties to two principles. `qbaf/Principles.jav
 
 ## The verdict
 
-`qbaf/QbafSemantics.java` reads the final strength of the root and reports it as one **score**, 2σ(V) − 1, from −1 (no violation) to 1 (violation), where 0 is even:
-- a score above 0 means **violation**;
-- a score below 0 means **no violation**;
-- exactly 0 means **undecided**.
+`qbaf/QbafSemantics.java` reads the final strengths of the two roots. The stronger one is the verdict, and equal strengths mean **undecided**.
 
-Under DF-QuAD the score is also A − G, where A = 1 − ∏(1 − σ) over the applicant's arguments that answer the root, and G is the same for the Government's. Each side's arguments together have a strength from 0 to 1, and the score is the difference. (Under the restricted Euler semantics 0 is still even, but the lowest score is −0.5.)
+One **score** sums up both, from −1 (no violation) to 1 (violation), where 0 is even. A root gets only support, so its strength lies between 0.5 and 1. The score is 2(σ(V) − σ(NV)): how far each side lifted its own root, on a scale from 0 to 1, and the difference between them.
 
-So the score only changes how the result is read. The formula and the verdict stay the same, and the arguments keep strengths from 0 to 1. The files keep `violationStrength` = σ(V) and `noViolationStrength` = 1 − σ(V). For runs saved with two roots, the score is σ(V) − σ(NV).
+Under DF-QuAD that is A − G, where A = 1 − ∏(1 − σ) over the applicant's main points, and G is the same for the Government's. With one root the score is 2σ(V) − 1, which is also A − G. (Under the restricted Euler semantics the two settings can give different scores, because Euler treats attack and support differently.)
 
-A score between −0.01 and 0.01 is also reported as **too close to call** (`closeCall`). The verdict itself stays, and accuracy still counts it. In runs saved with two roots, most arguments moved only one of them, so the same distance between the sides gave a score about half as large.
+The score only changes how the result is read. The formula and the verdict stay the same, and the arguments keep strengths from 0 to 1. The files keep `violationStrength` = σ(V), `noViolationStrength` = σ(NV) (1 − σ(V) with one root), and `score`. For runs saved with the old rules, the score is σ(V) − σ(NV), about half as large for the same distance between the sides.
 
-**Saturation.** Under DF-QuAD the supporters of a node aggregate as 1 − Π(1 − σᵢ). When each side places many main points directly on the root, both A and G approach 1 and the score crowds around 0. This is a property of the semantics, not of the code, and one root does not remove it. Links between the arguments are what separate the sides.
+A score between −0.01 and 0.01 is also reported as **too close to call** (`closeCall`). The verdict itself stays, and accuracy still counts it.
+
+**Saturation.** Under DF-QuAD the supporters of a node aggregate as 1 − Π(1 − σᵢ). When each side places many main points directly on its root, both A and G approach 1 and the score crowds around 0. This is a property of the semantics, not of the code, and the number of roots does not change it. Links between the arguments are what separate the sides.
 
 During a hearing the ruling is computed on `QbafGraph.scoredSubgraph()`: the arguments the judge has already weighed, and the edges among them.
 

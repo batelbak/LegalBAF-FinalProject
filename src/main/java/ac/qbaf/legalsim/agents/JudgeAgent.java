@@ -2,6 +2,7 @@ package ac.qbaf.legalsim.agents;
 
 import ac.qbaf.legalsim.llm.AllowedValues;
 import ac.qbaf.legalsim.llm.Llm;
+import ac.qbaf.legalsim.data.LegalCase;
 import ac.qbaf.legalsim.qbaf.ArgumentCategory;
 import ac.qbaf.legalsim.qbaf.LegalFactor;
 import ac.qbaf.legalsim.qbaf.QbafGraph;
@@ -109,8 +110,7 @@ public class JudgeAgent extends Agent {
             You are a judge of the European Court of Human Rights examining an Article 10 \
             (freedom of expression) complaint. You receive the \
             facts and the arguments of the applicant (who claims a violation) and of the Government \
-            (who claims no violation). The arguments form a graph whose root is one claim, V (there has \
-            been a violation): each argument supports or attacks the claim and/or other arguments, as shown. \
+            (who claims no violation). %s \
             Two arguments that contradict each other attack each other. You do not decide the case here: the decision is \
             computed from the graph, so a strong rebuttal weakens the argument it attacks automatically. \
             For every argument:
@@ -141,7 +141,12 @@ public class JudgeAgent extends Agent {
             4. rationale: at most 20 words, naming the fact or principle that decides the rating.
 
             Return exactly one score for every argument id."""
-            .formatted(LegalFactor.all().stream()
+            .formatted(LegalCase.twoRoots() ? "The arguments form a graph with two decisions at the top, V (there has "
+                    + "been a violation) and NV (there has been no violation): each argument supports the decision its "
+                    + "side asks for and/or supports or attacks other arguments, as shown."
+                    : "The arguments form a graph whose root is one claim, V (there has been a violation): each argument "
+                    + "supports or attacks the claim and/or other arguments, as shown.",
+                    LegalFactor.all().stream()
                     .map(f -> "- " + f.id() + ": " + f.about())
                     .collect(Collectors.joining("\n")));
 

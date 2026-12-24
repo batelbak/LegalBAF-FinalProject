@@ -12,6 +12,7 @@ import ac.qbaf.legalsim.agents.ProsecutorAgent;
 import ac.qbaf.legalsim.agents.JudgeAgent.ScoredArgument;
 import ac.qbaf.legalsim.data.LegalCase;
 import ac.qbaf.legalsim.qbaf.ArgumentCategory;
+import ac.qbaf.legalsim.qbaf.QbafGraph;
 import ac.qbaf.legalsim.qbaf.QbafGraph.Edge;
 import ac.qbaf.legalsim.qbaf.QbafGraph.Relation;
 import ac.qbaf.legalsim.simulation.RecordedHearing.Built;
@@ -94,21 +95,23 @@ class RecordedHearingTest {
 
     @Test
     void aSubmissionCanAnswerSeveralNodes() {
-        // G1 תוקף גם את A1 וגם את V; A2 עונה ל-G1 ומחזק את A1
+        // G1 תוקף את A1 וגם תומך בשורש של הממשלה, NV; A2 עונה ל-G1 ומחזק את A1
         Map<String, List<String>> structure = Map.of("G1", List.of("A1", "V"), "A2", List.of("G1", "A1"));
 
         Built built = RecordedHearing.build(CASE, ASSESSMENT, structure);
 
-        assertEquals(List.of(new Edge("G1", "A1", Relation.ATTACK), new Edge("G1", "V", Relation.ATTACK)),
+        assertEquals(List.of(new Edge("G1", "NV", Relation.SUPPORT), new Edge("G1", "A1", Relation.ATTACK)),
                 built.graph().edgesFrom("G1"));
         assertEquals(List.of(new Edge("A2", "G1", Relation.ATTACK), new Edge("A2", "A1", Relation.SUPPORT)),
                 built.graph().edgesFrom("A2"));
         // G1 = 0.6·(1 − 0.3) = 0.42. A1: תומך 0.3, תוקף 0.42 → 0.4·(1 − 0.12) = 0.352.
-        // V: תומך 0.352, תוקף 0.42 → 0.5·(1 − 0.068) = 0.466
+        // V: תומך 0.352 → 0.676. NV: תומך 0.42 → 0.71. הציון 0.352 − 0.42
         Verdict verdict = (Verdict) built.events().get(built.events().size() - 1);
         assertEquals(0.42, verdict.strengths().get("G1"), 1e-9);
         assertEquals(0.352, verdict.strengths().get("A1"), 1e-9);
-        assertEquals(0.466, verdict.violationStrength(), 1e-9);
+        assertEquals(0.676, verdict.violationStrength(), 1e-9);
+        assertEquals(0.71, verdict.noViolationStrength(), 1e-9);
+        assertEquals(-0.068, verdict.score(), 1e-9);
         assertEquals(LegalCase.NO_VIOLATION, verdict.predicted());
     }
 
@@ -143,7 +146,7 @@ class RecordedHearingTest {
         assertEquals(List.of(new Edge("A1", "G1", Relation.ATTACK)), linked.get(0).edges());
         assertEquals(List.of(new Edge("A1", "V", Relation.SUPPORT), new Edge("A1", "G1", Relation.ATTACK)),
                 built.graph().edgesFrom("A1"));
-        assertEquals(List.of(new Edge("G1", "V", Relation.ATTACK), new Edge("G1", "A1", Relation.ATTACK)),
+        assertEquals(List.of(new Edge("G1", "NV", Relation.SUPPORT), new Edge("G1", "A1", Relation.ATTACK)),
                 built.graph().edgesFrom("G1"));
     }
 
@@ -179,7 +182,7 @@ class RecordedHearingTest {
 
     @Test
     void userArgumentsGoThroughTheSameProcessAsTheJudgment() {
-        // המשתמש כתב שתי טענות למבקש ואחת לממשלה. הסוכנים מקשרים: A1 → V, A2 תוקף את G1, G1 → V (גם אם המודל כתב NV)
+        // המשתמש כתב שתי טענות למבקש ואחת לממשלה. הסוכנים מקשרים: A1 → V, A2 תוקף את G1, G1 → NV
         ProsecutorAgent prosecutor = new ProsecutorAgent(m -> null,
                 m -> new Links(List.of(new Link("A1", List.of("V")), new Link("A2", List.of("G1")))));
         DefenseAgent defense = new DefenseAgent(m -> null, m -> new Links(List.of(new Link("G1", List.of("NV")))));
@@ -191,12 +194,12 @@ class RecordedHearingTest {
                 ac.qbaf.legalsim.agents.Language.ENGLISH);
 
         assertEquals(List.of(new Edge("A2", "G1", Relation.ATTACK)), built.graph().edgesFrom("A2"));
-        assertEquals(List.of(new Edge("G1", "V", Relation.ATTACK)),
+        assertEquals(List.of(new Edge("G1", "NV", Relation.SUPPORT)),
                 built.graph().edgesFrom("G1"));
         assertEquals(0.6, built.graph().argument("G1").baseScore());
-        // G1 = 0.6 − 0.6·0.3 = 0.42, A1 = 0.4: σ(V) = 0.5 − 0.5·0.02 = 0.49, הציון 0.4 − 0.42 = −0.02
+        // G1 = 0.6 − 0.6·0.3 = 0.42, A1 = 0.4: σ(V) = 0.7, σ(NV) = 0.71, הציון 0.4 − 0.42 = −0.02
         Verdict verdict = (Verdict) built.events().get(built.events().size() - 1);
-        assertEquals(0.49, verdict.violationStrength(), 1e-9);
+        assertEquals(0.7, verdict.violationStrength(), 1e-9);
         assertEquals(-0.02, verdict.score(), 1e-9);
         assertEquals(LegalCase.NO_VIOLATION, verdict.predicted());
     }
@@ -212,19 +215,22 @@ class RecordedHearingTest {
                 built.graph().edgesFrom("G1"));
     }
 
-    /** במבנה חדש יש שורש אחד, וכל טענה נספרת בו פעם אחת גם אם המודל כתב NV. מבנה שמור לא משתנה. */
+    /** במבנה חדש כל טענה עונה רק לשורש של הצד שלה, פעם אחת, גם אם המודל כתב את שניהם. מבנה שמור לא משתנה. */
     @Test
-    void newStructuresHaveOneRootAndSavedOnesKeepTheirs() {
+    void inNewStructuresEachSideAnswersItsOwnRootAndSavedOnesKeepTheirs() {
         List<PartyAgent.Submission> order = RecordedHearing.order(CASE);
         Map<String, List<String>> links = Map.of("A1", List.of("V", "NV"), "A2", List.of("G1"), "G1", List.of("NV", "A1"));
-        Map<String, List<String>> oneRoot = RecordedHearing.newStructure(order, links);
-        assertEquals(Map.of("A1", List.of("V"), "A2", List.of("G1"), "G1", List.of("V", "A1")), oneRoot);
-        assertEquals(1, RecordedHearing.graph(CASE, oneRoot).decisions().size());
-        assertEquals(2, RecordedHearing.graph(CASE, links).decisions().size());
+        Map<String, List<String>> structure = RecordedHearing.newStructure(order, links);
+        assertEquals(Map.of("A1", List.of("V"), "A2", List.of("G1"), "G1", List.of("V", "A1")), structure);
+        QbafGraph graph = RecordedHearing.graph(CASE, structure);
+        assertEquals(List.of(new Edge("A1", "V", Relation.SUPPORT)), graph.edgesFrom("A1"));
+        assertEquals(List.of(new Edge("G1", "NV", Relation.SUPPORT), new Edge("G1", "A1", Relation.ATTACK)), graph.edgesFrom("G1"));
+        assertEquals(List.of(new Edge("A1", "V", Relation.SUPPORT), new Edge("A1", "NV", Relation.ATTACK)),
+                RecordedHearing.graph(CASE, links).edgesFrom("A1"));
         assertEquals(links, RecordedHearing.read(order, links));
     }
 
-    /** הציון מ-−1 עד 1 הוא רק הצגה: 2σ(V) − 1, וגם טיעוני המבקש יחד פחות טיעוני הממשלה יחד. */
+    /** הציון מ-−1 עד 1 הוא רק הצגה: 2(σ(V) − σ(NV)), וגם טיעוני המבקש יחד פחות טיעוני הממשלה יחד. */
     @Test
     void theScoreIsTheDifferenceBetweenTheTwoSides() throws Exception {
         List<ScoredArgument> assessment = new java.util.ArrayList<>();
@@ -240,7 +246,7 @@ class RecordedHearingTest {
         Verdict verdict = (Verdict) built.events().get(built.events().size() - 1);
 
         assertEquals((1 - 0.6 * 0.7) - 0.6, verdict.score(), 1e-9);
-        assertEquals(2 * verdict.violationStrength() - 1, verdict.score(), 1e-9);
+        assertEquals(2 * (verdict.violationStrength() - verdict.noViolationStrength()), verdict.score(), 1e-9);
         assertEquals("no_violation", verdict.predicted());
         var json = new com.fasterxml.jackson.databind.ObjectMapper();
         assertEquals(-0.02, json.readTree(json.writeValueAsString(verdict)).get("score").asDouble(), 1e-9);

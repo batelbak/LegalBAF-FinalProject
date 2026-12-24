@@ -5,7 +5,6 @@ import ac.qbaf.legalsim.data.LegalCase;
 import ac.qbaf.legalsim.qbaf.QbafGraph;
 import ac.qbaf.legalsim.qbaf.QbafSemantics;
 import ac.qbaf.legalsim.qbaf.QbafSemantics.Ruling;
-import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.SerializationFeature;
 
@@ -35,22 +34,17 @@ public final class GraphReport {
     public record PrunedView(String id, String side, String text, String duplicateOf) {
     }
 
-    /** שורש: V, ובריצות ישנות גם NV, עם הטקסט שלו ו-σ. */
+    /** שורש: V או NV, עם הטקסט שלו ו-σ. */
     public record DecisionView(String id, String text, String outcome, double strength) {
     }
 
     /**
-     * violationStrength: σ(V). noViolationStrength: 1 − σ(V), ובריצות ישנות σ(NV). ההכרעה היא זו שהעוצמה שלה גבוהה יותר.
-     * closeCall: הציון קרוב ל-0 יותר מ-QbafSemantics.CLOSE_CALL.
+     * violationStrength: σ(V). noViolationStrength: σ(NV), או 1 − σ(V) כשיש שורש אחד. ההכרעה היא זו שהעוצמה שלה גבוהה יותר.
+     * closeCall: הציון קרוב ל-0 יותר מ-QbafSemantics.CLOSE_CALL. score: הציון מ-−1 עד 1.
      */
     public record Report(String caseId, String title, List<DecisionView> decisions, String actualOutcome,
                          String predictedOutcome, double violationStrength, double noViolationStrength,
-                         List<ArgumentView> arguments, List<PrunedView> pruned, boolean closeCall) {
-        /** הציון מ-−1 עד 1 (QbafSemantics.score). נשמר בקובץ, ומחושב מחדש בקריאה. */
-        @JsonProperty(access = JsonProperty.Access.READ_ONLY)
-        public double score() {
-            return QbafSemantics.score(violationStrength, noViolationStrength);
-        }
+                         List<ArgumentView> arguments, List<PrunedView> pruned, boolean closeCall, double score) {
     }
 
     private static final ObjectMapper JSON = new ObjectMapper().enable(SerializationFeature.INDENT_OUTPUT);
@@ -77,7 +71,7 @@ public final class GraphReport {
                         ruling.strengths().getOrDefault(d.id(), QbafGraph.NEUTRAL)))
                 .toList();
         return new Report(legalCase.id(), legalCase.title(), decisions, legalCase.outcome(), ruling.leading(),
-                ruling.violationStrength(), ruling.noViolationStrength(), views, pruned, ruling.closeCall());
+                ruling.violationStrength(), ruling.noViolationStrength(), views, pruned, ruling.closeCall(), ruling.score());
     }
 
     /** כותב את &lt;dir&gt;/&lt;id&gt;.json ו-&lt;dir&gt;/&lt;id&gt;.html ומחזיר את נתיב ה-HTML. */

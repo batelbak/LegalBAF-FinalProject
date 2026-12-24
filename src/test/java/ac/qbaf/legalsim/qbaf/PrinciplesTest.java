@@ -22,7 +22,7 @@ class PrinciplesTest {
 
     /** גרף אקראי: כל טיעון עונה ל-1–3 קודקודים קודמים, ביחס אקראי, עם ציון בסיס מ-{0, 0.05, ..., 1}. */
     private static QbafGraph randomGraph(Random r) {
-        QbafGraph g = LegalCase.emptyGraph();
+        QbafGraph g = LegalCase.emptyGraph(false);
         List<String> nodes = new ArrayList<>(List.of(QbafGraph.VIOLATION));
         int n = 2 + r.nextInt(12);
         for (int i = 1; i <= n; i++) {
@@ -81,7 +81,7 @@ class PrinciplesTest {
     @Test
     void theCheckersCatchABrokenSemantics() {
         // "סמנטיקה" שמתעלמת מהתוקפים והתומכים ומחזירה תמיד 1 − τ: לא מאוזנת ולא מונוטונית
-        QbafGraph g = LegalCase.emptyGraph();
+        QbafGraph g = LegalCase.emptyGraph(false);
         g.addArgument("P1", "p1", "applicant", QbafGraph.VIOLATION, Relation.SUPPORT);
         g.score("P1", ArgumentCategory.OTHER, 0.9);
         g.addArgument("P2", "p2", "applicant", QbafGraph.VIOLATION, Relation.SUPPORT);

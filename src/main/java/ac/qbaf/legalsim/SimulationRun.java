@@ -72,12 +72,12 @@ public final class SimulationRun {
 
     private static void print(Result r) {
         System.out.printf("  predicted=%s%s  actual=%s  score=%+.3f%n", r.predicted(),
-                QbafSemantics.isCloseCall(r.violationStrength(), r.noViolationStrength()) ? " (too close to call)" : "",
+                Math.abs(r.score()) < QbafSemantics.CLOSE_CALL ? " (too close to call)" : "",
                 r.actual(), r.score());
         for (RoundState s : r.timeline()) {
             System.out.printf("  after round %d: %d arguments, leading=%s, score=%+.3f%n",
                     s.round(), s.arguments(), s.leading(),
-                    QbafSemantics.score(s.violationStrength(), s.noViolationStrength()));
+                    s.score());
         }
         Comparison c = r.comparison();
         if (c.recorded() != null) {

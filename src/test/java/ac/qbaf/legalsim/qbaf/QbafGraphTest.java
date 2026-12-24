@@ -20,7 +20,7 @@ class QbafGraphTest {
     private static final double DELTA = 1e-9;
 
     private static QbafGraph graph() {
-        return LegalCase.emptyGraph();
+        return LegalCase.emptyGraph(false);
     }
 
     private static void add(QbafGraph g, String id, String side, String target, Relation relation) {

@@ -132,7 +132,7 @@ class TrialSimulationTest {
         String secondRound = judgeMessages.get(1).substring(judgeMessages.get(1).indexOf("<arguments to assess>"));
         assertFalse(secondRound.contains("P1 (applicant)"));
         assertTrue(secondRound.contains("P3 (applicant) attacks D1"));
-        assertTrue(secondRound.contains("D2 (government) attacks V"));
+        assertTrue(secondRound.contains("D2 (government) supports NV"));
     }
 
     @Test
@@ -157,13 +157,14 @@ class TrialSimulationTest {
         assertEquals(2, p3.round());
         assertEquals(List.of(new Edge("P3", "D1", Relation.ATTACK)), p3.edges());
 
-        // סוף: D1 = 0.9·0.6 = 0.54, P1 = 0.4·0.46 = 0.184, תומכים 0.70624, תוקף 0.9 → 0.40312
+        // סוף: D1 = 0.9·0.6 = 0.54, P1 = 0.4·0.46 = 0.184, תומכים 0.70624 → σ(V) = 0.85312. D2 = 0.9 → σ(NV) = 0.95
         Verdict verdict = (Verdict) events.get(12);
-        assertEquals(0.40312, verdict.violationStrength(), 1e-9);
+        assertEquals(0.85312, verdict.violationStrength(), 1e-9);
+        assertEquals(0.95, verdict.noViolationStrength(), 1e-9);
         assertEquals(LegalCase.NO_VIOLATION, verdict.predicted());
         assertEquals(LegalCase.VIOLATION, verdict.actual());
         assertEquals("DF-QuAD", result.semantics());
-        assertEquals(0.40312, result.alternatives().get("df-quad").violationStrength(), 1e-9);
+        assertEquals(0.85312, result.alternatives().get("df-quad").violationStrength(), 1e-9);
         assertTrue(result.alternatives().containsKey("quad") && result.alternatives().containsKey("euler"));
     }
 
@@ -185,23 +186,25 @@ class TrialSimulationTest {
         assertEquals(14, events.size());
         assertEquals(List.of(new Edge("D1", "P1", Relation.ATTACK), new Edge("D1", "P2", Relation.ATTACK)),
                 ((Presented) events.get(2)).edges());
-        // סוף סבב 1: P1 = P2 = 0.04, תומכים 0.0784, תוקף 0.9 → 0.0892
-        assertEquals(0.0892, ((Weighed) events.get(7)).violationStrength(), 1e-9);
+        // סוף סבב 1: P1 = P2 = 0.04, תומכים 0.0784 → σ(V) = 0.5392
+        assertEquals(0.5392, ((Weighed) events.get(7)).violationStrength(), 1e-9);
 
-        // השימוש החוזר משפיע מיד: D2 = 0.9·0.96 = 0.864 → σ(V) = 0.5 − 0.5·0.7856 = 0.1072
+        // השימוש החוזר משפיע מיד: D2 = 0.9·0.96 = 0.864 → σ(NV) = 0.932
         Linked linked = (Linked) events.get(9);
         assertEquals("P2", linked.argumentId());
         assertEquals(List.of(new Edge("P2", "D2", Relation.ATTACK)), linked.edges());
-        assertEquals(0.1072, linked.violationStrength(), 1e-9);
+        assertEquals(0.932, linked.noViolationStrength(), 1e-9);
 
-        // אחרי P3: D1 = 0.54, P1 = P2 = 0.184, D2 = 0.7344, תומכים 0.334144 → 0.299872
-        assertEquals(0.299872, ((Weighed) events.get(11)).violationStrength(), 1e-9);
+        // אחרי P3: D1 = 0.54, P1 = P2 = 0.184, D2 = 0.7344, תומכים 0.334144 → σ(V) = 0.667072, σ(NV) = 0.8672
+        assertEquals(0.667072, ((Weighed) events.get(11)).violationStrength(), 1e-9);
         Pruned pruned = (Pruned) events.get(12);
         assertEquals("D3", pruned.argumentId());
         assertEquals("D2", pruned.duplicateOf());
         // D3 לא נספר: ההכרעה לא זזה
-        assertEquals(0.299872, pruned.violationStrength(), 1e-9);
-        assertEquals(0.299872, result.violationStrength(), 1e-9);
+        assertEquals(0.667072, pruned.violationStrength(), 1e-9);
+        assertEquals(0.667072, result.violationStrength(), 1e-9);
+        assertEquals(0.8672, result.noViolationStrength(), 1e-9);
+        assertEquals(0.334144 - 0.7344, result.score(), 1e-9);
 
         assertEquals(Map.of("D3", "D2"), result.pruned());
         assertEquals(List.of("D3"), result.graph().pruned().stream().map(p -> p.id()).toList());
@@ -216,8 +219,8 @@ class TrialSimulationTest {
 
         SimulationComparison.Side side = result.comparison().simulated();
         assertEquals(2, side.multiTarget());
-        assertEquals(5, side.attacks());
-        assertEquals(2, side.supports());
+        assertEquals(4, side.attacks());
+        assertEquals(3, side.supports());
     }
 
     @Test
@@ -225,7 +228,7 @@ class TrialSimulationTest {
         QbafGraph recorded = LegalCase.emptyGraph();
         recorded.addArgument("A1", "a", "applicant", QbafGraph.VIOLATION, Relation.SUPPORT);
         recorded.score("A1", ArgumentCategory.PUBLIC_INTEREST, 0.7);
-        recorded.addArgument("G1", "g", "government", QbafGraph.VIOLATION, Relation.ATTACK);
+        recorded.addArgument("G1", "g", "government", QbafGraph.NO_VIOLATION, Relation.SUPPORT);
         recorded.score("G1", ArgumentCategory.OTHER, 0.2);
 
         Result result = simulation().run(CASE, 2, 3, recorded);
@@ -239,10 +242,10 @@ class TrialSimulationTest {
         assertFalse(c.simulatedMatchesActual());
         assertEquals(LegalCase.VIOLATION, c.recorded().predicted());
         assertEquals(0.5, c.recorded().margin(), 1e-9);
-        assertEquals(2 * (0.40312 - 0.5), c.simulated().margin(), 1e-9);
+        assertEquals(0.70624 - 0.9, c.simulated().margin(), 1e-9);
         assertFalse(c.simulatedMatchesRecorded());
-        assertEquals(3, c.simulated().attacks());
-        assertEquals(3, c.simulated().supports());
+        assertEquals(2, c.simulated().attacks());
+        assertEquals(4, c.simulated().supports());
         assertEquals(3, c.simulated().maxDepth());
         assertEquals(0, c.simulated().multiTarget());
         assertEquals(1.6, c.simulated().baseScoreByCategory().get("applicant").get("public_interest"), 1e-9);
@@ -273,8 +276,8 @@ class TrialSimulationTest {
 
         Result result = new TrialSimulation(prosecutor, defense, judge).run(CASE, 1);
 
-        // בלי יעד תקין, טיעון של ההגנה תוקף את השורש V
-        assertEquals(List.of(new Edge("D1", "V", Relation.ATTACK)),
+        // בלי יעד תקין, טיעון של ההגנה תומך בשורש שלה, NV
+        assertEquals(List.of(new Edge("D1", "NV", Relation.SUPPORT)),
                 result.transcript().get(1).edges());
     }
 

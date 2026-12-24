@@ -106,10 +106,10 @@ public final class RealGraphRun {
 
         List<ScoredArgument> scored = store.recordedAssessment(id);
         if (scored == null) {
-            if (RecordedHearing.twoRoots(structure)) {
-                // השופט קורא עכשיו גרף עם שורש אחד. ניקוד של מבנה ישן היה מערבב שתי שיטות באותה ריצה
-                throw new IllegalStateException(id + ": structures/ was saved with two roots (V and NV). To score "
-                        + "these links with one root, copy link-votes/ into the new run instead of structures/");
+            if (RecordedHearing.hasOldRules(structure)) {
+                // ניקוד של מבנה מהכללים הישנים היה מערבב שתי שיטות באותה ריצה
+                throw new IllegalStateException(id + ": structures/ was saved with the old link rules. To score "
+                        + "these links with the new ones, copy link-votes/ into the new run instead of structures/");
             }
             System.out.println(id + "  the judge is scoring " + graph.partyArguments().size() + " arguments...");
             Llm.takeThoughts();

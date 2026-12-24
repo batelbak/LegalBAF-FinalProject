@@ -23,9 +23,12 @@ import java.util.Set;
  * טיעון אחד יכול לתקוף או לתמוך בכמה קודקודים (באיור 3 שם P1 תומך גם ב-A1 וגם ב-A2, ו-C1 תוקף גם את A2
  * וגם את P1), וקודקוד יכול לקבל כמה תוקפים ותומכים.
  * <p>
- * בשורש יש <b>טענה אחת</b>, V — "יש הפרה של סעיף 10". היא מתחילה בציון בסיס ניטרלי 0.5, ורק הטיעונים מזיזים
- * אותה: טיעון של המבקש תומך בה וטיעון של הממשלה תוקף אותה. מעל 0.5 ההכרעה היא הפרה, ומתחת אין הפרה (QbafSemantics).
- * ריצות שנשמרו לפני כן בנויות עם שני שורשים, V ו-NV ("אין הפרה"), ונקראות כמו שנשמרו.
+ * בראש הגרף <b>שני שורשים</b>: V ("יש הפרה של סעיף 10") ו-NV ("אין הפרה"). שניהם מתחילים בציון בסיס ניטרלי 0.5, ורק
+ * הטיעונים מזיזים אותם: כל נקודה עיקרית תומכת בשורש של הצד שלה, המבקש ב-V והממשלה ב-NV. מנצח השורש החזק יותר
+ * (QbafSemantics).
+ * <p>
+ * אפשר גם לבנות גרף עם שורש אחד, V, שהמבקש תומך בו והממשלה תוקפת אותו (LEGALSIM_ROOTS=1). הקישורים בין הטיעונים,
+ * ההכרעה והציון זהים. ריצות שנשמרו לפי כללי הקישור הישנים נקראות כמו שנשמרו (saved).
  * <p>
  * אינווריאנטים שהמחלקה אוכפת:
  * <ul>
@@ -34,6 +37,7 @@ import java.util.Set;
  *   <li>נימוק פועל דרך הטיעון שהוא תומך בו: טיעון שתומך בטיעון של הצד שלו לא עונה גם לשורש, אחרת היה נספר פעמיים.</li>
  *   <li>מכל טיעון יש מסלול אל השורש.</li>
  *   <li>בין שני קודקודים יש לכל היותר קשת אחת (טיעון לא יכול גם לתקוף וגם לתמוך באותו יעד).</li>
+ *   <li>כשיש שני שורשים, טיעון עונה רק לשורש של הצד שלו.</li>
  *   <li>לשורש אין קשתות יוצאות, וציון הבסיס שלו קבוע וניטרלי.</li>
  * </ul>
  * חלוקת התפקידים: הסוכנים מוסיפים טיעונים וקשתות בלי ציון. רק השופט קובע את ציון הבסיס τ של כל טיעון
@@ -41,11 +45,11 @@ import java.util.Set;
  * שלו σ, שהסמנטיקה מחשבת.
  */
 public class QbafGraph {
-    /** השורש: הטענה "יש הפרה". המבקש (applicant) תומך בה והממשלה (government) תוקפת אותה. */
+    /** השורש "יש הפרה", שהמבקש (applicant) מבקש. */
     public static final String VIOLATION = "V";
-    /** השורש השני, "אין הפרה", בריצות שנשמרו לפני המעבר לשורש אחד. לא נוצר בגרף חדש. */
+    /** השורש "אין הפרה", שהממשלה (government) מבקשת. לא קיים בגרף עם שורש אחד. */
     public static final String NO_VIOLATION = "NV";
-    /** המזהים שיכולים להיות שורש, לפי הסדר. בגרף חדש יש רק V. */
+    /** המזהים שיכולים להיות שורש, לפי הסדר. */
     public static final List<String> DECISIONS = List.of(VIOLATION, NO_VIOLATION);
     /**
      * τ של קודקוד החלטה. 0.5 הוא "הערך הנכון כשאין עמדה מוקדמת בעד או נגד" (QuAD, סעיף 4.3),
@@ -68,14 +72,14 @@ public class QbafGraph {
         throw new IllegalArgumentException("Not a decision: " + decisionId);
     }
 
-    /** בגרף ישן עם שני שורשים: ההחלטה שהצד מבקש, V למבקש ו-NV לממשלה. */
+    /** ההחלטה שהצד מבקש: V למבקש ו-NV לממשלה. */
     public static String decisionOf(String side) {
         return "applicant".equals(side) ? VIOLATION : NO_VIOLATION;
     }
 
     /**
-     * יעדים בגרף עם שורש אחד: V או NV נחשבים שניהם לשורש V, פעם אחת ובהתחלה. "אין הפרה" היא השלילה של "יש הפרה",
-     * ולכן מי שעונה לאחת מהן עונה לאותה שאלה. היחס נקבע לפי הצד. יעדים שהם טיעונים לא משתנים.
+     * היעדים כמו שהם נשמרים ב-structures: V או NV הם אותו דבר, "נקודה עיקרית", ונכתבים כ-V, פעם אחת ובהתחלה. לאיזה
+     * שורש הטיעון מגיע בפועל קובעים הצד והגרף (ownRoot). יעדים שהם טיעונים לא משתנים.
      */
     public static List<String> oneRoot(Collection<String> targets) {
         List<String> all = new ArrayList<>();
@@ -117,16 +121,41 @@ public class QbafGraph {
 
     private Map<String, Argument> arguments = new LinkedHashMap<>();
     private List<Edge> edges = new ArrayList<>();
+    /** גרף של ריצה שנשמרה לפי הכללים הישנים: טיעון היה יכול לענות לשני השורשים, וגם נימוק ענה להם ישירות. */
+    private boolean saved;
 
-    /** גרף שיש בו רק את השורש: הטענה שיש הפרה. */
+    /** גרף עם שורש אחד: הטענה שיש הפרה. */
     public QbafGraph(String claimText) {
         arguments.put(VIOLATION, new Argument(VIOLATION, claimText, null, null, NEUTRAL));
     }
 
-    /** גרף ישן עם שני שורשים, לקריאת ריצות שמורות. */
+    /** גרף עם שני שורשים. */
     public QbafGraph(String violationText, String noViolationText) {
         arguments.put(VIOLATION, new Argument(VIOLATION, violationText, null, null, NEUTRAL));
         arguments.put(NO_VIOLATION, new Argument(NO_VIOLATION, noViolationText, null, null, NEUTRAL));
+    }
+
+    /** גרף לקריאת ריצה שנשמרה לפי הכללים הישנים. */
+    public static QbafGraph saved(String violationText, String noViolationText) {
+        QbafGraph graph = new QbafGraph(violationText, noViolationText);
+        graph.saved = true;
+        return graph;
+    }
+
+    /** האם כל טיעון יכול לענות רק לשורש של הצד שלו: גרף עם שני שורשים לפי הכללים החדשים. */
+    public boolean ownRootOnly() {
+        return !saved && arguments.containsKey(NO_VIOLATION);
+    }
+
+    /** השורש שהצד עונה לו: של הצד שלו, או V כשיש רק שורש אחד. */
+    public String root(String side) {
+        return arguments.containsKey(NO_VIOLATION) ? decisionOf(side) : VIOLATION;
+    }
+
+    /** יעדים של טיעון של הצד, כש-V או NV הופכים לשורש שהצד עונה לו, פעם אחת. בגרף שמור היעדים לא משתנים. */
+    public List<String> ownRoot(String side, Collection<String> targets) {
+        return saved ? List.copyOf(targets)
+                : oneRoot(targets).stream().map(target -> isDecision(target) ? root(side) : target).toList();
     }
 
     /**
@@ -150,6 +179,9 @@ public class QbafGraph {
             if (target.getValue() == null) {
                 throw new IllegalArgumentException("relation must not be null");
             }
+            if (ownRootOnly() && isDecision(target.getKey()) && !target.getKey().equals(root(side))) {
+                throw new IllegalArgumentException(id + " can only answer the decision of its own side");
+            }
         }
         arguments.put(id, new Argument(id, text, side, null, null));
         targets.forEach((target, relation) -> edges.add(new Edge(id, target, relation)));
@@ -167,7 +199,7 @@ public class QbafGraph {
 
     /**
      * האם אפשר להוסיף קשת מטיעון קיים אל קודקוד קיים: לא מקודקוד החלטה, לא אל עצמו,
-     * לא כפולה, לא כזאת שסוגרת מעגל של תמיכות, ולא כזאת שמביאה נימוק אל השורש בשתי דרכים.
+     * לא כפולה, לא אל השורש של הצד השני, לא כזאת שסוגרת מעגל של תמיכות, ולא כזאת שמביאה נימוק אל השורש בשתי דרכים.
      */
     public boolean canAddEdge(String from, String to) {
         if (!arguments.containsKey(from) || !arguments.containsKey(to) || isDecision(from) || from.equals(to)) {
@@ -178,7 +210,10 @@ public class QbafGraph {
                 return false;
             }
         }
-        if (decisions().size() == 1 && (isDecision(to) ? !ownTargets(from).isEmpty()
+        if (ownRootOnly() && isDecision(to) && !to.equals(root(arguments.get(from).side()))) {
+            return false;
+        }
+        if (!saved && (isDecision(to) ? !ownTargets(from).isEmpty()
                 : sameSide(from, to) && edgesFrom(from).stream().anyMatch(edge -> isDecision(edge.to())))) {
             return false;
         }
@@ -202,7 +237,7 @@ public class QbafGraph {
         }
         if (!canAddEdge(from, to)) {
             throw new IllegalArgumentException("Cannot add an edge from " + from + " to " + to
-                    + " (unknown node, duplicate edge, a circle of support, or a reason that would reach the root twice)");
+                    + " (unknown node, duplicate edge, the other side's decision, a circle of support, or a reason that would reach the root twice)");
         }
         edges.add(new Edge(from, to, relation));
     }
@@ -320,7 +355,7 @@ public class QbafGraph {
         return id != null && arguments.containsKey(id);
     }
 
-    /** השורש V, ובגרף ישן גם NV אחריו. */
+    /** השורשים: V, ואחריו NV אם יש שניים. */
     public List<Argument> decisions() {
         return arguments.values().stream().filter(Argument::isDecision).toList();
     }
@@ -335,7 +370,7 @@ public class QbafGraph {
         return arguments.values().stream().filter(a -> !a.isDecision()).toList();
     }
 
-    /** המקום של קודקוד בסדר ההוספה (השורש V הוא 0). */
+    /** המקום של קודקוד בסדר ההוספה (V הוא 0). */
     public int position(String id) {
         int index = 0;
         for (String key : arguments.keySet()) {
@@ -411,6 +446,7 @@ public class QbafGraph {
 
     public QbafGraph copy() {
         QbafGraph copy = new QbafGraph(arguments.get(VIOLATION).text());
+        copy.saved = saved;
         copy.arguments = new LinkedHashMap<>(arguments);
         copy.edges = new ArrayList<>(edges);
         return copy;

@@ -2,13 +2,16 @@
 
     python tools/compare_shapes.py <old run> <new run> [--first 40]
 
-<old run> was made with the old link rules and two roots, <new run> with the QBAF rules and one root. It runs no model.
+<old run> was made with the old link rules and two roots, <new run> with the QBAF rules, with two roots or one. It runs no model.
 Four rows come from the two runs:
 
   1  no change             the old run as it was saved
-  2  new links, two roots  the new run, with every main point moved to its own side's decision
+  2  new links, two roots  the new run, with every main point at its own side's decision (the default)
   3  old links, one root   the old run, with every link to V or NV read as one link to V
-  4  new links, one root   the new run as it was saved
+  4  new links, one root   the new run, with every main point at V
+
+In row 2 the score is 2(V - NV), as in QbafSemantics.java, so its distance from 0 is on the same scale as with one root.
+In row 1 it is V - NV, as those runs were saved, which is about half of that.
 
 The cases are the first ids of data/hudoc-sample/ids.txt, which holds no outcomes. With --shape-only --ids, any other
 cases: then the real outcomes are never read, and only the shape is printed.
@@ -81,9 +84,9 @@ def depths(arguments):
     return {i: d for i, d in depth.items() if i not in ROOTS}
 
 
-def row(graphs, truth):
+def row(graphs, truth, scale=1):
     """The numbers of one version. graphs: case id -> arguments. truth is empty when only the shape is wanted."""
-    scores = {i: score(g) for i, g in graphs.items()}
+    scores = {i: scale * score(g) for i, g in graphs.items()}
     hits = {o: [verdict(scores[i]) == o for i in graphs if truth.get(i) == o] for o in accuracy_score.OUTCOMES}
     arguments = [a for g in graphs.values() for a in g]
     depth = [d for g in graphs.values() for d in depths(g).values()]
@@ -107,10 +110,10 @@ def row(graphs, truth):
 def rows(old, new, truth):
     result = {"1 no change": row(old, truth)}
     if new:
-        result["2 new links, two roots"] = row({i: two_roots(g) for i, g in new.items()}, truth)
+        result["2 new links, two roots"] = row({i: two_roots(g) for i, g in new.items()}, truth, scale=2)
     result["3 old links, one root"] = row({i: one_root(g) for i, g in old.items()}, truth)
     if new:
-        result["4 new links, one root"] = row(new, truth)
+        result["4 new links, one root"] = row({i: one_root(g) for i, g in new.items()}, truth)
     return result
 
 

@@ -20,6 +20,12 @@ class CompareShapesTest(unittest.TestCase):
     def test_two_roots_give_the_same_verdict_with_half_the_distance(self):
         self.assertAlmostEqual(shapes.score(shapes.two_roots(self.GRAPH)), 0.25)
 
+    def test_the_new_run_may_be_saved_with_two_roots_or_one(self):
+        one = shapes.rows({"x": self.GRAPH}, {"x": self.GRAPH}, {})
+        two = shapes.rows({"x": self.GRAPH}, {"x": shapes.two_roots(self.GRAPH)}, {})
+        self.assertEqual(one, two)
+        self.assertAlmostEqual(one["2 new links, two roots"]["median score"], one["4 new links, one root"]["median score"])
+
     def test_shape(self):
         self.assertEqual(shapes.depths(self.GRAPH), {"A1": 1, "G1": 1, "A2": 2})
         r = shapes.row({"x": self.GRAPH, "y": self.GRAPH}, {"x": "violation", "y": "no_violation"})

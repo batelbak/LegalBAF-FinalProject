@@ -91,26 +91,28 @@ if (DATA.actualOutcome) {
   match.className = DATA.predictedOutcome === DATA.actualOutcome ? "ok" : "bad";
 }
 
-// שורש אחד: V. ריצות שנשמרו לפני כן מוצגות עם שני השורשים V ו-NV, כמו שנשמרו
+// השורשים שיש בגרף: V ו-NV, או רק V
 const DECISIONS = (DATA.decisions || [{ id: "V" }, { id: "NV" }]).map(d => d.id);
 const oneRoot = DECISIONS.length === 1;
 const isDecision = id => DECISIONS.includes(id);
 const strengthOfDecision = { V: DATA.violationStrength, NV: DATA.noViolationStrength };
 const outcomeOf = { V: "violation", NV: "no_violation" };
 const textOf = Object.fromEntries((DATA.decisions || []).map(d => [d.id, d.text]));
-const SCORE = DATA.violationStrength - DATA.noViolationStrength;
+// ריצות ישנות נשמרו בלי ציון, ובהן הוא ההפרש בין שתי העוצמות
+const SCORE = DATA.score ?? DATA.violationStrength - DATA.noViolationStrength;
 const signed = x => Math.abs(x) < 5e-4 ? "0.000" : (x > 0 ? "+" : "−") + Math.abs(x).toFixed(3);
 const decisionValue = id => oneRoot ? signed(SCORE) : "σ = " + strengthOfDecision[id].toFixed(3);
 document.getElementById("root").textContent = oneRoot ? "עם טענה אחת בשורש: V — יש הפרה של סעיף 10"
   : "עם שני קודקודי החלטה: V — הפרה, NV — אין הפרה";
 document.getElementById("scale").textContent = oneRoot
   ? "הציון של השורש נע בין \u200e−1\u200e (אין הפרה) ל-1 (הפרה), ו-0 הוא איזון. טיעוני המבקש תומכים בו וטיעוני הממשלה תוקפים אותו."
-  : "שתי ההחלטות מתחילות ב-0.5, ומנצחת ההחלטה שה-σ שלה גבוה יותר.";
-const together = relation => 1 - DATA.arguments.filter(a => a.edges.some(e => e.to === "V" && e.relation === relation))
+  : "שתי ההחלטות מתחילות ב-0.5, ומנצחת ההחלטה שה-σ שלה גבוה יותר. הציון מסכם את שתיהן, מ-\u200e−1\u200e (אין הפרה) עד 1 (הפרה), ו-0 הוא איזון.";
+// הנקודות העיקריות של הצד: עונות לשורש שלו, או ל-V כשיש רק שורש אחד
+const together = side => 1 - DATA.arguments.filter(a => a.side === side && a.edges.some(e => isDecision(e.to)))
   .reduce((rest, a) => rest * (1 - a.finalStrength), 1);
 const scoreBar = () => {
   const color = decisionColor(SCORE < 0 ? "no_violation" : "violation"), width = Math.abs(SCORE) * 50;
-  const applicant = together("support"), government = together("attack");
+  const applicant = together("applicant"), government = together("government");
   // נכון ב-DF-QuAD. בסמנטיקה אחרת ההפרש לא שווה לציון, ואז השורה לא מוצגת
   const sum = Math.abs(applicant - government - SCORE) < 1e-6
     ? `<div class="bar"><span>טיעוני המבקש יחד <bdi>${applicant.toFixed(3)}</bdi>, פחות טיעוני הממשלה יחד <bdi>${government.toFixed(3)}</bdi></span></div>` : "";
@@ -129,7 +131,7 @@ const bar = id => {
      <span class="track"><span class="fill" style="display:block;width:${s * 100}%;background:${decisionColor(outcomeOf[id])}"></span></span>
      <span class="num">${s.toFixed(3)}</span></div>`;
 };
-document.getElementById("bars").innerHTML = oneRoot ? scoreBar() : bar("V") + bar("NV");
+document.getElementById("bars").innerHTML = (oneRoot ? "" : bar("V") + bar("NV")) + scoreBar();
 
 // המקום של טיעון: מתחת לשורש אם הוא עונה לו; אחרת מתחת לטיעון שהוא נימוק לו; ואחרת מתחת לטיעון שהוא תוקף
 const LINKS = DATA.arguments.flatMap(a => a.edges);

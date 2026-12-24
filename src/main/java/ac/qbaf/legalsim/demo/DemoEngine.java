@@ -119,7 +119,7 @@ public final class DemoEngine {
                 } else if (!own.isEmpty() && roll < 0.75) {
                     targets.add(own.get(random.nextInt(own.size())));
                 } else {
-                    // נקודה עיקרית: בעד הטענה שבשורש או נגדה
+                    // נקודה עיקרית: בעד השורש של הצד
                     targets.add(QbafGraph.VIOLATION);
                 }
                 if (targets.stream().noneMatch(QbafGraph::isDecision) && random.nextDouble() < 0.15) {

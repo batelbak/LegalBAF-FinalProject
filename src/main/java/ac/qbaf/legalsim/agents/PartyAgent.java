@@ -21,13 +21,13 @@ import java.util.function.Function;
  * <p>
  * מה פתוח להחלטת הסוכן בכל מהלך:
  * <ul>
- *   <li><b>יעדים</b>: כל טיעון עונה לקודקוד אחד <i>או יותר</i> שכבר קיימים — השורש V (הטענה שיש הפרה)
+ *   <li><b>יעדים</b>: כל טיעון עונה לקודקוד אחד <i>או יותר</i> שכבר קיימים — השורש של הצד (V או NV)
  *   ו/או טיעונים קודמים (למשל "הטיעון הזה דוחה גם את D2 וגם את D4").</li>
  *   <li><b>שימוש חוזר</b>: במקום לנסח מחדש טיעון שכבר העלה, הסוכן יכול לכוון טיעון קיים שלו אל קודקודים נוספים.
  *   אותו טיעון נשאר קודקוד אחד עם כמה קשתות, כמו P1 באיור 3 של QuAD.</li>
  * </ul>
  * הסוכן בוחר אם הטיעון עונה לשורש. היחס של כל קשת נגזר מהצדדים, כדי שהגרף יישאר עקבי:
- * אל השורש V — המבקש תומך והממשלה תוקפת; אל טיעון של הצד השני — התקפה; אל טיעון של אותו צד — תמיכה.
+ * אל השורש של הצד — תמיכה; אל טיעון של הצד השני — התקפה; אל טיעון של אותו צד — תמיכה.
  * הסוכן לא קובע ציונים: את ציון הבסיס של כל טיעון קובע השופט.
  * <p>
  * שני מצבים:
@@ -208,7 +208,7 @@ public abstract class PartyAgent extends Agent {
     }
 
     /**
-     * היחס שנגזר מהצדדים: אל השורש V המבקש תומך והממשלה תוקפת (בגרף ישן, אל NV להפך);
+     * היחס שנגזר מהצדדים: אל השורש של הצד שלו תמיכה (כשיש רק V, הממשלה תוקפת אותו);
      * אל טיעון של אותו צד תמיכה, אל טיעון של הצד השני התקפה.
      */
     public Relation relationTo(QbafGraph graph, String target) {
@@ -217,10 +217,10 @@ public abstract class PartyAgent extends Agent {
         return side().equals(owner) ? Relation.SUPPORT : Relation.ATTACK;
     }
 
-    /** מכניס טיעון חדש לגרף עם קשת אל כל אחד מהיעדים, בלי ציון. מחזיר את הקשתות שנוספו. */
+    /** מכניס טיעון חדש לגרף עם קשת אל כל אחד מהיעדים, בלי ציון. V או NV הם השורש של הצד. מחזיר את הקשתות שנוספו. */
     public List<Edge> present(QbafGraph graph, String argumentId, String text, List<String> targets) {
         Map<String, Relation> relations = new LinkedHashMap<>();
-        for (String target : targets) {
+        for (String target : graph.ownRoot(side(), targets)) {
             relations.put(target, relationTo(graph, target));
         }
         graph.addArgument(argumentId, text, side(), relations);
@@ -241,7 +241,7 @@ public abstract class PartyAgent extends Agent {
             throw new IllegalArgumentException(argumentId + " is not an argument of the " + side());
         }
         List<Edge> added = new ArrayList<>();
-        for (String target : targets) {
+        for (String target : graph.ownRoot(side(), targets)) {
             if (graph.canAddEdge(argumentId, target)) {
                 Relation relation = relationTo(graph, target);
                 graph.addEdge(argumentId, target, relation);
@@ -267,9 +267,8 @@ public abstract class PartyAgent extends Agent {
     public String systemPrompt() {
         return brief() + """
 
-                The hearing is an argumentation graph. At its root is one claim, V: "there has been a \
-                violation of Article 10". The applicant argues for it and the Government against it. Every \
-                argument responds to one or more earlier nodes, given as its targets:
+                The hearing is an argumentation graph.""" + " " + roots() + """
+                 Every argument responds to one or more earlier nodes, given as its targets:
                 """ + targetRules() + """
 
                 You receive only the facts of the case and the graph so far. Reason only from these facts and \
@@ -294,7 +293,7 @@ public abstract class PartyAgent extends Agent {
                 law or judgment. If the facts do not say something, do not claim it.
                 - Each new argument is one self-contained claim of one to three sentences.
                 - Each item is one of three kinds of move, and none is preferred over the others:
-                  a main point: a reason for your side's position on the claim (targets V);
+                  a main point: a reason for your side's position (targets %s);
                   a rebuttal: it attacks a specific argument of the other side;
                   a reinforcement: it supports one of your own arguments with a NEW, independent reason \
                 (a further fact, authority or principle), typically when that argument has been attacked.
@@ -306,7 +305,21 @@ public abstract class PartyAgent extends Agent {
                 argument's id and targets set to the further nodes it answers. It may attack an argument that \
                 attacks it.
                 - Do not assign weights or predict the outcome: the judge alone weighs the arguments."""
-                .formatted(DEFAULT_MAX_ARGUMENTS);
+                .formatted(DEFAULT_MAX_ARGUMENTS, root());
+    }
+
+    /** השורש כמו שהוא מוצג לסוכן של הצד: שלו, או V כשיש רק שורש אחד. */
+    private String root() {
+        return LegalCase.twoRoots() ? QbafGraph.decisionOf(side()) : QbafGraph.VIOLATION;
+    }
+
+    private static String roots() {
+        return LegalCase.twoRoots()
+                ? "At its top are two decisions, V: \"there has been a violation of Article 10\", and NV: \"there has been no "
+                + "violation of Article 10\". The applicant argues for V and the Government for NV. An "
+                + "argument never targets the other side's decision."
+                : "At its root is one claim, V: \"there has been a violation of Article 10\". The applicant argues for it and "
+                + "the Government against it.";
     }
 
     /** למה טיעון יכול לענות. אותו נוסח בדיוק בסימולציה ובקישור של הטענות האמיתיות, כדי ששני הגרפים יהיו ברי השוואה. */
@@ -314,24 +327,23 @@ public abstract class PartyAgent extends Agent {
         return """
                 - It supports an argument of your own side when it is a reason for it: when you could say "that \
                 argument, because of this one". A reason, example, fact or detail behind a more general \
-                argument of your side belongs under that argument. It then moves V through the argument it \
-                supports, and does not target V as well.
+                argument of your side belongs under that argument. It then moves %1$s through the argument it \
+                supports, and does not target %1$s as well.
                 - It attacks an argument of the other side when it contradicts or weakens it. Two arguments that \
                 take opposite positions on the same question answer each other, so each may attack the other.
-                - It targets the claim V when it is a main point: it %s V itself, and not only through another \
+                - It targets %1$s when it is a main point: it %2$s %1$s itself, and not only through another \
                 argument.
                 One argument may do several of these, e.g. support one of your arguments and attack both D2 and \
                 D4. Chains form this way: P1 supports V, D1 attacks P1, D2 supports D1, P2 attacks D2.
-                """.formatted(QbafGraph.sideOf(QbafGraph.VIOLATION).equals(side()) ? "supports" : "attacks");
+                """.formatted(root(), QbafGraph.sideOf(root()).equals(side()) ? "supports" : "attacks");
     }
 
     String linkingPrompt() {
         return brief() + """
 
                 The real written submissions of both parties are given, the other side's first and then yours. \
-                They form an argumentation graph. At its root is one claim, V: "there has been a \
-                violation of Article 10". The applicant argues for it and the Government against it. Every \
-                submission has a place in the graph:
+                They form an argumentation graph.""" + " " + roots() + """
+                 Every submission has a place in the graph:
                 """ + targetRules() + """
 
                 Each side's submissions were written as a whole, so a submission may answer any submission of \
@@ -442,7 +454,7 @@ public abstract class PartyAgent extends Agent {
             String reuse = draft.reuse() == null ? "" : draft.reuse().strip();
             boolean ownArgument = graph.contains(reuse) && side().equals(graph.argument(reuse).side());
             if (ownArgument) {
-                List<String> open = QbafGraph.oneRoot(targets).stream()
+                List<String> open = graph.ownRoot(side(), targets).stream()
                         .filter(target -> graph.canAddEdge(reuse, target)).toList();
                 if (!open.isEmpty()) {
                     valid.add(new Draft(graph.argument(reuse).text(), open, reuse));
@@ -460,7 +472,7 @@ public abstract class PartyAgent extends Agent {
     /** נימוק לטיעון של הצד פועל דרכו, ולכן לא עונה גם לשורש (QbafGraph). */
     private List<String> withoutSecondRoute(QbafGraph graph, Set<String> targets) {
         boolean reason = targets.stream().anyMatch(t -> !QbafGraph.isDecision(t) && side().equals(graph.argument(t).side()));
-        return QbafGraph.oneRoot(targets).stream().filter(t -> !reason || !QbafGraph.isDecision(t)).toList();
+        return graph.ownRoot(side(), targets).stream().filter(t -> !reason || !QbafGraph.isDecision(t)).toList();
     }
 
     /**
@@ -490,7 +502,7 @@ public abstract class PartyAgent extends Agent {
 
         Map<String, Set<String>> allowed = new LinkedHashMap<>();
         StringBuilder message = new StringBuilder("<facts>\n").append(facts).append("\n</facts>\n\n<submissions>\n")
-                .append(QbafGraph.VIOLATION).append(" (claim): ").append(LegalCase.VIOLATION_TEXT).append('\n');
+                .append(describe(LegalCase.emptyGraph()));
         List<String> all = new ArrayList<>(List.of(QbafGraph.VIOLATION));
         // כל צד בנפרד, כפי שבפסק הדין: הרשימות נכתבו כל אחת כמכלול
         for (boolean own : List.of(false, true)) {
@@ -510,7 +522,7 @@ public abstract class PartyAgent extends Agent {
         }
         message.append("</submissions>\n\nYour submissions and the ids each may respond to:\n");
         shuffled.stream().filter(s -> allowed.containsKey(s.id())).forEach(s -> message.append(labels.get(s.id()))
-                .append(": V, or any other id above\n"));
+                .append(": ").append(root()).append(", or any other id above\n"));
 
         Map<String, List<String>> result = new LinkedHashMap<>();
         List<String> fallback = List.of(QbafGraph.VIOLATION);
@@ -534,7 +546,7 @@ public abstract class PartyAgent extends Agent {
         }
         if (!speaksToTheClaim(result)) {
             // צד בלי אף טענה שעונה לשורש לא יכול להזיז את השורש לכיוון שלו, ולכן שואלים שוב
-            message.append("\nIn your answer no submission targets V, so your side would present no case of its own. ")
+            message.append("\nIn your answer no submission targets " + root() + ", so your side would present no case of its own. ")
                     .append("Answer again for all your submissions: mainPoint is true for those that would still ")
                     .append("be reasons for your side's position even had the other side said nothing.");
             Map<String, List<String>> retried = new LinkedHashMap<>();
@@ -669,9 +681,9 @@ public abstract class PartyAgent extends Agent {
         Map<String, Set<String>> allowed = Map.of(id, targets);
         String message = "<facts>\n" + facts + "\n</facts>\n\n<graph>\n" + describe(graph) + "</graph>\n\n"
                 + "This is a live hearing, so you have exactly one new submission, made after everything in the "
-                + "graph. Link only this one. It does not have to target V if it is solely a reply.\n" + id + " (" + side() + "): " + text
+                + "graph. Link only this one. It does not have to target " + root() + " if it is solely a reply.\n" + id + " (" + side() + "): " + text
                 + "\n\nYour submissions and the ids each may respond to:\n" + id + ": "
-                + String.join(", ", targets) + "\n";
+                + String.join(", ", graph.ownRoot(side(), targets)) + "\n";
         Map<String, List<String>> result = new LinkedHashMap<>();
         if (!applyLinks(linker.apply(message), allowed, result).isEmpty()) {
             applyLinks(linker.apply(message + "\nYour previous answer gave more than " + MAX_LINK_TARGETS

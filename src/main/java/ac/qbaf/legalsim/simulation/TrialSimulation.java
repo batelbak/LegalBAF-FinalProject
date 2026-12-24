@@ -15,7 +15,6 @@ import ac.qbaf.legalsim.qbaf.QbafSemantics;
 import ac.qbaf.legalsim.qbaf.QbafSemantics.Alternative;
 import ac.qbaf.legalsim.qbaf.QbafSemantics.Ruling;
 import ac.qbaf.legalsim.report.GraphReport;
-import com.fasterxml.jackson.annotation.JsonProperty;
 import ac.qbaf.legalsim.simulation.RecordedHearing.Linked;
 import ac.qbaf.legalsim.simulation.RecordedHearing.Presented;
 import ac.qbaf.legalsim.simulation.RecordedHearing.Pruned;
@@ -31,7 +30,7 @@ import java.util.Optional;
 
 /**
  * סימולציה אדברסרית: סוכני התביעה וההגנה מנסחים טיעונים בעצמם מתוך העובדות בלבד, בסבבים,
- * ובונים יחד גרף QBAF שבשורשו טענה אחת, V (יש הפרה).
+ * ובונים יחד גרף QBAF שבראשו V (יש הפרה) ו-NV (אין הפרה).
  * <p>
  * בכל סבב התביעה פועלת ואז ההגנה, שרואה את מה שהתביעה הוסיפה. כל פריט במהלך הוא אחד משניים:
  * <ul>
@@ -50,7 +49,11 @@ public class TrialSimulation {
 
     /** מצב הדיון בסוף סבב, אחרי שהשופט שקל את הטיעונים החדשים. arguments: כמה טיעונים יש בגרף. */
     public record RoundState(int round, int arguments, double violationStrength, double noViolationStrength,
-                             String leading) {
+                             Double score, String leading) {
+        /** ריצות ישנות נשמרו בלי הציון, ובהן הוא ההפרש בין שתי העוצמות. */
+        public RoundState {
+            score = score == null ? Double.valueOf(violationStrength - noViolationStrength) : score;
+        }
     }
 
     /**
@@ -60,13 +63,12 @@ public class TrialSimulation {
     public record Result(String caseId, String title, int rounds, int maxArguments, List<Object> events,
                          List<Turn> transcript, List<RoundState> timeline, List<ScoredArgument> assessment,
                          Map<String, String> pruned, double violationStrength, double noViolationStrength,
-                         Map<String, Double> strengths,
+                         Double score, Map<String, Double> strengths,
                          String predicted, String actual, String semantics, Map<String, Alternative> alternatives,
                          SimulationComparison.Comparison comparison, GraphReport.Report graph) {
-        /** הציון מ-−1 עד 1 (QbafSemantics.score). נשמר בקובץ, ומחושב מחדש בקריאה. */
-        @JsonProperty(access = JsonProperty.Access.READ_ONLY)
-        public double score() {
-            return QbafSemantics.score(violationStrength, noViolationStrength);
+        /** ריצות ישנות נשמרו בלי הציון, ובהן הוא ההפרש בין שתי העוצמות. */
+        public Result {
+            score = score == null ? Double.valueOf(violationStrength - noViolationStrength) : score;
         }
     }
 
@@ -168,7 +170,7 @@ public class TrialSimulation {
 
             Ruling ruling = judge.decide(graph.scoredSubgraph());
             timeline.add(new RoundState(round, graph.partyArguments().size(), ruling.violationStrength(),
-                    ruling.noViolationStrength(), ruling.leading()));
+                    ruling.noViolationStrength(), ruling.score(), ruling.leading()));
         }
 
         Verdict verdict = RecordedHearing.verdict(judge, graph, legalCase);
@@ -179,8 +181,8 @@ public class TrialSimulation {
         SimulationComparison.Comparison comparison =
                 SimulationComparison.compare(legalCase, graph, ruling, timeline, recorded);
         return new Result(legalCase.id(), legalCase.title(), rounds, maxArguments, events, transcript, timeline,
-                assessment, pruned, ruling.violationStrength(), ruling.noViolationStrength(), ruling.strengths(),
-                ruling.leading(),
+                assessment, pruned, ruling.violationStrength(), ruling.noViolationStrength(), ruling.score(),
+                ruling.strengths(), ruling.leading(),
                 legalCase.outcome(), verdict.semantics(), verdict.alternatives(), comparison, report);
     }
 }

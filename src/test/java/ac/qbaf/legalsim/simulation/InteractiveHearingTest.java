@@ -102,7 +102,7 @@ class InteractiveHearingTest {
         reply = List.of(new Draft("reply", "G1"));
         List<Object> events = hearing.argue("my point");
         assertEquals(List.of("present G1", "weigh G1", "present A1", "weigh A1"), types(events));
-        assertEquals(List.of(new Edge("G1", "V", Relation.ATTACK)),
+        assertEquals(List.of(new Edge("G1", "NV", Relation.SUPPORT)),
                 ((Presented) events.get(0)).edges());
         assertEquals(List.of(new Edge("A1", "G1", Relation.ATTACK)), ((Presented) events.get(2)).edges());
         links.put("G2", List.of("A1"));

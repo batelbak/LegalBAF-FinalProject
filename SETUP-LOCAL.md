@@ -50,6 +50,8 @@ When the model isn't running, the page selects Demo automatically and the header
 
 The verdict is computed with **DF-QuAD** by default. To use one of the other two semantics from the paper, set the environment variable `LEGALSIM_SEMANTICS` to `quad` or `euler` before starting. Every verdict also shows the strengths of violation and no violation under all three, so you can see whether a case depends on the choice. See `docs/QBAF-MODEL.md`.
 
+The graph has two roots, "violation" and "no violation". Set `LEGALSIM_ROOTS` to `1` to build it with the single root "violation". With the same links and scores, the verdict and the score from −1 to 1 stay the same.
+
 ## Why the judge pass exists
 
 The stage-A scores in `data\assessments\` were made by Claude. Comparing a Gemma-judged simulation against a Claude-judged baseline would compare two judges, not real arguments against simulated ones. So the Ollama model judges the real submissions again, and each model keeps its own folder:

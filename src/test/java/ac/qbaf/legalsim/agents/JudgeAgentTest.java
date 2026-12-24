@@ -67,13 +67,13 @@ class JudgeAgentTest {
         QbafGraph graph = presentedGraph();
         DefenseAgent defense = new DefenseAgent(m -> null);
 
-        // טיעון ממשלתי אחד: תוקף את V ואת A2, ומחזק את G1. הסוכן בוחר את היעדים, היחס נגזר מהצד
+        // טיעון ממשלתי אחד: תומך ב-NV, תוקף את A2 ומחזק את G1. גם V נקרא כנקודה עיקרית של הצד שלו. הסוכן בוחר את היעדים, היחס נגזר מהצד
         List<Edge> edges = defense.present(graph, "G2", "one point, three targets", List.of("V", "A2", "G1"));
 
-        assertEquals(List.of(new Edge("G2", "V", Relation.ATTACK),
+        assertEquals(List.of(new Edge("G2", "NV", Relation.SUPPORT),
                 new Edge("G2", "A2", Relation.ATTACK), new Edge("G2", "G1", Relation.SUPPORT)), edges);
         assertTrue(PartyAgent.describe(graph)
-                .contains("G2 (government) attacks V, attacks A2, supports G1: "));
+                .contains("G2 (government) supports NV, attacks A2, supports G1: "));
     }
 
     @Test
@@ -100,7 +100,7 @@ class JudgeAgentTest {
                 new Draft("no valid target", List.of("X9")),                 // בלי יעד תקין: השורש
                 new Draft("", List.of("V")),                                 // בלי טקסט: נזרק
                 new Draft("ignored", List.of("G2", "G1"), "A1"),             // שימוש חוזר: גם נגד G1 שתוקף את A1
-                new Draft("not mine", List.of("G2", "NV", "V"), "G1"),       // של הצד השני: טיעון חדש. NV הוא השורש V
+                new Draft("not mine", List.of("G2", "NV", "V"), "G1"),       // של הצד השני: טיעון חדש. V ו-NV הם השורש של הצד, V
                 null,
                 new Draft("pointless reuse", List.of("V"), "A1"))));         // הקשת אל V כבר קיימת: נזרק
 
@@ -113,6 +113,24 @@ class JudgeAgentTest {
         assertTrue(drafts.get(2).isReuse());
         assertEquals(new Draft("not mine", List.of("V", "G2"), null), drafts.get(3));
         assertEquals(2, prosecutor.argue("facts", graph, 2, 2).size());
+    }
+
+    /** כל צד שומע רק על השורש שלו, וטיעון של הממשלה שמכוון אל V או אל NV מגיע אל NV פעם אחת. */
+    @Test
+    void theGovernmentsMainPointsGoToItsOwnDecision() {
+        QbafGraph graph = presentedGraph();
+        DefenseAgent defense = new DefenseAgent(m -> new Move(List.of(new Draft("main", List.of("V", "NV")),
+                new Draft("", List.of("V"), "G1"))));
+        List<Draft> drafts = defense.argue("facts", graph, 2, 10);
+        assertEquals(List.of("NV"), drafts.get(0).targets());
+        assertEquals(List.of("NV"), drafts.get(1).targets());
+        for (String prompt : List.of(defense.systemPrompt(), defense.linkingPrompt())) {
+            assertTrue(prompt.contains("It targets NV when it is a main point: it supports NV itself"));
+            assertTrue(prompt.contains("At its top are two decisions"));
+        }
+        assertTrue(new ProsecutorAgent(m -> null).systemPrompt().contains("argumentation graph. At its top are two decisions"));
+        assertTrue(new ProsecutorAgent(m -> null).systemPrompt().contains("(targets V)"));
+        assertTrue(new JudgeAgent(m -> null).systemPrompt().contains("two decisions at the top"));
     }
 
     @Test
@@ -128,8 +146,8 @@ class JudgeAgentTest {
 
         assertTrue(seen[0].contains("G1 (government) attacks A1: the words were insulting"));
         assertTrue(seen[0].contains("A1 (applicant) supports V:"));
-        assertTrue(seen[0].contains("V (claim):"));
-        assertFalse(seen[0].contains("NV"));
+        assertTrue(seen[0].contains("V (decision): " + LegalCase.VIOLATION_TEXT));
+        assertTrue(seen[0].contains("NV (decision): " + LegalCase.NO_VIOLATION_TEXT));
     }
 
     @Test
