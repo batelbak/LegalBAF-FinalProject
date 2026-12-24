@@ -21,7 +21,7 @@ A QBAF is a quadruple ⟨X, R⁻, R⁺, τ⟩:
 
 ## The shape of the graph (QuAD Definition 2.1)
 
-QuAD requires only that the relation is **acyclic**. It is not restricted to a tree: in QuAD Figure 3, P1 supports both A1 and A2, and C1 attacks both A2 and P1. The code follows that definition.
+QuAD is not restricted to a tree: in QuAD Figure 3, P1 supports both A1 and A2, and C1 attacks both A2 and P1. The code follows that definition, with one extension: QuAD requires an **acyclic** relation, and here two arguments may attack each other (see "Arguments that contradict each other").
 
 - **One argument can answer several nodes.** Each argument has one or more outgoing edges, to the root and/or to other arguments.
 - **One node can receive many attackers and supporters.**
@@ -34,14 +34,29 @@ QuAD requires only that the relation is **acyclic**. It is not restricted to a t
 
 | Invariant | How |
 |---|---|
-| No cycles | An edge is refused if its target already reaches its source (`canAddEdge`). Real submissions are not in any order of reply, so there both links go when two arguments answer each other, and so does any link on a longer cycle (`RecordedHearing.acyclic`). Neither side gains from its place in the list |
-| Every argument reaches the root | Every argument keeps at least one outgoing edge |
+| No circle of support | An edge to an argument of the same side is refused if that argument already supports the source, directly or through others (`canAddEdge`) |
+| A reason reaches the root through what it supports | An argument that supports an argument of its own side doesn't also answer the root. It would count twice |
+| Every argument reaches the root | A group of arguments that only answer each other is connected to the root, through every member that isn't a reason for another one |
 | At most one edge between two nodes | An argument cannot both attack and support the same target |
 | The root answers nothing, and its τ is fixed | `addEdge` and `score` refuse |
 
 The agent chooses **whether** an argument speaks to the claim. If a model answers "NV", the code reads it as V, once (`QbafGraph.oneRoot`).
 
 **Runs saved with two roots.** Earlier versions had a second root, NV ("there has been no violation"). An argument linked to both roots counted twice, and one linked to a single root counted once. Those runs are read as they were saved (`RecordedHearing.twoRoots`). One root is not a loss compared with two: if every argument that speaks to the decisions is linked to both, then under DF-QuAD σ(V) + σ(NV) = 1 and the score and the verdict are exactly those of one root (tested in `QbafSemanticsTest`).
+
+### The rules for links
+
+Until December 2026 the graphs of real cases were almost flat. Reading four cases by hand showed two causes. The agents were asked one question, "which nodes does this respond to?", and never once linked an argument to another one of its own side that it was a reason for. And when two arguments answered each other, the code dropped both links, because the graph had to be acyclic. Now:
+
+- **Three questions instead of one** (`PartyAgent.Link`): which argument of your own side is this a reason for, which arguments of the other side does it answer, and is it a main point.
+- **Arguments that contradict each other** attack each other, and both edges stay. This is the symmetric "rebuttal" of argumentation theory. An argument that only weakens another one, without the reverse, gives one edge ("undercutting").
+- **Support never runs in a circle.** An argument can't make itself stronger.
+
+The rules are in `RecordedHearing.graphRules`. None of them depends on the order of the list or on the side.
+
+With mutual attacks there is no leaf to start from. `GradualSemantics` then looks for strengths that satisfy the **same formula** at every node at once: every argument starts at its base score, and all move together towards the formula in small steps until nothing changes. This follows the idea of continuous semantics for cyclic graphs (Potyka, KR 2018 and AAMAS 2019). On an acyclic graph the result is exactly the usual one. For P and D that attack each other, p = τp(1 − d) and d = τd(1 − p). There is no general proof here that DF-QuAD always settles; `QbafSemanticsTest` checks random graphs with many mutual attacks, and the code stops with an error if one doesn't.
+
+**What support can and can't change.** Under DF-QuAD a claim with base score b and supporters sᵢ has strength 1 − (1 − b)Π(1 − sᵢ) when nobody attacks it. That is what the root would get if the claim and its reasons were all linked to it directly. So placing reasons under a claim changes the score only when the claim is attacked. The depth then shows what the attack hits, and which reasons defend it.
 
 The relation of each edge follows from the sides (`PartyAgent.relationTo`):
 - an applicant's argument → V: support;
@@ -65,7 +80,7 @@ So one argument can attack one node and support another (for example, attack D2 
 | The extremes: τ = 0 (no effect) or τ = 1 (decisive) | Judge | see "Extreme values" below |
 | Whether an argument merely restates an earlier one of the same side | Judge | `ArgumentScore.duplicateOf` → `QbafGraph.merge` |
 
-Anything invalid is dropped, and the hearing continues: an unknown target, an edge that would close a cycle, a reuse of someone else's argument, or a duplicate flag that cannot be honoured.
+Anything invalid is dropped, and the hearing continues: an unknown target, an edge that would close a circle of support, a reuse of someone else's argument, or a duplicate flag that cannot be honoured.
 
 ### One legal point is one node
 
@@ -91,7 +106,7 @@ The code realises "one argument, one node" in two ways:
 - **Merge** (judge): `QbafGraph.merge(duplicate, original)` deletes the duplicate and moves its edges to the original.
   - Whoever attacked or supported the duplicate now attacks or supports the original.
   - The duplicate's targets become targets of the original.
-  - An edge that would be a self-loop, a repeat, or a cycle is dropped.
+  - An edge that would be a self-loop, a repeat, a circle of support, or a second way to the root is dropped.
   - The merge is refused, and the argument is weighed normally, if the two arguments are on different sides, if the "original" is not the earlier one, or if some argument would be left with no edge.
 
 ### Extreme values (QuAD §4.1)
@@ -158,7 +173,6 @@ During a hearing the ruling is computed on `QbafGraph.scoredSubgraph()`: the arg
 ## What the papers define that is not used here
 
 - **Attack-only or support-only frameworks, and fixed base scores** (IJAR §3). These are restrictions of the general QBAF; the semantics that exist only for them (h-categoriser, social models, and others in IJAR §5) do not apply to a bipolar graph with judged base scores.
-- **Cycles.** Both DF-QuAD and the restricted Euler semantics are defined for acyclic graphs, so the graph refuses them.
 
 ## Consequences for stage B
 
